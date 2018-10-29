@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../services/user.service';
+import { FormGroup, FormBuilder,Validators,FormControl,  } from '@angular/forms';
+import { UserInfo } from '../models/user';
 
 @Component({
   selector: 'app-signup-form',
@@ -8,18 +10,23 @@ import { UserService } from '../services/user.service';
 })
 export class SignupFormComponent implements OnInit {
 
-  public firstName: string;
-  public lastName: string;
-  public email: string;
-  public password: string;
-
-  constructor(private userService: UserService ) { }
+  userform: FormGroup;
+  userInfo: UserInfo = new UserInfo();
+  
+  constructor(private userService: UserService, private fb: FormBuilder ) { }
 
   ngOnInit() {
+    this.userform = this.fb.group({
+      'firstName' : new FormControl(this.userInfo.first_name, Validators.required),
+      'lastName' : new FormControl(this.userInfo.last_name, Validators.required),
+      'email' : new FormControl(this.userInfo.email, [Validators.required, Validators.email]),
+      'password' : new FormControl(this.userInfo.password, [Validators.required, Validators.minLength(8)])
+    })
   }
 
   onSubmit() {
-    this.userService.signUp(this.firstName, this.lastName, this.email, this.password).subscribe(data => {
+    this.userInfo.first_name = this.userform.value.firstName;
+    this.userService.signUp(this.userInfo).subscribe(data => {
 
     }, err => {
       console.log(err);

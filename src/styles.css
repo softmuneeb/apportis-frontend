@@ -1,1 +1,29 @@
 /* You can add global styles to this file, and also import other style files */
+body {
+    color: #777777;
+}
+.btn-apportis-primary {
+    background-color: #0eafb5;
+    color: #fff;
+}
+
+.form-control:focus {
+    box-shadow: none;
+    border-color:#0eafb5;
+}
+
+.bg-apportis-secondary {
+    background-color: #f8f8f8;
+}
+
+.bg-apportis-primary {
+    background-color: #0eafb5;
+}
+
+a, a:hover {
+    color: #0eafb5;
+}
+.btn:focus {
+    box-shadow: none;
+}
+

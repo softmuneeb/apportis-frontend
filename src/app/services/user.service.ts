@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
+import { UserInfo } from '../models/user';
+import { signinInfo } from '../models/signinInfo';
 
 @Injectable({
   providedIn: 'root'
@@ -13,19 +15,19 @@ export class UserService {
 
   }
 
-  signIn(email: string, password: string) {
-    return this.http.post(this.userApiUrl + "/authenticate", {
-      email: email,
-      password: password,
-    })
+  signIn(signinInfo: signinInfo) {
+    return this.http.post(this.userApiUrl + "/authenticate", signinInfo);
   }
 
-  signUp(firstName: string, lastName: string, email: string, password: string) {
-    return this.http.post(this.userApiUrl + "/signup", {
-      firstName: firstName,
-      lastName: lastName,
-      email: email,
-      password: password
-    })
+  signUp(userInfo: UserInfo) {
+    return this.http.post(this.userApiUrl, userInfo)
+  }
+
+  setAuthToken(token: string){
+    localStorage.setItem("AuthToken", token);
+  }
+
+  getAuthToken(){
+    return localStorage.getItem("AuthToken");
   }
 }

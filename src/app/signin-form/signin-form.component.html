@@ -1,17 +1,17 @@
-<form (ngSubmit)="onSubmit()">
+<form [formGroup]="signinForm" (ngSubmit)="onSubmit()">
   <div class="form-group">
     <label for="email">Email address</label>
-    <input [(ngModel)]="email" name="email" type="email" class="form-control form-control-lg" id="email" aria-describedby="emailHelp">
+    <input formControlName="email" name="email" type="email" class="form-control form-control-lg" id="email" aria-describedby="emailHelp">
   </div>
   <div class="form-group">
     <label for="password">Password </label>
-    <input [(ngModel)]="password" name="password" type="password" class="form-control form-control-lg" id="password">
+    <input formControlName="password" name="password" type="password" class="form-control form-control-lg" id="password">
   </div>
 
   <div class="mb-3">
     <a routerLink="">Forget password?</a>
   </div>
-  <button type="submit" class="btn btn-apportis-primary btn-block btn-lg mb-3">Submit</button>
+  <button type="submit" class="btn btn-apportis-primary btn-block btn-lg mb-3">Log in</button>
 
   <div class="text-center">
     <a routerLink="/signup">Don't have an account?</a>

@@ -1,5 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../services/user.service';
+import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
+import { Alert, AlertType } from '../models/alert';
+import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
+import { signinInfo } from '../models/signinInfo';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-signin-form',
@@ -8,20 +13,33 @@ import { UserService } from '../services/user.service';
 })
 export class SigninFormComponent implements OnInit {
 
-  public email: string;
-  public password: string;
+  signinForm: FormGroup;
+  signinInfo: signinInfo = new signinInfo();
+  
+  public alert: Alert;
 
-  constructor(private userService: UserService) { }
+  constructor(private userService: UserService, private fb: FormBuilder, private router: Router) { }
 
   ngOnInit() {
+    this.signinForm = this.fb.group({
+      'email' : new FormControl(this.signinInfo.email, [Validators.required, Validators.email]),
+      'password' : new FormControl(this.signinInfo.password, [Validators.required, Validators.minLength(8)])
+    })
   }
 
   onSubmit() {
-    this.userService.signIn(this.email, this.password).subscribe(data => {
-      
-    }, err => {
-      console.log(err);
+    this.signinInfo.email = this.signinForm.value.email;
+    this.signinInfo.password = this.signinForm.value.password;
+    this.userService.signIn(this.signinInfo).subscribe((data: HttpResponse<any>) => {
+      this.onSigninSuccess(data["token"]);
+    }, ((err: HttpErrorResponse) => {
     })
+    )
+  }
+
+  onSigninSuccess(token: string){
+    this.userService.setAuthToken(token);
+    this.router.navigate(["/home"]);
   }
 
 }
