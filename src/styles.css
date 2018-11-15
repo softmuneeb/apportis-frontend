@@ -2,8 +2,23 @@
 body {
     color: #777777;
 }
+
 .btn-apportis-primary {
     background-color: #0eafb5;
+    color: #fff;
+}
+
+.btn-apportis-secondary {
+    background-color: #f8f8f8;
+}
+
+.btn:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.btn-help {
+    background-color: red;
     color: #fff;
 }
 
@@ -23,7 +38,8 @@ body {
 a, a:hover {
     color: #0eafb5;
 }
-.btn:focus {
-    box-shadow: none;
-}
 
+.dropdown-item:active {
+    color: #0eafb5;
+    background-color: none;
+}

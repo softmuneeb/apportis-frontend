@@ -30,4 +30,8 @@ export class UserService {
   getAuthToken(){
     return localStorage.getItem("AuthToken");
   }
+
+  setUserName(username: string){
+    localStorage.setItem("username", username);
+  }
 }
