@@ -67,6 +67,6 @@ export class VideoCallService {
       ]
     }
 
-    return this.http.post('https://api.vsee.com/uri/create?apikey=grxyvqkuce6np1fft5saepgthoq3ba5evg8nds5u9f0xmjbgilyrbx8lrjiyyju8', command)
+    return this.http.post('https://api.vsee.com/uri/create?apikey=grxyvqkuce6np1fft5saepgthoq3ba5evg8nds5u9f0xmjbgilyrbx8lrjiyyju8', command);
   }
 }

@@ -5,6 +5,7 @@ import { Alert, AlertType } from '../models/alert';
 import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
 import { signinInfo } from '../models/signinInfo';
 import { Router } from '@angular/router';
+import { UserInfo } from '../models/UserInfo';
 
 @Component({
   selector: 'app-signin-form',
@@ -28,18 +29,21 @@ export class SigninFormComponent implements OnInit {
   }
 
   onSubmit() {
+
     this.signinInfo.email = this.signinForm.value.email;
     this.signinInfo.password = this.signinForm.value.password;
+
     this.userService.signIn(this.signinInfo).subscribe((data: HttpResponse<any>) => {
-      this.onSigninSuccess(data["token"], data["username"]);
+      this.onSigninSuccess(data["token"], data["user"]);
     }, ((err: HttpErrorResponse) => {
     })
     )
   }
 
-  onSigninSuccess(token: string, username: string) {
+  onSigninSuccess(token: string, user: UserInfo) {
+    this.userService.CurrentUser = user;
     this.userService.setAuthToken(token);
-    this.userService.setUserName(username);
+    this.userService.setUserName(user.first_name + " " + user.last_name);
     this.router.navigate(["/home"]);
   }
 

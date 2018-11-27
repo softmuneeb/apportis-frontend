@@ -4,6 +4,7 @@ import { SigninComponent } from './signin/signin.component';
 import { SignupComponent } from './signup/signup.component';
 import { HomeComponent } from './home/home.component';
 import { AuthGuard } from './guards/auth.guard';
+import { ProfileComponent } from './profile/profile.component';
 
 
 export const AppRoutes: Routes = [{
@@ -25,5 +26,8 @@ export const AppRoutes: Routes = [{
     path: 'home',
     canActivate: [AuthGuard],
     component: HomeComponent
+}, {
+    path: 'profile',
+    component: ProfileComponent
 }]
 

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { UserInfo } from '../models/user';
+import { UserInfo } from '../models/UserInfo';
 import { UserService } from '../services/user.service';
 
 @Component({

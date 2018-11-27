@@ -10,6 +10,7 @@ body {
 
 .btn-apportis-secondary {
     background-color: #f8f8f8;
+   
 }
 
 .btn:focus {
@@ -39,7 +40,7 @@ a, a:hover {
     color: #0eafb5;
 }
 
-.dropdown-item:active {
+.dropdown-item.active, .dropdown-item:active {
+    background: none;
     color: #0eafb5;
-    background-color: none;
 }

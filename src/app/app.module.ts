@@ -7,7 +7,7 @@ import { SigninFormComponent } from './signin-form/signin-form.component';
 import { AppRoutes } from './app.routes';
 import { RouterModule } from '@angular/router';
 import { FormsModule, ReactiveFormsModule} from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http/';
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http/';
 import { SignupComponent } from './signup/signup.component';
 import { SignupFormComponent } from './signup-form/signup-form.component';
 import { FooterComponent } from './footer/footer.component';
@@ -16,6 +16,9 @@ import { TopMenuComponent } from './top-menu/top-menu.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { LandingScreenComponent } from './landing-screen/landing-screen.component';
 import { GetHelpComponent } from './get-help/get-help.component';
+import { ProfileComponent } from './profile/profile.component';
+import { Ng4LoadingSpinnerModule} from 'ng4-loading-spinner';
+import { TokenInterceptor } from './services/token-interceptor';
 
 @NgModule({
   declarations: [
@@ -30,6 +33,7 @@ import { GetHelpComponent } from './get-help/get-help.component';
     DashboardComponent,
     LandingScreenComponent,
     GetHelpComponent,
+    ProfileComponent,
   ],
   imports: [
     BrowserModule,
@@ -37,8 +41,16 @@ import { GetHelpComponent } from './get-help/get-help.component';
     FormsModule,
     HttpClientModule,
     ReactiveFormsModule,
+    Ng4LoadingSpinnerModule.forRoot(),
+    
   ],
-  providers: [],
+  providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: TokenInterceptor,
+      multi: true
+    }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
