@@ -27,8 +27,7 @@ export class SignupFormComponent implements OnInit {
   onSubmit() {
 
     debugger;
-
-    this.userInfo.user_id = 0;
+    
     this.userInfo.first_name = this.userform.value.firstname;
     this.userInfo.last_name = this.userform.value.lastname;
     this.userInfo.email = this.userform.value.email;

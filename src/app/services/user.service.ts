@@ -3,6 +3,7 @@ import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { UserInfo } from '../models/UserInfo';
 import { signinInfo } from '../models/signinInfo';
+import { AppointmentInfo } from '../models/AppointmentInfo';
 
 @Injectable({
   providedIn: 'root'
@@ -10,15 +11,19 @@ import { signinInfo } from '../models/signinInfo';
 export class UserService {
 
   private userApiUrl = environment.apibaseUrl + "/users";
+  //for testing purposes
+  private testUrl = environment.apibaseUrl;
 
-  public CurrentUser:UserInfo = null;
+  public CurrentUser: UserInfo = null;
 
   constructor(private http: HttpClient) { 
 
   }
 
   signIn(signinInfo: signinInfo) {
-    return this.http.post(this.userApiUrl + "/authenticate", signinInfo);
+    debugger;
+    var user = this.http.post(this.userApiUrl + "/authenticate", signinInfo);
+    return user
   }
 
   signUp(userInfo: UserInfo) {
@@ -28,6 +33,11 @@ export class UserService {
 
   updateUser(userInfo: UserInfo) {
     return this.http.post(this.userApiUrl + "/update", userInfo);
+  }
+
+  scheduleAppoinment(appointmentInfo: AppointmentInfo) {
+    debugger;
+    return this.http.post(this.testUrl + "/appointment/create", appointmentInfo);
   }
 
   setAuthToken(token: string){
@@ -41,4 +51,5 @@ export class UserService {
   setUserName(username: string){
     localStorage.setItem("username", username);
   }
+
 }

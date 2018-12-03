@@ -1,0 +1,77 @@
+<div class="offset-md-4 col-md-4 p-5 bg-apportis-secondary" style="margin-top: 10%">
+
+  <div class="col-md-8 offset-2 mb-4">
+    <strong>Enter appointment information:</strong>
+  </div>
+
+  <form [formGroup]="dateForm" (ngSubmit)="onSubmit()">
+
+    <div class="row">
+      <mat-form-field style="width: 100%">
+        <input matInput placeholder="Title">
+      </mat-form-field>
+    </div>
+
+    <div class="row">
+      <mat-form-field style="width: 45%">
+        <input matInput [matDatepicker]="picker" placeholder="Choose a date">
+        <mat-datepicker-toggle matSuffix [for]="picker">
+        
+        </mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <div style="width: 10%">
+
+      </div>
+
+      <mat-form-field style="width: 45%;">
+        <mat-select placeholder="Select a duration">
+          <mat-option *ngFor="let duration of durations" [value]="duration.value">
+            {{duration.viewValue}}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <!-- <div class="row">
+      <mat-form-field style="width: 100%">
+        <textarea matInput placeholder="Leave a comment"></textarea>
+      </mat-form-field>
+    </div> -->
+
+    <div class="row">
+        <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+              </tr>
+              <tr>
+                <th scope="row">2</th>
+                <td>Jacob</td>
+                <td>Thornton</td>
+                <td>@fat</td>
+              </tr>
+              <tr>
+                <th scope="row">3</th>
+                <td>Larry</td>
+                <td>the Bird</td>
+                <td>@twitter</td>
+              </tr>
+            </tbody>
+          </table>
+    </div>
+
+  </form>
+</div>

@@ -5,7 +5,8 @@
     <div class="col-md-3">
       <img src="https://via.placeholder.com/1080" class="img-fluid">
     </div>
-    <form [formGroup]="userform" (ngSubmit)="onSubmit()" class="col-md-9">
+
+    <form [formGroup]="userform" (ngSubmit)="onSubmit()" class="col-md-8" *ngIf="edit">
       <div class="form-group">
         <label for="email">Email:</label>
         <input type="email" formControlName="email" class="form-control form-control-lg" id="email" required>
@@ -14,24 +15,60 @@
           required>
         <label for="lastname">Last name:</label>
         <input type="lastname" formControlName="lastname" class="form-control form-control-lg" id="lastname" required>
-        <!-- <label for="address1">Address 1:</label>
-        <input type="address" formControlName="address1" class="form-control form-control-lg" id="address1" required>
+        <label for="phone">Phone number:</label>
+        <input type="phone" formControlName="phone" class="form-control form-control-lg" id="phone">
+        <label for="address1">Address 1:</label>
+        <input type="address" formControlName="address1" class="form-control form-control-lg" id="address1">
         <label for="address2">Address 2:</label>
         <input type="address2" formControlName="address2" class="form-control form-control-lg" id="address2">
         <label for="city">City:</label>
-        <input type="city" formControlName="city" class="form-control form-control-lg" id="city" required>
+        <input type="city" formControlName="city" class="form-control form-control-lg" id="city">
         <label for="state">State:</label>
-        <input type="state" formControlName="state" class="form-control form-control-lg" id="state" required> -->
+        <input type="state" formControlName="state" class="form-control form-control-lg" id="state">
+        <label for="zip">Zipcode:</label>
+        <input type="zip" formControlName="zip" class="form-control form-control-lg" id="zip">
       </div>
 
       <div class="row">
         <div class="col-md-6">
-          <button type="submit" class="btn btn-apportis-secondary btn-block btn-lg mb-3">Cancel</button>
+          <button type="submit" class="btn btn-apportis-secondary btn-block btn-lg mb-3" (click)="editToggle()">Cancel</button>
         </div>
         <div class="col-md-6">
-          <button type="submit" class="btn btn-apportis-primary btn-block btn-lg mb-3">Save</button>
+          <button type="submit" class="btn btn-apportis-primary btn-block btn-lg mb-3" (click)="onSubmit(); editToggle()">Save</button>
         </div>
       </div>
     </form>
+
+    <form [formGroup]="userform" (ngSubmit)="onSubmit()" class="col-md-8" *ngIf="!edit">
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" formControlName="email" class="form-control form-control-lg" id="email" required disabled>
+        <label for="firstname">First name:</label>
+        <input type="firstname" formControlName="firstname" class="form-control form-control-lg" id="firstname"
+          required disabled>
+        <label for="lastname">Last name:</label>
+        <input type="lastname" formControlName="lastname" class="form-control form-control-lg" id="lastname" required
+          disabled>
+        <label for="phone">Phone number:</label>
+        <input type="phone" formControlName="phone" class="form-control form-control-lg" id="phone" disabled>
+        <label for="address1">Address 1:</label>
+        <input type="address" formControlName="address1" class="form-control form-control-lg" id="address1" disabled>
+        <label for="address2">Address 2:</label>
+        <input type="address2" formControlName="address2" class="form-control form-control-lg" id="address2" disabled>
+        <label for="city">City:</label>
+        <input type="city" formControlName="city" class="form-control form-control-lg" id="city" disabled>
+        <label for="state">State:</label>
+        <input type="state" formControlName="state" class="form-control form-control-lg" id="state" disabled>
+        <label for="zip">Zipcode:</label>
+        <input type="zip" formControlName="zip" class="form-control form-control-lg" id="zip" disabled>
+      </div>
+    </form>
+
+    <div class="col-md-1 mt-1" *ngIf="!edit" style="text-align: center">
+      <button type="submit" class="btn btn-apportis-secondary btn-block btn-lg mb-3" (click)="editToggle()">
+        <i class="material-icons">edit</i>
+      </button>
+    </div>
   </div>
+
 </div>

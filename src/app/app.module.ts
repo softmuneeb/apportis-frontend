@@ -19,6 +19,18 @@ import { GetHelpComponent } from './get-help/get-help.component';
 import { ProfileComponent } from './profile/profile.component';
 import { Ng4LoadingSpinnerModule} from 'ng4-loading-spinner';
 import { TokenInterceptor } from './services/token-interceptor';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+import { CalendarViewComponent } from './calendar-view/calendar-view.component';
+import { CalendarHeaderComponent } from './calendar-view/calendar-header/calendar-header.component';
+import { ScheduleAppoinmentComponent } from './schedule-appoinment/schedule-appoinment.component';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { AppointmentComponent } from './appointment/appointment.component';
+import { MatDatepickerModule, MatInputModule, MatNativeDateModule, MatSelectModule,  MatTableModule } from '@angular/material';
+import {MatIconModule} from '@angular/material/icon';
+import { PatientComponent } from './patient/patient.component';
+
 
 @NgModule({
   declarations: [
@@ -34,15 +46,31 @@ import { TokenInterceptor } from './services/token-interceptor';
     LandingScreenComponent,
     GetHelpComponent,
     ProfileComponent,
+    CalendarViewComponent,
+    CalendarHeaderComponent,
+    ScheduleAppoinmentComponent,
+    AppointmentComponent,
+    PatientComponent,
   ],
   imports: [
+    MatInputModule,
+    MatDatepickerModule, 
+    MatNativeDateModule,
+    MatSelectModule,
+    MatTableModule,
+    MatIconModule,
     BrowserModule,
     RouterModule.forRoot(AppRoutes),
     FormsModule,
     HttpClientModule,
     ReactiveFormsModule,
     Ng4LoadingSpinnerModule.forRoot(),
-    
+    BrowserAnimationsModule,
+    NgbModule,  
+    CalendarModule.forRoot({
+      provide: DateAdapter,
+      useFactory: adapterFactory
+    })
   ],
   providers: [
     {

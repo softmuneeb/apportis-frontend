@@ -1,3 +1,10 @@
+/* angular-cli file: src/styles.css */
+@import "../node_modules/angular-calendar/css/angular-calendar.css";
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+@import '~material-design-icons/iconfont/material-icons.css';
+
+
+
 /* You can add global styles to this file, and also import other style files */
 body {
     color: #777777;
@@ -10,7 +17,10 @@ body {
 
 .btn-apportis-secondary {
     background-color: #f8f8f8;
-   
+}
+
+.btn.active {
+    background: #4dc1c2;
 }
 
 .btn:focus {
@@ -37,10 +47,37 @@ body {
 }
 
 a, a:hover {
-    color: #0eafb5;
+    color: #0eafb5; 
 }
 
 .dropdown-item.active, .dropdown-item:active {
     background: none;
     color: #0eafb5;
+}
+
+.btn-link {
+    color: #0eafb5
+}
+
+.btn-link:hover {
+    color: #0eafb5
+}
+
+
+.btn-outline-primary{
+    background-color: #0eafb5;
+    border-color: #0eafb5;
+    color: #ffffff;
+}
+
+.btn-outline-primary:not(:disabled):not(.disabled):active {
+    background-color: #0eafb5;
+    border-color: #0eafb5;
+    color: #ffffff;
+}
+
+.btn-outline-primary:hover {
+    background-color: #0eafb5;
+    border-color: #0eafb5;
+    color: #ffffff;
 }

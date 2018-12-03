@@ -7,6 +7,9 @@ import { Observable } from 'rxjs';
 })
 export class VideoCallService {
 
+  accountCode: string = "expeed";
+  apiKey: string = "206B2B9C-B71F-4341-8DB9-6B5ABB5444B7";
+
   constructor(private http: HttpClient) { }
 
   initCall(username, password, receiver): Observable<any> {
@@ -68,5 +71,18 @@ export class VideoCallService {
     }
 
     return this.http.post('https://api.vsee.com/uri/create?apikey=grxyvqkuce6np1fft5saepgthoq3ba5evg8nds5u9f0xmjbgilyrbx8lrjiyyju8', command);
+  }
+
+  guestSignIn(firstname: string, lastname: string) {
+    const header = new HttpHeaders();
+    header.append('X-ApiKey', this.apiKey);
+    header.append('X-AccountCode', this.accountCode)
+
+    const body = new FormData();
+    body.append('first_name', 'Minh');
+    body.append('last_name', 'Nguyen');
+
+    return this.http.post
+
   }
 }

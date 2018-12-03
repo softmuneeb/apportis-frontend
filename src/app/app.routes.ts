@@ -5,6 +5,8 @@ import { SignupComponent } from './signup/signup.component';
 import { HomeComponent } from './home/home.component';
 import { AuthGuard } from './guards/auth.guard';
 import { ProfileComponent } from './profile/profile.component';
+import { ScheduleAppoinmentComponent } from './schedule-appoinment/schedule-appoinment.component';
+import { AppointmentComponent } from './appointment/appointment.component';
 
 
 export const AppRoutes: Routes = [{
@@ -25,9 +27,19 @@ export const AppRoutes: Routes = [{
 }, {
     path: 'home',
     canActivate: [AuthGuard],
-    component: HomeComponent
+    component: HomeComponent,
 }, {
     path: 'profile',
+    canActivate: [AuthGuard],
     component: ProfileComponent
-}]
+}, {
+    path: 'schedule',
+    canActivate: [AuthGuard],
+    component: ScheduleAppoinmentComponent
+}, {
+    path: 'appointment',
+    canActivate: [AuthGuard],
+    component: AppointmentComponent
+}
+]
 

@@ -29,7 +29,6 @@ export class SigninFormComponent implements OnInit {
   }
 
   onSubmit() {
-
     this.signinInfo.email = this.signinForm.value.email;
     this.signinInfo.password = this.signinForm.value.password;
 
@@ -41,6 +40,7 @@ export class SigninFormComponent implements OnInit {
   }
 
   onSigninSuccess(token: string, user: UserInfo) {
+
     this.userService.CurrentUser = user;
     this.userService.setAuthToken(token);
     this.userService.setUserName(user.first_name + " " + user.last_name);
