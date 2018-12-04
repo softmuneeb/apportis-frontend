@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { UserInfo } from '../models/UserInfo';
 import { signinInfo } from '../models/signinInfo';
 import { AppointmentInfo } from '../models/AppointmentInfo';
@@ -21,9 +21,7 @@ export class UserService {
   }
 
   signIn(signinInfo: signinInfo) {
-    debugger;
-    var user = this.http.post(this.userApiUrl + "/authenticate", signinInfo);
-    return user
+    return this.http.post(this.userApiUrl + "/authenticate", signinInfo);
   }
 
   signUp(userInfo: UserInfo) {
@@ -36,8 +34,11 @@ export class UserService {
   }
 
   scheduleAppoinment(appointmentInfo: AppointmentInfo) {
-    debugger;
     return this.http.post(this.testUrl + "/appointment/create", appointmentInfo);
+  }
+
+  getAppointment(userInfo: UserInfo) {
+    return this.http.post(this.userApiUrl + "/appointment", userInfo);
   }
 
   setAuthToken(token: string){

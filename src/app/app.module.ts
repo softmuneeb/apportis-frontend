@@ -30,6 +30,7 @@ import { AppointmentComponent } from './appointment/appointment.component';
 import { MatDatepickerModule, MatInputModule, MatNativeDateModule, MatSelectModule,  MatTableModule } from '@angular/material';
 import {MatIconModule} from '@angular/material/icon';
 import { PatientComponent } from './patient/patient.component';
+import { DatePipe } from '@angular/common';
 
 
 @NgModule({
@@ -73,11 +74,12 @@ import { PatientComponent } from './patient/patient.component';
     })
   ],
   providers: [
+    [DatePipe],
     {
       provide: HTTP_INTERCEPTORS,
       useClass: TokenInterceptor,
-      multi: true
-    }
+      multi: true,
+    },
   ],
   bootstrap: [AppComponent]
 })

@@ -41,6 +41,7 @@ export class ProfileComponent implements OnInit {
   }
 
   onSubmit() {
+    debugger;
 
     this.userInfo.first_name = this.userform.value.firstname;
     this.userInfo.last_name = this.userform.value.lastname;

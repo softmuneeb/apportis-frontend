@@ -6,7 +6,6 @@ export class AppointmentInfo {
     appointment_title: string;
     patient_id: number;
     clinician_id: number;
-    appointment_date: Date;
-    appointment_start_time: Time;
-    appointment_end_time: Time;
+    appointment_datetime_start: Date;
+    appointment_datetime_end: Date;
 }

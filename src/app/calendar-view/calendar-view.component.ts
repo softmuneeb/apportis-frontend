@@ -1,4 +1,5 @@
 import { Component, OnInit, ChangeDetectionStrategy, ViewChild, TemplateRef } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { CalendarEvent, CalendarEventAction, CalendarEventTimesChangedEvent, CalendarView } from 'angular-calendar';
 import { Colors } from 'src/utils/Colors';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -21,61 +22,29 @@ import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 export class CalendarViewComponent implements OnInit {
 
   userInfo: UserInfo = new UserInfo();
-  apptInfo: AppointmentInfo = new AppointmentInfo();
+  appointmentForm: FormGroup;
+  appointmentInfo: AppointmentInfo = new AppointmentInfo();
 
-  time = {hour: 13, minute: 30};
+  time = { hour: 13, minute: 30 };
   meridian = true;
 
   expanded = false;
 
-  appointmentForm: FormGroup;
-  appointmentInfo: AppointmentInfo = new AppointmentInfo();
-
-  constructor(private userService: UserService, private fb: FormBuilder) { 
-    this.userInfo = userService.CurrentUser;
-  }
-
-  ngOnInit() {
-    this.appointmentForm = this.fb.group({
-      'title' : new FormControl(this.apptInfo.appointment_title, Validators.required),
-      'date' : new FormControl(this.clickedDate, Validators.required),
-      'time' : new FormControl(this.apptInfo.appointment_start_time, Validators.required),
-    });
-  }
-
-  onCreate() {
-    debugger
-    this.appointmentInfo.appointment_title = this.appointmentForm.value.title;
-    this.appointmentInfo.appointment_date = this.clickedDate;
-    this.appointmentInfo.appointment_start_time = this.appointmentForm.value.time;
-    this.appointmentInfo.appointment_end_time = this.appointmentForm.value.time;
-    this.appointmentInfo.clinician_id = 1;
-    this.appointmentInfo.patient_id = 1;
-
-    this.userService.scheduleAppoinment(this.appointmentInfo).subscribe((data: HttpResponse<any>) => {
-
-    }, ((err: HttpErrorResponse) => {
-    })
-    )
-  }
+  availableSlots = [
+    {
+      start_time: 10,
+      end_time: 11,
+    },
+    {
+      start_time: 11,
+      end_time: 12,
+    },
+    {
+      start_time: 13,
+      end_time: 14,
+    }
+  ];
   
-  onUpdateSuccess(arg0: any): any {
-    throw new Error("Method not implemented.");
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   view: string = 'month';
 
   viewDate: Date = new Date();
@@ -85,9 +54,65 @@ export class CalendarViewComponent implements OnInit {
   refresh: Subject<any> = new Subject();
 
   events: CalendarEvent[] = [];
+
+  constructor(private userService: UserService, private fb: FormBuilder, private datePipe: DatePipe) {
+    this.userInfo = userService.CurrentUser;
+  }
+
+  ngOnInit() {
+    this.appointmentForm = this.fb.group({
+      'title': new FormControl(this.appointmentInfo.appointment_title, Validators.required),
+      'date': new FormControl(this.clickedDate, Validators.required),
+    });
+    this.getUserAppointment();
+  }
+
+  onCreate() {
+    this.appointmentInfo.appointment_title = this.appointmentForm.value.title;
+    this.appointmentInfo.appointment_datetime_start = this.clickedDate;
+    this.appointmentInfo.appointment_datetime_end = this.clickedDate;
+    this.appointmentInfo.clinician_id = 1;
+    this.appointmentInfo.patient_id = this.userInfo.apportis_user_id;
+
+    this.userService.scheduleAppoinment(this.appointmentInfo).subscribe((data: HttpResponse<any>) => {
+      this.events.push(
+        {
+          title: this.appointmentInfo.appointment_title,
+          start: this.appointmentInfo.appointment_datetime_start,
+          end: this.appointmentInfo.appointment_datetime_end,
+          color: Colors.red,
+        }
+      );
+      window.alert("Appointment is created! Cheers!");
+      this.refresh.next();
+      this.onToggle();
+    }
+    )
+    
+  }
+
+  onUpdateSuccess(arg0: any): any {
+    throw new Error("Method not implemented.");
+  }
+
+  getUserAppointment() {
+    this.userService.getAppointment(this.userInfo).subscribe((data: HttpResponse<any>) => {
+      for (let event in data['appt']) {
+        this.events.push(
+          {
+            title: data['appt'][event]['appointment_title'],
+            start: new Date (data['appt'][event]['appointment_datetime_start']),
+            end: new Date(data['appt'][event]['appointment_datetime_end']),
+            color: Colors.red,
+          }
+        )
+      }
+      this.refresh.next();
+    });
+  }
   
   onDayClick() {
-    
+
     this.events.push({
       title: 'New event',
       start: this.clickedDate,
@@ -100,5 +125,9 @@ export class CalendarViewComponent implements OnInit {
 
   onToggle() {
     this.expanded == false ? this.expanded = true : this.expanded = false;
+  }
+
+  refreshPage() {
+    this.refresh.next();
   }
 }

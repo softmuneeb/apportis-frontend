@@ -35,6 +35,7 @@ export class SigninFormComponent implements OnInit {
     this.userService.signIn(this.signinInfo).subscribe((data: HttpResponse<any>) => {
       this.onSigninSuccess(data["token"], data["user"]);
     }, ((err: HttpErrorResponse) => {
+      this.onSignInFail();
     })
     )
   }
@@ -45,6 +46,10 @@ export class SigninFormComponent implements OnInit {
     this.userService.setAuthToken(token);
     this.userService.setUserName(user.first_name + " " + user.last_name);
     this.router.navigate(["/home"]);
+  }
+
+  onSignInFail() {
+    window.alert("Wrong username or passwordt. Please try again!");
   }
 
 }
