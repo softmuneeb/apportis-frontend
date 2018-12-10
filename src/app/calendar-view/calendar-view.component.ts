@@ -2,9 +2,6 @@ import { Component, OnInit, ChangeDetectionStrategy, ViewChild, TemplateRef } fr
 import { DatePipe } from '@angular/common';
 import { CalendarEvent, CalendarEventAction, CalendarEventTimesChangedEvent, CalendarView } from 'angular-calendar';
 import { Colors } from 'src/utils/Colors';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-
-import { startOfDay, endOfDay, isSameMonth, isSameDay } from 'date-fns';
 import { Subject } from 'rxjs';
 import { Title } from '@angular/platform-browser';
 import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
@@ -56,15 +53,26 @@ export class CalendarViewComponent implements OnInit {
   events: CalendarEvent[] = [];
 
   constructor(private userService: UserService, private fb: FormBuilder, private datePipe: DatePipe) {
-    this.userInfo = userService.CurrentUser;
   }
 
   ngOnInit() {
+    if (this.userService.CurrentUser == null) {
+      this.userService.getUserInfo(localStorage.getItem("user_id")).subscribe(
+        (data: any) =>
+        {
+          this.userInfo = data;
+          this.getUserAppointment();
+        },
+      )
+    }
+    else {
+      this.userInfo = this.userService.CurrentUser;
+      this.getUserAppointment();
+    }
     this.appointmentForm = this.fb.group({
       'title': new FormControl(this.appointmentInfo.appointment_title, Validators.required),
       'date': new FormControl(this.clickedDate, Validators.required),
-    });
-    this.getUserAppointment();
+    }); 
   }
 
   onCreate() {
@@ -130,4 +138,5 @@ export class CalendarViewComponent implements OnInit {
   refreshPage() {
     this.refresh.next();
   }
+
 }

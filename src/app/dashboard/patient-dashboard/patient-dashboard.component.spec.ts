@@ -1,20 +1,20 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ScheduleAppoinmentComponent } from './schedule-appoinment.component';
+import { PatientDashboardComponent } from './patient-dashboard.component';
 
-describe('ScheduleAppoinmentComponent', () => {
-  let component: ScheduleAppoinmentComponent;
-  let fixture: ComponentFixture<ScheduleAppoinmentComponent>;
+describe('DashboardComponent', () => {
+  let component: PatientDashboardComponent;
+  let fixture: ComponentFixture<PatientDashboardComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ScheduleAppoinmentComponent ]
+      declarations: [ PatientDashboardComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ScheduleAppoinmentComponent);
+    fixture = TestBed.createComponent(PatientDashboardComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

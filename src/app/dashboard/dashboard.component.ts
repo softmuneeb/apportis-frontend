@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { VideoCallService} from '../services/video-call.service'
-import { DomSanitizer } from '@angular/platform-browser';
+import { UserService } from '../services/user.service';
+import { Router } from '@angular/router';
+import { HttpResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-dashboard',
@@ -9,19 +10,43 @@ import { DomSanitizer } from '@angular/platform-browser';
 })
 export class DashboardComponent implements OnInit {
 
-  public username: string;
-  public password: string;
-  public receiver: string;
-  public launchURL: any;
+  userRole: string;
 
-  constructor(private service: VideoCallService, private sanitizer: DomSanitizer) { }
+  constructor(private userService: UserService, private router: Router) { }
 
   ngOnInit() {
+    debugger;
+    if (this.userService.CurrentUser == null) {
+      this.userService.getUserInfo(localStorage.getItem("user_id")).subscribe(
+        (data: any) =>
+        {
+          this.userService.CurrentUser = data;
+          this.getUserRole();
+        },
+      )
+    }
+    else {
+      this.getUserRole();
+    }
   }
 
-  initCall() {
-    this.service.initCall(this.username, this.password, this.receiver).subscribe(res => {window.open(res.data[0])});
-
+  getUserRole() {
+    debugger;
+    if (this.userService.CurrentUser.roles.length == 1) {
+      switch (this.userService.CurrentUser.roles[0]) {
+        case ("Patient"): {
+          this.userRole = "Patient";
+          break;
+        }
+        case ("Clinician"): {
+          this.userRole = "Clinician";
+          break;
+        }
+        case ("Administration"): {
+          this.userRole = "Administration";
+          break;
+        }
+      }
+    }
   }
-
 }

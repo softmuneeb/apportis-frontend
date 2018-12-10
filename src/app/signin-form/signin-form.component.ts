@@ -41,10 +41,10 @@ export class SigninFormComponent implements OnInit {
   }
 
   onSigninSuccess(token: string, user: UserInfo) {
-
     this.userService.CurrentUser = user;
     this.userService.setAuthToken(token);
     this.userService.setUserName(user.first_name + " " + user.last_name);
+    this.userService.setUserId(user.apportis_user_id.toString())
     this.router.navigate(["/home"]);
   }
 
