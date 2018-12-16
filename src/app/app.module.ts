@@ -32,6 +32,8 @@ import { DatePipe } from '@angular/common';
 import { ProfileImgComponent } from './profile/profile-img/profile-img.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { ClinicianDashboardComponent } from './dashboard/clinician-dashboard/clinician-dashboard.component';
+import { ClinicianSignupComponent } from './clinician-signup/clinician-signup.component';
+import { ClinicianSignupFormComponent } from './clinician-signup-form/clinician-signup-form.component';
 
 
 @NgModule({
@@ -54,6 +56,8 @@ import { ClinicianDashboardComponent } from './dashboard/clinician-dashboard/cli
     ProfileImgComponent,
     DashboardComponent,
     ClinicianDashboardComponent,
+    ClinicianSignupComponent,
+    ClinicianSignupFormComponent,
   ],
   imports: [
     MatInputModule,

@@ -1,7 +1,8 @@
 <form [formGroup]="signinForm" (ngSubmit)="onSubmit()">
   <div class="form-group">
     <label for="email">Email address</label>
-    <input formControlName="email" name="email" type="email" class="form-control form-control-lg" id="email" aria-describedby="emailHelp">
+    <input formControlName="email" name="email" type="email" class="form-control form-control-lg" id="email"
+      aria-describedby="emailHelp">
   </div>
   <div class="form-group">
     <label for="password">Password </label>
@@ -14,6 +15,10 @@
   <button type="submit" class="btn btn-apportis-primary btn-block btn-lg mb-3">Log in</button>
 
   <div class="text-center">
-    <a routerLink="/signup">Don't have an account?</a>
+    Create a <a routerLink="/signup">Patient </a> Account
+  </div>
+
+  <div class="text-center">
+    Create a <a routerLink="/clinician-signup">Clinician </a> Account
   </div>
 </form>

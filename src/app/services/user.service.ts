@@ -4,17 +4,18 @@ import { HttpClient, HttpParams, HttpHeaders, HttpRequest } from '@angular/commo
 import { UserInfo } from '../models/UserInfo';
 import { signinInfo } from '../models/signinInfo';
 import { AppointmentInfo } from '../models/AppointmentInfo';
+import { AddressInfo } from '../models/AddressInfo';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UserService {
-
-  private userApiUrl = environment.apibaseUrl + "/users";
+  private userApiUrl = environment.apibaseUrl + "/user";
   //for testing purposes
   private testUrl = environment.apibaseUrl;
 
   public CurrentUser: UserInfo = null;
+  public CurrentUserAddress: AddressInfo = null;
 
   constructor(private http: HttpClient) { 
 
@@ -25,23 +26,28 @@ export class UserService {
   }
 
   signUp(userInfo: UserInfo) {
-    return this.http.post(this.userApiUrl + "/create", userInfo);
+    return this.http.post(this.userApiUrl, userInfo);
   }
 
-  updateUser(userInfo: UserInfo) {
-    return this.http.post(this.userApiUrl + "/update", userInfo);
-  }
-
-  scheduleAppoinment(appointmentInfo: AppointmentInfo) {
-    return this.http.post(this.testUrl + "/appointment/create", appointmentInfo);
-  }
-
-  getAppointment(userInfo: UserInfo) {
-    return this.http.post(this.userApiUrl + "/appointment", userInfo);
+  updateUser(userInfo: UserInfo, addressInfo: AddressInfo) {
+    debugger;
+    return this.http.put(this.userApiUrl, {userInfo, addressInfo});
   }
 
   getUserInfo (id: string) {
     return  this.http.get(this.userApiUrl + "/" + id);
+  }
+
+  getAddressInfo(id: number): any {
+    return  this.http.get(this.userApiUrl + "/address/" + id);
+  }
+
+  scheduleAppoinment(appointmentInfo: AppointmentInfo) {
+    return this.http.post(this.testUrl + "/appointment", appointmentInfo);
+  }
+
+  getAppointment(userInfo: UserInfo) {
+    return this.http.post(this.userApiUrl + "/appointment", userInfo);
   }
 
   setProfileImg(image) {

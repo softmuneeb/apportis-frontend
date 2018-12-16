@@ -9,11 +9,7 @@ export class UserInfo {
     is_active: boolean;
     phone: string;
     gender: string;
-    address1: string;
-    address2: string;
-    city: string;
-    state: string;
-    zip_code: string;
+    address_id: number;
     tel_username: string;
     roles: string[];
 }

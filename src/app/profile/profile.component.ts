@@ -4,6 +4,7 @@ import { UserInfo } from '../models/UserInfo';
 import { UserService } from '../services/user.service';
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { AddressInfo } from '../models/AddressInfo';
 
 @Component({
   selector: 'app-profile',
@@ -14,6 +15,7 @@ export class ProfileComponent implements OnInit {
 
   userform: FormGroup;
   userInfo: UserInfo = new UserInfo();
+  addressInfo: AddressInfo = new AddressInfo();
   edit: boolean;
 
   constructor(private userService: UserService, private fb: FormBuilder, private router: Router) {
@@ -23,14 +25,26 @@ export class ProfileComponent implements OnInit {
     debugger;
     if (this.userService.CurrentUser == null) {
       this.userService.getUserInfo(localStorage.getItem("user_id")).subscribe(
-        (data: any) =>
+        (userInfo: any) =>
         {
-          this.userService.CurrentUser = data;
-          this.initForm();
+          this.userService.CurrentUser = userInfo;
+          this.userService.getAddressInfo(this.userService.CurrentUser.address_id).subscribe(
+            (addressInfo: any) =>
+            {
+              this.userService.CurrentUserAddress = addressInfo;
+              this.initForm();
+            },
+          )
         },
       )
     } else {
-      this.initForm();
+      this.userService.getAddressInfo(this.userService.CurrentUser.address_id).subscribe(
+        (addressInfo: any) =>
+        {
+          this.userService.CurrentUserAddress = addressInfo;
+          this.initForm();
+        },
+      )
     }
     this.edit = false;
 
@@ -47,13 +61,14 @@ export class ProfileComponent implements OnInit {
     this.userInfo.user_nickname = this.userform.value.nickname;
     this.userInfo.email = this.userform.value.email;
     this.userInfo.phone = this.userform.value.phone;
-    this.userInfo.address1 = this.userform.value.address1;
-    this.userInfo.address2 = this.userform.value.address2;
-    this.userInfo.city = this.userform.value.city;
-    this.userInfo.state = this.userform.value.state;
-    this.userInfo.zip_code = this.userform.value.zip;
+    this.addressInfo.address_id = this.userService.CurrentUser.address_id;
+    this.addressInfo.address1 = this.userform.value.address1;
+    this.addressInfo.address2 = this.userform.value.address2;
+    this.addressInfo.city = this.userform.value.city;
+    this.addressInfo.state = this.userform.value.state;
+    this.addressInfo.zip_code = this.userform.value.zip;
 
-    this.userService.updateUser(this.userInfo).subscribe((data: HttpResponse<any>) => {
+    this.userService.updateUser(this.userInfo, this.addressInfo).subscribe((data: HttpResponse<any>) => {
       this.onUpdateSuccess(data["user"]);
      window.alert("Your information has been saved!")
     }, ((err: HttpErrorResponse) => {
@@ -74,11 +89,11 @@ export class ProfileComponent implements OnInit {
       'nickname' : new FormControl(this.userService.CurrentUser.user_nickname),
       'email' : new FormControl(this.userService.CurrentUser.email, [Validators.required, Validators.email]), 
       'phone' : new FormControl(this.userService.CurrentUser.phone),   
-      'address1' : new FormControl(this.userService.CurrentUser.address1),
-      'address2' : new FormControl(this.userService.CurrentUser.address2),
-      'city' : new FormControl(this.userService.CurrentUser.city),
-      'state' : new FormControl(this.userService.CurrentUser.state),
-      'zip' : new FormControl(this.userService.CurrentUser.zip_code),
+      'address1' : new FormControl(this.userService.CurrentUserAddress.address1),
+      'address2' : new FormControl(this.userService.CurrentUserAddress.address2),
+      'city' : new FormControl(this.userService.CurrentUserAddress.city),
+      'state' : new FormControl(this.userService.CurrentUserAddress.state),
+      'zip' : new FormControl(this.userService.CurrentUserAddress.zip_code),
     });
   }
 

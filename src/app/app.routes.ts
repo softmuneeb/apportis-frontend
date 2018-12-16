@@ -6,6 +6,8 @@ import { HomeComponent } from './home/home.component';
 import { AuthGuard } from './guards/auth.guard';
 import { ProfileComponent } from './profile/profile.component';
 import { ScheduleComponent } from './schedule/schedule.component';
+import { Component } from '@angular/core';
+import { ClinicianSignupComponent } from './clinician-signup/clinician-signup.component';
 
 
 
@@ -26,6 +28,10 @@ export const AppRoutes: Routes = [{
     path: 'signup',
     component: SignupComponent
 }, {
+    path: 'clinician-signup',
+    component: ClinicianSignupComponent
+},
+{
     path: 'home',
     canActivate: [AuthGuard],
     component: HomeComponent,

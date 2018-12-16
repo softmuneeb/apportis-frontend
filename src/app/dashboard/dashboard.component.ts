@@ -34,16 +34,16 @@ export class DashboardComponent implements OnInit {
     debugger;
     if (this.userService.CurrentUser.roles.length == 1) {
       switch (this.userService.CurrentUser.roles[0]) {
-        case ("Patient"): {
-          this.userRole = "Patient";
+        case ("patient"): {
+          this.userRole = "patient";
           break;
         }
-        case ("Clinician"): {
-          this.userRole = "Clinician";
+        case ("clinician"): {
+          this.userRole = "clinician";
           break;
         }
-        case ("Administration"): {
-          this.userRole = "Administration";
+        case ("administrator"): {
+          this.userRole = "administrator";
           break;
         }
       }

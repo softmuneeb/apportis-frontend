@@ -31,6 +31,7 @@ export class SignupFormComponent implements OnInit {
     this.userInfo.email = this.userform.value.email;
     this.userInfo.password = this.userform.value.password;
     this.userInfo.is_active = true;
+    this.userInfo.roles = ['patient'];
 
     this.userService.signUp(this.userInfo).subscribe(data => {
       debugger;
