@@ -1,4 +1,3 @@
-import { Timestamp } from "rxjs/internal/operators/timestamp";
 import { Time } from "@angular/common";
 
 export class AppointmentInfo {
@@ -6,6 +5,8 @@ export class AppointmentInfo {
     appointment_title: string;
     patient_id: number;
     clinician_id: number;
-    appointment_datetime_start: Date;
-    appointment_datetime_end: Date;
+    appointment_start_time: Date;
+    appointment_start_date: Date;
+    appointment_end_time: Date;
+    appointment_end_date: Date;
 }

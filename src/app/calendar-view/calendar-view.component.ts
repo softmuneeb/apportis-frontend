@@ -76,9 +76,12 @@ export class CalendarViewComponent implements OnInit {
   }
 
   onCreate() {
+    debugger;
     this.appointmentInfo.appointment_title = this.appointmentForm.value.title;
-    this.appointmentInfo.appointment_datetime_start = this.clickedDate;
-    this.appointmentInfo.appointment_datetime_end = this.clickedDate;
+    this.appointmentInfo.appointment_start_date = this.clickedDate;
+    this.appointmentInfo.appointment_end_date = this.clickedDate;
+    this.appointmentInfo.appointment_start_time = this.clickedDate;
+    this.appointmentInfo.appointment_end_time = this.clickedDate;
     this.appointmentInfo.clinician_id = 1;
     this.appointmentInfo.patient_id = this.userInfo.apportis_user_id;
 
@@ -86,8 +89,8 @@ export class CalendarViewComponent implements OnInit {
       this.events.push(
         {
           title: this.appointmentInfo.appointment_title,
-          start: this.appointmentInfo.appointment_datetime_start,
-          end: this.appointmentInfo.appointment_datetime_end,
+          start: this.appointmentInfo.appointment_start_time,
+          end: this.appointmentInfo.appointment_end_time,
           color: Colors.red,
         }
       );
@@ -106,11 +109,12 @@ export class CalendarViewComponent implements OnInit {
   getUserAppointment() {
     this.userService.getAppointment(this.userInfo).subscribe((data: HttpResponse<any>) => {
       for (let event in data['appt']) {
+        debugger;
         this.events.push(
           {
             title: data['appt'][event]['appointment_title'],
-            start: new Date (data['appt'][event]['appointment_datetime_start']),
-            end: new Date(data['appt'][event]['appointment_datetime_end']),
+            start: new Date (data['appt'][event]['appointment_start_date']),
+            end: new Date(data['appt'][event]['appointment_end_date']),
             color: Colors.red,
           }
         )
