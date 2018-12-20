@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
-import { VideoCallService } from 'src/app/services/video-call.service';
+import { VideoCallService } from '../../common/video-call.service';
 
 @Component({
   selector: 'app-patient-dashboard',
