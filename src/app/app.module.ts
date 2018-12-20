@@ -6,8 +6,7 @@ import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http/';
 import { Ng4LoadingSpinnerModule } from 'ng4-loading-spinner';
 import { TokenInterceptor } from './common/token-interceptor';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { CalendarModule, DateAdapter } from 'angular-calendar';
-import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { MatDatepickerModule, MatInputModule, MatNativeDateModule, MatSelectModule, MatTableModule } from '@angular/material';
 import { MatIconModule } from '@angular/material/icon';
@@ -40,11 +39,7 @@ import { ApportisCommonModule } from './common';
     ReactiveFormsModule,
     Ng4LoadingSpinnerModule.forRoot(),
     BrowserAnimationsModule,
-    NgbModule,
-    CalendarModule.forRoot({
-      provide: DateAdapter,
-      useFactory: adapterFactory
-    })
+    NgbModule
   ],
   providers: [
     [DatePipe],

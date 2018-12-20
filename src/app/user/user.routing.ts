@@ -6,7 +6,6 @@ import { ProfileComponent } from './profile';
 const routes: Routes = [
     {
         path: 'profile',
-        canActivate: [AuthGuard],
         component: ProfileComponent
     }
 ]

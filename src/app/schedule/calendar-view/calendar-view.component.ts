@@ -16,7 +16,7 @@ import { UserService } from 'src/app/user/user.service';
   templateUrl: './calendar-view.component.html',
   styleUrls: ['./calendar-view.component.css']
 })
-export class CalendarViewComponent implements OnInit {
+export class ApportisCalendarViewComponent implements OnInit {
 
   userInfo: UserInfo = new UserInfo();
   appointmentForm: FormGroup;

@@ -1,17 +1,29 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CalendarDayViewComponent } from 'angular-calendar';
-import { CalendarHeaderComponent } from './calendar-view';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+
+import { CalendarHeaderComponent, ApportisCalendarViewComponent } from './calendar-view';
 import { ScheduleComponent } from './schedule.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { scheduleRouting } from './schedule.routing';
+
 
 @NgModule({
     declarations: [
-        CalendarDayViewComponent,
         CalendarHeaderComponent,
-        ScheduleComponent
+        ScheduleComponent,
+        ApportisCalendarViewComponent
     ],
     imports: [
-        CommonModule
+        CommonModule,
+        CalendarModule.forRoot({
+            provide: DateAdapter,
+            useFactory: adapterFactory
+        }),
+        FormsModule,
+        ReactiveFormsModule,
+        scheduleRouting
     ],
     exports: [],
     providers: [],
