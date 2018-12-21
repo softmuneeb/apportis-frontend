@@ -14,7 +14,7 @@ import { SignInInfo } from './signinInfo';
 })
 export class SigninComponent implements OnInit {
 
- 
+
   signinForm: FormGroup;
   signinInfo: SignInInfo = new SignInInfo();
 
@@ -25,28 +25,31 @@ export class SigninComponent implements OnInit {
   ngOnInit() {
     this.signinForm = this.fb.group({
       'email': new FormControl(this.signinInfo.email, [Validators.required, Validators.email]),
-      'password': new FormControl(this.signinInfo.password, [Validators.required, Validators.minLength(8)])
+      'password': new FormControl(this.signinInfo.password, [Validators.required])
     })
   }
 
   onSubmit() {
-    this.signinInfo.email = this.signinForm.value.email;
-    this.signinInfo.password = this.signinForm.value.password;
+    if (this.signinForm.valid) {
+      this.signinInfo.email = this.signinForm.value.email;
+      this.signinInfo.password = this.signinForm.value.password;
 
-    this.userService.signIn(this.signinInfo).subscribe((data: HttpResponse<any>) => {
-      this.onSigninSuccess(data["token"], data["user"]);
-    }, ((err: HttpErrorResponse) => {
-      this.onSignInFail();
-    })
-    )
+      this.userService.signIn(this.signinInfo).subscribe((data: HttpResponse<any>) => {
+        this.onSigninSuccess(data["token"]);
+      }, ((err: HttpErrorResponse) => {
+        this.onSignInFail();
+      })
+      )
+    }
+    else{
+      alert('invalid username/password');
+    }
   }
+  
 
-  onSigninSuccess(token: string, user: UserInfo) {
-    this.userService.CurrentUser = user;
+  onSigninSuccess(token: string) {
     this.userService.setAuthToken(token);
-    this.userService.setUserName(user.first_name + " " + user.last_name);
-    this.userService.setUserId(user.apportis_user_id.toString());
-    this.router.navigate(["/home"]);
+    this.router.navigate(["/app/dashboard"]);
   }
 
   onSignInFail() {

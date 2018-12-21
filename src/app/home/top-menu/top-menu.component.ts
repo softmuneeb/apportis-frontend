@@ -15,7 +15,9 @@ export class TopMenuComponent implements OnInit {
   constructor(private userService: UserService) { }
 
   ngOnInit() {
-    
+    this.userService.getUserInfo().subscribe((info: any) => {
+      this.username = info.firstName + ' ' + info.lastName
+    });
   }
 
   checkLogIn() {

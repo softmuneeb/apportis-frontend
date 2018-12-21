@@ -17,7 +17,7 @@ export class UserService {
   public CurrentUser: UserInfo = null;
   public CurrentUserAddress: AddressInfo = null;
 
-  constructor(private http: HttpClient) { 
+  constructor(private http: HttpClient) {
 
   }
 
@@ -31,15 +31,15 @@ export class UserService {
 
   updateUser(userInfo: UserInfo, addressInfo: AddressInfo) {
     debugger;
-    return this.http.put(this.userApiUrl, {userInfo, addressInfo});
+    return this.http.put(this.userApiUrl, { userInfo, addressInfo });
   }
 
-  getUserInfo (id: string) {
-    return  this.http.get(this.userApiUrl + "/" + id);
+  getUserInfo() {
+    return this.http.get(this.userApiUrl + "/Info");
   }
 
   getAddressInfo(id: number): any {
-    return  this.http.get(this.userApiUrl + "/address/" + id);
+    return this.http.get(this.userApiUrl + "/address/" + id);
   }
 
   scheduleAppoinment(appointmentInfo: AppointmentInfo) {
@@ -55,26 +55,26 @@ export class UserService {
     formdata.append('image', image);
     formdata.append('name', this.CurrentUser.first_name + "-" + this.CurrentUser.last_name + "-" + this.CurrentUser.apportis_user_id);
     formdata.append('userId', this.CurrentUser.apportis_user_id.toString());
-    return this.http.post(this.userApiUrl + "/image" ,formdata);
+    return this.http.post(this.userApiUrl + "/image", formdata);
   }
 
   getProfileImage(id: number) {
     return this.http.get(this.userApiUrl + "/image/" + id);
   }
 
-  setAuthToken(token: string){
+  setAuthToken(token: string) {
     localStorage.setItem("AuthToken", token);
   }
 
-  getAuthToken(){
+  getAuthToken() {
     return localStorage.getItem("AuthToken");
   }
 
-  setUserName(username: string){
+  setUserName(username: string) {
     localStorage.setItem("username", username);
   }
 
-  setUserId(id: string){
+  setUserId(id: string) {
     localStorage.setItem("user_id", id);
   }
 

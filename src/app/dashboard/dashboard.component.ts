@@ -15,23 +15,21 @@ export class DashboardComponent implements OnInit {
   constructor(private userService: UserService, private router: Router) { }
 
   ngOnInit() {
-    debugger;
-    if (this.userService.CurrentUser == null) {
-      this.userService.getUserInfo(localStorage.getItem("user_id")).subscribe(
-        (data: any) =>
-        {
-          this.userService.CurrentUser = data;
-          this.getUserRole();
-        },
-      )
-    }
-    else {
-      this.getUserRole();
-    }
+    // if (this.userService.CurrentUser == null) {
+    //   this.userService.getUserInfo().subscribe(
+    //     (data: any) =>
+    //     {
+    //       this.userService.CurrentUser = data;
+    //       this.getUserRole();
+    //     },
+    //   )
+    // }
+    // else {
+    //   this.getUserRole();
+    // }
   }
 
   getUserRole() {
-    debugger;
     if (this.userService.CurrentUser.roles.length == 1) {
       switch (this.userService.CurrentUser.roles[0]) {
         case ("patient"): {

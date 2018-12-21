@@ -18,17 +18,17 @@ export class ProfileImgComponent implements OnInit {
   }
 
   ngOnInit() {
-    if (this.userService.CurrentUser == null) {
-      this.userService.getUserInfo(localStorage.getItem("user_id")).subscribe(
-        (data: any) => {
-          this.userService.CurrentUser = data;
-          this.getUserImage();
-        },
-      )
-    }
-    else {
-      this.getUserImage()
-    }
+    // if (this.userService.CurrentUser == null) {
+    //   this.userService.getUserInfo().subscribe(
+    //     (data: any) => {
+    //       this.userService.CurrentUser = data;
+    //       this.getUserImage();
+    //     },
+    //   )
+    // }
+    // else {
+    //   this.getUserImage()
+    // }
   }
 
   onFileSelected(event) {

@@ -56,23 +56,23 @@ export class ApportisCalendarViewComponent implements OnInit {
   }
 
   ngOnInit() {
-    if (this.userService.CurrentUser == null) {
-      this.userService.getUserInfo(localStorage.getItem("user_id")).subscribe(
-        (data: any) =>
-        {
-          this.userInfo = data;
-          this.getUserAppointment();
-        },
-      )
-    }
-    else {
-      this.userInfo = this.userService.CurrentUser;
-      this.getUserAppointment();
-    }
-    this.appointmentForm = this.fb.group({
-      'title': new FormControl(this.appointmentInfo.appointment_title, Validators.required),
-      'date': new FormControl(this.clickedDate, Validators.required),
-    }); 
+    // if (this.userService.CurrentUser == null) {
+    //   this.userService.getUserInfo().subscribe(
+    //     (data: any) =>
+    //     {
+    //       this.userInfo = data;
+    //       this.getUserAppointment();
+    //     },
+    //   )
+    // }
+    // else {
+    //   this.userInfo = this.userService.CurrentUser;
+    //   this.getUserAppointment();
+    // }
+    // this.appointmentForm = this.fb.group({
+    //   'title': new FormControl(this.appointmentInfo.appointment_title, Validators.required),
+    //   'date': new FormControl(this.clickedDate, Validators.required),
+    // }); 
   }
 
   onCreate() {

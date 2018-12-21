@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormGroup, FormBuilder,Validators,FormControl,  } from '@angular/forms';
+import { FormGroup, FormBuilder, Validators, FormControl, } from '@angular/forms';
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { AddressInfo } from 'src/app/user/AddressInfo';
@@ -19,28 +19,25 @@ export class ProfileComponent implements OnInit {
   edit: boolean;
 
   constructor(private userService: UserService, private fb: FormBuilder, private router: Router) {
-   }
+  }
 
   ngOnInit() {
     debugger;
     if (this.userService.CurrentUser == null) {
-      this.userService.getUserInfo(localStorage.getItem("user_id")).subscribe(
-        (userInfo: any) =>
-        {
-          this.userService.CurrentUser = userInfo;
-          this.userService.getAddressInfo(this.userService.CurrentUser.address_id).subscribe(
-            (addressInfo: any) =>
-            {
-              this.userService.CurrentUserAddress = addressInfo;
-              this.initForm();
-            },
-          )
-        },
-      )
+      // this.userService.getUserInfo().subscribe(
+      //   (userInfo: any) => {
+      //     this.userService.CurrentUser = userInfo;
+      //     this.userService.getAddressInfo(this.userService.CurrentUser.address_id).subscribe(
+      //       (addressInfo: any) => {
+      //         this.userService.CurrentUserAddress = addressInfo;
+      //         this.initForm();
+      //       },
+      //     )
+      //   },
+      // )
     } else {
       this.userService.getAddressInfo(this.userService.CurrentUser.address_id).subscribe(
-        (addressInfo: any) =>
-        {
+        (addressInfo: any) => {
           this.userService.CurrentUserAddress = addressInfo;
           this.initForm();
         },
@@ -70,7 +67,7 @@ export class ProfileComponent implements OnInit {
 
     this.userService.updateUser(this.userInfo, this.addressInfo).subscribe((data: HttpResponse<any>) => {
       this.onUpdateSuccess(data["user"]);
-     window.alert("Your information has been saved!")
+      window.alert("Your information has been saved!")
     }, ((err: HttpErrorResponse) => {
     })
     )
@@ -84,16 +81,16 @@ export class ProfileComponent implements OnInit {
 
   initForm() {
     this.userform = this.fb.group({
-      'firstname' : new FormControl(this.userService.CurrentUser.first_name, Validators.required),
-      'lastname' : new FormControl(this.userService.CurrentUser.last_name, Validators.required),
-      'nickname' : new FormControl(this.userService.CurrentUser.user_nickname),
-      'email' : new FormControl(this.userService.CurrentUser.email, [Validators.required, Validators.email]), 
-      'phone' : new FormControl(this.userService.CurrentUser.phone),   
-      'address1' : new FormControl(this.userService.CurrentUserAddress.address1),
-      'address2' : new FormControl(this.userService.CurrentUserAddress.address2),
-      'city' : new FormControl(this.userService.CurrentUserAddress.city),
-      'state' : new FormControl(this.userService.CurrentUserAddress.state),
-      'zip' : new FormControl(this.userService.CurrentUserAddress.zip_code),
+      'firstname': new FormControl(this.userService.CurrentUser.first_name, Validators.required),
+      'lastname': new FormControl(this.userService.CurrentUser.last_name, Validators.required),
+      'nickname': new FormControl(this.userService.CurrentUser.user_nickname),
+      'email': new FormControl(this.userService.CurrentUser.email, [Validators.required, Validators.email]),
+      'phone': new FormControl(this.userService.CurrentUser.phone),
+      'address1': new FormControl(this.userService.CurrentUserAddress.address1),
+      'address2': new FormControl(this.userService.CurrentUserAddress.address2),
+      'city': new FormControl(this.userService.CurrentUserAddress.city),
+      'state': new FormControl(this.userService.CurrentUserAddress.state),
+      'zip': new FormControl(this.userService.CurrentUserAddress.zip_code),
     });
   }
 
