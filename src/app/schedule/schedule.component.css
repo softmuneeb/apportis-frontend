@@ -1,0 +1,60 @@
+.app-schedules{
+    display: inline-block;
+    width:20%;
+    vertical-align: top;
+    box-shadow: 0 3px 25px 0 rgba(16,12,51,.11);
+    height: 99%;
+}
+.app-schduler{
+    display: inline-block;
+    width: 75%;
+    margin-left: 20px;
+    box-shadow: 0 3px 25px 0 rgba(16,12,51,.11);
+    height: 99%;
+}
+.schedule-heading{
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #56b0b6;
+    color: white;
+    font-weight: bold;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+.schedule-heading span{
+    padding-left: 10px;
+}
+
+.tbl-schedule {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 13px;
+    border:1px solid #ddd;
+    border-right: none;
+  }
+  
+.tbl-schedule th {
+    padding: 8px;
+}
+  
+.tbl-schedule td {
+    border-bottom: 1px dashed #ddd;
+    padding: 8px;
+}
+  
+.tbl-schedule tr:nth-child(even){
+   background-color: #f2f2f2;
+}
+
+.tbl-schedule tr:hover {
+    background-color: #ddd;
+}
+  
+.tbl-schedule th {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color: #56b0b6;
+    color: white;
+}

@@ -1,10 +1,36 @@
+<div style="margin-left:10px;">
 
-<div class="container">
-
-  <div class="mb-4 offset-4">
+  <!-- <div class="mb-4 offset-4">
       <h1>Here is your schedule:</h1>
   </div>
-  <app-calendar-view></app-calendar-view>
-
+  <app-calendar-view></app-calendar-view> -->
+  <mat-tab-group>
+    <mat-tab label="Schedule">
+      <div style="margin-top:10px;"></div>
+      <div class="app-schedules">
+        <table class="tbl-schedule">
+          <tr>
+            <th>Start date</th>
+            <th>End date</th>
+            <th></th>
+          </tr>
+          <tr *ngFor="let schedule of schedules">
+            <td>{{schedule.startDt}}</td>
+            <td>{{schedule.endDt}}</td>
+            <td>
+              <a style="cursor:pointer;" (click)="deleteSchedule(schedule)">
+                <i class="fa fa-times" style="color:#903737" aria-hidden="true"></i>
+              </a>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div class="app-schduler">
+        <app-calendar-view></app-calendar-view>
+      </div>
+    </mat-tab>
+    <mat-tab label="Special Days">
+     Special days...
+    </mat-tab>
+  </mat-tab-group>
 </div>
-

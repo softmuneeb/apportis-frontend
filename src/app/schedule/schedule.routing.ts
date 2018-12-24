@@ -5,7 +5,7 @@ import { AuthGuard } from '../common';
 
 const routes: Routes = [
     {
-        path: 'schedule',
+        path: '',
         component: ScheduleComponent
     }
 ]
