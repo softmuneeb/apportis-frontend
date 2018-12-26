@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy, ViewChild, TemplateRef, AfterViewInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, ViewChild, TemplateRef, AfterViewInit, Output, EventEmitter } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { CalendarEvent, CalendarEventAction, CalendarEventTimesChangedEvent, CalendarView } from 'angular-calendar';
 import { Colors } from 'src/utils/Colors';
@@ -9,6 +9,9 @@ import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { AppointmentInfo } from 'src/app/schedule/AppointmentInfo';
 import { UserService } from 'src/app/user/user.service';
+import { MatDialog } from '@angular/material';
+import { SchedulePopupComponent } from './schedule-popup';
+import { setHours, setMinutes, setDate } from 'date-fns';
 
 declare var jQuery;
 
@@ -22,18 +25,21 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   public startDt;
   public endDt;
-
-  viewDate: Date = new Date();
-  refresh: Subject<any> = new Subject();
-  events: CalendarEvent[] = [];
-
+  public isHourly: boolean = false;
+  public refresh: Subject<any> = new Subject();
+  public viewDate: Date = new Date('2018-12-24');
+  private color: any = 'blue'
+  public events: CalendarEvent[];
   private schedule: any = {};
 
-  constructor(private userService: UserService, private fb: FormBuilder, private datePipe: DatePipe) {
+  @Output('hourlyChanged') hourlyChanged = new EventEmitter();
+
+  constructor(private userService: UserService
+    , public dialog: MatDialog) {
   }
 
   ngOnInit() {
-
+    this.events = [];
   }
 
   ngAfterViewInit(): void {
@@ -50,75 +56,58 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     alert(this.endDt);
   }
 
-  onDayClick(e) {
-
+  public makeHourly() {
+    this.hourlyChanged.emit(this.isHourly);
   }
 
-  // onCreate() {
-  //   this.appointmentInfo.appointment_title = this.appointmentForm.value.title;
-  //   this.appointmentInfo.appointment_start_date = this.clickedDate;
-  //   this.appointmentInfo.appointment_end_date = this.clickedDate;
-  //   this.appointmentInfo.appointment_start_time = this.clickedDate;
-  //   this.appointmentInfo.appointment_end_time = this.clickedDate;
-  //   this.appointmentInfo.clinician_id = 1;
-  //   this.appointmentInfo.patient_id = this.userInfo.apportis_user_id;
+  onDayClick(e) {
+    const dialogRef = this.dialog.open(SchedulePopupComponent, {
+      height: '300px',
+      width: '600px',
+      disableClose: true,
+      data: { 'date': e.date }
+    });
 
-  //   this.userService.scheduleAppoinment(this.appointmentInfo).subscribe((data: HttpResponse<any>) => {
-  //     this.events.push(
-  //       {
-  //         title: this.appointmentInfo.appointment_title,
-  //         start: this.appointmentInfo.appointment_start_time,
-  //         end: this.appointmentInfo.appointment_end_time,
-  //         color: Colors.red,
-  //       }
-  //     );
-  //     window.alert("Appointment is created! Cheers!");
-  //     this.refresh.next();
-  //     this.onToggle();
-  //   }
-  //   )
+    dialogRef.afterClosed().subscribe(data => {
+      if (data) {
+        for (let i = 0; i < data.weekdays.length; i++) {
+          this.events.push({
+            title: '',
+            start: this.getDate(data.weekdays[i], data.fromTime),
+            end: this.getDate(data.weekdays[i], data.toTime),
+            color: this.color,
+            actions: [
+              {
+                label: '<i class="fa fa-fw fa-pencil"></i>',
+                onClick: ({ event }: { event: CalendarEvent }): void => {
+                  this.dialog.open(SchedulePopupComponent, {
+                    height: '300px',
+                    width: '600px',
+                    disableClose: true,
+                    data: { 'date': e.date, 'event': event }
+                  });
 
-  // }
+                }
+              },
+              {
+                label: '<i class="fa fa-fw fa-times"></i>',
+                onClick: ({ event }: { event: CalendarEvent }): void => {
+                  this.events = this.events.filter(iEvent => iEvent !== event);
+                  console.log('Event deleted', event);
+                }
+              }
+            ]
+          });
+        }
+      }
+      this.refresh.next();
+    })
+  }
 
-  // onUpdateSuccess(arg0: any): any {
-  //   throw new Error("Method not implemented.");
-  // }
-
-  // getUserAppointment() {
-  //   this.userService.getAppointment(this.userInfo).subscribe((data: HttpResponse<any>) => {
-  //     for (let event in data['appt']) {
-  //       debugger;
-  //       this.events.push(
-  //         {
-  //           title: data['appt'][event]['appointment_title'],
-  //           start: new Date (data['appt'][event]['appointment_start_date']),
-  //           end: new Date(data['appt'][event]['appointment_end_date']),
-  //           color: Colors.red,
-  //         }
-  //       )
-  //     }
-  //     this.refresh.next();
-  //   });
-  // }
-
-  // onDayClick() {
-
-  //   this.events.push({
-  //     title: 'New event',
-  //     start: this.clickedDate,
-  //     end: this.clickedDate,
-  //     color: Colors.red,
-  //   });
-
-  //   this.refresh.next();
-  // }
-
-  // onToggle() {
-  //   this.expanded == false ? this.expanded = true : this.expanded = false;
-  // }
-
-  // refreshPage() {
-  //   this.refresh.next();
-  // }
-
+  private getDate(weekday, time: string): Date {
+    let date = new Date(this.viewDate);
+    date = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + time);
+    date.setDate((date.getDate() - 1) + weekday);
+    return date;
+  }
 }

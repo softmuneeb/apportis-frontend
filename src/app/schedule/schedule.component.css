@@ -3,7 +3,7 @@
     width:20%;
     vertical-align: top;
     box-shadow: 0 3px 25px 0 rgba(16,12,51,.11);
-    height: 99%;
+    /* height: 99%; */
 }
 .app-schduler{
     display: inline-block;

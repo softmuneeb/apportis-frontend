@@ -7,7 +7,7 @@
   <mat-tab-group>
     <mat-tab label="Schedule">
       <div style="margin-top:10px;"></div>
-      <div class="app-schedules">
+      <div class="app-schedules" [ngStyle]="{'height': isHourly ? '98%' : '99%'}">
         <table class="tbl-schedule">
           <tr>
             <th>Start date</th>
@@ -25,8 +25,8 @@
           </tr>
         </table>
       </div>
-      <div class="app-schduler">
-        <app-calendar-view></app-calendar-view>
+      <div class="app-schduler" [ngStyle]="{'height': isHourly ? '98%' : '99%'}">
+        <app-calendar-view (hourlyChanged)="isHourly = $event"></app-calendar-view>
       </div>
     </mat-tab>
     <mat-tab label="Special Days">
