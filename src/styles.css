@@ -99,3 +99,7 @@ a, a:hover {
 .cal-week-view .cal-event-actions{
     float: right;
 }
+
+.cal-day-view .cal-hour-rows{
+    overflow: hidden !important;
+}

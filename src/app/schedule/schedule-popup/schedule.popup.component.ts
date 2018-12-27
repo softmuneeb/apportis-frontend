@@ -17,6 +17,7 @@ export class SchedulePopupComponent implements OnInit {
     public times = [];
     public fromTime;
     public toTime;
+    public hideWeekDays : boolean = false;
 
     constructor(
         @Inject(MAT_DIALOG_DATA) public data: any
@@ -26,6 +27,7 @@ export class SchedulePopupComponent implements OnInit {
         this.setDay(this.data.date.getDay());
         this.loadTimes();
         this.setEndTime();
+        this.hideWeekDays = this.data.hideWeekDays;
     }
 
     private setEndTime() {

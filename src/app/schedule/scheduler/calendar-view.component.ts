@@ -1,17 +1,9 @@
-import { Component, OnInit, ChangeDetectionStrategy, ViewChild, TemplateRef, AfterViewInit, Output, EventEmitter } from '@angular/core';
-import { DatePipe } from '@angular/common';
-import { CalendarEvent, CalendarEventAction, CalendarEventTimesChangedEvent, CalendarView } from 'angular-calendar';
-import { Colors } from 'src/utils/Colors';
+import { Component, OnInit, ChangeDetectionStrategy, AfterViewInit } from '@angular/core';
+import { CalendarEvent } from 'angular-calendar';
 import { Subject } from 'rxjs';
-import { Title } from '@angular/platform-browser';
-import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
-import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
-import { UserInfo } from 'src/app/user/UserInfo';
-import { AppointmentInfo } from 'src/app/schedule/AppointmentInfo';
-import { UserService } from 'src/app/user/user.service';
 import { MatDialog } from '@angular/material';
-import { SchedulePopupComponent } from './schedule-popup';
-import { setHours, setMinutes, setDate } from 'date-fns';
+import { ScheduleService } from '../schedule.service';
+import { SchedulePopupComponent } from '../schedule-popup';
 
 declare var jQuery;
 
@@ -19,12 +11,14 @@ declare var jQuery;
   selector: 'app-calendar-view',
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './calendar-view.component.html',
-  styleUrls: ['./calendar-view.component.css']
+  styleUrls: ['./calendar-view.component.css', '../schedule.component.css']
 })
 export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   public startDt;
   public endDt;
+  public schedules = [];
+  public name: string;
   public isHourly: boolean = false;
   public refresh: Subject<any> = new Subject();
   public viewDate: Date = new Date('2018-12-24');
@@ -32,13 +26,15 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public events: CalendarEvent[];
   private schedule: any = {};
 
-  @Output('hourlyChanged') hourlyChanged = new EventEmitter();
-
-  constructor(private userService: UserService
-    , public dialog: MatDialog) {
+  constructor(public dialog: MatDialog
+    , private scheduleService: ScheduleService) {
   }
 
   ngOnInit() {
+    this.schedules.push({ 'startDt': '12/01/2018', 'endDt': '02/28/2019' });
+    this.schedules.push({ 'startDt': '03/01/2019', 'endDt': '05/31/2019' });
+    this.schedules.push({ 'startDt': '06/01/2019', 'endDt': '08/31/2020' });
+
     this.events = [];
   }
 
@@ -49,15 +45,30 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     });
   }
 
+  public deleteSchedule(schedule) {
+
+  }
+
   public saveSchedule() {
     this.schedule = {};
     this.schedule.startDt = this.startDt;
     this.schedule.endDt = this.endDt;
-    alert(this.endDt);
-  }
-
-  public makeHourly() {
-    this.hourlyChanged.emit(this.isHourly);
+    this.schedule.name = this.name;
+    let schedules = [];
+    let schedule;
+    for (let i = 0; i < this.events.length; i++) {
+      schedule = {};
+      schedule.dayofWeek = this.events[i].start.getDay();
+      schedule.startTime = this.events[i].start.getHours() + ':' + this.events[i].start.getMinutes();
+      schedule.endTime = this.events[i].end.getHours() + ':' + this.events[i].end.getMinutes();
+      schedules.push(schedule);
+    }
+    this.schedule.scheduleHours = schedules;
+    this.scheduleService.saveSchedule(this.schedule).subscribe(() => {
+      this.events = [];
+      this.startDt = null;
+      this.endDt = null;
+    });
   }
 
   onDayClick(e) {

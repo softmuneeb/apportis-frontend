@@ -5,24 +5,27 @@ import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 
-import { ApportisCalendarViewComponent } from './calendar-view';
 import { ScheduleComponent } from './schedule.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { scheduleRouting } from './schedule.routing';
 import { MatFormFieldModule, MatInputModule } from '@angular/material';
 import { MatDialogModule } from '@angular/material/dialog';
-import { SchedulePopupComponent } from './calendar-view/schedule-popup';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { ScheduleService } from './schedule.service';
+import { SpecialDayComponent } from './special-day';
+import { ApportisCalendarViewComponent } from './scheduler';
+import { SchedulePopupComponent } from './schedule-popup';
 
 
 @NgModule({
     declarations: [
         ScheduleComponent,
         ApportisCalendarViewComponent,
-        SchedulePopupComponent
+        SchedulePopupComponent,
+        SpecialDayComponent
     ],
     entryComponents: [SchedulePopupComponent],
     imports: [
@@ -45,6 +48,6 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
         MatSlideToggleModule
     ],
     exports: [],
-    providers: [],
+    providers: [ScheduleService],
 })
 export class ScheduleModule { }

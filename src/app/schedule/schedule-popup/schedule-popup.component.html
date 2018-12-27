@@ -1,6 +1,6 @@
 <h1 mat-dialog-title>Add schedule</h1>
 <div style="border-bottom: 1px solid #ddd"></div>
-<div style="margin-top:10px;">
+<div style="margin-top:10px;" *ngIf="!hideWeekDays">
     <mat-checkbox [(ngModel)]="sun" style="font-size:13px;">Sun</mat-checkbox>
     <mat-checkbox [(ngModel)]="mon" class="week-chk">Mon</mat-checkbox>
     <mat-checkbox [(ngModel)]="tue" class="week-chk">Tue</mat-checkbox>

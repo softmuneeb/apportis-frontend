@@ -3,14 +3,12 @@
     width:20%;
     vertical-align: top;
     box-shadow: 0 3px 25px 0 rgba(16,12,51,.11);
-    /* height: 99%; */
 }
 .app-schduler{
     display: inline-block;
     width: 75%;
     margin-left: 20px;
     box-shadow: 0 3px 25px 0 rgba(16,12,51,.11);
-    height: 99%;
 }
 .schedule-heading{
     padding-top: 12px;
@@ -52,8 +50,8 @@
 }
   
 .tbl-schedule th {
-    padding-top: 12px;
-    padding-bottom: 12px;
+    padding-top: 8px;
+    padding-bottom: 8px;
     text-align: left;
     background-color: #56b0b6;
     color: white;
