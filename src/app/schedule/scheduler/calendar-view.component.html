@@ -2,13 +2,13 @@
 <div class="app-schedules" [ngStyle]="{'height': isHourly ? '98%' : '99%'}">
   <table class="tbl-schedule">
     <tr>
-      <th>Start date</th>
-      <th>End date</th>
+      <th>Name</th>
+      <th>Date</th>
       <th></th>
     </tr>
-    <tr *ngFor="let schedule of schedules">
+    <tr (click)="editSchedule(schedule)" *ngFor="let schedule of schedules">
+      <td>{{schedule.name}}</td>
       <td>{{schedule.startDt}}</td>
-      <td>{{schedule.endDt}}</td>
       <td>
         <a style="cursor:pointer;" (click)="deleteSchedule(schedule)">
           <i class="fa fa-times" style="color:#903737" aria-hidden="true"></i>
@@ -58,84 +58,3 @@
   </div>
 </div>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- <div class="offset-3 col-md-6 mt-4 ">
-    <button (click)="onToggle()" type="submit" class="btn btn-apportis-primary btn-block btn-lg mb-3">Create a new Appointment</button>
-</div>
-
-<div *ngIf="expanded" >
-    <app-appointment></app-appointment>
-</div> -->
-
-
-<!-- <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()">
-    <div class="form-group">
-      <label for="email">Email address</label>
-      <input formControlName="email" name="email" type="email" class="form-control form-control-lg" id="email" aria-describedby="emailHelp">
-    </div>
-    <div class="form-group">
-      <label for="password">Password </label>
-      <input formControlName="password" name="password" type="password" class="form-control form-control-lg" id="password">
-    </div>
-  
-    <div class="mb-3">
-      <a routerLink="">Forget password?</a>
-    </div>
-    <button type="submit" class="btn btn-apportis-primary btn-block btn-lg mb-3">Log in</button>
-  
-    <div class="text-center">
-      <a routerLink="/signup">Don't have an account?</a>
-    </div>
-  </form>
-   -->
-<!-- <div class="modal fade" id="scheduleAppointment" tabindex="-1" role="dialog" aria-labelledby="ModalLabel" aria-hidden="true">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="ModalLabel">Appointment Information</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body">
-
-        <label>Appointment date: </label>
-        <input [(ngModel)]="clickedDate" type="text" name="username" class="form-control form-control-lg" id="email"
-          aria-describedby="emailHelp">
-
-        <label>Appointment time: </label>
-        <ngb-timepicker [(ngModel)]="time" [meridian]="meridian"></ngb-timepicker>
-      </div>
-
-      <div class="modal-footer">
-        <button type="button" class="btn btn-apportis-secondary btn-block btn-md" data-dismiss="modal">
-          Close
-        </button>
-        <button (click)="initCall()" type="button" class="btn btn-apportis-primary btn-block btn-md mb-2">
-          Call
-        </button>
-      </div>
-    </div>
-  </div>
-</div> -->

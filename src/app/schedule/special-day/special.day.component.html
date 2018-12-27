@@ -34,7 +34,7 @@
 
             <div style="display:inline-block;float:right;">
                 <div style="display:inline-block;margin-right: 20px;">
-                    <mat-slide-toggle (change)="refresh.next()" [(ngModel)]="isHourly" style="margin-left:20px;" [checked]="false">
+                    <mat-slide-toggle (change)="hourlyChange()" [(ngModel)]="isHourly" style="margin-left:20px;" [checked]="false">
                         Hourly
                     </mat-slide-toggle>
                 </div>

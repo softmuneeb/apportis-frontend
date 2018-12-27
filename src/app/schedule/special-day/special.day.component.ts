@@ -78,6 +78,11 @@ export class SpecialDayComponent implements OnInit {
         });
     }
 
+    public hourlyChange(){
+        setTimeout(() => {
+            this.refresh.next();   
+        });
+    }
     private getDate(time: string): Date {
         let date = new Date(this.viewDate);
         date = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + time);

@@ -2,14 +2,13 @@ import { Component, OnInit, ChangeDetectionStrategy, AfterViewInit } from '@angu
 import { CalendarEvent } from 'angular-calendar';
 import { Subject } from 'rxjs';
 import { MatDialog } from '@angular/material';
-import { ScheduleService } from '../schedule.service';
+import { ScheduleService } from "../ScheduleService";
 import { SchedulePopupComponent } from '../schedule-popup';
 
 declare var jQuery;
 
 @Component({
   selector: 'app-calendar-view',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './calendar-view.component.html',
   styleUrls: ['./calendar-view.component.css', '../schedule.component.css']
 })
@@ -17,7 +16,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   public startDt;
   public endDt;
-  public schedules = [];
+  public schedules: any = [];
   public name: string;
   public isHourly: boolean = false;
   public refresh: Subject<any> = new Subject();
@@ -27,15 +26,18 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   private schedule: any = {};
 
   constructor(public dialog: MatDialog
-    , private scheduleService: ScheduleService) {
-  }
+    , private scheduleService: ScheduleService
+  ) { }
 
   ngOnInit() {
-    this.schedules.push({ 'startDt': '12/01/2018', 'endDt': '02/28/2019' });
-    this.schedules.push({ 'startDt': '03/01/2019', 'endDt': '05/31/2019' });
-    this.schedules.push({ 'startDt': '06/01/2019', 'endDt': '08/31/2020' });
-
+    this.loadSchedules();
     this.events = [];
+  }
+
+  private loadSchedules() {
+    this.scheduleService.getSchedules().subscribe((scheduleData: any[]) => {
+      this.schedules = scheduleData;
+    });
   }
 
   ngAfterViewInit(): void {
@@ -68,6 +70,26 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.events = [];
       this.startDt = null;
       this.endDt = null;
+      this.name = null;
+      this.loadSchedules();
+    });
+  }
+
+  public editSchedule(schedule) {
+    this.scheduleService.getSchedule(schedule.scheduleId).subscribe((info: any) => {
+      console.log(info);
+      this.startDt = new Date(info.startDt);
+      this.endDt = new Date(info.endDt);
+      this.name = info.name;
+      this.events = [];
+      for (let i = 0; i < info.scheduleHours.length; i++) {
+        this.events.push({
+          title: '',
+          start: this.getDate(info.scheduleHours[i].dayofWeek,info.scheduleHours[i].startTime),
+          end: this.getDate(info.scheduleHours[i].dayofWeek,info.scheduleHours[i].endTime)
+        });
+      }
+      this.refresh.next();
     });
   }
 

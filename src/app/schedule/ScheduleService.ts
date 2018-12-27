@@ -14,4 +14,12 @@ export class ScheduleService {
     public saveSchedule(objSchedule) {
         return this.http.post(this.baseUrl + '/schedule', objSchedule);
     }
+
+    public getSchedules(){
+        return this.http.get(this.baseUrl + '/schedule/list');
+    }
+
+    public getSchedule(scheduleId){
+        return this.http.get(this.baseUrl + '/schedule?scheduleId=' + encodeURIComponent(scheduleId));
+    }
 }
