@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, NgZone } from '@angular/core';
 import { UserService } from 'src/app/user/user.service';
 import { HttpResponse, HttpErrorResponse, HttpHeaders, HttpClient } from '@angular/common/http';
 import { UserInfo } from 'src/app/user/UserInfo';
@@ -12,9 +12,10 @@ import { Router } from '@angular/router';
 export class ProfileImgComponent implements OnInit {
 
   selectedFile: File = null;
-  imageUrl: string;
+  imageUrl: string = "https://via.placeholder.com/150";
+  isImageSet: boolean = false;
 
-  constructor(private userService: UserService, private router: Router) {
+  constructor(private userService: UserService, private router: Router, private zone: NgZone) {
   }
 
   ngOnInit() {
@@ -29,6 +30,8 @@ export class ProfileImgComponent implements OnInit {
     // else {
     //   this.getUserImage()
     // }
+    this.getUserImage();
+
   }
 
   onFileSelected(event) {
@@ -52,9 +55,11 @@ export class ProfileImgComponent implements OnInit {
   }
 
   getUserImage() {
+    debugger;
     this.userService.getProfileImage(this.userService.CurrentUser.apportis_user_id).subscribe((data: any) => {
       if (data["imageUrl"] != null) {
         this.imageUrl = data["imageUrl"];
+        this.isImageSet = true;
       } else {
         this.imageUrl = "https://via.placeholder.com/150";
       }

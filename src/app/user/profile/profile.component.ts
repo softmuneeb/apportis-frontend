@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, NgZone } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, FormControl, } from '@angular/forms';
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
@@ -18,7 +18,7 @@ export class ProfileComponent implements OnInit {
   addressInfo: AddressInfo = new AddressInfo();
   edit: boolean;
 
-  constructor(private userService: UserService, private fb: FormBuilder, private router: Router) {
+  constructor(private userService: UserService, private fb: FormBuilder, private router: Router, private zone: NgZone) {
   }
 
   ngOnInit() {
@@ -56,6 +56,7 @@ export class ProfileComponent implements OnInit {
     this.userInfo.first_name = this.userform.value.firstname;
     this.userInfo.last_name = this.userform.value.lastname;
     this.userInfo.user_nickname = this.userform.value.nickname;
+    this.userInfo.tel_username = this.userform.value.telemedicinename;
     this.userInfo.email = this.userform.value.email;
     this.userInfo.phone = this.userform.value.phone;
     this.addressInfo.address_id = this.userService.CurrentUser.address_id;
@@ -84,6 +85,7 @@ export class ProfileComponent implements OnInit {
       'firstname': new FormControl(this.userService.CurrentUser.first_name, Validators.required),
       'lastname': new FormControl(this.userService.CurrentUser.last_name, Validators.required),
       'nickname': new FormControl(this.userService.CurrentUser.user_nickname),
+      'telemedicinename': new FormControl(this.userService.CurrentUser.tel_username),
       'email': new FormControl(this.userService.CurrentUser.email, [Validators.required, Validators.email]),
       'phone': new FormControl(this.userService.CurrentUser.phone),
       'address1': new FormControl(this.userService.CurrentUserAddress.address1),
