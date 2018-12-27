@@ -1,10 +1,10 @@
-
-<div class="container">
-
-  <div class="mb-4 offset-4">
-      <h1>Here is your schedule:</h1>
-  </div>
-  <app-calendar-view></app-calendar-view>
-
+<div style="margin-left:10px;">
+  <mat-tab-group>
+    <mat-tab label="Schedule">
+      <app-calendar-view></app-calendar-view>
+    </mat-tab>
+    <mat-tab label="Special Days">
+      <app-special-day></app-special-day>
+    </mat-tab>
+  </mat-tab-group>
 </div>
-

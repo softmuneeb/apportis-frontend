@@ -92,8 +92,8 @@ export class BaseService {
     private getOptions(isNoLoadingPanel: boolean): any {
         this.showLoadingPanel(isNoLoadingPanel);
         let options: any = {};
-        const token = localStorage.getItem('token');
-        const headers = new HttpHeaders({ 'Content-Type': ['application/json'], 'session-id': [token] });
+        const token = localStorage.getItem('AuthToken');
+        const headers = new HttpHeaders({ 'Content-Type': ['application/json'], 'Authorization': `Bearer ${token}` });
         options.headers = headers;
         return options;
     }

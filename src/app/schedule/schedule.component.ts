@@ -6,11 +6,9 @@ import { UserService } from '../user/user.service';
   templateUrl: './schedule.component.html',
   styleUrls: ['./schedule.component.css']
 })
-export class ScheduleComponent implements OnInit {
+export class ScheduleComponent  {
 
   constructor(private userService: UserService) { }
 
-  ngOnInit() {
-  }
-
+  
 }

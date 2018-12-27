@@ -2,19 +2,32 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 
-import { CalendarHeaderComponent, ApportisCalendarViewComponent } from './calendar-view';
 import { ScheduleComponent } from './schedule.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { scheduleRouting } from './schedule.routing';
+import { MatFormFieldModule, MatInputModule } from '@angular/material';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatButtonModule } from '@angular/material/button';
+import { MatSelectModule } from '@angular/material/select';
+import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { ScheduleService } from "./ScheduleService";
+import { SpecialDayComponent } from './special-day';
+import { ApportisCalendarViewComponent } from './scheduler';
+import { SchedulePopupComponent } from './schedule-popup';
 
 
 @NgModule({
     declarations: [
-        CalendarHeaderComponent,
         ScheduleComponent,
-        ApportisCalendarViewComponent
+        ApportisCalendarViewComponent,
+        SchedulePopupComponent,
+        SpecialDayComponent
     ],
+    entryComponents: [SchedulePopupComponent],
     imports: [
         CommonModule,
         CalendarModule.forRoot({
@@ -23,9 +36,18 @@ import { scheduleRouting } from './schedule.routing';
         }),
         FormsModule,
         ReactiveFormsModule,
-        scheduleRouting
+        scheduleRouting,
+        MatTabsModule,
+        MatDatepickerModule,
+        MatInputModule,
+        MatFormFieldModule,
+        MatDialogModule,
+        MatCheckboxModule,
+        MatButtonModule,
+        MatSelectModule,
+        MatSlideToggleModule
     ],
     exports: [],
-    providers: [],
+    providers: [ScheduleService],
 })
 export class ScheduleModule { }

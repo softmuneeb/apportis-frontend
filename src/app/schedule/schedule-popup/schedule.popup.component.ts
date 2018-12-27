@@ -1,0 +1,120 @@
+import { Component, OnInit, Inject } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
+
+@Component({
+    selector: 'app-schedule-popup',
+    templateUrl: './schedule-popup.component.html',
+    styleUrls: ['./schedule-popup.component.css']
+})
+export class SchedulePopupComponent implements OnInit {
+    public sun: boolean = false;
+    public mon: boolean = false;
+    public tue: boolean = false;
+    public wed: boolean = false;
+    public thu: boolean = false;
+    public fri: boolean = false;
+    public sat: boolean = false;
+    public times = [];
+    public fromTime;
+    public toTime;
+    public hideWeekDays : boolean = false;
+
+    constructor(
+        @Inject(MAT_DIALOG_DATA) public data: any
+        , public dialogRef: MatDialogRef<SchedulePopupComponent>) { }
+
+    ngOnInit(): void {
+        this.setDay(this.data.date.getDay());
+        this.loadTimes();
+        this.setEndTime();
+        this.hideWeekDays = this.data.hideWeekDays;
+    }
+
+    private setEndTime() {
+        if (this.data.event) {
+            this.toTime = this.formatAMPM(this.data.event.end);
+            this.fromTime = this.formatAMPM( this.data.event.start);
+        }
+    }
+
+    private formatAMPM(date) {
+        var hours = date.getHours();
+        var minutes = date.getMinutes();
+        var ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12;
+        hours = hours ? hours : 12; 
+        minutes = minutes < 10 ? '0' + minutes : minutes;
+        var strTime = ("0" + hours).slice(-2) + ':' + minutes + ' ' + ampm;
+        return strTime;
+    }
+
+    private loadTimes() {
+        for (let i = 0; i < 12; i++) {
+            this.times.push({ 'name': ("0" + i).slice(-2) + ':00 AM', 'value': ("0" + i).slice(-2) + ':00 AM' });
+            this.times.push({ 'name': ("0" + i).slice(-2) + ':30 AM', 'value': ("0" + i).slice(-2) + ':30 AM' });
+        }
+        this.times.push({ 'name': ("12:00 PM"), 'value': "12:00 PM" });
+        this.times.push({ 'name': ("12:30 PM"), 'value': "12:00 PM" });
+        for (let i = 1; i < 12; i++) {
+            this.times.push({ 'name': ("0" + i).slice(-2) + ':00 PM', 'value': ("0" + i).slice(-2) + ':00 PM' });
+            this.times.push({ 'name': ("0" + i).slice(-2) + ':30 PM', 'value': ("0" + i).slice(-2) + ':30 PM' });
+        }
+
+        this.fromTime = this.formatAMPM(this.data.date);
+
+    }
+
+    public addSchedule() {
+        let data: any = {};
+        data.weekdays = [];
+        if (this.sun)
+            data.weekdays.push(0);
+        if (this.mon)
+            data.weekdays.push(1);
+        if (this.tue)
+            data.weekdays.push(2);
+        if (this.wed)
+            data.weekdays.push(3);
+        if (this.thu)
+            data.weekdays.push(4);
+        if (this.fri)
+            data.weekdays.push(5);
+        if (this.sat)
+            data.weekdays.push(6);
+
+        data.fromTime = this.fromTime;
+        data.toTime = this.toTime;
+        this.dialogRef.close(data);
+
+    }
+
+    public closeSchedule() {
+        this.dialogRef.close();
+    }
+
+    public setDay(day: number) {
+        switch (day) {
+            case 0:
+                this.sun = true;
+                break;
+            case 1:
+                this.mon = true;
+                break;
+            case 2:
+                this.tue = true;
+                break;
+            case 3:
+                this.wed = true;
+                break;
+            case 4:
+                this.thu = true;
+                break;
+            case 5:
+                this.fri = true;
+                break;
+            case 6:
+                this.sat = true;
+                break;
+        }
+    }
+}
