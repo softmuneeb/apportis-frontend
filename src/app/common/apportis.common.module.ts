@@ -2,18 +2,25 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GetHelpComponent } from './get-help';
 import { FormsModule } from '@angular/forms';
+import { MsgBoxComponent, MsgBoxPopupComponent } from './msg-box';
+import { MatDialogModule } from '@angular/material/dialog';
 
 @NgModule({
     declarations: [
-        GetHelpComponent
+        GetHelpComponent,
+        MsgBoxComponent,
+        MsgBoxPopupComponent
     ],
     imports: [
-         CommonModule,
-         FormsModule
-         ],
+        CommonModule,
+        FormsModule,
+        MatDialogModule
+    ],
+    entryComponents: [MsgBoxPopupComponent],
     exports: [
-        GetHelpComponent
+        GetHelpComponent,
+        MsgBoxComponent
     ],
     providers: [],
 })
-export class ApportisCommonModule {}
+export class ApportisCommonModule { }

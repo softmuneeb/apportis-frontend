@@ -15,8 +15,8 @@ export class SchedulePopupComponent implements OnInit {
     public fri: boolean = false;
     public sat: boolean = false;
     public times = [];
-    public fromTime;
-    public toTime;
+    public startTime;
+    public endTime;
     public hideWeekDays : boolean = false;
 
     constructor(
@@ -32,8 +32,8 @@ export class SchedulePopupComponent implements OnInit {
 
     private setEndTime() {
         if (this.data.event) {
-            this.toTime = this.formatAMPM(this.data.event.end);
-            this.fromTime = this.formatAMPM( this.data.event.start);
+            this.endTime = this.formatAMPM(this.data.event.end);
+            this.startTime = this.formatAMPM( this.data.event.start);
         }
     }
 
@@ -60,7 +60,7 @@ export class SchedulePopupComponent implements OnInit {
             this.times.push({ 'name': ("0" + i).slice(-2) + ':30 PM', 'value': ("0" + i).slice(-2) + ':30 PM' });
         }
 
-        this.fromTime = this.formatAMPM(this.data.date);
+        this.startTime = this.formatAMPM(this.data.date);
 
     }
 
@@ -82,8 +82,8 @@ export class SchedulePopupComponent implements OnInit {
         if (this.sat)
             data.weekdays.push(6);
 
-        data.fromTime = this.fromTime;
-        data.toTime = this.toTime;
+        data.startTime = this.startTime;
+        data.endTime = this.endTime;
         this.dialogRef.close(data);
 
     }

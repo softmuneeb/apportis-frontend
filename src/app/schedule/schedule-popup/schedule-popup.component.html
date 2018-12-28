@@ -13,7 +13,7 @@
 <div class="form-group" style="font-size:13px;margin-top:20px;">
     <div style="width:25%;display:inline-block;">
         <label>From:</label>
-        <mat-select [(ngModel)]="fromTime" placeholder="Time">
+        <mat-select [(ngModel)]="startTime" placeholder="Time">
             <mat-option *ngFor="let time of times" [value]="time.value">
                 {{time.name}}
             </mat-option>
@@ -22,7 +22,7 @@
     <div style="width:25%;display:inline-block;"></div>
     <div style="width:25%;display:inline-block;">
         <label>To:</label>
-        <mat-select [(ngModel)]="toTime" placeholder="Time">
+        <mat-select [(ngModel)]="endTime" placeholder="Time">
             <mat-option *ngFor="let time of times" [value]="time.value">
                 {{time.name}}
             </mat-option>

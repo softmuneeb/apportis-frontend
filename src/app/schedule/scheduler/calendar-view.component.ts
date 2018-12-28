@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy, AfterViewInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, AfterViewInit, ViewChild } from '@angular/core';
 import { CalendarEvent } from 'angular-calendar';
 import { Subject } from 'rxjs';
 import { MatDialog } from '@angular/material';
@@ -24,6 +24,9 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   private color: any = 'blue'
   public events: CalendarEvent[];
   private schedule: any = {};
+  private scheduleId;
+
+  @ViewChild('ctlMsgBox') ctlMsgBox;
 
   constructor(public dialog: MatDialog
     , private scheduleService: ScheduleService
@@ -49,9 +52,22 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   public deleteSchedule(schedule, e) {
     e.stopPropagation();
-    this.scheduleService.deleteSchedule(schedule.scheduleId).subscribe(() => {
-      this.loadSchedules();
-    });
+
+    this.ctlMsgBox.confirm('Are you sure you want to delete this schedule( ' + schedule.name + ' )?', 'Delete Schedule',
+      () => {
+        this.scheduleService.deleteSchedule(schedule.scheduleId).subscribe(() => {
+          this.loadSchedules();
+          this.clearSchedule();
+        });
+      });
+  }
+
+  private clearSchedule() {
+    this.events = [];
+    this.startDt = null;
+    this.endDt = null;
+    this.name = null;
+    this.scheduleId = null;
   }
 
   public saveSchedule() {
@@ -63,6 +79,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     let schedule;
     for (let i = 0; i < this.events.length; i++) {
       schedule = {};
+      schedule.scheduleId = this.scheduleId;
       schedule.dayofWeek = this.events[i].start.getDay();
       schedule.startTime = this.events[i].start.getHours() + ':' + this.events[i].start.getMinutes();
       schedule.endTime = this.events[i].end.getHours() + ':' + this.events[i].end.getMinutes();
@@ -70,15 +87,13 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     }
     this.schedule.scheduleHours = schedules;
     this.scheduleService.saveSchedule(this.schedule).subscribe(() => {
-      this.events = [];
-      this.startDt = null;
-      this.endDt = null;
-      this.name = null;
+      this.clearSchedule();
       this.loadSchedules();
     });
   }
 
   public editSchedule(schedule) {
+    this.scheduleId = schedule.scheduleId;
     this.scheduleService.getSchedule(schedule.scheduleId).subscribe((info: any) => {
       this.startDt = new Date(info.startDt);
       this.endDt = new Date(info.endDt);
@@ -108,8 +123,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
         for (let i = 0; i < data.weekdays.length; i++) {
           this.events.push({
             title: '',
-            start: this.getDate(data.weekdays[i], data.fromTime),
-            end: this.getDate(data.weekdays[i], data.toTime),
+            start: this.getDate(data.weekdays[i], data.startTime),
+            end: this.getDate(data.weekdays[i], data.endTime),
             color: this.color,
             actions: [
               {
