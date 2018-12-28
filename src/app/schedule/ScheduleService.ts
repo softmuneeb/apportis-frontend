@@ -15,11 +15,32 @@ export class ScheduleService {
         return this.http.post(this.baseUrl + '/schedule', objSchedule);
     }
 
-    public getSchedules(){
+    public getSchedules() {
         return this.http.get(this.baseUrl + '/schedule/list');
     }
 
-    public getSchedule(scheduleId){
+    public getSchedule(scheduleId) {
         return this.http.get(this.baseUrl + '/schedule?scheduleId=' + encodeURIComponent(scheduleId));
+    }
+
+    public deleteSchedule(scheduleId) {
+        return this.http.delete(this.baseUrl + '/schedule?scheduleId=' + encodeURIComponent(scheduleId));
+    }
+
+
+    public saveSpecialDay(objSpecialDay) {
+        return this.http.post(this.baseUrl + '/schedule/specialday', objSpecialDay);
+    }
+
+    public getSpecialDays() {
+        return this.http.get(this.baseUrl + '/schedule/specialdays');
+    }
+
+    public getSpecialDay(specialDayId) {
+        return this.http.get(this.baseUrl + '/schedule/specialday?specialDayId=' + encodeURIComponent(specialDayId));
+    }
+
+    public deleteSpecialDay(specialDayId) {
+        return this.http.delete(this.baseUrl + '/schedule/specialday?specialDayId=' + encodeURIComponent(specialDayId));
     }
 }

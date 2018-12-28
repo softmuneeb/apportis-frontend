@@ -6,11 +6,11 @@
             <th>Date</th>
             <th></th>
         </tr>
-        <tr *ngFor="let day of specialDays">
+        <tr (click)="editSpecialDay(day)" *ngFor="let day of specialDays">
             <td>{{day.name}}</td>
             <td>{{day.specialDt}}</td>
             <td>
-                <a style="cursor:pointer;" (click)="deleteSpecialDay(day)">
+                <a style="cursor:pointer;" (click)="deleteSpecialDay(day,$event)">
                     <i class="fa fa-times" style="color:#903737" aria-hidden="true"></i>
                 </a>
             </td>
@@ -39,7 +39,7 @@
                     </mat-slide-toggle>
                 </div>
                 <div style="display:inline-block">
-                    <button class="btn btn-apportis-primary btn-block" (click)="saveSchedule();">Save</button>
+                    <button class="btn btn-apportis-primary btn-block" (click)="saveSpecialDay();">Save</button>
                 </div>
             </div>
         </div>
@@ -53,3 +53,5 @@
 
     </div>
 </div>
+
+<app-msg-box #ctlMsgBox></app-msg-box>

@@ -18,6 +18,7 @@ import { ScheduleService } from "./ScheduleService";
 import { SpecialDayComponent } from './special-day';
 import { ApportisCalendarViewComponent } from './scheduler';
 import { SchedulePopupComponent } from './schedule-popup';
+import { ApportisCommonModule } from '../common';
 
 
 @NgModule({
@@ -30,6 +31,7 @@ import { SchedulePopupComponent } from './schedule-popup';
     entryComponents: [SchedulePopupComponent],
     imports: [
         CommonModule,
+        ApportisCommonModule,
         CalendarModule.forRoot({
             provide: DateAdapter,
             useFactory: adapterFactory
