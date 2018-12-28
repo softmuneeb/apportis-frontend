@@ -10,7 +10,7 @@
       <td>{{schedule.name}}</td>
       <td>{{schedule.startDt}}</td>
       <td>
-        <a style="cursor:pointer;" (click)="deleteSchedule(schedule)">
+        <a style="cursor:pointer;" (click)="deleteSchedule(schedule,$event)">
           <i class="fa fa-times" style="color:#903737" aria-hidden="true"></i>
         </a>
       </td>

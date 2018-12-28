@@ -34,12 +34,6 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     this.events = [];
   }
 
-  private loadSchedules() {
-    this.scheduleService.getSchedules().subscribe((scheduleData: any[]) => {
-      this.schedules = scheduleData;
-    });
-  }
-
   ngAfterViewInit(): void {
     setTimeout(() => {
       jQuery('.cal-day-headers').find('span').remove();
@@ -47,8 +41,17 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     });
   }
 
-  public deleteSchedule(schedule) {
+  private loadSchedules() {
+    this.scheduleService.getSchedules().subscribe((scheduleData: any[]) => {
+      this.schedules = scheduleData;
+    });
+  }
 
+  public deleteSchedule(schedule, e) {
+    e.stopPropagation();
+    this.scheduleService.deleteSchedule(schedule.scheduleId).subscribe(() => {
+      this.loadSchedules();
+    });
   }
 
   public saveSchedule() {
@@ -77,7 +80,6 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   public editSchedule(schedule) {
     this.scheduleService.getSchedule(schedule.scheduleId).subscribe((info: any) => {
-      console.log(info);
       this.startDt = new Date(info.startDt);
       this.endDt = new Date(info.endDt);
       this.name = info.name;
@@ -85,8 +87,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       for (let i = 0; i < info.scheduleHours.length; i++) {
         this.events.push({
           title: '',
-          start: this.getDate(info.scheduleHours[i].dayofWeek,info.scheduleHours[i].startTime),
-          end: this.getDate(info.scheduleHours[i].dayofWeek,info.scheduleHours[i].endTime)
+          start: this.getDate(info.scheduleHours[i].dayofWeek, info.scheduleHours[i].startTime),
+          end: this.getDate(info.scheduleHours[i].dayofWeek, info.scheduleHours[i].endTime)
         });
       }
       this.refresh.next();
