@@ -15,6 +15,7 @@ export class DashboardComponent implements OnInit {
   constructor(private userService: UserService, private router: Router) { }
 
   ngOnInit() {
+    this.getUserRole();
     // if (this.userService.CurrentUser == null) {
     //   this.userService.getUserInfo().subscribe(
     //     (data: any) =>
@@ -30,18 +31,27 @@ export class DashboardComponent implements OnInit {
   }
 
   getUserRole() {
+    debugger;
     if (this.userService.CurrentUser.roles.length == 1) {
       switch (this.userService.CurrentUser.roles[0]) {
-        case ("patient"): {
-          this.userRole = "patient";
+        case ("Patient"): {
+          this.userRole = "Patient";
           break;
         }
-        case ("clinician"): {
-          this.userRole = "clinician";
+        case ("Clinician"): {
+          this.userRole = "Clinician";
           break;
         }
-        case ("administrator"): {
-          this.userRole = "administrator";
+        case ("System Administrator"): {
+          this.userRole = "System Administrator";
+          break;
+        }
+        case ("Organization Administrator"): {
+          this.userRole = "Organization Administrator";
+          break;
+        }
+        case ("Clinic Administrator"): {
+          this.userRole = "Clinic Administrator";
           break;
         }
       }

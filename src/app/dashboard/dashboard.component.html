@@ -1,10 +1,15 @@
 <div [ngSwitch]="userRole">
-    <div *ngSwitchCase=" 'patient' ">
+    <div *ngSwitchCase=" 'Patient' ">
         <app-patient-dashboard></app-patient-dashboard>
     </div>
-    <div *ngSwitchCase=" 'clinician' ">
+    <div *ngSwitchCase=" 'Clinician' ">
         <app-clinician-dashboard></app-clinician-dashboard>
     </div>
-    <div *ngSwitchCase=" 'administration' ">
+    <div *ngSwitchCase=" 'System Administrator' ">
+    </div>
+    <div *ngSwitchCase=" 'Organization Administrator' ">
+        <app-organization-admin-dashboard></app-organization-admin-dashboard>
+    </div>
+    <div *ngSwitchCase=" 'Clinic Administrator' ">
     </div>
 </div>

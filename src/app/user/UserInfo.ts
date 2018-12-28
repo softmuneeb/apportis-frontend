@@ -11,6 +11,6 @@ export class UserInfo {
     gender: string;
     address_id: number;
     tel_username: string;
-    clinical_org_id: string;
+    clinical_org_id: number;
     roles: string[];
 }

@@ -78,5 +78,4 @@ export class UserService {
     localStorage.setItem("user_id", id);
   }
 
-
 }
