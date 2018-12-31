@@ -75,6 +75,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     this.schedule.startDt = this.startDt;
     this.schedule.endDt = this.endDt;
     this.schedule.name = this.name;
+    this.schedule.scheduleId = this.scheduleId;
     let schedules = [];
     let schedule;
     for (let i = 0; i < this.events.length; i++) {
@@ -100,11 +101,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.name = info.name;
       this.events = [];
       for (let i = 0; i < info.scheduleHours.length; i++) {
-        this.events.push({
-          title: '',
-          start: this.getDate(info.scheduleHours[i].dayofWeek, info.scheduleHours[i].startTime),
-          end: this.getDate(info.scheduleHours[i].dayofWeek, info.scheduleHours[i].endTime)
-        });
+        this.addEvent(info.scheduleHours[i].dayofWeek, info.scheduleHours[i].startTime,
+          info.scheduleHours[i].endTime, this.getDate(info.scheduleHours[i].dayofWeek,'00:00'));
       }
       this.refresh.next();
     });
@@ -121,37 +119,40 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     dialogRef.afterClosed().subscribe(data => {
       if (data) {
         for (let i = 0; i < data.weekdays.length; i++) {
-          this.events.push({
-            title: '',
-            start: this.getDate(data.weekdays[i], data.startTime),
-            end: this.getDate(data.weekdays[i], data.endTime),
-            color: this.color,
-            actions: [
-              {
-                label: '<i class="fa fa-fw fa-pencil"></i>',
-                onClick: ({ event }: { event: CalendarEvent }): void => {
-                  this.dialog.open(SchedulePopupComponent, {
-                    height: '300px',
-                    width: '600px',
-                    disableClose: true,
-                    data: { 'date': e.date, 'event': event }
-                  });
-
-                }
-              },
-              {
-                label: '<i class="fa fa-fw fa-times"></i>',
-                onClick: ({ event }: { event: CalendarEvent }): void => {
-                  this.events = this.events.filter(iEvent => iEvent !== event);
-                  console.log('Event deleted', event);
-                }
-              }
-            ]
-          });
+          this.addEvent(data.weekdays[i], data.startTime, data.endTime, e.date);
         }
       }
       this.refresh.next();
     })
+  }
+
+  private addEvent(weekday, startTime, endTime, date) {
+    this.events.push({
+      title: '',
+      start: this.getDate(weekday, startTime),
+      end: this.getDate(weekday, endTime),
+      color: this.color,
+      actions: [
+        {
+          label: '<i class="fa fa-fw fa-pencil"></i>',
+          onClick: ({ event }: { event: CalendarEvent }): void => {
+            this.dialog.open(SchedulePopupComponent, {
+              height: '300px',
+              width: '600px',
+              disableClose: true,
+              data: { 'date': date, 'event': event }
+            });
+          }
+        },
+        {
+          label: '<i class="fa fa-fw fa-times"></i>',
+          onClick: ({ event }: { event: CalendarEvent }): void => {
+            this.events = this.events.filter(iEvent => iEvent !== event);
+            console.log('Event deleted', event);
+          }
+        }
+      ]
+    });
   }
 
   private getDate(weekday, time: string): Date {
