@@ -16,22 +16,26 @@
 
   <div class="tab-content" id="myTabContent">
     <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="basic-info-tab">
-      <div class="offset-1 mt-4">
-        <div class="col-md-10">
+      <div class="offset-2 mt-4">
+        <div class="col-md-8">
           <label for="name">Name:</label>
           <input name="name" type="text" class="form-control" id="name" [(ngModel)]="name">
         </div>
-        <div class="col-md-10">
+        <div class="col-md-8">
           <label for="address">Address:</label>
           <input name="address" type="text" class="form-control" id="address" [(ngModel)]="address">
         </div>
       </div>
-
       <div class="row mt-4 offset-4">
-        <button class="btn" style="border-radius: 7px; background-color: #418d84; color: #ffffff" type="submit">Cancel</button>
-        <div class="col-md-1"></div>
-        <button class="btn" style="border-radius: 7px; background-color: #418d84; color: #ffffff" type="submit">Save</button>
-      </div>
+          <div>
+            <button class="btn" style="border-radius: 7px; background-color: #418d84; color: #ffffff" type="submit"
+              routerLink="/app/dashboard">Cancel</button>
+          </div>
+          <div class="pl-5">
+            <button (click)="createNewClinic()" class="btn" style="border-radius: 7px; background-color: #418d84; color: #ffffff"
+              type="submit">Save</button>
+          </div>
+        </div>
     </div>
 
     <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="users-tab">
@@ -42,7 +46,9 @@
         </div>
         <div class="col-md-5">
           <label for="role">Role:</label>
-          <select name="role" type="text" class="form-control" id="role" [(ngModel)]="role"></select>
+          <select name="role" type="text" class="form-control" id="role" [(ngModel)]="role">
+            <option *ngFor="let userRole of roleList" value="userRole">{{userRole}}</option>
+          </select>
         </div>
       </div>
 
@@ -57,7 +63,8 @@
         </div>
       </div>
 
-      <div class="col-md-1 offset-6"></div>
-      <button class="btn" style="border-radius: 7px; background-color: #418d84; color: #ffffff" type="submit">Add</button>
+      <div class="col-md-2 mt-4 offset-9">
+        <button class="btn" style="border-radius: 7px; background-color: #418d84; color: #ffffff" type="submit">Add</button>
+      </div>
     </div>
   </div>
