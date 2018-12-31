@@ -17,7 +17,9 @@ export class SchedulePopupComponent implements OnInit {
     public times = [];
     public startTime;
     public endTime;
-    public hideWeekDays : boolean = false;
+    public hideWeekDays: boolean = false;
+    private eventId: number;
+    private showMessage: boolean = false;
 
     constructor(
         @Inject(MAT_DIALOG_DATA) public data: any
@@ -33,7 +35,8 @@ export class SchedulePopupComponent implements OnInit {
     private setEndTime() {
         if (this.data.event) {
             this.endTime = this.formatAMPM(this.data.event.end);
-            this.startTime = this.formatAMPM( this.data.event.start);
+            this.startTime = this.formatAMPM(this.data.event.start);
+            this.eventId = this.data.event.id;
         }
     }
 
@@ -42,14 +45,16 @@ export class SchedulePopupComponent implements OnInit {
         var minutes = date.getMinutes();
         var ampm = hours >= 12 ? 'PM' : 'AM';
         hours = hours % 12;
-        hours = hours ? hours : 12; 
+        hours = hours ? hours : 12;
         minutes = minutes < 10 ? '0' + minutes : minutes;
         var strTime = ("0" + hours).slice(-2) + ':' + minutes + ' ' + ampm;
         return strTime;
     }
 
     private loadTimes() {
-        for (let i = 0; i < 12; i++) {
+        this.times.push({ 'name': ("12:00 AM"), 'value': "12:00 AM" });
+        this.times.push({ 'name': ("12:30 AM"), 'value': "12:00 AM" });
+        for (let i = 1; i < 12; i++) {
             this.times.push({ 'name': ("0" + i).slice(-2) + ':00 AM', 'value': ("0" + i).slice(-2) + ':00 AM' });
             this.times.push({ 'name': ("0" + i).slice(-2) + ':30 AM', 'value': ("0" + i).slice(-2) + ':30 AM' });
         }
@@ -64,31 +69,48 @@ export class SchedulePopupComponent implements OnInit {
 
     }
 
+    private isValid() {
+        let date: Date = new Date();
+        let start: Date = new Date(date.getFullYear() + '-' + (date.getMonth() - 1) + '-' + date.getDate() + ' ' + this.startTime);
+        let end: Date = new Date(date.getFullYear() + '-' + (date.getMonth() - 1) + '-' + date.getDate() + ' ' + this.endTime);
+        if (start.getTime() > end.getTime()) {
+            this.showMessage = true;
+            return false;
+        }
+        return true;
+    }
+
     public addSchedule() {
-        let data: any = {};
-        data.weekdays = [];
-        if (this.sun)
-            data.weekdays.push(0);
-        if (this.mon)
-            data.weekdays.push(1);
-        if (this.tue)
-            data.weekdays.push(2);
-        if (this.wed)
-            data.weekdays.push(3);
-        if (this.thu)
-            data.weekdays.push(4);
-        if (this.fri)
-            data.weekdays.push(5);
-        if (this.sat)
-            data.weekdays.push(6);
+        this.showMessage = false;
+        if (this.isValid()) {
+            let data: any = {};
+            data.weekdays = [];
+            if (this.sun)
+                data.weekdays.push(0);
+            if (this.mon)
+                data.weekdays.push(1);
+            if (this.tue)
+                data.weekdays.push(2);
+            if (this.wed)
+                data.weekdays.push(3);
+            if (this.thu)
+                data.weekdays.push(4);
+            if (this.fri)
+                data.weekdays.push(5);
+            if (this.sat)
+                data.weekdays.push(6);
 
-        data.startTime = this.startTime;
-        data.endTime = this.endTime;
-        this.dialogRef.close(data);
-
+            data.startTime = this.startTime;
+            data.endTime = this.endTime;
+            data.id = this.eventId;
+            this.dialogRef.close(data);
+        }
     }
 
     public closeSchedule() {
+        this.eventId = 0;
+        this.startTime = null;
+        this.endTime = null;
         this.dialogRef.close();
     }
 
