@@ -4,6 +4,7 @@ import { Subject } from 'rxjs';
 import { MatDialog } from '@angular/material';
 import { ScheduleService } from "../ScheduleService";
 import { SchedulePopupComponent } from '../schedule-popup';
+import { areRangesOverlapping } from 'date-fns';
 
 declare var jQuery;
 
@@ -25,6 +26,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public events: CalendarEvent[];
   private schedule: any = {};
   private scheduleId;
+  private eventId: number = 0;
+  private dialogRef;
 
   @ViewChild('ctlMsgBox') ctlMsgBox;
 
@@ -68,6 +71,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     this.endDt = null;
     this.name = null;
     this.scheduleId = null;
+    this.eventId = 0;
   }
 
   public saveSchedule() {
@@ -102,57 +106,88 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.events = [];
       for (let i = 0; i < info.scheduleHours.length; i++) {
         this.addEvent(info.scheduleHours[i].dayofWeek, info.scheduleHours[i].startTime,
-          info.scheduleHours[i].endTime, this.getDate(info.scheduleHours[i].dayofWeek,'00:00'));
+          info.scheduleHours[i].endTime, this.getDate(info.scheduleHours[i].dayofWeek, '00:00'), null);
       }
       this.refresh.next();
     });
   }
 
   onDayClick(e) {
-    const dialogRef = this.dialog.open(SchedulePopupComponent, {
+    this.dialogRef = this.dialog.open(SchedulePopupComponent, {
       height: '300px',
       width: '600px',
       disableClose: true,
       data: { 'date': e.date }
     });
+    this.editEvent(e.date);
+  }
 
-    dialogRef.afterClosed().subscribe(data => {
+  private editEvent(date) {
+    this.dialogRef.afterClosed().subscribe(data => {
       if (data) {
         for (let i = 0; i < data.weekdays.length; i++) {
-          this.addEvent(data.weekdays[i], data.startTime, data.endTime, e.date);
+          this.addEvent(data.weekdays[i], data.startTime, data.endTime, date, data.id);
         }
       }
       this.refresh.next();
     })
   }
 
-  private addEvent(weekday, startTime, endTime, date) {
-    this.events.push({
-      title: '',
-      start: this.getDate(weekday, startTime),
-      end: this.getDate(weekday, endTime),
-      color: this.color,
-      actions: [
-        {
-          label: '<i class="fa fa-fw fa-pencil"></i>',
-          onClick: ({ event }: { event: CalendarEvent }): void => {
-            this.dialog.open(SchedulePopupComponent, {
-              height: '300px',
-              width: '600px',
-              disableClose: true,
-              data: { 'date': date, 'event': event }
-            });
-          }
-        },
-        {
-          label: '<i class="fa fa-fw fa-times"></i>',
-          onClick: ({ event }: { event: CalendarEvent }): void => {
-            this.events = this.events.filter(iEvent => iEvent !== event);
-            console.log('Event deleted', event);
-          }
+  private isTimeExists(start: Date, end: Date) {
+    let isOverlapped: boolean = false;
+    for (let i = 0; i < this.events.length; i++) {
+      isOverlapped = areRangesOverlapping(this.events[i].start, this.events[i].end, start, end);
+      if (isOverlapped)
+        return true;
+    }
+    return false;
+  }
+
+  private addEvent(weekday: number, startTime: string, endTime: string, date: Date, id) {
+
+    if (id) {
+      let eventIndex = -1;
+      this.events.map(function (item, index) {
+        if (item.id == id) {
+          eventIndex = index;
         }
-      ]
-    });
+      });
+      if (eventIndex > -1) {
+        this.events.splice(eventIndex, 1);
+      }
+    }
+    if (!this.isTimeExists(this.getDate(weekday, startTime), this.getDate(weekday, endTime))) {
+
+      this.events.push({
+        title: '',
+        start: this.getDate(weekday, startTime),
+        end: this.getDate(weekday, endTime),
+        color: this.color,
+        id: ++this.eventId,
+        actions: [
+          {
+            label: '<i class="fa fa-fw fa-pencil"></i>',
+            onClick: ({ event }: { event: CalendarEvent }): void => {
+              this.dialogRef = this.dialog.open(SchedulePopupComponent, {
+                height: '300px',
+                width: '600px',
+                disableClose: true,
+                data: { 'date': date, 'event': event }
+              });
+
+              this.editEvent(date);
+            }
+          },
+          {
+            label: '<i class="fa fa-fw fa-times"></i>',
+            onClick: ({ event }: { event: CalendarEvent }): void => {
+              this.events = this.events.filter(iEvent => iEvent !== event);
+              console.log('Event deleted', event);
+            }
+          }
+        ]
+      });
+    }
   }
 
   private getDate(weekday, time: string): Date {

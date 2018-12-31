@@ -32,7 +32,12 @@
         </mat-select>
     </div>
 </div>
-<div style="margin-top:40px;">
+<div *ngIf="showMessage">
+    <span style="color:red;">
+        End time should be greater than start time.
+    </span>
+</div>
+<div [ngStyle]="{'marginTop': !showMessage?'40px':'10px'}">
     <div style="display:inline-block;width:50px;">
         <button class="btn btn-apportis-primary btn-block" (click)="addSchedule()">Save</button>
     </div>
