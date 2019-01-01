@@ -1,0 +1,20 @@
+ul li{
+    list-style: none;
+    font-size: 16px;
+    color: #fff;
+    margin-left: -40px;
+    padding: 0.5rem 1rem;
+    margin-bottom: 0.25rem;
+    background-color: #0eb8be;
+    white-space: nowrap;
+}
+  
+ul li:hover, ul li.active{
+    background-color: #0ca1a6;
+    cursor: pointer;
+}
+
+ul li:focus{
+    outline: none;
+}
+  

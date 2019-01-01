@@ -7,11 +7,15 @@ import { Component, OnInit } from '@angular/core';
 })
 export class HomeComponent implements OnInit {
 
+  isSidenavActive: boolean = false;
+
   constructor() { }
 
   ngOnInit() {
   }
 
-  
+  toggleSidebar(){
+    this.isSidenavActive = !this.isSidenavActive;
+  }
 
 }

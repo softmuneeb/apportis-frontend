@@ -1,3 +1,14 @@
-<app-top-menu></app-top-menu>
-<router-outlet></router-outlet>
-<app-footer></app-footer>
+<app-top-menu (toggleSidebar)="toggleSidebar()"></app-top-menu>
+
+<div id="home-wrapper" [ngClass]="{'active':isSidenavActive}">
+    <div id="side-nav">
+        <app-side-nav (toggleSidebar)="toggleSidebar()"></app-side-nav>
+    </div>
+    <div id="main-content" class="container-fluid">
+        <router-outlet></router-outlet>
+    </div>
+</div>
+
+<div id="footer">
+    <app-footer></app-footer>
+</div>
