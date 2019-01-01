@@ -5,12 +5,13 @@ import { TopMenuComponent } from './top-menu';
 import { FooterComponent } from './footer';
 import { RouterModule } from '@angular/router';
 import { homeRouting } from './home.routing';
+import { SideNavComponent } from './side-nav/side-nav.component';
 
 @NgModule({
     declarations: [
         HomeComponent
         , TopMenuComponent
-        , FooterComponent
+        , FooterComponent, SideNavComponent
     ],
     imports: [
         CommonModule

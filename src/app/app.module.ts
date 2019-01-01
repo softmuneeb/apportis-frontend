@@ -17,12 +17,13 @@ import { AppComponent } from './app.component';
 import { AppRoutes } from './app.routes';
 import { LandingScreenComponent } from './landing-screen';
 import { ApportisCommonModule } from './common';
+import { ClinicListComponent } from './clinic-list/clinic-list.component';
 
 
 @NgModule({
   declarations: [
     AppComponent,
-    LandingScreenComponent,
+    LandingScreenComponent
   ],
   imports: [
     HomeModule,

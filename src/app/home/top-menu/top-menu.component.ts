@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { UserService } from 'src/app/user/user.service';
 
@@ -12,12 +12,18 @@ export class TopMenuComponent implements OnInit {
   userInfo: UserInfo = new UserInfo();
   username: string;
 
+  @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
+
   constructor(private userService: UserService) { }
 
   ngOnInit() {
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName
     });
+  }
+
+  onToggleSidebar(){
+    this.toggleSidebar.emit();
   }
 
   checkLogIn() {
