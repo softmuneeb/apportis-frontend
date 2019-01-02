@@ -24,13 +24,13 @@
       <mat-form-field>
         <input [(ngModel)]="name" matInput placeholder="Name">
       </mat-form-field>
-      <mat-form-field style="display:inline-block;margin-left:20px;">
+      <mat-form-field style="display:inline-block;margin-left:20px;width:125px;">
         <input [(ngModel)]="startDt" matInput [matDatepicker]="pickerStart" placeholder="Start Date">
         <mat-datepicker-toggle matSuffix [for]="pickerStart"></mat-datepicker-toggle>
         <mat-datepicker #pickerStart></mat-datepicker>
       </mat-form-field>
       <div style="display:inline-block;margin-left:20px;">
-        <mat-form-field>
+        <mat-form-field style="width:125px;">
           <input [(ngModel)]="endDt" matInput [matDatepicker]="pickerEnd" placeholder="End Date">
           <mat-datepicker-toggle matSuffix [for]="pickerEnd"></mat-datepicker-toggle>
           <mat-datepicker #pickerEnd></mat-datepicker>
