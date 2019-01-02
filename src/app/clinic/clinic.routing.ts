@@ -1,11 +1,11 @@
 import { Routes, RouterModule, } from '@angular/router';
 import { ModuleWithProviders } from '@angular/core';
-import { ClinicComponent } from './clinic.component';
-import { NewClinicComponent } from './new-clinic/new-clinic.component';
+import { EditClinicComponent } from './edit-clinic/edit-clinic.component';
+import { ClinicListComponent } from './cliniclist/cliniclist.component';
 
 const routes: Routes = [
-    { path: '', component: ClinicComponent},
-    { path: 'newclinic', component: NewClinicComponent}
+    { path: '', component: ClinicListComponent},
+    { path: 'editclinic', component: EditClinicComponent}
 ]
 
 export const routing: ModuleWithProviders = RouterModule.forChild(routes);

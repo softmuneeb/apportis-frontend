@@ -3,11 +3,15 @@ import { CommonModule } from '@angular/common';
 import { ProfileComponent, ProfileImgComponent } from './profile';
 import { userRouting } from './user.routing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { UserListComponent } from './user-list/user-list.component';
+import { EditUserComponent } from './edit-user/edit-user.component';
 
 @NgModule({
     declarations: [
         ProfileComponent
-        , ProfileImgComponent
+        , ProfileImgComponent,
+        UserListComponent,
+        EditUserComponent
     ],
     imports: [
         CommonModule,

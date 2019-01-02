@@ -56,7 +56,7 @@ export class ProfileImgComponent implements OnInit {
 
   getUserImage() {
     debugger;
-    this.userService.getProfileImage(this.userService.CurrentUser.apportis_user_id).subscribe((data: any) => {
+    this.userService.getProfileImage(this.userService.CurrentUser.apportisUserId).subscribe((data: any) => {
       if (data["imageUrl"] != null) {
         this.imageUrl = data["imageUrl"];
         this.isImageSet = true;

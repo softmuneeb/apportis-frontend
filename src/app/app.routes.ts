@@ -1,6 +1,6 @@
 import { Routes, } from '@angular/router';
 import { LandingScreenComponent } from './landing-screen/landing-screen.component'
-import { ClinicComponent } from './clinic/clinic.component';
+//import { ClinicComponent } from './clinic/cliniclist/cliniclist.component';
 
 export const AppRoutes: Routes = [
     { path: '', redirectTo: '/index', pathMatch: 'full' },

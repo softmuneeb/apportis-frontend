@@ -1,23 +1,23 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { AdminService } from 'src/app/user/admin.service';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { RoleInfo } from '../RoleInfo';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { UserService } from 'src/app/user/user.service';
 
 @Component({
-  selector: 'app-new-user',
-  templateUrl: './new-user.component.html',
-  styleUrls: ['./new-user.component.css']
+  selector: 'edit-user',
+  templateUrl: './edit-user.component.html',
+  styleUrls: ['./edit-user.component.css']
 })
-export class NewUserComponent implements OnInit {
+export class EditUserComponent implements OnInit {
 
   userList: UserInfo[] = [];
   roleList: RoleInfo[] = [];
   clinicList: ClinicInfo[] = [];
 
-  userInfo: UserInfo = new UserInfo();
+  @Input() userInfo: UserInfo = new UserInfo();
   firstName: string = '';
   lastName: string = '';
   email: string = '';
@@ -26,9 +26,15 @@ export class NewUserComponent implements OnInit {
 
   showClinicField: boolean = false;
 
-  constructor(private adminService: AdminService, private router: Router, private userService: UserService) { }
+  constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute) { }
 
   ngOnInit() {
+    debugger;
+    this.userInfo.firstName = this.route.snapshot.queryParams['firstName'];
+    this.userInfo.lastName = this.route.snapshot.queryParams['lastName'];
+    this.userInfo.email = this.route.snapshot.queryParams['email'];
+    this.userInfo.role = this.route.snapshot.queryParams['role'];
+    this.userInfo.apportisUserId = this.route.snapshot.queryParams['userId'];
     this.getApplicationRole();
   }
 
@@ -59,14 +65,15 @@ export class NewUserComponent implements OnInit {
   }
 
   createUser() {
+    // debugger;
+    // this.userInfo.firstName = this.firstName;
+    // this.userInfo.lastName = this.lastName;
+    // this.userInfo.email = this.email;
+    // this.userInfo.role = this.role;
+    // if (this.clinic != -1) {
+    //   this.userInfo.clinicId = this.clinic
+    // } 
     debugger;
-    this.userInfo.firstName = this.firstName;
-    this.userInfo.lastName = this.lastName;
-    this.userInfo.email = this.email;
-    this.userInfo.role = this.role;
-    if (this.clinic != -1) {
-      this.userInfo.clinicId = this.clinic
-    } 
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
         window.alert("A new user has been created");

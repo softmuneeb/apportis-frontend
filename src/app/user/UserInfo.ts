@@ -1,6 +1,6 @@
 
 export class UserInfo {
-    apportis_user_id: number;
+    apportisUserId: number;
     firstName: string;
     lastName: string;
     user_nickname: string;

@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { UserInfo } from '../user/UserInfo';
-import { AdminService } from '../user/admin.service';
-import { Router } from '@angular/router';
-import { UserService } from '../user/user.service';
-import { RoleInfo } from './RoleInfo';
+import { UserInfo } from '../UserInfo';
+import { AdminService } from '../admin.service';
+import { Router, NavigationExtras } from '@angular/router';
+import { UserService } from '../user.service';
+import { RoleInfo } from '../RoleInfo';
 
 @Component({
   selector: 'app-user-list',
@@ -45,5 +45,19 @@ export class UserListComponent implements OnInit {
         this.roleList.push(emptyRole);
       }
     )
+  }
+
+  edit(user: UserInfo) {
+    let params:NavigationExtras = {
+      queryParams: {
+        "userId": user.apportisUserId,
+        "firstName": user.firstName,
+        "lastName": user.lastName,
+        "email": user.email,
+        "role": user.role,
+      }
+    }
+    this.router.navigate(["/app/users/edituser"], params);
+    debugger;
   }
 }

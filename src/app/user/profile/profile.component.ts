@@ -52,7 +52,7 @@ export class ProfileComponent implements OnInit {
   }
 
   onSubmit() {
-    this.userInfo.apportis_user_id = this.userService.CurrentUser.apportis_user_id;
+    this.userInfo.apportisUserId = this.userService.CurrentUser.apportisUserId;
     this.userInfo.firstName = this.userform.value.firstname;
     this.userInfo.lastName = this.userform.value.lastname;
     this.userInfo.user_nickname = this.userform.value.nickname;

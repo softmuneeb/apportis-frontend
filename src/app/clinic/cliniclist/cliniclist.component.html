@@ -5,7 +5,7 @@
   <div class="col-md-3"></div>
   <div class="col-md-3"></div>
   <div class="col-md-3 text-center">
-    <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="newclinic">
+    <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="editclinic">
       <i class="fa fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> Clinic</button>
   </div>
 </div>
@@ -24,7 +24,7 @@
     <div class="col-md-3" style="vertical-align: baseline;">{{clinic.clinic_name}}</div>
     <div class="col-md-3" style="vertical-align: baseline;">{{clinic.clinic_name}}</div>
     <div class="col-md-3 text-center">
-      <button class="btn btn-sm btn-apportis-tertiary" type="submit">Edit</button>
+      <button class="btn btn-sm btn-apportis-tertiary" (click)="edit(clinic)">Edit</button>
     </div>
   </span>
 </div> 

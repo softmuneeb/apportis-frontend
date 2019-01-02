@@ -1,16 +1,16 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ClinicComponent } from './clinic.component';
+import { ClinicListComponent } from './cliniclist/cliniclist.component';
 import { routing } from './clinic.routing';
 import { VideoCallService } from '../common/video-call.service';
 import { ApportisCommonModule } from '../common';
-import { NewClinicComponent } from './new-clinic/new-clinic.component';
+import { EditClinicComponent } from './edit-clinic/edit-clinic.component';
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
     declarations: [
-        ClinicComponent,
-        NewClinicComponent,
+        ClinicListComponent,
+        EditClinicComponent,
     ],
     imports: [
         CommonModule,
