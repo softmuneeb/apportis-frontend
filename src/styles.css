@@ -8,6 +8,10 @@
 /* You can add global styles to this file, and also import other style files */
 body {
     color: #777777;
+    position: relative;
+    margin: 0;
+    padding-bottom: 6rem;
+    min-height: 100%;
 }
 
 .btn-apportis-primary {

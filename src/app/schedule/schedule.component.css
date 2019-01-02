@@ -1,13 +1,13 @@
 .app-schedules{
     display: inline-block;
-    width:20%;
+    width:24%;
     vertical-align: top;
     box-shadow: 0 3px 25px 0 rgba(16,12,51,.11);
 }
 .app-schduler{
     display: inline-block;
-    width: 75%;
-    margin-left: 20px;
+    width: 74%;
+    margin-left: 10px;
     box-shadow: 0 3px 25px 0 rgba(16,12,51,.11);
 }
 .schedule-heading{

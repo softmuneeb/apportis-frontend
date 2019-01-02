@@ -41,6 +41,8 @@
     position: absolute;
     transition: all 0.5s;
     margin-top: 65px;
+    min-height: 75vh;
+    padding-left: 0px;
   }
   
   #home-wrapper.active #main-content {
@@ -76,8 +78,8 @@
 #footer{
     position: absolute;
     left: 0;
-    bottom: 0;
     height: 65px;
     width: 100%;
-    border-top: 1px solid #ddd;
+    bottom: 0px;
 }
+
