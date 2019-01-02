@@ -1,8 +1,8 @@
 
 export class UserInfo {
     apportis_user_id: number;
-    first_name: string;
-    last_name: string;
+    firstName: string;
+    lastName: string;
     user_nickname: string;
     email: string;
     password: string;
@@ -12,5 +12,6 @@ export class UserInfo {
     address_id: number;
     tel_username: string;
     clinical_org_id: number;
-    roles: string[];
+    role: string;
+    clinicId: number;
 }

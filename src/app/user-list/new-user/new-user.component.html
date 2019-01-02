@@ -1,0 +1,49 @@
+<div class="row p-2" style="background-color: #0eafb5; color: #ffffff;">
+  <div class="col-md-3">
+    <h4>New User</h4>
+  </div>
+</div>
+
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-6">
+      <label for="firstName">First Name:</label>
+      <input name="firstName" type="text" class="form-control" id="firstName" [(ngModel)]="firstName">
+    </div>
+    <div class="col-md-6">
+      <label for="address">Last Name:</label>
+      <input name="address" type="text" class="form-control" id="address" [(ngModel)]="lastName">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <label for="email">Email:</label>
+      <input name="email" type="email" class="form-control" id="email" [(ngModel)]="email">
+    </div>
+    <div class="col-md-6">
+      <label for="role">Role:</label>
+      <select (change)="showRoleSelect()" name="role" type="text" class="form-control" id="role" [(ngModel)]="role">
+        <option *ngFor="let userRole of roleList" value={{userRole.application_role_id}}>{{userRole.role_name}}</option>
+      </select>
+    </div>
+  </div>
+  <div class="row" *ngIf="showClinicField">
+    <div class="col-md-6">
+      <label for="clinic">Clinic:</label>
+      <select name="clinic" type="text" class="form-control" id="clinic" [(ngModel)]="clinic">
+        <option *ngFor="let clinic of clinicList" value={{clinic.clinic_id}}>{{clinic.clinic_name}}</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<div class="row pt-5">
+  <div class="offset-5">
+    <button class="btn btn-sm btn-apportis-tertiary" type="submit"
+      routerLink="/app/users">Back</button>
+  </div>
+  <div class="pl-md-5">
+    <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="createUser()">Save</button>
+  </div>
+</div>

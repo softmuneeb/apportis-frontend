@@ -7,17 +7,13 @@ import { routing } from './dashboard.routing';
 import { VideoCallService } from '../common/video-call.service';
 import { ApportisCommonModule } from '../common';
 import { OrganizationAdminDashboardComponent } from './organization-admin-dashboard/organization-admin-dashboard.component';
-import { ClinicListComponent } from '../clinic-list/clinic-list.component';
-import { NewClinicComponent } from '../new-clinic/new-clinic.component';
 import { FormsModule } from '@angular/forms';
 
 @NgModule({
     declarations: [
         DashboardComponent
         , ClinicianDashboardComponent
-        , PatientDashboardComponent, OrganizationAdminDashboardComponent,
-        ClinicListComponent,
-        NewClinicComponent,
+        , PatientDashboardComponent, OrganizationAdminDashboardComponent
     ],
     imports: [
         CommonModule,

@@ -32,29 +32,51 @@ export class DashboardComponent implements OnInit {
 
   getUserRole() {
     debugger;
-    if (this.userService.CurrentUser.roles.length == 1) {
-      switch (this.userService.CurrentUser.roles[0]) {
-        case ("Patient"): {
-          this.userRole = "Patient";
-          break;
-        }
-        case ("Clinician"): {
-          this.userRole = "Clinician";
-          break;
-        }
-        case ("System Administrator"): {
-          this.userRole = "System Administrator";
-          break;
-        }
-        case ("Organization Administrator"): {
-          this.userRole = "Organization Administrator";
-          break;
-        }
-        case ("Clinic Administrator"): {
-          this.userRole = "Clinic Administrator";
-          break;
-        }
+    switch (this.userService.CurrentUser.role) {
+      case ("Patient"): {
+        this.userRole = "Patient";
+        break;
+      }
+      case ("Clinician"): {
+        this.userRole = "Clinician";
+        break;
+      }
+      case ("System Administrator"): {
+        this.userRole = "System Administrator";
+        break;
+      }
+      case ("Organization Administrator"): {
+        this.userRole = "Organization Administrator";
+        break;
+      }
+      case ("Clinic Administrator"): {
+        this.userRole = "Clinic Administrator";
+        break;
       }
     }
+    // if (this.userService.CurrentUser.roles.length == 1) {
+    //   switch (this.userService.CurrentUser.roles[0]) {
+    //     case ("Patient"): {
+    //       this.userRole = "Patient";
+    //       break;
+    //     }
+    //     case ("Clinician"): {
+    //       this.userRole = "Clinician";
+    //       break;
+    //     }
+    //     case ("System Administrator"): {
+    //       this.userRole = "System Administrator";
+    //       break;
+    //     }
+    //     case ("Organization Administrator"): {
+    //       this.userRole = "Organization Administrator";
+    //       break;
+    //     }
+    //     case ("Clinic Administrator"): {
+    //       this.userRole = "Clinic Administrator";
+    //       break;
+    //     }
+    //   }
+    // }
   }
 }

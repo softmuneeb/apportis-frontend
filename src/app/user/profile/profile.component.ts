@@ -53,8 +53,8 @@ export class ProfileComponent implements OnInit {
 
   onSubmit() {
     this.userInfo.apportis_user_id = this.userService.CurrentUser.apportis_user_id;
-    this.userInfo.first_name = this.userform.value.firstname;
-    this.userInfo.last_name = this.userform.value.lastname;
+    this.userInfo.firstName = this.userform.value.firstname;
+    this.userInfo.lastName = this.userform.value.lastname;
     this.userInfo.user_nickname = this.userform.value.nickname;
     this.userInfo.tel_username = this.userform.value.telemedicinename;
     this.userInfo.email = this.userform.value.email;
@@ -77,13 +77,13 @@ export class ProfileComponent implements OnInit {
   onUpdateSuccess(user: UserInfo) {
     debugger;
     this.userService.CurrentUser = user;
-    this.userService.setUserName(user.first_name + ' ' + user.last_name);
+    this.userService.setUserName(user.firstName + ' ' + user.lastName);
   }
 
   initForm() {
     this.userform = this.fb.group({
-      'firstname': new FormControl(this.userService.CurrentUser.first_name, Validators.required),
-      'lastname': new FormControl(this.userService.CurrentUser.last_name, Validators.required),
+      'firstname': new FormControl(this.userService.CurrentUser.firstName, Validators.required),
+      'lastname': new FormControl(this.userService.CurrentUser.lastName, Validators.required),
       'nickname': new FormControl(this.userService.CurrentUser.user_nickname),
       'telemedicinename': new FormControl(this.userService.CurrentUser.tel_username),
       'email': new FormControl(this.userService.CurrentUser.email, [Validators.required, Validators.email]),

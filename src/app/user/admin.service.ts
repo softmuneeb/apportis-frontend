@@ -2,36 +2,39 @@ import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { HttpClient, HttpParams, HttpHeaders, HttpRequest } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { ClinicInfo } from './ClinicInfo';
+import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { AddressInfo } from './AddressInfo';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AdminService {
-  private userApiUrl = environment.apibaseUrl + "/organization";
+  private orgApiUrl = environment.apibaseUrl + "/organization";
+  private userApiUrl = environment.apibaseUrl + "/user";
+  private roleApiUrl = environment.apibaseUrl + "/role"
 
   constructor(private http: HttpClient) {
 
   }
 
-  getClinicList(id: number) {
-    return this.http.get(this.userApiUrl + "/" + id );
+  getClinicList() {
+    return this.http.get(this.orgApiUrl + "/clinic");
   }
 
   createClinic(clinicInfo: ClinicInfo) {
-    return this.http.post(this.userApiUrl, clinicInfo);
+    return this.http.post(this.orgApiUrl, clinicInfo);
   }
 
-  getUserList(id: number) {
-    return this.http.get(this.userApiUrl + "/" + id + "/user");
-  }
-
-  filterUser(id: number, firstname: string, lastname: string, role: string) {
+  getUserList(firstname: string, lastname: string, role: string) {
     let formdata = new FormData();
     formdata.append('firstname', firstname);
     formdata.append('lastname', lastname);
-    formdata.append('role', role);
-    //return this.http.post(this.userApiUrl + "/" + id + "/user/"  )
+    formdata.append('role', role.toString());
+    debugger;
+    return this.http.post(this.userApiUrl + "/list", formdata);
   }
+
+  getApplicationRole() {
+    return this.http.get(this.roleApiUrl);
+  } 
 }

@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
-import { UserService } from '../user/user.service';
+import { UserService } from 'src/app/user/user.service';
 import { Router } from '@angular/router';
-import { ClinicInfo } from '../user/ClinicInfo';
-import { AdminService } from '../user/admin.service';
-import { AddressInfo } from '../user/AddressInfo';
+import { ClinicInfo } from '../ClinicInfo';
+import { AdminService } from 'src/app/user/admin.service';
+import { AddressInfo } from 'src/app/user/AddressInfo';
 
 @Component({
   selector: 'app-new-clinic',
@@ -50,10 +50,10 @@ export class NewClinicComponent implements OnInit {
     this.clinicInfo.clinic_name = this.name;
     this.clinicInfo.clinical_org_id = 1;
     this.clinicInfo.clinic_img_id = '1';
-    this.adminService.createClinic(this.clinicInfo, this.addressInfo).subscribe(
+    this.adminService.createClinic(this.clinicInfo).subscribe(
       (data:any) => {
         window.alert("A new clinic has been created");
-        this.router.navigate(["/app/dashboard"]);
+        this.router.navigate(["/app/clinics"]);
       }
     )
   }

@@ -2,32 +2,30 @@ import { Component, OnInit } from '@angular/core';
 import { UserService } from '../user/user.service';
 import { Router } from '@angular/router';
 import { AdminService } from '../user/admin.service';
-import { ClinicInfo } from '../user/ClinicInfo';
+import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 
 @Component({
-  selector: 'app-clinic-list',
-  templateUrl: './clinic-list.component.html',
-  styleUrls: ['./clinic-list.component.css']
+  selector: 'app-clinic',
+  templateUrl: './clinic.component.html',
+  styleUrls: ['./clinic.component.css']
 })
-export class ClinicListComponent implements OnInit {
+export class ClinicComponent implements OnInit {
 
   clinicList: ClinicInfo[];
 
   constructor(private userService: UserService, private adminService: AdminService,  private router: Router) { }
 
   ngOnInit() {
-    this.getClinicList(this.userService.CurrentUser.clinical_org_id);
+    debugger;
+    this.getClinicList();
   }
 
-  getClinicList(orgId: number) {
-    this.adminService.getClinicList(orgId).subscribe(
+  getClinicList() {
+    this.adminService.getClinicList().subscribe(
       (data: any) => {
         this.clinicList = data;
       }
     )
   }
 
-  onClink() {
-    this.router.navigate(["/app/clinic"]);
-  }
 }

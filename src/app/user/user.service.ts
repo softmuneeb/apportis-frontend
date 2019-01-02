@@ -18,19 +18,17 @@ export class UserService {
   public CurrentUserAddress: AddressInfo = null;
 
   constructor(private http: HttpClient) {
-
   }
 
   signIn(signinInfo: SignInInfo) {
     return this.http.post(this.userApiUrl + "/authenticate", signinInfo);
   }
 
-  signUp(userInfo: UserInfo) {
+  createUser(userInfo: UserInfo) {
     return this.http.post(this.userApiUrl, userInfo);
   }
 
   updateUser(userInfo: UserInfo, addressInfo: AddressInfo) {
-    debugger;
     return this.http.put(this.userApiUrl, { userInfo, addressInfo });
   }
 
@@ -53,7 +51,7 @@ export class UserService {
   setProfileImg(image) {
     let formdata = new FormData();
     formdata.append('image', image);
-    formdata.append('name', this.CurrentUser.first_name + "-" + this.CurrentUser.last_name + "-" + this.CurrentUser.apportis_user_id);
+    formdata.append('name', this.CurrentUser.firstName + "-" + this.CurrentUser.lastName + "-" + this.CurrentUser.apportis_user_id);
     formdata.append('userId', this.CurrentUser.apportis_user_id.toString());
     return this.http.post(this.userApiUrl + "/image", formdata);
   }
