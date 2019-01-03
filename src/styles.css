@@ -134,3 +134,7 @@ a, a:hover {
 .mat-tab-group.mat-primary .mat-ink-bar, .mat-tab-nav-bar.mat-primary .mat-ink-bar{
     background-color:#56b0b6;
 }
+
+.mat-table tr:nth-child(even) {
+    background-color: #f0f6f7;
+}
