@@ -24,7 +24,7 @@
           </div>
           <div class="col-md-8">
             <label class="control-label" for="address">Address</label>
-            <input name="address" type="text" class="form-control" id="address" [(ngModel)]="clinicInfo.address" required #address="ngModel" [class.is-invalid]="address.invalid && address.touched">
+            <input name="address" type="text" class="form-control" id="address" #addressEl required>
           </div>
         </div>
         <div class="row mt-4 offset-4">
