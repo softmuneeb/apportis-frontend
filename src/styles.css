@@ -103,6 +103,11 @@ a, a:hover {
     color: #ffffff;
 }
 
+.form-group.required .control-label:after {
+    content:"*";
+    color:red;
+}
+
 .mat-checkbox-checked.mat-accent .mat-checkbox-background, .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background{
     background-color: #0eafb5;
 }
@@ -122,8 +127,3 @@ a, a:hover {
 .cal-day-view .cal-hour-rows{
     overflow: hidden !important;
 }
-
-.form-group.required .control-label:after {
-    content:"*";
-    color:red;
-  }

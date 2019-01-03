@@ -47,7 +47,7 @@ export class EditUserComponent implements OnInit {
   }
 
   showRoleSelect() {
-      if (this.role == '3' || this.role == '4') {
+      if (this.userInfo.role == '3' || this.userInfo.role == '4') {
         this.getClinicList();
         this.showClinicField = true;
       }
