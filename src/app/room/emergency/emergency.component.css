@@ -1,0 +1,16 @@
+.wait-text{
+    margin: auto;
+    font-size: 27px;
+    text-align:center;
+    padding-top: 18%;
+    font-weight: bold;
+}
+.wait-progress{
+    margin: auto;
+    width: 10%;
+    padding-top: 5%;
+}
+.wait-button{
+    text-align: center;
+    margin-top: 40px;
+}
