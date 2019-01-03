@@ -122,3 +122,6 @@ a, a:hover {
 .cal-day-view .cal-hour-rows{
     overflow: hidden !important;
 }
+.mat-tab-group.mat-primary .mat-ink-bar, .mat-tab-nav-bar.mat-primary .mat-ink-bar{
+    background-color:#56b0b6;
+}

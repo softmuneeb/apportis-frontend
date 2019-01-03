@@ -1,10 +1,11 @@
-import { Injectable } from '@angular/core';
+import { Injectable, EventEmitter } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { HttpClient, HttpParams, HttpHeaders, HttpRequest } from '@angular/common/http';
 import { AppointmentInfo } from '../schedule/AppointmentInfo';
 import { AddressInfo } from './AddressInfo';
 import { UserInfo } from './UserInfo';
 import { SignInInfo } from '../login/signin/signinInfo';
+import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 
 @Injectable({
   providedIn: 'root'
@@ -14,8 +15,19 @@ export class UserService {
   //for testing purposes
   private testUrl = environment.apibaseUrl;
 
-  public CurrentUser: UserInfo = null;
   public CurrentUserAddress: AddressInfo = null;
+
+  private userInfoLoader = new BehaviorSubject<any>(null);
+  public userInfoLoaded = this.userInfoLoader.asObservable();
+
+  private _currentUser: any;
+  get CurrentUser(): any {
+    return this._currentUser;
+  }
+  set CurrentUser(user: any) {
+    this._currentUser = user;
+    this.userInfoLoader.next(user);
+  }
 
   constructor(private http: HttpClient) {
   }

@@ -35,22 +35,20 @@ export class SigninComponent implements OnInit {
       this.signinInfo.password = this.signinForm.value.password;
 
       this.userService.signIn(this.signinInfo).subscribe((data: HttpResponse<any>) => {
-        this.onSigninSuccess(data["token"], data["user"]);
+        this.onSigninSuccess(data["token"]);
       }, ((err: HttpErrorResponse) => {
         this.onSignInFail();
       })
       )
     }
-    else{
+    else {
       alert('invalid username/password');
     }
   }
-  
 
-  onSigninSuccess(token: string, user: any) {
-    debugger;
+
+  onSigninSuccess(token: string) {
     this.userService.setAuthToken(token);
-    this.userService.CurrentUser = user;
     this.router.navigate(["/app/dashboard"]);
   }
 

@@ -13,16 +13,18 @@ export class TopMenuComponent implements OnInit {
   username: string;
 
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
+  @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
 
   constructor(private userService: UserService) { }
 
   ngOnInit() {
     this.userService.getUserInfo().subscribe((info: any) => {
-      this.username = info.firstName + ' ' + info.lastName
+      this.username = info.firstName + ' ' + info.lastName;
+      this.userInfoLoaded.emit(info);
     });
   }
 
-  onToggleSidebar(){
+  onToggleSidebar() {
     this.toggleSidebar.emit();
   }
 
