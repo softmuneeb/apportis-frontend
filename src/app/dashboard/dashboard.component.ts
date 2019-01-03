@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { UserService } from '../user/user.service';
 import { Router } from '@angular/router';
 import { HttpResponse } from '@angular/common/http';
+import { Role } from '../common';
 
 @Component({
   selector: 'app-dashboard',
@@ -15,68 +16,32 @@ export class DashboardComponent implements OnInit {
   constructor(private userService: UserService, private router: Router) { }
 
   ngOnInit() {
-    this.getUserRole();
-    // if (this.userService.CurrentUser == null) {
-    //   this.userService.getUserInfo().subscribe(
-    //     (data: any) =>
-    //     {
-    //       this.userService.CurrentUser = data;
-    //       this.getUserRole();
-    //     },
-    //   )
-    // }
-    // else {
-    //   this.getUserRole();
-    // }
+    //alert(this.userService.CurrentUser);
+    if (this.userService.CurrentUser) {
+      this.getUserRole();
+    }
+    else {
+      let userLoad = this.userService.userInfoLoaded.subscribe(userInfo => {
+        if (userInfo) {
+          this.getUserRole();
+          userLoad.unsubscribe();
+        }
+      });
+    }
   }
 
   getUserRole() {
-    debugger;
-    switch (this.userService.CurrentUser.role) {
-      case ("Patient"): {
-        this.userRole = "Patient";
-        break;
-      }
-      case ("Clinician"): {
-        this.userRole = "Clinician";
-        break;
-      }
-      case ("System Administrator"): {
-        this.userRole = "System Administrator";
-        break;
-      }
-      case ("Organization Administrator"): {
-        this.userRole = "Organization Administrator";
-        break;
-      }
-      case ("Clinic Administrator"): {
-        this.userRole = "Clinic Administrator";
-        break;
-      }
-    }
-    // if (this.userService.CurrentUser.roles.length == 1) {
-    //   switch (this.userService.CurrentUser.roles[0]) {
-    //     case ("Patient"): {
-    //       this.userRole = "Patient";
-    //       break;
-    //     }
-    //     case ("Clinician"): {
-    //       this.userRole = "Clinician";
-    //       break;
-    //     }
-    //     case ("System Administrator"): {
-    //       this.userRole = "System Administrator";
-    //       break;
-    //     }
-    //     case ("Organization Administrator"): {
-    //       this.userRole = "Organization Administrator";
-    //       break;
-    //     }
-    //     case ("Clinic Administrator"): {
-    //       this.userRole = "Clinic Administrator";
-    //       break;
-    //     }
-    //   }
-    // }
+
+    if (this.userService.CurrentUser.roles.indexOf(Role.SysAdmin) > -1)
+      this.userRole = Role.SysAdmin;
+    else if (this.userService.CurrentUser.roles.indexOf(Role.OrgAdmin) > -1)
+      this.userRole = Role.OrgAdmin;
+    else if (this.userService.CurrentUser.roles.indexOf(Role.Patient) > -1)
+      this.userRole = Role.Patient;
+    else if (this.userService.CurrentUser.roles.indexOf(Role.ClinicAdmin) > -1)
+      this.userRole = Role.ClinicAdmin;
+    else if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1)
+      this.userRole = Role.Clinician;
+
   }
 }

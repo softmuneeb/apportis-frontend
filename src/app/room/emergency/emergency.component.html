@@ -1,0 +1,28 @@
+<div class="row page-header">
+    <div class="col-md-3">
+        <span>Emergency Room</span>
+    </div>
+</div>
+<div *ngIf="!showPatient">
+    <div class="wait-text">
+        <span>Waiting for patients...</span>
+    </div>
+    <div class="wait-progress">
+        <mat-progress-spinner [color]="'Primary'" [mode]="'indeterminate'" [value]="50">
+        </mat-progress-spinner>
+    </div>
+</div>
+
+<div *ngIf="showPatient">
+    <div class="wait-text">
+        A patient is in need your help. Are you ready to talk?
+    </div>
+    <div class="wait-button">
+        <div style="display:inline-block">
+            <button style="width: 65px;" class="btn btn-apportis-primary btn-block" (click)="noClick()">No</button>
+        </div>
+        <div style="display:inline-block;margin-left:50px">
+            <button style="width: 65px;" class="btn btn-apportis-primary btn-block">Yes</button>
+        </div>
+    </div>
+</div>

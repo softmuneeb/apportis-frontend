@@ -1,8 +1,8 @@
 <div class="container mt-3">
   <div class="row">
-    <app-profile-img class="col-md-3"></app-profile-img>
+    <app-profile-img #profileImg class="col-md-3"></app-profile-img>
 
-    <form [formGroup]="userform" (ngSubmit)="onSubmit()" class="col-md-8" *ngIf="edit">
+    <form [formGroup]="userform" (ngSubmit)="onSave()" class="col-md-8" *ngIf="edit">
       <div class="row">
         <div class="col-md-6 form-group">
           <label for="firstname">First name:</label>
@@ -62,13 +62,13 @@
           <button type="submit" class="btn btn-apportis-secondary btn-block btn-md mb-3" (click)="editToggle()">Cancel</button>
         </div>
         <div class="col-md-6">
-          <button type="submit" class="btn btn-apportis-primary btn-block btn-md mb-3" (click)="onSubmit(); editToggle()">Save</button>
+          <button type="submit" class="btn btn-apportis-primary btn-block btn-md mb-3" (click)="onSave(); editToggle()">Save</button>
         </div>
       </div>
     </form>
 
 
-    <form [formGroup]="userform" (ngSubmit)="onSubmit()" class="col-md-8" *ngIf="!edit">
+    <form [formGroup]="userform" (ngSubmit)="onSave()" class="col-md-8" *ngIf="!edit">
       <div class="row">
         <div class="col-md-6 form-group">
           <label for="firstname">First name:</label>
