@@ -11,6 +11,8 @@ import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 })
 export class ClinicListComponent implements OnInit {
 
+  displayedColumns: string[] = ['name', 'city', 'state', 'action'];
+
   clinicList: ClinicInfo[];
 
   constructor(private userService: UserService, private adminService: AdminService,  private router: Router) { }

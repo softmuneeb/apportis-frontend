@@ -70,20 +70,25 @@ export class EditClinicComponent implements OnInit {
       let longitude = place.geometry.location.lng();
       for (var i = 0; i < place.address_components.length; i++) {
         for (var j = 0; j < place.address_components[i].types.length; j++) {
-          if (place.address_components[i].types[j] == "route") {
-            let streetName = place.address_components[i].long_name;
-          }
           if (place.address_components[i].types[j] == "street_number") {
             let streetNumber = place.address_components[i].long_name;
+            this.addressInfo.address1 = streetNumber + " ";
+          }
+          if (place.address_components[i].types[j] == "route") {
+            let streetName = place.address_components[i].long_name;
+            this.addressInfo.address1 = this.addressInfo.address1 + streetName;
           }
           if (place.address_components[i].types[j] == "locality") {
             let city = place.address_components[i].long_name;
+            this.addressInfo.city = city;
           }
           if (place.address_components[i].types[j] == "administrative_area_level_1") {
             let state = place.address_components[i].short_name;
+            this.addressInfo.state = state;
           }
           if (place.address_components[i].types[j] == "postal_code") {
             let zip = place.address_components[i].short_name;
+            this.addressInfo.zip = zip;
           }
         }
       }
@@ -92,6 +97,8 @@ export class EditClinicComponent implements OnInit {
   }
 
   createNewClinic() {
+    this.clinicInfo.address = this.addressInfo;
+    debugger;
     this.adminService.createClinic(this.clinicInfo).subscribe(
       (data:any) => {
         this.router.navigate(["/app/clinics"]);

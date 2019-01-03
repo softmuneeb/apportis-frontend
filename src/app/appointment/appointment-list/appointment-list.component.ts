@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
 })
 export class AppointmentListComponent implements OnInit {
 
-  displayedColumns: string[] = ['name', 'apptTime', 'timeIn', 'appointmentId'];
+  displayedColumns: string[] = ['apptTime', 'clinicianName', 'clinicName', 'action'];
   public apptList: any[] = [
     // { name: 'John Doe', apptTime: '10:30 AM', timeIn: '10:20 AM', appointmentId: 1 },
     // { name: 'Sarah woods', apptTime: '11:00 AM', timeIn: '10:40 AM', appointmentId: 2 },
