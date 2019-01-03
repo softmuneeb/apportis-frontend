@@ -1,6 +1,10 @@
-<img src={{imageUrl}} class="img-fluid" *ngIf="isImageSet">
-<img src="https://via.placeholder.com/150" class="img-fluid" *ngIf="!isImageSet">
-
-<input type="file" (change)="onFileSelected($event)">
+<a (click)="imageClicked()">
+<img id="img1" src={{imageUrl}} class="img-fluid" style="height:160px" *ngIf="isImageSet">
+<img id="img2" src={{profileImageUrl}} class="img-fluid" style="height:160px" *ngIf="!isImageSet">
+<img src="#" [hidden]="true" class="img-circle img-display" id="profileImage" (click)="imageClicked()">
+</a>
 
 <button class="btn btn-apportis-primary btn-md" (click)="onUpload()">Submit</button>
+
+<input style="display:none;" accept="image/*" type="file" id="profileFile" #file (change)="fileChanged(file.files,$event)">
+

@@ -44,6 +44,14 @@ export class UserService {
     return this.http.put(this.userApiUrl, { userInfo, addressInfo });
   }
 
+  updateUserProfile(userInfo: UserInfo, addressInfo: AddressInfo) {
+    return this.http.put(this.userApiUrl+"/userprofile", { userInfo, addressInfo });
+  }
+
+  getUserProfileInfo() {
+    return this.http.get(this.userApiUrl + "/profileInfo");
+  }
+
   getUserInfo() {
     return this.http.get(this.userApiUrl + "/Info");
   }

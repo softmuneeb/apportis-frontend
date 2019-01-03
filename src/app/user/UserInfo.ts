@@ -1,16 +1,17 @@
 
 export class UserInfo {
     apportisUserId: number;
+    userId:number;
     firstName: string;
     lastName: string;
-    user_nickname: string;
+    nickName: string;
     email: string;
     password: string;
     is_active: boolean;
     phone: string;
     gender: string;
-    address_id: number;
-    tel_username: string;
+    addressId: number;
+    telemedicineUsername: string;
     clinical_org_id: number;
     role: string;
     clinicId: number;

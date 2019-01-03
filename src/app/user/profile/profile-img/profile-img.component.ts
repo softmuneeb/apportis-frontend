@@ -14,6 +14,7 @@ export class ProfileImgComponent implements OnInit {
   selectedFile: File = null;
   imageUrl: string = "https://via.placeholder.com/150";
   isImageSet: boolean = false;
+  public profileImageUrl: string;
 
   constructor(private userService: UserService, private router: Router, private zone: NgZone) {
   }
@@ -30,12 +31,12 @@ export class ProfileImgComponent implements OnInit {
     // else {
     //   this.getUserImage()
     // }
-    this.getUserImage();
-
+    //this.getUserImage();
+    this.profileImageUrl = "assets/images/profile-icon.png";
   }
 
   onFileSelected(event) {
-    this.selectedFile = event.target.files[0];
+    //this.selectedFile = event.target.files[0];
   }
 
   onUpload() {
@@ -56,7 +57,7 @@ export class ProfileImgComponent implements OnInit {
 
   getUserImage() {
     debugger;
-    this.userService.getProfileImage(this.userService.CurrentUser.apportisUserId).subscribe((data: any) => {
+    this.userService.getProfileImage(this.userService.CurrentUser.apportis_user_id).subscribe((data: any) => {
       if (data["imageUrl"] != null) {
         this.imageUrl = data["imageUrl"];
         this.isImageSet = true;
@@ -65,5 +66,33 @@ export class ProfileImgComponent implements OnInit {
       }
     });
   }
+
+  imageClicked() {
+      var elem = document.getElementById('profileFile');
+      if (elem && document.createEvent) {
+        var evt = document.createEvent("MouseEvents");
+        evt.initEvent("click", true, false);
+        elem.dispatchEvent(evt);
+      }
+  }
+
+  fileChanged(files, e) {
+    var _the = this;
+    if (files && files[0]) {
+        //2MB checking
+        if (files[0].size < 2097152) {
+            var reader = new FileReader();
+            reader.onload = function (e: any) {
+                _the.isImageSet = true;
+                _the.imageUrl = e.target.result;
+            }
+            reader.readAsDataURL(files[0]);
+            this.selectedFile =files[0];
+        }
+        else {
+            console.log("Image size error");
+        }
+    }
+}
 
 }
