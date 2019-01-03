@@ -1,4 +1,5 @@
-import { Component, OnInit, Input } from '@angular/core';
+/// <reference types="googlemaps" />
+import { Component, OnInit, Input, ElementRef, ViewChild } from '@angular/core';
 import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
 import { UserService } from 'src/app/user/user.service';
 import { Router } from '@angular/router';
@@ -29,6 +30,8 @@ export class EditClinicComponent implements OnInit {
   initDone:boolean = false;
 
   roleList: string[] = [] ;
+
+  @ViewChild("addressEl") addressElementRef: ElementRef;
  
   constructor(private userService: UserService, private adminService: AdminService, private router: Router, private route: ActivatedRoute) { 
 
@@ -48,7 +51,44 @@ export class EditClinicComponent implements OnInit {
     this.clinicInfo.clinic_id = this.route.snapshot.queryParams['clinic_id'];
     this.clinicInfo.clinic_name = this.route.snapshot.queryParams['clinic_name'];
     this.initDone = true;
-   
+    this.initializeGooglePlacesAutoComplete();
+  }
+
+  initializeGooglePlacesAutoComplete(){
+    let autocomplete = new google.maps.places.Autocomplete(this.addressElementRef.nativeElement, {
+      types: ["geocode"],
+      componentRestrictions: {
+        country: "us"
+      }
+    });
+    autocomplete.addListener("place_changed", () => {
+      let place: google.maps.places.PlaceResult = autocomplete.getPlace();
+      // Place object has all the required fields of the address
+      console.log(place); 
+      // This is how you can retrieve fields from place object (latitude, longitude, streetName, streetNumber, city, state, zip)
+      let latitude = place.geometry.location.lat();
+      let longitude = place.geometry.location.lng();
+      for (var i = 0; i < place.address_components.length; i++) {
+        for (var j = 0; j < place.address_components[i].types.length; j++) {
+          if (place.address_components[i].types[j] == "route") {
+            let streetName = place.address_components[i].long_name;
+          }
+          if (place.address_components[i].types[j] == "street_number") {
+            let streetNumber = place.address_components[i].long_name;
+          }
+          if (place.address_components[i].types[j] == "locality") {
+            let city = place.address_components[i].long_name;
+          }
+          if (place.address_components[i].types[j] == "administrative_area_level_1") {
+            let state = place.address_components[i].short_name;
+          }
+          if (place.address_components[i].types[j] == "postal_code") {
+            let zip = place.address_components[i].short_name;
+          }
+        }
+      }
+      // You can look at the place.address_components multi-dimensional array for any other fields
+     });
   }
 
   createNewClinic() {
