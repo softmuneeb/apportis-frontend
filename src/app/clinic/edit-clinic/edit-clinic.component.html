@@ -16,53 +16,58 @@
 
   <div class="tab-content" id="myTabContent">
     <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="basic-info-tab">
-      <div class="offset-2 mt-4">
-        <div class="col-md-8">
-          <label for="name">Name:</label>
-          <input name="name" type="text" class="form-control" id="name" [(ngModel)]="clinicInfo.clinic_name">
+      <form>
+        <div class="offset-2 mt-4 form-group required">
+          <div class="col-md-8">
+            <label class="control-label" for="name">Name</label>
+            <input name="name" type="text" class="form-control" id="name" [(ngModel)]="clinicInfo.clinic_name" required #name="ngModel" [class.is-invalid]="name.invalid && name.touched">
+          </div>
+          <div class="col-md-8">
+            <label class="control-label" for="address">Address</label>
+            <input name="address" type="text" class="form-control" id="address" [(ngModel)]="clinicInfo.address" required #address="ngModel" [class.is-invalid]="address.invalid && address.touched">
+          </div>
         </div>
-        <div class="col-md-8">
-          <label for="address">Address:</label>
-          <input name="address" type="text" class="form-control" id="address" [(ngModel)]="address">
+        <div class="row mt-4 offset-4">
+          <div>
+            <button class="btn btn-sm btn-apportis-tertiary" type="submit" routerLink="/app/clinics">Back</button>
+          </div>
+          <div class="pl-5">
+            <button (click)="createNewClinic()" class="btn btn-sm btn-apportis-tertiary" type="submit">Save</button>
+          </div>
         </div>
-      </div>
-      <div class="row mt-4 offset-4">
-        <div>
-          <button class="btn btn-sm btn-apportis-tertiary" type="submit" routerLink="/app/clinics">Back</button>
-        </div>
-        <div class="pl-5">
-          <button (click)="createNewClinic()" class="btn btn-sm btn-apportis-tertiary" type="submit">Save</button>
-        </div>
-      </div>
+      </form>
     </div>
 
     <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="users-tab">
-      <div class="row mt-4 offset-2">
-        <div class="col-md-5">
-          <label for="email">Email address:</label>
-          <input name="email" type="email" class="form-control" id="email" [(ngModel)]="email">
+      <form>
+        <div class="row mt-4 offset-2 form-group required">
+          <div class="col-md-5">
+            <label class="control-label" for="email">Email address</label>
+            <input name="email" type="email" class="form-control" id="email" [(ngModel)]="userInfo.email" required #email="ngModel" [class.is-invalid]="email.invalid && email.touched">
+          </div>
+          <div class="col-md-5">
+            <label class="control-label" for="role">Role</label>
+            <select name="role" type="text" class="form-control" id="role" [(ngModel)]="userInfo.role" required #role="ngModel" [class.is-invalid]="role.invalid && role.touched">
+              <option *ngFor="let userRole of roleList" value="userRole">{{userRole.role_name}}</option>
+            </select>
+          </div>
         </div>
-        <div class="col-md-5">
-          <label for="role">Role:</label>
-          <select name="role" type="text" class="form-control" id="role" [(ngModel)]="role">
-            <option *ngFor="let userRole of roleList" value="userRole">{{userRole.role_name}}</option>
-          </select>
-        </div>
-      </div>
+      
 
-      <div class="row mt-4 offset-2">
-        <div class="col-md-5">
-          <label for="firstname">First name:</label>
-          <input name="firstname" type="text" class="form-control" id="firstname" [(ngModel)]="firstname">
+        <div class="row mt-4 offset-2 form-group required">
+          <div class="col-md-5">
+            <label class="control-label" for="firstname">First name</label>
+            <input name="firstname" type="text" class="form-control" id="firstname" [(ngModel)]="userInfo.firstName" required #firstName="ngModel" [class.is-invalid]="firstName.invalid && firstName.touched">
+          </div>
+          <div class="col-md-5">
+            <label class="control-label" for="lastname">Last name</label>
+            <input name="lastname" type="text" class="form-control" id="lastname" [(ngModel)]="userInfo.lastName" required #lastName="ngModel" [class.is-invalid]="lastName.invalid && lastName.touched">
+          </div>
         </div>
-        <div class="col-md-5">
-          <label for="lastname">Last name:</label>
-          <input name="lastname" type="text" class="form-control" id="lastname" [(ngModel)]="lastname">
-        </div>
-      </div>
 
-      <div class="mt-4" align="right">
-        <button class="btn btn-sm btn-apportis-tertiary" type="submit">Add</button>
-      </div>
+        <div class="mt-4" align="right">
+          <button class="btn btn-sm btn-apportis-tertiary" type="submit">Add</button>
+        </div>
+      </form>
     </div>
   </div>

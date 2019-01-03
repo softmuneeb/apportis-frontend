@@ -122,3 +122,8 @@ a, a:hover {
 .cal-day-view .cal-hour-rows{
     overflow: hidden !important;
 }
+
+.form-group.required .control-label:after {
+    content:"*";
+    color:red;
+  }

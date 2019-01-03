@@ -4,40 +4,41 @@
   </div>
 </div>
 
-<div class="container mt-4">
-  <div class="row">
-    <div class="col-md-6">
-      <label for="firstName">First Name:</label>
-      <input name="firstName" type="text" class="form-control" id="firstName" [(ngModel)]="userInfo.firstName">
+<form>
+  <div class="container mt-4 form-group required">
+    <div class="row">
+      <div class="col-md-6">
+        <label class="control-label" for="firstName">First Name</label>
+        <input name="firstName" type="text" required #firstName="ngModel" class="form-control" id="firstName" [(ngModel)]="userInfo.firstName" [class.is-invalid]="firstName.invalid && firstName.touched" >
+      </div>
+      <div class="col-md-6">
+        <label class="control-label" for="lastName">Last Name</label>
+        <input name="lastName" type="text" required #lastName="ngModel" class="form-control" id="lastName" [(ngModel)]="userInfo.lastName" [class.is-invalid]="lastName.invalid && lastName.touched">
+      </div>
     </div>
-    <div class="col-md-6">
-      <label for="lastName">Last Name:</label>
-      <input name="lastName" type="text" class="form-control" id="lastName" [(ngModel)]="userInfo.lastName">
-    </div>
-  </div>
 
-  <div class="row">
-    <div class="col-md-6">
-      <label for="email">Email:</label>
-      <input name="email" type="email" class="form-control" id="email" [(ngModel)]="userInfo.email">
+    <div class="row">
+      <div class="col-md-6">
+        <label class="control-label" for="email">Email</label>
+        <input name="email" type="email" required #email="ngModel" class="form-control" id="email" [(ngModel)]="userInfo.email" [class.is-invalid]="email.invalid && email.touched">
+      </div>
+      <div class="col-md-6">
+        <label class="control-label" for="role">Role</label>
+        <select (change)="showRoleSelect()" name="role" type="text" class="form-control" id="role" [(ngModel)]="userInfo.role" required #role="ngModel" [class.is-invalid]="role.invalid && role.touched">
+          <option *ngFor="let userRole of roleList" value={{userRole.application_role_id}} [attr.selected]="userInfo.role === userRole.role_name ? 'selected' : null">{{userRole.role_name}}</option>
+        </select>
+      </div>
     </div>
-    <div class="col-md-6">
-      <label for="role">Role:</label>
-      <select (change)="showRoleSelect()" name="role" type="text" class="form-control" id="role" [(ngModel)]="userInfo.role">
-        <option *ngFor="let userRole of roleList" value={{userRole.application_role_id}} [attr.selected]="userInfo.role === userRole.role_name ? true : null">{{userRole.role_name}}</option>
-      </select>
+    <div class="row" *ngIf="showClinicField">
+      <div class="col-md-6">
+        <label class="control-label" for="clinic">Clinic</label>
+        <select name="clinic" type="text" class="form-control" id="clinic" [(ngModel)]="clinic">
+          <option *ngFor="let clinic of clinicList" value={{clinic.clinic_id}}>{{clinic.clinic_name}}</option>
+        </select>
+      </div>
     </div>
   </div>
-  <div class="row" *ngIf="showClinicField">
-    <div class="col-md-6">
-      <label for="clinic">Clinic:</label>
-      <select name="clinic" type="text" class="form-control" id="clinic" [(ngModel)]="clinic">
-        <option *ngFor="let clinic of clinicList" value={{clinic.clinic_id}}>{{clinic.clinic_name}}</option>
-      </select>
-    </div>
-  </div>
-</div>
-
+</form>
 <div class="row pt-5">
   <div class="offset-5">
     <button class="btn btn-sm btn-apportis-tertiary" type="submit"

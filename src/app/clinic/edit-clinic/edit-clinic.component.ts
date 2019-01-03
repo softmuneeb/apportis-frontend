@@ -6,6 +6,7 @@ import { ClinicInfo } from '../ClinicInfo';
 import { AdminService } from 'src/app/user/admin.service';
 import { AddressInfo } from 'src/app/user/AddressInfo';
 import { ActivatedRoute } from '@angular/router';
+import { UserInfo } from 'src/app/user/UserInfo';
 
 
 @Component({
@@ -17,6 +18,7 @@ export class EditClinicComponent implements OnInit {
 
   @Input() clinicInfo: ClinicInfo = new ClinicInfo();
   addressInfo: AddressInfo = new AddressInfo();
+  userInfo: UserInfo = new UserInfo();
   name: string;
   address: string;
 
@@ -42,10 +44,10 @@ export class EditClinicComponent implements OnInit {
       
     });
     */
-   debugger;
-   this.clinicInfo.clinic_id = this.route.snapshot.queryParams['clinic_id'];
-   this.clinicInfo.clinic_name = this.route.snapshot.queryParams['clinic_name'];
-   this.initDone = true;
+    debugger;
+    this.clinicInfo.clinic_id = this.route.snapshot.queryParams['clinic_id'];
+    this.clinicInfo.clinic_name = this.route.snapshot.queryParams['clinic_name'];
+    this.initDone = true;
    
   }
 
