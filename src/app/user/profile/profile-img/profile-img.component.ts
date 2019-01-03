@@ -20,19 +20,6 @@ export class ProfileImgComponent implements OnInit {
   }
 
   ngOnInit() {
-    // if (this.userService.CurrentUser == null) {
-    //   this.userService.getUserInfo().subscribe(
-    //     (data: any) => {
-    //       this.userService.CurrentUser = data;
-    //       this.getUserImage();
-    //     },
-    //   )
-    // }
-    // else {
-    //   this.getUserImage()
-    // }
-    //this.getUserImage();
-    this.profileImageUrl = "assets/images/profile-icon.png";
   }
 
   onFileSelected(event) {
@@ -50,9 +37,9 @@ export class ProfileImgComponent implements OnInit {
   }
 
   onUploadSucess(imageUrl: string) {
-    this.imageUrl = imageUrl;
+    this.profileImageUrl = imageUrl;
     window.alert("Your profile image has been updated!")
-    window.location.reload();
+    //window.location.reload();
   }
 
   getUserImage() {

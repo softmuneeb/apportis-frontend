@@ -3,8 +3,8 @@
 <img id="img2" src={{profileImageUrl}} class="img-fluid" style="height:160px" *ngIf="!isImageSet">
 <img src="#" [hidden]="true" class="img-circle img-display" id="profileImage" (click)="imageClicked()">
 </a>
-
-<button class="btn btn-apportis-primary btn-md" (click)="onUpload()">Submit</button>
+<br>
+<button class="btn btn-apportis-primary btn-md" (click)="onUpload()">Upload</button>
 
 <input style="display:none;" accept="image/*" type="file" id="profileFile" #file (change)="fileChanged(file.files,$event)">
 

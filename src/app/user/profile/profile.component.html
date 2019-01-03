@@ -1,6 +1,6 @@
 <div class="container mt-3">
   <div class="row">
-    <app-profile-img class="col-md-3"></app-profile-img>
+    <app-profile-img #profileImg class="col-md-3"></app-profile-img>
 
     <form [formGroup]="userform" (ngSubmit)="onSave()" class="col-md-8" *ngIf="edit">
       <div class="row">

@@ -7,7 +7,7 @@ export class UserInfo {
     nickName: string;
     email: string;
     password: string;
-    is_active: boolean;
+    isActive: boolean;
     phone: string;
     gender: string;
     addressId: number;
@@ -15,4 +15,5 @@ export class UserInfo {
     clinical_org_id: number;
     role: string;
     clinicId: number;
+    profileImageUrl:string;
 }
