@@ -12,6 +12,7 @@ export const routes: Routes = [
         children: [
             { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
             { path: '', loadChildren: '../dashboard/dashboard.module#DashboardModule', canActivate: [AuthGuard] },
+            { path: 'appointment', loadChildren: '../appointment/appointment.module#AppointmentModule'},
             { path: 'clinics', loadChildren: '../clinic/clinic.module#ClinicModule'},
             { path: 'user', loadChildren: '../user/user.module#UserModule' },
             { path: 'schedule', loadChildren: '../schedule/schedule.module#ScheduleModule' },

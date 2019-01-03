@@ -64,8 +64,8 @@ export class UserService {
     return this.http.post(this.testUrl + "/appointment", appointmentInfo);
   }
 
-  getAppointment(userInfo: UserInfo) {
-    return this.http.post(this.userApiUrl + "/appointment", userInfo);
+  getAppointment() {
+    return this.http.get(this.userApiUrl + "/appointment");
   }
 
   setProfileImg(image) {

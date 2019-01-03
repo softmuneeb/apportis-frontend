@@ -23,6 +23,6 @@ export class WaitingComponent implements OnInit {
     }
 
     public connect(element: any) {
-alert(element.appointmentId)
+        alert(element.appointmentId)
     }
 }

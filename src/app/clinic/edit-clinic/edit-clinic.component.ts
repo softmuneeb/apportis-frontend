@@ -54,7 +54,6 @@ export class EditClinicComponent implements OnInit {
   createNewClinic() {
     this.adminService.createClinic(this.clinicInfo).subscribe(
       (data:any) => {
-        window.alert("A new clinic has been created");
         this.router.navigate(["/app/clinics"]);
       }
     )

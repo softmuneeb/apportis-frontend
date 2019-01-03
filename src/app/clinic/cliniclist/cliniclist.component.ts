@@ -16,7 +16,6 @@ export class ClinicListComponent implements OnInit {
   constructor(private userService: UserService, private adminService: AdminService,  private router: Router) { }
 
   ngOnInit() {
-    debugger;
     this.getClinicList();
   }
 

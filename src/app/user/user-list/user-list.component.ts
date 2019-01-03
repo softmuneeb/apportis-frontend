@@ -18,6 +18,8 @@ export class UserListComponent implements OnInit {
   firstName: string = '';
   lastName: string = '';
   role: string = '';
+
+  disColumn: boolean = false;
   
   constructor(private userService: UserService, private adminService: AdminService, private router: Router) { }
 
@@ -26,11 +28,10 @@ export class UserListComponent implements OnInit {
   }
 
   getUserList() {
-    debugger;
     this.adminService.getUserList(this.firstName, this.lastName, this.role).subscribe(
       (data: any) => {
-        debugger;
         this.userList = data;
+        this.displayColumn();
       }
     )
   }
@@ -57,7 +58,11 @@ export class UserListComponent implements OnInit {
         "role": user.role,
       }
     }
-    this.router.navigate(["/app/users/edituser"], params);
+    this.router.navigate(["/app/user/edituser"], params);
     debugger;
+  }
+
+  displayColumn() {
+    this.userList.length != 0 ? this.disColumn = true : this.disColumn = false; 
   }
 }

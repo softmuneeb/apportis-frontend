@@ -14,9 +14,10 @@ export class HomeComponent implements OnInit {
 
   public allMenuItems: any[] = [
     { icon: 'fa-home', menu: 'Home', route: '/app/dashboard', role: '' },
+    { icon: 'fa fa-clock-o', menu: 'Appointments', route: '/app/appointment', role: Role.Patient},
     { icon: 'fa fa-sitemap', menu: 'Organizations', route: '/app/settings', role: Role.SysAdmin },
     { icon: 'fa-map-marker', menu: 'Clinics', route: '/app/clinics', role: Role.OrgAdmin },
-    { icon: 'fa-users', menu: 'Users', route: '/app/users', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
+    { icon: 'fa-users', menu: 'Users', route: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fa fa-clock-o', menu: 'Waiting Room', route: '/app/room/waiting', role: Role.Clinician },
     { icon: 'fa fa-bell', menu: 'Emergency Room', route: '/app/room/emergency', role: Role.Clinician },
     { icon: 'fa fa-calendar-check-o', menu: 'Schedule', route: '/app/schedule', role: Role.Clinician },
@@ -33,6 +34,7 @@ export class HomeComponent implements OnInit {
   }
 
   userInfoLoaded(userInfo) {
+    debugger;
     this.userService.CurrentUser = userInfo;
     this.roleMenuitems = this.allMenuItems.filter(function (item) {
       if (item.role == '')

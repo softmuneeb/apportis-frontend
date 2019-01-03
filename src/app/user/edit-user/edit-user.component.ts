@@ -76,7 +76,6 @@ export class EditUserComponent implements OnInit {
     debugger;
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
-        window.alert("A new user has been created");
         this.router.navigate(["/app/users"])
       }
     )
