@@ -73,10 +73,9 @@ export class EditUserComponent implements OnInit {
     // if (this.clinic != -1) {
     //   this.userInfo.clinicId = this.clinic
     // } 
-    debugger;
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
-        this.router.navigate(["/app/users"])
+        this.router.navigate(["/app/user"])
       }
     )
   }

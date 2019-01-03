@@ -5,6 +5,7 @@ import { userRouting } from './user.routing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { UserListComponent } from './user-list/user-list.component';
 import { EditUserComponent } from './edit-user/edit-user.component';
+import { MatTableModule } from '@angular/material/table';
 
 @NgModule({
     declarations: [
@@ -17,7 +18,8 @@ import { EditUserComponent } from './edit-user/edit-user.component';
         CommonModule,
         userRouting,
         FormsModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        MatTableModule,
     ],
     exports: [],
     providers: [],

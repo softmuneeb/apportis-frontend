@@ -11,6 +11,8 @@ import { RoleInfo } from '../RoleInfo';
   styleUrls: ['./user-list.component.css']
 })
 export class UserListComponent implements OnInit {
+
+  displayedColumns: string[] = ['name', 'email', 'role', 'status', 'action'];
   
   userList: UserInfo[] = [];
   roleList: RoleInfo[] = [];
@@ -19,7 +21,7 @@ export class UserListComponent implements OnInit {
   lastName: string = '';
   role: string = '';
 
-  disColumn: boolean = false;
+  disColumn: boolean;
   
   constructor(private userService: UserService, private adminService: AdminService, private router: Router) { }
 
@@ -65,4 +67,5 @@ export class UserListComponent implements OnInit {
   displayColumn() {
     this.userList.length != 0 ? this.disColumn = true : this.disColumn = false; 
   }
+
 }
