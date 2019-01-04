@@ -43,6 +43,8 @@
     margin-top: 65px;
     min-height: 75vh;
     padding-left: 0px;
+    padding-right: 0px;
+    overflow-x: hidden;
   }
   
   #home-wrapper.active #main-content {
