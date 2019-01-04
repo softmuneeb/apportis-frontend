@@ -1,0 +1,22 @@
+<div style="margin:15%;">
+    <div>
+        <span>
+            Appointment with :
+        </span>
+        <span style="padding-left:10px;">
+            {{patientName}}
+        </span>
+    </div>
+    <div style="margin-top:10px;">
+        <span>
+            Appointment time :
+        </span>
+        <span style="padding-left:10px;">
+            {{appointmentDate | date:'medium'}}
+        </span>
+    </div>
+
+    <div style="margin-top:20px;">
+        <button style="width:100px;" class="btn btn-apportis-primary btn-block" (click)="confirm()">Confirm</button>
+    </div>
+</div>

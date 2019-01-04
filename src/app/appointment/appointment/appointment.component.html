@@ -1,0 +1,41 @@
+<div class="row page-header page-heade-no-link">
+  <div class="col-md-9">
+    <span>Appointment</span>
+  </div>
+</div>
+<div class="patient-header">
+  <div>
+    <label>Patient:</label>
+    <div style="display:inline-block;width:25%;margin-left: 50px;">
+      <mat-select [(ngModel)]="patientId" placeholder="Patient">
+        <mat-option *ngFor="let patient of patients" [value]="patient.patientId">
+          {{patient.patientName}}
+        </mat-option>
+      </mat-select>
+    </div>
+  </div>
+</div>
+
+<div style="display:inline-block;width:40%;margin-top:5%;">
+  <app-apportis-calendar (onSelectDate)="dateSelected($event)">
+  </app-apportis-calendar>
+</div>
+<div class="schedules">
+  <div>
+    <div class="page-header page-heade-no-link" style="border-radius: 4px;">
+      <div class="col-md-12">
+        <span> {{selectedDate | date:'fullDate'}}</span>
+      </div>
+    </div>
+    <div>
+      <div class="schedule" *ngFor="let schedule of schedules">
+        <span> {{schedule.startTime + ' - ' + schedule.endTime}}</span>
+        <a (click)="bookNow(schedule)" title="Book Now" *ngIf="!schedule.isBooked" class="grid-link" style="float:right;margin-right:10px;">
+          <span class="grid-icon">
+            <i class="fa fa-hand-pointer-o" aria-hidden="true"></i>
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

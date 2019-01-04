@@ -5,23 +5,32 @@ import { ApportisCommonModule } from '../common';
 import { FormsModule } from '@angular/forms';
 import { AppointmentListComponent } from './appointment-list/appointment-list.component';
 import { MatTableModule } from '@angular/material/table';
-import { EditAppointmentComponent } from './edit-appointment/edit-appointment.component';
+import { AppointmentComponent } from './appointment/appointment.component';
+import { ApportisCalendarComponent } from "./calendar/apportis.calendar.component";
+import { MatSelectModule } from "@angular/material";
+import { AppointmentService } from "./appointment.service";
+import { AppointmentConfirmationComponent } from "./appointment-confirmation/appointment.confirmation.component";
 
 
 @NgModule({
     declarations: [
         AppointmentListComponent,
-        EditAppointmentComponent
+        AppointmentComponent,
+        ApportisCalendarComponent,
+        AppointmentConfirmationComponent
     ],
     imports: [
         CommonModule,
         routing,
         ApportisCommonModule,
         FormsModule,
-        MatTableModule
+        MatTableModule,
+        MatSelectModule
     ],
     exports: [],
-    providers: []    
+    providers: [
+        AppointmentService
+    ]
 })
 
-export class AppointmentModule {}
+export class AppointmentModule { }

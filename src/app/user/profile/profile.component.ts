@@ -18,7 +18,6 @@ export class ProfileComponent implements OnInit {
   userform: FormGroup;
   userInfo: UserInfo;
   addressInfo: AddressInfo = new AddressInfo();
-  edit: boolean;
 
   constructor(private userService: UserService, private fb: FormBuilder, private router: Router, private zone: NgZone) {
   }
@@ -26,7 +25,6 @@ export class ProfileComponent implements OnInit {
   ngOnInit() {
     this.initDefaultForm();
     this.userService.getUserProfileInfo().subscribe((result: any) => {
-      console.log(result);
       this.userInfo = result.userInfo;
       this.addressInfo = result.addressInfo;
       if (this.userInfo.profileImageUrl == "" || this.userInfo.profileImageUrl == null) {
@@ -37,15 +35,6 @@ export class ProfileComponent implements OnInit {
       }
       this.initForm();
     });
-    this.edit = false;
-
-  }
-
-  editToggle() {
-    this.edit == false ? this.edit = true : this.edit = false;
-  }
-
-  onSubmit() {
 
   }
 
@@ -67,19 +56,12 @@ export class ProfileComponent implements OnInit {
     this.addressInfo.zip = this.userform.value.zip;
 
     this.userService.updateUserProfile(this.userInfo, this.addressInfo).subscribe((data: HttpResponse<any>) => {
-      this.onUpdateSuccess(data["user"]);
       window.alert("Your information has been saved!")
     },
       ((err: HttpErrorResponse) => {
 
       })
     )
-  }
-
-  onUpdateSuccess(user: UserInfo) {
-    debugger;
-    this.userService.CurrentUser = user;
-    this.userService.setUserName(user.firstName + ' ' + user.lastName);
   }
 
   initForm() {

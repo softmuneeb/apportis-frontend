@@ -16,8 +16,13 @@
       <li class="nav-item dropdown ml-auto">
         <a class="nav-link dropdown-toggle ml-auto" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown"
           aria-haspopup="true" aria-expanded="false">
+          <img *ngIf="profileImageUrl" style="height:35px;border-radius: 16px;width: 35px;" class="img-circle" [src]="profileImageUrl">
+          <i *ngIf="!profileImageUrl" class="fa fa-user-circle img-circle" style="font-size:20px;"></i>
+
           {{username}}
         </a>
+       
+        
         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
           <a routerLink="/app/dashboard" class="dropdown-item">My Dashboard</a>
           <a routerLink="/app/user/profile" class="dropdown-item">My Profile</a>

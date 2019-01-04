@@ -113,8 +113,11 @@ a, a:hover {
     background-color: #0eafb5;
     color: #ffffff;
     font-size: 15px;
-    padding: 10px;
+    padding: 6px;
     font-weight: bold;
+}
+.page-header-no-link{
+    padding: 10px;
 }
 
 .mat-checkbox-checked.mat-accent .mat-checkbox-background, .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background{
@@ -142,4 +145,22 @@ a, a:hover {
 
 .mat-table tr:nth-child(even) {
     background-color: #f0f6f7;
+}
+.mat-table th{
+    font-size: 14px;
+    font-weight: bold;    
+}
+.mat-table tr{
+    height: 38px !important;
+}
+.btn-grid{
+    padding: 3px;
+}
+
+.grid-icon{
+    color: #56b0b6;
+    font-size: 17px;
+}
+.grid-link{
+    cursor: pointer;
 }

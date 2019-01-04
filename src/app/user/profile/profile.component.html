@@ -2,134 +2,67 @@
   <div class="row">
     <app-profile-img #profileImg class="col-md-3"></app-profile-img>
 
-    <form [formGroup]="userform" (ngSubmit)="onSave()" class="col-md-8" *ngIf="edit">
+    <form [formGroup]="userform" (ngSubmit)="onSave()" class="col-md-8">
       <div class="row">
         <div class="col-md-6 form-group">
-          <label for="firstname">First name:</label>
+          <label for="firstname">First name</label>
           <input type="text" formControlName="firstname" class="form-control" id="firstname" required>
         </div>
         <div class="col-md-6 form-group">
-          <label for="lastname">Last name:</label>
+          <label for="lastname">Last name</label>
           <input type="text" formControlName="lastname" class="form-control" id="lastname" required>
         </div>
       </div>
       <div class="row">
         <div class="col-md-6 form-group">
-          <label for="email">Email:</label>
+          <label for="email">Email</label>
           <input type="email" formControlName="email" class="form-control" id="email" required>
         </div>
         <div class="col-md-6 form-group">
-          <label for="phone">Phone number:</label>
+          <label for="phone">Phone number</label>
           <input type="number" formControlName="phone" class="form-control" id="phone">
         </div>
       </div>
       <div class="row">
         <div class="col-md-6 form-group">
-          <label for="telemedicinename">Telemedicine name:</label>
+          <label for="telemedicinename">Telemedicine name</label>
           <input type="text" formControlName="telemedicinename" class="form-control" id="telemedicinename" required>
         </div>
         <div class="col-md-6 form-group">
-          <label for="nickname">Nick name:</label>
+          <label for="nickname">Nick name</label>
           <input type="text" formControlName="nickname" class="form-control" id="nickname" required>
         </div>
       </div>
       <div class="row">
         <div class="col-md-6 form-group">
-          <label for="address1">Address 1:</label>
+          <label for="address1">Address 1</label>
           <input type="text" formControlName="address1" class="form-control" id="address1">
         </div>
         <div class="col-md-6 form-group">
-          <label for="address2">Address 2:</label>
+          <label for="address2">Address 2</label>
           <input type="text" formControlName="address2" class="form-control" id="address2">
         </div>
       </div>
       <div class="row">
         <div class="col-md-4 form-group">
-          <label for="city">City:</label>
+          <label for="city">City</label>
           <input type="text" formControlName="city" class="form-control" id="city">
         </div>
         <div class="col-md-4 form-group">
-          <label for="state">State:</label>
+          <label for="state">State</label>
           <input type="text" formControlName="state" class="form-control" id="state">
         </div>
         <div class="col-md-4 form-group">
-          <label for="zip">Zipcode:</label>
+          <label for="zip">Zipcode</label>
           <input type="text" formControlName="zip" class="form-control" id="zip">
         </div>
       </div>
       <div class="row mt-3">
-        <div class="col-md-6">
-          <button type="submit" class="btn btn-apportis-secondary btn-block btn-md mb-3" (click)="editToggle()">Cancel</button>
-        </div>
-        <div class="col-md-6">
-          <button type="submit" class="btn btn-apportis-primary btn-block btn-md mb-3" (click)="onSave(); editToggle()">Save</button>
+        <div class="col-md-12">
+          <button style="width:100px;float:right;" type="submit" class="btn btn-apportis-primary btn-block btn-md mb-3" (click)="onSave(); ">Save</button>
         </div>
       </div>
     </form>
-
-
-    <form [formGroup]="userform" (ngSubmit)="onSave()" class="col-md-8" *ngIf="!edit">
-      <div class="row">
-        <div class="col-md-6 form-group">
-          <label for="firstname">First name:</label>
-          <input type="text" formControlName="firstname" class="form-control" id="firstname" required disabled>
-        </div>
-        <div class="col-md-6 form-group">
-          <label for="lastname">Last name:</label>
-          <input type="text" formControlName="lastname" class="form-control" id="lastname" required disabled>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-6 form-group">
-          <label for="email">Email:</label>
-          <input type="email" formControlName="email" class="form-control" id="email" required disabled>
-        </div>
-        <div class="col-md-6 form-group">
-          <label for="phone">Phone number:</label>
-          <input type="number" formControlName="phone" class="form-control" id="phone" disabled>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-6 form-group">
-          <label for="telemedicinename">Telemedicine name:</label>
-          <input type="text" formControlName="telemedicinename" class="form-control" id="telemedicinename" required disabled>
-        </div>
-        <div class="col-md-6 form-group">
-          <label for="nickname">Nick name:</label>
-          <input type="text" formControlName="nickname" class="form-control" id="nickname" required disabled>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-6 form-group">
-          <label for="address1">Address 1:</label>
-          <input type="text" formControlName="address1" class="form-control" id="address1" disabled>
-        </div>
-        <div class="col-md-6 form-group">
-          <label for="address2">Address 2:</label>
-          <input type="text" formControlName="address2" class="form-control" id="address2" disabled>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-md-4 form-group">
-          <label for="city">City:</label>
-          <input type="text" formControlName="city" class="form-control" id="city" disabled>
-        </div>
-        <div class="col-md-4 form-group">
-          <label for="state">State:</label>
-          <input type="text" formControlName="state" class="form-control" id="state" disabled>
-        </div>
-        <div class="col-md-4 form-group">
-          <label for="zip">Zipcode:</label>
-          <input type="text" formControlName="zip" class="form-control" id="zip" disabled>
-        </div>
-      </div>
-    </form>
-
-    <div class="col-md-1 mt-1" *ngIf="!edit" style="text-align: center">
-      <button type="submit" class="btn btn-apportis-secondary btn-block btn-lg mb-3" (click)="editToggle()">
-        <i class="material-icons">edit</i>
-      </button>
-    </div>
   </div>
 
 </div>

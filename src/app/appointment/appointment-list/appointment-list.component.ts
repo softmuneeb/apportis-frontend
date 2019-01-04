@@ -10,12 +10,12 @@ import { Router } from '@angular/router';
 })
 export class AppointmentListComponent implements OnInit {
 
-  displayedColumns: string[] = ['apptTime', 'clinicianName', 'clinicName', 'action'];
+  displayedColumns: string[] = ['apptTime', 'patientName', 'appointmentId'];
   public apptList: any[] = [
-    // { name: 'John Doe', apptTime: '10:30 AM', timeIn: '10:20 AM', appointmentId: 1 },
-    // { name: 'Sarah woods', apptTime: '11:00 AM', timeIn: '10:40 AM', appointmentId: 2 },
-    // { name: 'James Andrews', apptTime: '12:00 PM', timeIn: '11:50 AM', appointmentId: 3 },
-    // { name: 'Louis Philippe', apptTime: '12:30 PM', timeIn: '12:20 PM', appointmentId: 4 }
+    { patientName: 'John Doe', apptTime: '04-02-2018 10:30 AM', appointmentId: 1 },
+    { patientName: 'Sarah woods', apptTime: '04-03-2018 11:00 AM', appointmentId: 2 },
+    { patientName: 'James Andrews', apptTime: '09-02-2018 12:00 PM', appointmentId: 3 },
+    { patientName: 'Louis Philippe', apptTime: '04-12-2018 12:30 PM', appointmentId: 4 }
   ];;
 
   //apptList: AppointmentInfo[];
@@ -23,7 +23,7 @@ export class AppointmentListComponent implements OnInit {
   constructor(private userService: UserService, private router: Router) { }
 
   ngOnInit() {
-    this.getAppointmentList();
+    //this.getAppointmentList();
   }
 
   getAppointmentList() {

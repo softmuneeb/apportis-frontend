@@ -22,13 +22,8 @@ export class ProfileImgComponent implements OnInit {
   ngOnInit() {
   }
 
-  onFileSelected(event) {
-    //this.selectedFile = event.target.files[0];
-  }
-
   onUpload() {
     this.userService.setProfileImg(this.selectedFile).subscribe((data: any) => {
-      debugger;
       this.onUploadSucess(data["imageUrl"]);
     },
       ((err: HttpErrorResponse) => {
@@ -39,11 +34,9 @@ export class ProfileImgComponent implements OnInit {
   onUploadSucess(imageUrl: string) {
     this.profileImageUrl = imageUrl;
     window.alert("Your profile image has been updated!")
-    //window.location.reload();
   }
 
   getUserImage() {
-    debugger;
     this.userService.getProfileImage(this.userService.CurrentUser.apportis_user_id).subscribe((data: any) => {
       if (data["imageUrl"] != null) {
         this.imageUrl = data["imageUrl"];
@@ -55,31 +48,32 @@ export class ProfileImgComponent implements OnInit {
   }
 
   imageClicked() {
-      var elem = document.getElementById('profileFile');
-      if (elem && document.createEvent) {
-        var evt = document.createEvent("MouseEvents");
-        evt.initEvent("click", true, false);
-        elem.dispatchEvent(evt);
-      }
+    var elem = document.getElementById('profileFile');
+    if (elem && document.createEvent) {
+      var evt = document.createEvent("MouseEvents");
+      evt.initEvent("click", true, false);
+      elem.dispatchEvent(evt);
+    }
   }
 
   fileChanged(files, e) {
     var _the = this;
     if (files && files[0]) {
-        //2MB checking
-        if (files[0].size < 2097152) {
-            var reader = new FileReader();
-            reader.onload = function (e: any) {
-                _the.isImageSet = true;
-                _the.imageUrl = e.target.result;
-            }
-            reader.readAsDataURL(files[0]);
-            this.selectedFile =files[0];
+      //2MB checking
+      if (files[0].size < 2097152) {
+        var reader = new FileReader();
+        reader.onload = function (e: any) {
+          _the.isImageSet = true;
+          _the.imageUrl = e.target.result;
         }
-        else {
-            console.log("Image size error");
-        }
+        reader.readAsDataURL(files[0]);
+        this.selectedFile = files[0];
+        this.onUpload();
+      }
+      else {
+        console.log("Image size error");
+      }
     }
-}
+  }
 
 }
