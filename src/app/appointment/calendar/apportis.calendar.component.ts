@@ -23,7 +23,7 @@ export class ApportisCalendarComponent implements OnInit, OnChanges {
     private selectedDate: CalendarDate;
 
     @Input() selectedDates: CalendarDate[] = [];
-    @Output() onSelectDate = new EventEmitter<CalendarDate>();
+    @Output() onSelectDate = new EventEmitter<Date>();
 
     constructor() { }
 
@@ -63,7 +63,7 @@ export class ApportisCalendarComponent implements OnInit, OnChanges {
         }
         this.selectedDate = date;
         date.selected = true;
-        this.onSelectDate.emit(date);
+        this.onSelectDate.emit(date.mDate.toDate());
     }
 
     // actions from calendar

@@ -9,7 +9,7 @@ import { Router } from '@angular/router';
 export class AppointmentConfirmationComponent implements OnInit {
 
     public patientName;
-    public appointmentDate = new Date();
+    public appointmentDate;// = new Date();
 
     constructor(private appointmentService: AppointmentService
         , private router: Router) { }
@@ -19,6 +19,9 @@ export class AppointmentConfirmationComponent implements OnInit {
             this.router.navigate(['app/appointment']);
         else {
             this.patientName = this.appointmentService.AppointmentInfo.patientName;
+            let date = this.appointmentService.AppointmentInfo.date;
+            this.appointmentDate = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + this.appointmentService.AppointmentInfo.startTime)
+           // this.appointmentDate = date.getFullYear() + ' - ' + date.getMonth() + ' - ' + date.getDate() + ' ' + this.appointmentService.AppointmentInfo.startTime;
         }
     }
 

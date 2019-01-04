@@ -12,7 +12,7 @@ export class AppointmentComponent implements OnInit {
 
   public patients: any[];
   public patientId;
-  public selectedDate;
+  public selectedDate = new Date();
   public schedules: any[];
   constructor(private appointmentService: AppointmentService
     , private router: Router) { }
