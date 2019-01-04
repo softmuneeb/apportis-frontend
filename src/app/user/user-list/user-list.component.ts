@@ -53,11 +53,7 @@ export class UserListComponent implements OnInit {
   edit(user: UserInfo) {
     let params:NavigationExtras = {
       queryParams: {
-        "userId": user.apportisUserId,
-        "firstName": user.firstName,
-        "lastName": user.lastName,
-        "email": user.email,
-        "role": user.role,
+        "": user.apportisUserId,
       }
     }
     this.router.navigate(["/app/user/edituser"], params);

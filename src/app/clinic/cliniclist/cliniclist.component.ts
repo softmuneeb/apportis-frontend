@@ -24,6 +24,7 @@ export class ClinicListComponent implements OnInit {
   getClinicList() {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
+        debugger;
         this.clinicList = data;
       }
     )
@@ -32,8 +33,7 @@ export class ClinicListComponent implements OnInit {
   edit(clinic:ClinicInfo) {
     let params:NavigationExtras = {
       queryParams: {
-        "clinic_id": clinic.clinic_id,
-        "clinic_name": clinic.clinic_name
+        "": clinic.clinic_id
       }
     }
     this.router.navigate(["/app/clinics/editclinic"], params);

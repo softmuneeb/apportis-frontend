@@ -9,20 +9,24 @@ import { AddressInfo } from './AddressInfo';
   providedIn: 'root'
 })
 export class AdminService {
+  
   private orgApiUrl = environment.apibaseUrl + "/organization";
   private userApiUrl = environment.apibaseUrl + "/user";
   private roleApiUrl = environment.apibaseUrl + "/role"
 
   constructor(private http: HttpClient) {
+  }
 
+  createClinic(clinicInfo: ClinicInfo) {
+    return this.http.post(this.orgApiUrl, clinicInfo);
   }
 
   getClinicList() {
     return this.http.get(this.orgApiUrl + "/clinic");
   }
 
-  createClinic(clinicInfo: ClinicInfo) {
-    return this.http.post(this.orgApiUrl, clinicInfo);
+  getClinicInfo(id: number) {
+    return this.http.get(this.orgApiUrl + "/clinic/" + id);
   }
 
   getUserList(firstname: string, lastname: string, role: string) {

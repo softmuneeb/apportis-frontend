@@ -17,7 +17,9 @@ export class EditUserComponent implements OnInit {
   roleList: RoleInfo[] = [];
   clinicList: ClinicInfo[] = [];
 
-  @Input() userInfo: UserInfo = new UserInfo();
+  //@Input() 
+  userInfo: UserInfo = new UserInfo();
+
   firstName: string = '';
   lastName: string = '';
   email: string = '';
@@ -29,13 +31,29 @@ export class EditUserComponent implements OnInit {
   constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute) { }
 
   ngOnInit() {
-    debugger;
-    this.userInfo.firstName = this.route.snapshot.queryParams['firstName'];
-    this.userInfo.lastName = this.route.snapshot.queryParams['lastName'];
-    this.userInfo.email = this.route.snapshot.queryParams['email'];
-    this.userInfo.role = this.route.snapshot.queryParams['role'];
-    this.userInfo.apportisUserId = this.route.snapshot.queryParams['userId'];
+    // this.userInfo.firstName = this.route.snapshot.queryParams['firstName'];
+    // this.userInfo.lastName = this.route.snapshot.queryParams['lastName'];
+    // this.userInfo.email = this.route.snapshot.queryParams['email'];
+    // this.userInfo.role = this.route.snapshot.queryParams['role'];
+    //this.userInfo.apportisUserId = this.route.snapshot.queryParams['userId'];
+    if (this.route.snapshot.queryParams[""] != null) {
+      this.getUser(this.route.snapshot.queryParams[""]);
+    }
     this.getApplicationRole();
+  }
+
+  getUser(id: number){
+    debugger;
+    this.userService.getAnyUserInfo(id).subscribe(
+      (data: any) => {
+        debugger;
+        this.userInfo.firstName = data['user']['firstName'];
+        this.userInfo.lastName = data['user']['lastName'];
+        this.userInfo.email = data['user']['email'];
+        this.userInfo.role = data['user']['role'];
+        this.userInfo.apportisUserId = data['user']['apportisUserId'];
+      }
+    )
   }
 
   getApplicationRole() {

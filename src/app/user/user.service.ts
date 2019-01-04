@@ -52,10 +52,15 @@ export class UserService {
     return this.http.get(this.userApiUrl + "/profileInfo");
   }
 
+  //this is for getting the appUser info
   getUserInfo() {
     return this.http.get(this.userApiUrl + "/Info");
   }
 
+  //this is for getting any user info
+  getAnyUserInfo(id: number){
+    return this.http.get(this.userApiUrl + "/Info/" + id);
+  }
   getAddressInfo(id: number): any {
     return this.http.get(this.userApiUrl + "/address/" + id);
   }

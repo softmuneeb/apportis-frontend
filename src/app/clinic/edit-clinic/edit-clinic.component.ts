@@ -17,7 +17,7 @@ import { UserInfo } from 'src/app/user/UserInfo';
 })
 export class EditClinicComponent implements OnInit {
 
-  @Input() clinicInfo: ClinicInfo = new ClinicInfo();
+  clinicInfo: ClinicInfo = new ClinicInfo();
   addressInfo: AddressInfo = new AddressInfo();
   userInfo: UserInfo = new UserInfo();
   name: string;
@@ -27,13 +27,13 @@ export class EditClinicComponent implements OnInit {
   lastname: string;
   role: string;
   email: string;
-  initDone:boolean = false;
+  initDone: boolean = false;
 
-  roleList: string[] = [] ;
+  roleList: string[] = [];
 
   @ViewChild("addressEl") addressElementRef: ElementRef;
- 
-  constructor(private userService: UserService, private adminService: AdminService, private router: Router, private route: ActivatedRoute) { 
+
+  constructor(private userService: UserService, private adminService: AdminService, private router: Router, private route: ActivatedRoute) {
 
   }
 
@@ -48,13 +48,15 @@ export class EditClinicComponent implements OnInit {
     });
     */
     debugger;
-    this.clinicInfo.clinic_id = this.route.snapshot.queryParams['clinic_id'];
-    this.clinicInfo.clinic_name = this.route.snapshot.queryParams['clinic_name'];
+    if (this.route.snapshot.queryParams[''] != null) {
+      this.getClinicInfo(this.route.snapshot.queryParams['']);
+    }
+
     this.initDone = true;
     this.initializeGooglePlacesAutoComplete();
   }
 
-  initializeGooglePlacesAutoComplete(){
+  initializeGooglePlacesAutoComplete() {
     let autocomplete = new google.maps.places.Autocomplete(this.addressElementRef.nativeElement, {
       types: ["geocode"],
       componentRestrictions: {
@@ -64,7 +66,7 @@ export class EditClinicComponent implements OnInit {
     autocomplete.addListener("place_changed", () => {
       let place: google.maps.places.PlaceResult = autocomplete.getPlace();
       // Place object has all the required fields of the address
-      console.log(place); 
+      console.log(place);
       // This is how you can retrieve fields from place object (latitude, longitude, streetName, streetNumber, city, state, zip)
       let latitude = place.geometry.location.lat();
       let longitude = place.geometry.location.lng();
@@ -80,6 +82,7 @@ export class EditClinicComponent implements OnInit {
           }
           if (place.address_components[i].types[j] == "locality") {
             let city = place.address_components[i].long_name;
+            debugger;
             this.addressInfo.city = city;
           }
           if (place.address_components[i].types[j] == "administrative_area_level_1") {
@@ -93,14 +96,14 @@ export class EditClinicComponent implements OnInit {
         }
       }
       // You can look at the place.address_components multi-dimensional array for any other fields
-     });
+    });
   }
 
   createNewClinic() {
     this.clinicInfo.address = this.addressInfo;
     debugger;
     this.adminService.createClinic(this.clinicInfo).subscribe(
-      (data:any) => {
+      (data: any) => {
         this.router.navigate(["/app/clinics"]);
       }
     )
@@ -114,5 +117,15 @@ export class EditClinicComponent implements OnInit {
     )
   }
 
-  
+  getClinicInfo(id: number) {
+    this.adminService.getClinicInfo(id).subscribe(
+      (data: any) => {
+        debugger;
+        this.clinicInfo.clinic_name = data['clinic']['clinic_name'];
+        this.clinicInfo.clinic_id = data['clinic']['clinic_id'];
+        this.clinicInfo.address_id = data['clinic']['address_id'];
+      }
+    )
+  }
+
 }
