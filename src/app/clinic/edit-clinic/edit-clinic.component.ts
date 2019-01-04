@@ -29,6 +29,8 @@ export class EditClinicComponent implements OnInit {
   email: string;
   initDone: boolean = false;
 
+  addressStr: string = "100 West Old Wilson Bridge Rd, Suite 216, Worthington, OH, 43085";
+
   roleList: string[] = [];
 
   @ViewChild("addressEl") addressElementRef: ElementRef;
