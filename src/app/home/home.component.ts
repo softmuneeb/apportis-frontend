@@ -18,10 +18,10 @@ export class HomeComponent implements OnInit {
     { icon: 'fa fa-sitemap', menu: 'Organizations', route: '/app/settings', role: Role.SysAdmin },
     { icon: 'fa-map-marker', menu: 'Clinics', route: '/app/clinics', role: Role.OrgAdmin },
     { icon: 'fa-users', menu: 'Users', route: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
-    { icon: 'fa fa-clock-o', menu: 'Waiting Room', route: '/app/room/waiting', role: Role.Clinician },
+    { icon: 'fa fa-hourglass-half', menu: 'Waiting Room', route: '/app/room/waiting', role: Role.Clinician },
     { icon: 'fa fa-bell', menu: 'Emergency Room', route: '/app/room/emergency', role: Role.Clinician },
     { icon: 'fa fa-calendar-check-o', menu: 'Schedule', route: '/app/schedule', role: Role.Clinician },
-    { icon: 'fa-users', menu: 'Appointments', route: '/app/appointment/list', role: Role.Clinician },
+    { icon: 'fa fa-calendar', menu: 'Appointments', route: '/app/appointment/list', role: Role.Clinician },
     { icon: 'fa-users', menu: 'Patients', route: '/app/patients', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin }
   ];
 

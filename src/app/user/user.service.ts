@@ -88,12 +88,4 @@ export class UserService {
     return localStorage.getItem("AuthToken");
   }
 
-  setUserName(username: string) {
-    localStorage.setItem("username", username);
-  }
-
-  setUserId(id: string) {
-    localStorage.setItem("user_id", id);
-  }
-
 }
