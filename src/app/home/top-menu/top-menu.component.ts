@@ -14,12 +14,14 @@ export class TopMenuComponent implements OnInit {
 
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
+  profileImageUrl: any;
 
   constructor(private userService: UserService) { }
 
   ngOnInit() {
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
+      this.profileImageUrl = info.profileImageUrl;
       this.userInfoLoaded.emit(info);
     });
   }
