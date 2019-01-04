@@ -27,10 +27,7 @@ export class ProfileComponent implements OnInit {
     this.userService.getUserProfileInfo().subscribe((result: any) => {
       this.userInfo = result.userInfo;
       this.addressInfo = result.addressInfo;
-      if (this.userInfo.profileImageUrl == "" || this.userInfo.profileImageUrl == null) {
-        this.profileImg.profileImageUrl = "https://storage.googleapis.com/apportis-user-profile-img/Erik-Jezz-2";
-      }
-      else {
+      if (this.userInfo.profileImageUrl) {
         this.profileImg.profileImageUrl = this.userInfo.profileImageUrl;
       }
       this.initForm();

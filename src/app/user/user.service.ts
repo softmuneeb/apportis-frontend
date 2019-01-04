@@ -71,8 +71,6 @@ export class UserService {
   setProfileImg(image) {
     let formdata = new FormData();
     formdata.append('image', image);
-    formdata.append('name', this.CurrentUser.firstName + "-" + this.CurrentUser.lastName + "-" + this.CurrentUser.apportisUserId);
-    formdata.append('userId', this.CurrentUser.apportisUserId.toString());
     return this.http.post(this.userApiUrl + "/image", formdata);
   }
 
