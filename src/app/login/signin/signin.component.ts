@@ -33,9 +33,9 @@ export class SigninComponent implements OnInit {
     if (this.signinForm.valid) {
       this.signinInfo.email = this.signinForm.value.email;
       this.signinInfo.password = this.signinForm.value.password;
-
+      debugger;
       this.userService.signIn(this.signinInfo).subscribe((data: HttpResponse<any>) => {
-        this.onSigninSuccess(data["token"]);
+        this.onSigninSuccess(data);
       }, ((err: HttpErrorResponse) => {
         this.onSignInFail();
       })
@@ -47,8 +47,8 @@ export class SigninComponent implements OnInit {
   }
 
 
-  onSigninSuccess(token: string) {
-    this.userService.setAuthToken(token);
+  onSigninSuccess(data: any) {
+    this.userService.setAuthToken(data['token']);
     this.router.navigate(["/app/dashboard"]);
   }
 

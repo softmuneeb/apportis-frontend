@@ -10,14 +10,15 @@ import { ApportisCalendarComponent } from "./calendar/apportis.calendar.componen
 import { MatSelectModule } from "@angular/material";
 import { AppointmentService } from "./appointment.service";
 import { AppointmentConfirmationComponent } from "./appointment-confirmation/appointment.confirmation.component";
-
+import { PatientApptListComponent } from "./patient-appt-list/patient-appt-list.component";
 
 @NgModule({
     declarations: [
         AppointmentListComponent,
         AppointmentComponent,
         ApportisCalendarComponent,
-        AppointmentConfirmationComponent
+        AppointmentConfirmationComponent,
+        PatientApptListComponent
     ],
     imports: [
         CommonModule,

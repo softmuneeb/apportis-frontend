@@ -33,7 +33,6 @@ export class ProfileImgComponent implements OnInit {
 
   onUploadSucess(imageUrl: string) {
     this.profileImageUrl = imageUrl;
-    window.alert("Your profile image has been updated!")
   }
 
   getUserImage() {

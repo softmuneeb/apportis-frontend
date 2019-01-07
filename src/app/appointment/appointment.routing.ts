@@ -5,8 +5,8 @@ import { AppointmentComponent } from "./appointment/appointment.component";
 import { AppointmentConfirmationComponent } from "./appointment-confirmation/appointment.confirmation.component";
 
 const routes: Routes = [
-    { path: 'list', component: AppointmentListComponent },
-    { path: '', component: AppointmentComponent },
+    { path: '', component: AppointmentListComponent },
+    { path: 'editappointment', component: AppointmentComponent },
     { path: 'confirm', component: AppointmentConfirmationComponent }
 ]
 

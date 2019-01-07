@@ -11,7 +11,8 @@
     </div>
     <div class="col-md-8">
       <label class="control-label" for="address">Address</label>
-      <input name="address" type="text" class="form-control" id="address" #addressEl required [(ngModel)]="addressInfo">
+      <input name="address" type="text" class="form-control" id="address" #addressEl required [(ngModel)]="currentAddress" 
+      #address="ngModel" [class.is-invalid]="address.invalid && address.touched">
     </div>
   </div>
   <div class="row mt-4 offset-4">
@@ -19,7 +20,7 @@
       <button class="btn btn-sm btn-apportis-tertiary" type="submit" routerLink="/app/clinics">Back</button>
     </div>
     <div class="pl-5">
-      <button (click)="createNewClinic()" class="btn btn-sm btn-apportis-tertiary" type="submit">Save</button>
+      <button (click)="saveClinic()" class="btn btn-sm btn-apportis-tertiary" type="submit">Save</button>
     </div>
   </div>
 </form>

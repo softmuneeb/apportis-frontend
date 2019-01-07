@@ -19,19 +19,20 @@ export class DashboardComponent implements OnInit {
     //alert(this.userService.CurrentUser);
     if (this.userService.CurrentUser) {
       this.getUserRole();
+      this.reDirectRoute();
     }
     else {
       let userLoad = this.userService.userInfoLoaded.subscribe(userInfo => {
         if (userInfo) {
           this.getUserRole();
           userLoad.unsubscribe();
+          this.reDirectRoute();
         }
       });
     }
   }
 
   getUserRole() {
-
     if (this.userService.CurrentUser.roles.indexOf(Role.SysAdmin) > -1)
       this.userRole = Role.SysAdmin;
     else if (this.userService.CurrentUser.roles.indexOf(Role.OrgAdmin) > -1)
@@ -43,5 +44,24 @@ export class DashboardComponent implements OnInit {
     else if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1)
       this.userRole = Role.Clinician;
 
+  }
+
+  reDirectRoute() {
+    debugger;
+    if (this.userRole == Role.Patient){
+      this.router.navigate(["/app/appointment"]);
+    }
+    else if (this.userRole == Role.Clinician ){
+      this.router.navigate(["/app/room/waiting"]);
+    }
+    else if (this.userRole == Role.ClinicAdmin){
+      this.router.navigate(["/app/user"]);
+    }
+    else if (this.userRole == Role.OrgAdmin) {
+      this.router.navigate(["/app/clinics"]);
+    }
+    else if (this.userRole == Role.SysAdmin) {
+      this.router.navigate(["/app/clinics"]);
+    }
   }
 }

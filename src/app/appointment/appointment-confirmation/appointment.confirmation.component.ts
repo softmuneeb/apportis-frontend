@@ -26,7 +26,7 @@ export class AppointmentConfirmationComponent implements OnInit {
     }
 
     public confirm() {
-        this.router.navigate(['app/appointment/list']);
+        this.router.navigate(['app/appointment']);
     }
 }
 

@@ -29,7 +29,7 @@ export class EditClinicComponent implements OnInit {
   email: string;
   initDone: boolean = false;
 
-  addressStr: string = "100 West Old Wilson Bridge Rd, Suite 216, Worthington, OH, 43085";
+  currentAddress: string = '';
 
   roleList: string[] = [];
 
@@ -49,7 +49,6 @@ export class EditClinicComponent implements OnInit {
       
     });
     */
-    debugger;
     if (this.route.snapshot.queryParams[''] != null) {
       this.getClinicInfo(this.route.snapshot.queryParams['']);
     }
@@ -101,9 +100,11 @@ export class EditClinicComponent implements OnInit {
     });
   }
 
-  createNewClinic() {
-    this.clinicInfo.address = this.addressInfo;
-    debugger;
+  saveClinic() {
+    if (this.addressInfo.address1 != '' && this.addressInfo.address1 != null)   
+      this.clinicInfo.address = this.addressInfo;
+    else 
+      this.clinicInfo.address = null;
     this.adminService.createClinic(this.clinicInfo).subscribe(
       (data: any) => {
         this.router.navigate(["/app/clinics"]);
@@ -123,9 +124,14 @@ export class EditClinicComponent implements OnInit {
     this.adminService.getClinicInfo(id).subscribe(
       (data: any) => {
         debugger;
-        this.clinicInfo.clinic_name = data['clinic']['clinic_name'];
-        this.clinicInfo.clinic_id = data['clinic']['clinic_id'];
-        this.clinicInfo.address_id = data['clinic']['address_id'];
+        this.clinicInfo.clinic_name = data.clinic.clinic_name;
+        this.clinicInfo.clinic_id = data.clinic.clinic_id;
+        this.clinicInfo.address_id = data.clinic.address_id;
+        this.currentAddress = data.clinic.address.address1;
+        if (data.clinic.address.address2 != '') {
+          this.currentAddress = this.currentAddress + ', ' + data.clinic.address.address2;
+        } 
+        this.currentAddress = this.currentAddress + ', ' + data.clinic.address.city + ', ' + data.clinic.address.state + ', ' + data.clinic.address.zip;
       }
     )
   }

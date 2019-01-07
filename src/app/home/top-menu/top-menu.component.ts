@@ -11,6 +11,7 @@ export class TopMenuComponent implements OnInit {
 
   userInfo: UserInfo = new UserInfo();
   username: string;
+  role: string;
 
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
@@ -20,7 +21,9 @@ export class TopMenuComponent implements OnInit {
 
   ngOnInit() {
     this.userService.getUserInfo().subscribe((info: any) => {
+      debugger;
       this.username = info.firstName + ' ' + info.lastName;
+      this.role = info.roles[0]; 
       this.profileImageUrl = info.profileImageUrl;
       this.userInfoLoaded.emit(info);
     });
@@ -39,6 +42,7 @@ export class TopMenuComponent implements OnInit {
   }
 
   signOut() {
+    this.userService.CurrentUser = null;
     localStorage.clear();
   }
 
