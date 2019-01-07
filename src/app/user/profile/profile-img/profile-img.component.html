@@ -1,6 +1,6 @@
 <a (click)="imageClicked()">
-    <img id="img1" src={{imageUrl}} class="img-fluid" style="height:160px" *ngIf="isImageSet">
-    <img id="img2" src={{profileImageUrl}} class="img-fluid" style="height:160px" *ngIf="!isImageSet">
+    <img id="img1" src={{imageUrl}} class="img-fluid" style="height:160px" *ngIf="!isImageSet">
+    <img id="img2" src={{profileImageUrl}} class="img-fluid" style="height:160px" *ngIf="isImageSet">
     <img src="#" [hidden]="true" class="img-circle img-display" id="profileImage" (click)="imageClicked()">
 </a>
 <br>

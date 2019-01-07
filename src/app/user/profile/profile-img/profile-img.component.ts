@@ -12,9 +12,17 @@ import { Router } from '@angular/router';
 export class ProfileImgComponent implements OnInit {
 
   selectedFile: File = null;
-  imageUrl: string = "https://via.placeholder.com/150";
+  imageUrl: string = "assets/images/profile-icon.png";
   isImageSet: boolean = false;
-  public profileImageUrl: string;
+  public _profileImageUrl: string;
+
+  get profileImageUrl(): any {
+    return this._profileImageUrl;
+  }
+  set profileImageUrl(user: any) {
+    this._profileImageUrl = user;
+    this.isImageSet = true;
+  }
 
   constructor(private userService: UserService, private router: Router, private zone: NgZone) {
   }
@@ -67,6 +75,7 @@ export class ProfileImgComponent implements OnInit {
         }
         reader.readAsDataURL(files[0]);
         this.selectedFile = files[0];
+        this.isImageSet = true;
         this.onUpload();
       }
       else {
