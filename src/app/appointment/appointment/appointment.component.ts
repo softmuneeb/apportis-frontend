@@ -79,7 +79,8 @@ export class AppointmentComponent implements OnInit {
       this.appointmentService.AppointmentInfo.startTime = schedule.startTime;
       this.appointmentService.AppointmentInfo.endTime = schedule.endTime;
       this.appointmentService.AppointmentInfo.patientId = _the.patientId;
-      
+      this.appointmentService.AppointmentInfo.typeId = _the.typeId;
+
       this.router.navigate(['app/appointment/confirm']);
     }
   }

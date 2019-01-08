@@ -4,4 +4,5 @@ export interface Appointment {
     startTime: string;
     endTime: string;
     date: Date;
+    typeId: number;
 }
