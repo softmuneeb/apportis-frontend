@@ -2,7 +2,7 @@
 @import "../node_modules/angular-calendar/css/angular-calendar.css";
 @import "~@angular/material/prebuilt-themes/indigo-pink.css";
 @import '~material-design-icons/iconfont/material-icons.css';
-
+@import "~angular-notifier/styles";
 
 
 /* You can add global styles to this file, and also import other style files */
@@ -163,4 +163,7 @@ a, a:hover {
 }
 .grid-link{
     cursor: pointer;
+}
+.not-valid{
+    border:1px solid red;
 }

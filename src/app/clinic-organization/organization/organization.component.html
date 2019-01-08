@@ -1,23 +1,24 @@
 <div class="container mt-3">
     <div class="row">
-        <form [formGroup]="orgForm" (ngSubmit)="onOrgSave()" class="col-md-8">
+        <div class="col-md-8">
             <div class="row">
                 <div class="col-md-6 form-group">
                     <label for="ClinicOrgName">Organization Name</label>
-                    <input type="text" formControlName="ClinicOrgName" class="form-control" id="ClinicalOrgName"
-                        required>
+                    <input [ngClass]="{'not-valid': !clinicOrgName && !isPageLoad}" type="text" [(ngModel)]="clinicOrgName"
+                        class="form-control" required>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12">
                     <div class="col-md-6">
-                        <button style="width:100px;float:left;" type="submit" class="btn btn-apportis-primary btn-block btn-md mb-3">Save</button>
+                        <button (click)="onOrgSave()" style="width:100px;float:left;" class="btn btn-apportis-primary btn-block btn-md mb-3">Save</button>
                     </div>
                     <div class="col-md-6">
                         <button style="width:100px;float:right;" (click)="onCancel()" class="btn btn-apportis-primary btn-block btn-md mb-3">Cancel</button>
                     </div>
                 </div>
             </div>
-        </form>
+        </div>
     </div>
 </div>
+<notifier-container></notifier-container>

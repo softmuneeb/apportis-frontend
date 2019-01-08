@@ -8,7 +8,7 @@ import { OrgService } from '../org.service';
     styleUrls: ['./org-list.component.scss']
 })
 export class OrgListComponent implements OnInit {
-    displayedColumns: string[] = ['ClinicalOrgName', 'SelectOrganization','ClinicalOrgId'];
+    displayedColumns: string[] = ['ClinicalOrgName', 'SelectOrganization', 'ClinicalOrgId'];
     orgList: any[] = [];
 
     constructor(private orgService: OrgService, private router: Router) { }
@@ -24,12 +24,12 @@ export class OrgListComponent implements OnInit {
             }
         )
     }
-    editOrganization(element: any){
-        this.orgService.orgId=element.clinicalOrgId;
-        this.router.navigate(['/app/organization']);
+    editOrganization(element: any) {
+        //this.orgService.orgId = element.clinicalOrgId;
+        this.router.navigate(['/app/organization/info', element.clinicalOrgId]);
     }
-    saveOrganization(){
-        this.orgService.orgId = 0;
+    saveOrganization() {
+       // this.orgService.orgId = 0;
         this.router.navigate(['/app/organization']);
     }
 

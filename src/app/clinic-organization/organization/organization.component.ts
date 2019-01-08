@@ -1,55 +1,57 @@
-import { Component,OnInit } from "@angular/core";
-import { FormGroup, FormBuilder, Validators, FormControl,ReactiveFormsModule  } from '@angular/forms';
+import { Component, OnInit } from "@angular/core";
+import { FormGroup, FormBuilder, Validators, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { OrgService } from "../org.service";
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
+import { NotifierService } from "angular-notifier";
 
 @Component({
     selector: 'app-organization',
     templateUrl: './organization.component.html',
     styleUrls: ['./organization.component.scss']
 })
-export class OrganizationComponent implements OnInit{
+export class OrganizationComponent implements OnInit {
 
-    orgForm:FormGroup;
-    ClinicalOrgName:string;
+    clinicOrgName: string;
+    isPageLoad: boolean = true;
 
-    orgId:any;
+    orgId: number;
 
-    constructor(private fb: FormBuilder,private orgService: OrgService,private router: Router){}
-
-    ngOnInit() { 
-        this.initDefaultForm();
-       this.orgService.getOrganizationDetails().subscribe(
-           (data:any)=>{
-               console.log(data);
-               this.ClinicalOrgName = data.clinicalOrgName;
-               this.initForm();
-           }
-           
-       );
-    }
-    initDefaultForm() {
-        this.orgForm=this.fb.group({
-            'ClinicOrgName':new FormControl('',Validators.required)
-        });
-    }
-    initForm() {
-        this.orgForm=this.fb.group({
-            'ClinicOrgName':new FormControl(this.ClinicalOrgName,Validators.required)
-        });
-    }
-    onOrgSave(){
-        this.orgService.saveOrganization(this.orgForm.value.ClinicOrgName).subscribe((data: HttpResponse<any>) => {
-            window.alert("Your information has been saved!")
-          },
-            ((err: HttpErrorResponse) => {
+    constructor(private route: ActivatedRoute, private orgService: OrgService, private router: Router,  private notifier: NotifierService) {
       
-            })
-          )
+     }
+
+    ngOnInit() {
+        this.orgId = 0;
+        this.route.params.subscribe(params => {
+            if (params['orgId']) {
+                this.orgId = params['orgId'];
+                this.orgService.getOrganizationDetails(this.orgId).subscribe(
+                    (data: any) => {
+                        this.clinicOrgName = data.clinicalOrgName;
+                    }
+                );
+            }
+        })
+
     }
 
-    onCancel(){
+    onOrgSave() {
+        this.isPageLoad = false;
+        if (this.clinicOrgName) {
+            this.orgService.saveOrganization(this.clinicOrgName, this.orgId).subscribe((data: HttpResponse<any>) => {
+      
+                this.notifier.notify('success', 'Your information has been saved!');
+                //this.router.navigate(['/app/organization/list']);
+            },
+                ((err: HttpErrorResponse) => {
+
+                })
+            )
+        }
+    }
+
+    onCancel() {
         this.router.navigate(['/app/organization/list']);
     }
 }
