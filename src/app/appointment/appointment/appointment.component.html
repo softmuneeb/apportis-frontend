@@ -8,8 +8,8 @@
     <label>Patient:</label>
     <div style="display:inline-block;width:25%;margin-left: 50px;">
       <mat-select [(ngModel)]="patientId" placeholder="Patient">
-        <mat-option *ngFor="let patient of patients" [value]="patient.patientId">
-          {{patient.patientName}}
+        <mat-option *ngFor="let patient of patients" [value]="patient.apportisUserId">
+          {{patient.displayName}}
         </mat-option>
       </mat-select>
     </div>

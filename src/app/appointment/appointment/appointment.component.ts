@@ -24,14 +24,13 @@ export class AppointmentComponent implements OnInit {
 
   ngOnInit() {
     this.loadPatients();
-    // this.loadSchedules();
     this.loadAppointmentTypes();
   }
 
   private loadPatients() {
-    this.patients = [];
-    this.patients.push({ 'patientName': 'John Xavier', 'patientId': 'adsasd' });
-    this.patients.push({ 'patientName': 'David Lear', 'patientId': 'adsasd' });
+    this.appointmentService.getPatients().subscribe((patients: any) => {
+      this.patients = patients;
+    })
   }
 
   private loadAppointmentTypes() {
@@ -72,14 +71,15 @@ export class AppointmentComponent implements OnInit {
     if (_the.patientId && this.selectedDate) {
       this.appointmentService.AppointmentInfo = <Appointment>{};
       let patients = this.patients.filter(function (item) {
-        return item.patientId == _the.patientId;
+        return item.apportisUserId == _the.patientId;
       });
 
-      this.appointmentService.AppointmentInfo.patientName = patients[0].patientName;
+      this.appointmentService.AppointmentInfo.patientName = patients[0].displayName;
       this.appointmentService.AppointmentInfo.date = this.selectedDate;
       this.appointmentService.AppointmentInfo.startTime = schedule.startTime;
       this.appointmentService.AppointmentInfo.endTime = schedule.endTime;
-
+      this.appointmentService.AppointmentInfo.patientId = _the.patientId;
+      
       this.router.navigate(['app/appointment/confirm']);
     }
   }

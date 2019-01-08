@@ -21,11 +21,11 @@ export class AppointmentConfirmationComponent implements OnInit {
             this.patientName = this.appointmentService.AppointmentInfo.patientName;
             let date = this.appointmentService.AppointmentInfo.date;
             this.appointmentDate = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + this.appointmentService.AppointmentInfo.startTime)
-           // this.appointmentDate = date.getFullYear() + ' - ' + date.getMonth() + ' - ' + date.getDate() + ' ' + this.appointmentService.AppointmentInfo.startTime;
         }
     }
 
     public confirm() {
+
         this.router.navigate(['app/appointment']);
     }
 }
