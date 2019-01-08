@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { OrgService } from '../org.service';
 
 @Component({
     selector: 'app-org-list',
@@ -6,7 +8,22 @@ import { Component, OnInit } from '@angular/core';
     styleUrls: ['./org-list.component.scss']
 })
 export class OrgListComponent implements OnInit {
-    constructor() { }
+    displayedColumns: string[] = ['ClinicalOrgName', 'SelectOrganization','ClinicalOrgId'];
+    orgList: any[] = [];
 
-    ngOnInit(): void { }
+    constructor(private orgService: OrgService, private router: Router) { }
+
+    ngOnInit(): void {
+        this.getOrganizationList();
+    }
+
+    getOrganizationList() {
+        this.orgService.getOrganizationList().subscribe(
+            (data: any) => {
+                console.log(data);
+                this.orgList = data;
+            }
+        )
+    }
+
 }
