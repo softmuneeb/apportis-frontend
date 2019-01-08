@@ -4,7 +4,7 @@
   </div>
 
   <div class="text-center col-md-9" align="left">
-    <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="editclinic">
+    <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="editclinic" *ngIf="isOrgAdmin()">
       <i class="fa fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> Clinic</button>
   </div>
 </div>
