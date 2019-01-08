@@ -2,6 +2,7 @@ import { Component,OnInit } from "@angular/core";
 import { FormGroup, FormBuilder, Validators, FormControl,ReactiveFormsModule  } from '@angular/forms';
 import { OrgService } from "../org.service";
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-organization',
@@ -15,15 +16,18 @@ export class OrganizationComponent implements OnInit{
 
     orgId:any;
 
-    constructor(private fb: FormBuilder,private orgService: OrgService){}
+    constructor(private fb: FormBuilder,private orgService: OrgService,private router: Router){}
 
     ngOnInit() { 
         this.initDefaultForm();
-    //    this.orgService.getOrganizationDetails(this.orgId).subscribe(
-    //        (data:any)=>{
-    //            console.log(data);
-    //        }
-    //    );
+       this.orgService.getOrganizationDetails().subscribe(
+           (data:any)=>{
+               console.log(data);
+               this.ClinicalOrgName = data.clinicalOrgName;
+               this.initForm();
+           }
+           
+       );
     }
     initDefaultForm() {
         this.orgForm=this.fb.group({
@@ -32,7 +36,7 @@ export class OrganizationComponent implements OnInit{
     }
     initForm() {
         this.orgForm=this.fb.group({
-            'ClinicOrgName':new FormControl('ClinicalOrgName',Validators.required)
+            'ClinicOrgName':new FormControl(this.ClinicalOrgName,Validators.required)
         });
     }
     onOrgSave(){
@@ -43,5 +47,9 @@ export class OrganizationComponent implements OnInit{
       
             })
           )
+    }
+
+    onCancel(){
+        this.router.navigate(['/app/organization/list']);
     }
 }

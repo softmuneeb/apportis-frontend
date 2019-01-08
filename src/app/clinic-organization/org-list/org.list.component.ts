@@ -20,10 +20,17 @@ export class OrgListComponent implements OnInit {
     getOrganizationList() {
         this.orgService.getOrganizationList().subscribe(
             (data: any) => {
-                console.log(data);
                 this.orgList = data;
             }
         )
+    }
+    editOrganization(element: any){
+        this.orgService.orgId=element.clinicalOrgId;
+        this.router.navigate(['/app/organization']);
+    }
+    saveOrganization(){
+        this.orgService.orgId = 0;
+        this.router.navigate(['/app/organization']);
     }
 
 }
