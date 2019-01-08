@@ -17,9 +17,9 @@ export class OrganizationComponent implements OnInit {
 
     orgId: number;
 
-    constructor(private route: ActivatedRoute, private orgService: OrgService, private router: Router,  private notifier: NotifierService) {
-      
-     }
+    constructor(private route: ActivatedRoute, private orgService: OrgService, private router: Router, private notifier: NotifierService) {
+
+    }
 
     ngOnInit() {
         this.orgId = 0;
@@ -40,9 +40,8 @@ export class OrganizationComponent implements OnInit {
         this.isPageLoad = false;
         if (this.clinicOrgName) {
             this.orgService.saveOrganization(this.clinicOrgName, this.orgId).subscribe((data: HttpResponse<any>) => {
-      
-                this.notifier.notify('success', 'Your information has been saved!');
-                //this.router.navigate(['/app/organization/list']);
+                this.orgService.orgListLoad = true;
+                this.router.navigate(['/app/organization/list']);
             },
                 ((err: HttpErrorResponse) => {
 

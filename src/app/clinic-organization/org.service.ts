@@ -8,7 +8,8 @@ import { HttpClient, HttpParams, HttpHeaders, HttpRequest } from '@angular/commo
 })
 export class OrgService {
   public orgApiUrl = environment.apibaseUrl + "/organization";
-  
+  orgListLoad: boolean = false;
+
   constructor(private http: HttpClient) {
   }
   getOrganizationList() {
@@ -17,7 +18,7 @@ export class OrgService {
   getOrganizationDetails(orgId) {
     return this.http.get(this.orgApiUrl + "/organizationdetails/?organizationId=" + orgId);
   }
-  saveOrganization(orgName: string,orgId) {
+  saveOrganization(orgName: string, orgId) {
     const details = { ClinicalOrgId: orgId, ClinicalOrgName: orgName };
     return this.http.post(this.orgApiUrl + "/SaveClinicalOrganisation", details);
   }
