@@ -32,9 +32,13 @@
     <div class="row" *ngIf="showClinicField">
       <div class="col-md-6">
         <label class="control-label" for="clinic">Clinic</label>
-        <select name="clinic" type="text" class="form-control" id="clinic" [(ngModel)]="clinic">
-          <option *ngFor="let clinic of clinicList" value={{clinic.clinic_id}}>{{clinic.clinic_name}}</option>
-        </select>
+        <div name="clinic" type="text" class="form-control" id="clinic" [(ngModel)]="clinic">
+          <!-- <option *ngFor="let clinic of clinicList" value={{clinic.clinic_id}}>{{clinic.clinic_name}}</option> -->
+          <mat-checkbox  *ngFor="let clinic of clinicList" value={{clinic.clinic_id}}>
+              {{clinic.clinic_name}}
+          </mat-checkbox>
+        </div>
+        
       </div>
     </div>
   </div>

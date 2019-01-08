@@ -31,6 +31,7 @@ export class ClinicListComponent implements OnInit {
     console.log('isOrgAdmin:' + ret);
     return ret;
   }
+  
   ngOnInit() {
     this.getClinicList();
   }

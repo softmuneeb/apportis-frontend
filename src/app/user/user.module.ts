@@ -6,6 +6,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { UserListComponent } from './user-list/user-list.component';
 import { EditUserComponent } from './edit-user/edit-user.component';
 import { MatTableModule } from '@angular/material/table';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @NgModule({
     declarations: [
@@ -20,6 +21,7 @@ import { MatTableModule } from '@angular/material/table';
         FormsModule,
         ReactiveFormsModule,
         MatTableModule,
+        MatCheckboxModule,
     ],
     exports: [],
     providers: [],
