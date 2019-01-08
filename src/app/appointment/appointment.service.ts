@@ -1,14 +1,28 @@
 import { Injectable } from '@angular/core';
 import { Appointment } from './appointment';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environments/environment';
 
 @Injectable()
 export class AppointmentService {
 
-    private _appointment: Appointment;
-    get AppointmentInfo(): Appointment {
-      return this._appointment;
-    }
-    set AppointmentInfo(appointment: Appointment) {
-      this._appointment = appointment;
-    }
+  private baseUrl = environment.apibaseUrl;
+
+  constructor(private http: HttpClient) { }
+
+  private _appointment: Appointment;
+  get AppointmentInfo(): Appointment {
+    return this._appointment;
+  }
+  set AppointmentInfo(appointment: Appointment) {
+    this._appointment = appointment;
+  }
+
+  public getAppointmentTypes() {
+    return this.http.get(this.baseUrl + '/appointment/types');
+  }
+
+  public getAppointmentSlots(date, minutes) {
+    return this.http.get(this.baseUrl + '/appointment/slots?dt=' + date + '&minutes=' + minutes);
+  }
 }

@@ -11,16 +11,21 @@ import { Router } from '@angular/router';
 export class AppointmentComponent implements OnInit {
 
   public patients: any[];
-  public patientId;
+  public patientId: number;
   public selectedDate = new Date();
-  public schedules: any[];
+  public schedules: any[] = [];
+  public appointmentTypes: any[];
+  public typeId: number;
+  public slots: any[];
+  public slotSize: number;
+
   constructor(private appointmentService: AppointmentService
     , private router: Router) { }
 
   ngOnInit() {
-
     this.loadPatients();
-    this.loadSchedules();
+    // this.loadSchedules();
+    this.loadAppointmentTypes();
   }
 
   private loadPatients() {
@@ -29,19 +34,37 @@ export class AppointmentComponent implements OnInit {
     this.patients.push({ 'patientName': 'David Lear', 'patientId': 'adsasd' });
   }
 
-  private loadSchedules() {
-    this.schedules = [];
-    this.schedules.push({ 'startTime': '08:00 AM', 'endTime': '08:30 AM' });
-    this.schedules.push({ 'startTime': '08:30 AM', 'endTime': '09:00 AM', 'isBooked': true });
-    this.schedules.push({ 'startTime': '09:00 AM', 'endTime': '09:30 AM' });
-    this.schedules.push({ 'startTime': '09:30 AM', 'endTime': '10:00 AM' });
-    this.schedules.push({ 'startTime': '10:00 AM', 'endTime': '10:30 AM', 'isBooked': true });
-    this.schedules.push({ 'startTime': '10:30 AM', 'endTime': '11:00 AM' });
-    this.schedules.push({ 'startTime': '11:00 AM', 'endTime': '11:30 AM' });
-    this.schedules.push({ 'startTime': '11:30 AM', 'endTime': '12:00 PM' });
+  private loadAppointmentTypes() {
+    this.appointmentService.getAppointmentTypes().subscribe((types: any) => {
+      this.appointmentTypes = types;
+    })
   }
-  public dateSelected(date) {
+
+  public typeChanged(obj: any) {
+    let types = this.appointmentTypes.filter(function (item) {
+      return item.typeId == obj.value;
+    });
+
+    if (types.length > 0) {
+      this.slots = types[0].slotSizes;
+    }
+
+  }
+  private loadSchedules() {
+    if (this.slotSize > 0 && this.selectedDate) {
+      let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
+      this.appointmentService.getAppointmentSlots(sDate, this.slotSize).subscribe((info: any) => {
+        this.schedules = info.slots;
+      })
+    }
+  }
+  public dateSelected(date: Date) {
     this.selectedDate = date;
+    this.loadSchedules();
+  }
+
+  public slotChanged(slot) {
+    this.loadSchedules();
   }
 
   public bookNow(schedule) {
