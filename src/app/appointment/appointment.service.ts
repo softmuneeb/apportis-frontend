@@ -26,7 +26,11 @@ export class AppointmentService {
     return this.http.get(this.baseUrl + '/appointment/slots?dt=' + date + '&minutes=' + minutes);
   }
 
-  public getPatients(){
+  public getPatients() {
     return this.http.get(this.baseUrl + '/clinician/patients');
+  }
+
+  public createAppointment(appt) {
+    return this.http.post(this.baseUrl + '/appointment', appt);
   }
 }

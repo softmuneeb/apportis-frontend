@@ -35,7 +35,6 @@ export class HomeComponent implements OnInit {
   }
 
   userInfoLoaded(userInfo) {
-    debugger;
     this.userService.CurrentUser = userInfo;
     this.roleMenuitems = this.allMenuItems.filter(function (item) {
       if (item.role == '')
