@@ -18,7 +18,7 @@ export const routes: Routes = [
             { path: 'user', loadChildren: '../user/user.module#UserModule' },
             { path: 'schedule', loadChildren: '../schedule/schedule.module#ScheduleModule' },
             { path: 'room', loadChildren: '../room/room.module#RoomModule' },
-            { path: 'organization', loadChildren: '../clinic-organization/organization.module#OrganizationModule' }
+            { path: 'organization', loadChildren: '../clinic-organization/organization.module#OrganizationModule' },
         ]
     }
 ];

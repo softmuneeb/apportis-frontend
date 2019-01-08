@@ -18,11 +18,10 @@ import { AppRoutes } from './app.routes';
 import { LandingScreenComponent } from './landing-screen';
 import { ApportisCommonModule } from './common';
 
-
 @NgModule({
   declarations: [
     AppComponent,
-    LandingScreenComponent
+    LandingScreenComponent,
   ],
   imports: [
     HomeModule,

@@ -6,6 +6,7 @@ import { AddressInfo } from './AddressInfo';
 import { UserInfo } from './UserInfo';
 import { SignInInfo } from '../login/signin/signinInfo';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
+import { UserToken } from '../login/UserToken';
 
 @Injectable({
   providedIn: 'root'
@@ -92,4 +93,15 @@ export class UserService {
     return localStorage.getItem("AuthToken");
   }
 
+  getUserToken(token: string) {
+    return this.http.get(this.userApiUrl + "/invitation/" + token);
+  }
+
+  setUserPassword(userToken: UserToken) {
+    return this.http.post(this.userApiUrl + "/password", userToken);
+  }
+
+  resetUserPassword(userInfo: UserInfo) {
+    return this.http.post(this.userApiUrl + "/resetpassword", userInfo);
+  }
 }

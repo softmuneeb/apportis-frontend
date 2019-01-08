@@ -1,5 +1,5 @@
 import { Routes, } from '@angular/router';
-import { LandingScreenComponent } from './landing-screen/landing-screen.component'
+import { LandingScreenComponent } from './landing-screen/landing-screen.component';
 //import { ClinicComponent } from './clinic/cliniclist/cliniclist.component';
 
 export const AppRoutes: Routes = [

@@ -11,7 +11,8 @@ import { SideNavComponent } from './side-nav/side-nav.component';
     declarations: [
         HomeComponent
         , TopMenuComponent
-        , FooterComponent, SideNavComponent
+        , FooterComponent, 
+        SideNavComponent,
     ],
     imports: [
         CommonModule
