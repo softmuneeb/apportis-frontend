@@ -4,12 +4,32 @@
   </div>
 </div>
 <div class="patient-header">
-  <div>
+  <div style="display:inline-block;width: 30%;">
     <label>Patient:</label>
     <div style="display:inline-block;width:25%;margin-left: 50px;">
       <mat-select [(ngModel)]="patientId" placeholder="Patient">
-        <mat-option *ngFor="let patient of patients" [value]="patient.patientId">
-          {{patient.patientName}}
+        <mat-option *ngFor="let patient of patients" [value]="patient.apportisUserId">
+          {{patient.displayName}}
+        </mat-option>
+      </mat-select>
+    </div>
+  </div>
+  <div style="display:inline-block;width: 30%;">
+    <label>Appointment type:</label>
+    <div style="display:inline-block;width:25%;margin-left: 50px;">
+      <mat-select (selectionChange)="typeChanged($event)" [(ngModel)]="typeId" placeholder="Type">
+        <mat-option *ngFor="let type of appointmentTypes" [value]="type.typeId">
+          {{type.typeName}}
+        </mat-option>
+      </mat-select>
+    </div>
+  </div>
+  <div style="display:inline-block;width: 20%;">
+    <label>Slot:</label>
+    <div style="display:inline-block;width:25%;margin-left: 50px;">
+      <mat-select (selectionChange)="slotChanged($event)"  [(ngModel)]="slotSize" placeholder="Slot">
+        <mat-option *ngFor="let slot of slots" [value]="slot">
+          {{slot}}
         </mat-option>
       </mat-select>
     </div>
@@ -27,7 +47,7 @@
         <span> {{selectedDate | date:'fullDate'}}</span>
       </div>
     </div>
-    <div>
+    <div *ngIf="schedules.length>0">
       <div class="schedule" *ngFor="let schedule of schedules">
         <span> {{schedule.startTime + ' - ' + schedule.endTime}}</span>
         <a (click)="bookNow(schedule)" title="Book Now" *ngIf="!schedule.isBooked" class="grid-link" style="float:right;margin-right:10px;">
@@ -36,6 +56,9 @@
           </span>
         </a>
       </div>
+    </div>
+    <div *ngIf="schedules.length==0" class="schedule">
+      <span>No schedules available</span>
     </div>
   </div>
 </div>

@@ -1,6 +1,8 @@
 export interface Appointment {
     patientName: string;
+    patientId: number;
     startTime: string;
     endTime: string;
     date: Date;
+    typeId: number;
 }

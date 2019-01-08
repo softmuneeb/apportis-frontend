@@ -21,7 +21,6 @@ export class TopMenuComponent implements OnInit {
 
   ngOnInit() {
     this.userService.getUserInfo().subscribe((info: any) => {
-      debugger;
       this.username = info.firstName + ' ' + info.lastName;
       this.role = info.roles[0]; 
       this.profileImageUrl = info.profileImageUrl;

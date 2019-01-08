@@ -1,0 +1,25 @@
+
+import { Injectable, EventEmitter } from '@angular/core';
+import { environment } from '../../environments/environment';
+import { HttpClient, HttpParams, HttpHeaders, HttpRequest } from '@angular/common/http';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class OrgService {
+  public orgApiUrl = environment.apibaseUrl + "/organization";
+  orgListLoad: boolean = false;
+
+  constructor(private http: HttpClient) {
+  }
+  getOrganizationList() {
+    return this.http.get(this.orgApiUrl + "/organizationlist");
+  }
+  getOrganizationDetails(orgId) {
+    return this.http.get(this.orgApiUrl + "/organizationdetails/?organizationId=" + orgId);
+  }
+  saveOrganization(orgName: string, orgId) {
+    const details = { ClinicalOrgId: orgId, ClinicalOrgName: orgName };
+    return this.http.post(this.orgApiUrl + "/SaveClinicalOrganisation", details);
+  }
+}

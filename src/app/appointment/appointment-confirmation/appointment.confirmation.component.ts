@@ -8,8 +8,9 @@ import { Router } from '@angular/router';
 })
 export class AppointmentConfirmationComponent implements OnInit {
 
-    public patientName;
-    public appointmentDate;// = new Date();
+    public patientName: string;
+    public appointmentDate: Date;
+    public description: string;
 
     constructor(private appointmentService: AppointmentService
         , private router: Router) { }
@@ -21,12 +22,23 @@ export class AppointmentConfirmationComponent implements OnInit {
             this.patientName = this.appointmentService.AppointmentInfo.patientName;
             let date = this.appointmentService.AppointmentInfo.date;
             this.appointmentDate = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + this.appointmentService.AppointmentInfo.startTime)
-           // this.appointmentDate = date.getFullYear() + ' - ' + date.getMonth() + ' - ' + date.getDate() + ' ' + this.appointmentService.AppointmentInfo.startTime;
         }
     }
 
     public confirm() {
-        this.router.navigate(['app/appointment']);
+        let appt : any = {};
+        appt.description = this.description;
+        appt.typeId = this.appointmentService.AppointmentInfo.typeId;
+        appt.patientId = this.appointmentService.AppointmentInfo.patientId;
+        appt.startTime = this.appointmentService.AppointmentInfo.startTime;
+        appt.endTime = this.appointmentService.AppointmentInfo.endTime;
+        let date = this.appointmentService.AppointmentInfo.date;
+        appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
+
+        this.appointmentService.createAppointment(appt).subscribe(() => {
+            this.router.navigate(['app/appointment/list']);
+        })
+
     }
 }
 

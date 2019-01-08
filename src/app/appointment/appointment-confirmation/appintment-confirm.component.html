@@ -1,22 +1,38 @@
-<div style="margin:15%;">
-    <div>
-        <span>
+<div class="row page-header page-heade-no-link">
+    <div class="col-md-9">
+        <span>Appointment confirmation</span>
+    </div>
+</div>
+<div style="margin:20px;">
+    <div class="row" style="margin:20px;">
+        <span class="col-md-2">
             Appointment with :
         </span>
-        <span style="padding-left:10px;">
+        <span class="col-md-3" style="padding-left:10px;">
             {{patientName}}
         </span>
     </div>
-    <div style="margin-top:10px;">
-        <span>
+
+    <div class="row" style="margin:20px;">
+        <span class="col-md-2">
             Appointment time :
         </span>
-        <span style="padding-left:10px;">
+        <span class="col-md-3" style="padding-left:10px;">
             {{appointmentDate | date:'medium'}}
         </span>
     </div>
-
-    <div style="margin-top:20px;">
-        <button style="width:100px;" class="btn btn-apportis-primary btn-block" (click)="confirm()">Confirm</button>
+    <div class="row" style="margin:20px;">
+        <span class="col-md-2">
+            Description :
+        </span>
+        <span class="col-md-8" style="padding-left:10px;">
+            <textarea [(ngModel)]="description" style="height:150px;" class="form-control"></textarea>
+        </span>
+    </div>
+    <div class="row" style="margin:20px;">
+        <div class="col-md-2"></div>
+        <div class="col-md-2">
+            <button style="width:100px;" class="btn btn-apportis-primary btn-block" (click)="confirm()">Confirm</button>
+        </div>
     </div>
 </div>

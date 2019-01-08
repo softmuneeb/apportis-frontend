@@ -17,6 +17,7 @@ import { AppComponent } from './app.component';
 import { AppRoutes } from './app.routes';
 import { LandingScreenComponent } from './landing-screen';
 import { ApportisCommonModule } from './common';
+import { NotifierModule } from 'angular-notifier';
 
 @NgModule({
   declarations: [
@@ -39,7 +40,8 @@ import { ApportisCommonModule } from './common';
     ReactiveFormsModule,
     Ng4LoadingSpinnerModule.forRoot(),
     BrowserAnimationsModule,
-    NgbModule
+    NgbModule,
+    NotifierModule
   ],
   providers: [
     [DatePipe],
