@@ -106,4 +106,7 @@ export class UserService {
   switchOrganization(orgId: number) {
     return this.http.get(this.userApiUrl + "/switchorg/"+ orgId );
   }
+  switchToSysAdmin() {
+    return this.http.get(this.userApiUrl + "/swittosysadmin" );
+  }
 }

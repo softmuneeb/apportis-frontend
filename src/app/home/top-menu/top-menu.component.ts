@@ -27,6 +27,7 @@ export class TopMenuComponent implements OnInit {
           
         this.role = info.roles[0]; 
         this.profileImageUrl = info.profileImageUrl;
+        this.userService.CurrentUser = info;
         this.userInfoLoaded.emit(info);
       });
   }
@@ -46,6 +47,26 @@ export class TopMenuComponent implements OnInit {
   signOut() {
     this.userService.CurrentUser = null;
     localStorage.clear();
+  }
+  switchToSysAdmin() {
+      //this.orgService.orgId = element.clinicalOrgId;
+      debugger;
+      this.userService.switchToSysAdmin().subscribe(
+          (data: any) => {
+              debugger;
+              //this.userService.IsOrgSwitched = true;
+              //this.userService.CurrentUser.roles[0] = Role.OrgAdmin;
+       
+              this.userService.setAuthToken(data['token']);
+              //this.router.navigateByUrl('/app');
+              window.location.replace('/app');
+          },
+          (err: any) => {
+              window.alert("Failed to exit Organization!");
+          }
+      );
+
+      return false;
   }
 
 }
