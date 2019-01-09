@@ -12,9 +12,19 @@
 <div style="margin:15px;">
     <table style="width:100%" mat-table [dataSource]="apptList" class="mat-elevation-z8">
 
-        <ng-container matColumnDef="apptTime">
-            <th mat-header-cell *matHeaderCellDef> Appt. Time </th>
-            <td mat-cell *matCellDef="let element"> {{element.apptTime}} </td>
+        <ng-container matColumnDef="appointmentDt">
+            <th mat-header-cell *matHeaderCellDef> Appt. date </th>
+            <td mat-cell *matCellDef="let element"> {{element.appointmentDt | date}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="startTime">
+            <th mat-header-cell *matHeaderCellDef> Start time </th>
+            <td mat-cell *matCellDef="let element"> {{element.startTime}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="endTime">
+            <th mat-header-cell *matHeaderCellDef> End time </th>
+            <td mat-cell *matCellDef="let element"> {{element.endTime}} </td>
         </ng-container>
 
         <ng-container matColumnDef="patientName">
@@ -22,6 +32,12 @@
             <td mat-cell *matCellDef="let element"> {{element.patientName}} </td>
         </ng-container>
 
+        <ng-container matColumnDef="isPatientCheckedIn">
+            <th mat-header-cell *matHeaderCellDef> Patient Checked In </th>
+            <td mat-cell *matCellDef="let element">
+                <i *ngIf="element.isPatientCheckedIn" style="font-size: 20px;color: #56b0b6;" class="fa fa-sign-in" aria-hidden="true"></i>
+            </td>
+        </ng-container>
         <ng-container matColumnDef="appointmentId">
             <th mat-header-cell *matHeaderCellDef> </th>
             <td mat-cell *matCellDef="let element">

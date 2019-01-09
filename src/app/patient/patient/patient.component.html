@@ -1,0 +1,74 @@
+<div class="row page-header page-heade-no-link">
+    <div class="col-md-9">
+        <span>Patient</span>
+    </div>
+</div>
+<div *ngIf="!isClinician" class="row" style="margin:20px;">
+    <div class="col-md-6">
+        <label>Clinic</label>
+        <select style="width:50%" class="form-control">
+            <option>a</option>
+        </select>
+    </div>
+    <div class="col-md-6">
+        <label>Clinician</label>
+        <select aria-placeholder="aaaa" style="width:50%" class="form-control">
+            <option disabled selected></option>
+            <option>a</option>
+        </select>
+    </div>
+</div>
+<div class="row" style="margin:20px;">
+    <form [formGroup]="userform" class="col-md-8">
+        <div class="row">
+            <div class="col-md-6 form-group">
+                <label for="firstname">First name</label>
+                <input type="text" formControlName="firstname" class="form-control" id="firstname" required>
+            </div>
+            <div class="col-md-6 form-group">
+                <label for="lastname">Last name</label>
+                <input type="text" formControlName="lastname" class="form-control" id="lastname" required>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 form-group">
+                <label for="email">Email</label>
+                <input type="email" formControlName="email" class="form-control" id="email" required>
+            </div>
+            <div class="col-md-6 form-group">
+                <label for="phone">Phone number</label>
+                <input type="number" formControlName="phone" class="form-control" id="phone">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 form-group">
+                <label for="address1">Address 1</label>
+                <input type="text" formControlName="address1" class="form-control" id="address1">
+            </div>
+            <div class="col-md-6 form-group">
+                <label for="address2">Address 2</label>
+                <input type="text" formControlName="address2" class="form-control" id="address2">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 form-group">
+                <label for="city">City</label>
+                <input type="text" formControlName="city" class="form-control" id="city">
+            </div>
+            <div class="col-md-4 form-group">
+                <label for="state">State</label>
+                <input type="text" formControlName="state" class="form-control" id="state">
+            </div>
+            <div class="col-md-4 form-group">
+                <label for="zip">Zipcode</label>
+                <input type="text" formControlName="zip" class="form-control" id="zip">
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-12">
+                <button style="width:100px;float:right;" class="btn btn-apportis-primary btn-block btn-md mb-3"
+                    (click)="savePatient(); ">Save</button>
+            </div>
+        </div>
+    </form>
+</div>

@@ -7,6 +7,7 @@ import { UserInfo } from './UserInfo';
 import { SignInInfo } from '../login/signin/signinInfo';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import { UserToken } from '../login/UserToken';
+import { UserData } from './user.data';
 
 @Injectable({
   providedIn: 'root'
@@ -23,11 +24,11 @@ export class UserService {
 
   public IsOrgSwitched:boolean = false;
 
-  private _currentUser: any;
-  get CurrentUser(): any {
+  private _currentUser: UserData;
+  get CurrentUser(): UserData {
     return this._currentUser;
   }
-  set CurrentUser(user: any) {
+  set CurrentUser(user: UserData) {
     this._currentUser = user;
     this.userInfoLoader.next(user);
   }
@@ -48,7 +49,7 @@ export class UserService {
   }
 
   updateUserProfile(userInfo: UserInfo, addressInfo: AddressInfo) {
-    return this.http.put(this.userApiUrl+"/userprofile", { userInfo, addressInfo });
+    return this.http.put(this.userApiUrl + "/userprofile", { userInfo, addressInfo });
   }
 
   getUserProfileInfo() {
@@ -61,7 +62,7 @@ export class UserService {
   }
 
   //this is for getting any user info
-  getAnyUserInfo(id: number){
+  getAnyUserInfo(id: number) {
     return this.http.get(this.userApiUrl + "/Info/" + id);
   }
   getAddressInfo(id: number): any {
@@ -70,10 +71,6 @@ export class UserService {
 
   scheduleAppoinment(appointmentInfo: AppointmentInfo) {
     return this.http.post(this.testUrl + "/appointment", appointmentInfo);
-  }
-
-  getAppointment() {
-    return this.http.get(this.userApiUrl + "/appointment");
   }
 
   setProfileImg(image) {
@@ -96,7 +93,7 @@ export class UserService {
   }
 
   getUserToken(token: string) {
-    return this.http.get(this.userApiUrl + "/invitation/" + token);
+    return this.http.get(this.userApiUrl + "/validation/" + token);
   }
 
   setUserPassword(userToken: UserToken) {
