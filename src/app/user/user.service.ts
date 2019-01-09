@@ -94,7 +94,7 @@ export class UserService {
   }
 
   getUserToken(token: string) {
-    return this.http.get(this.userApiUrl + "/invitation/" + token);
+    return this.http.get(this.userApiUrl + "/validation/" + token);
   }
 
   setUserPassword(userToken: UserToken) {
