@@ -1,6 +1,7 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { UserService } from 'src/app/user/user.service';
+import { Role } from 'src/app/common/role';
 
 @Component({
   selector: 'app-top-menu',
@@ -20,12 +21,14 @@ export class TopMenuComponent implements OnInit {
   constructor(private userService: UserService) { }
 
   ngOnInit() {
-    this.userService.getUserInfo().subscribe((info: any) => {
-      this.username = info.firstName + ' ' + info.lastName;
-      this.role = info.roles[0]; 
-      this.profileImageUrl = info.profileImageUrl;
-      this.userInfoLoaded.emit(info);
-    });
+    debugger;
+      this.userService.getUserInfo().subscribe((info: any) => {
+        this.username = info.firstName + ' ' + info.lastName;  
+          
+        this.role = info.roles[0]; 
+        this.profileImageUrl = info.profileImageUrl;
+        this.userInfoLoaded.emit(info);
+      });
   }
 
   onToggleSidebar() {

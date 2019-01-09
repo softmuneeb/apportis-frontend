@@ -21,6 +21,8 @@ export class UserService {
   private userInfoLoader = new BehaviorSubject<any>(null);
   public userInfoLoaded = this.userInfoLoader.asObservable();
 
+  public IsOrgSwitched:boolean = false;
+
   private _currentUser: any;
   get CurrentUser(): any {
     return this._currentUser;
@@ -103,5 +105,8 @@ export class UserService {
 
   resetUserPassword(userInfo: UserInfo) {
     return this.http.post(this.userApiUrl + "/resetpassword", userInfo);
+  }
+  switchOrganization(orgId: number) {
+    return this.http.get(this.userApiUrl + "/switchorg/"+ orgId );
   }
 }

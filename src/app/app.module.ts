@@ -34,7 +34,10 @@ import { NotifierModule } from 'angular-notifier';
     MatTableModule,
     MatIconModule,
     BrowserModule,
-    RouterModule.forRoot(AppRoutes),
+    RouterModule.forRoot(AppRoutes, {
+      //onSameUrlNavigation: 'ignore',
+      onSameUrlNavigation: 'reload'
+    }),
     FormsModule,
     HttpClientModule,
     ReactiveFormsModule,

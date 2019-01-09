@@ -1,7 +1,9 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { OrgService } from '../org.service';
+import { UserService } from '../../user/user.service';
 import { NotifierService } from "angular-notifier";
+import { Role } from 'src/app/common/role';
 
 @Component({
     selector: 'app-org-list',
@@ -12,7 +14,7 @@ export class OrgListComponent implements OnInit {
     displayedColumns: string[] = ['ClinicalOrgName', 'SelectOrganization', 'ClinicalOrgId'];
     orgList: any[] = [];
 
-    constructor(private orgService: OrgService, private router: Router, private notifier: NotifierService) { }
+    constructor(private userService: UserService, private orgService: OrgService, private router: Router, private notifier: NotifierService) { }
 
     ngOnInit(): void {
         if (this.orgService.orgListLoad) {
@@ -40,6 +42,26 @@ export class OrgListComponent implements OnInit {
     saveOrganization() {
         // this.orgService.orgId = 0;
         this.router.navigate(['/app/organization']);
+    }
+    
+    switchOrganization(element: any) {
+        //this.orgService.orgId = element.clinicalOrgId;
+        debugger;
+        this.userService.switchOrganization(element.clinicalOrgId).subscribe(
+            (data: any) => {
+                debugger;
+                //this.userService.IsOrgSwitched = true;
+                //this.userService.CurrentUser.roles[0] = Role.OrgAdmin;
+         
+                this.userService.setAuthToken(data['token']);
+                //this.router.navigateByUrl('/app');
+                window.location.replace('/app');
+            },
+            (err: any) => {
+                window.alert("Failed to switch Organization!");
+            }
+        );
+      
     }
 
 }
