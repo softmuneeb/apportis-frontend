@@ -34,7 +34,7 @@ export class AppointmentService {
     return this.http.post(this.baseUrl + '/appointment', appt);
   }
 
-  public getAppointments(isPatient) {
-    return this.http.get(this.baseUrl + '/appointment/list?isPatient=' + isPatient);
+  public getAppointments() {
+    return this.http.get(this.baseUrl + '/appointment/list');
   }
 }

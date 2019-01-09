@@ -19,7 +19,6 @@ export class TokenInterceptor implements HttpInterceptor {
   constructor(private userService: UserService, private spinnerService: Ng4LoadingSpinnerService) {}
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
-
     this.spinnerCount += 1;
     this.spinnerService.show();
 
