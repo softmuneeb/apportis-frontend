@@ -28,6 +28,15 @@ export class EditUserComponent implements OnInit {
 
   showClinicField: boolean = false;
 
+  dropdownSettings = { 
+    singleSelection: false, 
+    text:"Select Countries",
+    selectAllText:'Select All',
+    unSelectAllText:'UnSelect All',
+    enableSearchFilter: true,
+    classes:"myclass custom-class"
+  };         
+
   constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute) { }
 
   ngOnInit() {

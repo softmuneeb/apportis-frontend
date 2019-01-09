@@ -3,9 +3,11 @@ import { ModuleWithProviders } from "@angular/core";
 import { AppointmentListComponent } from "./appointment-list/appointment-list.component";
 import { AppointmentComponent } from "./appointment/appointment.component";
 import { AppointmentConfirmationComponent } from "./appointment-confirmation/appointment.confirmation.component";
+import { PatientAppointmentListComponent } from "./patient-appointment-list/patient-appointment-list.component";
 
 const routes: Routes = [
     { path: 'list', component: AppointmentListComponent },
+    { path: 'patientlist', component: PatientAppointmentListComponent},
     { path: '', component: AppointmentComponent },
     { path: 'confirm', component: AppointmentConfirmationComponent }
 ]

@@ -9,22 +9,26 @@
     <div class="row">
       <div class="col-md-6">
         <label class="control-label" for="firstName">First Name</label>
-        <input name="firstName" type="text" required #firstName="ngModel" class="form-control" id="firstName" [(ngModel)]="userInfo.firstName" [class.is-invalid]="firstName.invalid && firstName.touched" >
+        <input name="firstName" type="text" required #firstName="ngModel" class="form-control" id="firstName"
+          [(ngModel)]="userInfo.firstName" [class.is-invalid]="firstName.invalid && firstName.touched">
       </div>
       <div class="col-md-6">
         <label class="control-label" for="lastName">Last Name</label>
-        <input name="lastName" type="text" required #lastName="ngModel" class="form-control" id="lastName" [(ngModel)]="userInfo.lastName" [class.is-invalid]="lastName.invalid && lastName.touched">
+        <input name="lastName" type="text" required #lastName="ngModel" class="form-control" id="lastName" [(ngModel)]="userInfo.lastName"
+          [class.is-invalid]="lastName.invalid && lastName.touched">
       </div>
     </div>
 
     <div class="row">
       <div class="col-md-6">
         <label class="control-label" for="email">Email</label>
-        <input name="email" type="email" required #email="ngModel" class="form-control" id="email" [(ngModel)]="userInfo.email" [class.is-invalid]="email.invalid && email.touched">
+        <input name="email" type="email" required #email="ngModel" class="form-control" id="email" [(ngModel)]="userInfo.email"
+          [class.is-invalid]="email.invalid && email.touched">
       </div>
       <div class="col-md-6">
         <label class="control-label" for="role">Role</label>
-        <select (change)="showRoleSelect()" name="role" type="text" class="form-control" id="role" [(ngModel)]="userInfo.role" required #role="ngModel" [class.is-invalid]="role.invalid && role.touched">
+        <select (change)="showRoleSelect()" name="role" type="text" class="form-control" id="role" [(ngModel)]="userInfo.role"
+          required #role="ngModel" [class.is-invalid]="role.invalid && role.touched">
           <option *ngFor="let userRole of roleList" value={{userRole.application_role_id}} [attr.selected]="userInfo.role === userRole.role_name ? 'selected' : null">{{userRole.role_name}}</option>
         </select>
       </div>
@@ -32,22 +36,25 @@
     <div class="row" *ngIf="showClinicField">
       <div class="col-md-6">
         <label class="control-label" for="clinic">Clinic</label>
-        <select multiple data-live-search="true" name="clinic" type="text" class="form-control selectpicker" id="clinic" [(ngModel)]="clinic">
-          <option *ngFor="let clinic of clinicList" value={{clinic.clinic_id}}> {{clinic.clinic_name}} <input type="checkbox" ng-model="checkbox">
+        <select multiple data-live-search="true" name="clinic" type="text" class="form-control selectpicker" id="clinic"
+          [(ngModel)]="clinic">
+          <option *ngFor="let clinic of clinicList" value={{clinic.clinic_id}}> {{clinic.clinic_name}} <input type="checkbox"
+              ng-model="checkbox">
           </option>
           <!-- <mat-checkbox  *ngFor="let clinic of clinicList" value={{clinic.clinic_id}}>
               {{clinic.clinic_name}}
           </mat-checkbox> -->
         </select>
-        
+
+        <!-- <angular4-multiselect [data]="clinicList" [(ngModel)]="selectedItems" [settings]="dropdownSettings"></angular4-multiselect> -->
+        <angular4-multiselect></angular4-multiselect>
       </div>
     </div>
   </div>
 </form>
 <div class="row pt-5">
   <div class="offset-5">
-    <button class="btn btn-sm btn-apportis-tertiary" type="submit"
-      routerLink="/app/user">Back</button>
+    <button class="btn btn-sm btn-apportis-tertiary" type="submit" routerLink="/app/user">Back</button>
   </div>
   <div class="pl-md-5">
     <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="createUser()">Save</button>

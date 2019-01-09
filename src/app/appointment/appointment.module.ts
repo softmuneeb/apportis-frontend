@@ -11,6 +11,7 @@ import { MatSelectModule } from "@angular/material";
 import { AppointmentService } from "./appointment.service";
 import { AppointmentConfirmationComponent } from "./appointment-confirmation/appointment.confirmation.component";
 import { PatientApptListComponent } from "./patient-appt-list/patient-appt-list.component";
+import { PatientAppointmentListComponent } from './patient-appointment-list/patient-appointment-list.component';
 
 @NgModule({
     declarations: [
@@ -18,7 +19,8 @@ import { PatientApptListComponent } from "./patient-appt-list/patient-appt-list.
         AppointmentComponent,
         ApportisCalendarComponent,
         AppointmentConfirmationComponent,
-        PatientApptListComponent
+        PatientApptListComponent,
+        PatientAppointmentListComponent
     ],
     imports: [
         CommonModule,

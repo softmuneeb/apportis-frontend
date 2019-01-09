@@ -15,7 +15,7 @@ export class ResetPasswordComponent implements OnInit {
   userEmail: string;
   confirmEmail: string;
   tokenIsValid: boolean = false;
-  
+
   userInfo: UserInfo = new UserInfo();
 
   constructor(private userService: UserService, private router: Router, private route: ActivatedRoute) { }
@@ -25,23 +25,20 @@ export class ResetPasswordComponent implements OnInit {
 
   onSubmit() {
     debugger;
-    if (this.userEmail == this.confirmEmail) {
-      this.userInfo.email = this.userEmail;
-      this.userService.resetUserPassword(this.userInfo).subscribe(
-        (data: any) => {
-          this.router.navigate(["/signin"]);
-        },
-        (err: HttpErrorResponse) => {
-          if (err.status === 500) {
-            window.alert('Invitation Expired or Already Used.');
-          } else {
-            window.alert("oops, something went wrong. Please try again later");
-          }
+    this.userInfo.email = this.userEmail;
+    this.userService.resetUserPassword(this.userInfo).subscribe(
+      (data: any) => {
+        this.router.navigate(["/redirect"]);
+      },
+      (err: HttpErrorResponse) => {
+        if (err.status === 500) {
+          window.alert('Invitation Expired or Already Used.');
+        } else {
+          window.alert("oops, something went wrong. Please try again later");
         }
-      );
-    } else {
-      window.alert("Your passwords did not match. Pleae try again!")
-    }
+      }
+    );
+
   }
 
 }

@@ -9,7 +9,7 @@ import { MatDialogModule } from '@angular/material/dialog';
     declarations: [
         GetHelpComponent,
         MsgBoxComponent,
-        MsgBoxPopupComponent
+        MsgBoxPopupComponent,
     ],
     imports: [
         CommonModule,

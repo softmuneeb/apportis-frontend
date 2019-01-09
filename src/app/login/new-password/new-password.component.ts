@@ -40,7 +40,7 @@ export class NewPasswordComponent implements OnInit {
       this.userToken.password = this.newPassword;
       this.userService.setUserPassword(this.userToken).subscribe(
         (data: any) => {
-          this.router.navigate(["/signin"]);  
+          this.router.navigate(["/redirect"]);  
         },
         (err: HttpErrorResponse) => {
           if (err.status === 500) {

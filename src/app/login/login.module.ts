@@ -6,12 +6,14 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NewPasswordComponent } from './new-password/new-password.component';
 import { ApportisCommonModule } from '../common';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
+import { RedirectComponent } from './redirect/redirect.component';
 
 @NgModule({
     declarations: [
         SigninComponent,
         NewPasswordComponent,
-        ResetPasswordComponent
+        ResetPasswordComponent,
+        RedirectComponent
     ],
     imports: [
         CommonModule, 
