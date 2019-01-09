@@ -28,6 +28,7 @@
         <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
           <a routerLink="/app/dashboard" class="dropdown-item">My Dashboard</a>
           <a routerLink="/app/user/profile" class="dropdown-item">My Profile</a>
+          <a href="" class="dropdown-item" (click)="switchToSysAdmin();false" *ngIf="userService.CurrentUser.isOrgSwitched">Exit Org</a>
           <a routerLink="/signin" class="dropdown-item" (click)="signOut()">Sign out</a>
         </div>
       </li>

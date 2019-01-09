@@ -1,5 +1,5 @@
 export class Role {
-    public static readonly SysAdmin = 'System Admini';
+    public static readonly SysAdmin = 'System Admin';
     public static readonly OrgAdmin = 'Organization Admin';
     public static readonly ClinicAdmin = 'Clinic Admin';
     public static readonly Clinician = 'Clinician';

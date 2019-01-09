@@ -1,6 +1,7 @@
 import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { UserService } from 'src/app/user/user.service';
+import { Role } from 'src/app/common/role';
 
 @Component({
   selector: 'app-top-menu',
@@ -20,12 +21,15 @@ export class TopMenuComponent implements OnInit {
   constructor(private userService: UserService) { }
 
   ngOnInit() {
-    this.userService.getUserInfo().subscribe((info: any) => {
-      this.username = info.firstName + ' ' + info.lastName;
-      this.role = info.roles[0]; 
-      this.profileImageUrl = info.profileImageUrl;
-      this.userInfoLoaded.emit(info);
-    });
+    debugger;
+      this.userService.getUserInfo().subscribe((info: any) => {
+        this.username = info.firstName + ' ' + info.lastName;  
+          
+        this.role = info.roles[0]; 
+        this.profileImageUrl = info.profileImageUrl;
+        this.userService.CurrentUser = info;
+        this.userInfoLoaded.emit(info);
+      });
   }
 
   onToggleSidebar() {
@@ -43,6 +47,26 @@ export class TopMenuComponent implements OnInit {
   signOut() {
     this.userService.CurrentUser = null;
     localStorage.clear();
+  }
+  switchToSysAdmin() {
+      //this.orgService.orgId = element.clinicalOrgId;
+      debugger;
+      this.userService.switchToSysAdmin().subscribe(
+          (data: any) => {
+              debugger;
+              //this.userService.IsOrgSwitched = true;
+              //this.userService.CurrentUser.roles[0] = Role.OrgAdmin;
+       
+              this.userService.setAuthToken(data['token']);
+              //this.router.navigateByUrl('/app');
+              window.location.replace('/app');
+          },
+          (err: any) => {
+              window.alert("Failed to exit Organization!");
+          }
+      );
+
+      return false;
   }
 
 }

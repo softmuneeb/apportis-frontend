@@ -43,16 +43,16 @@ export class ProfileImgComponent implements OnInit {
     this.profileImageUrl = imageUrl;
   }
 
-  getUserImage() {
-    this.userService.getProfileImage(this.userService.CurrentUser.apportis_user_id).subscribe((data: any) => {
-      if (data["imageUrl"] != null) {
-        this.imageUrl = data["imageUrl"];
-        this.isImageSet = true;
-      } else {
-        this.imageUrl = "https://via.placeholder.com/150";
-      }
-    });
-  }
+  // getUserImage() {
+  //   this.userService.getProfileImage(this.userService.CurrentUser.apportis_user_id).subscribe((data: any) => {
+  //     if (data["imageUrl"] != null) {
+  //       this.imageUrl = data["imageUrl"];
+  //       this.isImageSet = true;
+  //     } else {
+  //       this.imageUrl = "https://via.placeholder.com/150";
+  //     }
+  //   });
+  // }
 
   imageClicked() {
     var elem = document.getElementById('profileFile');

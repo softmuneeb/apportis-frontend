@@ -18,9 +18,13 @@
         <ng-container matColumnDef="SelectOrganization">
             <th mat-header-cell *matHeaderCellDef> </th>
             <td mat-cell *matCellDef="let element">
-                <a title="Select" class="grid-link" href="">
+                <!--
+                <a title="Select" class="grid-link" href="" (click)="switchOrganization(element)">
                     Select
                 </a>
+                -->
+                <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="switchOrganization(element)">
+                     Select</button>
             </td>
         </ng-container>
 
@@ -39,4 +43,3 @@
     </table>
 </div>
 
-<notifier-container></notifier-container>

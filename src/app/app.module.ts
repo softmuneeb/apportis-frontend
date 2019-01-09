@@ -17,7 +17,48 @@ import { AppComponent } from './app.component';
 import { AppRoutes } from './app.routes';
 import { LandingScreenComponent } from './landing-screen';
 import { ApportisCommonModule } from './common';
-import { NotifierModule } from 'angular-notifier';
+import { NotifierModule,NotifierOptions } from 'angular-notifier';
+
+const customNotifierOptions: NotifierOptions = {
+  position: {
+        horizontal: {
+            position: 'right',
+            distance: 12
+        },
+        vertical: {
+            position: 'top',
+            distance: 12,
+            gap: 10
+        }
+    },
+  theme: 'material',
+  behaviour: {
+    autoHide: 5000,
+    onClick: 'hide',
+    onMouseover: 'pauseAutoHide',
+    showDismissButton: true,
+    stacking: 4
+  },
+  animations: {
+    enabled: true,
+    show: {
+      preset: 'slide',
+      speed: 300,
+      easing: 'ease'
+    },
+    hide: {
+      preset: 'fade',
+      speed: 300,
+      easing: 'ease',
+      offset: 50
+    },
+    shift: {
+      speed: 300,
+      easing: 'ease'
+    },
+    overlap: 150
+  }
+};
 
 
 @NgModule({
@@ -35,15 +76,22 @@ import { NotifierModule } from 'angular-notifier';
     MatTableModule,
     MatIconModule,
     BrowserModule,
-    RouterModule.forRoot(AppRoutes),
+    RouterModule.forRoot(AppRoutes, {
+      //onSameUrlNavigation: 'ignore',
+      onSameUrlNavigation: 'reload'
+    }),
     FormsModule,
     HttpClientModule,
     ReactiveFormsModule,
     Ng4LoadingSpinnerModule.forRoot(),
     BrowserAnimationsModule,
     NgbModule,
+<<<<<<< HEAD
     NotifierModule,
 
+=======
+    NotifierModule.withConfig(customNotifierOptions)
+>>>>>>> adc6ce868ea50a109b507c9aace9f14b4ca4c956
   ],
   providers: [
     [DatePipe],

@@ -33,6 +33,7 @@ export class DashboardComponent implements OnInit {
   }
 
   getUserRole() {
+
     if (this.userService.CurrentUser.roles.indexOf(Role.SysAdmin) > -1)
       this.userRole = Role.SysAdmin;
     else if (this.userService.CurrentUser.roles.indexOf(Role.OrgAdmin) > -1)

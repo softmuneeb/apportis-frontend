@@ -1,0 +1,17 @@
+import { Injectable } from '@angular/core';
+import { environment } from 'src/environments/environment';
+import { HttpClient } from '@angular/common/http';
+
+@Injectable()
+export class PatientService {
+    private baseUrl = environment.apibaseUrl;
+
+    constructor(private http: HttpClient) { }
+
+    public getPatients(patient: string, clinic: number) {
+        return this.http.get(this.baseUrl + '/patient/list?patient=' + patient + '&clinic=' + clinic);
+    }
+    public createPatient(user: any) {
+        return this.http.post(this.baseUrl + '/patient/', user);
+    }
+}
