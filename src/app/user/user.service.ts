@@ -70,10 +70,6 @@ export class UserService {
     return this.http.post(this.testUrl + "/appointment", appointmentInfo);
   }
 
-  getAppointment() {
-    return this.http.get(this.userApiUrl + "/appointment");
-  }
-
   setProfileImg(image) {
     debugger;
     let formdata = new FormData();
