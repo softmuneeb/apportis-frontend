@@ -27,11 +27,11 @@ export class PatientApptListComponent implements OnInit {
   }
 
   getAppointmentList() {
-    this.userService.getAppointment().subscribe(
-      (data: any) => {
-        this.apptList = data;
-      }
-    )
+    // this.userService.getAppointment().subscribe(
+    //   (data: any) => {
+    //     this.apptList = data;
+    //   }
+    // )
   }
 
   public connect(element: any) {

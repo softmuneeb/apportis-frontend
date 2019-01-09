@@ -3,7 +3,7 @@
         <span>Patient</span>
     </div>
 </div>
-<div class="row" style="margin:20px;">
+<div *ngIf="!isClinician" class="row" style="margin:20px;">
     <div class="col-md-6">
         <label>Clinic</label>
         <select style="width:50%" class="form-control">
@@ -13,7 +13,7 @@
     <div class="col-md-6">
         <label>Clinician</label>
         <select aria-placeholder="aaaa" style="width:50%" class="form-control">
-            <option selected></option>
+            <option disabled selected></option>
             <option>a</option>
         </select>
     </div>
