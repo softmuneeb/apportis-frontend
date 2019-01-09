@@ -15,7 +15,8 @@ import { PatientService } from './patient.service';
     imports: [
         CommonModule,
         patientRouting,
-        FormsModule
+        FormsModule,
+        ReactiveFormsModule
     ],
     exports: [],
     providers: [

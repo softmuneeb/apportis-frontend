@@ -11,4 +11,7 @@ export class PatientService {
     public getPatients(patient: string, clinic: number) {
         return this.http.get(this.baseUrl + '/patient/list?patient=' + patient + '&clinic=' + clinic);
     }
+    public createPatient(user: any) {
+        return this.http.post(this.baseUrl + '/patient/', user);
+    }
 }
