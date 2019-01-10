@@ -13,10 +13,14 @@ import { Router, ActivatedRoute } from '@angular/router';
 })
 export class PatientComponent implements OnInit {
     public isClinician: boolean = true;
-    userform: FormGroup;
-    userInfo: UserInfo;
-    addressInfo: AddressInfo = new AddressInfo();
+    public userform: FormGroup;
+    private userInfo: UserInfo;
+    private addressInfo: AddressInfo = new AddressInfo();
     private userId: number;
+    public clinics: any[];
+    public clinicians: any[];
+    public clinicId: number;
+    public clinicianId: number;
 
     constructor(private userService: UserService
         , private fb: FormBuilder
@@ -38,14 +42,35 @@ export class PatientComponent implements OnInit {
             }
         })
         if (this.userService.CurrentUser) {
-
+            this.showClinic(this.userService.CurrentUser.roles)
+        }
+        else {
+            this.userService.userInfoLoaded.subscribe(info => {
+                this.showClinic(this.userService.CurrentUser.roles)
+            })
         }
 
+        this.patientService.getClinics().subscribe((clinics: any[]) => {
+            this.clinics = clinics;
+            if (clinics.length == 1) {
+                this.clinicId = clinics[0].clinicId;
+                this.loadClinicians(clinics[0].clinicId);
+            }
+        });
+    }
 
+    public clinicChanged() {
+        this.loadClinicians(this.clinicId)
+    }
+
+    private loadClinicians(clinicId: number) {
+        this.patientService.loadClinicians(clinicId).subscribe((list: any[]) => {
+            this.clinicians = list;
+        });
     }
 
     public showClinic(role) {
-        if (role != Role.Clinician) {
+        if (role.indexOf(Role.Clinician) == -1) {
             this.isClinician = false;
         }
     }
@@ -53,6 +78,8 @@ export class PatientComponent implements OnInit {
     public savePatient() {
         let userInfo: any = this.userform.value;
         userInfo.Address = {};
+        userInfo.clinicId = this.clinicId;
+        userInfo.clinicianRefId = this.clinicianId;
         userInfo.apportisUserId = this.userId;
         userInfo.Address.address1 = this.userform.value.address1;
         userInfo.Address.address2 = this.userform.value.address2;

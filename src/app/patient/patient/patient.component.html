@@ -3,18 +3,23 @@
         <span>Patient</span>
     </div>
 </div>
-<div *ngIf="!isClinician" class="row" style="margin:20px;">
-    <div class="col-md-6">
+<div class="row" style="margin:20px;">
+    <div class="col-md-4">
         <label>Clinic</label>
-        <select style="width:50%" class="form-control">
-            <option>a</option>
+        <select (change)="clinicChanged()" [(ngModel)]="clinicId" class="form-control">
+            <option disabled selected></option>
+            <option *ngFor="let clinic of clinics" [ngValue]="clinic.clinicId">
+                {{clinic.clinicName}}
+            </option>
         </select>
     </div>
-    <div class="col-md-6">
+    <div class="col-md-4" *ngIf="!isClinician">
         <label>Clinician</label>
-        <select aria-placeholder="aaaa" style="width:50%" class="form-control">
+        <select class="form-control" [(ngModel)]="clinicianId">
             <option disabled selected></option>
-            <option>a</option>
+            <option *ngFor="let clinician of clinicians" [ngValue]="clinician.apportisUserId">
+                {{clinician.displayName}}
+            </option>
         </select>
     </div>
 </div>
@@ -66,8 +71,7 @@
         </div>
         <div class="row mt-3">
             <div class="col-md-12">
-                <button style="width:100px;float:right;" class="btn btn-apportis-primary btn-block btn-md mb-3"
-                    (click)="savePatient(); ">Save</button>
+                <button style="width:100px;float:right;" class="btn btn-apportis-primary btn-block btn-md mb-3" (click)="savePatient(); ">Save</button>
             </div>
         </div>
     </form>

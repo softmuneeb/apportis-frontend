@@ -17,4 +17,12 @@ export class PatientService {
     public getPatient(patientId) {
         return this.http.get(this.baseUrl + '/user/data?id=' + patientId);
     }
+
+    public getClinics() {
+        return this.http.get(this.baseUrl + '/clinician/clinics');
+    }
+
+    public loadClinicians(clinicId: number) {
+        return this.http.get(this.baseUrl + '/clinician/list?clinicId=' + clinicId);
+    }
 }
