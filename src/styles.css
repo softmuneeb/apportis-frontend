@@ -188,8 +188,8 @@ a, a:hover {
     border-radius: 50%;
     border: 5px solid #f8f8f8;
     border-top-color: #0eafb5;
-
-
+    animation: spinner 1.0s ease infinite;
+}
 ::-webkit-scrollbar {
     width: 10px;
   }
@@ -209,5 +209,3 @@ a, a:hover {
   ::-webkit-scrollbar-thumb:hover {
     background: #555; 
   }
-    animation: spinner 1.0s ease infinite;
-}

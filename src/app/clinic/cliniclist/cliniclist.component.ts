@@ -17,25 +17,24 @@ export class ClinicListComponent implements OnInit {
   clinicList: ClinicInfo[];
 
 
-  constructor(private userService: UserService, private adminService: AdminService,  private router: Router) { }
+  constructor(private userService: UserService, private adminService: AdminService, private router: Router) { }
 
-  isOrgAdmin(): boolean{
+  isOrgAdmin(): boolean {
     debugger;
     var ret = false;
-    if (this.userService.CurrentUser !== undefined && this.userService.CurrentUser != null)
-    {
-      ret = this.userService.CurrentUser.roles[0].indexOf (Role.OrgAdmin) >= 0 ? true : false ;
+    if (this.userService.CurrentUser !== undefined && this.userService.CurrentUser != null) {
+      ret = this.userService.CurrentUser.roles[0].indexOf(Role.OrgAdmin) >= 0 ? true : false;
       console.log('Role:' + this.userService.CurrentUser.roles[0]);
     }
 
     console.log('isOrgAdmin:' + ret);
     return ret;
   }
-  
+
   ngOnInit() {
     this.getClinicList();
   }
-  
+
   getClinicList() {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
@@ -44,11 +43,11 @@ export class ClinicListComponent implements OnInit {
       }
     )
   }
-  
-  edit(clinic:ClinicInfo) {
-    let params:NavigationExtras = {
+
+  edit(clinic: ClinicInfo) {
+    let params: NavigationExtras = {
       queryParams: {
-        "": clinic.clinic_id
+        "": clinic.clinicId
       }
     }
     this.router.navigate(["/app/clinics/editclinic"], params);

@@ -5,7 +5,7 @@ import { FormControl, FormGroup, FormBuilder, Validators } from '@angular/forms'
 import { UserInfo } from 'src/app/user/UserInfo';
 import { AddressInfo } from 'src/app/user/AddressInfo';
 import { PatientService } from '../patient.service';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 
 @Component({
     selector: 'app-patient',
@@ -16,18 +16,32 @@ export class PatientComponent implements OnInit {
     userform: FormGroup;
     userInfo: UserInfo;
     addressInfo: AddressInfo = new AddressInfo();
+    private userId: number;
 
     constructor(private userService: UserService
         , private fb: FormBuilder
         , private patientService: PatientService
-        , private router: Router) { }
+        , private router: Router
+        , private route: ActivatedRoute) { }
 
     ngOnInit(): void {
+        this.userId = 0;
+        this.initDefaultForm();
+        this.route.params.subscribe(param => {
+            if (param['id']) {
+                this.userId = param['id'];
+                this.patientService.getPatient(this.userId).subscribe((info: any) => {
+                    this.userInfo = info;
+                    this.addressInfo = info.address;
+                    this.initForm();
+                });
+            }
+        })
         if (this.userService.CurrentUser) {
 
         }
 
-        this.initDefaultForm()
+
     }
 
     public showClinic(role) {
@@ -39,13 +53,14 @@ export class PatientComponent implements OnInit {
     public savePatient() {
         let userInfo: any = this.userform.value;
         userInfo.Address = {};
+        userInfo.apportisUserId = this.userId;
         userInfo.Address.address1 = this.userform.value.address1;
         userInfo.Address.address2 = this.userform.value.address2;
         userInfo.Address.city = this.userform.value.city;
         userInfo.Address.state = this.userform.value.state;
         userInfo.Address.zip = this.userform.value.zip;
 
-        this.patientService.createPatient(userInfo).subscribe(() => {
+        this.patientService.savePatient(userInfo).subscribe(() => {
             this.router.navigate(['app/patient/list']);
         });
     }
@@ -68,8 +83,6 @@ export class PatientComponent implements OnInit {
         this.userform = this.fb.group({
             'firstname': new FormControl('', Validators.required),
             'lastname': new FormControl('', Validators.required),
-            'nickname': new FormControl(''),
-            'telemedicinename': new FormControl(''),
             'email': new FormControl('', [Validators.required, Validators.email]),
             'phone': new FormControl(''),
             'address1': new FormControl(''),

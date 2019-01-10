@@ -5,7 +5,8 @@ import { PatientComponent } from './patient/patient.component';
 
 const routes: Routes = [
     { path: 'list', component: PatientListComponent },
-    { path: '', component: PatientComponent }
+    { path: '', component: PatientComponent },
+    { path: 'info/:id', component: PatientComponent }
 ]
 
 export const patientRouting: ModuleWithProviders = RouterModule.forChild(routes);

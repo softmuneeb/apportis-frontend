@@ -123,9 +123,8 @@ export class EditClinicComponent implements OnInit {
   getClinicInfo(id: number) {
     this.adminService.getClinicInfo(id).subscribe(
       (data: any) => {
-        debugger;
-        this.clinicInfo.clinic_name = data.clinic.clinic_name;
-        this.clinicInfo.clinic_id = data.clinic.clinic_id;
+        this.clinicInfo.clinicName = data.clinic.clinic_name;
+        this.clinicInfo.clinicId = data.clinic.clinic_id;
         this.clinicInfo.address_id = data.clinic.address_id;
         this.currentAddress = data.clinic.address.address1;
         if (data.clinic.address.address2 != '') {

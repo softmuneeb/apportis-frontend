@@ -10,7 +10,7 @@
 <div class="row" style="margin:15px;">
     <div class="col-md-6">
         <label>Patient name</label>
-        <input [(ngModel)]="patientName" style="width:50%" type="text" class="form-control">
+        <input (keyup)="patientNameChanged()" [(ngModel)]="patientName" style="width:50%" type="text" class="form-control">
     </div>
     <div class="col-md-6">
 
@@ -37,7 +37,7 @@
         <ng-container matColumnDef="patientId">
             <th mat-header-cell *matHeaderCellDef> </th>
             <td mat-cell *matCellDef="let element">
-                <a title="Edit" class="grid-link">
+                <a title="Edit" class="grid-link" (click)="editUser(element)">
                     <span class="grid-icon"><i class="fa fa-pencil" aria-hidden="true"></i></span>
                 </a>
             </td>

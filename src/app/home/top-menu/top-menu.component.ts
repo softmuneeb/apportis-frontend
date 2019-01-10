@@ -13,6 +13,7 @@ export class TopMenuComponent implements OnInit {
   userInfo: UserInfo = new UserInfo();
   username: string;
   role: string;
+  public isOrgSwitched : boolean = false;
 
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
@@ -21,15 +22,17 @@ export class TopMenuComponent implements OnInit {
   constructor(private userService: UserService) { }
 
   ngOnInit() {
-    debugger;
-      this.userService.getUserInfo().subscribe((info: any) => {
-        this.username = info.firstName + ' ' + info.lastName;  
-          
-        this.role = info.roles[0]; 
-        this.profileImageUrl = info.profileImageUrl;
-        this.userService.CurrentUser = info;
-        this.userInfoLoaded.emit(info);
-      });
+   // debugger;
+    this.userService.getUserInfo().subscribe((info: any) => {
+      this.username = info.firstName + ' ' + info.lastName;
+
+      this.role = info.roles[0];
+      this.profileImageUrl = info.profileImageUrl;
+      this.userService.CurrentUser = info;
+
+      this.isOrgSwitched = this.userService.CurrentUser.isOrgSwitched;
+      this.userInfoLoaded.emit(info);
+    });
   }
 
   onToggleSidebar() {
@@ -49,24 +52,24 @@ export class TopMenuComponent implements OnInit {
     localStorage.clear();
   }
   switchToSysAdmin() {
-      //this.orgService.orgId = element.clinicalOrgId;
-      debugger;
-      this.userService.switchToSysAdmin().subscribe(
-          (data: any) => {
-              debugger;
-              //this.userService.IsOrgSwitched = true;
-              //this.userService.CurrentUser.roles[0] = Role.OrgAdmin;
-       
-              this.userService.setAuthToken(data['token']);
-              //this.router.navigateByUrl('/app');
-              window.location.replace('/app');
-          },
-          (err: any) => {
-              window.alert("Failed to exit Organization!");
-          }
-      );
+    //this.orgService.orgId = element.clinicalOrgId;
+    // debugger;
+    // this.userService.switchToSysAdmin().subscribe(
+    //     (data: any) => {
+    //         debugger;
+    //         //this.userService.IsOrgSwitched = true;
+    //         //this.userService.CurrentUser.roles[0] = Role.OrgAdmin;
 
-      return false;
+    //         this.userService.setAuthToken(data['token']);
+    //         //this.router.navigateByUrl('/app');
+    //         window.location.replace('/app');
+    //     },
+    //     (err: any) => {
+    //         window.alert("Failed to exit Organization!");
+    //     }
+    // );
+
+    return false;
   }
 
 }
