@@ -6,15 +6,17 @@ import { PatientService } from '../patient.service';
     templateUrl: './patient.list.component.html'
 })
 export class PatientListComponent implements OnInit {
-    public patients;
+    public patients: any[];
+    public patientName:string = '';
+    public displayedColumns: string[] = ['firstName', 'lastName', 'email', 'patientId'];
 
     constructor(private patientService: PatientService
     ) { }
 
     ngOnInit(): void {
-        this.patientService.getPatients('', 0).subscribe((data: any) => {
+        this.patientService.getPatients(this.patientName, 0).subscribe((data: any) => {
             this.patients = data;
-            console.log(this.patients);
+            console.log(data);
         });
     }
 }

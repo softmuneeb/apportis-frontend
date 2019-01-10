@@ -6,6 +6,7 @@ import { PatientListComponent } from './patient-list';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PatientService } from './patient.service';
+import { MatTableModule } from '@angular/material';
 
 @NgModule({
     declarations: [
@@ -16,7 +17,8 @@ import { PatientService } from './patient.service';
         CommonModule,
         patientRouting,
         FormsModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        MatTableModule
     ],
     exports: [],
     providers: [

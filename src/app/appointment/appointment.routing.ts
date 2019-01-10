@@ -9,7 +9,9 @@ const routes: Routes = [
     { path: 'list', component: AppointmentListComponent },
     { path: 'patientlist', component: PatientAppointmentListComponent},
     { path: '', component: AppointmentComponent },
+    { path: 'info/:id', component: AppointmentComponent },
     { path: 'confirm', component: AppointmentConfirmationComponent }
 ]
 
 export const routing: ModuleWithProviders = RouterModule.forChild(routes);
+

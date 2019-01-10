@@ -5,6 +5,7 @@ import { FormControl, FormGroup, FormBuilder, Validators } from '@angular/forms'
 import { UserInfo } from 'src/app/user/UserInfo';
 import { AddressInfo } from 'src/app/user/AddressInfo';
 import { PatientService } from '../patient.service';
+import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-patient',
@@ -18,7 +19,8 @@ export class PatientComponent implements OnInit {
 
     constructor(private userService: UserService
         , private fb: FormBuilder
-        , private patientService: PatientService) { }
+        , private patientService: PatientService
+        , private router: Router) { }
 
     ngOnInit(): void {
         if (this.userService.CurrentUser) {
@@ -35,11 +37,16 @@ export class PatientComponent implements OnInit {
     }
 
     public savePatient() {
-        console.log(this.userform.value);
-        let userInfo : any = this.userform.value;
-        userInfo.Address = this.addressInfo
-        this.patientService.createPatient(this.userform.value).subscribe(() => {
+        let userInfo: any = this.userform.value;
+        userInfo.Address = {};
+        userInfo.Address.address1 = this.userform.value.address1;
+        userInfo.Address.address2 = this.userform.value.address2;
+        userInfo.Address.city = this.userform.value.city;
+        userInfo.Address.state = this.userform.value.state;
+        userInfo.Address.zip = this.userform.value.zip;
 
+        this.patientService.createPatient(userInfo).subscribe(() => {
+            this.router.navigate(['app/patient/list']);
         });
     }
 

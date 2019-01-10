@@ -3,62 +3,65 @@
     <span>Appointment</span>
   </div>
 </div>
-<div class="patient-header">
-  <div style="display:inline-block;width: 30%;">
+<div class="patient-header row">
+  <div class="col-md-4">
     <label>Patient:</label>
-    <div style="display:inline-block;width:25%;margin-left: 50px;">
-      <mat-select [(ngModel)]="patientId" placeholder="Patient">
-        <mat-option *ngFor="let patient of patients" [value]="patient.apportisUserId">
-          {{patient.displayName}}
-        </mat-option>
-      </mat-select>
+    <div style="display:inline-block;width:75%;margin-left: 5px;">
+      <select class="form-control" [(ngModel)]="patientId">
+        <option [ngValue]="0" selected disabled></option>
+        <option [ngValue]="patient.apportisUserId" *ngFor="let patient of patients"> {{patient.displayName}}</option>
+      </select>
     </div>
   </div>
-  <div style="display:inline-block;width: 30%;">
+  <div class="col-md-4">
     <label>Appointment type:</label>
-    <div style="display:inline-block;width:25%;margin-left: 50px;">
-      <mat-select (selectionChange)="typeChanged($event)" [(ngModel)]="typeId" placeholder="Type">
-        <mat-option *ngFor="let type of appointmentTypes" [value]="type.typeId">
+    <div style="display:inline-block;width:50%;margin-left: 5px;">
+      <select (change)="typeChanged($event)" [(ngModel)]="typeId" class="form-control">
+        <option [ngValue]="0" selected disabled></option>
+        <option *ngFor="let type of appointmentTypes" [ngValue]="type.typeId">
           {{type.typeName}}
-        </mat-option>
-      </mat-select>
+        </option>
+      </select>
     </div>
   </div>
-  <div style="display:inline-block;width: 20%;">
+  <div class="col-md-4">
     <label>Slot:</label>
-    <div style="display:inline-block;width:25%;margin-left: 50px;">
-      <mat-select (selectionChange)="slotChanged($event)"  [(ngModel)]="slotSize" placeholder="Slot">
-        <mat-option *ngFor="let slot of slots" [value]="slot">
+    <div style="display:inline-block;width:25%;margin-left: 5px;">
+      <select (change)="slotChanged($event)" [(ngModel)]="slotSize" class="form-control">
+        <option [ngValue]="0" selected disabled></option>
+        <option *ngFor="let slot of slots" [ngValue]="slot">
           {{slot}}
-        </mat-option>
-      </mat-select>
+        </option>
+      </select>
     </div>
   </div>
 </div>
 
-<div style="display:inline-block;width:40%;margin-top:5%;">
-  <app-apportis-calendar (onSelectDate)="dateSelected($event)">
-  </app-apportis-calendar>
-</div>
-<div class="schedules">
-  <div>
-    <div class="page-header page-heade-no-link" style="border-radius: 4px;">
-      <div class="col-md-12">
-        <span> {{selectedDate | date:'fullDate'}}</span>
+<div class="row" style="margin:auto;margin-top:20px;">
+  <div class="col-md-6">
+    <app-apportis-calendar (onSelectDate)="dateSelected($event)">
+    </app-apportis-calendar>
+  </div>
+  <div class="col-md-6">
+    <div style="width:280px;">
+      <div class="page-header page-heade-no-link" style="border-top-left-radius: 4px;border-top-right-radius: 4px;">
+        <div>
+          <span> {{selectedDate | date:'fullDate'}}</span>
+        </div>
       </div>
-    </div>
-    <div *ngIf="schedules.length>0">
-      <div class="schedule" *ngFor="let schedule of schedules">
-        <span> {{schedule.startTime + ' - ' + schedule.endTime}}</span>
-        <a (click)="bookNow(schedule)" title="Book Now" *ngIf="!schedule.isBooked" class="grid-link" style="float:right;margin-right:10px;">
-          <span class="grid-icon">
-            <i class="fa fa-hand-pointer-o" aria-hidden="true"></i>
-          </span>
-        </a>
+      <div *ngIf="schedules.length>0" style="max-height: 280px;overflow-y:auto;">
+        <div class="schedule" *ngFor="let schedule of schedules">
+          <span> {{schedule.startTime + ' - ' + schedule.endTime}}</span>
+          <a (click)="bookNow(schedule)" title="Book Now" *ngIf="!schedule.isBooked" class="grid-link" style="float:right;margin-right:10px;">
+            <span class="grid-icon">
+              <i class="fa fa-hand-pointer-o" aria-hidden="true"></i>
+            </span>
+          </a>
+        </div>
       </div>
-    </div>
-    <div *ngIf="schedules.length==0" class="schedule">
-      <span>No schedules available</span>
+      <div *ngIf="schedules.length==0" class="schedule">
+        <span>No schedules available</span>
+      </div>
     </div>
   </div>
 </div>

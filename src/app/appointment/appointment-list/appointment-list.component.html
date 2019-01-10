@@ -41,7 +41,7 @@
         <ng-container matColumnDef="appointmentId">
             <th mat-header-cell *matHeaderCellDef> </th>
             <td mat-cell *matCellDef="let element">
-                <a title="Edit" class="grid-link">
+                <a title="Edit" class="grid-link" (click)="editAppointment(element)">
                     <span class="grid-icon"><i class="fa fa-pencil" aria-hidden="true"></i></span>
                 </a>
             </td>

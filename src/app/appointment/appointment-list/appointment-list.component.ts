@@ -37,4 +37,8 @@ export class AppointmentListComponent implements OnInit {
   public connect(element: any) {
     alert(element.appointmentId)
   }
+
+  public editAppointment(element) {
+    this.router.navigate(['/app/appointment/info',element.appointmentId]);
+  }
 }

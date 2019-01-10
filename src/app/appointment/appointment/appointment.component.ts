@@ -40,8 +40,9 @@ export class AppointmentComponent implements OnInit {
   }
 
   public typeChanged(obj: any) {
+    let _the =this;
     let types = this.appointmentTypes.filter(function (item) {
-      return item.typeId == obj.value;
+      return item.typeId == _the.typeId;
     });
 
     if (types.length > 0) {
@@ -84,4 +85,5 @@ export class AppointmentComponent implements OnInit {
       this.router.navigate(['app/appointment/confirm']);
     }
   }
+
 }
