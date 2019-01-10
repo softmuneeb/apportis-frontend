@@ -86,12 +86,7 @@ const customNotifierOptions: NotifierOptions = {
     Ng4LoadingSpinnerModule.forRoot(),
     BrowserAnimationsModule,
     NgbModule,
-<<<<<<< HEAD
-    NotifierModule,
-
-=======
     NotifierModule.withConfig(customNotifierOptions)
->>>>>>> adc6ce868ea50a109b507c9aace9f14b4ca4c956
   ],
   providers: [
     [DatePipe],

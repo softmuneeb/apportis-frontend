@@ -37,4 +37,11 @@ export class AppointmentService {
   public getAppointments() {
     return this.http.get(this.baseUrl + '/appointment/list');
   }
+
+  // public getPatientAppointments(id?: number) {
+  //   if (id == null || id == undefined) {
+  //     id = 0
+  //     return this.http.get(this.baseUrl + '/appointment/patient/' + id);
+  //   }
+  // }
 }
