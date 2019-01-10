@@ -54,20 +54,19 @@ export class TopMenuComponent implements OnInit {
   switchToSysAdmin() {
     //this.orgService.orgId = element.clinicalOrgId;
     // debugger;
-    // this.userService.switchToSysAdmin().subscribe(
-    //     (data: any) => {
-    //         debugger;
-    //         //this.userService.IsOrgSwitched = true;
-    //         //this.userService.CurrentUser.roles[0] = Role.OrgAdmin;
+    this.userService.switchToSysAdmin().subscribe(
+        (data: any) => {
+            //this.userService.IsOrgSwitched = true;
+            //this.userService.CurrentUser.roles[0] = Role.OrgAdmin;
 
-    //         this.userService.setAuthToken(data['token']);
-    //         //this.router.navigateByUrl('/app');
-    //         window.location.replace('/app');
-    //     },
-    //     (err: any) => {
-    //         window.alert("Failed to exit Organization!");
-    //     }
-    // );
+            this.userService.setAuthToken(data['token']);
+            //this.router.navigateByUrl('/app');
+            window.location.replace('/app');
+        },
+        (err: any) => {
+            window.alert("Failed to exit Organization!");
+        }
+    );
 
     return false;
   }
