@@ -32,6 +32,7 @@ export class ClinicListComponent implements OnInit {
   }
 
   ngOnInit() {
+    debugger;
     this.getClinicList();
   }
 

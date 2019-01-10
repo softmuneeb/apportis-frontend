@@ -105,7 +105,7 @@ export class EditClinicComponent implements OnInit {
       this.clinicInfo.address = this.addressInfo;
     else 
       this.clinicInfo.address = null;
-    this.adminService.createClinic(this.clinicInfo).subscribe(
+    this.adminService.saveClinic(this.clinicInfo).subscribe(
       (data: any) => {
         this.router.navigate(["/app/clinics"]);
       }
@@ -123,9 +123,10 @@ export class EditClinicComponent implements OnInit {
   getClinicInfo(id: number) {
     this.adminService.getClinicInfo(id).subscribe(
       (data: any) => {
-        this.clinicInfo.clinicName = data.clinic.clinic_name;
-        this.clinicInfo.clinicId = data.clinic.clinic_id;
-        this.clinicInfo.address_id = data.clinic.address_id;
+        debugger;
+        this.clinicInfo.clinicName = data.clinic.clinicName;
+        this.clinicInfo.clinicId = data.clinic.clinicId;
+        this.clinicInfo.address_id = data.clinic.addressId;
         this.currentAddress = data.clinic.address.address1;
         if (data.clinic.address.address2 != '') {
           this.currentAddress = this.currentAddress + ', ' + data.clinic.address.address2;

@@ -5,6 +5,7 @@ import { RoleInfo } from '../RoleInfo';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { UserService } from 'src/app/user/user.service';
+import { Role } from 'src/app/common/role';
 
 @Component({
   selector: 'edit-user',
@@ -59,7 +60,8 @@ export class EditUserComponent implements OnInit {
         this.userInfo.firstName = data['user']['firstName'];
         this.userInfo.lastName = data['user']['lastName'];
         this.userInfo.email = data['user']['email'];
-        this.userInfo.role = data['user']['role'];
+        this.userInfo.roleId = data['user']['roleId'];
+        this.userInfo.roleName = data['user']['roleName'];
         this.userInfo.apportisUserId = data['user']['apportisUserId'];
       }
     )
@@ -74,7 +76,7 @@ export class EditUserComponent implements OnInit {
   }
 
   showRoleSelect() {
-      if (this.userInfo.role == '3' || this.userInfo.role == '4') {
+      if (this.userInfo.roleName == Role.ClinicAdmin || this.userInfo.roleName == Role.Clinician) {
         this.getClinicList();
         this.showClinicField = true;
       }
@@ -91,8 +93,8 @@ export class EditUserComponent implements OnInit {
     )
   }
 
-  createUser() {
-    // debugger;
+  saveUser() {
+    debugger;
     // this.userInfo.firstName = this.firstName;
     // this.userInfo.lastName = this.lastName;
     // this.userInfo.email = this.email;

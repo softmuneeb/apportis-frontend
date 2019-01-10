@@ -17,8 +17,8 @@ export class AdminService {
   constructor(private http: HttpClient) {
   }
 
-  createClinic(clinicInfo: ClinicInfo) {
-    return this.http.post(this.orgApiUrl, clinicInfo);
+  saveClinic(clinicInfo: ClinicInfo) {
+    return this.http.post(this.orgApiUrl + "/clinic", clinicInfo);
   }
 
   getClinicList() {

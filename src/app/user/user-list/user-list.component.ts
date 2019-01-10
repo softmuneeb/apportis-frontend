@@ -32,6 +32,7 @@ export class UserListComponent implements OnInit {
   getUserList() {
     this.adminService.getUserList(this.firstName, this.lastName, this.role).subscribe(
       (data: any) => {
+        debugger;
         this.userList = data;
         this.displayColumn();
       }

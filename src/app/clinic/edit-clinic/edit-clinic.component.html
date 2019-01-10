@@ -6,7 +6,7 @@
   <div class="offset-2 mt-4 form-group required">
     <div class="col-md-8">
       <label class="control-label" for="name">Name</label>
-      <input name="name" type="text" class="form-control" id="name" [(ngModel)]="clinicInfo.clinic_name" required #name="ngModel"
+      <input name="name" type="text" class="form-control" id="name" [(ngModel)]="clinicInfo.clinicName" required #name="ngModel"
         [class.is-invalid]="name.invalid && name.touched">
     </div>
     <div class="col-md-8">
@@ -17,7 +17,7 @@
   </div>
   <div class="row mt-4 offset-4">
     <div>
-      <button class="btn btn-sm btn-apportis-tertiary" type="submit" routerLink="/app/clinics">Back</button>
+      <button class="btn btn-sm btn-apportis-tertiary" type="submit" routerLink="/app/clinics">Cancel</button>
     </div>
     <div class="pl-5">
       <button (click)="saveClinic()" class="btn btn-sm btn-apportis-tertiary" type="submit">Save</button>

@@ -13,7 +13,8 @@ export class UserInfo {
     addressId: number;
     telemedicineUsername: string;
     clinical_org_id: number;
-    role: string;
-    clinicId: number;
+    roleId: number;
+    roleName: string;
+    clinics: number[];
     profileImageUrl:string;
 }

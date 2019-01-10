@@ -4,7 +4,7 @@ import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { Router, ActivatedRoute } from '@angular/router';
 import { OrgAppointmentService } from "../org-appointment.service";
 import { TableDataSource, ValidatorService } from 'angular4-material-table';
-import { AppointmentValidatorService } from "../Appointment-validator.service";
+import { AppointmentValidatorService } from "../appointment-validator.service";
 import { AppointmentSlot } from './AppointmentSlot';
 
 @Component({

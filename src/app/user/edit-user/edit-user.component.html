@@ -27,9 +27,9 @@
       </div>
       <div class="col-md-6">
         <label class="control-label" for="role">Role</label>
-        <select (change)="showRoleSelect()" name="role" type="text" class="form-control" id="role" [(ngModel)]="userInfo.role"
+        <select (change)="showRoleSelect()" name="role" type="text" class="form-control" id="role" [(ngModel)]="userInfo.roleId"
           required #role="ngModel" [class.is-invalid]="role.invalid && role.touched">
-          <option *ngFor="let userRole of roleList" value={{userRole.application_role_id}} [attr.selected]="userInfo.role === userRole.role_name ? 'selected' : null">{{userRole.role_name}}</option>
+          <option *ngFor="let userRole of roleList" value={{userRole.application_role_id}} [attr.selected]="userInfo.roleName === userRole.role_name ? 'selected' : null">{{userRole.role_name}}</option>
         </select>
       </div>
     </div>
@@ -54,9 +54,9 @@
 </form>
 <div class="row pt-5">
   <div class="offset-5">
-    <button class="btn btn-sm btn-apportis-tertiary" type="submit" routerLink="/app/user">Back</button>
+    <button class="btn btn-sm btn-apportis-tertiary" type="submit" routerLink="/app/user">Cancel</button>
   </div>
   <div class="pl-md-5">
-    <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="createUser()">Save</button>
+    <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="saveUser()">Save</button>
   </div>
 </div>
