@@ -20,6 +20,7 @@ export const routes: Routes = [
             { path: 'room', loadChildren: '../room/room.module#RoomModule' },
             { path: 'patient', loadChildren: '../patient/patient.module#PatientModule' },
             { path: 'organization', loadChildren: '../clinic-organization/organization.module#OrganizationModule' },
+            { path: 'appointmenttype', loadChildren: '../org-appointment/org-appointment.module#OrgAppointmentModule' },
         ]
     }
 ];

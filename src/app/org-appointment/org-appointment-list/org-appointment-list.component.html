@@ -1,0 +1,32 @@
+<div class="row page-header">
+    <div class="col-md-9">
+        <span>Appointments</span>
+    </div>
+    <div class="col-md-3 text-center">
+        <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="saveOrgAppointment()">
+            <i class="fa fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> Appointmnet</button>
+    </div>
+</div>
+
+<div style="margin:15px;">
+    <table style="width:100%" mat-table [dataSource]="orgAppointmentList" class="mat-elevation-z8">
+               <ng-container matColumnDef="AppointmentTypeName">
+            <th mat-header-cell *matHeaderCellDef> Appointment Type </th>
+            <td mat-cell *matCellDef="let element"> {{element.appointmentTypeName}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="AppointmentTypeId">
+            <th mat-header-cell *matHeaderCellDef> </th>
+            <td mat-cell *matCellDef="let element" (click)="editOrgAppointment(element)">
+                <a title="Edit" class="grid-link">
+                    <span class="grid-icon"><i class="fa fa-pencil" aria-hidden="true"></i></span>
+                </a>
+            </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    </table>
+</div>
+

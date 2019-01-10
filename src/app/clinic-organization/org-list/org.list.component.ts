@@ -24,7 +24,6 @@ export class OrgListComponent implements OnInit {
             } );
        
         }
-        //this.notifier.notify('success', 'Your information has been saved!');
         this.getOrganizationList();
     }
 
