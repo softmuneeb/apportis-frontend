@@ -3,23 +3,29 @@ import { FormGroup, FormBuilder, Validators, FormControl, ReactiveFormsModule } 
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { Router, ActivatedRoute } from '@angular/router';
 import { OrgAppointmentService } from "../org-appointment.service";
+import { TableDataSource, ValidatorService } from 'angular4-material-table';
+import { AppointmentValidatorService } from "../Appointment-validator.service";
+import { AppointmentSlot } from './AppointmentSlot';
 
 @Component({
     selector: 'app-org-appointment',
+    providers: [
+        {provide: ValidatorService, useClass: AppointmentValidatorService }
+      ],
     templateUrl: './org-appointment.component.html',
     styleUrls: ['./org-appointment.component.scss']
 })
 export class OrgAppointmentComponent implements OnInit {
 
     apptTypeName: string;
-    apptSlotList:any = [];
     isPageLoad: boolean = true;
     apptId: number;
 
-    displayedColumns = ['SlotSize', 'Billingcode','AppointmentTypeSlotId', 'actionsColumn'];
+    displayedColumns = ['slotSize', 'billingcode', 'actionsColumn'];
+    dataSource: TableDataSource<any>;
 
-    constructor(private route: ActivatedRoute, private apptService: OrgAppointmentService, private router: Router) {
-
+    constructor(private route: ActivatedRoute, private apptService: OrgAppointmentService, private router: Router,private apptValidator: ValidatorService) {
+       
     }
 
     ngOnInit() {
@@ -30,12 +36,22 @@ export class OrgAppointmentComponent implements OnInit {
                 this.apptService.getOrgAppointmentDetails(this.apptId).subscribe(
                     (data: any) => {
                         this.apptTypeName = data.appointmentTypeName;
-                        this.apptSlotList = data.slotSizes;
+                        //debugger;
+                        this.dataSource = new TableDataSource<any>(data.slotSizes, AppointmentSlot, this.apptValidator);
+                        console.log( this.dataSource );
                     }
                 );
             }
         })
 
     }
+    saveOrgAppointment(){
+
+    }
+    onCancel(){
+
+    }
+  
+
 
 }

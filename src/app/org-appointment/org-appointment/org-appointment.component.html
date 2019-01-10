@@ -8,38 +8,29 @@
                         class="form-control" required>
                 </div>
             </div>
-            <!-- <div class="row">
-                <div class="col-md-12">
-                    <div class="col-md-6">
-                        <button (click)="onOrgSave()" style="width:100px;float:left;" class="btn btn-apportis-primary btn-block btn-md mb-3">Save</button>
-                    </div>
-                    <div class="col-md-6">
-                        <button style="width:100px;float:right;" (click)="onCancel()" class="btn btn-apportis-primary btn-block btn-md mb-3">Cancel</button>
-                    </div>
-                </div>
-            </div> -->
+
         </div>
     </div>
 </div>
 
-<!-- <div class="container mt-3">
+<div class="container mt-3">
     <div class="row">
-        <mat-table class="table-margin-bottom" #table [dataSource]="apptSlotList">
-            <ng-container matColumnDef="name">
-                <mat-header-cell *matHeaderCellDef> Name </mat-header-cell>
+        <mat-table class="table-margin-bottom" #table [dataSource]="dataSource">
+            <ng-container matColumnDef="slotSize">
+                <mat-header-cell *matHeaderCellDef> Slot Size </mat-header-cell>
                 <mat-cell *matCellDef="let row">
                     <mat-form-field floatLabel="{{ row.editing ? 'float' : 'never'}}">
-                        <input matInput [formControl]="row.validator.controls['name']" [readonly]="!row.editing"
-                            placeholder="Name" [(ngModel)]="row.currentData.name">
+                        <input matInput [formControl]="row.validator.controls['SlotSize']" [readonly]="!row.editing"
+                            [(ngModel)]="row.currentData.slotSize" placeholder="Slot Size">
                     </mat-form-field>
                 </mat-cell>
             </ng-container>
-            <ng-container matColumnDef="age">
-                <mat-header-cell *matHeaderCellDef> Age </mat-header-cell>
+            <ng-container matColumnDef="billingcode">
+                <mat-header-cell *matHeaderCellDef> Billing Code </mat-header-cell>
                 <mat-cell *matCellDef="let row">
                     <mat-form-field floatLabel="{{ row.editing ? 'float' : 'never'}}">
-                        <input matInput [formControl]="row.validator.controls['age']" type="number" placeholder="Age"
-                            [(ngModel)]="row.currentData.age">
+                        <input matInput [formControl]="row.validator.controls['BillingCode']" [(ngModel)]="row.currentData.billingCode"
+                            placeholder="Billing Code">
                     </mat-form-field>
                 </mat-cell>
             </ng-container>
@@ -64,4 +55,17 @@
             <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
         </mat-table>
     </div>
-</div> -->
+</div>
+
+<div class="container mt-3">
+<div class="row">
+    <div class="col-md-12">
+        <div class="col-md-6">
+            <button (click)="saveOrgAppointment()" style="width:100px;float:left;" class="btn btn-apportis-primary btn-block btn-md mb-3">Save</button>
+        </div>
+        <div class="col-md-6">
+            <button style="width:100px;float:right;" (click)="onCancel()" class="btn btn-apportis-primary btn-block btn-md mb-3">Cancel</button>
+        </div>
+    </div>
+</div>
+</div>
