@@ -22,7 +22,7 @@ export class ApportisCalendarComponent implements OnInit, OnChanges {
     sortedDates: CalendarDate[] = [];
     private selectedDate: CalendarDate;
 
-    @Input() selectedDates: CalendarDate[] = [];
+    @Input() dateSelected: CalendarDate;;
     @Output() onSelectDate = new EventEmitter<Date>();
 
     constructor() { }
@@ -32,11 +32,10 @@ export class ApportisCalendarComponent implements OnInit, OnChanges {
     }
 
     ngOnChanges(changes: SimpleChanges): void {
-        if (changes.selectedDates &&
-            changes.selectedDates.currentValue &&
-            changes.selectedDates.currentValue.length > 1) {
+        if (changes.dateSelected &&
+            changes.dateSelected.currentValue) {
             // sort on date changes for better performance when range checking
-            this.sortedDates = _.sortBy(changes.selectedDates.currentValue, (m: CalendarDate) => m.mDate.valueOf());
+           // this.sortedDates = _.sortBy(changes.dateSelected.currentValue, (m: CalendarDate) => m.mDate.valueOf());
             this.generateCalendar();
         }
     }
@@ -48,9 +47,12 @@ export class ApportisCalendarComponent implements OnInit, OnChanges {
     }
 
     isSelected(date: moment.Moment): boolean {
-        return _.findIndex(this.selectedDates, (selectedDate) => {
-            return moment(date).isSame(selectedDate.mDate, 'day');
-        }) > -1;
+        if (this.dateSelected) {
+            return moment(date).isSame(this.dateSelected.mDate, 'day');
+        }
+        else {
+            return false;
+        }
     }
 
     isSelectedMonth(date: moment.Moment): boolean {

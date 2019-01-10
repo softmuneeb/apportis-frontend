@@ -26,12 +26,13 @@ export class AppointmentConfirmationComponent implements OnInit {
     }
 
     public confirm() {
-        let appt : any = {};
+        let appt: any = {};
         appt.description = this.description;
-        appt.typeId = this.appointmentService.AppointmentInfo.typeId;
+        appt.slotId = this.appointmentService.AppointmentInfo.slotSizeId;
         appt.patientId = this.appointmentService.AppointmentInfo.patientId;
         appt.startTime = this.appointmentService.AppointmentInfo.startTime;
         appt.endTime = this.appointmentService.AppointmentInfo.endTime;
+        appt.appointmentId = this.appointmentService.AppointmentInfo.appointmentId;
         let date = this.appointmentService.AppointmentInfo.date;
         appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
 

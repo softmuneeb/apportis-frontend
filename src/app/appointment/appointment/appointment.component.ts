@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { AppointmentService } from '../appointment.service';
 import { Appointment } from '../appointment';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
+import { CalendarDate } from '../calendar/apportis.calendar.component';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-appointment',
@@ -17,14 +19,39 @@ export class AppointmentComponent implements OnInit {
   public appointmentTypes: any[];
   public typeId: number;
   public slots: any[];
-  public slotSize: number;
+  public slotSizeId: number;
+  public appointmentId: number;
+  public dateSaved: CalendarDate;
 
   constructor(private appointmentService: AppointmentService
-    , private router: Router) { }
+    , private router: Router
+    , private route: ActivatedRoute) { }
 
   ngOnInit() {
+    this.appointmentId = 0;
+    this.route.params.subscribe(params => {
+      if (params['id']) {
+        this.appointmentId = params['id'];
+      }
+    });
     this.loadPatients();
     this.loadAppointmentTypes();
+
+  }
+
+  private loadAppointment() {
+    this.appointmentService.getAppointment(this.appointmentId).subscribe((info: any) => {
+      let d = <CalendarDate>{};
+      d.mDate = moment(new Date(info.appointmentDt));
+      this.dateSaved = d;
+      this.selectedDate = new Date(info.appointmentDt);
+      this.typeId = info.typeId;
+      this.patientId = info.patientId;
+      this.typeChanged();
+      this.slotSizeId = info.slotId;
+      this.loadSchedules();
+
+    });
   }
 
   private loadPatients() {
@@ -36,28 +63,48 @@ export class AppointmentComponent implements OnInit {
   private loadAppointmentTypes() {
     this.appointmentService.getAppointmentTypes().subscribe((types: any) => {
       this.appointmentTypes = types;
+      this.typeChanged();
+      if (this.appointmentId > 0) {
+        this.loadAppointment();
+      }
     })
   }
 
-  public typeChanged(obj: any) {
-    let _the =this;
-    let types = this.appointmentTypes.filter(function (item) {
-      return item.typeId == _the.typeId;
-    });
+  public typeChanged() {
+    let _the = this;
+    if (_the.typeId && this.appointmentTypes) {
+      let types = this.appointmentTypes.filter(function (item) {
+        return item.typeId == _the.typeId;
+      });
 
-    if (types.length > 0) {
-      this.slots = types[0].slotSizes;
+      if (types.length > 0) {
+        this.slots = types[0].slotSizes;
+      }
     }
-
   }
+
+  private getSlotSize() {
+    if (this.slots) {
+      let _the = this;
+      let slots = this.slots.filter(function (item) {
+        return item.appointmentTypeSlotId == _the.slotSizeId;
+      })
+      if (slots.length > 0) {
+        return slots[0].slotSize;
+      }
+    }
+  }
+
   private loadSchedules() {
-    if (this.slotSize > 0 && this.selectedDate) {
+    let slotSize = this.getSlotSize();
+    if (slotSize > 0 && this.selectedDate) {
       let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
-      this.appointmentService.getAppointmentSlots(sDate, this.slotSize).subscribe((info: any) => {
+      this.appointmentService.getAppointmentSlots(sDate, slotSize).subscribe((info: any) => {
         this.schedules = info.slots;
       })
     }
   }
+
   public dateSelected(date: Date) {
     this.selectedDate = date;
     this.loadSchedules();
@@ -80,10 +127,12 @@ export class AppointmentComponent implements OnInit {
       this.appointmentService.AppointmentInfo.startTime = schedule.startTime;
       this.appointmentService.AppointmentInfo.endTime = schedule.endTime;
       this.appointmentService.AppointmentInfo.patientId = _the.patientId;
-      this.appointmentService.AppointmentInfo.typeId = _the.typeId;
+      this.appointmentService.AppointmentInfo.slotSizeId = _the.slotSizeId;
+      this.appointmentService.AppointmentInfo.appointmentId = this.appointmentId;
 
       this.router.navigate(['app/appointment/confirm']);
     }
   }
+
 
 }

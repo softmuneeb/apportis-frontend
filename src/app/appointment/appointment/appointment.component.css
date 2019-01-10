@@ -14,3 +14,10 @@
     box-shadow: 0px 3px 10px 0 rgba(16,12,51,.11);
     padding: 5px;
 }
+.schedule-selected{
+    background-color: #56b0b6;
+    border-radius: 9px;
+    color: #fff;
+    height: 19px;
+    width: 18px;
+}

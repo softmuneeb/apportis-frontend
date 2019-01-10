@@ -16,7 +16,7 @@
   <div class="col-md-4">
     <label>Appointment type:</label>
     <div style="display:inline-block;width:50%;margin-left: 5px;">
-      <select (change)="typeChanged($event)" [(ngModel)]="typeId" class="form-control">
+      <select (change)="typeChanged()" [(ngModel)]="typeId" class="form-control">
         <option [ngValue]="0" selected disabled></option>
         <option *ngFor="let type of appointmentTypes" [ngValue]="type.typeId">
           {{type.typeName}}
@@ -27,10 +27,10 @@
   <div class="col-md-4">
     <label>Slot:</label>
     <div style="display:inline-block;width:25%;margin-left: 5px;">
-      <select (change)="slotChanged($event)" [(ngModel)]="slotSize" class="form-control">
+      <select (change)="slotChanged($event)" [(ngModel)]="slotSizeId" class="form-control">
         <option [ngValue]="0" selected disabled></option>
-        <option *ngFor="let slot of slots" [ngValue]="slot">
-          {{slot}}
+        <option *ngFor="let slot of slots" [ngValue]="slot.appointmentTypeSlotId">
+          {{slot.slotSize}}
         </option>
       </select>
     </div>
@@ -39,7 +39,7 @@
 
 <div class="row" style="margin:auto;margin-top:20px;">
   <div class="col-md-6">
-    <app-apportis-calendar (onSelectDate)="dateSelected($event)">
+    <app-apportis-calendar [dateSelected]="dateSaved" (onSelectDate)="dateSelected($event)">
     </app-apportis-calendar>
   </div>
   <div class="col-md-6">
