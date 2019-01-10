@@ -46,7 +46,8 @@
     <div style="width:280px;">
       <div class="page-header page-heade-no-link" style="border-top-left-radius: 4px;border-top-right-radius: 4px;">
         <div>
-          <span> {{selectedDate | date:'fullDate'}}</span>
+          <span> {{selectedDate | date:'fullDate'}} </span>
+          <div style="font-size:12px;" *ngIf="time">{{ time }}</div>
         </div>
       </div>
       <div *ngIf="schedules.length>0" style="max-height: 280px;overflow-y:auto;">

@@ -34,8 +34,10 @@ export class ApportisCalendarComponent implements OnInit, OnChanges {
     ngOnChanges(changes: SimpleChanges): void {
         if (changes.dateSelected &&
             changes.dateSelected.currentValue) {
+
+            this.currentDate = moment(this.dateSelected.mDate);
             // sort on date changes for better performance when range checking
-           // this.sortedDates = _.sortBy(changes.dateSelected.currentValue, (m: CalendarDate) => m.mDate.valueOf());
+            // this.sortedDates = _.sortBy(changes.dateSelected.currentValue, (m: CalendarDate) => m.mDate.valueOf());
             this.generateCalendar();
         }
     }

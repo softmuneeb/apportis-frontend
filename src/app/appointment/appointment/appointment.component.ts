@@ -22,6 +22,7 @@ export class AppointmentComponent implements OnInit {
   public slotSizeId: number;
   public appointmentId: number;
   public dateSaved: CalendarDate;
+  public time:string;
 
   constructor(private appointmentService: AppointmentService
     , private router: Router
@@ -29,6 +30,7 @@ export class AppointmentComponent implements OnInit {
 
   ngOnInit() {
     this.appointmentId = 0;
+    this.time = null;
     this.route.params.subscribe(params => {
       if (params['id']) {
         this.appointmentId = params['id'];
@@ -45,6 +47,7 @@ export class AppointmentComponent implements OnInit {
       d.mDate = moment(new Date(info.appointmentDt));
       this.dateSaved = d;
       this.selectedDate = new Date(info.appointmentDt);
+      this.time = info.startTime + ' - ' + info.endTime;
       this.typeId = info.typeId;
       this.patientId = info.patientId;
       this.typeChanged();
