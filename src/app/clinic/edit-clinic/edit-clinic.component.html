@@ -11,16 +11,31 @@
     </div>
     <div class="col-md-8">
       <label class="control-label" for="address">Address</label>
-      <input name="address" type="text" class="form-control" id="address" #addressEl required [(ngModel)]="currentAddress" 
-      #address="ngModel" [class.is-invalid]="address.invalid && address.touched">
+      <input name="address" type="text" class="form-control" id="address" #addressEl required [(ngModel)]="currentAddress"
+        #address="ngModel" [class.is-invalid]="address.invalid && address.touched">
+    </div>
+    <div class="row" style="padding:10px;">
+    <div class="col-md-2 offset-2">
+        <button (click)="saveClinic()" style="width:100px;float:left;" class="btn btn-apportis-primary btn-block btn-md mb-3">Save</button>
+      </div>
+      <div class="col-md-2">
+        <button style="width:100px;float:right;" routerLink="/app/clinics" class="btn btn-apportis-primary btn-block btn-md mb-3">Cancel</button>
+      </div>
     </div>
   </div>
-  <div class="row mt-4 offset-4">
-    <div>
-      <button class="btn btn-sm btn-apportis-tertiary" type="submit" routerLink="/app/clinics">Cancel</button>
+
+  <!-- <div class="container mt-3">
+    <div class="row  justify-content-md-center">
+      
+        <div class="col-md-2">
+          <button (click)="saveClinic()" style="width:100px;float:left;" class="btn btn-apportis-primary btn-block btn-md mb-3">Save</button>
+        </div>
+        <div class="col-md-2">
+          <button style="width:100px;float:right;" routerLink="/app/clinics" class="btn btn-apportis-primary btn-block btn-md mb-3">Cancel</button>
+        </div>
+      
     </div>
-    <div class="pl-5">
-      <button (click)="saveClinic()" class="btn btn-sm btn-apportis-tertiary" type="submit">Save</button>
-    </div>
-  </div>
+  </div> -->
+
+
 </form>
