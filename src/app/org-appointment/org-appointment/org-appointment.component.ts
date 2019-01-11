@@ -6,6 +6,7 @@ import { OrgAppointmentService } from "../org-appointment.service";
 import { TableDataSource, ValidatorService } from 'angular4-material-table';
 import { AppointmentValidatorService } from "../appointment-validator.service";
 import { AppointmentSlot } from './AppointmentSlot';
+import { AppointmentInfo } from '../appointmentinfo';
 
 @Component({
     selector: 'app-org-appointment',
@@ -20,12 +21,12 @@ export class OrgAppointmentComponent implements OnInit {
     apptTypeName: string;
     isPageLoad: boolean = true;
     apptId: number;
-
-    displayedColumns = ['slotSize', 'billingcode', 'actionsColumn'];
-    dataSource: TableDataSource<any>;
-    appSlotSizes: any[];
-
     
+    displayedColumns = ['slotSize', 'billingcode', 'appointmentTypeId'];
+    dataSource: TableDataSource<any>;
+    appSlotSizes: AppointmentSlot[] = [];
+
+    apptInfo = new AppointmentInfo();
 
     constructor(private route: ActivatedRoute, private apptService: OrgAppointmentService, private router: Router, private apptValidator: ValidatorService) {
 
@@ -41,20 +42,36 @@ export class OrgAppointmentComponent implements OnInit {
                         this.apptTypeName = data.appointmentTypeName;
                         this.appSlotSizes = data.slotSizes;
                         this.dataSource = new TableDataSource<any>(this.appSlotSizes, AppointmentSlot, this.apptValidator);
-                        this.dataSource.datasourceSubject.subscribe(appSlotSizes => {console.log(appSlotSizes)});
+                        this.dataSource.datasourceSubject.subscribe(appSlotSize => {
+                            this.appSlotSizes = appSlotSize;
+                        });
                     }
                 );
             }
+            else {
+                this.dataSource = new TableDataSource<any>(this.appSlotSizes, AppointmentSlot, this.apptValidator);
+                this.dataSource.datasourceSubject.subscribe(appSlotSize => {
+                    this.appSlotSizes = appSlotSize;
+                });
+            }
+
         })
 
     }
     saveOrgAppointment() {
-        console.log(this.appSlotSizes);
+        this.apptInfo.AppointmentTypeId = this.apptId;
+        this.apptInfo.AppointmentTypeName = this.apptTypeName;
+        this.apptInfo.SlotSizes = this.appSlotSizes;
+
+        this.isPageLoad = false;
+        this.apptService.saveOrgAppointment(this.apptInfo).subscribe(
+            (data: HttpResponse<any>) => {
+                this.apptService.orgApptLoad = true;
+                this.router.navigate(['/app/appointmenttype/list']);
+            }
+        );
     }
     onCancel() {
-
+        this.router.navigate(['/app/appointmenttype/list']);
     }
-
-
-
 }

@@ -1,4 +1,5 @@
 export class AppointmentSlot {
-    slotSize: number;
-    billingcode: string;
-  }
+  appointmentTypeId: number;
+  slotSize: number;
+  billingcode: string;
+}

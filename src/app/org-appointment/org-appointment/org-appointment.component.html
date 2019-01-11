@@ -4,7 +4,7 @@
             <div class="row">
                 <div class="col-md-6 form-group">
                     <label for="apptTypeName">Appointment Type</label>
-                    <input [ngClass]="{'not-valid': !clinicOrgName && !isPageLoad}" type="text" [(ngModel)]="apptTypeName"
+                    <input [ngClass]="{'not-valid': !apptTypeName && !isPageLoad}" type="text" [(ngModel)]="apptTypeName"
                         class="form-control" required>
                 </div>
             </div>
@@ -13,59 +13,57 @@
     </div>
 </div>
 
+<div style="margin:15px;">
+    <mat-table style="width:100%" #table [dataSource]="dataSource" class="mat-elevation-z8">
+        <ng-container matColumnDef="slotSize">
+            <mat-header-cell *matHeaderCellDef><b> Slot Size</b> </mat-header-cell>
+            <mat-cell *matCellDef="let row">
+                <mat-form-field floatLabel="{{ row.editing ? 'float' : 'never'}}">
+                    <input matInput [formControl]="row.validator.controls['SlotSize']" [readonly]="!row.editing"
+                        [(ngModel)]="row.currentData.slotSize" type="number" placeholder="Slot Size">
+                </mat-form-field>
+            </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="billingcode">
+            <mat-header-cell *matHeaderCellDef> <b>Billing Code</b> </mat-header-cell>
+            <mat-cell *matCellDef="let row">
+                <mat-form-field floatLabel="{{ row.editing ? 'float' : 'never'}}">
+                    <input matInput [formControl]="row.validator.controls['BillingCode']" [(ngModel)]="row.currentData.billingCode"
+                        placeholder="Billing Code">
+                </mat-form-field>
+            </mat-cell>
+        </ng-container>
+        <ng-container matColumnDef="appointmentTypeId">
+            <mat-header-cell *matHeaderCellDef>
+                <button mat-icon-button color="accent" (click)="dataSource.createNew()"><i class="fa fa-plus mat-icon"></i></button>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let row">
+                <button *ngIf="!row.editing" mat-icon-button color="primary" focusable="false" (click)="row.startEdit()">
+                    <i class="fa fa-pencil mat-icon"></i>
+                </button>
+                <button *ngIf="row.editing" mat-icon-button color="primary" focusable="false" (click)="row.confirmEditCreate()">
+                    <i class="fa fa-check mat-icon"></i>
+                </button>
+                <button mat-icon-button color="primary" focusable="false" (click)="row.cancelOrDelete()">
+                    <i class="fa fa-times mat-icon"></i>
+                </button>
+            </mat-cell>
+        </ng-container>
+
+        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+    </mat-table>
+
+
+</div>
+<div  class="message" *ngIf="appSlotSizes.length == 0">Click plus(+) button to create a slot.</div>
 <div class="container mt-3">
     <div class="row">
-        <mat-table class="table-margin-bottom" #table [dataSource]="dataSource">
-            <ng-container matColumnDef="slotSize">
-                <mat-header-cell *matHeaderCellDef> Slot Size </mat-header-cell>
-                <mat-cell *matCellDef="let row">
-                    <mat-form-field floatLabel="{{ row.editing ? 'float' : 'never'}}">
-                        <input matInput [formControl]="row.validator.controls['SlotSize']" [readonly]="!row.editing"
-                            [(ngModel)]="row.currentData.slotSize" placeholder="Slot Size">
-                    </mat-form-field>
-                </mat-cell>
-            </ng-container>
-            <ng-container matColumnDef="billingcode">
-                <mat-header-cell *matHeaderCellDef> Billing Code </mat-header-cell>
-                <mat-cell *matCellDef="let row">
-                    <mat-form-field floatLabel="{{ row.editing ? 'float' : 'never'}}">
-                        <input matInput [formControl]="row.validator.controls['BillingCode']" [(ngModel)]="row.currentData.billingCode"
-                            placeholder="Billing Code">
-                    </mat-form-field>
-                </mat-cell>
-            </ng-container>
-            <ng-container matColumnDef="actionsColumn">
-                <mat-header-cell *matHeaderCellDef>
-                    <button mat-icon-button color="accent" (click)="dataSource.createNew()"><i class="fa fa-plus mat-icon"></i></button>
-                </mat-header-cell>
-                <mat-cell *matCellDef="let row">
-                    <button *ngIf="!row.editing" mat-icon-button color="primary" focusable="false" (click)="row.startEdit()">
-                        <i class="fa fa-pencil mat-icon"></i>
-                    </button>
-                    <button *ngIf="row.editing" mat-icon-button color="primary" focusable="false" (click)="row.confirmEditCreate()">
-                        <i class="fa fa-check mat-icon"></i>
-                    </button>
-                    <button mat-icon-button color="primary" focusable="false" (click)="row.cancelOrDelete()">
-                        <i class="fa fa-times mat-icon"></i>
-                    </button>
-                </mat-cell>
-            </ng-container>
-
-            <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-            <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
-        </mat-table>
+            <div class="col-md-2">
+                <button (click)="saveOrgAppointment()" style="width:100px;float:left;" class="btn btn-apportis-primary btn-block btn-md mb-3">Save</button>
+            </div>
+            <div class="col-md-2">
+                <button style="width:100px;float:right;" (click)="onCancel()" class="btn btn-apportis-primary btn-block btn-md mb-3">Cancel</button>
+            </div>
     </div>
-</div>
-
-<div class="container mt-3">
-<div class="row">
-    <div class="col-md-12">
-        <div class="col-md-6">
-            <button (click)="saveOrgAppointment()" style="width:100px;float:left;" class="btn btn-apportis-primary btn-block btn-md mb-3">Save</button>
-        </div>
-        <div class="col-md-6">
-            <button style="width:100px;float:right;" (click)="onCancel()" class="btn btn-apportis-primary btn-block btn-md mb-3">Cancel</button>
-        </div>
-    </div>
-</div>
 </div>

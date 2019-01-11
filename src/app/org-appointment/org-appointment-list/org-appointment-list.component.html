@@ -1,6 +1,6 @@
 <div class="row page-header">
     <div class="col-md-9">
-        <span>Appointments</span>
+        <span>Appointment Types</span>
     </div>
     <div class="col-md-3 text-center">
         <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="saveOrgAppointment()">
@@ -10,7 +10,7 @@
 
 <div style="margin:15px;">
     <table style="width:100%" mat-table [dataSource]="orgAppointmentList" class="mat-elevation-z8">
-               <ng-container matColumnDef="AppointmentTypeName">
+        <ng-container matColumnDef="AppointmentTypeName">
             <th mat-header-cell *matHeaderCellDef> Appointment Type </th>
             <td mat-cell *matCellDef="let element"> {{element.appointmentTypeName}} </td>
         </ng-container>
@@ -29,4 +29,3 @@
 
     </table>
 </div>
-

@@ -209,3 +209,10 @@ a, a:hover {
   ::-webkit-scrollbar-thumb:hover {
     background: #555; 
   }
+
+  .mat-button-wrapper i{
+    color: #56b0b6;
+    }
+   .mat-header-cell{
+       min-width: 110px;
+   } 

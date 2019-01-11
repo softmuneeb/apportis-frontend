@@ -7,6 +7,7 @@ export class AppointmentValidatorService implements ValidatorService {
 
     getRowValidator(): FormGroup {
         return new FormGroup({
+            'AppointmentTypeId': new FormControl(),
             'SlotSize': new FormControl(null, Validators.required),
             'BillingCode': new FormControl(),
         });

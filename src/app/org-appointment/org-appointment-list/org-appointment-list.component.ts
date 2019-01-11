@@ -17,6 +17,13 @@ export class OrgAppointmentListComponent implements OnInit {
 
     }
     ngOnInit() {
+        if (this.apptService.orgApptLoad) {
+            setTimeout(() => {
+                this.notifier.notify('success', 'Your information has been saved!');
+                this.apptService.orgApptLoad = false;
+            } );
+       
+        }
         this.getOrgAppointmentList();
     }
     getOrgAppointmentList() {
@@ -28,7 +35,6 @@ export class OrgAppointmentListComponent implements OnInit {
     }
     
     editOrgAppointment(element: any) {
-        debugger;
          this.router.navigate(['/app/appointmenttype/info', element.appointmentTypeId]);
     }
     saveOrgAppointment() {
