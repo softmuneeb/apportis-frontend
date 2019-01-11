@@ -15,7 +15,7 @@ export class HomeComponent implements OnInit {
   public allMenuItems: any[] = [
     { icon: 'fa-home', menu: 'Home', route: '/app/dashboard', role: '' },
     { icon: 'fa fa-sitemap', menu: 'Organizations', route: '/app/organization/list', role: Role.SysAdmin },
-    { icon: 'fa-map-marker', menu: 'Clinics', route: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin},
+    { icon: 'fa-map-marker', menu: 'Clinics', route: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fa-users', menu: 'Users', route: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fa fa-hourglass-half', menu: 'Waiting Room', route: '/app/room/waiting', role: Role.Clinician },
     { icon: 'fa fa-bell', menu: 'Emergency Room', route: '/app/room/emergency', role: Role.Clinician },
@@ -24,9 +24,9 @@ export class HomeComponent implements OnInit {
     { icon: 'fa fa-calendar', menu: 'Appointments', route: '/app/appointment/patientlist', role: Role.Patient },
     { icon: 'fa-users', menu: 'Patients', route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fa fa-bullhorn', menu: 'Announcement', route: '/app/announcement', role: Role.Patient + Role.ClinicAdmin + Role.Clinician + Role.OrgAdmin + Role.SysAdmin },
-    { icon: 'fa-map-marker', menu: 'Appointment Type', route: '/app/appointmenttype/list', role: Role.OrgAdmin + Role.ClinicAdmin},
+    { icon: 'fa-map-marker', menu: 'Appointment Type', route: '/app/appointmenttype/list', role: Role.OrgAdmin + Role.ClinicAdmin },
   ];
-  
+
 
   constructor(private userService: UserService) { }
 
@@ -48,4 +48,6 @@ export class HomeComponent implements OnInit {
       }
     });
   }
+
+
 }

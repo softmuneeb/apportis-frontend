@@ -2,6 +2,7 @@ import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common/role';
+import { ApportisHubService } from 'src/app/apportis.hub.service';
 
 @Component({
   selector: 'app-top-menu',
@@ -14,12 +15,14 @@ export class TopMenuComponent implements OnInit {
   username: string;
   role: string;
   public isOrgSwitched : boolean = false;
+  public isReadyForEmergency: boolean = false;
 
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
   profileImageUrl: any;
 
-  constructor(private userService: UserService) { }
+  constructor(private userService: UserService
+            ,private apportisService:ApportisHubService) { }
 
   ngOnInit() {
    // debugger;
@@ -33,6 +36,8 @@ export class TopMenuComponent implements OnInit {
       this.isOrgSwitched = this.userService.CurrentUser.isOrgSwitched;
       this.userInfoLoaded.emit(info);
     });
+
+    this.apportisService.iniitializeHub();
   }
 
   onToggleSidebar() {
