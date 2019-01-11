@@ -10,8 +10,8 @@ import { AppointmentSlot } from './AppointmentSlot';
 @Component({
     selector: 'app-org-appointment',
     providers: [
-        {provide: ValidatorService, useClass: AppointmentValidatorService }
-      ],
+        { provide: ValidatorService, useClass: AppointmentValidatorService }
+    ],
     templateUrl: './org-appointment.component.html',
     styleUrls: ['./org-appointment.component.scss']
 })
@@ -23,9 +23,12 @@ export class OrgAppointmentComponent implements OnInit {
 
     displayedColumns = ['slotSize', 'billingcode', 'actionsColumn'];
     dataSource: TableDataSource<any>;
+    appSlotSizes: any[];
 
-    constructor(private route: ActivatedRoute, private apptService: OrgAppointmentService, private router: Router,private apptValidator: ValidatorService) {
-       
+    
+
+    constructor(private route: ActivatedRoute, private apptService: OrgAppointmentService, private router: Router, private apptValidator: ValidatorService) {
+
     }
 
     ngOnInit() {
@@ -36,22 +39,22 @@ export class OrgAppointmentComponent implements OnInit {
                 this.apptService.getOrgAppointmentDetails(this.apptId).subscribe(
                     (data: any) => {
                         this.apptTypeName = data.appointmentTypeName;
-                        //debugger;
-                        this.dataSource = new TableDataSource<any>(data.slotSizes, AppointmentSlot, this.apptValidator);
-                        console.log( this.dataSource );
+                        this.appSlotSizes = data.slotSizes;
+                        this.dataSource = new TableDataSource<any>(this.appSlotSizes, AppointmentSlot, this.apptValidator);
+                        this.dataSource.datasourceSubject.subscribe(appSlotSizes => {console.log(appSlotSizes)});
                     }
                 );
             }
         })
 
     }
-    saveOrgAppointment(){
+    saveOrgAppointment() {
+        console.log(this.appSlotSizes);
+    }
+    onCancel() {
 
     }
-    onCancel(){
 
-    }
-  
 
 
 }
