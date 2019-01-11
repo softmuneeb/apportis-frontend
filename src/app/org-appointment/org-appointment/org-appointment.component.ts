@@ -6,7 +6,7 @@ import { OrgAppointmentService } from "../org-appointment.service";
 import { TableDataSource, ValidatorService } from 'angular4-material-table';
 import { AppointmentValidatorService } from "../appointment-validator.service";
 import { AppointmentSlot } from './AppointmentSlot';
-import { AppointmentInfo } from '../appointmentinfo';
+import { AppointmentInfo } from "../appointment.info";
 
 @Component({
     selector: 'app-org-appointment',

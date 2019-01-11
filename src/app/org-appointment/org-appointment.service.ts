@@ -2,7 +2,7 @@
 import { Injectable, EventEmitter } from '@angular/core';
 import { environment } from '../../environments/environment';
 import { HttpClient, HttpParams, HttpHeaders, HttpRequest } from '@angular/common/http';
-import { AppointmentInfo } from './appointmentinfo';
+import { AppointmentInfo } from './appointment.info';
 
 @Injectable({
   providedIn: 'root'
