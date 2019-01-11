@@ -12,6 +12,7 @@ import { AppointmentService } from "./appointment.service";
 import { AppointmentConfirmationComponent } from "./appointment-confirmation/appointment.confirmation.component";
 import { PatientApptListComponent } from "./patient-appt-list/patient-appt-list.component";
 import { PatientAppointmentListComponent } from './patient-appointment-list/patient-appointment-list.component';
+import {MatTooltipModule} from '@angular/material/tooltip';
 
 @NgModule({
     declarations: [
@@ -28,7 +29,8 @@ import { PatientAppointmentListComponent } from './patient-appointment-list/pati
         ApportisCommonModule,
         FormsModule,
         MatTableModule,
-        MatSelectModule
+        MatSelectModule,
+        MatTooltipModule
     ],
     exports: [],
     providers: [

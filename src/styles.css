@@ -214,5 +214,9 @@ a, a:hover {
     color: #56b0b6;
     }
    .mat-header-cell{
+  .mat-tooltip {
+    background-color: #0eafb5;
+    font-size: 13px;
+}
        min-width: 110px;
    } 
