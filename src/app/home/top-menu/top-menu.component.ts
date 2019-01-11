@@ -14,7 +14,7 @@ export class TopMenuComponent implements OnInit {
   userInfo: UserInfo = new UserInfo();
   username: string;
   role: string;
-  public isOrgSwitched : boolean = false;
+  public isOrgSwitched: boolean = false;
   public isReadyForEmergency: boolean = false;
 
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
@@ -22,10 +22,10 @@ export class TopMenuComponent implements OnInit {
   profileImageUrl: any;
 
   constructor(private userService: UserService
-            ,private apportisService:ApportisHubService) { }
+    , private apportisService: ApportisHubService) { }
 
   ngOnInit() {
-   // debugger;
+    // debugger;
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
 
@@ -44,6 +44,17 @@ export class TopMenuComponent implements OnInit {
     this.toggleSidebar.emit();
   }
 
+  public emergencyChanged() {
+    if (this.isReadyForEmergency) {
+      this.apportisService.connection.on('helpNowRequested', (id: any) => {
+        
+      });
+    }
+    else {
+      this.apportisService.connection.off('helpNowRequested');
+    }
+  }
+
   checkLogIn() {
     if (localStorage.getItem("username") != null) {
       this.username = localStorage.getItem("username");
@@ -60,17 +71,17 @@ export class TopMenuComponent implements OnInit {
     //this.orgService.orgId = element.clinicalOrgId;
     // debugger;
     this.userService.switchToSysAdmin().subscribe(
-        (data: any) => {
-            //this.userService.IsOrgSwitched = true;
-            //this.userService.CurrentUser.roles[0] = Role.OrgAdmin;
+      (data: any) => {
+        //this.userService.IsOrgSwitched = true;
+        //this.userService.CurrentUser.roles[0] = Role.OrgAdmin;
 
-            this.userService.setAuthToken(data['token']);
-            //this.router.navigateByUrl('/app');
-            window.location.replace('/app');
-        },
-        (err: any) => {
-            window.alert("Failed to exit Organization!");
-        }
+        this.userService.setAuthToken(data['token']);
+        //this.router.navigateByUrl('/app');
+        window.location.replace('/app');
+      },
+      (err: any) => {
+        window.alert("Failed to exit Organization!");
+      }
     );
 
     return false;

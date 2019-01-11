@@ -13,7 +13,7 @@
 
   <div id="topMenuContent" class="navbar-collapse collapse mr-1">
     <div class="ml-auto">
-      <mat-slide-toggle *ngIf="role == 'Clinician'" [(ngModel)]="isReadyForEmergency" style="margin-left:20px;"
+      <mat-slide-toggle (change)="emergencyChanged()" *ngIf="role == 'Clinician'" [(ngModel)]="isReadyForEmergency" style="margin-left:20px;"
         [checked]="false">
         Emergency
       </mat-slide-toggle>

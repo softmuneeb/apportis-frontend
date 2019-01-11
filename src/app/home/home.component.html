@@ -12,3 +12,23 @@
 <div id="footer">
     <app-footer></app-footer>
 </div>
+<div class="info-popup" *ngIf="showCheckIn">
+    <div style="height:15%;">
+        <a class="grid-link" style="float:right;margin-right: 10px;">
+            <span>
+                <i class="fa fa-times" aria-hidden="true"></i>
+            </span>
+        </a>
+    </div>
+    <div style="margin:5px;">
+        <div>
+            Patient has checked in. Checkin now?
+        </div>
+        <div>
+            <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary btn-block"
+                (click)="confirm()">Confirm</button>
+            <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary btn-block"
+                (click)="confirm()">Cancel</button>
+        </div>
+    </div>
+</div>

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../user/user.service';
 import { Role } from '../common';
+import { ApportisHubService } from '../apportis.hub.service';
 
 @Component({
   selector: 'app-home',
@@ -8,6 +9,8 @@ import { Role } from '../common';
   styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit {
+
+  public showCheckIn: boolean = false;
 
   isSidenavActive: boolean = false;
   public roleMenuitems;
@@ -18,7 +21,7 @@ export class HomeComponent implements OnInit {
     { icon: 'fa-map-marker', menu: 'Clinics', route: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fa-users', menu: 'Users', route: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fa fa-hourglass-half', menu: 'Waiting Room', route: '/app/room/waiting', role: Role.Clinician },
-    { icon: 'fa fa-bell', menu: 'Emergency Room', route: '/app/room/emergency', role: Role.Clinician },
+    // { icon: 'fa fa-bell', menu: 'Emergency Room', route: '/app/room/emergency', role: Role.Clinician },
     { icon: 'fa fa-calendar-check-o', menu: 'Availability', route: '/app/availability', role: Role.Clinician },
     { icon: 'fa fa-calendar', menu: 'Appointments', route: '/app/appointment/list', role: Role.Clinician },
     { icon: 'fa fa-calendar', menu: 'Appointments', route: '/app/appointment/patientlist', role: Role.Patient },
@@ -28,9 +31,20 @@ export class HomeComponent implements OnInit {
   ];
 
 
-  constructor(private userService: UserService) { }
+  constructor(private userService: UserService
+    , private apportisHubservice: ApportisHubService) { }
 
   ngOnInit() {
+    let connected = this.apportisHubservice.connected.subscribe(() => {
+      if (this.apportisHubservice.connection) {
+        this.apportisHubservice.connection.on('patientCheckedIn', (data: any) => {
+          if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1)
+            this.showCheckIn = true;
+        });
+
+        connected.unsubscribe();
+      }
+    });
   }
 
   toggleSidebar() {
