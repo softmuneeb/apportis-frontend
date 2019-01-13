@@ -1,0 +1,89 @@
+.c-combo-table{
+	border-collapse: collapse;
+	padding-right:0px !important;
+	padding: 3px !important;
+	border-radius: 3px !important;
+}
+.c-combobox{
+	color: #333;
+	vertical-align: middle;
+	display: inline-block;
+	margin: 0;
+	padding: 0;
+	text-align: left;
+	border-radius:4px;
+}
+.c-combo-input{
+	width: 100%;
+	background: transparent;
+	border: 0;
+	vertical-align: middle;
+	outline: 0;
+	color: #333;
+	text-align: left;
+	padding:0px !important;
+	margin-bottom:0px !important;
+	font:inherit;
+}
+.c-combo-arrow{
+	background-color: transparent;
+	background-repeat: no-repeat;
+	border-width:0px !important;
+}
+.c-combo-arrow i{
+    font-size: 18px;
+}
+.c-combo-list{
+    list-style: outside none none;
+	margin: 0px;
+	padding: 0px;
+	position: relative;
+	vertical-align: middle;
+	height: 100%;
+	overflow-y:auto;
+}
+.c-combo-popup{
+    background: #fff;
+	border-color: #ddd;
+	border-top-color: #ddd;
+	color: #333;
+	position: absolute;
+	border-width: 1px;
+	border-style: solid;
+	z-index: 900;
+	cursor: default;
+	text-align: left;
+}
+.c-combo-popup a
+{
+	overflow: hidden;
+	display: block;
+	position: relative;
+	outline: medium none;
+	width: 16px;
+	height: 22px;
+	cursor: default;
+	text-decoration: none;
+	text-indent: 9999px;
+	font-size: 0;
+	line-height: 1px;
+}
+.c-comobo-item{
+	min-height: 13px;
+	padding: 5px 6px;
+    margin: 0 1px;
+    vertical-align: middle;
+}
+
+.c-comobo-item:hover{
+	background: #dfdfdf;
+	color: #000;
+}
+.c-combo-item-current{
+	background: #dfdfdf;
+	color: #000;
+}
+
+.c-comobo-item span{
+	padding: 10px;
+}

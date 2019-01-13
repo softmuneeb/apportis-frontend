@@ -7,9 +7,14 @@ import { Component, OnInit } from '@angular/core';
 })
 export class AnnouncementListComponent implements OnInit {
 
+  items: any[] = [];
+
   constructor() { }
 
   ngOnInit() {
+    for (let i = 1; i < 10; i++) {
+      this.items.push({ 'name': 'item' + i, 'id': i })
+    }
   }
 
 }
