@@ -29,14 +29,7 @@ export class EditUserComponent implements OnInit {
 
   showClinicField: boolean = false;
 
-  dropdownSettings = { 
-    singleSelection: false, 
-    text:"Select Countries",
-    selectAllText:'Select All',
-    unSelectAllText:'UnSelect All',
-    enableSearchFilter: true,
-    classes:"myclass custom-class"
-  };         
+  intClinics:number[] = [];
 
   constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute) { }
 
@@ -63,6 +56,9 @@ export class EditUserComponent implements OnInit {
         this.userInfo.roleId = data['user']['roleId'];
         this.userInfo.roleName = data['user']['roleName'];
         this.userInfo.apportisUserId = data['user']['apportisUserId'];
+        this.userInfo.clinics = data['user']['clinics'];
+
+        this.setShowClinicField();
       }
     )
   }
@@ -75,15 +71,35 @@ export class EditUserComponent implements OnInit {
     )
   }
 
-  showRoleSelect() {
-      if (this.userInfo.roleName == Role.ClinicAdmin || this.userInfo.roleName == Role.Clinician) {
-        this.getClinicList();
-        this.showClinicField = true;
+  setShowClinicField() {
+    let strRoleName:string = "";
+    for (let i=0; i < this.roleList.length; i++)
+    {
+      if (this.roleList[i].application_role_id == this.userInfo.roleId.toString())
+      {
+        strRoleName = this.roleList[i].role_name;
+        break;
+      }
+    }
+      if (strRoleName == Role.ClinicAdmin || strRoleName == Role.Clinician) {
+       // this.getClinicList();
+        this.adminService.getClinicList().subscribe(
+          (data: any) => {
+            this.clinicList = data;
+            this.intClinics = [];
+            if (this.userInfo.clinics === undefined){              
+                this.userInfo.clinics = [];
+            }
+            //this.dataSource = this.countries;
+            this.showClinicField = true;
+          }
+        );
       }
       else {
         this.showClinicField = false;
       }
   }
+
 
   getClinicList() {
     this.adminService.getClinicList().subscribe(

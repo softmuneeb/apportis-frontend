@@ -36,17 +36,7 @@
     <div class="row" *ngIf="showClinicField">
       <div class="col-md-6">
         <label class="control-label" for="clinic">Clinic</label>
-        <select multiple data-live-search="true" name="clinic" type="text" class="form-control selectpicker" id="clinic"
-          [(ngModel)]="clinic">
-          <option *ngFor="let clinic of clinicList" value={{clinic.clinic_id}}> {{clinic.clinic_name}} <input type="checkbox"
-              ng-model="checkbox">
-          </option>
-          <!-- <mat-checkbox  *ngFor="let clinic of clinicList" value={{clinic.clinic_id}}>
-              {{clinic.clinic_name}}
-          </mat-checkbox> -->
-        </select>
-
-        <!-- <angular4-multiselect [data]="clinicList" [(ngModel)]="selectedItems" [settings]="dropdownSettings"></angular4-multiselect> -->
+        <app-combobox  name="clinics" checkBoxes="true" [data]="clinicList" [displayMember]="'clinicName'" [valueMember]="'clinicId'" [(ngModel)]="userInfo.clinics"></app-combobox>
         
       </div>
     </div>
