@@ -4,7 +4,7 @@
   </div>
 </div>
 
-<form>
+<form #userForm="ngForm" >
   <div class="container mt-4 form-group required">
     <div class="row">
       <div class="col-md-6">
@@ -28,16 +28,18 @@
       <div class="col-md-6">
         <label class="control-label" for="role">Role</label>
         <select (change)="showRoleSelect()" name="role" type="text" class="form-control" id="role" [(ngModel)]="userInfo.roleId"
-          required #role="ngModel" [class.is-invalid]="role.invalid && role.touched">
+         required #role="ngModel" [class.is-invalid]="role.invalid && role.touched">
           <option *ngFor="let userRole of roleList" value={{userRole.application_role_id}} [attr.selected]="userInfo.roleName === userRole.role_name ? 'selected' : null">{{userRole.role_name}}</option>
         </select>
       </div>
     </div>
     <div class="row" *ngIf="showClinicField">
       <div class="col-md-6">
-        <label class="control-label" for="clinic">Clinic</label>
-        <app-combobox  name="clinics" checkBoxes="true" [data]="clinicList" [displayMember]="'clinicName'" [valueMember]="'clinicId'" [(ngModel)]="userInfo.clinics"></app-combobox>
-        
+          <label class="control-label" for="role">Clinics</label>
+          <multi-select-dropdown  MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'" 
+            [valueField]="'clinicId'" [dataSource]="clinicList" 
+            [(ngModel)]="userInfo.clinics" [class.is-invalid]="clinics.invalid && clinics.touched"></multi-select-dropdown>
+
       </div>
     </div>
   </div>
@@ -47,6 +49,6 @@
     <button class="btn btn-sm btn-apportis-tertiary" type="submit" routerLink="/app/user">Cancel</button>
   </div>
   <div class="pl-md-5">
-    <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="saveUser()">Save</button>
+    <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="saveUser()" [disabled]="!userForm.form.valid">Save</button>
   </div>
 </div>

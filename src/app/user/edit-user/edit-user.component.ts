@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, OnInit, Input, ViewChild } from '@angular/core';
 import { AdminService } from 'src/app/user/admin.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { RoleInfo } from '../RoleInfo';
@@ -6,6 +6,7 @@ import { UserInfo } from 'src/app/user/UserInfo';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common/role';
+import { MultiSelectDropdownComponent} from 'src/app/common/multi-select-dropdown/multi-select-dropdown.component';
 
 @Component({
   selector: 'edit-user',
@@ -14,31 +15,24 @@ import { Role } from 'src/app/common/role';
 })
 export class EditUserComponent implements OnInit {
 
+//  @ViewChild('clinics')
+ // private objClients: MultiSelectDropdownComponent;
+
   userList: UserInfo[] = [];
   roleList: RoleInfo[] = [];
   clinicList: ClinicInfo[] = [];
 
   //@Input() 
   userInfo: UserInfo = new UserInfo();
-
-  firstName: string = '';
-  lastName: string = '';
-  email: string = '';
-  role: string = '';
-  clinic: number = -1;
-
+  
+  
   showClinicField: boolean = false;
 
-  intClinics:number[] = [];
 
   constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute) { }
 
   ngOnInit() {
-    // this.userInfo.firstName = this.route.snapshot.queryParams['firstName'];
-    // this.userInfo.lastName = this.route.snapshot.queryParams['lastName'];
-    // this.userInfo.email = this.route.snapshot.queryParams['email'];
-    // this.userInfo.role = this.route.snapshot.queryParams['role'];
-    //this.userInfo.apportisUserId = this.route.snapshot.queryParams['userId'];
+
     if (this.route.snapshot.queryParams[""] != null) {
       this.getUser(this.route.snapshot.queryParams[""]);
     }
@@ -57,8 +51,7 @@ export class EditUserComponent implements OnInit {
         this.userInfo.roleName = data['user']['roleName'];
         this.userInfo.apportisUserId = data['user']['apportisUserId'];
         this.userInfo.clinics = data['user']['clinics'];
-
-        this.setShowClinicField();
+        this.showRoleSelect();
       }
     )
   }
@@ -71,7 +64,12 @@ export class EditUserComponent implements OnInit {
     )
   }
 
-  setShowClinicField() {
+  showRoleSelect() {
+    if (this.userInfo.roleId === undefined )
+    {
+      this.showClinicField = false;
+      return;
+    }
     let strRoleName:string = "";
     for (let i=0; i < this.roleList.length; i++)
     {
@@ -82,15 +80,9 @@ export class EditUserComponent implements OnInit {
       }
     }
       if (strRoleName == Role.ClinicAdmin || strRoleName == Role.Clinician) {
-       // this.getClinicList();
         this.adminService.getClinicList().subscribe(
           (data: any) => {
             this.clinicList = data;
-            this.intClinics = [];
-            if (this.userInfo.clinics === undefined){              
-                this.userInfo.clinics = [];
-            }
-            //this.dataSource = this.countries;
             this.showClinicField = true;
           }
         );
@@ -99,7 +91,6 @@ export class EditUserComponent implements OnInit {
         this.showClinicField = false;
       }
   }
-
 
   getClinicList() {
     this.adminService.getClinicList().subscribe(
@@ -111,13 +102,7 @@ export class EditUserComponent implements OnInit {
 
   saveUser() {
     debugger;
-    // this.userInfo.firstName = this.firstName;
-    // this.userInfo.lastName = this.lastName;
-    // this.userInfo.email = this.email;
-    // this.userInfo.role = this.role;
-    // if (this.clinic != -1) {
-    //   this.userInfo.clinicId = this.clinic
-    // } 
+
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
         this.router.navigate(["/app/user"])

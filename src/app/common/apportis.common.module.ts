@@ -5,24 +5,40 @@ import { FormsModule } from '@angular/forms';
 import { MsgBoxComponent, MsgBoxPopupComponent } from './msg-box';
 import { MatDialogModule } from '@angular/material/dialog';
 import { ComboboxComponent } from './combo-box';
+import { CheckBoxModule, ButtonModule } from '@syncfusion/ej2-angular-buttons';
+import { NumericTextBoxModule } from '@syncfusion/ej2-angular-inputs';
+import { MultiSelectAllModule } from '@syncfusion/ej2-angular-dropdowns';
+
+import { MultiSelectDropdownComponent} from './multi-select-dropdown/multi-select-dropdown.component'
+import { MultiSelectValidator} from './multi-select-validator';
 
 @NgModule({
     declarations: [
         GetHelpComponent,
         MsgBoxComponent,
         MsgBoxPopupComponent,
-        ComboboxComponent
+        ComboboxComponent,
+        MultiSelectDropdownComponent,
+        MultiSelectValidator
+
     ],
     imports: [
         CommonModule,
         FormsModule,
-        MatDialogModule
+        MatDialogModule,
+        MultiSelectAllModule, 
+        ButtonModule, 
+        CheckBoxModule, 
+        NumericTextBoxModule
     ],
     entryComponents: [MsgBoxPopupComponent],
     exports: [
         GetHelpComponent,
         MsgBoxComponent,
-        ComboboxComponent
+        ComboboxComponent,
+        MultiSelectDropdownComponent,
+        MultiSelectValidator
+
     ],
     providers: [],
 })

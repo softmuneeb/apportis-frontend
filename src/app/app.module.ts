@@ -18,6 +18,10 @@ import { AppRoutes } from './app.routes';
 import { LandingScreenComponent } from './landing-screen';
 import { ApportisCommonModule } from './common';
 import { NotifierModule,NotifierOptions } from 'angular-notifier';
+import { CheckBoxModule, ButtonModule } from '@syncfusion/ej2-angular-buttons';
+import { NumericTextBoxModule } from '@syncfusion/ej2-angular-inputs';
+import { MultiSelectAllModule } from '@syncfusion/ej2-angular-dropdowns';
+
 
 const customNotifierOptions: NotifierOptions = {
   position: {
@@ -87,6 +91,7 @@ const customNotifierOptions: NotifierOptions = {
     BrowserAnimationsModule,
     NgbModule,
     NotifierModule.withConfig(customNotifierOptions)
+    
   ],
   providers: [
     [DatePipe],
