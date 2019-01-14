@@ -10,7 +10,7 @@ export const routes: Routes = [
         component: HomeComponent,
        // canActivate: [AuthGuard],
         children: [
-            { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+            { path: '', redirectTo: '/app/dashboard', pathMatch: 'full' },
             { path: '', loadChildren: '../dashboard/dashboard.module#DashboardModule', canActivate: [AuthGuard] },
             { path: 'announcement', loadChildren: '../announcement/announcement.module#AnnouncementModule'},
             { path: 'appointment', loadChildren: '../appointment/appointment.module#AppointmentModule'},

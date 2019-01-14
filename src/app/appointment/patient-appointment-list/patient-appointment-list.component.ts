@@ -4,6 +4,7 @@ import { UserService } from 'src/app/user/user.service';
 import { Appointment } from '../appointment';
 import { AppointmentService } from '../appointment.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
+import { StringUtil } from 'src/app/common/utils/string.util';
 
 @Component({
   selector: 'app-patient-appointment-list',
@@ -22,6 +23,7 @@ export class PatientAppointmentListComponent implements OnInit {
 
   ngOnInit() {
     this.getAppointmentList();
+
   }
 
   getAppointmentList() {
@@ -31,6 +33,7 @@ export class PatientAppointmentListComponent implements OnInit {
         this.apptList = data;
       }
     )
+
   }
 
   public connect(element: any) {
@@ -38,18 +41,16 @@ export class PatientAppointmentListComponent implements OnInit {
   }
 
   //Check if the user is 30 minute or less from their appointment time
-  checkAppointmentTime(userAppointmentTime: string) {
-    return true;
-    var currentTime = new Date();
-    var userApptTime = new Date(Date.parse(userAppointmentTime.substring(0, userAppointmentTime.length - 2)));
-
+  checkAppointmentTime(item: any) {
+    let userApptTime: Date = new Date(StringUtil.replaceAll(item.appointmentDt + ' ' + item.startTime, '-', '/'));
     //convert everything to milisecond and compare.
-    if (currentTime.getTime() >= userApptTime.getTime() - 1800000
-      && currentTime.getTime() <= userApptTime.getTime()) {
+    if (new Date().getTime() + 1800000 >= userApptTime.getTime())
       return true;
-    }
-    else {
+    else
       return false;
-    }
+  }
+
+  public getDateValue(dt, time) {
+    return StringUtil.replaceAll(dt, '-', '/') + ' ' + time;
   }
 }

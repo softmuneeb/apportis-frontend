@@ -25,7 +25,7 @@ export class PatientComponent implements OnInit {
     //public clinicianId: number;
 
     constructor(private userService: UserService
-        ,private adminService: AdminService
+        , private adminService: AdminService
         , private fb: FormBuilder
         , private patientService: PatientService
         , private router: Router
@@ -44,18 +44,18 @@ export class PatientComponent implements OnInit {
                 });
             }
         })
-       this.getClinicList();
-       
+        this.getClinicList();
+
     }
 
     getClinicList() {
         this.adminService.getClinicList().subscribe(
-          (data: any) => {
-            this.clinicList = data;
-            this.showClinics(this.userService.CurrentUser.roles)
-          }
+            (data: any) => {
+                this.clinicList = data;
+                this.showClinics(this.userService.CurrentUser.roles)
+            }
         )
-      }
+    }
 
     public showClinics(role) {
         if (role.indexOf(Role.OrgAdmin) == -1) {
@@ -73,7 +73,7 @@ export class PatientComponent implements OnInit {
         this.userInfo.address = new AddressInfo();
         this.userInfo.clinics = f.clinics;
         this.userInfo.phone = f.phone;
-        //this.userInfo.apportisUserId = this.userId;
+        this.userInfo.email = f.email;
         this.userInfo.address.address1 = this.userform.value.address1;
         this.userInfo.address.address2 = this.userform.value.address2;
         this.userInfo.address.city = this.userform.value.city;

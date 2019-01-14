@@ -3,7 +3,7 @@ import { LandingScreenComponent } from './landing-screen/landing-screen.componen
 //import { ClinicComponent } from './clinic/cliniclist/cliniclist.component';
 
 export const AppRoutes: Routes = [
-    { path: '', redirectTo: '/app', pathMatch: 'full' },
+    { path: '', redirectTo: '/app/dashboard', pathMatch: 'full' },
     { path: 'index', component: LandingScreenComponent },
     { path: '', loadChildren: './login/login.module#LoginModule' },
 ]

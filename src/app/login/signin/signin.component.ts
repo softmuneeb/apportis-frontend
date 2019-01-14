@@ -33,7 +33,6 @@ export class SigninComponent implements OnInit {
     if (this.signinForm.valid) {
       this.signinInfo.email = this.signinForm.value.email;
       this.signinInfo.password = this.signinForm.value.password;
-      debugger;
       this.userService.signIn(this.signinInfo).subscribe((data: HttpResponse<any>) => {
         this.onSigninSuccess(data);
       }, ((err: HttpErrorResponse) => {

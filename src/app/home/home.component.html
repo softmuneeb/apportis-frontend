@@ -12,23 +12,24 @@
 <div id="footer">
     <app-footer></app-footer>
 </div>
-<div class="info-popup" *ngIf="showCheckIn">
-    <div style="height:15%;">
-        <a class="grid-link" style="float:right;margin-right: 10px;">
+<div class="info-popup" style="width:315px;" *ngIf="showCheckIn">
+    <!-- <div style="height:15%;">
+        <a (click)="close(" class="grid-link" style="float:right;margin-right: 10px;">
             <span>
                 <i class="fa fa-times" aria-hidden="true"></i>
             </span>
         </a>
-    </div>
-    <div style="margin:5px;">
-        <div>
-            Patient has checked in. Checkin now?
+    </div> -->
+    <div style="margin:12px;">
+        <div style="margin-left:10px;">
+            <div>You have an appointment scheduled at {{objAppt.appointmentDt | date:'medium'}}.</div>
+            <div>The patient ( {{objAppt.patientName}} ) has checked in. Checkin now?</div>
         </div>
-        <div>
+        <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary btn-block"
-                (click)="confirm()">Confirm</button>
-            <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary btn-block"
-                (click)="confirm()">Cancel</button>
+                (click)="confirmCheckIn()">Confirm</button>
+            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px" class="btn btn-apportis-primary btn-block"
+                (click)="showCheckIn = false">Cancel</button>
         </div>
     </div>
 </div>

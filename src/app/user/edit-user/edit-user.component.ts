@@ -40,10 +40,8 @@ export class EditUserComponent implements OnInit {
   }
 
   getUser(id: number){
-    debugger;
     this.userService.getAnyUserInfo(id).subscribe(
       (data: any) => {
-        debugger;
         this.userInfo.firstName = data['user']['firstName'];
         this.userInfo.lastName = data['user']['lastName'];
         this.userInfo.email = data['user']['email'];
@@ -101,7 +99,6 @@ export class EditUserComponent implements OnInit {
   }
 
   saveUser() {
-    debugger;
 
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {

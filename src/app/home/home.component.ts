@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { UserService } from '../user/user.service';
 import { Role } from '../common';
 import { ApportisHubService } from '../apportis.hub.service';
+import { StringUtil } from '../common/utils/string.util';
 
 @Component({
   selector: 'app-home',
@@ -11,6 +12,7 @@ import { ApportisHubService } from '../apportis.hub.service';
 export class HomeComponent implements OnInit {
 
   public showCheckIn: boolean = false;
+  public objAppt: any = {};
 
   isSidenavActive: boolean = false;
   public roleMenuitems;
@@ -37,9 +39,10 @@ export class HomeComponent implements OnInit {
   ngOnInit() {
     let connected = this.apportisHubservice.connected.subscribe(() => {
       if (this.apportisHubservice.connection) {
-        this.apportisHubservice.connection.on('patientCheckedIn', (data: any) => {
-          if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1)
-            this.showCheckIn = true;
+        this.apportisHubservice.connection.on('patientCheckedIn', (objAppt: any) => {
+          this.objAppt = objAppt;
+          this.objAppt.appointmentDt = new Date(objAppt.appointmentDt + ' ' + objAppt.startTime)
+          this.showCheckIn = true;
         });
 
         connected.unsubscribe();

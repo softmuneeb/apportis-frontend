@@ -32,7 +32,6 @@ export class UserListComponent implements OnInit {
   getUserList() {
     this.adminService.getUserList(this.firstName, this.lastName, this.role).subscribe(
       (data: any) => {
-        debugger;
         this.userList = data;
         this.displayColumn();
       }
@@ -58,7 +57,6 @@ export class UserListComponent implements OnInit {
       }
     }
     this.router.navigate(["/app/user/edituser"], params);
-    debugger;
   }
 
   displayColumn() {

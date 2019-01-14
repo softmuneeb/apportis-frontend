@@ -34,7 +34,6 @@ export class AdminService {
     formdata.append('firstname', firstname);
     formdata.append('lastname', lastname);
     formdata.append('role', role.toString());
-    debugger;
     return this.http.post(this.userApiUrl + "/list", formdata);
   }
 
