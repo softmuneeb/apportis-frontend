@@ -45,10 +45,8 @@ export class OrgListComponent implements OnInit {
     
     switchOrganization(element: any) {
         //this.orgService.orgId = element.clinicalOrgId;
-        debugger;
         this.userService.switchOrganization(element.clinicalOrgId).subscribe(
             (data: any) => {
-                debugger;
                 //this.userService.IsOrgSwitched = true;
                 //this.userService.CurrentUser.roles[0] = Role.OrgAdmin;
          

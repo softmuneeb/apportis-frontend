@@ -74,7 +74,6 @@ export class UserService {
   }
 
   setProfileImg(image) {
-    debugger;
     let formdata = new FormData();
     formdata.append('image', image);
     return this.http.post(this.userApiUrl + "/image", formdata);

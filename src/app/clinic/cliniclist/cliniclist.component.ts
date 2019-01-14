@@ -20,7 +20,6 @@ export class ClinicListComponent implements OnInit {
   constructor(private userService: UserService, private adminService: AdminService, private router: Router) { }
 
   isOrgAdmin(): boolean {
-    debugger;
     var ret = false;
     if (this.userService.CurrentUser !== undefined && this.userService.CurrentUser != null) {
       ret = this.userService.CurrentUser.roles[0].indexOf(Role.OrgAdmin) >= 0 ? true : false;
@@ -32,14 +31,12 @@ export class ClinicListComponent implements OnInit {
   }
 
   ngOnInit() {
-    debugger;
     this.getClinicList();
   }
 
   getClinicList() {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
-        debugger;
         this.clinicList = data;
       }
     )
@@ -52,7 +49,6 @@ export class ClinicListComponent implements OnInit {
       }
     }
     this.router.navigate(["/app/clinics/editclinic"], params);
-    debugger;
   }
 
 }

@@ -44,7 +44,6 @@ export class TwilioComponent implements OnInit {
   }
 
   connect(): void {
-    debugger;
     /*
     let storage = JSON.parse(localStorage.getItem('token') || '{}');
     let date = Date.now();

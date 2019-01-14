@@ -1,6 +1,5 @@
 /// <reference types="googlemaps" />
-import { Component, OnInit, Input, ElementRef, ViewChild } from '@angular/core';
-import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
+import { Component, OnInit,  ElementRef, ViewChild } from '@angular/core';
 import { UserService } from 'src/app/user/user.service';
 import { Router } from '@angular/router';
 import { ClinicInfo } from '../ClinicInfo';
@@ -35,7 +34,10 @@ export class EditClinicComponent implements OnInit {
 
   @ViewChild("addressEl") addressElementRef: ElementRef;
 
-  constructor(private userService: UserService, private adminService: AdminService, private router: Router, private route: ActivatedRoute) {
+  constructor(private userService: UserService
+    , private adminService: AdminService
+    , private router: Router
+    , private route: ActivatedRoute) {
 
   }
 
@@ -43,7 +45,6 @@ export class EditClinicComponent implements OnInit {
     this.getApplicationRole();
     /*
     this.route.queryParams.subscribe(params => {
-      debugger;
       this.clinicInfo.clinic_id = params["clinic_id"];
       this.clinicInfo.clinic_name = params["clinic_name"];
       
@@ -64,47 +65,51 @@ export class EditClinicComponent implements OnInit {
         country: "us"
       }
     });
+
     autocomplete.addListener("place_changed", () => {
+
       let place: google.maps.places.PlaceResult = autocomplete.getPlace();
       // Place object has all the required fields of the address
-      console.log(place);
+
       // This is how you can retrieve fields from place object (latitude, longitude, streetName, streetNumber, city, state, zip)
       let latitude = place.geometry.location.lat();
       let longitude = place.geometry.location.lng();
+      let addressInfo = new AddressInfo();
       for (var i = 0; i < place.address_components.length; i++) {
         for (var j = 0; j < place.address_components[i].types.length; j++) {
           if (place.address_components[i].types[j] == "street_number") {
             let streetNumber = place.address_components[i].long_name;
-            this.addressInfo.address1 = streetNumber + " ";
+            addressInfo.address1 = streetNumber + " ";
           }
           if (place.address_components[i].types[j] == "route") {
             let streetName = place.address_components[i].long_name;
-            this.addressInfo.address1 = this.addressInfo.address1 + streetName;
+            addressInfo.address1 = this.addressInfo.address1 + streetName;
           }
           if (place.address_components[i].types[j] == "locality") {
             let city = place.address_components[i].long_name;
-            debugger;
-            this.addressInfo.city = city;
+            addressInfo.city = city;
           }
           if (place.address_components[i].types[j] == "administrative_area_level_1") {
             let state = place.address_components[i].short_name;
-            this.addressInfo.state = state;
+            addressInfo.state = state;
           }
           if (place.address_components[i].types[j] == "postal_code") {
             let zip = place.address_components[i].short_name;
-            this.addressInfo.zip = zip;
+            addressInfo.zip = zip;
           }
         }
       }
+      this.addressInfo = addressInfo;
+
       // You can look at the place.address_components multi-dimensional array for any other fields
     });
   }
 
   saveClinic() {
-    if (this.addressInfo.address1 != '' && this.addressInfo.address1 != null)   
-      this.clinicInfo.address = this.addressInfo;
-    else 
-      this.clinicInfo.address = null;
+    // if (this.addressInfo.address1 != '' && this.addressInfo.address1 != null)
+    //   this.clinicInfo.address = this.addressInfo;
+    // else
+    this.clinicInfo.address = this.addressInfo;
     this.adminService.saveClinic(this.clinicInfo).subscribe(
       (data: any) => {
         this.router.navigate(["/app/clinics"]);
@@ -123,14 +128,13 @@ export class EditClinicComponent implements OnInit {
   getClinicInfo(id: number) {
     this.adminService.getClinicInfo(id).subscribe(
       (data: any) => {
-        debugger;
         this.clinicInfo.clinicName = data.clinic.clinicName;
         this.clinicInfo.clinicId = data.clinic.clinicId;
         this.clinicInfo.address_id = data.clinic.addressId;
         this.currentAddress = data.clinic.address.address1;
         if (data.clinic.address.address2 != '') {
           this.currentAddress = this.currentAddress + ', ' + data.clinic.address.address2;
-        } 
+        }
         this.currentAddress = this.currentAddress + ', ' + data.clinic.address.city + ', ' + data.clinic.address.state + ', ' + data.clinic.address.zip;
       }
     )

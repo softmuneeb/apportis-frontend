@@ -24,7 +24,6 @@ export class ResetPasswordComponent implements OnInit {
   }
 
   onSubmit() {
-    debugger;
     this.userInfo.email = this.userEmail;
     this.userService.resetUserPassword(this.userInfo).subscribe(
       (data: any) => {

@@ -35,7 +35,6 @@ export class NewPasswordComponent implements OnInit {
   }
 
   onSubmit() {
-    debugger;
     if (this.newPassword == this.confirmPassword) {
       this.userToken.password = this.newPassword;
       this.userService.setUserPassword(this.userToken).subscribe(

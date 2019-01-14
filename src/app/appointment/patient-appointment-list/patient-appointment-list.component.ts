@@ -49,4 +49,8 @@ export class PatientAppointmentListComponent implements OnInit {
     else
       return false;
   }
+
+  public getDateValue(dt, time) {
+    return StringUtil.replaceAll(dt, '-', '/') + ' ' + time;
+  }
 }

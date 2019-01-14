@@ -49,7 +49,6 @@ export class TwilioService {
       });
 
       room.on('participantConnected',  (participant) => {
-        debugger;
         participant.tracks.forEach(track => {
           this.remoteVideo.nativeElement.appendChild(track.attach());
         });
@@ -74,7 +73,6 @@ export class TwilioService {
       });
 
       room.once('disconnected',  room => {
-        debugger;
         this.msgSubject.next('You left the Room:' + room.name);
         room.localParticipant.tracks.forEach(track => {
           var attachedElements = track.detach();
