@@ -22,13 +22,14 @@
     </div> -->
     <div style="margin:12px;">
         <div style="margin-left:10px;">
-            {{patientName}} has checked in. Checkin now?
+            <div>You have an appointment scheduled at {{objAppt.appointmentDt | date:'medium'}}.</div>
+            <div>The patient ( {{objAppt.patientName}} ) has checked in. Checkin now?</div>
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary btn-block"
-                (click)="confirm()">Confirm</button>
+                (click)="confirmCheckIn()">Confirm</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px" class="btn btn-apportis-primary btn-block"
-                (click)="confirm()">Cancel</button>
+                (click)="showCheckIn = false">Cancel</button>
         </div>
     </div>
 </div>
