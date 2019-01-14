@@ -3,6 +3,7 @@
         <span>Patient</span>
     </div>
 </div>
+<!--
 <div class="row" style="margin:20px;">
     <div class="col-md-4">
         <label>Clinic</label>
@@ -23,16 +24,17 @@
         </select>
     </div>
 </div>
+-->
 <div class="row" style="margin:20px;">
     <form [formGroup]="userform" class="col-md-8">
         <div class="row">
             <div class="col-md-6 form-group">
-                <label for="firstname">First name</label>
-                <input type="text" formControlName="firstname" class="form-control" id="firstname" required>
+                <label for="firstName">First name</label>
+                <input type="text" formControlName="firstName" class="form-control" id="firstname" required>
             </div>
             <div class="col-md-6 form-group">
-                <label for="lastname">Last name</label>
-                <input type="text" formControlName="lastname" class="form-control" id="lastname" required>
+                <label for="lastName">Last name</label>
+                <input type="text" formControlName="lastName" class="form-control" id="lastname" required>
             </div>
         </div>
         <div class="row">
@@ -68,6 +70,22 @@
                 <label for="zip">Zipcode</label>
                 <input type="text" formControlName="zip" class="form-control" id="zip">
             </div>
+        </div>
+        <div class="row"  *ngIf="isOrgAdmin">
+            <div class="col-md-6">
+                <label>Clinics</label>
+                <!--
+                <select (change)="clinicChanged()" [(ngModel)]="clinicId" class="form-control">
+                    <option disabled selected></option>
+                    <option *ngFor="let clinic of clinics" [ngValue]="clinic.clinicId">
+                        {{clinic.clinicName}}
+                    </option>
+                </select>
+            -->
+                <multi-select-dropdown  MultiSelectRequired  formControlName="clinics" [textField]="'clinicName'" [valueField]="'clinicId'" [dataSource]="clinicList"></multi-select-dropdown>
+    
+            </div>
+
         </div>
         <div class="row mt-3">
             <div class="col-md-12">

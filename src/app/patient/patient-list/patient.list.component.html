@@ -10,10 +10,16 @@
 <div class="row" style="margin:15px;">
     <div class="col-md-6">
         <label>Patient name</label>
-        <input (keyup)="patientNameChanged()" [(ngModel)]="patientName" style="width:50%" type="text" class="form-control">
+        <input (keyup)="patientNameChanged()" [(ngModel)]="patientName" style="width:80%" type="text" class="form-control">
     </div>
-    <div class="col-md-6">
-
+    <div class="col-md-6" *ngIf="clinicList != null">
+        <label>Clinic:</label>
+        <select  (change)="loadPatients()" [(ngModel)]="clinicId" class="form-control" style="width:80%">
+        <option [ngValue]="0">All</option>
+        <option *ngFor="let clinic of clinicList" [ngValue]="clinic.clinicId">
+            {{clinic.clinicName}}
+        </option>
+        </select>
     </div>
 </div>
 <div style="margin:15px;">

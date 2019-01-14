@@ -7,6 +7,8 @@ import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PatientService } from './patient.service';
 import { MatTableModule } from '@angular/material';
+import { ApportisCommonModule } from "../common";
+
 
 @NgModule({
     declarations: [
@@ -18,7 +20,8 @@ import { MatTableModule } from '@angular/material';
         patientRouting,
         FormsModule,
         ReactiveFormsModule,
-        MatTableModule
+        MatTableModule,
+        ApportisCommonModule
     ],
     exports: [],
     providers: [

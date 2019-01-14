@@ -1,3 +1,4 @@
+import { AddressInfo } from "./AddressInfo";
 
 export class UserInfo {
     apportisUserId: number;
@@ -11,6 +12,7 @@ export class UserInfo {
     phone: string;
     gender: string;
     addressId: number;
+    address: AddressInfo;
     telemedicineUsername: string;
     clinical_org_id: number;
     roleId: number;
