@@ -1,0 +1,54 @@
+<div class="row page-header">
+  <div class="col-md-9">
+    <span>New Annoucement</span>
+  </div>
+</div>
+
+<form #userForm="ngForm">
+  <div class="form-group required">
+    <div class="row" style="padding:10px;">
+      <div class="col-md-4">
+        <label class="control-label" for="title">Title</label>
+        <input name="title" type="text" class="form-control" id="title" [(ngModel)]="replaceMe" required #title="ngModel"
+          [class.is-invalid]="title.invalid && title.touched">
+      </div>
+      <div class="col-md-4">
+        <label class="control-label" for="role">Target</label>
+        <select (change)="showClinicList()" name="role" type="text" class="form-control" id="role" [(ngModel)]="target" required #targetList="ngModel"
+          [class.is-invalid]="targetList.invalid && targetList.touched">
+          <option value=1>Clinician</option>
+          <option value=2>Patient</option>
+          <option value=3>Both</option>
+        </select>
+      </div>
+      <div class="col-md-4" *ngIf="showClinicField">
+          <label class="control-label" for="role">Clinics</label>
+          <multi-select-dropdown  MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'" 
+            [valueField]="'clinicId'" [dataSource]="clinicList" [showSelectAll]="true"
+            [(ngModel)]="selectedClinics" [class.is-invalid]="clinics.invalid && clinics.touched"></multi-select-dropdown>
+          <!-- <multi-select-dropdown></multi-select-dropdown> -->
+      </div>
+    </div>
+  </div>
+  <div style="padding: 10px">
+    <!-- <ejs-richtexteditor #toolsRTE id='alltoolRTE'>
+        <ng-template #valueTemplate>
+          <p>The rich text editor is WYSIWYG ("what you see is what you get") editor useful to create and edit content, and
+            return the valid <a href="https://ej2.syncfusion.com/home/" target="_blank">HTML markup</a> or <a href="https://ej2.syncfusion.com/home/"
+              target="_blank">markdown</a> of the content</p>
+    
+          <p><b>Toolbar</b></p>
+        </ng-template>
+      </ejs-richtexteditor> -->
+    <ejs-richtexteditor [toolbarSettings]='tools'></ejs-richtexteditor>
+  </div>
+</form>
+ 
+<div class="row pt-5">
+  <div class="offset-5">
+    <button class="btn btn-sm btn-apportis-tertiary" type="submit" routerLink="/app/announcement">Cancel</button>
+  </div>
+  <div class="pl-md-5">
+    <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="saveAnnoucement()" [disabled]="!userForm.form.valid">Save</button>
+  </div>
+</div>

@@ -4,6 +4,17 @@
 @import '~material-design-icons/iconfont/material-icons.css';
 @import "~angular-notifier/styles";
 
+/* imports for syncfusion richtext editor */
+@import '../node_modules/@syncfusion/ej2-angular-richtexteditor/styles/bootstrap.css';
+@import '../node_modules/@syncfusion/ej2-base/styles/bootstrap.css';
+@import '../node_modules/@syncfusion/ej2-buttons/styles/bootstrap.css';
+@import '../node_modules/@syncfusion/ej2-splitbuttons/styles/bootstrap.css';
+@import '../node_modules/@syncfusion/ej2-dropdowns/styles/bootstrap.css';
+@import '../node_modules/@syncfusion/ej2-inputs/styles/bootstrap.css';
+@import '../node_modules/@syncfusion/ej2-lists/styles/bootstrap.css';
+@import '../node_modules/@syncfusion/ej2-navigations/styles/bootstrap.css';
+@import '../node_modules/@syncfusion/ej2-popups/styles/bootstrap.css';
+
 
 /* You can add global styles to this file, and also import other style files */
 body {
@@ -107,6 +118,10 @@ a, a:hover {
 .form-group.required .control-label:after {
     content:"*";
     color:red;
+}
+
+.form-control.is-invalid:focus {
+    box-shadow: none;
 }
 
 .page-header{

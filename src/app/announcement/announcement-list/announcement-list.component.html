@@ -1,5 +1,11 @@
-<p>
-  annoucement-list works!
-</p>
+<div class="row page-header">
+    <div class="col-md-9">
+        <span>Annoucement</span>
+    </div>
+    <div class="col-md-3 text-center">
+        <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="editannoucement">
+            <i class="fa fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> New Annoucement</button>
+    </div>
+</div>
 
 <app-combobox [checkBoxes]="true" [data]="items" [displayMember]="'name'" [valueMember]="'id'"></app-combobox>

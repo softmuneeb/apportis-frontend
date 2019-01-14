@@ -1,9 +1,11 @@
 import { Routes, RouterModule } from "@angular/router";
 import { AnnouncementListComponent } from "./announcement-list/announcement-list.component";
 import { ModuleWithProviders } from "@angular/core";
+import { EditAnnoucementComponent } from "./edit-annoucement/edit-annoucement.component";
 
 const routes: Routes = [
-    {path: '', component: AnnouncementListComponent}
+    {path: '', component: AnnouncementListComponent},
+    {path: 'editannoucement', component: EditAnnoucementComponent}
 ]
 
 export const routing: ModuleWithProviders = RouterModule.forChild(routes);

@@ -32,7 +32,9 @@ export class MultiSelectDropdownComponent implements OnInit {
 
     @ViewChild('multiselect')
     private mulObj: MultiSelectComponent;
-
+    
+    @Input()
+    public showSelectAll: boolean = false;
     @Input()
     public valueField: string;
     @Input()
