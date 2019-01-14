@@ -79,6 +79,7 @@ export class PatientComponent implements OnInit {
         this.userInfo.address.city = this.userform.value.city;
         this.userInfo.address.state = this.userform.value.state;
         this.userInfo.address.zip = this.userform.value.zip;
+        this.userInfo.email=f.email;
 
         this.patientService.savePatient(this.userInfo).subscribe(() => {
             this.router.navigate(['app/patient/list']);
