@@ -36,6 +36,7 @@ export class SchedulePopupComponent implements OnInit {
         if (this.data.event) {
             this.endTime = this.formatAMPM(this.data.event.end);
             this.startTime = this.formatAMPM(this.data.event.start);
+            this.setDay(new Date(this.data.event.start).getDay());
             this.eventId = this.data.event.id;
         }
     }
