@@ -50,7 +50,7 @@ export class DashboardComponent implements OnInit {
   reDirectRoute() {
     debugger;
     if (this.userRole == Role.Patient){
-      this.router.navigate(["/app/appointment"]);
+      this.router.navigate(["/app/appointment/patientlist"]);
     }
     else if (this.userRole == Role.Clinician ){
       this.router.navigate(["/app/room/waiting"]);

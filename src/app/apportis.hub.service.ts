@@ -19,7 +19,7 @@ export class ApportisHubService {
 
     public iniitializeHub() {
         this._connection = new signalR.HubConnectionBuilder()
-            .withUrl(environment.hubUrl)
+            .withUrl(environment.hubUrl + '?token=' + localStorage.getItem('AuthToken'))
             .build();
         this._connection.start().then(() => {
             this.connectLoader.next(null);

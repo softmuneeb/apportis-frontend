@@ -11,6 +11,7 @@ import { ApportisHubService } from '../apportis.hub.service';
 export class HomeComponent implements OnInit {
 
   public showCheckIn: boolean = false;
+  public patientName:string;
 
   isSidenavActive: boolean = false;
   public roleMenuitems;
@@ -40,6 +41,7 @@ export class HomeComponent implements OnInit {
         this.apportisHubservice.connection.on('patientCheckedIn', (data: any) => {
           if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1)
             this.showCheckIn = true;
+            this.patientName = data;
         });
 
         connected.unsubscribe();
