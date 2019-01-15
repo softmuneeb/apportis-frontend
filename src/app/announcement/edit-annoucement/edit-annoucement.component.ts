@@ -35,6 +35,9 @@ export class EditAnnoucementComponent implements OnInit {
   showClinicField: boolean = false;
   clinicList: ClinicInfo[] = [];
 
+  startDt: Date = new Date('2018-12-24');
+  endDt: any;
+
   announcementInfo: AnnoucementInfo = new AnnoucementInfo();
 
   constructor(private announcementService: AnnouncementService, private adminService: AdminService, private router: Router) { }
@@ -43,6 +46,8 @@ export class EditAnnoucementComponent implements OnInit {
   }
 
   saveAnnoucement() {
+    console.log(this.startDt);
+    console.log(this.endDt);
     this.announcementService.createAnnouncement(this.announcementInfo).subscribe(
       (data: any) => {
 
