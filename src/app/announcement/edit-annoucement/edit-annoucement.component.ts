@@ -4,7 +4,7 @@ import { AdminService } from 'src/app/user/admin.service';
 import { Router } from '@angular/router';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { AnnouncementService } from '../announcement.service';
-import { AnnoucementInfo } from '../announcementInfo';
+import { AnnouncementInfo } from '../announcementInfo';
 
 @Component({
   selector: 'app-edit-annoucement',
@@ -35,10 +35,7 @@ export class EditAnnoucementComponent implements OnInit {
   showClinicField: boolean = false;
   clinicList: ClinicInfo[] = [];
 
-  startDt: Date = new Date('2018-12-24');
-  endDt: any;
-
-  announcementInfo: AnnoucementInfo = new AnnoucementInfo();
+  announcementInfo: AnnouncementInfo = new AnnouncementInfo();
 
   constructor(private announcementService: AnnouncementService, private adminService: AdminService, private router: Router) { }
 
@@ -46,9 +43,7 @@ export class EditAnnoucementComponent implements OnInit {
   }
 
   saveAnnoucement() {
-    console.log(this.startDt);
-    console.log(this.endDt);
-    this.announcementService.createAnnouncement(this.announcementInfo).subscribe(
+      this.announcementService.createAnnouncement(this.announcementInfo).subscribe(
       (data: any) => {
 
       }

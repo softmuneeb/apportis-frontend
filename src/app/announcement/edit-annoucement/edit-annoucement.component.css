@@ -26,3 +26,12 @@
     caret-color: black;
 }
 
+::ng-deep .mat-datepicker-toggle-default-icon {
+    height: 16px;
+    width: 24px;
+}
+
+.mat-form-field-suffix{
+    vertical-align: baseline;
+}
+

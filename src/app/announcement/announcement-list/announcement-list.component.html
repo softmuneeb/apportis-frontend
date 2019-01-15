@@ -8,4 +8,39 @@
     </div>
 </div>
 
-<app-combobox [checkBoxes]="true" [data]="items" [displayMember]="'name'" [valueMember]="'id'"></app-combobox>
+<!-- <app-combobox [checkBoxes]="true" [data]="items" [displayMember]="'name'" [valueMember]="'id'"></app-combobox> -->
+
+<div style="margin:15px;">
+    <table style="width:100%" mat-table [dataSource]="announcementList" class="mat-elevation-z8">
+
+        <!-- Name Column -->
+        <ng-container matColumnDef="title">
+            <th mat-header-cell *matHeaderCellDef> Title </th>
+            <td mat-cell *matCellDef="let element"> {{element.title}} </td>
+        </ng-container>
+
+        <!-- Weight Column -->
+        <ng-container matColumnDef="startDate">
+            <th mat-header-cell *matHeaderCellDef> Start Date </th>
+            <td mat-cell *matCellDef="let element"> {{element.startDate | date}} </td>
+        </ng-container>
+
+        <!-- Symbol Column -->
+        <ng-container matColumnDef="endDate">
+            <th mat-header-cell *matHeaderCellDef> End Date </th>
+            <td mat-cell *matCellDef="let element"> {{element.endDate | date}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="action">
+            <th mat-header-cell *matHeaderCellDef> </th>
+            <td mat-cell *matCellDef="let element" align="right">
+                <a title="Edit" class="grid-link">
+                    <span class="grid-icon"><i class="fa fa-pencil" aria-hidden="true" (click)="edit(element)"></i></span>
+                </a>
+            </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+</div>

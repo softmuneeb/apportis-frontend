@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { HttpClient } from '@angular/common/http';
-import { AnnoucementInfo } from './announcementInfo';
+import { AnnouncementInfo } from './announcementInfo';
 
 @Injectable({
   providedIn: 'root'
@@ -12,7 +12,11 @@ export class AnnouncementService {
 
   constructor(private http: HttpClient) { }
 
-  createAnnouncement(announcement: AnnoucementInfo) {
+  createAnnouncement(announcement: AnnouncementInfo) {
     return this.http.post(this.apiUrl, announcement);
+  }
+
+  getAnnouncementList() {
+    return this.http.get(this.apiUrl);
   }
 }

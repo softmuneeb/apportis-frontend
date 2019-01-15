@@ -1,4 +1,4 @@
-export class AnnoucementInfo {
+export class AnnouncementInfo {
     announcementId: number;
     title: string;
     announcementText: string;

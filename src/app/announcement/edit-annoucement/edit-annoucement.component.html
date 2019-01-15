@@ -15,20 +15,24 @@
 
       <div class="col-md-3">
         <div class="row">
-          <mat-form-field style="display:inline-block;margin-left:20px;width:125px;">
-            <label class="control-label">Start date</label>
-            <input name="announcementInfo.startDate" [(ngModel)]="startDt" matInput [matDatepicker]="pickerStart">
-            <mat-datepicker-toggle matSuffix [for]="pickerStart"></mat-datepicker-toggle>
-            <mat-datepicker #pickerStart></mat-datepicker>
-          </mat-form-field>
-
-          <div style="display:inline-block;margin-left:20px;">
-            <mat-form-field style="width:125px;">
-              <label class="control-label">End date</label>
-              <input name="announcementInfo.endDate" [(ngModel)]="endDt" matInput [matDatepicker]="pickerEnd">
-              <mat-datepicker-toggle matSuffix [for]="pickerEnd"></mat-datepicker-toggle>
-              <mat-datepicker #pickerEnd></mat-datepicker>
+          <div class="col-md-6">
+            <mat-form-field style="display:inline-block;margin-left:20px;width:125px;">
+              <label class="control-label">Start date</label>
+              <input name="startDate" [(ngModel)]="announcementInfo.startDate" matInput [matDatepicker]="pickerStart">
+              <mat-datepicker-toggle matSuffix [for]="pickerStart"></mat-datepicker-toggle>
+              <mat-datepicker #pickerStart></mat-datepicker>
             </mat-form-field>
+          </div>
+
+          <div class="col-md-6">
+            <div style="display:inline-block;margin-left:20px;">
+              <mat-form-field style="width:125px;">
+                <label class="control-label">End date</label>
+                <input name="endDate" [(ngModel)]="announcementInfo.endDate" matInput [matDatepicker]="pickerEnd">
+                <mat-datepicker-toggle matSuffix [for]="pickerEnd"></mat-datepicker-toggle>
+                <mat-datepicker #pickerEnd></mat-datepicker>
+              </mat-form-field>
+            </div>
           </div>
         </div>
       </div>
@@ -47,7 +51,7 @@
         <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
           [valueField]="'clinicId'" [dataSource]="clinicList" [showSelectAll]="true" [(ngModel)]="announcementInfo.clinics"
           [class.is-invalid]="clinics.invalid && clinics.touched"></multi-select-dropdown>
-        <!-- <multi-select-dropdown></multi-select-dropdown> -->
+          
       </div>
     </div>
   </div>

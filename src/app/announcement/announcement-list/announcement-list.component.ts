@@ -1,4 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { AnnouncementInfo } from '../announcementInfo';
+import { AnnouncementService } from '../announcement.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-announcement-list',
@@ -9,12 +12,24 @@ export class AnnouncementListComponent implements OnInit {
 
   items: any[] = [];
 
-  constructor() { }
+  displayedColumns: string[] = ['title', 'startDate', 'endDate', 'action'];
+  announcementList: AnnouncementInfo[];
+
+  constructor(private announcementService: AnnouncementService, private router: Router) { }
 
   ngOnInit() {
-    for (let i = 1; i < 10; i++) {
-      this.items.push({ 'name': 'item' + i, 'id': i })
-    }
+    // for (let i = 1; i < 10; i++) {
+    //   this.items.push({ 'name': 'item' + i, 'id': i })
+    // }
+    this.getAnnouncementList();
+  }
+
+  getAnnouncementList() {
+    this.announcementService.getAnnouncementList().subscribe(
+      (data: any) => {
+        this.announcementList = data;
+      }
+    )
   }
 
 }
