@@ -8,6 +8,8 @@ import { MatTableModule, MatSelectModule } from "@angular/material";
 import { EditAnnoucementComponent } from './edit-annoucement/edit-annoucement.component';
 import { ToolbarService, LinkService, ImageService, HtmlEditorService } from '@syncfusion/ej2-angular-richtexteditor';
 import { RichTextEditorAllModule} from '@syncfusion/ej2-angular-richtexteditor';
+import { MatFormFieldModule, MatInputModule } from '@angular/material';
+import { MatDatepickerModule } from '@angular/material/datepicker';
 
 @NgModule({
     declarations: [
@@ -21,6 +23,9 @@ import { RichTextEditorAllModule} from '@syncfusion/ej2-angular-richtexteditor';
         FormsModule,
         MatTableModule,
         MatSelectModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatDatepickerModule,
         RichTextEditorAllModule
     ],
     exports: [

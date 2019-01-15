@@ -3,6 +3,8 @@ import { RichTextEditorComponent, ToolbarService, LinkService, ImageService, Htm
 import { AdminService } from 'src/app/user/admin.service';
 import { Router } from '@angular/router';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
+import { AnnouncementService } from '../announcement.service';
+import { AnnoucementInfo } from '../announcementInfo';
 
 @Component({
   selector: 'app-edit-annoucement',
@@ -32,16 +34,20 @@ export class EditAnnoucementComponent implements OnInit {
 
   showClinicField: boolean = false;
   clinicList: ClinicInfo[] = [];
-  target: number;
-  selectedClinics: number[];
 
-  constructor(private adminService: AdminService, private router: Router) { }
+  announcementInfo: AnnoucementInfo = new AnnoucementInfo();
+
+  constructor(private announcementService: AnnouncementService, private adminService: AdminService, private router: Router) { }
 
   ngOnInit() {
   }
 
   saveAnnoucement() {
-    // Method not yet implemented
+    this.announcementService.createAnnouncement(this.announcementInfo).subscribe(
+      (data: any) => {
+
+      }
+    )
   }
 
   getClinicList() {
@@ -54,7 +60,7 @@ export class EditAnnoucementComponent implements OnInit {
   }
 
   showClinicList() {
-    if (this.target == 1) {
+    if (this.announcementInfo.targetType == 1) {
       this.getClinicList();
     }
     else {
