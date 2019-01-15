@@ -66,7 +66,8 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
                 {
                     name: room,
                     audio: true,
-                    video: { controls: true, height: (screen.height - 300), width: Math.floor(screen.width * .7) },
+                   // video: { controls: true, height: (screen.height - 300), width: Math.floor(screen.width * .7) },
+                   video: { controls: true, height: 640, width: 640 },
                     audioConstraints: {
                         optional: [{ googAutoGainControl: false }]
                     }
