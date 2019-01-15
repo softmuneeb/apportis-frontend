@@ -17,6 +17,7 @@ export class TwilioService {
   participantConnected = new BehaviorSubject(null);
   roomObj: any;
   private videoApiUrl = environment.apibaseUrl + "/video/";
+  previewTrack: any = null;
 
   constructor(private http: HttpClient) { }
 
@@ -75,7 +76,11 @@ export class TwilioService {
 
       room.once('disconnected', room => {
         this.msgSubject.next('You left the Room:' + room.name);
+        this.previewTrack.stop();
+        this.previewTrack = null;
+
         room.localParticipant.tracks.forEach(track => {
+          track.stop();
           var attachedElements = track.detach();
           attachedElements.forEach(element => element.remove());
         });
@@ -95,16 +100,20 @@ export class TwilioService {
   }
 
   startLocalVideo(): void {
-    createLocalVideoTrack().then(track => {
-      this.localVideo.nativeElement.appendChild(track.attach());
+    var localTracksPromise = createLocalVideoTrack();
+
+    localTracksPromise.then(tracks => {
+      this.previewTrack = tracks;
+      this.localVideo.nativeElement.appendChild(tracks.attach());
     });
   }
-
+/*
   localPreview(): void {
     createLocalVideoTrack().then(track => {
       this.localVideo.nativeElement.appendChild(track.attach());
     });
   }
+  */
 
   detachParticipantTracks(participant) {
     var tracks = Array.from(participant.tracks.values());
