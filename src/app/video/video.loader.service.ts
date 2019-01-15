@@ -4,7 +4,7 @@ import { VideoPopupComponent } from './video-popup';
 
 @Injectable()
 export class VideoLoaderService {
-    constructor(public dialog: MatDialog) { }
+    constructor(private dialog: MatDialog) { }
 
 
     public connect(room: string, user: string) {

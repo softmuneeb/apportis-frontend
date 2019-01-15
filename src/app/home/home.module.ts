@@ -8,6 +8,7 @@ import { homeRouting } from './home.routing';
 import { SideNavComponent } from './side-nav/side-nav.component';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { FormsModule } from '@angular/forms';
+import { VideoModule } from '../video/video.module';
 
 @NgModule({
     declarations: [
@@ -22,6 +23,7 @@ import { FormsModule } from '@angular/forms';
         , homeRouting
         , MatSlideToggleModule
         , FormsModule
+        , VideoModule
     ],
     exports: [],
     providers: [],
