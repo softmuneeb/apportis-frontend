@@ -51,7 +51,9 @@ export class TwilioService {
       room.on('participantConnected', (participant) => {
         participant.tracks.forEach(track => {
           this.participantConnected.next(participant);
-          this.remoteVideo.nativeElement.appendChild(track.attach());
+          let el = track.attach();
+          el.setAttribute("style", "width:100%; height:auto");
+          this.remoteVideo.nativeElement.appendChild(el);
         });
 
         // participant.on('trackAdded', track => {
@@ -76,8 +78,10 @@ export class TwilioService {
 
       room.once('disconnected', room => {
         this.msgSubject.next('You left the Room:' + room.name);
+        this.detachTracks([this.previewTrack]);
         this.previewTrack.stop();
         this.previewTrack = null;
+        this.previewing = false;
 
         room.localParticipant.tracks.forEach(track => {
           track.stop();
@@ -102,9 +106,11 @@ export class TwilioService {
   startLocalVideo(): void {
     var localTracksPromise = createLocalVideoTrack();
 
-    localTracksPromise.then(tracks => {
-      this.previewTrack = tracks;
-      this.localVideo.nativeElement.appendChild(tracks.attach());
+    localTracksPromise.then(track => {
+      this.previewTrack = track;
+      let el = track.attach();
+      el.setAttribute("style", "width:100%; height:auto");
+      this.localVideo.nativeElement.appendChild(el);
     });
   }
 /*
