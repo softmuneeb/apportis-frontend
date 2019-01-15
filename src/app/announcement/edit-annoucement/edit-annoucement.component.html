@@ -7,40 +7,47 @@
 <form #userForm="ngForm">
   <div class="form-group required">
     <div class="row" style="padding:10px;">
-      <div class="col-md-4">
+      <div class="col-md-3">
         <label class="control-label" for="title">Title</label>
-        <input name="title" type="text" class="form-control" id="title" [(ngModel)]="announcementInfo.title" required #title="ngModel"
-          [class.is-invalid]="title.invalid && title.touched">
+        <input name="title" type="text" class="form-control" id="title" [(ngModel)]="announcementInfo.title" required
+          #title="ngModel" [class.is-invalid]="title.invalid && title.touched">
       </div>
 
-      <mat-form-field style="display:inline-block;margin-left:20px;width:125px;">
-        <input [(ngModel)]="startDt" matInput [matDatepicker]="pickerStart" placeholder="Start Date">
-        <mat-datepicker-toggle matSuffix [for]="pickerStart"></mat-datepicker-toggle>
-        <mat-datepicker #pickerStart></mat-datepicker>
-      </mat-form-field>
-      <div style="display:inline-block;margin-left:20px;">
-        <mat-form-field style="width:125px;">
-          <input [(ngModel)]="endDt" matInput [matDatepicker]="pickerEnd" placeholder="End Date">
-          <mat-datepicker-toggle matSuffix [for]="pickerEnd"></mat-datepicker-toggle>
-          <mat-datepicker #pickerEnd></mat-datepicker>
-        </mat-form-field>
+      <div class="col-md-3">
+        <div class="row">
+          <mat-form-field style="display:inline-block;margin-left:20px;width:125px;">
+            <label class="control-label">Start date</label>
+            <input [(ngModel)]="startDt" matInput [matDatepicker]="pickerStart">
+            <mat-datepicker-toggle matSuffix [for]="pickerStart"></mat-datepicker-toggle>
+            <mat-datepicker #pickerStart></mat-datepicker>
+          </mat-form-field>
+
+          <div style="display:inline-block;margin-left:20px;">
+            <mat-form-field style="width:125px;">
+              <label class="control-label">End date</label>
+              <input [(ngModel)]="endDt" matInput [matDatepicker]="pickerEnd">
+              <mat-datepicker-toggle matSuffix [for]="pickerEnd"></mat-datepicker-toggle>
+              <mat-datepicker #pickerEnd></mat-datepicker>
+            </mat-form-field>
+          </div>
+        </div>
       </div>
-      
-      <div class="col-md-4">
+
+      <div class="col-md-3">
         <label class="control-label" for="role">Target</label>
-        <select (change)="showClinicList()" name="role" type="text" class="form-control" id="role" [(ngModel)]="announcementInfo.targetType" required #targetList="ngModel"
-          [class.is-invalid]="targetList.invalid && targetList.touched">
+        <select (change)="showClinicList()" name="role" type="text" class="form-control" id="role" [(ngModel)]="announcementInfo.targetType"
+          required #targetList="ngModel" [class.is-invalid]="targetList.invalid && targetList.touched">
           <option value=1>Clinician</option>
           <option value=2>Patient</option>
           <option value=3>Both</option>
         </select>
       </div>
-      <div class="col-md-4" *ngIf="showClinicField">
-          <label class="control-label" for="role">Clinics</label>
-          <multi-select-dropdown  MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'" 
-            [valueField]="'clinicId'" [dataSource]="clinicList" [showSelectAll]="true"
-            [(ngModel)]="announcementInfo.clinics" [class.is-invalid]="clinics.invalid && clinics.touched"></multi-select-dropdown>
-          <!-- <multi-select-dropdown></multi-select-dropdown> -->
+      <div class="col-md-3" *ngIf="showClinicField">
+        <label class="control-label" for="role">Clinics</label>
+        <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
+          [valueField]="'clinicId'" [dataSource]="clinicList" [showSelectAll]="true" [(ngModel)]="announcementInfo.clinics"
+          [class.is-invalid]="clinics.invalid && clinics.touched"></multi-select-dropdown>
+        <!-- <multi-select-dropdown></multi-select-dropdown> -->
       </div>
     </div>
   </div>
@@ -57,7 +64,7 @@
     <ejs-richtexteditor [toolbarSettings]='tools' [(ngModel)]="announcementInfo.announcementText" name="announcementText"></ejs-richtexteditor>
   </div>
 </form>
- 
+
 <div class="row pt-5">
   <div class="offset-5">
     <button class="btn btn-sm btn-apportis-tertiary" type="submit" routerLink="/app/announcement">Cancel</button>
