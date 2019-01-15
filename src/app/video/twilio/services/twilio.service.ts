@@ -99,7 +99,10 @@ export class TwilioService {
 
   attachTracks(tracks) {
     tracks.forEach(track => {
-      this.remoteVideo.nativeElement.appendChild(track.attach());
+      let el = track.attach();
+      if (track.kind == "video")      
+          el.setAttribute("style", "width:100%; height:auto");
+      this.remoteVideo.nativeElement.appendChild(el);
     });
   }
 
