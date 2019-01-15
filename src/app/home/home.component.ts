@@ -40,9 +40,11 @@ export class HomeComponent implements OnInit {
     let connected = this.apportisHubservice.connected.subscribe(() => {
       if (this.apportisHubservice.connection) {
         this.apportisHubservice.connection.on('patientCheckedIn', (objAppt: any) => {
-          this.objAppt = objAppt;
-          this.objAppt.appointmentDt = new Date(objAppt.appointmentDt + ' ' + objAppt.startTime)
-          this.showCheckIn = true;
+          if (objAppt) {
+            this.objAppt = objAppt;
+            this.objAppt.appointmentDt = new Date(objAppt.appointmentDt + ' ' + objAppt.startTime)
+            this.showCheckIn = true;
+          }
         });
 
         connected.unsubscribe();
@@ -52,7 +54,7 @@ export class HomeComponent implements OnInit {
 
   public snooze() {
     this.showCheckIn = false;
-    
+
   }
 
   public confirmCheckIn() {
