@@ -9,7 +9,7 @@
     <div style="display:inline-block;width:75%;margin-left: 5px;">
       <select class="form-control" [(ngModel)]="patientId">
         <option [ngValue]="0" selected disabled></option>
-        <option [ngValue]="patient.apportisUserId" *ngFor="let patient of patients"> {{patient.displayName}}</option>
+        <option [ngValue]="patient.patientId" *ngFor="let patient of patients"> {{patient.displayName}}</option>
       </select>
     </div>
   </div>

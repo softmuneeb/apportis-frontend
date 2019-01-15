@@ -61,7 +61,7 @@ export class DashboardComponent implements OnInit {
       this.router.navigate(["/app/clinics"]);
     }
     else if (this.userRole == Role.SysAdmin) {
-      this.router.navigate(["/app/clinics"]);
+      this.router.navigate(["/app/organization/list"]);
     }
   }
 }

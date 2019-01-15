@@ -122,7 +122,7 @@ export class AppointmentComponent implements OnInit {
     if (_the.patientId && this.selectedDate) {
       this.appointmentService.AppointmentInfo = <Appointment>{};
       let patients = this.patients.filter(function (item) {
-        return item.apportisUserId == _the.patientId;
+        return item.patientId == _the.patientId;
       });
 
       this.appointmentService.AppointmentInfo.patientName = patients[0].displayName;
