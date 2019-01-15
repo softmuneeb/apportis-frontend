@@ -61,13 +61,13 @@ export class TwilioService {
       });
 
       // When a Participant adds a Track, attach it to the DOM.
-      room.on('trackAdded', (track, participant) => {
+      room.on('trackSubscribed', (track, participant) => {
         console.log(participant.identity + " added track: " + track.kind);
         this.attachTracks([track]);
       });
 
       // When a Participant removes a Track, detach it from the DOM.
-      room.on('trackRemoved', (track, participant) => {
+      room.on('trackUnsubscribed', (track, participant) => {
         console.log(participant.identity + " removed track: " + track.kind);
         this.detachTracks([track]);
       });
