@@ -3,6 +3,7 @@ import { UserService } from '../user/user.service';
 import { Role } from '../common';
 import { ApportisHubService } from '../apportis.hub.service';
 import { StringUtil } from '../common/utils/string.util';
+import { VideoLoaderService } from '../video/video.loader.service';
 
 @Component({
   selector: 'app-home',
@@ -22,32 +23,43 @@ export class HomeComponent implements OnInit {
     { icon: 'fa fa-sitemap', menu: 'Organizations', route: '/app/organization/list', role: Role.SysAdmin },
     { icon: 'fa-map-marker', menu: 'Clinics', route: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fa-users', menu: 'Users', route: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
-    { icon: 'fa fa-hourglass-half', menu: 'Waiting Room', route: '/app/room/waiting', role: Role.Clinician },
-    // { icon: 'fa fa-bell', menu: 'Emergency Room', route: '/app/room/emergency', role: Role.Clinician },
     { icon: 'fa fa-calendar-check-o', menu: 'Availability', route: '/app/availability', role: Role.Clinician },
     { icon: 'fa fa-calendar', menu: 'Appointments', route: '/app/appointment/list', role: Role.Clinician },
     { icon: 'fa fa-calendar', menu: 'Appointments', route: '/app/appointment/patientlist', role: Role.Patient },
     { icon: 'fa-users', menu: 'Patients', route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fa fa-bullhorn', menu: 'Announcement', route: '/app/announcement', role: Role.Patient + Role.ClinicAdmin + Role.Clinician + Role.OrgAdmin + Role.SysAdmin },
-    { icon: 'fa-map-marker', menu: 'Appointment Type', route: '/app/appointmenttype/list', role: Role.OrgAdmin + Role.ClinicAdmin },
+    { icon: 'fa-map-marker', menu: 'Appointment Type', route: '/app/appointmenttype/list', role: Role.OrgAdmin + Role.ClinicAdmin + Role.SysAdmin },
   ];
 
 
   constructor(private userService: UserService
-    , private apportisHubservice: ApportisHubService) { }
+    , private apportisHubservice: ApportisHubService
+    , private videoLoader: VideoLoaderService) { }
 
   ngOnInit() {
     let connected = this.apportisHubservice.connected.subscribe(() => {
       if (this.apportisHubservice.connection) {
         this.apportisHubservice.connection.on('patientCheckedIn', (objAppt: any) => {
-          this.objAppt = objAppt;
-          this.objAppt.appointmentDt = new Date(objAppt.appointmentDt + ' ' + objAppt.startTime)
-          this.showCheckIn = true;
+          if (objAppt) {
+            this.objAppt = objAppt;
+            this.objAppt.appointmentDt = new Date(objAppt.appointmentDt + ' ' + objAppt.startTime)
+            this.showCheckIn = true;
+          }
         });
 
         connected.unsubscribe();
       }
     });
+  }
+
+  public snooze() {
+    this.showCheckIn = false;
+
+  }
+
+  public confirmCheckIn() {
+    this.showCheckIn = false;
+    this.videoLoader.connect('', this.userService.CurrentUser.firstName);
   }
 
   toggleSidebar() {

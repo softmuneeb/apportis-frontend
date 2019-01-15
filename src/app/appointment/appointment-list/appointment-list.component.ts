@@ -1,8 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { AppointmentInfo } from 'src/app/schedule/AppointmentInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Router } from '@angular/router';
 import { AppointmentService } from '../appointment.service';
+import { TwilioService } from 'src/app/video/twilio/services/twilio.service';
+import { VideoLoaderService } from 'src/app/video/video.loader.service';
 
 @Component({
   selector: 'app-appointment-list',
@@ -14,8 +16,12 @@ export class AppointmentListComponent implements OnInit {
   public displayedColumns: string[] = ['appointmentDt', 'patientName', 'startTime', 'endTime', 'isPatientCheckedIn', 'appointmentId'];
   public apptList: any[];
 
-  constructor(private appointmentService: AppointmentService, private router: Router) {
 
+  constructor(private appointmentService: AppointmentService,
+    private router: Router
+    , private userService: UserService
+    , private videoLoaderService: VideoLoaderService
+  ) {
   }
 
   ngOnInit() {
@@ -30,16 +36,15 @@ export class AppointmentListComponent implements OnInit {
     )
   }
 
+  public connect(element) {
+    this.videoLoaderService.connect('', this.userService.CurrentUser.firstName);
+  }
   public formatAppointmentDate(dt: string) {
     return new Date(dt);
   }
 
-  public connect(element: any) {
-    alert(element.appointmentId)
+  public editAppointment(element) {
+    this.router.navigate(['/app/appointment/info', element.appointmentId]);
   }
 
-  public editAppointment(element) {
-    this.router.navigate(['/app/appointment/info',element.appointmentId]);
-  }
-  
 }

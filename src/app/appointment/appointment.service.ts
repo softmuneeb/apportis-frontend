@@ -27,7 +27,7 @@ export class AppointmentService {
   }
 
   public getPatients() {
-    return this.http.get(this.baseUrl + '/clinician/patients');
+    return this.http.get(this.baseUrl + '/patient/list');
   }
 
   public createAppointment(appt) {

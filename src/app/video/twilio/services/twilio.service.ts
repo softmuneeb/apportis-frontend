@@ -14,18 +14,17 @@ export class TwilioService {
   localVideo: ElementRef;
   previewing: boolean;
   msgSubject = new BehaviorSubject("");
+  participantConnected = new BehaviorSubject(null);
   roomObj: any;
   private videoApiUrl = environment.apibaseUrl + "/video/";
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
-  getToken(username, roomName): Observable<any> 
-  {
-    return this.http.get(this.videoApiUrl + "token?user="+ username + "&room="+roomName);
+  getToken(username, roomName): Observable<any> {
+    return this.http.get(this.videoApiUrl + "token?user=" + username + "&room=" + roomName);
   }
 
-  connectToRoom(accessToken: string, options): void 
-  {
+  connectToRoom(accessToken: string, options): void {
     connect(accessToken, options).then(room => {
 
       this.roomObj = room;
@@ -48,8 +47,9 @@ export class TwilioService {
         this.detachParticipantTracks(participant);
       });
 
-      room.on('participantConnected',  (participant) => {
+      room.on('participantConnected', (participant) => {
         participant.tracks.forEach(track => {
+          this.participantConnected.next(participant);
           this.remoteVideo.nativeElement.appendChild(track.attach());
         });
 
@@ -61,18 +61,19 @@ export class TwilioService {
       });
 
       // When a Participant adds a Track, attach it to the DOM.
-      room.on('trackAdded', (track, participant) => {
+      room.on('trackSubscribed', (track, participant) => {
         console.log(participant.identity + " added track: " + track.kind);
+        this.participantConnected.next(participant);
         this.attachTracks([track]);
       });
 
       // When a Participant removes a Track, detach it from the DOM.
-      room.on('trackRemoved', (track, participant) => {
+      room.on('trackUnsubscribed', (track, participant) => {
         console.log(participant.identity + " removed track: " + track.kind);
         this.detachTracks([track]);
       });
 
-      room.once('disconnected',  room => {
+      room.once('disconnected', room => {
         this.msgSubject.next('You left the Room:' + room.name);
         room.localParticipant.tracks.forEach(track => {
           var attachedElements = track.detach();
