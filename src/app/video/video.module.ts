@@ -1,18 +1,20 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import {TwilioComponent} from './twilio/twilio.component'
-import {TwilioService} from './twilio/services/twilio.service';
+import { TwilioComponent } from './twilio/twilio.component'
+import { TwilioService } from './twilio/services/twilio.service';
+import { VideoLoaderService } from './video.loader.service';
+import { VideoPopupComponent } from './video-popup';
 
 @NgModule({
     declarations: [
-        TwilioComponent
+        VideoPopupComponent
     ],
     imports: [
-     
+
     ],
+    entryComponents: [VideoPopupComponent],
     exports: [
-        TwilioComponent
+        // TwilioComponent
     ],
-    providers: [TwilioService],
+    providers: [TwilioService, VideoLoaderService],
 })
 export class VideoModule { }

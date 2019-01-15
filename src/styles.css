@@ -254,3 +254,9 @@ a, a:hover {
     background-color: #fff;
     color: #000000;
 }
+.cdk-overlay-container{
+    z-index: 2000;
+}
+/* .cdk-overlay-pane{
+    max-width: 100% !important;
+} */

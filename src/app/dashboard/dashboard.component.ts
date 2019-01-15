@@ -52,7 +52,7 @@ export class DashboardComponent implements OnInit {
       this.router.navigate(["/app/appointment/patientlist"]);
     }
     else if (this.userRole == Role.Clinician ){
-      this.router.navigate(["/app/room/waiting"]);
+      this.router.navigate(["/app/appointment/list"]);
     }
     else if (this.userRole == Role.ClinicAdmin){
       this.router.navigate(["/app/user"]);
