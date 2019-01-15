@@ -49,7 +49,7 @@ export class TwilioService {
 
       room.on('participantConnected', (participant) => {
         participant.tracks.forEach(track => {
-          this.participantConnected.next(participant)
+          this.participantConnected.next(participant);
           this.remoteVideo.nativeElement.appendChild(track.attach());
         });
 
@@ -63,6 +63,7 @@ export class TwilioService {
       // When a Participant adds a Track, attach it to the DOM.
       room.on('trackSubscribed', (track, participant) => {
         console.log(participant.identity + " added track: " + track.kind);
+        this.participantConnected.next(participant);
         this.attachTracks([track]);
       });
 

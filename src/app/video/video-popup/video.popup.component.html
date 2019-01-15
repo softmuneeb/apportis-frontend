@@ -5,9 +5,8 @@
         </span>
     </a>
 </div>
-<!-- [ngStyle]="{'display': isRemoteLoaded?'none':'block'}" -->
-<div style="text-align: center;"  id="local" #localVideo>
+<div style="text-align: center;" [ngStyle]="{'display': isRemoteLoaded?'none':'block'}" id="local" #localVideo>
 </div>
-<!-- [ngStyle]="{'display': !isRemoteLoaded?'none':'block'}" -->
-<div style="text-align: center;"  id="remote" #remoteVideo>
+
+<div style="text-align: center;" [ngStyle]="{'display': !isRemoteLoaded?'none':'block'}" id="remote" #remoteVideo>
 </div>
