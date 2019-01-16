@@ -13,17 +13,11 @@ export class OrgAppointmentListComponent implements OnInit {
     displayedColumns: string[] = ['AppointmentTypeName', 'AppointmentTypeId'];
     orgAppointmentList: any[] = [];
 
-    constructor(private apptService: OrgAppointmentService, private router: Router, private notifier: NotifierService) {
+    constructor(private apptService: OrgAppointmentService
+        , private router: Router) {
 
     }
     ngOnInit() {
-        if (this.apptService.orgApptLoad) {
-            setTimeout(() => {
-                this.notifier.notify('success', 'Your information has been saved!');
-                this.apptService.orgApptLoad = false;
-            } );
-       
-        }
         this.getOrgAppointmentList();
     }
     getOrgAppointmentList() {
@@ -33,9 +27,9 @@ export class OrgAppointmentListComponent implements OnInit {
             }
         )
     }
-    
+
     editOrgAppointment(element: any) {
-         this.router.navigate(['/app/appointmenttype/info', element.appointmentTypeId]);
+        this.router.navigate(['/app/appointmenttype/info', element.appointmentTypeId]);
     }
     saveOrgAppointment() {
         this.router.navigate(['/app/appointmenttype']);

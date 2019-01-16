@@ -1,3 +1,8 @@
+<div class="row page-header page-heade-no-link">
+    <div class="col-md-9">
+        <span>Appointment Type</span>
+    </div>
+</div>
 <div class="container mt-3">
     <div class="row">
         <div class="col-md-8">
@@ -56,14 +61,14 @@
 
 
 </div>
-<div  class="message" *ngIf="appSlotSizes.length == 0">Click plus(+) button to create a slot.</div>
+<div class="message" *ngIf="appSlotSizes.length == 0">Click plus(+) button to create a slot.</div>
 <div class="container mt-3">
     <div class="row">
-            <div class="col-md-2">
-                <button (click)="saveOrgAppointment()" style="width:100px;float:left;" class="btn btn-apportis-primary btn-block btn-md mb-3">Save</button>
-            </div>
-            <div class="col-md-2">
-                <button style="width:100px;float:right;" (click)="onCancel()" class="btn btn-apportis-primary btn-block btn-md mb-3">Cancel</button>
-            </div>
+        <div class="col-md-2">
+            <button (click)="saveOrgAppointment()" style="width:100px;float:left;" class="btn btn-apportis-primary btn-block btn-md mb-3">Save</button>
+        </div>
+        <div class="col-md-2">
+            <button style="width:100px;float:right;" (click)="onCancel()" class="btn btn-apportis-primary btn-block btn-md mb-3">Cancel</button>
+        </div>
     </div>
 </div>

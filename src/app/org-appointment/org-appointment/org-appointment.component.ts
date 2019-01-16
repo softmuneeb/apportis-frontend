@@ -7,6 +7,7 @@ import { TableDataSource, ValidatorService } from 'angular4-material-table';
 import { AppointmentValidatorService } from "../appointment-validator.service";
 import { AppointmentSlot } from './AppointmentSlot';
 import { AppointmentInfo } from "../appointment.info";
+import { NotifierService } from "angular-notifier";
 
 @Component({
     selector: 'app-org-appointment',
@@ -21,14 +22,18 @@ export class OrgAppointmentComponent implements OnInit {
     apptTypeName: string;
     isPageLoad: boolean = true;
     apptId: number;
-    
+
     displayedColumns = ['slotSize', 'billingcode', 'appointmentTypeId'];
     dataSource: TableDataSource<any>;
     appSlotSizes: AppointmentSlot[] = [];
 
     apptInfo = new AppointmentInfo();
 
-    constructor(private route: ActivatedRoute, private apptService: OrgAppointmentService, private router: Router, private apptValidator: ValidatorService) {
+    constructor(private route: ActivatedRoute
+        , private apptService: OrgAppointmentService
+        , private router: Router
+        , private apptValidator: ValidatorService
+        , private notifier: NotifierService) {
 
     }
 
@@ -67,6 +72,9 @@ export class OrgAppointmentComponent implements OnInit {
         this.apptService.saveOrgAppointment(this.apptInfo).subscribe(
             (data: HttpResponse<any>) => {
                 this.apptService.orgApptLoad = true;
+                setTimeout(() => {
+                    this.notifier.notify('success', 'Your information has been saved!');
+                });
                 this.router.navigate(['/app/appointmenttype/list']);
             }
         );
