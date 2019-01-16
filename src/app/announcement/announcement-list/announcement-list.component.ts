@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AnnouncementInfo } from '../announcementInfo';
 import { AnnouncementService } from '../announcement.service';
-import { Router } from '@angular/router';
+import { Router, NavigationExtras } from '@angular/router';
 
 @Component({
   selector: 'app-announcement-list',
@@ -31,5 +31,15 @@ export class AnnouncementListComponent implements OnInit {
       }
     )
   }
+
+  edit(announcement: AnnouncementInfo ) {
+    let params: NavigationExtras = {
+      queryParams: {
+        "": announcement.announcementId
+      }
+    }
+    this.router.navigate(["/app/announcement/editannouncement"], params);
+  }
+
 
 }

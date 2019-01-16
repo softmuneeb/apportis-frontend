@@ -5,7 +5,7 @@ import { EditAnnoucementComponent } from "./edit-annoucement/edit-annoucement.co
 
 const routes: Routes = [
     {path: '', component: AnnouncementListComponent},
-    {path: 'editannoucement', component: EditAnnoucementComponent}
+    {path: 'editannouncement', component: EditAnnoucementComponent}
 ]
 
 export const routing: ModuleWithProviders = RouterModule.forChild(routes);

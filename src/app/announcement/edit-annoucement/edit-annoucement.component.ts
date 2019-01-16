@@ -1,7 +1,7 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { RichTextEditorComponent, ToolbarService, LinkService, ImageService, HtmlEditorService } from '@syncfusion/ej2-angular-richtexteditor';
 import { AdminService } from 'src/app/user/admin.service';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { AnnouncementService } from '../announcement.service';
 import { AnnouncementInfo } from '../announcementInfo';
@@ -32,20 +32,36 @@ export class EditAnnoucementComponent implements OnInit {
   //   setTimeout(() => { this.textArea = rteObj.contentModule.getEditPanel() as HTMLElement; }, 600);
   // }
 
-  showClinicField: boolean = false;
   clinicList: ClinicInfo[] = [];
 
   announcementInfo: AnnouncementInfo = new AnnouncementInfo();
 
-  constructor(private announcementService: AnnouncementService, private adminService: AdminService, private router: Router) { }
+  constructor(private announcementService: AnnouncementService, private adminService: AdminService, private router: Router, private route: ActivatedRoute) { }
 
   ngOnInit() {
+    if (this.route.snapshot.queryParams[''] != null) {
+      this.getAnnouncement(this.route.snapshot.queryParams['']);
+    }
+    this.getClinicList();
   }
 
   saveAnnoucement() {
       this.announcementService.createAnnouncement(this.announcementInfo).subscribe(
       (data: any) => {
+        this.router.navigate(["/app/announcement"]);
+      }
+    )
+  }
 
+  getAnnouncement(id: number) {
+    this.announcementService.getAnnouncement(id).subscribe(
+      (data: any) => {
+        this.announcementInfo.announcementId = data.announcementId;
+        this.announcementInfo.announcementText = data.announcementText;
+        this.announcementInfo.title = data.title;
+        this.announcementInfo.targetType = data.targetType;
+        this.announcementInfo.startDate = data.startDate;
+        this.announcementInfo.endDate = data.endDate;
       }
     )
   }
@@ -54,17 +70,16 @@ export class EditAnnoucementComponent implements OnInit {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
         this.clinicList = data;
-        this.showClinicField = true;
       }
     )
   }
 
-  showClinicList() {
-    if (this.announcementInfo.targetType == 1) {
-      this.getClinicList();
-    }
-    else {
-      this.showClinicField = false;
-    }
-  }
+  // showClinicList() {
+  //   if (this.announcementInfo.targetType == 1) {
+  //     this.getClinicList();
+  //   }
+  //   else {
+  //     this.showClinicField = false;
+  //   }
+  // }
 }

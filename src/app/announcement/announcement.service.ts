@@ -7,7 +7,7 @@ import { AnnouncementInfo } from './announcementInfo';
   providedIn: 'root'
 })
 export class AnnouncementService {
-
+  
   private apiUrl = environment.apibaseUrl + "/announcement"
 
   constructor(private http: HttpClient) { }
@@ -19,4 +19,9 @@ export class AnnouncementService {
   getAnnouncementList() {
     return this.http.get(this.apiUrl);
   }
+
+  getAnnouncement(id: number) {
+    return this.http.get(this.apiUrl + "/" + id);
+  }
+
 }
