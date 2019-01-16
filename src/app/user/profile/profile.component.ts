@@ -27,6 +27,9 @@ export class ProfileComponent implements OnInit {
     this.userService.getUserProfileInfo().subscribe((result: any) => {
       this.userInfo = result.userInfo;
       this.addressInfo = result.addressInfo;
+      if (!this.addressInfo) {
+        this.addressInfo = <AddressInfo>{};
+      }
       if (this.userInfo.profileImageUrl) {
         this.profileImg.profileImageUrl = this.userInfo.profileImageUrl;
       }
