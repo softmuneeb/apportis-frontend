@@ -14,7 +14,10 @@
 
         <ng-container matColumnDef="appointmentDt">
             <th mat-header-cell *matHeaderCellDef> Appt. Time </th>
-            <td mat-cell *matCellDef="let element"> {{ getDateValue(element.appointmentDt,element.startTime)  | date: 'medium'}}
+            <td mat-cell *matCellDef="let element"> 
+                {{ getDateValue(element.appointmentDt,element.startTime)  | date: 'mediumDate'}}
+                &nbsp;
+                {{ getDateValue(element.appointmentDt,element.startTime)  | date: 'shortTime'}}
             </td>
         </ng-container>
 
