@@ -18,6 +18,7 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
     @ViewChild('localVideo') localVideo: ElementRef;
     @ViewChild('remoteVideo') remoteVideo: ElementRef;
     public isRemoteLoaded: boolean = false;
+    public appointmentId: number = 0;
 
     constructor(
         @Inject(MAT_DIALOG_DATA) public data: any
@@ -25,12 +26,13 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
         , private twilioService: TwilioService
         , private userService: UserService
         , private router: Router
-        , private videoService: VideoLoaderService) { }
+    ) { }
 
     ngOnInit(): void {
         this.twilioService.localVideo = this.localVideo;
         this.twilioService.remoteVideo = this.remoteVideo;
         if (this.data.user) {
+            this.appointmentId = this.data.appointmentId;
             this.connect(this.data.user, this.data.room);
         }
         this.twilioService.participantConnected.subscribe(participant => {
@@ -42,8 +44,8 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
             if (participant) {
                 this.closeVideo();
                 if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
-                    if (this.videoService.appointmentId) {
-                        this.router.navigate(['/app/appointment/complete', this.videoService.appointmentId]);
+                    if (this.appointmentId) {
+                        this.router.navigate(['/app/appointment/complete', this.appointmentId]);
                     }
                 }
             }

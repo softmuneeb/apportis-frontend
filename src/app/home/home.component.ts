@@ -59,8 +59,7 @@ export class HomeComponent implements OnInit {
 
   public confirmCheckIn() {
     this.showCheckIn = false;
-    this.videoLoader.appointmentId = this.objAppt.appointmentId;
-    this.videoLoader.connect('', this.userService.CurrentUser.firstName);
+    this.videoLoader.connect('', this.userService.CurrentUser.firstName,this.objAppt.appointmentId);
   }
 
   toggleSidebar() {

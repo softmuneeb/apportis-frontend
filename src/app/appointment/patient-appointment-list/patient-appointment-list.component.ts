@@ -40,7 +40,7 @@ export class PatientAppointmentListComponent implements OnInit {
 
   public connect(element: any) {
     this.apportisHubService.sendMessage('Checkin', element.appointmentId);
-    this.videoLoaderService.connect('', this.userService.CurrentUser.firstName);
+    this.videoLoaderService.connect('', this.userService.CurrentUser.firstName, element.appointmentId);
   }
 
   //Check if the user is 30 minute or less from their appointment time
