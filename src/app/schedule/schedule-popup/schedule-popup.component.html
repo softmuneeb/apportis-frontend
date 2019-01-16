@@ -13,23 +13,14 @@
 <div class="form-group" style="font-size:13px;margin-top:20px;">
     <div style="width:25%;display:inline-block;">
         <label>From:</label>
-        <mat-select [(ngModel)]="startTime" placeholder="Time">
-            <mat-option *ngFor="let time of times" [value]="time.value">
-                {{time.name}}
-            </mat-option>
-        </mat-select>
+        <ejs-dropdownlist [dataSource]='times' [(ngModel)]="startTime" [fields]="{ text: 'name', value: 'value' }"
+            [placeholder]="'Time'"></ejs-dropdownlist>
     </div>
     <div style="width:25%;display:inline-block;"></div>
     <div style="width:25%;display:inline-block;">
         <label>To:</label>
-        <mat-select [(ngModel)]="endTime" placeholder="Time">
-            <mat-option *ngFor="let time of times" [value]="time.value">
-                {{time.name}}
-            </mat-option>
-            <mat-option [value]="'12:00 AM'">
-                12:00 AM
-            </mat-option>
-        </mat-select>
+        <ejs-dropdownlist [dataSource]='endTimes' [(ngModel)]="endTime" [fields]="{ text: 'name', value: 'value' }"
+            [placeholder]="'Time'"></ejs-dropdownlist>
     </div>
 </div>
 <div *ngIf="showMessage">

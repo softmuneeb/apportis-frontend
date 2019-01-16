@@ -14,12 +14,8 @@
     </div>
     <div class="col-md-6" *ngIf="clinicList != null">
         <label>Clinic:</label>
-        <select  (change)="loadPatients()" [(ngModel)]="clinicId" class="form-control" style="width:80%">
-        <option [ngValue]="0">All</option>
-        <option *ngFor="let clinic of clinicList" [ngValue]="clinic.clinicId">
-            {{clinic.clinicName}}
-        </option>
-        </select>
+        <ejs-dropdownlist (change)="clinicChanged()" [dataSource]='clinicList' [(ngModel)]="clinicId" [fields]="{ text: 'clinicName', value: 'clinicId' }"
+            [placeholder]="'All'"></ejs-dropdownlist>
     </div>
 </div>
 <div style="margin:15px;">

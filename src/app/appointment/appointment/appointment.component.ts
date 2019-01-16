@@ -17,12 +17,12 @@ export class AppointmentComponent implements OnInit {
   public selectedDate = new Date();
   public schedules: any[] = [];
   public appointmentTypes: any[];
-  public typeId: number;
+  public typeId: number = 0;
   public slots: any[];
   public slotSizeId: number;
   public appointmentId: number;
   public dateSaved: CalendarDate;
-  public time:string;
+  public time: string;
 
   constructor(private appointmentService: AppointmentService
     , private router: Router
@@ -75,15 +75,18 @@ export class AppointmentComponent implements OnInit {
 
   public typeChanged() {
     let _the = this;
-    if (_the.typeId && this.appointmentTypes) {
-      let types = this.appointmentTypes.filter(function (item) {
-        return item.typeId == _the.typeId;
-      });
+    setTimeout(() => {
+      if (_the.typeId && this.appointmentTypes) {
+        let types = this.appointmentTypes.filter(function (item) {
+          return item.typeId == _the.typeId;
+        });
 
-      if (types.length > 0) {
-        this.slots = types[0].slotSizes;
+        if (types.length > 0) {
+
+          this.slots = types[0].slotSizes;
+        }
       }
-    }
+    });
   }
 
   private getSlotSize() {
@@ -96,6 +99,7 @@ export class AppointmentComponent implements OnInit {
         return slots[0].slotSize;
       }
     }
+    return 0;
   }
 
   private loadSchedules() {
@@ -113,8 +117,10 @@ export class AppointmentComponent implements OnInit {
     this.loadSchedules();
   }
 
-  public slotChanged(slot) {
-    this.loadSchedules();
+  public slotChanged() {
+    setTimeout(() => {
+      this.loadSchedules();
+    });
   }
 
   public bookNow(schedule) {

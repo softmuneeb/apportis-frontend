@@ -34,6 +34,12 @@ export class PatientListComponent implements OnInit {
         });
     }
 
+    public clinicChanged(){
+        setTimeout(() => {
+            this.loadPatients();
+        });
+    }
+
     public editUser(element) {
         this.router.navigate(['/app/patient/info', element.patientId]);
     }

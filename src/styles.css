@@ -264,3 +264,6 @@ a, a:hover {
 ::-webkit-media-controls-volume-slider {
     display:none !important;
   }
+::placeholder {
+    font-size: 12px;
+}

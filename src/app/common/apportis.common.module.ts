@@ -8,7 +8,7 @@ import { ComboboxComponent } from './combo-box';
 import { CheckBoxModule, ButtonModule } from '@syncfusion/ej2-angular-buttons';
 import { NumericTextBoxModule } from '@syncfusion/ej2-angular-inputs';
 import { MultiSelectAllModule } from '@syncfusion/ej2-angular-dropdowns';
-
+import { DropDownListModule } from '@syncfusion/ej2-angular-dropdowns';
 import { MultiSelectDropdownComponent} from './multi-select-dropdown/multi-select-dropdown.component'
 import { MultiSelectValidator} from './multi-select-validator';
 
@@ -29,7 +29,8 @@ import { MultiSelectValidator} from './multi-select-validator';
         MultiSelectAllModule, 
         ButtonModule, 
         CheckBoxModule, 
-        NumericTextBoxModule
+        NumericTextBoxModule,
+        DropDownListModule
     ],
     entryComponents: [MsgBoxPopupComponent],
     exports: [
@@ -37,8 +38,8 @@ import { MultiSelectValidator} from './multi-select-validator';
         MsgBoxComponent,
         ComboboxComponent,
         MultiSelectDropdownComponent,
-        MultiSelectValidator
-
+        MultiSelectValidator,
+        DropDownListModule
     ],
     providers: [],
 })

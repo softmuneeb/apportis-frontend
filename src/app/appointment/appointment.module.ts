@@ -13,7 +13,6 @@ import { AppointmentConfirmationComponent } from "./appointment-confirmation/app
 import { PatientApptListComponent } from "./patient-appt-list/patient-appt-list.component";
 import { PatientAppointmentListComponent } from './patient-appointment-list/patient-appointment-list.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { TwilioService } from "../video/twilio/services/twilio.service";
 import { VideoModule } from "../video/video.module";
 import { AppointmentCompletionComponent } from "./appointment-completion/appointment.comple.component";
 

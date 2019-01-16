@@ -7,32 +7,22 @@
   <div class="col-md-4">
     <label>Patient:</label>
     <div style="display:inline-block;width:75%;margin-left: 5px;">
-      <select class="form-control" [(ngModel)]="patientId">
-        <option [ngValue]="0" selected disabled></option>
-        <option [ngValue]="patient.patientId" *ngFor="let patient of patients"> {{patient.displayName}}</option>
-      </select>
+      <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId" [fields]="{ text: 'displayName', value: 'patientId' }"
+        [placeholder]="'Select patient'"></ejs-dropdownlist>
     </div>
   </div>
   <div class="col-md-4">
     <label>Appointment type:</label>
     <div style="display:inline-block;width:50%;margin-left: 5px;">
-      <select (change)="typeChanged()" [(ngModel)]="typeId" class="form-control">
-        <option [ngValue]="0" selected disabled></option>
-        <option *ngFor="let type of appointmentTypes" [ngValue]="type.typeId">
-          {{type.typeName}}
-        </option>
-      </select>
+      <ejs-dropdownlist [dataSource]='appointmentTypes' [(ngModel)]="typeId" [fields]="{ text: 'typeName', value: 'typeId' }"
+        [placeholder]="'Select type'" (change)="typeChanged()"></ejs-dropdownlist>
     </div>
   </div>
   <div class="col-md-4">
     <label>Slot:</label>
     <div style="display:inline-block;width:25%;margin-left: 5px;">
-      <select (change)="slotChanged($event)" [(ngModel)]="slotSizeId" class="form-control">
-        <option [ngValue]="0" selected disabled></option>
-        <option *ngFor="let slot of slots" [ngValue]="slot.appointmentTypeSlotId">
-          {{slot.slotSize}}
-        </option>
-      </select>
+      <ejs-dropdownlist [dataSource]='slots' [(ngModel)]="slotSizeId" [fields]="{ text: 'slotSize', value: 'appointmentTypeSlotId' }"
+        [placeholder]="'Slot'" (change)="slotChanged()"></ejs-dropdownlist>
     </div>
   </div>
 </div>

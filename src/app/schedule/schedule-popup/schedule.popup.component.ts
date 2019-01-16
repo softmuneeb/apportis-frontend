@@ -15,6 +15,7 @@ export class SchedulePopupComponent implements OnInit {
     public fri: boolean = false;
     public sat: boolean = false;
     public times = [];
+    public endTimes;
     public startTime;
     public endTime;
     public hideWeekDays: boolean = false;
@@ -65,7 +66,8 @@ export class SchedulePopupComponent implements OnInit {
             this.times.push({ 'name': ("0" + i).slice(-2) + ':00 PM', 'value': ("0" + i).slice(-2) + ':00 PM' });
             this.times.push({ 'name': ("0" + i).slice(-2) + ':30 PM', 'value': ("0" + i).slice(-2) + ':30 PM' });
         }
-
+        this.endTimes = JSON.parse(JSON.stringify(this.times));
+        this.endTimes.push({ 'name': '12:00 AM', 'value': '12:00 AM' })
         this.startTime = this.formatAMPM(this.data.date);
 
     }
