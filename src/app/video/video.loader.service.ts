@@ -4,6 +4,15 @@ import { VideoPopupComponent } from './video-popup';
 
 @Injectable()
 export class VideoLoaderService {
+
+    private _appointmentId: string;
+    public get appointmentId(): string {
+        return this._appointmentId;
+    }
+    public set appointmentId(v: string) {
+        this._appointmentId = v;
+    }
+
     constructor(private dialog: MatDialog) { }
 
 

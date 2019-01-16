@@ -257,6 +257,10 @@ a, a:hover {
 .cdk-overlay-container{
     z-index: 2000;
 }
-/* .cdk-overlay-pane{
+.cdk-overlay-pane{
     max-width: 100% !important;
-} */
+}
+
+::-webkit-media-controls-volume-slider {
+    display:none !important;
+  }

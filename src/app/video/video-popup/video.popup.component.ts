@@ -1,6 +1,10 @@
 import { Component, OnInit, Inject, ViewChild, ElementRef, OnDestroy, AfterViewInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
 import { TwilioService } from '../twilio/services/twilio.service';
+import { UserService } from 'src/app/user/user.service';
+import { Role } from 'src/app/common';
+import { Router } from '@angular/router';
+import { VideoLoaderService } from '../video.loader.service';
 
 declare var jQuery;
 
@@ -18,7 +22,10 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
     constructor(
         @Inject(MAT_DIALOG_DATA) public data: any
         , public dialogRef: MatDialogRef<VideoPopupComponent>
-        , private twilioService: TwilioService) { }
+        , private twilioService: TwilioService
+        , private userService: UserService
+        , private router: Router
+        , private videoService: VideoLoaderService) { }
 
     ngOnInit(): void {
         this.twilioService.localVideo = this.localVideo;
@@ -30,7 +37,18 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
             if (participant) {
                 this.isRemoteLoaded = true;
             }
-        })
+        });
+        this.twilioService.participantDisconnected.subscribe(participant => {
+            if (participant) {
+                this.closeVideo();
+                if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
+                    if (this.videoService.appointmentId) {
+                        this.router.navigate(['/app/appointment/complete', this.videoService.appointmentId]);
+                    }
+                }
+            }
+        });
+
     }
 
     ngAfterViewInit(): void {
@@ -67,7 +85,7 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
                     name: room,
                     audio: true,
                     //video: { controls: true, height: (screen.height - 300), width: Math.floor(screen.width * .5) },
-                   video: { controls: true, height: 200, width: 300 },
+                    video: { controls: true, height: 200, width: 300 },
                     audioConstraints: {
                         optional: [{ googAutoGainControl: false }]
                     }

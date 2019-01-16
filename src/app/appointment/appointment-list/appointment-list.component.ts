@@ -37,6 +37,7 @@ export class AppointmentListComponent implements OnInit {
   }
 
   public connect(element) {
+    this.videoLoaderService.appointmentId = element.appointmentId;
     this.videoLoaderService.connect('', this.userService.CurrentUser.firstName);
   }
   public formatAppointmentDate(dt: string) {

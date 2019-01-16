@@ -15,6 +15,7 @@ export class TwilioService {
   previewing: boolean;
   msgSubject = new BehaviorSubject("");
   participantConnected = new BehaviorSubject(null);
+  participantDisconnected = new BehaviorSubject(null);
   roomObj: any;
   private videoApiUrl = environment.apibaseUrl + "/video/";
   previewTrack: any = null;
@@ -42,8 +43,8 @@ export class TwilioService {
       });
 
       room.on('participantDisconnected', (participant) => {
-        this.msgSubject.next("Participant '" + participant.identity + "' left the room");
-        // console.log("Participant '" + participant.identity + "' left the room");
+       // this.msgSubject.next("Participant '" + participant.identity + "' left the room");
+        this.participantDisconnected.next(participant);
 
         this.detachParticipantTracks(participant);
       });
@@ -73,6 +74,7 @@ export class TwilioService {
       // When a Participant removes a Track, detach it from the DOM.
       room.on('trackUnsubscribed', (track, participant) => {
         console.log(participant.identity + " removed track: " + track.kind);
+        this.participantDisconnected.next(participant);
         this.detachTracks([track]);
       });
 
@@ -100,8 +102,10 @@ export class TwilioService {
   attachTracks(tracks) {
     tracks.forEach(track => {
       let el = track.attach();
-      if (track.kind == "video")      
-          el.setAttribute("style", "width:100%; height:auto");
+      if (track.kind == "video") {
+        el.setAttribute("style", "width:100%; height:auto");
+        el.setAttribute('controls', true);
+      }
       this.remoteVideo.nativeElement.appendChild(el);
     });
   }
@@ -113,16 +117,17 @@ export class TwilioService {
       this.previewTrack = track;
       let el = track.attach();
       el.setAttribute("style", "width:100%; height:auto");
+      el.setAttribute('controls', true);
       this.localVideo.nativeElement.appendChild(el);
     });
   }
-/*
-  localPreview(): void {
-    createLocalVideoTrack().then(track => {
-      this.localVideo.nativeElement.appendChild(track.attach());
-    });
-  }
-  */
+  /*
+    localPreview(): void {
+      createLocalVideoTrack().then(track => {
+        this.localVideo.nativeElement.appendChild(track.attach());
+      });
+    }
+    */
 
   detachParticipantTracks(participant) {
     var tracks = Array.from(participant.tracks.values());

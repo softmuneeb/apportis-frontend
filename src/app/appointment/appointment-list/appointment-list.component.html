@@ -35,16 +35,15 @@
         <ng-container matColumnDef="isPatientCheckedIn">
             <th mat-header-cell *matHeaderCellDef> Patient Checked In </th>
             <td mat-cell *matCellDef="let element">
-                <a class="grid-link" (click)="connect(element)">
-                    <i *ngIf="element.isPatientCheckedIn" style="font-size: 20px;color: #56b0b6;" class="fa fa-sign-in"
-                        aria-hidden="true"></i>
+                <a *ngIf="element.isPatientCheckedIn && !element.isCompleted" class="grid-link" (click)="connect(element)">
+                    <i style="font-size: 20px;color: #56b0b6;" class="fa fa-sign-in" aria-hidden="true"></i>
                 </a>
             </td>
         </ng-container>
         <ng-container matColumnDef="appointmentId">
             <th mat-header-cell *matHeaderCellDef> </th>
             <td mat-cell *matCellDef="let element">
-                <a title="Edit" class="grid-link" (click)="editAppointment(element)">
+                <a *ngIf="!element.isPatientCheckedIn && !element.isCompleted" title="Edit" class="grid-link" (click)="editAppointment(element)">
                     <span class="grid-icon"><i class="fa fa-pencil" aria-hidden="true"></i></span>
                 </a>
             </td>

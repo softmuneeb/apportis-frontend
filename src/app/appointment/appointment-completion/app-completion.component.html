@@ -1,0 +1,40 @@
+<div class="row page-header page-heade-no-link">
+    <div class="col-md-9">
+        <span>Appointment Completion</span>
+    </div>
+</div>
+<div style="margin:50px;">
+    <div class="row" style="margin-top:10px;">
+        <div class="col-md-2">
+            <span>Patient</span>
+        </div>
+        <div class="col-md-9">
+            <span>{{appt.patientName}}</span>
+        </div>
+    </div>
+    <div class="row" style="margin-top:10px;">
+        <div class="col-md-2">
+            <span>Appointment Time</span>
+        </div>
+        <div class="col-md-9" *ngIf="appt.apptTime">
+            <span>{{appt.apptTime | date : 'medium'}}</span>
+        </div>
+    </div>
+    <div class="row" style="margin-top:10px;">
+        <div class="col-md-2">
+            <span>Notes</span>
+        </div>
+        <div class="col-md-9" *ngIf="appt.apptTime">
+            <textarea [(ngModel)]="notes" class="form-control"></textarea>
+        </div>
+    </div>
+    <div class="row" style="margin-top:20px;">
+        <div class="col-md-2">
+        </div>
+        <div class="col-md-9">
+            <button *ngIf="appt.apptTime" style="width:80px;display: inline-block;" class="btn btn-apportis-primary btn-block" (click)="complete()">Complete</button>
+            <button style="margin-left:10px;width:80px;display: inline-block;margin-top: 0px;" class="btn btn-apportis-primary btn-block" (click)="cancel()">Cancel</button>
+        </div>
+    </div>
+
+</div>

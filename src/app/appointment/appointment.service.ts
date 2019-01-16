@@ -41,4 +41,8 @@ export class AppointmentService {
   public getAppointment(appointmentId: number) {
     return this.http.get(this.baseUrl + '/appointment/info?appointmentId=' + appointmentId)
   }
+
+  public completeAppointment(info) {
+    return this.http.put(this.baseUrl + '/appointment/complete', info);
+  }
 }

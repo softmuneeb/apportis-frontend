@@ -15,7 +15,6 @@ import { CommonModule } from '@angular/common';
     ],
     entryComponents: [VideoPopupComponent],
     exports: [
-        // TwilioComponent
     ],
     providers: [TwilioService, VideoLoaderService],
 })
