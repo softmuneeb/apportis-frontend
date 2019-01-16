@@ -43,11 +43,7 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
         this.twilioService.participantDisconnected.subscribe(participant => {
             if (participant) {
                 this.closeVideo();
-                if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
-                    if (this.appointmentId) {
-                        this.router.navigate(['/app/appointment/complete', this.appointmentId]);
-                    }
-                }
+
             }
         });
         let localVideo = this.twilioService.localVideoStarted.subscribe((status: boolean) => {
@@ -79,7 +75,13 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
 
     public closeVideo() {
         this.disconnect();
-        this.router.navigate(['/app/dashboard'])
+        if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
+            if (this.userService.appointmentId) {
+                this.router.navigate(['/app/appointment/complete', this.userService.appointmentId]);
+            }
+        }
+        else
+            this.router.navigate(['/app/dashboard'])
         // this.dialogRef.close();
     }
 

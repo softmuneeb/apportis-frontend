@@ -59,7 +59,7 @@ export class HomeComponent implements OnInit {
 
   public confirmCheckIn() {
     this.showCheckIn = false;
-    this.router.navigate(['/video']);
+    this.router.navigate(['/video/show']);
   //  this.videoLoader.connect('', this.userService.CurrentUser.firstName, this.objAppt.appointmentId);
   }
 

@@ -38,8 +38,9 @@ export class PatientAppointmentListComponent implements OnInit {
   }
 
   public connect(element: any) {
+    this.userService.appointmentId = element.appointmentId;
     this.apportisHubService.sendMessage('Checkin', element.appointmentId);
-    this.router.navigate(['/video']);
+    this.router.navigate(['/video/show']);
     //this.videoLoaderService.connect('', this.userService.CurrentUser.firstName, element.appointmentId);
   }
 

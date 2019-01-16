@@ -13,6 +13,17 @@ import { UserData } from './user.data';
   providedIn: 'root'
 })
 export class UserService {
+
+  
+  private _appointmentId : number;
+  public get appointmentId() : number {
+    return this._appointmentId;
+  }
+  public set appointmentId(v : number) {
+    this._appointmentId = v;
+  }
+  
+
   private userApiUrl = environment.apibaseUrl + "/user";
   //for testing purposes
   private testUrl = environment.apibaseUrl;
