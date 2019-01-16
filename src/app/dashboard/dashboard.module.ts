@@ -8,12 +8,15 @@ import { VideoCallService } from '../common/video-call.service';
 import { ApportisCommonModule } from '../common';
 import { OrganizationAdminDashboardComponent } from './organization-admin-dashboard/organization-admin-dashboard.component';
 import { FormsModule } from '@angular/forms';
+import { AnnouncementDisplayComponent } from './announcement-display/announcement-display.component';
+
+
 
 @NgModule({
     declarations: [
         DashboardComponent
         , ClinicianDashboardComponent
-        , PatientDashboardComponent, OrganizationAdminDashboardComponent
+        , PatientDashboardComponent, OrganizationAdminDashboardComponent, AnnouncementDisplayComponent
     ],
     imports: [
         CommonModule,

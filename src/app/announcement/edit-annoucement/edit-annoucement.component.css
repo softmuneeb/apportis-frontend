@@ -10,6 +10,10 @@
     padding-bottom: 0px;
 }
 
+.mat-form-field {
+    display: inline;
+}
+
 .mat-input-element {
     border-color: #0eafb5;
     display: block;

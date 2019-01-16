@@ -51,6 +51,9 @@ export class DashboardComponent implements OnInit {
     if (this.userRole == Role.Patient){
       this.router.navigate(["/app/appointment/patientlist"]);
     }
+    // if (this.userRole == Role.Patient){
+    //   this.router.navigate(["/app/dashboard/patient"]);
+    // }
     else if (this.userRole == Role.Clinician ){
       this.router.navigate(["/app/appointment/list"]);
     }
