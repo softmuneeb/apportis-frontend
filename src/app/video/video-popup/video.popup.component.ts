@@ -21,9 +21,7 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
     public appointmentId: number = 0;
 
     constructor(
-        @Inject(MAT_DIALOG_DATA) public data: any
-        , public dialogRef: MatDialogRef<VideoPopupComponent>
-        , private twilioService: TwilioService
+        private twilioService: TwilioService
         , private userService: UserService
         , private router: Router
     ) { }
@@ -31,10 +29,12 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
     ngOnInit(): void {
         this.twilioService.localVideo = this.localVideo;
         this.twilioService.remoteVideo = this.remoteVideo;
-        if (this.data.user) {
-            this.appointmentId = this.data.appointmentId;
-            this.connect(this.data.user, this.data.room);
-        }
+        //if (this.data.user) {
+        // this.appointmentId = this.data.appointmentId;
+
+        this.userService.getUserInfo().subscribe((info: any) => {
+            this.connect(info.firstName, '');
+        });
         this.twilioService.participantConnected.subscribe(participant => {
             if (participant) {
                 this.isRemoteLoaded = true;
@@ -54,11 +54,11 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
     }
 
     ngAfterViewInit(): void {
-        if (jQuery('#remote').find('video').length > 0) {
-            setTimeout(() => {
-                this.isRemoteLoaded = true;
-            }, 1000);
-        }
+        // if (jQuery('#remote').find('video').length > 0) {
+        //     setTimeout(() => {
+        //         this.isRemoteLoaded = true;
+        //     }, 1000);
+        // }
     }
 
     ngOnDestroy(): void {
@@ -74,7 +74,8 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
 
     public closeVideo() {
         this.disconnect();
-        this.dialogRef.close();
+        this.router.navigate(['/app/dashboard'])
+        // this.dialogRef.close();
     }
 
     public connect(username: string, room: string): void {

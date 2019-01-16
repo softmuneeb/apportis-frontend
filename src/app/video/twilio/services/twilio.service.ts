@@ -43,7 +43,7 @@ export class TwilioService {
       });
 
       room.on('participantDisconnected', (participant) => {
-       // this.msgSubject.next("Participant '" + participant.identity + "' left the room");
+        // this.msgSubject.next("Participant '" + participant.identity + "' left the room");
         this.participantDisconnected.next(participant);
 
         this.detachParticipantTracks(participant);
@@ -74,7 +74,8 @@ export class TwilioService {
       // When a Participant removes a Track, detach it from the DOM.
       room.on('trackUnsubscribed', (track, participant) => {
         console.log(participant.identity + " removed track: " + track.kind);
-        this.participantDisconnected.next(participant);
+       // if (track.kind == "video")
+          this.participantDisconnected.next(participant);
         this.detachTracks([track]);
       });
 

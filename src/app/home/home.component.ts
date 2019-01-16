@@ -4,6 +4,7 @@ import { Role } from '../common';
 import { ApportisHubService } from '../apportis.hub.service';
 import { StringUtil } from '../common/utils/string.util';
 import { VideoLoaderService } from '../video/video.loader.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -28,13 +29,14 @@ export class HomeComponent implements OnInit {
     { icon: 'fa fa-calendar', menu: 'Appointments', route: '/app/appointment/patientlist', role: Role.Patient },
     { icon: 'fa-users', menu: 'Patients', route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fa fa-bullhorn', menu: 'Announcement', route: '/app/announcement', role: Role.Patient + Role.ClinicAdmin + Role.Clinician + Role.OrgAdmin + Role.SysAdmin },
-    { icon: 'fa-map-marker', menu: 'Appointment Type', route: '/app/appointmenttype/list', role: Role.OrgAdmin + Role.ClinicAdmin + Role.SysAdmin },
+    { icon: 'fa-map-marker', menu: 'Appointment Type', route: '/app/appointmenttype/list', role: Role.OrgAdmin + Role.ClinicAdmin + Role.SysAdmin }
   ];
 
 
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
-    , private videoLoader: VideoLoaderService) { }
+    , private videoLoader: VideoLoaderService
+    ,private router:Router) { }
 
   ngOnInit() {
     let connected = this.apportisHubservice.connected.subscribe(() => {
@@ -59,7 +61,8 @@ export class HomeComponent implements OnInit {
 
   public confirmCheckIn() {
     this.showCheckIn = false;
-    this.videoLoader.connect('', this.userService.CurrentUser.firstName,this.objAppt.appointmentId);
+    this.router.navigate(['/video']);
+  //  this.videoLoader.connect('', this.userService.CurrentUser.firstName, this.objAppt.appointmentId);
   }
 
   toggleSidebar() {

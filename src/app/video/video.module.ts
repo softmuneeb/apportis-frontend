@@ -5,13 +5,15 @@ import { VideoLoaderService } from './video.loader.service';
 import { VideoPopupComponent } from './video-popup';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { videorouting } from './video.routing';
 
 @NgModule({
     declarations: [
         VideoPopupComponent
     ],
     imports: [
-        CommonModule
+        CommonModule,
+        videorouting
     ],
     entryComponents: [VideoPopupComponent],
     exports: [
