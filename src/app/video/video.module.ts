@@ -1,7 +1,5 @@
 import { NgModule } from '@angular/core';
 import { TwilioComponent } from './twilio/twilio.component'
-import { TwilioService } from './twilio/services/twilio.service';
-import { VideoLoaderService } from './video.loader.service';
 import { VideoPopupComponent } from './video-popup';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -20,6 +18,6 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     entryComponents: [VideoPopupComponent],
     exports: [
     ],
-    providers: [TwilioService, VideoLoaderService],
+    providers: [],
 })
 export class VideoModule { }

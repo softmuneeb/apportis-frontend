@@ -3,8 +3,6 @@ import { AppointmentInfo } from 'src/app/schedule/AppointmentInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Router } from '@angular/router';
 import { AppointmentService } from '../appointment.service';
-import { TwilioService } from 'src/app/video/twilio/services/twilio.service';
-import { VideoLoaderService } from 'src/app/video/video.loader.service';
 
 @Component({
   selector: 'app-appointment-list',
@@ -20,7 +18,6 @@ export class AppointmentListComponent implements OnInit {
   constructor(private appointmentService: AppointmentService,
     private router: Router
     , private userService: UserService
-    , private videoLoaderService: VideoLoaderService
   ) {
   }
 

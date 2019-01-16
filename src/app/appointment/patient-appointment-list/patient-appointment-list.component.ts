@@ -20,8 +20,7 @@ export class PatientAppointmentListComponent implements OnInit {
   constructor(private userService: UserService
     , private appointmentService: AppointmentService
     , private router: Router
-    , private apportisHubService: ApportisHubService
-    , private videoLoaderService: VideoLoaderService) { }
+    , private apportisHubService: ApportisHubService) { }
 
   ngOnInit() {
     this.getAppointmentList();

@@ -11,7 +11,8 @@ declare var jQuery;
 @Component({
     selector: 'app-video-popup',
     templateUrl: './video.popup.component.html',
-    styleUrls: ['./video.popup.component.css']
+    styleUrls: ['./video.popup.component.css'],
+    providers: [TwilioService]
 })
 export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
 
@@ -39,20 +40,20 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
                 this.isRemoteLoaded = true;
             }
         });
-        this.twilioService.participantDisconnected.subscribe(participant => {
-            if (participant) {
-                this.closeVideo();
-                if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
-                    if (this.appointmentId) {
-                        this.router.navigate(['/app/appointment/complete', this.appointmentId]);
-                    }
-                }
-            }
-        });
+        // this.twilioService.participantDisconnected.subscribe(participant => {
+        //     if (participant) {
+        //         this.closeVideo();
+        //         if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
+        //             if (this.appointmentId) {
+        //                 this.router.navigate(['/app/appointment/complete', this.appointmentId]);
+        //             }
+        //         }
+        //     }
+        // });
         let localVideo = this.twilioService.localVideoStarted.subscribe((status: boolean) => {
             if (status) {
                 this.isVideoLoaded = true;
-                localVideo.unsubscribe();
+                //  localVideo.unsubscribe();
             }
         })
     }
