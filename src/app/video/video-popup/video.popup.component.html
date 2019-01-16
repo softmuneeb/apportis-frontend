@@ -12,4 +12,9 @@
 
     <div style="text-align: center;" [ngStyle]="{'display': !isRemoteLoaded?'none':'block'}" id="remote" #remoteVideo>
     </div>
+
+    <div *ngIf="!isVideoLoaded" class="wait-progress">
+        <mat-progress-spinner [color]="'Primary'" [mode]="'indeterminate'" [value]="50">
+        </mat-progress-spinner>
+    </div>
 </div>

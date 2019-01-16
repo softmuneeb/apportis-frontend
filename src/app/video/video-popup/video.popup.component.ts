@@ -17,6 +17,7 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
 
     @ViewChild('localVideo') localVideo: ElementRef;
     @ViewChild('remoteVideo') remoteVideo: ElementRef;
+    public isVideoLoaded: boolean = false;
     public isRemoteLoaded: boolean = false;
     public appointmentId: number = 0;
 
@@ -29,8 +30,6 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
     ngOnInit(): void {
         this.twilioService.localVideo = this.localVideo;
         this.twilioService.remoteVideo = this.remoteVideo;
-        //if (this.data.user) {
-        // this.appointmentId = this.data.appointmentId;
 
         this.userService.getUserInfo().subscribe((info: any) => {
             this.connect(info.firstName, '');
@@ -50,7 +49,12 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
                 }
             }
         });
-
+        let localVideo = this.twilioService.localVideoStarted.subscribe((status: boolean) => {
+            if (status) {
+                this.isVideoLoaded = true;
+                localVideo.unsubscribe();
+            }
+        })
     }
 
     ngAfterViewInit(): void {

@@ -16,6 +16,7 @@ export class TwilioService {
   msgSubject = new BehaviorSubject("");
   participantConnected = new BehaviorSubject(null);
   participantDisconnected = new BehaviorSubject(null);
+  localVideoStarted = new BehaviorSubject(null);
   roomObj: any;
   private videoApiUrl = environment.apibaseUrl + "/video/";
   previewTrack: any = null;
@@ -74,8 +75,8 @@ export class TwilioService {
       // When a Participant removes a Track, detach it from the DOM.
       room.on('trackUnsubscribed', (track, participant) => {
         console.log(participant.identity + " removed track: " + track.kind);
-       // if (track.kind == "video")
-          this.participantDisconnected.next(participant);
+        // if (track.kind == "video")
+        this.participantDisconnected.next(participant);
         this.detachTracks([track]);
       });
 
@@ -115,6 +116,7 @@ export class TwilioService {
     var localTracksPromise = createLocalVideoTrack();
 
     localTracksPromise.then(track => {
+      this.localVideoStarted.next(true);
       this.previewTrack = track;
       let el = track.attach();
       el.setAttribute("style", "width:100%; height:auto");

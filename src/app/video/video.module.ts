@@ -6,6 +6,7 @@ import { VideoPopupComponent } from './video-popup';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { videorouting } from './video.routing';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @NgModule({
     declarations: [
@@ -13,7 +14,8 @@ import { videorouting } from './video.routing';
     ],
     imports: [
         CommonModule,
-        videorouting
+        videorouting,
+        MatProgressSpinnerModule
     ],
     entryComponents: [VideoPopupComponent],
     exports: [

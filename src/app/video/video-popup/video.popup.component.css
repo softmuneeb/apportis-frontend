@@ -2,3 +2,7 @@ video {
     width: 100%    !important;
     height: auto   !important;
   }
+  .wait-progress{
+    margin-left: 50%;
+    margin-top:15%;
+  }
