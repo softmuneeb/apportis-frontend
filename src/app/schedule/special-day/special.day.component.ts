@@ -54,7 +54,7 @@ export class SpecialDayComponent implements OnInit {
         });
     }
 
-    private clearSpecialDay() {
+    public clearSpecialDay() {
         this.name = null;
         this.specialDt = null;
         this.isHoliday = false;

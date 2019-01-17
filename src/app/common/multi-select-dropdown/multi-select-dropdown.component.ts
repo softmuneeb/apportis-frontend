@@ -40,7 +40,7 @@ export class MultiSelectDropdownComponent implements OnInit {
     @Input()
     public textField: string;
 
-    private internalValue:number[] = [];
+    public internalValue:number[] = [];
 
 
     @Input()
@@ -98,11 +98,11 @@ export class MultiSelectDropdownComponent implements OnInit {
     @Input()
     public dataSource:{ [key: number]: Object }[] = [];
 
-    private mode: string = "CheckBox";
+    public mode: string = "CheckBox";
     
-    private filterPlaceholder: string = "Search";
+    public filterPlaceholder: string = "Search";
     //define the data with category
-    private checkFields: Object = { text: '', value: '' };
+    public checkFields: Object = { text: '', value: '' };
 
     // set the placeholder to the MultiSelect input
     public placeHolder: string = 'Select';

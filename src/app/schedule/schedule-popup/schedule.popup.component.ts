@@ -20,7 +20,7 @@ export class SchedulePopupComponent implements OnInit {
     public endTime;
     public hideWeekDays: boolean = false;
     private eventId: number;
-    private showMessage: boolean = false;
+    public showMessage: boolean = false;
 
     constructor(
         @Inject(MAT_DIALOG_DATA) public data: any
