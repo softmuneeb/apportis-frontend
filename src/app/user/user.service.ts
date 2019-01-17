@@ -14,8 +14,7 @@ import { UserData } from './user.data';
 })
 export class UserService {
 
-  
-  private _appointmentId : number;
+    private _appointmentId : number;
   public get appointmentId() : number {
     return this._appointmentId;
   }
@@ -30,9 +29,8 @@ export class UserService {
 
   public CurrentUserAddress: AddressInfo = null;
 
-  private userInfoLoader = new BehaviorSubject<any>(null);
-  public userInfoLoaded = this.userInfoLoader.asObservable();
-
+  public userInfoLoaded = new BehaviorSubject<any>(null);
+  
   public IsOrgSwitched:boolean = false;
 
   private _currentUser: UserData;
@@ -41,7 +39,7 @@ export class UserService {
   }
   set CurrentUser(user: UserData) {
     this._currentUser = user;
-    this.userInfoLoader.next(user);
+    this.userInfoLoaded.next(user);
   }
 
   constructor(private http: HttpClient) {

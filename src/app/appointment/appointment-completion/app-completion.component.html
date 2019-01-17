@@ -17,7 +17,11 @@
             <span>Appointment Time</span>
         </div>
         <div class="col-md-9" *ngIf="appt.apptTime">
-            <span>{{appt.apptTime | date : 'medium'}}</span>
+            <span>
+                {{appt.apptTime | date : 'mediumDate'}} 
+                &nbsp;
+                {{appt.apptTime | date : 'shortTime'}}
+            </span>
         </div>
     </div>
     <div class="row" style="margin-top:10px;">

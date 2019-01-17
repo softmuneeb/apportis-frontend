@@ -29,7 +29,7 @@
             <i *ngIf="!profileImageUrl" class="fa fa-user-circle img-circle" style="font-size:20px;vertical-align: super;"></i>
             <div style="display: inline-block;margin-left: 10px;">
               <div style="line-height: 1;"> {{username}}</div>
-              <div style="line-height: 1;font-size: 12px;">{{role}}</div>
+              <div style="line-height: 1;font-size: 12px;">{{role!='Patient'?role:'Client'}}</div>
             </div>
           </a>
 
