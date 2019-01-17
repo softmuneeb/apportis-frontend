@@ -21,7 +21,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public name: string;
   public isHourly: boolean = false;
   public refresh: Subject<any> = new Subject();
-  public viewDate: Date = new Date('2018-12-24');
+  public viewDate: Date = new Date('2018,12,24');
   private color: any = 'blue'
   public events: CalendarEvent[];
   private schedule: any = {};
@@ -191,7 +191,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   }
 
   private getDate(weekday, time: string): Date {
-    let date = new Date(this.viewDate);
+    let date = this.viewDate
+    weekday = weekday === undefined ? 0:  weekday;
     date = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + time);
     date.setDate((date.getDate() - 1) + weekday);
     return date;
