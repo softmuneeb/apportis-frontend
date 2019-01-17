@@ -10,7 +10,6 @@ import { ApportisCalendarComponent } from "./calendar/apportis.calendar.componen
 import { MatSelectModule } from "@angular/material";
 import { AppointmentService } from "./appointment.service";
 import { AppointmentConfirmationComponent } from "./appointment-confirmation/appointment.confirmation.component";
-import { PatientApptListComponent } from "./patient-appt-list/patient-appt-list.component";
 import { PatientAppointmentListComponent } from './patient-appointment-list/patient-appointment-list.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { VideoModule } from "../video/video.module";
@@ -22,7 +21,6 @@ import { AppointmentCompletionComponent } from "./appointment-completion/appoint
         AppointmentComponent,
         ApportisCalendarComponent,
         AppointmentConfirmationComponent,
-        PatientApptListComponent,
         PatientAppointmentListComponent,
         AppointmentCompletionComponent
     ],

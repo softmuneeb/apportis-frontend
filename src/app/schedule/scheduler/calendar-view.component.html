@@ -4,7 +4,11 @@
     <tr>
       <th>Name</th>
       <th>Date</th>
-      <th></th>
+      <th>
+        <a class="grid-link" (click)="clearSchedule()">
+          <i style="font-size:15px;" class="fa fa-plus-circle" aria-hidden="true"></i>
+        </a>
+      </th>
     </tr>
     <tr (click)="editSchedule(schedule)" *ngFor="let schedule of schedules">
       <td>{{schedule.name}}</td>
@@ -24,7 +28,7 @@
       <mat-form-field>
         <input [(ngModel)]="name" matInput placeholder="Name">
       </mat-form-field>
-      
+
       <mat-form-field style="display:inline-block;margin-left:20px;width:125px;">
         <input [(ngModel)]="startDt" matInput [matDatepicker]="pickerStart" placeholder="Start Date">
         <mat-datepicker-toggle matSuffix [for]="pickerStart"></mat-datepicker-toggle>
@@ -37,7 +41,7 @@
           <mat-datepicker #pickerEnd></mat-datepicker>
         </mat-form-field>
       </div>
-      
+
       <div style="display:inline-block;float:right;">
         <div style="display:inline-block;margin-right: 20px;">
           <mat-slide-toggle [(ngModel)]="isHourly" style="margin-left:20px;" [checked]="false">

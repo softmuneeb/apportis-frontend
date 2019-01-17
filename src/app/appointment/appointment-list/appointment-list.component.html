@@ -28,30 +28,22 @@
         </ng-container>
 
         <ng-container matColumnDef="patientName">
-            <th mat-header-cell *matHeaderCellDef> Patient Name </th>
+            <th mat-header-cell *matHeaderCellDef> Client Name </th>
             <td mat-cell *matCellDef="let element"> {{element.patientName}} </td>
         </ng-container>
 
         <ng-container matColumnDef="isPatientCheckedIn">
             <th mat-header-cell *matHeaderCellDef> Patient Ready?</th>
             <td mat-cell *matCellDef="let element">
-                <!--
-                <a *ngIf="element.isPatientCheckedIn && !element.isCompleted" class="grid-link" (click)="connect(element)">
-                    <i style="font-size: 20px;color: #56b0b6;" class="fa fa-sign-in" aria-hidden="true"></i>
-                </a>
-                -->
-                <a *ngIf="element.isPatientCheckedIn" class="grid-link" (click)="connect(element)">
-                        <i style="font-size: 20px;color: #56b0b6;" class="fa fa-sign-in" aria-hidden="true"></i>
-                    </a>
-    
+                <span>{{element.isPatientCheckedIn ? 'Yes':'No'}}</span>
             </td>
         </ng-container>
         <ng-container matColumnDef="appointmentId">
-            <th mat-header-cell *matHeaderCellDef> </th>
+            <th mat-header-cell *matHeaderCellDef> Actions</th>
             <td mat-cell *matCellDef="let element">
-                <a *ngIf="!element.isPatientCheckedIn && !element.isCompleted" title="Edit" class="grid-link" (click)="editAppointment(element)">
-                    <span class="grid-icon"><i class="fa fa-pencil" aria-hidden="true"></i></span>
-                </a>
+                <button *ngIf="!element.isPatientCheckedIn" class="btn btn-apportis-primary btn-block grid-btn"
+                    (click)="editAppointment(element);">Edit</button>
+                <button *ngIf="element.isPatientCheckedIn" class="btn btn-apportis-primary btn-block grid-btn" (click)="connect(element);">Connect</button>
             </td>
         </ng-container>
 

@@ -4,7 +4,11 @@
         <tr>
             <th>Name</th>
             <th>Date</th>
-            <th></th>
+            <th>
+                <a class="grid-link" (click)="clearSpecialDay()">
+                    <i style="font-size:15px;" class="fa fa-plus-circle" aria-hidden="true"></i>
+                </a>
+            </th>
         </tr>
         <tr (click)="editSpecialDay(day)" *ngFor="let day of specialDays">
             <td>{{day.name}}</td>
@@ -34,7 +38,8 @@
 
             <div style="display:inline-block;float:right;">
                 <div style="display:inline-block;margin-right: 20px;">
-                    <mat-slide-toggle (change)="hourlyChange()" [(ngModel)]="isHourly" style="margin-left:20px;" [checked]="false">
+                    <mat-slide-toggle (change)="hourlyChange()" [(ngModel)]="isHourly" style="margin-left:20px;"
+                        [checked]="false">
                         Hourly
                     </mat-slide-toggle>
                 </div>

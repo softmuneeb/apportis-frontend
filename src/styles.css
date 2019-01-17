@@ -267,3 +267,8 @@ a, a:hover {
 ::placeholder {
     font-size: 12px;
 }
+.grid-btn{
+    width:90px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+}
