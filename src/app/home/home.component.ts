@@ -34,22 +34,22 @@ export class HomeComponent implements OnInit {
 
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
-    ,private router:Router) { }
+    , private router: Router) { }
 
   ngOnInit() {
-    // let connected = this.apportisHubservice.connected.subscribe(() => {
-    //   if (this.apportisHubservice.connection) {
-    //     this.apportisHubservice.connection.on('patientCheckedIn', (objAppt: any) => {
-    //       if (objAppt) {
-    //         this.objAppt = objAppt;
-    //         this.objAppt.appointmentDt = new Date(objAppt.appointmentDt + ' ' + objAppt.startTime)
-    //         this.showCheckIn = true;
-    //       }
-    //     });
+    let connected = this.apportisHubservice.connected.subscribe(() => {
+      if (this.apportisHubservice.connection) {
+        this.apportisHubservice.connection.on('patientCheckedIn', (objAppt: any) => {
+          if (objAppt) {
+            this.objAppt = objAppt;
+            this.objAppt.appointmentDt = new Date(objAppt.appointmentDt + ' ' + objAppt.startTime)
+            this.showCheckIn = true;
+          }
+        });
 
-    //     connected.unsubscribe();
-    //   }
-    // });
+        connected.unsubscribe();
+      }
+    });
   }
 
   public snooze() {
@@ -60,7 +60,6 @@ export class HomeComponent implements OnInit {
   public confirmCheckIn() {
     this.showCheckIn = false;
     this.router.navigate(['/video/show']);
-  //  this.videoLoader.connect('', this.userService.CurrentUser.firstName, this.objAppt.appointmentId);
   }
 
   toggleSidebar() {

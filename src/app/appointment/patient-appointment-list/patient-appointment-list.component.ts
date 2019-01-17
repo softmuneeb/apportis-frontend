@@ -5,7 +5,6 @@ import { Appointment } from '../appointment';
 import { AppointmentService } from '../appointment.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { StringUtil } from 'src/app/common/utils/string.util';
-import { VideoLoaderService } from 'src/app/video/video.loader.service';
 
 @Component({
   selector: 'app-patient-appointment-list',
@@ -24,7 +23,6 @@ export class PatientAppointmentListComponent implements OnInit {
 
   ngOnInit() {
     this.getAppointmentList();
-
   }
 
   getAppointmentList() {
@@ -40,8 +38,7 @@ export class PatientAppointmentListComponent implements OnInit {
   public connect(element: any) {
     this.userService.appointmentId = element.appointmentId;
     this.apportisHubService.sendMessage('Checkin', element.appointmentId);
-    this.router.navigate(['/video/show']);
-    //this.videoLoaderService.connect('', this.userService.CurrentUser.firstName, element.appointmentId);
+    this.router.navigate(['/app/video/show']);
   }
 
   //Check if the user is 30 minute or less from their appointment time

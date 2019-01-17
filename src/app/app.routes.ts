@@ -5,7 +5,6 @@ import { LandingScreenComponent } from './landing-screen/landing-screen.componen
 export const AppRoutes: Routes = [
     { path: '', redirectTo: '/app/dashboard', pathMatch: 'full' },
     { path: 'index', component: LandingScreenComponent },
-    { path: '', loadChildren: './login/login.module#LoginModule' },
-    { path: 'video', loadChildren: './video/video.module#VideoModule' },
+    { path: '', loadChildren: './login/login.module#LoginModule' }
 ]
 

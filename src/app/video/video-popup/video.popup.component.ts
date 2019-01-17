@@ -4,7 +4,6 @@ import { TwilioService } from '../twilio/services/twilio.service';
 import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common';
 import { Router } from '@angular/router';
-import { VideoLoaderService } from '../video.loader.service';
 
 declare var jQuery;
 
@@ -14,7 +13,7 @@ declare var jQuery;
     styleUrls: ['./video.popup.component.css'],
     providers: [TwilioService]
 })
-export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
+export class VideoPopupComponent implements OnInit, OnDestroy {
 
     @ViewChild('localVideo') localVideo: ElementRef;
     @ViewChild('remoteVideo') remoteVideo: ElementRef;
@@ -49,17 +48,9 @@ export class VideoPopupComponent implements OnInit, OnDestroy, AfterViewInit {
         let localVideo = this.twilioService.localVideoStarted.subscribe((status: boolean) => {
             if (status) {
                 this.isVideoLoaded = true;
-                //  localVideo.unsubscribe();
+                localVideo.unsubscribe();
             }
         })
-    }
-
-    ngAfterViewInit(): void {
-        // if (jQuery('#remote').find('video').length > 0) {
-        //     setTimeout(() => {
-        //         this.isRemoteLoaded = true;
-        //     }, 1000);
-        // }
     }
 
     ngOnDestroy(): void {
