@@ -18,17 +18,12 @@
             Appointment time :
         </span>
         <span class="col-md-3" style="padding-left:10px;">
-            {{appointmentDate | date:'medium'}}
+            {{appointmentDate | date:'mediumDate'}}
+            &nbsp;
+            {{appointmentDate | date:'shortTime'}}
         </span>
     </div>
-    <div class="row" style="margin:20px;">
-        <span class="col-md-2">
-            Description :
-        </span>
-        <span class="col-md-8" style="padding-left:10px;">
-            <textarea [(ngModel)]="description" style="height:150px;" class="form-control"></textarea>
-        </span>
-    </div>
+
     <div class="row" style="margin:20px;">
         <div class="col-md-2"></div>
         <div class="col-md-2">

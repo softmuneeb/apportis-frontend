@@ -5,10 +5,10 @@
 </div>
 <div class="patient-header row">
   <div class="col-md-4">
-    <label>Patient:</label>
+    <label>Client:</label>
     <div style="display:inline-block;width:75%;margin-left: 5px;">
       <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId" [fields]="{ text: 'displayName', value: 'patientId' }"
-        [placeholder]="'Select patient'"></ejs-dropdownlist>
+        [placeholder]="'Select client'"></ejs-dropdownlist>
     </div>
   </div>
   <div class="col-md-4">
@@ -19,10 +19,10 @@
     </div>
   </div>
   <div class="col-md-4">
-    <label>Slot:</label>
+    <label>Duration:</label>
     <div style="display:inline-block;width:25%;margin-left: 5px;">
       <ejs-dropdownlist [dataSource]='slots' [(ngModel)]="slotSizeId" [fields]="{ text: 'slotSize', value: 'appointmentTypeSlotId' }"
-        [placeholder]="'Slot'" (change)="slotChanged()"></ejs-dropdownlist>
+        [placeholder]="'Duration'" (change)="slotChanged()"></ejs-dropdownlist>
     </div>
   </div>
 </div>
