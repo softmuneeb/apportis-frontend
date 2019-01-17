@@ -4,12 +4,12 @@
     </div>
     <div class="col-md-3 text-center">
         <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/patient">
-            <i class="fa fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> patient</button>
+            <i class="fa fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> client</button>
     </div>
 </div>
 <div class="row" style="margin:15px;">
     <div class="col-md-6">
-        <label>Patient name</label>
+        <label>Client name</label>
         <input (keyup)="patientNameChanged()" [(ngModel)]="patientName" style="width:80%" type="text" class="form-control">
     </div>
     <div class="col-md-6" *ngIf="clinicList != null">

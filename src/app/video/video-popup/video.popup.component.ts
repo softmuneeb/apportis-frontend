@@ -70,9 +70,12 @@ export class VideoPopupComponent implements OnInit, OnDestroy {
             if (this.userService.appointmentId) {
                 this.router.navigate(['/app/appointment/complete', this.userService.appointmentId]);
             }
+            else {
+                this.router.navigate(['/app/dashboard']);
+            }
         }
         else
-            this.router.navigate(['/app/dashboard'])
+            this.router.navigate(['/app/dashboard']);
         // this.dialogRef.close();
     }
 
