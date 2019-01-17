@@ -4,3 +4,12 @@
 .dropdown-toggle::after{
     display: none !important;
 }
+.help-now-btn{
+    width: 80px;
+    display: inline-block;
+    vertical-align: top;
+    margin-top: 5px;
+    background-color: red;
+    margin-right: 50px;
+    font-weight: bold;
+}

@@ -3,6 +3,7 @@ import { UserInfo } from 'src/app/user/UserInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common/role';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-top-menu',
@@ -16,16 +17,17 @@ export class TopMenuComponent implements OnInit {
   role: string;
   public isOrgSwitched: boolean = false;
   public isReadyForEmergency: boolean = false;
+  public showHelp: boolean = false;
 
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
   profileImageUrl: any;
 
   constructor(private userService: UserService
-    , private apportisService: ApportisHubService) { }
+    , private apportisService: ApportisHubService
+    , private router: Router) { }
 
   ngOnInit() {
-    // debugger;
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
 
@@ -35,6 +37,7 @@ export class TopMenuComponent implements OnInit {
 
       this.isOrgSwitched = this.userService.CurrentUser.isOrgSwitched;
       this.userInfoLoaded.emit(info);
+
     });
 
     this.apportisService.iniitializeHub();
@@ -44,15 +47,25 @@ export class TopMenuComponent implements OnInit {
     this.toggleSidebar.emit();
   }
 
+  public helpNowConfirm() {
+    this.showHelp = false;
+    this.router.navigate(['/app/video/show'])
+  }
+
   public emergencyChanged() {
     if (this.isReadyForEmergency) {
       this.apportisService.connection.on('helpNowRequested', (id: any) => {
-        
+        this.showHelp = true;
       });
     }
     else {
       this.apportisService.connection.off('helpNowRequested');
     }
+  }
+
+  helpNow() {
+    this.apportisService.sendMessage('HelpNow');
+    this.router.navigate(['/app/video/show'])
   }
 
   checkLogIn() {

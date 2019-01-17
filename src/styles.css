@@ -249,6 +249,7 @@ a, a:hover {
     border-radius: 2px;
     background-color: #0eafb5;
     box-shadow: 0 3px 25px 0 rgba(16,12,51,.11);
+    z-index: 2;
 }
 .info-popup button{
     background-color: #fff;

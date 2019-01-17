@@ -26,9 +26,12 @@ export class ApportisHubService {
         });
     }
 
-    public sendMessage(event: string, data: any) {
+    public sendMessage(event: string, data?: any) {
         if (this._connection) {
-            this._connection.invoke(event, data);
+            if (data)
+                this._connection.invoke(event, data);
+            else
+                this._connection.invoke(event);
         }
     }
 }
