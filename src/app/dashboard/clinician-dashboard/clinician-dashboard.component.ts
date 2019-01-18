@@ -10,6 +10,7 @@ export class ClinicianDashboardComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {
+    console.log("Here");
   }
 
 }

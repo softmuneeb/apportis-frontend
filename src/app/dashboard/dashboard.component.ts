@@ -48,14 +48,14 @@ export class DashboardComponent implements OnInit {
   }
 
   reDirectRoute() {
-    if (this.userRole == Role.Patient){
-      this.router.navigate(["/app/appointment/patientlist"]);
-    }
     // if (this.userRole == Role.Patient){
-    //   this.router.navigate(["/app/dashboard/patient"]);
+    //   this.router.navigate(["/app/appointment/patientlist"]);
     // }
+    if (this.userRole == Role.Patient){
+      this.router.navigate(["/app/dashboard/patient"]);
+    }
     else if (this.userRole == Role.Clinician ){
-      this.router.navigate(["/app/appointment/list"]);
+      this.router.navigate(["/app/dashboard/clinician"]);
     }
     else if (this.userRole == Role.ClinicAdmin){
       this.router.navigate(["/app/user"]);

@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 //import { VideoCallService } from '../../common/video-call.service';
 import { AnnouncementService } from 'src/app/announcement/announcement.service';
 import { AnnouncementInfo } from 'src/app/announcement/announcementInfo';
+import { Router, ActivatedRoute } from '@angular/router';
 //import { Router } from '@angular/router';
 
 @Component({
@@ -10,6 +11,7 @@ import { AnnouncementInfo } from 'src/app/announcement/announcementInfo';
   templateUrl: './patient-dashboard.component.html',
   styleUrls: ['./patient-dashboard.component.css']
 })
+
 
 export class PatientDashboardComponent implements OnInit {
 
@@ -20,7 +22,8 @@ export class PatientDashboardComponent implements OnInit {
 
   announcementList: AnnouncementInfo[];
 
-  constructor(private announcementService: AnnouncementService) {
+  constructor(private announcementService: AnnouncementService, private router: Router, private route: ActivatedRoute) {
+    route.params.subscribe(val => this.ngOnInit())
     console.log('Constructor');
   }
 

@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DashboardComponent } from './dashboard.component';
 import { ClinicianDashboardComponent } from './clinician-dashboard';
-import { PatientDashboardComponent } from './patient-dashboard';
+import { PatientDashboardComponent } from './patient-dashboard/patient-dashboard.component';
 import { routing } from './dashboard.routing';
 import { VideoCallService } from '../common/video-call.service';
 import { ApportisCommonModule } from '../common';
