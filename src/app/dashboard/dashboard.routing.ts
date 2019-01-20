@@ -3,13 +3,17 @@ import { ModuleWithProviders } from '@angular/core';
 import { DashboardComponent } from './dashboard.component';
 import { PatientDashboardComponent } from './patient-dashboard/patient-dashboard.component';
 import { ClinicianDashboardComponent } from './clinician-dashboard';
+import { ClinicAdminDashboardComponent } from './clinic-admin-dashboard/clinic-admin-dashboard.component';
+import { OrganizationAdminDashboardComponent } from './organization-admin-dashboard/organization-admin-dashboard.component';
 
 const routes: Routes = [
     {
-        path: 'dashboard', component: DashboardComponent,
+        path: 'dashboard', component: DashboardComponent, 
         children: [
             { path: 'patient', component: PatientDashboardComponent },
-            { path: 'clinician', component: ClinicianDashboardComponent}
+            { path: 'clinician', component: ClinicianDashboardComponent},
+            { path: 'clinicadmin', component: ClinicAdminDashboardComponent},
+            { path: 'orgadmin', component: OrganizationAdminDashboardComponent}
         ]
     }
 ]

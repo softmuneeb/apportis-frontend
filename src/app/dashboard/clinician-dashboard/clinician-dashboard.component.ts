@@ -1,4 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { AnnouncementService } from '../../announcement/announcement.service';
+import { Router, ActivatedRoute } from '@angular/router';
+import { AnnouncementInfo } from '../../announcement/announcementInfo';
 
 @Component({
   selector: 'app-clinician-dashboard',
@@ -7,10 +10,20 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ClinicianDashboardComponent implements OnInit {
 
-  constructor() { }
+  announcementList: AnnouncementInfo[];
+  
+  constructor(private announcementService: AnnouncementService, private router: Router) { }
 
   ngOnInit() {
-    console.log("Here");
+    this.getAnnouncementList();
+  }
+
+  getAnnouncementList() {
+    this.announcementService.getAnnouncementList().subscribe(
+      (data: any) => {
+        this.announcementList = data;
+      }
+    )
   }
 
 }

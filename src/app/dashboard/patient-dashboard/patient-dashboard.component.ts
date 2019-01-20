@@ -15,38 +15,21 @@ import { Router, ActivatedRoute } from '@angular/router';
 
 export class PatientDashboardComponent implements OnInit {
 
-  // public username: string;
-  // public password: string;
-  // public receiver: string;
-  // public launchURL: any;
-
   announcementList: AnnouncementInfo[];
 
-  constructor(private announcementService: AnnouncementService, private router: Router, private route: ActivatedRoute) {
-    route.params.subscribe(val => this.ngOnInit())
+  constructor(private announcementService: AnnouncementService, private router: Router) {
     console.log('Constructor');
   }
 
   ngOnInit() {
-    console.log('ngOnInit...');
-  //  this.getAnnouncementList();
-   // this.testMethod();
+    this.getAnnouncementList();
   }
 
-  // initCall() {
-  //   this.service.initCall(this.username, this.password, this.receiver).subscribe(res => {window.open(res.data[0])});
-
-  // }
   getAnnouncementList() {
-    // this.announcementService.getAnnouncementList().subscribe(
-    //   (data: any) => {
-    //     this.announcementList = data;
-    //   }
-    // )
-    console.log("here");
-  }
-  
-  testMethod() {
-    console.log("here2")
+    this.announcementService.getAnnouncementList().subscribe(
+      (data: any) => {
+        this.announcementList = data;
+      }
+    )
   }
 }

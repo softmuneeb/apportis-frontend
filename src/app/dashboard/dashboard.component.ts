@@ -58,10 +58,10 @@ export class DashboardComponent implements OnInit {
       this.router.navigate(["/app/dashboard/clinician"]);
     }
     else if (this.userRole == Role.ClinicAdmin){
-      this.router.navigate(["/app/user"]);
+      this.router.navigate(["/app/dashboard/clinicadmin"]);
     }
     else if (this.userRole == Role.OrgAdmin) {
-      this.router.navigate(["/app/clinics"]);
+      this.router.navigate(["/app/dashboard/orgadmin"]);
     }
     else if (this.userRole == Role.SysAdmin) {
       this.router.navigate(["/app/organization/list"]);

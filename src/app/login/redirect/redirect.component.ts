@@ -17,6 +17,6 @@ export class RedirectComponent implements OnInit {
   redirect() {
     setTimeout( () => {
         this.router.navigate(["/signin"]);
-      }, 4000);
+      }, 2000);
   }
 }
