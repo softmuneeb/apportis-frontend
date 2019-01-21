@@ -8,22 +8,33 @@
 <div class="container mt-3">
     <div class="row">
         <div class="col-md-8">
-            <div class="row">
-                <div class="col-md-6 form-group">
-                    <label for="ClinicOrgName">Organization Name</label>
-                    <input [ngClass]="{'not-valid': !clinicOrgName && !isPageLoad}" type="text" [(ngModel)]="clinicOrgName"
-                        class="form-control" required>
-                </div>
-                <div  class="col-md-6">
-                    <a (click)="imageClicked()">
-                        <img id="img1" src={{imageUrl}} class="img-fluid" style="height:100px" *ngIf="!isImageSet">
-                        <img id="img2" src={{profileImageUrl}} class="img-fluid" style="height:100px" *ngIf="isImageSet">
-                        <img src="#" [hidden]="true" class="img-circle img-display" id="profileImage" (click)="imageClicked()">
-                    </a>
-                    <br>
-                    <input style="display:none;" accept="image/*" type="file" id="profileFile" #file (change)="fileChanged(file.files,$event)">
-                </div>
+            <div class="col-md-6 form-group">
+                <label for="ClinicOrgName">Organization Name</label>
+                <input [ngClass]="{'not-valid': !clinicOrgName && !isPageLoad}" type="text" [(ngModel)]="clinicOrgName"
+                    class="form-control" required>
             </div>
+
+            <div class="col-md-6" *ngIf="showAppointmentTypes">
+                <label class="control-label" for="appointmentTypes">Appointment Types</label>
+                <multi-select-dropdown MultiSelectRequired name="appointmentTypes" [textField]="'appointmentTypeName'"
+                    [(ngModel)]="appointmentTypesList" [valueField]="'appointmentTypeId'" [dataSource]="orgAppointmentList"></multi-select-dropdown>
+            </div>
+
+            <div class="col-md-4">
+                <a (click)="imageClicked()">
+                    <img id="img1" src={{imageUrl}} class="img-fluid" style="height:100px" *ngIf="!isImageSet">
+                    <img id="img2" src={{profileImageUrl}} class="img-fluid" style="height:100px" *ngIf="isImageSet">
+                    <img src="#" [hidden]="true" class="img-circle img-display" id="profileImage" (click)="imageClicked()">
+                </a>
+                <br>
+                <input style="display:none;" accept="image/*" type="file" id="profileFile" #file (change)="fileChanged(file.files,$event)">
+            </div>
+
+
+
+
+
+
             <div class="row">
                 <div class="col-md-12">
                     <div class="col-md-6">
@@ -37,4 +48,3 @@
         </div>
     </div>
 </div>
-

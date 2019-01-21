@@ -5,7 +5,8 @@ import { OrgListComponent } from './org-list';
 import { MatTableModule } from '@angular/material/table';
 import { OrganizationComponent } from './organization/organization.component';
 import { FormGroup, FormBuilder, Validators, FormControl,ReactiveFormsModule, FormsModule  } from '@angular/forms';
-  
+import { ApportisCommonModule } from "../common";
+
 @NgModule({
     declarations: [
         OrgListComponent,
@@ -17,6 +18,7 @@ import { FormGroup, FormBuilder, Validators, FormControl,ReactiveFormsModule, Fo
         MatTableModule,
         FormsModule,
         ReactiveFormsModule,
+        ApportisCommonModule
       ]
     ,
     exports: [],

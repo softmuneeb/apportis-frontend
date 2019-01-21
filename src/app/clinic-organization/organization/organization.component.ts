@@ -4,6 +4,8 @@ import { OrgService } from "../org.service";
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NotifierService } from "angular-notifier";
+import { OrgAppointmentService } from "src/app/org-appointment/org-appointment.service";
+import { MultiSelectDropdownComponent } from 'src/app/common/multi-select-dropdown/multi-select-dropdown.component';
 
 @Component({
     selector: 'app-organization',
@@ -15,6 +17,9 @@ export class OrganizationComponent implements OnInit {
     clinicOrgName: string;
     isPageLoad: boolean = true;
     orgId: number;
+    orgAppointmentList: any[] = [];
+    showAppointmentTypes: boolean = true;
+    appointmentTypesList: number[] = [];
 
     selectedFile: File = null;
     imageUrl: string = "assets/logo.png";
@@ -65,7 +70,7 @@ export class OrganizationComponent implements OnInit {
         }
     }
 
-    constructor(private route: ActivatedRoute, private orgService: OrgService, private router: Router, private notifier: NotifierService) {
+    constructor(private route: ActivatedRoute, private orgService: OrgService, private router: Router, private notifier: NotifierService, private apptService: OrgAppointmentService) {
 
     }
 
@@ -76,7 +81,7 @@ export class OrganizationComponent implements OnInit {
                 this.orgId = params['orgId'];
                 this.orgService.getOrganizationDetails(this.orgId).subscribe(
                     (data: any) => {
-                        debugger;
+                        this.showAppointmentTypes = false;
                         this.clinicOrgName = data.clinicalOrgName;
                         if (data["orgLogoUrl"] != "")
                             this.profileImageUrl = data["orgLogoUrl"];
@@ -85,15 +90,18 @@ export class OrganizationComponent implements OnInit {
             }
         })
 
+        this.apptService.getOrgAppointmentList().subscribe(
+            (data: any) => {
+                console.log(data);
+                this.orgAppointmentList = data;
+            }
+        )
     }
 
     onOrgSave() {
         this.isPageLoad = false;
         if (this.clinicOrgName) {
-            // const uploadData = new FormData();
-            // uploadData.append('myFile', this.selectedFile, this.selectedFile.name);
-
-            this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile).subscribe((data: HttpResponse<any>) => {
+            this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList).subscribe((data: HttpResponse<any>) => {
                 this.orgService.orgListLoad = true;
                 this.router.navigate(['/app/organization/list']);
             },
