@@ -4,6 +4,7 @@ import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common/role';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { Router } from '@angular/router';
+import { OrgService } from 'src/app/clinic-organization/org.service';
 
 @Component({
   selector: 'app-top-menu',
@@ -22,10 +23,12 @@ export class TopMenuComponent implements OnInit {
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
   profileImageUrl: any;
+  orgLogoImageUrl: string;
 
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
-    , private router: Router) { }
+    , private router: Router
+    , private orgService: OrgService) { }
 
   ngOnInit() {
     this.userService.getUserInfo().subscribe((info: any) => {
@@ -41,6 +44,7 @@ export class TopMenuComponent implements OnInit {
     });
 
     this.apportisService.iniitializeHub();
+    this.getOrganizationLogo();
   }
 
   onToggleSidebar() {
@@ -98,6 +102,20 @@ export class TopMenuComponent implements OnInit {
     );
 
     return false;
+  }
+
+  getOrganizationLogo() {
+    this.orgService.getCurrentOrganizationDetails().subscribe(
+      (data: any) => {
+        if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
+          this.orgLogoImageUrl = data.orgLogoUrl;
+        }
+        else {
+          //setting this as a default image for now. We will need to replace University_Hospital with a generic placeholder image if the organization doesn't have a logo.
+          this.orgLogoImageUrl = '../../assets/logo.png'
+        }
+      }
+    )
   }
 
 }

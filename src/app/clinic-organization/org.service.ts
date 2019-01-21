@@ -30,4 +30,10 @@ export class OrgService {
 
     return this.http.post(this.orgApiUrl + "/SaveClinicalOrganisation", details);
   }
+  
+  //Get organization based on the user org id
+  getCurrentOrganizationDetails() {
+    return this.http.get(this.orgApiUrl + "/organizationdetails");
+  }
+  
 }

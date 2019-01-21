@@ -10,6 +10,7 @@ import { AddressInfo } from './AddressInfo';
 })
 export class AdminService {
   
+  
   private orgApiUrl = environment.apibaseUrl + "/organization";
   private userApiUrl = environment.apibaseUrl + "/user";
   private roleApiUrl = environment.apibaseUrl + "/role"
@@ -19,6 +20,10 @@ export class AdminService {
 
   saveClinic(clinicInfo: ClinicInfo) {
     return this.http.post(this.orgApiUrl + "/clinic", clinicInfo);
+  }
+
+  deleteClinic(clinicId: number) {
+    return this.http.delete(this.orgApiUrl + "/clinic/?clinicId=" + clinicId);
   }
 
   getClinicList() {

@@ -51,4 +51,13 @@ export class ClinicListComponent implements OnInit {
     this.router.navigate(["/app/clinics/editclinic"], params);
   }
 
+  //I wrote the delete function(here and backend), though per discussion with Rao I think we should discuss pop-up confirmation before deletion. I remove the method from html because I dont want us accidentally clicked on it and 
+  delete(clinic: ClinicInfo) {
+    this.adminService.deleteClinic(clinic.clinicId).subscribe(
+      (data: any) => {
+
+      }
+    )
+  }
+
 }

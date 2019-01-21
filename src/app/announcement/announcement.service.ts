@@ -24,4 +24,7 @@ export class AnnouncementService {
     return this.http.get(this.apiUrl + "/" + id);
   }
 
+  deleteAnnouncement(id: number) {
+    return this.http.delete(this.apiUrl + "/?announcementid=" + id);
+  }
 }
