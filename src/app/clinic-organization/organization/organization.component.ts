@@ -14,8 +14,56 @@ export class OrganizationComponent implements OnInit {
 
     clinicOrgName: string;
     isPageLoad: boolean = true;
-
     orgId: number;
+
+    selectedFile: File = null;
+    imageUrl: string = "assets/logo.png";
+    isImageSet: boolean = false;
+    public _profileImageUrl: string;
+
+    get profileImageUrl(): any {
+        return this._profileImageUrl;
+    }
+    set profileImageUrl(user: any) {
+        debugger;
+        this._profileImageUrl = user;
+        this.isImageSet = true;
+    }
+
+    imageClicked() {
+        var elem = document.getElementById('profileFile');
+        if (elem && document.createEvent) {
+            var evt = document.createEvent("MouseEvents");
+            evt.initEvent("click", true, false);
+            elem.dispatchEvent(evt);
+        }
+    }
+
+    fileChanged(files, e) {
+        var _the = this;
+        if (files && files[0]) {
+            //2MB checking
+            if (files[0].size < 2097152) {
+                var reader = new FileReader();
+                reader.onload = function (e: any) {
+                    _the.isImageSet = true;
+                    _the.imageUrl = e.target.result;
+                    console.log(_the.imageUrl);
+                }
+
+                reader.readAsDataURL(files[0]);
+                this.selectedFile = files[0];
+                this.isImageSet = true;
+                reader.onload = (_event) => {
+                    this.profileImageUrl = reader.result;
+                }
+
+            }
+            else {
+                console.log("Image size error");
+            }
+        }
+    }
 
     constructor(private route: ActivatedRoute, private orgService: OrgService, private router: Router, private notifier: NotifierService) {
 
@@ -28,7 +76,10 @@ export class OrganizationComponent implements OnInit {
                 this.orgId = params['orgId'];
                 this.orgService.getOrganizationDetails(this.orgId).subscribe(
                     (data: any) => {
+                        debugger;
                         this.clinicOrgName = data.clinicalOrgName;
+                        if (data["orgLogoUrl"] != "")
+                            this.profileImageUrl = data["orgLogoUrl"];
                     }
                 );
             }
@@ -39,7 +90,10 @@ export class OrganizationComponent implements OnInit {
     onOrgSave() {
         this.isPageLoad = false;
         if (this.clinicOrgName) {
-            this.orgService.saveOrganization(this.clinicOrgName, this.orgId).subscribe((data: HttpResponse<any>) => {
+            // const uploadData = new FormData();
+            // uploadData.append('myFile', this.selectedFile, this.selectedFile.name);
+
+            this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile).subscribe((data: HttpResponse<any>) => {
                 this.orgService.orgListLoad = true;
                 this.router.navigate(['/app/organization/list']);
             },

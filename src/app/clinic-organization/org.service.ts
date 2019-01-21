@@ -18,8 +18,11 @@ export class OrgService {
   getOrganizationDetails(orgId) {
     return this.http.get(this.orgApiUrl + "/organizationdetails/?organizationId=" + orgId);
   }
-  saveOrganization(orgName: string, orgId) {
-    const details = { ClinicalOrgId: orgId, ClinicalOrgName: orgName };
+  saveOrganization(orgName: string, orgId, logoImage: any) {
+    const details = new FormData();
+    details.append('ClinicalOrgId',orgId);
+    details.append('ClinicalOrgName',orgName);
+    details.append('LogoImage',logoImage);
     return this.http.post(this.orgApiUrl + "/SaveClinicalOrganisation", details);
   }
 }
