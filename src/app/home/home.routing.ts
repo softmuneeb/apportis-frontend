@@ -21,7 +21,7 @@ export const routes: Routes = [
             { path: 'patient', loadChildren: '../patient/patient.module#PatientModule' },
             { path: 'organization', loadChildren: '../clinic-organization/organization.module#OrganizationModule' },
             { path: 'appointmenttype', loadChildren: '../org-appointment/org-appointment.module#OrgAppointmentModule' },
-            { path: 'video', loadChildren: '../video/v∂∂∂ideo.module#VideoModule' },
+            { path: 'video', loadChildren: '../video/video.module#VideoModule' },
         ]
     }
 ];
