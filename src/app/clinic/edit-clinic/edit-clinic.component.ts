@@ -1,5 +1,5 @@
 /// <reference types="googlemaps" />
-import { Component, OnInit,  ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { UserService } from 'src/app/user/user.service';
 import { Router } from '@angular/router';
 import { ClinicInfo } from '../ClinicInfo';
@@ -69,9 +69,9 @@ export class EditClinicComponent implements OnInit {
     autocomplete.addListener("place_changed", () => {
 
       let place: google.maps.places.PlaceResult = autocomplete.getPlace();
-      // Place object has all the required fields of the address
-
+       // Place object has all the required fields of the address
       // This is how you can retrieve fields from place object (latitude, longitude, streetName, streetNumber, city, state, zip)
+
       let latitude = place.geometry.location.lat();
       let longitude = place.geometry.location.lng();
       let addressInfo = new AddressInfo();
@@ -99,6 +99,8 @@ export class EditClinicComponent implements OnInit {
           }
         }
       }
+      addressInfo.latitude = latitude;
+      addressInfo.longitude = longitude;
       this.addressInfo = addressInfo;
 
       // You can look at the place.address_components multi-dimensional array for any other fields

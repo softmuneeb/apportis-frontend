@@ -6,8 +6,8 @@ import { UserInfo } from 'src/app/user/UserInfo';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common/role';
-import { MultiSelectDropdownComponent} from 'src/app/common/multi-select-dropdown/multi-select-dropdown.component';
-
+import { MultiSelectDropdownComponent } from 'src/app/common/multi-select-dropdown/multi-select-dropdown.component';
+import { AddressInfo } from 'src/app/user/AddressInfo';
 @Component({
   selector: 'edit-user',
   templateUrl: './edit-user.component.html',
@@ -15,8 +15,8 @@ import { MultiSelectDropdownComponent} from 'src/app/common/multi-select-dropdow
 })
 export class EditUserComponent implements OnInit {
 
-//  @ViewChild('clinics')
- // private objClients: MultiSelectDropdownComponent;
+  //  @ViewChild('clinics')
+  // private objClients: MultiSelectDropdownComponent;
 
   userList: UserInfo[] = [];
   roleList: RoleInfo[] = [];
@@ -24,8 +24,8 @@ export class EditUserComponent implements OnInit {
 
   //@Input() 
   userInfo: UserInfo = new UserInfo();
-  
-  
+
+
   showClinicField: boolean = false;
 
 
@@ -39,7 +39,8 @@ export class EditUserComponent implements OnInit {
     this.getApplicationRole();
   }
 
-  getUser(id: number){
+
+  getUser(id: number) {
     this.userService.getAnyUserInfo(id).subscribe(
       (data: any) => {
         this.userInfo.firstName = data['user']['firstName'];
@@ -63,31 +64,28 @@ export class EditUserComponent implements OnInit {
   }
 
   showRoleSelect() {
-    if (this.userInfo.roleId === undefined )
-    {
+    if (this.userInfo.roleId === undefined) {
       this.showClinicField = false;
       return;
     }
-    let strRoleName:string = "";
-    for (let i=0; i < this.roleList.length; i++)
-    {
-      if (this.roleList[i].application_role_id == this.userInfo.roleId.toString())
-      {
+    let strRoleName: string = "";
+    for (let i = 0; i < this.roleList.length; i++) {
+      if (this.roleList[i].application_role_id == this.userInfo.roleId.toString()) {
         strRoleName = this.roleList[i].role_name;
         break;
       }
     }
-      if (strRoleName == Role.ClinicAdmin || strRoleName == Role.Clinician) {
-        this.adminService.getClinicList().subscribe(
-          (data: any) => {
-            this.clinicList = data;
-            this.showClinicField = true;
-          }
-        );
-      }
-      else {
-        this.showClinicField = false;
-      }
+    if (strRoleName == Role.ClinicAdmin || strRoleName == Role.Clinician) {
+      this.adminService.getClinicList().subscribe(
+        (data: any) => {
+          this.clinicList = data;
+          this.showClinicField = true;
+        }
+      );
+    }
+    else {
+      this.showClinicField = false;
+    }
   }
 
   getClinicList() {
@@ -99,7 +97,18 @@ export class EditUserComponent implements OnInit {
   }
 
   saveUser() {
+    if (window.navigator.geolocation) {
+      window.navigator.geolocation.getCurrentPosition(this.setPosition.bind(this));
+    }
+  }
 
+
+  setPosition(position) {
+    let addressInfo = new AddressInfo();
+    addressInfo.latitude = position.coords.latitude;
+    addressInfo.longitude = position.coords.longitude;
+    this.userInfo.address = addressInfo;
+    
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
         this.router.navigate(["/app/user"])

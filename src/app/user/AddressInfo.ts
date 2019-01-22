@@ -6,5 +6,7 @@ export class AddressInfo {
     state: string;
     zipcode: string;
     timezone: string;
-    zip:string;
+    zip: string;
+    latitude: number;
+    longitude: number;
 }
