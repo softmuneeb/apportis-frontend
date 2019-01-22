@@ -6,6 +6,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { NotifierService } from "angular-notifier";
 import { OrgAppointmentService } from "src/app/org-appointment/org-appointment.service";
 import { MultiSelectDropdownComponent } from 'src/app/common/multi-select-dropdown/multi-select-dropdown.component';
+import { UserService } from "../../user/user.service";
 
 @Component({
     selector: 'app-organization',
@@ -13,6 +14,9 @@ import { MultiSelectDropdownComponent } from 'src/app/common/multi-select-dropdo
     styleUrls: ['./organization.component.scss']
 })
 export class OrganizationComponent implements OnInit {
+
+    //user role variable - use for checking if user is System Admin or not
+    role: string;
 
     clinicOrgName: string;
     isPageLoad: boolean = true;
@@ -70,7 +74,7 @@ export class OrganizationComponent implements OnInit {
         }
     }
 
-    constructor(private route: ActivatedRoute, private orgService: OrgService, private router: Router, private notifier: NotifierService, private apptService: OrgAppointmentService) {
+    constructor(private route: ActivatedRoute, private orgService: OrgService, private router: Router, private notifier: NotifierService, private apptService: OrgAppointmentService, private userService: UserService) {
 
     }
 
@@ -96,6 +100,12 @@ export class OrganizationComponent implements OnInit {
                 this.orgAppointmentList = data;
             }
         )
+        
+        this.userService.getUserInfo().subscribe(
+            (data: any) => {
+                this.role = data.roles[0];
+            }
+        )
     }
 
     onOrgSave() {
@@ -103,7 +113,12 @@ export class OrganizationComponent implements OnInit {
         if (this.clinicOrgName) {
             this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList).subscribe((data: HttpResponse<any>) => {
                 this.orgService.orgListLoad = true;
-                this.router.navigate(['/app/organization/list']);
+                //only navigate to organization list if user role is System admin.
+                //Otherwise, stay in the current routes
+                if (this.role == 'System Admin') {
+                    this.router.navigate(['/app/organization/list']);
+                }
+                this.notifier.notify('success', 'Your information has been saved!');
             },
                 ((err: HttpErrorResponse) => {
 

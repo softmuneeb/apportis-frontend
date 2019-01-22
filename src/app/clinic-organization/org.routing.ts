@@ -4,7 +4,7 @@ import { OrgListComponent } from './org-list/org.list.component';
 import { OrganizationComponent } from './organization/organization.component';
 
 const routes: Routes = [
-    { path: 'list', component: OrgListComponent },
+    { path: 'list', component: OrgListComponent},
     { path: '', component: OrganizationComponent },
     { path: 'info/:orgId', component: OrganizationComponent }
 ]

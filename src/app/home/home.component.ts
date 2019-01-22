@@ -21,6 +21,7 @@ export class HomeComponent implements OnInit {
   public allMenuItems: any[] = [
     { icon: 'fa-home', menu: 'Home', route: '/app/dashboard/', role: '' },
     { icon: 'fa fa-sitemap', menu: 'Organizations', route: '/app/organization/list', role: Role.SysAdmin },
+    { icon: 'fa fa-sitemap', menu: 'My Organization', route: '/app/organization/info/:orgId', role: Role.OrgAdmin },
     { icon: 'fa-map-marker', menu: 'Clinics', route: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fa-users', menu: 'Users', route: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fa fa-calendar-check-o', menu: 'Availability', route: '/app/availability', role: Role.Clinician },

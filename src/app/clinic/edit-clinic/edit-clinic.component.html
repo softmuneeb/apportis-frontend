@@ -11,15 +11,15 @@
     </div>
     <div class="col-md-8">
       <label class="control-label" for="address">Address</label>
-      <input name="address" type="text" class="form-control" id="address" #addressEl required [(ngModel)]="currentAddress"
-        #address="ngModel" [class.is-invalid]="address.invalid && address.touched">
+      <input name="address" type="text" class="form-control" id="address" #addressEl required [(ngModel)]="currentAddress" #address="ngModel"
+        [class.is-invalid]="address.invalid && address.touched">
     </div>
     <div class="row" style="padding:10px;">
-    <div class="col-md-2 offset-2">
-        <button (click)="saveClinic()" style="width:100px;float:left;" class="btn btn-apportis-primary btn-block btn-md mb-3">Save</button>
+      <div class="col-sm-2 offset-lg-2 offset-md-2"  align='center'>
+        <button style="width:100px;" routerLink="/app/clinics" class="btn btn-sm btn-apportis-tertiary">Cancel</button>
       </div>
-      <div class="col-md-2">
-        <button style="width:100px;float:right;" routerLink="/app/clinics" class="btn btn-apportis-primary btn-block btn-md mb-3">Cancel</button>
+      <div class="col-sm-2" align='center'>
+        <button (click)="saveClinic()" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">Save</button>
       </div>
     </div>
   </div>

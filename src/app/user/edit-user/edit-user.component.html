@@ -44,11 +44,12 @@
     </div>
   </div>
 </form>
-<div class="row pt-5">
-  <div class="offset-5">
-    <button class="btn btn-sm btn-apportis-tertiary" type="submit" routerLink="/app/user">Cancel</button>
+
+<div class="row" style="padding:10px;">
+  <div class="col-sm-2 offset-lg-4 offset-md-4"  align='center'>
+    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary" type="submit" routerLink="/app/user">Cancel</button>
   </div>
-  <div class="pl-md-5">
-    <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="saveUser()" [disabled]="!userForm.form.valid">Save</button>
+  <div class="col-sm-2" align='center'>
+    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="saveUser()" [disabled]="!userForm.form.valid">Save</button>
   </div>
 </div>

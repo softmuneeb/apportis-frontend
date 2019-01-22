@@ -117,4 +117,5 @@ export class UserService {
   switchToSysAdmin() {
     return this.http.get(this.userApiUrl + "/swittosysadmin" );
   }
+
 }
