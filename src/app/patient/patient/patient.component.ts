@@ -8,6 +8,7 @@ import { AddressInfo } from 'src/app/user/AddressInfo';
 import { PatientService } from '../patient.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
+import { VALID } from '@angular/forms/src/model';
 
 
 @Component({
@@ -23,6 +24,7 @@ export class PatientComponent implements OnInit {
     public clinicList: ClinicInfo[];
     public userClinics: number[];
     //public clinicianId: number;
+    submitted = false;
 
     constructor(private userService: UserService
         , private adminService: AdminService
@@ -45,7 +47,6 @@ export class PatientComponent implements OnInit {
             }
         })
         this.getClinicList();
-
     }
 
     getClinicList() {
@@ -79,8 +80,13 @@ export class PatientComponent implements OnInit {
         this.userInfo.address.city = this.userform.value.city;
         this.userInfo.address.state = this.userform.value.state;
         this.userInfo.address.zip = this.userform.value.zip;
-        this.userInfo.email=f.email;
-
+        this.userInfo.email = f.email;
+        
+        this.submitted = true;
+        // stop here if form is invalid
+        if (this.userform.invalid) {
+            return;
+        }
         this.patientService.savePatient(this.userInfo).subscribe(() => {
             this.router.navigate(['app/patient/list']);
         });
@@ -115,4 +121,5 @@ export class PatientComponent implements OnInit {
             'clinics': new FormControl()
         });
     }
+    get f() { return this.userform.controls; }
 }

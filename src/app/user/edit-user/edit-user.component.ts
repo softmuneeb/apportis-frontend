@@ -8,6 +8,9 @@ import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common/role';
 import { MultiSelectDropdownComponent } from 'src/app/common/multi-select-dropdown/multi-select-dropdown.component';
 import { AddressInfo } from 'src/app/user/AddressInfo';
+import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
+import { NotifierService  } from "angular-notifier";
+
 @Component({
   selector: 'edit-user',
   templateUrl: './edit-user.component.html',
@@ -29,7 +32,7 @@ export class EditUserComponent implements OnInit {
   showClinicField: boolean = false;
 
 
-  constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute) { }
+  constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute,private notifier: NotifierService) { }
 
   ngOnInit() {
 
@@ -112,7 +115,12 @@ export class EditUserComponent implements OnInit {
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
         this.router.navigate(["/app/user"])
-      }
+      },
+      ((err: HttpErrorResponse) => {
+          this.notifier.notify('error', 'Please provide a unique email id!');
+        
+      })
+
     )
   }
 }

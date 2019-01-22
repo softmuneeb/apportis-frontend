@@ -28,19 +28,23 @@
 <div class="row" style="margin:20px;">
     <form [formGroup]="userform" class="col-md-8">
         <div class="row">
-            <div class="col-md-6 form-group">
-                <label for="firstName">First name</label>
-                <input type="text" formControlName="firstName" class="form-control" id="firstname" required>
+            <div class="col-md-6 form-group required">
+                <label class="control-label" for="firstName">First Name</label>
+                <input type="text" required formControlName="firstName" class="form-control" 
+                [ngClass]="{ 'is-invalid': (f.firstName.touched||submitted)  && f.firstName.errors }" />
             </div>
-            <div class="col-md-6 form-group">
-                <label for="lastName">Last name</label>
-                <input type="text" formControlName="lastName" class="form-control" id="lastname" required>
+
+            <div class="col-md-6 form-group required">
+                <label class="control-label" for="lastName">Last name</label>
+                <input type="text" formControlName="lastName" class="form-control" id="lastname" 
+                required [ngClass]="{ 'is-invalid': (f.lastName.touched||submitted)  && f.lastName.errors }" >
             </div>
         </div>
         <div class="row">
-            <div class="col-md-6 form-group">
-                <label for="email">Email</label>
-                <input type="email" formControlName="email" class="form-control" id="email" required>
+            <div class="col-md-6 form-group required">
+                <label class="control-label" for="email">Email</label>
+                <input type="email" formControlName="email" class="form-control" id="email" 
+                required [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
             </div>
             <div class="col-md-6 form-group">
                 <label for="phone">Phone number</label>
@@ -71,9 +75,9 @@
                 <input type="text" formControlName="zip" class="form-control" id="zip">
             </div>
         </div>
-        <div class="row"  *ngIf="isOrgAdmin">
-            <div class="col-md-6">
-                <label>Clinics</label>
+        <div class="row" *ngIf="isOrgAdmin">
+            <div class="col-md-6 form-group required">
+                <label class="control-label" for="clinics">Clinics</label>
                 <!--
                 <select (change)="clinicChanged()" [(ngModel)]="clinicId" class="form-control">
                     <option disabled selected></option>
@@ -82,8 +86,9 @@
                     </option>
                 </select>
             -->
-                <multi-select-dropdown  MultiSelectRequired  formControlName="clinics" [textField]="'clinicName'" [valueField]="'clinicId'" [dataSource]="clinicList"></multi-select-dropdown>
-    
+                <multi-select-dropdown MultiSelectRequired formControlName="clinics" [textField]="'clinicName'" [ngClass]="{ 'is-invalid': f.clinics.touched  && f.clinics.errors }"
+                    [valueField]="'clinicId'" [dataSource]="clinicList" ></multi-select-dropdown>
+
             </div>
 
         </div>
