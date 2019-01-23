@@ -81,7 +81,7 @@ export class OrganizationComponent implements OnInit {
 
     ngOnInit() {
         this.orgId = 0;
-        this.route.params.subscribe(params => {          
+        this.route.params.subscribe(params => {
             if (params['orgId'] == ':orgId') {
                 this.orgService.getCurrentOrganizationDetails().subscribe(
                     (data: any) => {
@@ -89,7 +89,7 @@ export class OrganizationComponent implements OnInit {
                         this.showAppointmentTypes = false;
                         this.clinicOrgName = data.clinicalOrgName;
                         if (data["orgLogoUrl"] != "")
-                        this.profileImageUrl = data["orgLogoUrl"];
+                            this.profileImageUrl = data["orgLogoUrl"];
                     }
                 )
             }
