@@ -10,7 +10,7 @@ import { ApportisCommonModule } from "../common";
 @NgModule({
     declarations: [
         OrgListComponent,
-        OrganizationComponent
+        OrganizationComponent,
     ],
     imports: [
         CommonModule,

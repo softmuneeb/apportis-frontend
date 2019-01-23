@@ -7,6 +7,7 @@ import { NotifierService } from "angular-notifier";
 import { OrgAppointmentService } from "src/app/org-appointment/org-appointment.service";
 import { MultiSelectDropdownComponent } from 'src/app/common/multi-select-dropdown/multi-select-dropdown.component';
 import { UserService } from "../../user/user.service";
+import { invalid } from "@angular/compiler/src/render3/view/util";
 
 @Component({
     selector: 'app-organization',
@@ -80,8 +81,19 @@ export class OrganizationComponent implements OnInit {
 
     ngOnInit() {
         this.orgId = 0;
-        this.route.params.subscribe(params => {
-            if (params['orgId']) {
+        this.route.params.subscribe(params => {          
+            if (params['orgId'] == ':orgId') {
+                this.orgService.getCurrentOrganizationDetails().subscribe(
+                    (data: any) => {
+                        this.orgId = data.clinicalOrgId;
+                        this.showAppointmentTypes = false;
+                        this.clinicOrgName = data.clinicalOrgName;
+                        if (data["orgLogoUrl"] != "")
+                        this.profileImageUrl = data["orgLogoUrl"];
+                    }
+                )
+            }
+            else {
                 this.orgId = params['orgId'];
                 this.orgService.getOrganizationDetails(this.orgId).subscribe(
                     (data: any) => {
@@ -100,7 +112,7 @@ export class OrganizationComponent implements OnInit {
                 this.orgAppointmentList = data;
             }
         )
-        
+
         this.userService.getUserInfo().subscribe(
             (data: any) => {
                 this.role = data.roles[0];
