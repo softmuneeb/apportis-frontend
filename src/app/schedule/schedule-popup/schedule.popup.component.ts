@@ -1,5 +1,6 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
+import { NotifierService } from "angular-notifier";
 
 @Component({
     selector: 'app-schedule-popup',
@@ -21,10 +22,11 @@ export class SchedulePopupComponent implements OnInit {
     public hideWeekDays: boolean = false;
     private eventId: number;
     public showMessage: boolean = false;
-
+    
     constructor(
         @Inject(MAT_DIALOG_DATA) public data: any
-        , public dialogRef: MatDialogRef<SchedulePopupComponent>) { }
+        , public dialogRef: MatDialogRef<SchedulePopupComponent>,
+        private notifier: NotifierService) { }
 
     ngOnInit(): void {
         this.setDay(this.data.date.getDay());

@@ -5,6 +5,7 @@ import { MatDialog } from '@angular/material';
 import { ScheduleService } from "../ScheduleService";
 import { SchedulePopupComponent } from '../schedule-popup';
 import { areRangesOverlapping } from 'date-fns';
+import { NotifierService } from "angular-notifier";
 
 declare var jQuery;
 
@@ -28,11 +29,13 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   private scheduleId;
   private eventId: number = 0;
   private dialogRef;
+  public validDate:boolean=true;
 
   @ViewChild('ctlMsgBox') ctlMsgBox;
 
   constructor(public dialog: MatDialog
-    , private scheduleService: ScheduleService
+    , private scheduleService: ScheduleService,
+    private notifier: NotifierService
   ) { }
 
   ngOnInit() {
@@ -78,6 +81,11 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     this.schedule = {};
     this.schedule.startDt = this.startDt;
     this.schedule.endDt = this.endDt;
+    if (this.startDt > this.endDt) {
+      this.validDate = false;
+      this.notifier.notify('error', 'End Time should be greater than Start Time');
+      return;
+    }
     this.schedule.name = this.name;
     this.schedule.scheduleId = this.scheduleId;
     let schedules = [];
@@ -192,7 +200,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   private getDate(weekday, time: string): Date {
     let date = this.viewDate
-    weekday = weekday === undefined ? 0:  weekday;
+    weekday = weekday === undefined ? 0 : weekday;
     date = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + time);
     date.setDate((date.getDate() - 1) + weekday);
     return date;
