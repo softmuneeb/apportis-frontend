@@ -30,21 +30,18 @@
         <div class="row">
             <div class="col-md-6 form-group required">
                 <label class="control-label" for="firstName">First Name</label>
-                <input type="text" required formControlName="firstName" class="form-control" 
-                [ngClass]="{ 'is-invalid': (f.firstName.touched||submitted)  && f.firstName.errors }" />
+                <input type="text" required formControlName="firstName" class="form-control" [ngClass]="{ 'is-invalid': (f.firstName.touched||submitted)  && f.firstName.errors }" />
             </div>
 
             <div class="col-md-6 form-group required">
                 <label class="control-label" for="lastName">Last name</label>
-                <input type="text" formControlName="lastName" class="form-control" id="lastname" 
-                required [ngClass]="{ 'is-invalid': (f.lastName.touched||submitted)  && f.lastName.errors }" >
+                <input type="text" formControlName="lastName" class="form-control" id="lastname" required [ngClass]="{ 'is-invalid': (f.lastName.touched||submitted)  && f.lastName.errors }">
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 form-group required">
                 <label class="control-label" for="email">Email</label>
-                <input type="email" formControlName="email" class="form-control" id="email" 
-                required [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
+                <input type="email" formControlName="email" class="form-control" id="email" required [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
             </div>
             <div class="col-md-6 form-group">
                 <label for="phone">Phone number</label>
@@ -86,20 +83,23 @@
                     </option>
                 </select>
             -->
-                <multi-select-dropdown MultiSelectRequired formControlName="clinics" [textField]="'clinicName'" [ngClass]="{ 'is-invalid': f.clinics.touched  && f.clinics.errors }"
-                    [valueField]="'clinicId'" [dataSource]="clinicList" ></multi-select-dropdown>
+                <multi-select-dropdown MultiSelectRequired formControlName="clinics" [textField]="'clinicName'"
+                    [ngClass]="{ 'is-invalid': f.clinics.touched  && f.clinics.errors }" [valueField]="'clinicId'"
+                    [dataSource]="clinicList"></multi-select-dropdown>
 
             </div>
 
         </div>
-        <div class="row mt-3">
-            <div class="col-md-6">
-                <button style="width:100px;float:left;" class="btn btn-apportis-tertiary btn-sm mb-3" routerLink="/app/patient/list">Cancel</button>
-            </div>
-            <div class="col-md-6">
-                <button style="width:100px;float:right;" class="btn btn-apportis-tertiary btn-sm mb-3" (click)="savePatient(); ">Save</button>
+
+        <div class="row" style="padding:20px;">
+            <div class="col-md-12 offset-md-2">
+                <div class="col-md-6">
+                    <button style="width:100px;float:left;" class="btn btn-apportis-tertiary btn-sm mb-3" routerLink="/app/patient/list">Cancel</button>
+                </div>
+                <div class="col-md-6">
+                    <button style="width:100px;float:right;" class="btn btn-apportis-tertiary btn-sm mb-3" (click)="savePatient(); " [disabled]="userform.invalid">Save</button>
+                </div>
             </div>
         </div>
-
     </form>
 </div>

@@ -31,6 +31,7 @@ export class EditClinicComponent implements OnInit {
   currentAddress: string = '';
 
   roleList: string[] = [];
+  isPageLoad: boolean = true;
 
   @ViewChild("addressEl") addressElementRef: ElementRef;
 
@@ -111,6 +112,7 @@ export class EditClinicComponent implements OnInit {
     // if (this.addressInfo.address1 != '' && this.addressInfo.address1 != null)
     //   this.clinicInfo.address = this.addressInfo;
     // else
+ 
     this.clinicInfo.address = this.addressInfo;
     this.adminService.saveClinic(this.clinicInfo).subscribe(
       (data: any) => {

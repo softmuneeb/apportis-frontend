@@ -11,7 +11,7 @@
             <div class="row">
                 <div class="col-md-4 form-group required">
                     <label class="control-label" for="ClinicOrgName">Organization Name</label>
-                    <input [ngClass]="{'not-valid': !clinicOrgName && !isPageLoad}" type="text" [(ngModel)]="clinicOrgName" class="form-control"
+                    <input name ="orgName" #orgName="ngModel" [ngClass]="{'not-valid': !clinicOrgName && (!isPageLoad||orgName.touched)}" type="text" [(ngModel)]="clinicOrgName" class="form-control"
                         required>
                 </div>
 
@@ -39,7 +39,7 @@
                 <button style="width:100px;float:left;" (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary">Cancel</button>
             </div>
             <div class="col-md-6">
-                <button (click)="onOrgSave()" style="width:100px;float:right;" class="btn btn-sm btn-apportis-tertiary">Save</button>
+                <button [disabled] = "!clinicOrgName" (click)="onOrgSave()" style="width:100px;float:right;" class="btn btn-sm btn-apportis-tertiary">Save</button>
             </div>
         </div>
     </div>

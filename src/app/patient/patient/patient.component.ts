@@ -67,6 +67,7 @@ export class PatientComponent implements OnInit {
     }
 
     public savePatient() {
+ 
         let f: any = this.userform.value;
         if (this.userInfo == null)
             this.userInfo = new UserInfo();

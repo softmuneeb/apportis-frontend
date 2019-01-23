@@ -3,10 +3,10 @@
     <h4>New User</h4>
   </div>
 </div>
-
+ 
 <form #userForm="ngForm" >
   <div class="container mt-4 form-group required">
-    <div class="row">
+    <div class="row" style="margin:15px;">
       <div class="col-md-6">
         <label class="control-label" for="firstName">First Name</label>
         <input name="firstName" type="text" required #firstName="ngModel" class="form-control" id="firstName"
@@ -19,7 +19,7 @@
       </div>
     </div>
 
-    <div class="row">
+    <div class="row" style="margin:15px;">
       <div class="col-md-6">
         <label class="control-label" for="email">Email</label>
         <input name="email" type="email" required #email="ngModel" class="form-control" id="email" [(ngModel)]="userInfo.email"
@@ -33,7 +33,7 @@
         </select>
       </div>
     </div>
-    <div class="row" *ngIf="showClinicField">
+    <div class="row" style="margin:15px;" *ngIf="showClinicField">
       <div class="col-md-6">
           <label class="control-label" for="role">Clinics</label>
           <multi-select-dropdown  MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'" 
