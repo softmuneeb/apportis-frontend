@@ -86,10 +86,7 @@ export class PatientComponent implements OnInit {
         this.userInfo.email = f.email;
         
         this.submitted = true;
-        // stop here if form is invalid
-        // if (this.userform.invalid) {
-        //     return;
-        // }
+ 
         this.patientService.savePatient(this.userInfo).subscribe(() => {
             this.router.navigate(['app/patient/list']);
         },

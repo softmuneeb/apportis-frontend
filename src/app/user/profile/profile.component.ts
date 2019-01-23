@@ -1,10 +1,11 @@
 import { Component, OnInit, NgZone, ViewChild } from '@angular/core';
-import { FormGroup, FormBuilder, Validators, FormControl, } from '@angular/forms';
+import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { AddressInfo } from 'src/app/user/AddressInfo';
 import { UserInfo } from '../UserInfo';
 import { UserService } from '../user.service';
+import { NotifierService } from "angular-notifier";
 //import { userInfo } from 'os';
 
 @Component({
@@ -18,8 +19,14 @@ export class ProfileComponent implements OnInit {
   userform: FormGroup;
   userInfo: UserInfo;
   addressInfo: AddressInfo = new AddressInfo();
+  submitted = false;
 
-  constructor(private userService: UserService, private fb: FormBuilder, private router: Router, private zone: NgZone) {
+  constructor(
+    private userService: UserService, 
+    private fb: FormBuilder, 
+    private router: Router, 
+    private zone: NgZone,
+    private notifier: NotifierService) {
   }
 
   ngOnInit() {
@@ -55,8 +62,10 @@ export class ProfileComponent implements OnInit {
     this.addressInfo.zipcode = this.userform.value.zip;
     this.addressInfo.zip = this.userform.value.zip;
 
+    this.submitted = true;
+
     this.userService.updateUserProfile(this.userInfo, this.addressInfo).subscribe((data: HttpResponse<any>) => {
-      window.alert("Your information has been saved!")
+      this.notifier.notify('success', 'Your information has been saved!');
     },
       ((err: HttpErrorResponse) => {
 
@@ -68,7 +77,7 @@ export class ProfileComponent implements OnInit {
     this.userform = this.fb.group({
       'firstname': new FormControl(this.userInfo.firstName, Validators.required),
       'lastname': new FormControl(this.userInfo.lastName, Validators.required),
-      'nickname': new FormControl(this.userInfo.nickName, Validators.required),
+      'nickname': new FormControl(this.userInfo.nickName),
       'telemedicinename': new FormControl(this.userInfo.telemedicineUsername),
       'email': new FormControl(this.userInfo.email, [Validators.required, Validators.email]),
       'phone': new FormControl(this.userInfo.phone),
@@ -96,4 +105,5 @@ export class ProfileComponent implements OnInit {
     });
   }
 
+  get f() { return this.userform.controls; }
 }

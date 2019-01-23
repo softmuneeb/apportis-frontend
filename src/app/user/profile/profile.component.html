@@ -4,19 +4,22 @@
 
     <form [formGroup]="userform" class="col-md-8">
       <div class="row">
-        <div class="col-md-6 form-group">
-          <label for="firstname">First name</label>
-          <input type="text" formControlName="firstname" class="form-control" id="firstname" required>
+        <div class="col-md-6 form-group required">
+          <label class="control-label" for="firstname">First name</label>
+            <input type="text" formControlName="firstname" class="form-control" id="firstname" required
+            [ngClass]="{ 'is-invalid': (f.firstname.touched||submitted)  && f.firstname.errors }"> 
         </div>
-        <div class="col-md-6 form-group">
-          <label for="lastname">Last name</label>
-          <input type="text" formControlName="lastname" class="form-control" id="lastname" required>
+        <div class="col-md-6 form-group required">
+          <label class="control-label" for="lastname">Last name</label>
+          <input type="text" formControlName="lastname" class="form-control" id="lastname" required
+          [ngClass]="{ 'is-invalid': (f.lastname.touched||submitted)  && f.lastname.errors }">
         </div>
       </div>
       <div class="row">
-        <div class="col-md-6 form-group">
-          <label for="email">Email</label>
-          <input type="email" formControlName="email" class="form-control" id="email" required>
+        <div class="col-md-6 form-group required">
+          <label class="control-label" for="email">Email</label>
+          <input type="email" formControlName="email" class="form-control" id="email" required
+          [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
         </div>
         <div class="col-md-6 form-group">
           <label for="phone">Phone number</label>
@@ -25,12 +28,12 @@
       </div>
       <div class="row">
         <div class="col-md-6 form-group">
-          <label for="telemedicinename">Telemedicine name</label>
-          <input type="text" formControlName="telemedicinename" class="form-control" id="telemedicinename" required>
+          <label class="control-label" for="telemedicinename">Telemedicine name</label>
+          <input type="text" formControlName="telemedicinename" class="form-control" id="telemedicinename">
         </div>
         <div class="col-md-6 form-group">
-          <label for="nickname">Nick name</label>
-          <input type="text" formControlName="nickname" class="form-control" id="nickname" required>
+          <label  for="nickname">Nick name</label>
+          <input type="text" formControlName="nickname" class="form-control" id="nickname" >
         </div>
       </div>
       <div class="row">
@@ -59,7 +62,7 @@
       </div>
       <div class="row mt-3">
         <div class="col-md-12">
-          <button style="width:100px;float:right;" type="submit" class="btn btn-apportis-primary btn-block btn-md mb-3" (click)="onSave(); ">Save</button>
+          <button style="width:100px;float:right;" type="submit" class="btn btn-apportis-primary btn-block btn-md mb-3" [disabled]="userform.invalid" (click)="onSave(); ">Save</button>
         </div>
       </div>
     </form>
