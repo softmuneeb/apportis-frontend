@@ -9,7 +9,8 @@ import { PatientService } from '../patient.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { VALID } from '@angular/forms/src/model';
-
+import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
+import { NotifierService  } from "angular-notifier";
 
 @Component({
     selector: 'app-patient',
@@ -31,7 +32,8 @@ export class PatientComponent implements OnInit {
         , private fb: FormBuilder
         , private patientService: PatientService
         , private router: Router
-        , private route: ActivatedRoute) { }
+        , private route: ActivatedRoute,
+        private notifier: NotifierService) { }
 
     ngOnInit(): void {
         this.userId = 0;
@@ -84,12 +86,17 @@ export class PatientComponent implements OnInit {
         
         this.submitted = true;
         // stop here if form is invalid
-        if (this.userform.invalid) {
-            return;
-        }
+        // if (this.userform.invalid) {
+        //     return;
+        // }
         this.patientService.savePatient(this.userInfo).subscribe(() => {
             this.router.navigate(['app/patient/list']);
-        });
+        },
+        
+      ((err: HttpErrorResponse) => {
+          this.notifier.notify('error', 'Please provide a unique email id!');
+        
+      }));
     }
 
     initForm() {
