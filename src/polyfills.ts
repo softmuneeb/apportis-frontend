@@ -78,3 +78,9 @@ import 'zone.js/dist/zone';  // Included with Angular CLI.
 /***************************************************************************************************
  * APPLICATION IMPORTS
  */
+
+ //For TOKBOX to work on safari
+ // rtc peer connection patch
+import 'zone.js/dist/webapis-rtc-peer-connection';
+// getUserMedia patch
+import 'zone.js/dist/zone-patch-user-media.js';
