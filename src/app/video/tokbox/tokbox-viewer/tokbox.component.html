@@ -1,0 +1,4 @@
+<div *ngIf="session" class="video-view">
+    <app-publisher #publisher [session]="session"></app-publisher>
+    <app-subscriber *ngFor="let stream of streams" [stream]="stream" [session]="session"></app-subscriber>
+</div>

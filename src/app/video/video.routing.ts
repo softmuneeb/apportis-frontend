@@ -1,10 +1,12 @@
 import { Routes, RouterModule } from "@angular/router";
 import { ModuleWithProviders } from "@angular/core";
-import { VideoPopupComponent } from "./video-popup";
+import { VideoPopupComponent } from "./twilio/twilio-viewer";
+import { TokboxComponent } from "./tokbox/tokbox-viewer/tokbox.viewer.component";
 
 
 const routes: Routes = [
-    { path: 'show', component: VideoPopupComponent }
+    { path: 'show', component: VideoPopupComponent },
+    { path: 'tokbox', component: TokboxComponent }
 ]
 
 export const videorouting: ModuleWithProviders = RouterModule.forChild(routes);

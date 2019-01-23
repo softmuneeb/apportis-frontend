@@ -272,3 +272,31 @@ a, a:hover {
     padding-top: 3px;
     padding-bottom: 3px;
 }
+
+.video-view{
+    height:100%;
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    background-color: #fff;
+    z-index:2001
+}
+app-publisher{
+    display: block;
+    height: 100%;
+    z-index: 5001;
+}
+app-publisher div{
+    height: 100% !important;
+    width: 100% !important;
+}
+app-subscriber{
+    display: block;
+    height: 100%; 
+}
+
+app-subscriber div{
+    height: 100% !important;
+    width: 100% !important;
+}
