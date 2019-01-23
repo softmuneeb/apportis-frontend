@@ -1,6 +1,6 @@
 import { Routes, RouterModule } from "@angular/router";
 import { ModuleWithProviders } from "@angular/core";
-import { VideoPopupComponent } from "./twilio/twilio-viewer";
+import { VideoPopupComponent } from "./twilio/twilio-viewer/video.popup.component";
 import { TokboxComponent } from "./tokbox/tokbox-viewer/tokbox.viewer.component";
 
 
