@@ -1,11 +1,24 @@
 runtime: python27
 api_version: 1
-threadsafe: true
-handlers:
-- url: /(.*\.(gif|png|jpg|css|js)(|\.map))$
-  static_files: dist/\1
-  upload: dist/(.*)(|\.map)
+threadsafe: yes
 
-- url: /(.*)
-  static_files: dist/index.html
-  upload: dist/index.html
+handlers:
+
+- url: /(.+)
+  static_files: dist/apportis-app/\1
+  upload: dist/apportis-app/(.*)
+
+- url: /
+  static_files: dist/apportis-app/index.html
+  upload: dist/apportis-app/index.html
+
+skip_files:
+- e2e/
+- node_modules/
+- src/
+- ^(.*/)?\..*$
+- ^(.*/)?.*\.json$
+- ^(.*/)?.*\.md$
+- ^(.*/)?.*\.yaml$
+- ^Dockerfile
+- ^LICENSE
