@@ -7,6 +7,7 @@ import { SchedulePopupComponent } from '../schedule-popup';
 import { areRangesOverlapping } from 'date-fns';
 import { NotifierService } from "angular-notifier";
 
+
 declare var jQuery;
 
 @Component({
@@ -29,7 +30,10 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   private scheduleId;
   private eventId: number = 0;
   private dialogRef;
-  public validDate:boolean=true;
+
+  public validDate: boolean = true;
+  public validName: boolean = true;
+  public scheduleDates: any = [];
 
   @ViewChild('ctlMsgBox') ctlMsgBox;
 
@@ -78,14 +82,17 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   }
 
   public saveSchedule() {
+
     this.schedule = {};
     this.schedule.startDt = this.startDt;
     this.schedule.endDt = this.endDt;
-    if (this.startDt > this.endDt) {
-      this.validDate = false;
-      this.notifier.notify('error', 'End Time should be greater than Start Time');
+
+    this.isInValidDate(this.startDt, this.endDt);
+    if (!this.validDate||!this.validName) {
       return;
     }
+
+
     this.schedule.name = this.name;
     this.schedule.scheduleId = this.scheduleId;
     let schedules = [];
@@ -104,7 +111,45 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.loadSchedules();
     });
   }
+  public isInValidDate(startDt, endDt) {
 
+    this.validDate = true;
+    this.validName = true;
+    for (let i = 0; i < this.schedules.length; i++) {
+      this.scheduleDates.push(this.schedules[i].startDt.split(" - "));
+      this.overlappedDates(this.scheduleDates[i], startDt, endDt);
+       this.isInvalidName(this.schedules[i].name);
+    }
+    if(!this.validName)
+    {
+      alert("Please provide a unique name");
+      return;
+    }
+    if (!this.validDate) {
+      alert("Date Overlapped");
+      return;
+    }
+    if (this.startDt > this.endDt) {
+      this.validDate = false;
+      alert("End Date should be greater than Start Date");
+    }
+
+  }
+  overlappedDates(scheduleDates: any[], start: Date, end: Date) {
+    let schStart = new Date(scheduleDates[0]);
+    let schEnd = new Date(scheduleDates[1]);
+
+    if ((start >= schStart && start <= schEnd) || (end >= schStart && end <= schEnd))
+      this.validDate = false;
+    if ((start <= schStart) && (end >= schStart))
+      this.validDate = false;
+
+  }
+  isInvalidName(schName: string) {
+    debugger;
+    if (this.name == schName)
+      this.validName = false;
+  }
   public editSchedule(schedule) {
     this.scheduleId = schedule.scheduleId;
     this.scheduleService.getSchedule(schedule.scheduleId).subscribe((info: any) => {

@@ -76,8 +76,9 @@ export class SchedulePopupComponent implements OnInit {
 
     private isValid() {
         let date: Date = new Date();
-        let start: Date = new Date(date.getFullYear() + '-' + (date.getMonth() - 1) + '-' + date.getDate() + ' ' + this.startTime);
-        let end: Date = new Date(date.getFullYear() + '-' + (date.getMonth() - 1) + '-' + date.getDate() + ' ' + this.endTime);
+        let start: Date = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + this.startTime);
+        let end: Date = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + this.endTime);
+
         if (start.getTime() > end.getTime()) {
             this.showMessage = true;
             return false;
@@ -85,6 +86,7 @@ export class SchedulePopupComponent implements OnInit {
         return true;
     }
 
+    
     public addSchedule() {
         this.showMessage = false;
         if (this.isValid()) {
