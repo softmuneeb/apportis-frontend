@@ -19,6 +19,7 @@ export class SigninComponent implements OnInit {
   signinInfo: SignInInfo = new SignInInfo();
 
   public alert: Alert;
+  submitted = false;
 
   constructor(private userService: UserService, private fb: FormBuilder, private router: Router) { }
 
@@ -30,6 +31,7 @@ export class SigninComponent implements OnInit {
   }
 
   onSubmit() {
+    this.submitted = true;
     if (this.signinForm.valid) {
       this.signinInfo.email = this.signinForm.value.email;
       this.signinInfo.password = this.signinForm.value.password;
@@ -54,5 +56,6 @@ export class SigninComponent implements OnInit {
   onSignInFail() {
     window.alert("Wrong username or passwordt. Please try again!");
   }
+  get f() { return this.signinForm.controls; }
 
 }
