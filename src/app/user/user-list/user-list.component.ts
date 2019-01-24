@@ -4,6 +4,7 @@ import { AdminService } from '../admin.service';
 import { Router, NavigationExtras } from '@angular/router';
 import { UserService } from '../user.service';
 import { RoleInfo } from '../RoleInfo';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-user-list',
@@ -22,8 +23,12 @@ export class UserListComponent implements OnInit {
   role: string = '';
 
   disColumn: boolean;
+
+  //Check and item for delete
+  deleteConfirm: boolean = false;
+  itemTobeDeleted: UserInfo;
   
-  constructor(private userService: UserService, private adminService: AdminService, private router: Router) { }
+  constructor(private userService: UserService, private adminService: AdminService, private router: Router, private notifier: NotifierService) { }
 
   ngOnInit() {
     this.getApplicationRole();
@@ -63,4 +68,22 @@ export class UserListComponent implements OnInit {
     this.userList.length != 0 ? this.disColumn = true : this.disColumn = false; 
   }
 
+  delete() {
+    this.userService.deleteUser(this.itemTobeDeleted.apportisUserId).subscribe(
+      (data: any) => {
+        this.getUserList();
+        this.notifier.notify('success', 'Announcement has been deleted')
+        this.deleteConfirm = false;
+      }
+    )
+  }
+
+  confirmDelete(user: UserInfo) {
+    this.deleteConfirm = true;
+    this.itemTobeDeleted = user;
+  }
+
+  cancelDelete(){
+    this.deleteConfirm = false;
+  }
 }

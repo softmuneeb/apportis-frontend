@@ -4,6 +4,7 @@ import { Router, NavigationExtras } from '@angular/router';
 import { AdminService } from '../../user/admin.service';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { Role } from '../../common/role';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'clinic-list',
@@ -16,8 +17,11 @@ export class ClinicListComponent implements OnInit {
 
   clinicList: ClinicInfo[];
 
+  //confirmation check and item for deleting clinic
+  deleteConfirm: boolean = false;
+  itemTobeDeleted: ClinicInfo;
 
-  constructor(private userService: UserService, private adminService: AdminService, private router: Router) { }
+  constructor(private userService: UserService, private adminService: AdminService, private router: Router, private notifier: NotifierService) { }
 
   isOrgAdmin(): boolean {
     var ret = false;
@@ -52,12 +56,23 @@ export class ClinicListComponent implements OnInit {
   }
 
   //I wrote the delete function(here and backend), though per discussion with Rao I think we should discuss pop-up confirmation before deletion. I remove the method from html because I dont want us accidentally clicked on it and 
-  delete(clinic: ClinicInfo) {
-    this.adminService.deleteClinic(clinic.clinicId).subscribe(
+  delete() {
+    this.adminService.deleteClinic(this.itemTobeDeleted.clinicId).subscribe(
       (data: any) => {
-
+        this.getClinicList();
+        this.notifier.notify('success', 'Clinic has been deleted')
+        this.deleteConfirm = false;
       }
     )
+  }
+
+  confirmDelete(clinic: ClinicInfo) {
+    this.deleteConfirm = true;
+    this.itemTobeDeleted = clinic;
+  }
+
+  cancelDelete(){
+    this.deleteConfirm = false;
   }
 
 }

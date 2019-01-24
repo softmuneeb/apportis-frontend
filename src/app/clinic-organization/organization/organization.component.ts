@@ -129,8 +129,9 @@ export class OrganizationComponent implements OnInit {
                 //Otherwise, stay in the current routes
                 if (this.role == 'System Admin') {
                     this.router.navigate(['/app/organization/list']);
+                } else {
+                    this.notifier.notify('success', 'Your information has been saved!');
                 }
-                this.notifier.notify('success', 'Your information has been saved!');
             },
                 ((err: HttpErrorResponse) => {
 

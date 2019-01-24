@@ -14,14 +14,14 @@ import { UserData } from './user.data';
 })
 export class UserService {
 
-    private _appointmentId : number;
-  public get appointmentId() : number {
+  private _appointmentId: number;
+  public get appointmentId(): number {
     return this._appointmentId;
   }
-  public set appointmentId(v : number) {
+  public set appointmentId(v: number) {
     this._appointmentId = v;
   }
-  
+
 
   private userApiUrl = environment.apibaseUrl + "/user";
   //for testing purposes
@@ -30,8 +30,8 @@ export class UserService {
   public CurrentUserAddress: AddressInfo = null;
 
   public userInfoLoaded = new BehaviorSubject<any>(null);
-  
-  public IsOrgSwitched:boolean = false;
+
+  public IsOrgSwitched: boolean = false;
 
   private _currentUser: UserData;
   get CurrentUser(): UserData {
@@ -78,6 +78,11 @@ export class UserService {
     return this.http.get(this.userApiUrl + "/address/" + id);
   }
 
+  //delete user 
+  deleteUser(id: number) {
+    return this.http.delete(this.userApiUrl + "/?userid=" + id );
+  }
+
   scheduleAppoinment(appointmentInfo: AppointmentInfo) {
     return this.http.post(this.testUrl + "/appointment", appointmentInfo);
   }
@@ -112,10 +117,10 @@ export class UserService {
     return this.http.post(this.userApiUrl + "/resetpassword", userInfo);
   }
   switchOrganization(orgId: number) {
-    return this.http.get(this.userApiUrl + "/switchorg/"+ orgId );
+    return this.http.get(this.userApiUrl + "/switchorg/" + orgId);
   }
   switchToSysAdmin() {
-    return this.http.get(this.userApiUrl + "/swittosysadmin" );
+    return this.http.get(this.userApiUrl + "/swittosysadmin");
   }
 
 }

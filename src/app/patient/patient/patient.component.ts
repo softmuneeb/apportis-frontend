@@ -89,6 +89,7 @@ export class PatientComponent implements OnInit {
  
         this.patientService.savePatient(this.userInfo).subscribe(() => {
             this.router.navigate(['app/patient/list']);
+            this.notifier.notify('success', 'Client information has been saved!')
         },
         
       ((err: HttpErrorResponse) => {

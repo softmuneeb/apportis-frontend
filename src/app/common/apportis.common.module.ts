@@ -20,7 +20,6 @@ import { MultiSelectValidator} from './multi-select-validator';
         ComboboxComponent,
         MultiSelectDropdownComponent,
         MultiSelectValidator
-
     ],
     imports: [
         CommonModule,

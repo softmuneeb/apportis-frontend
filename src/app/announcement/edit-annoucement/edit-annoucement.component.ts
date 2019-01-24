@@ -5,6 +5,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { AnnouncementService } from '../announcement.service';
 import { AnnouncementInfo } from '../announcementInfo';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-edit-annoucement',
@@ -36,7 +37,7 @@ export class EditAnnoucementComponent implements OnInit {
 
   announcementInfo: AnnouncementInfo = new AnnouncementInfo();
 
-  constructor(private announcementService: AnnouncementService, private adminService: AdminService, private router: Router, private route: ActivatedRoute) { }
+  constructor(private announcementService: AnnouncementService, private adminService: AdminService, private router: Router, private route: ActivatedRoute, private notifier: NotifierService) { }
 
   ngOnInit() {
     if (this.route.snapshot.queryParams[''] != null) {
@@ -49,6 +50,7 @@ export class EditAnnoucementComponent implements OnInit {
       this.announcementService.createAnnouncement(this.announcementInfo).subscribe(
       (data: any) => {
         this.router.navigate(["/app/announcement"]);
+        this.notifier.notify('success', 'Announcement has been created')
       }
     )
   }

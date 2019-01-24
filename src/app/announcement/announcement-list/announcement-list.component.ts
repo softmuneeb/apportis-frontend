@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AnnouncementInfo } from '../announcementInfo';
 import { AnnouncementService } from '../announcement.service';
 import { Router, NavigationExtras } from '@angular/router';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-announcement-list',
@@ -15,7 +16,10 @@ export class AnnouncementListComponent implements OnInit {
   displayedColumns: string[] = ['title', 'startDate', 'endDate', 'action'];
   announcementList: AnnouncementInfo[];
 
-  constructor(private announcementService: AnnouncementService, private router: Router) { }
+  deleteConfirm: boolean = false;
+  itemTobeDeleted: AnnouncementInfo;
+
+  constructor(private announcementService: AnnouncementService, private router: Router, private notifier: NotifierService) { }
 
   ngOnInit() {
     // for (let i = 1; i < 10; i++) {
@@ -41,11 +45,22 @@ export class AnnouncementListComponent implements OnInit {
     this.router.navigate(["/app/announcement/editannouncement"], params);
   }
 
-  delete(announcement: AnnouncementInfo) {
-    this.announcementService.deleteAnnouncement(announcement.announcementId).subscribe(
+  delete() {
+    this.announcementService.deleteAnnouncement(this.itemTobeDeleted.announcementId).subscribe(
       (data: any) => {
         this.getAnnouncementList();
+        this.notifier.notify('success', 'Announcement has been deleted')
+        this.deleteConfirm = false;
       }
     )
+  }
+
+  confirmDelete(announcement: AnnouncementInfo) {
+    this.deleteConfirm = true;
+    this.itemTobeDeleted = announcement;
+  }
+
+  cancelDelete(){
+    this.deleteConfirm = false;
   }
 }

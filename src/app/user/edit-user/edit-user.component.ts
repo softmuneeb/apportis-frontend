@@ -115,6 +115,7 @@ export class EditUserComponent implements OnInit {
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
         this.router.navigate(["/app/user"])
+        this.notifier.notify('success', 'User Information has been saved!')
       },
       ((err: HttpErrorResponse) => {
           this.notifier.notify('error', 'Please provide a unique email id!');
