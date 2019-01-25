@@ -87,7 +87,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     this.schedule.startDt = this.startDt;
     this.schedule.endDt = this.endDt;
 
-    this.isInValidDate(this.startDt, this.endDt);
+    this.isInValid(this.startDt, this.endDt);
     if (!this.validDate||!this.validName) {
       return;
     }
@@ -111,7 +111,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.loadSchedules();
     });
   }
-  public isInValidDate(startDt, endDt) {
+  public isInValid(startDt, endDt) {
 
     this.validDate = true;
     this.validName = true;
@@ -146,7 +146,6 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   }
   isInvalidName(schName: string) {
-    debugger;
     if (this.name == schName)
       this.validName = false;
   }

@@ -26,6 +26,9 @@ export class SpecialDayComponent implements OnInit {
     private specialDayId;
     private dialogRef;
     private eventId: number = 0;
+    public validDate: boolean = true;
+    public validName: boolean = true;
+    public scheduleDates: any = [];
 
     @ViewChild('ctlMsgBox') ctlMsgBox;
 
@@ -51,6 +54,7 @@ export class SpecialDayComponent implements OnInit {
     private loadSpecialDays() {
         this.scheduleService.getSpecialDays().subscribe((data: any) => {
             this.specialDays = data;
+            console.log(this.specialDays);
         });
     }
 
@@ -64,6 +68,12 @@ export class SpecialDayComponent implements OnInit {
     }
 
     public saveSpecialDay() {
+        this.isInValid(this.specialDt);
+
+        if (!this.validDate || !this.validName) {
+            return;
+        }
+
         this.specialDay = {};
         this.specialDay.specialDt = this.specialDt;
         this.specialDay.name = this.name;
@@ -83,6 +93,34 @@ export class SpecialDayComponent implements OnInit {
             this.clearSpecialDay();
             this.loadSpecialDays();
         });
+    }
+    public isInValid(specialDt: Date) {
+        this.validDate = true;
+        this.validName = true;
+        for (let i = 0; i < this.specialDays.length; i++) {
+            this.overlappedDates(this.specialDays[i].specialDt, specialDt);
+            this.isInvalidName(this.specialDays[i].name);
+        }
+        if (!this.validName) {
+            alert("Please provide a unique name");
+            return;
+        }
+        if (!this.validDate) {
+            alert("Please select another date");
+            return;
+        }
+    }
+    overlappedDates(scheduleDate, spDate: Date) {
+        debugger;
+        let schDate = new Date(scheduleDate);
+        console.log(schDate);
+        console.log(spDate);
+        if (spDate == schDate)
+            this.validDate = false;
+    }
+    isInvalidName(schName: string) {
+        if (this.name == schName)
+            this.validName = false;
     }
 
     public deleteSpecialDay(specialDay, e) {
