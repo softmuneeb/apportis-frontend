@@ -68,7 +68,7 @@ export class SpecialDayComponent implements OnInit {
     }
 
     public saveSpecialDay() {
-        this.isInValid(this.specialDt);
+        this.isInValid();
 
         if (!this.validDate || !this.validName) {
             return;
@@ -94,11 +94,11 @@ export class SpecialDayComponent implements OnInit {
             this.loadSpecialDays();
         });
     }
-    public isInValid(specialDt: Date) {
+    public isInValid() {
         this.validDate = true;
         this.validName = true;
         for (let i = 0; i < this.specialDays.length; i++) {
-            this.overlappedDates(this.specialDays[i].specialDt, specialDt);
+            this.overlappedDates(this.specialDays[i].specialDt, this.specialDt);
             this.isInvalidName(this.specialDays[i].name);
         }
         if (!this.validName) {
@@ -110,12 +110,11 @@ export class SpecialDayComponent implements OnInit {
             return;
         }
     }
-    overlappedDates(scheduleDate, spDate: Date) {
-        debugger;
+    overlappedDates(scheduleDate, spDate) {
         let schDate = new Date(scheduleDate);
-        console.log(schDate);
-        console.log(spDate);
-        if (spDate == schDate)
+        let sDate = new Date(spDate);
+
+        if (sDate.getTime() == schDate.getTime())
             this.validDate = false;
     }
     isInvalidName(schName: string) {
