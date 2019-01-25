@@ -80,31 +80,53 @@ export class OrganizationComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.orgId = 0;
-        this.route.params.subscribe(params => {
-            if (params['orgId'] == ':orgId') {
-                this.orgService.getCurrentOrganizationDetails().subscribe(
-                    (data: any) => {
-                        this.orgId = data.clinicalOrgId;
-                        this.showAppointmentTypes = false;
-                        this.clinicOrgName = data.clinicalOrgName;
-                        if (data["orgLogoUrl"] != "")
-                            this.profileImageUrl = data["orgLogoUrl"];
-                    }
-                )
-            }
-            else {
-                this.orgId = params['orgId'];
-                this.orgService.getOrganizationDetails(this.orgId).subscribe(
-                    (data: any) => {
-                        this.showAppointmentTypes = false;
-                        this.clinicOrgName = data.clinicalOrgName;
-                        if (data["orgLogoUrl"] != "")
-                            this.profileImageUrl = data["orgLogoUrl"];
-                    }
-                );
-            }
-        })
+        // this.orgId = 0;
+        // this.route.params.subscribe(params => {
+        //     if (params['orgId'] == ':orgId') {
+        //         this.orgService.getCurrentOrganizationDetails().subscribe(
+        //             (data: any) => {
+        //                 this.orgId = data.clinicalOrgId;
+        //                 this.showAppointmentTypes = false;
+        //                 this.clinicOrgName = data.clinicalOrgName;
+        //                 if (data["orgLogoUrl"] != "")
+        //                     this.profileImageUrl = data["orgLogoUrl"];
+        //             }
+        //         )
+        //     }
+        //     else {
+        //         this.orgId = params['orgId'];
+        //         this.orgService.getOrganizationDetails(this.orgId).subscribe(
+        //             (data: any) => {
+        //                 this.showAppointmentTypes = false;
+        //                 this.clinicOrgName = data.clinicalOrgName;
+        //                 if (data["orgLogoUrl"] != "")
+        //                     this.profileImageUrl = data["orgLogoUrl"];
+        //             }
+        //         );
+        //     }
+        // })
+        if (this.route.snapshot.queryParams[""] != null) {
+            this.orgService.getOrganizationDetails(this.route.snapshot.queryParams[""]).subscribe(
+                (data: any) => {
+                    this.orgId = data.clinicalOrgId;
+                    this.showAppointmentTypes = false;
+                    this.clinicOrgName = data.clinicalOrgName;
+                    if (data["orgLogoUrl"] != "")
+                        this.profileImageUrl = data["orgLogoUrl"];
+                }
+            );
+        }
+        else if (this.route.snapshot.queryParams[""] == null) {
+            this.orgService.getCurrentOrganizationDetails().subscribe(
+                (data: any) => {
+                    this.orgId = data.clinicalOrgId;
+                    this.showAppointmentTypes = false;
+                    this.clinicOrgName = data.clinicalOrgName;
+                    if (data["orgLogoUrl"] != "")
+                        this.profileImageUrl = data["orgLogoUrl"];
+                }
+            )
+        }
 
         this.apptService.getOrgAppointmentList().subscribe(
             (data: any) => {

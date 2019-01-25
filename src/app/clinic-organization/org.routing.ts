@@ -6,7 +6,7 @@ import { OrganizationComponent } from './organization/organization.component';
 const routes: Routes = [
     { path: 'list', component: OrgListComponent},
     { path: '', component: OrganizationComponent },
-    { path: 'info/:orgId', component: OrganizationComponent }
+    { path: 'info', component: OrganizationComponent }
 ]
 
 export const OrgRouting: ModuleWithProviders = RouterModule.forChild(routes);

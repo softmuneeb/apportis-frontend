@@ -16,6 +16,7 @@ export class AnnouncementDisplayComponent implements OnInit {
   constructor () { }
 
   ngOnInit() {
+    this.announcementText = this.announcementText.replace(/<(?:.|\n)*?>/gm, '');
   }
 
 }

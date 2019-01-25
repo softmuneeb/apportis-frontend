@@ -1,5 +1,5 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, NavigationExtras } from '@angular/router';
 import { OrgService } from '../org.service';
 import { UserService } from '../../user/user.service';
 import { NotifierService } from "angular-notifier";
@@ -21,8 +21,8 @@ export class OrgListComponent implements OnInit {
             setTimeout(() => {
                 this.notifier.notify('success', 'Your information has been saved!');
                 this.orgService.orgListLoad = false;
-            } );
-       
+            });
+
         }
         this.getOrganizationList();
     }
@@ -35,21 +35,27 @@ export class OrgListComponent implements OnInit {
         )
     }
     editOrganization(element: any) {
+        let params: NavigationExtras = {
+            queryParams: {
+                "": element.clinicalOrgId,
+            }
+        }
+        this.router.navigate(["/app/organization/info"], params);
         //this.orgService.orgId = element.clinicalOrgId;
-        this.router.navigate(['/app/organization/info', element.clinicalOrgId]);
+        // this.router.navigate(['/app/organization/info', element.clinicalOrgId]);
     }
     saveOrganization() {
         // this.orgService.orgId = 0;
         this.router.navigate(['/app/organization']);
     }
-    
+
     switchOrganization(element: any) {
         //this.orgService.orgId = element.clinicalOrgId;
         this.userService.switchOrganization(element.clinicalOrgId).subscribe(
             (data: any) => {
                 //this.userService.IsOrgSwitched = true;
                 //this.userService.CurrentUser.roles[0] = Role.OrgAdmin;
-         
+
                 this.userService.setAuthToken(data['token']);
                 //this.router.navigateByUrl('/app');
                 window.location.replace('/app');
@@ -58,7 +64,7 @@ export class OrgListComponent implements OnInit {
                 window.alert("Failed to switch Organization!");
             }
         );
-      
+
     }
 
 }
