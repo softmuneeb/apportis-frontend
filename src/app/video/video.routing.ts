@@ -5,8 +5,8 @@ import { TokboxComponent } from "./tokbox/tokbox-viewer/tokbox.viewer.component"
 
 
 const routes: Routes = [
-    { path: 'show', component: VideoPopupComponent },
-    { path: 'tokbox', component: TokboxComponent }
+    { path: 'show', component: TokboxComponent },
+    { path: 'twilio', component: VideoPopupComponent }
 ]
 
 export const videorouting: ModuleWithProviders = RouterModule.forChild(routes);

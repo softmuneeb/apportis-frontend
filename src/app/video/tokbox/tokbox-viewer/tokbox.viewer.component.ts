@@ -4,6 +4,7 @@ import * as OT from '@opentok/client';
 import { UserService } from 'src/app/user/user.service';
 import { Router } from '@angular/router';
 import { PublisherComponent } from '../publisher/publisher.component';
+import { Role } from 'src/app/common';
 
 @Component({
     selector: 'app-tokbox',
@@ -34,7 +35,17 @@ export class TokboxComponent implements OnInit {
                 });
                 this.session.on('streamDestroyed', (event) => {
                     this.publisher.publisher.destroy();
-                    this.router.navigate(['/app/appointment/complete', 5]);
+
+                    if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
+                        if (this.userService.appointmentId) {
+                            this.router.navigate(['/app/appointment/complete', this.userService.appointmentId]);
+                        }
+                        else {
+                            this.router.navigate(['/app/dashboard']);
+                        }
+                    }
+                    else
+                        this.router.navigate(['/app/dashboard']);
                 });
             })
                 .then(() => this.tokboxService.connect())

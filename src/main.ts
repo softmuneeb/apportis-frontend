@@ -8,6 +8,8 @@ if (environment.production) {
   enableProdMode();
 }
 
+document.write('<script src="https://maps.googleapis.com/maps/api/js?key=' + environment.apiKey + '&libraries=places"></script>');
+
 platformBrowserDynamic().bootstrapModule(AppModule)
   .catch(err => console.error(err));
 
