@@ -2,14 +2,14 @@
   <div class="col-md-3"> New Clinic</div>
 </div>
 
-<form>
+<form novalidate #f="ngForm">
   <div class="offset-2 mt-4 form-group required">
-    <div class="col-md-8">
+    <div class="col-md-8" style="margin:15px;">
       <label class="control-label" for="name">Name</label>
       <input name="name" type="text" class="form-control" id="name" [(ngModel)]="clinicInfo.clinicName" required #name="ngModel"
         [class.is-invalid]="name.invalid && name.touched">
     </div>
-    <div class="col-md-8">
+    <div class="col-md-8" style="margin:15px;">
       <label class="control-label" for="address">Address</label>
       <input name="address" type="text" class="form-control" id="address" #addressEl required [(ngModel)]="currentAddress" #address="ngModel"
         [class.is-invalid]="address.invalid && address.touched">
@@ -19,7 +19,7 @@
         <button style="width:100px;" routerLink="/app/clinics" class="btn btn-sm btn-apportis-tertiary">Cancel</button>
       </div>
       <div class="col-sm-2" align='center'>
-        <button (click)="saveClinic()" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">Save</button>
+        <button (click)="saveClinic()" style="width:100px;" class="btn btn-sm btn-apportis-tertiary" [disabled]="f.invalid">Save</button>
       </div>
     </div>
   </div>

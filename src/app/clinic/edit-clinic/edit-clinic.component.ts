@@ -70,7 +70,7 @@ export class EditClinicComponent implements OnInit {
     autocomplete.addListener("place_changed", () => {
 
       let place: google.maps.places.PlaceResult = autocomplete.getPlace();
-       // Place object has all the required fields of the address
+      // Place object has all the required fields of the address
       // This is how you can retrieve fields from place object (latitude, longitude, streetName, streetNumber, city, state, zip)
 
       let latitude = place.geometry.location.lat();
@@ -84,7 +84,10 @@ export class EditClinicComponent implements OnInit {
           }
           if (place.address_components[i].types[j] == "route") {
             let streetName = place.address_components[i].long_name;
-            addressInfo.address1 = this.addressInfo.address1 + streetName;
+            if(addressInfo.address1 != undefined)
+            addressInfo.address1 = addressInfo.address1 + streetName;
+            else
+            addressInfo.address1 =  streetName;
           }
           if (place.address_components[i].types[j] == "locality") {
             let city = place.address_components[i].long_name;
@@ -112,7 +115,7 @@ export class EditClinicComponent implements OnInit {
     // if (this.addressInfo.address1 != '' && this.addressInfo.address1 != null)
     //   this.clinicInfo.address = this.addressInfo;
     // else
- 
+
     this.clinicInfo.address = this.addressInfo;
     this.adminService.saveClinic(this.clinicInfo).subscribe(
       (data: any) => {
@@ -130,16 +133,39 @@ export class EditClinicComponent implements OnInit {
   }
 
   getClinicInfo(id: number) {
+    
+
     this.adminService.getClinicInfo(id).subscribe(
       (data: any) => {
+
         this.clinicInfo.clinicName = data.clinic.clinicName;
         this.clinicInfo.clinicId = data.clinic.clinicId;
         this.clinicInfo.address_id = data.clinic.addressId;
         this.currentAddress = data.clinic.address.address1;
-        if (data.clinic.address.address2 != '') {
-          this.currentAddress = this.currentAddress + ', ' + data.clinic.address.address2;
+
+        this.addressInfo.address1=data.clinic.address.address1;
+
+        this.currentAddress = this.currentAddress + ', ';
+        if (data.clinic.address.address2 != ""){
+          this.currentAddress = this.currentAddress + ', ' + data.clinic.address.address2 + ', ';
+          this.addressInfo.address2 = data.clinic.address.address2;
         }
-        this.currentAddress = this.currentAddress + ', ' + data.clinic.address.city + ', ' + data.clinic.address.state + ', ' + data.clinic.address.zip;
+        if (data.clinic.address.city != null){
+          this.currentAddress = this.currentAddress + data.clinic.address.city + ', ';
+          this.addressInfo.city=data.clinic.address.city;
+        }
+         
+        if (data.clinic.address.state != null){
+          this.currentAddress = this.currentAddress + data.clinic.address.state + ', ';
+          this.addressInfo.state = data.clinic.address.state;
+        }
+         
+        if (data.clinic.address.zip != null){
+          this.currentAddress = this.currentAddress + data.clinic.address.zip;
+          this.addressInfo.zip = data.clinic.address.zip;
+        }
+
+        this.currentAddress = this.currentAddress.replace(/,\s*$/, "");
       }
     )
   }
