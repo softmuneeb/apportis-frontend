@@ -1,4 +1,4 @@
-import { Component, ElementRef, AfterViewInit, ViewChild, Input } from '@angular/core';
+import { Component, ElementRef, AfterViewInit, ViewChild, Input, Output, EventEmitter } from '@angular/core';
 import { TokboxService } from '../tokbox-viewer/tokbox.service';
 
 declare var jQuery: any;
@@ -9,13 +9,13 @@ const publish = () => {
 
 @Component({
   selector: 'app-publisher',
-  templateUrl: './publisher.component.html',
-  styleUrls: ['./publisher.component.css']
+  templateUrl: './publisher.component.html'
 })
 
 export class PublisherComponent implements AfterViewInit {
   @ViewChild('publisherDiv') publisherDiv: ElementRef;
   @Input() session: OT.Session;
+  @Output() videoClosed = new EventEmitter();
   publisher: OT.Publisher;
   publishing: Boolean;
 
@@ -35,6 +35,10 @@ export class PublisherComponent implements AfterViewInit {
     }
   }
 
+  public closeVideo() {
+    this.videoClosed.emit();
+  }
+
   publish() {
     this.session.publish(this.publisher, (err) => {
       if (err) {
@@ -49,13 +53,13 @@ export class PublisherComponent implements AfterViewInit {
     let element = jQuery(this.publisherDiv.nativeElement);
     element.find('div').css('height', '150px');
     element.find('div').css('width', '150px');
-    // element.find('div').css('bottom', '0px');
-    // element.find('div').css('right', '0px');
 
     element.parent().css('position', 'fixed');
     element.parent().css('width', '150px');
     element.parent().css('height', '150px');
     element.parent().css('bottom', '0px');
     element.parent().css('right', '0px');
+
+    jQuery('#lnkClose').css('display', 'none');
   }
 }

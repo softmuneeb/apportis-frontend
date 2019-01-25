@@ -34,18 +34,7 @@ export class TokboxComponent implements OnInit {
                     this.changeDetectorRef.detectChanges();
                 });
                 this.session.on('streamDestroyed', (event) => {
-                    this.publisher.publisher.destroy();
-
-                    if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
-                        if (this.userService.appointmentId) {
-                            this.router.navigate(['/app/appointment/complete', this.userService.appointmentId]);
-                        }
-                        else {
-                            this.router.navigate(['/app/dashboard']);
-                        }
-                    }
-                    else
-                        this.router.navigate(['/app/dashboard']);
+                    this.closeVideo();
                 });
             })
                 .then(() => this.tokboxService.connect())
@@ -55,4 +44,19 @@ export class TokboxComponent implements OnInit {
                 });
         })
     }
+    public closeVideo() {
+        this.publisher.publisher.destroy();
+
+        if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
+            if (this.userService.appointmentId) {
+                this.router.navigate(['/app/appointment/complete', this.userService.appointmentId]);
+            }
+            else {
+                this.router.navigate(['/app/dashboard']);
+            }
+        }
+        else
+            this.router.navigate(['/app/dashboard']);
+    }
 }
+

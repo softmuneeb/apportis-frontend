@@ -1,14 +1,14 @@
-import { Component, ElementRef, AfterViewInit, ViewChild, Input } from '@angular/core';
+import { Component, ElementRef, AfterViewInit, ViewChild, Input, Output, EventEmitter } from '@angular/core';
 import * as OT from '@opentok/client';
 
 @Component({
   selector: 'app-subscriber',
-  templateUrl: './subscriber.component.html',
-  styleUrls: ['./subscriber.component.css']
+  templateUrl: './subscriber.component.html'
 })
 
 export class SubscriberComponent implements AfterViewInit {
   @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
+  @Output() videoClosed = new EventEmitter();
   @Input() session: OT.Session;
   @Input() stream: OT.Stream;
 
@@ -20,5 +20,9 @@ export class SubscriberComponent implements AfterViewInit {
         alert(err.message);
       }
     });
+  }
+
+  public closeVideo() {
+    this.videoClosed.emit();
   }
 }
