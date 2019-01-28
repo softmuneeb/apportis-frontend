@@ -41,9 +41,9 @@
         <ng-container matColumnDef="appointmentId">
             <th mat-header-cell *matHeaderCellDef> Actions</th>
             <td mat-cell *matCellDef="let element">
-                <button *ngIf="!element.isPatientCheckedIn" class="btn btn-apportis-primary btn-block grid-btn"
+                <button *ngIf="!element.isPatientCheckedIn" class="btn btn-apportis-tertiary btn-sm btn-block grid-btn"
                     (click)="editAppointment(element);">Edit</button>
-                <button *ngIf="element.isPatientCheckedIn" class="btn btn-apportis-primary btn-block grid-btn" (click)="connect(element);">Connect</button>
+                <button *ngIf="element.isPatientCheckedIn" class="btn btn-apportis-tertiary btn-sm btn-block grid-btn" (click)="connect(element);">Connect</button>
             </td>
         </ng-container>
 

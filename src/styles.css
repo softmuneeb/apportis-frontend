@@ -134,17 +134,21 @@ a, a:hover {
     padding: 10px;
 }
 
+.mat-slide-toggle-bar {
+    background-color: #418d84;
+}
+
 .mat-checkbox-checked.mat-accent .mat-checkbox-background, .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background{
     background-color: #0eafb5;
 }
 .mat-slide-toggle.mat-checked .mat-slide-toggle-thumb{
-    background-color: #25dbe2;
+    background-color: #fafafa;
 }
 .mat-slide-toggle.mat-checked .mat-ripple-element{
     background-color: #0eafb5;
 }
 .mat-slide-toggle.mat-checked .mat-slide-toggle-bar{
-    background-color: #0eafb5;
+    background-color: red;
 }
 .cal-week-view .cal-event-actions{
     float: right;
@@ -312,3 +316,4 @@ app-subscriber div{
     z-index: 5002;
     border-radius: 15px;
 }
+
