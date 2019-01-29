@@ -40,17 +40,17 @@
         </ng-container>
         <ng-container matColumnDef="appointmentTypeId">
             <mat-header-cell *matHeaderCellDef>
-                <button mat-icon-button color="accent" (click)="dataSource.createNew()"><i class="fa fa-plus mat-icon"></i></button>
+                <button mat-icon-button color="accent" (click)="dataSource.createNew()"><i class="fas fa-plus mat-icon"></i></button>
             </mat-header-cell>
             <mat-cell *matCellDef="let row">
                 <button *ngIf="!row.editing" mat-icon-button color="primary" focusable="false" (click)="row.startEdit()">
-                    <i class="fa fa-pencil mat-icon"></i>
+                    <i class="fas fa-edit mat-icon"></i>
                 </button>
                 <button *ngIf="row.editing" mat-icon-button color="primary" focusable="false" (click)="row.confirmEditCreate()">
-                    <i class="fa fa-check mat-icon"></i>
+                    <i class="fas fa-check mat-icon"></i>
                 </button>
                 <button mat-icon-button color="primary" focusable="false" (click)="row.cancelOrDelete()">
-                    <i class="fa fa-times mat-icon"></i>
+                    <i class="fas fa-times mat-icon"></i>
                 </button>
             </mat-cell>
         </ng-container>

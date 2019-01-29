@@ -218,7 +218,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
         id: ++this.eventId,
         actions: [
           {
-            label: '<i class="fa fa-fw fa-pencil"></i>',
+            label: '<i class="fas fa-fw fa-edit"></i>',
             onClick: ({ event }: { event: CalendarEvent }): void => {
               this.dialogRef = this.dialog.open(SchedulePopupComponent, {
                 height: '300px',
@@ -231,7 +231,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
             }
           },
           {
-            label: '<i class="fa fa-fw fa-times"></i>',
+            label: '<i class="fas fa-fw fa-times"></i>',
             onClick: ({ event }: { event: CalendarEvent }): void => {
               this.events = this.events.filter(iEvent => iEvent !== event);
               console.log('Event deleted', event);
