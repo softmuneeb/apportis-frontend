@@ -19,6 +19,7 @@ export class OrgListComponent implements OnInit {
     ngOnInit(): void {
         if (this.orgService.orgListLoad) {
             setTimeout(() => {
+                this.notifier.getConfig().behaviour.autoHide = 5000;
                 this.notifier.notify('success', 'Your information has been saved!');
                 this.orgService.orgListLoad = false;
             });

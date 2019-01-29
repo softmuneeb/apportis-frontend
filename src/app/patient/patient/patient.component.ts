@@ -10,7 +10,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { VALID } from '@angular/forms/src/model';
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
-import { NotifierService  } from "angular-notifier";
+import { NotifierService } from "angular-notifier";
 
 @Component({
     selector: 'app-patient',
@@ -49,25 +49,38 @@ export class PatientComponent implements OnInit {
             }
         })
         this.getClinicList();
+        this.showClinics();
     }
 
     getClinicList() {
         this.adminService.getClinicList().subscribe(
             (data: any) => {
                 this.clinicList = data;
-                this.showClinics(this.userService.CurrentUser.roles)
             }
         )
+
     }
 
-    public showClinics(role) {
-        if (role.indexOf(Role.OrgAdmin) == -1) {
-            this.isOrgAdmin = false;
+    public showClinics() {
+        if (this.userService.CurrentUser) {
+            if (this.userService.CurrentUser.roles.indexOf(Role.OrgAdmin) == -1) {
+                this.isOrgAdmin = false;
+            }
+        }
+        else {
+            let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+                if (this.userService.CurrentUser) {
+                    if (this.userService.CurrentUser.roles.indexOf(Role.OrgAdmin) == -1) {
+                        this.isOrgAdmin = false;
+                    }
+                    userLoaded.unsubscribe();
+                }
+            })
         }
     }
 
     public savePatient() {
- 
+
         let f: any = this.userform.value;
         if (this.userInfo == null)
             this.userInfo = new UserInfo();
@@ -84,18 +97,20 @@ export class PatientComponent implements OnInit {
         this.userInfo.address.state = this.userform.value.state;
         this.userInfo.address.zip = this.userform.value.zip;
         this.userInfo.email = f.email;
-        
+
         this.submitted = true;
- 
+
         this.patientService.savePatient(this.userInfo).subscribe(() => {
             this.router.navigate(['app/patient/list']);
+            this.notifier.getConfig().behaviour.autoHide = 5000;
             this.notifier.notify('success', 'Client information has been saved!')
         },
-        
-      ((err: HttpErrorResponse) => {
-          this.notifier.notify('error', 'Please provide a unique email id!');
-        
-      }));
+
+            ((err: HttpErrorResponse) => {
+                this.notifier.getConfig().behaviour.autoHide = false;
+                this.notifier.notify('error', 'Please provide a unique email id!');
+
+            }));
     }
 
     initForm() {
@@ -124,7 +139,7 @@ export class PatientComponent implements OnInit {
             'city': new FormControl(''),
             'state': new FormControl(''),
             'zip': new FormControl(''),
-            'clinics': new FormControl()
+            'clinics': new FormControl('')
         });
     }
     get f() { return this.userform.controls; }

@@ -152,6 +152,7 @@ export class OrganizationComponent implements OnInit {
                 if (this.role == 'System Admin') {
                     this.router.navigate(['/app/organization/list']);
                 } else {
+                    this.notifier.getConfig().behaviour.autoHide = 5000;
                     this.notifier.notify('success', 'Your information has been saved!');
                 }
             },

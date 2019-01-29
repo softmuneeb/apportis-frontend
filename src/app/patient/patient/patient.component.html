@@ -83,12 +83,11 @@
                     </option>
                 </select>
             -->
-                <multi-select-dropdown MultiSelectRequired formControlName="clinics" [textField]="'clinicName'"
-                    [ngClass]="{ 'is-invalid': f.clinics.touched  && f.clinics.errors }" [valueField]="'clinicId'"
+                <multi-select-dropdown  formControlName="clinics" [textField]="'clinicName'"
+                   [valueField]="'clinicId'"
                     [dataSource]="clinicList"></multi-select-dropdown>
 
             </div>
-
         </div>
 
         <div class="row" style="padding:20px;">
@@ -97,7 +96,8 @@
                     <button style="width:100px;float:left;" class="btn btn-apportis-tertiary btn-sm mb-3" routerLink="/app/patient/list">Cancel</button>
                 </div>
                 <div class="col-md-6">
-                    <button style="width:100px;float:right;" class="btn btn-apportis-tertiary btn-sm mb-3" (click)="savePatient(); " [disabled]="userform.invalid">Save</button>
+                    <button style="width:100px;float:right;" class="btn btn-apportis-tertiary btn-sm mb-3" (click)="savePatient(); " 
+                     [disabled]="userform.invalid || (isOrgAdmin && !userform.controls['clinics'].value)">Save</button>
                 </div>
             </div>
         </div>

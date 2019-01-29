@@ -9,7 +9,7 @@ import { Role } from 'src/app/common/role';
 import { MultiSelectDropdownComponent } from 'src/app/common/multi-select-dropdown/multi-select-dropdown.component';
 import { AddressInfo } from 'src/app/user/AddressInfo';
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
-import { NotifierService  } from "angular-notifier";
+import { NotifierService } from "angular-notifier";
 
 @Component({
   selector: 'edit-user',
@@ -32,7 +32,7 @@ export class EditUserComponent implements OnInit {
   showClinicField: boolean = false;
 
 
-  constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute,private notifier: NotifierService) { }
+  constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute, private notifier: NotifierService) { }
 
   ngOnInit() {
 
@@ -111,15 +111,17 @@ export class EditUserComponent implements OnInit {
     addressInfo.latitude = position.coords.latitude;
     addressInfo.longitude = position.coords.longitude;
     this.userInfo.address = addressInfo;
-    
+
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
         this.router.navigate(["/app/user"])
+        this.notifier.getConfig().behaviour.autoHide = 5000;
         this.notifier.notify('success', 'User Information has been saved!')
       },
       ((err: HttpErrorResponse) => {
-          this.notifier.notify('error', 'Please provide a unique email id!');
-        
+        this.notifier.getConfig().behaviour.autoHide = false;
+        this.notifier.notify('error', 'Please provide a unique email id!');
+
       })
 
     )

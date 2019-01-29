@@ -73,6 +73,7 @@ export class OrgAppointmentComponent implements OnInit {
             (data: HttpResponse<any>) => {
                 this.apptService.orgApptLoad = true;
                 setTimeout(() => {
+                    this.notifier.getConfig().behaviour.autoHide = 5000;
                     this.notifier.notify('success', 'Your information has been saved!');
                 });
                 this.router.navigate(['/app/appointmenttype/list']);

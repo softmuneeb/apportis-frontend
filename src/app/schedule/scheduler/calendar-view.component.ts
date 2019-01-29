@@ -88,7 +88,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     this.schedule.endDt = this.endDt;
 
     this.isInValid(this.startDt, this.endDt);
-    if (!this.validDate||!this.validName) {
+    if (!this.validDate || !this.validName) {
       return;
     }
 
@@ -112,26 +112,25 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     });
   }
   public isInValid(startDt, endDt) {
-
+    this.notifier.getConfig().behaviour.autoHide = false;
     this.validDate = true;
     this.validName = true;
     for (let i = 0; i < this.schedules.length; i++) {
       this.scheduleDates.push(this.schedules[i].startDt.split(" - "));
       this.overlappedDates(this.scheduleDates[i], startDt, endDt);
-       this.isInvalidName(this.schedules[i].name);
+      this.isInvalidName(this.schedules[i].name);
     }
-    if(!this.validName)
-    {
-      alert("Please provide a unique name");
+    if (!this.validName) {
+      this.notifier.notify('error', 'Please provide a unique name!');
       return;
     }
     if (!this.validDate) {
-      alert("Date Overlapped");
+      this.notifier.notify('error', 'Date Overlapped.Please select another date range!');
       return;
     }
     if (this.startDt > this.endDt) {
       this.validDate = false;
-      alert("End Date should be greater than Start Date");
+      this.notifier.notify('error', 'End Date should be greater than Start Date!');
     }
 
   }
