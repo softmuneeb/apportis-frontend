@@ -4,11 +4,11 @@ threadsafe: yes
 
 handlers:
 
-- url: /(.+)
+- url: /(.*\.(gif|png|jpg|css|js)(|\.map))$
   static_files: dist/apportis-app/\1
-  upload: dist/apportis-app/(.*)
+  upload: dist/(.*)(|\.map)
 
-- url: /
+- url: /(.*)
   static_files: dist/apportis-app/index.html
   upload: dist/apportis-app/index.html
 
