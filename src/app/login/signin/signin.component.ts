@@ -6,6 +6,7 @@ import { Alert } from 'src/app/login/alert';
 import { UserService } from 'src/app/user/user.service';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { SignInInfo } from './signinInfo';
+import { NotifierService } from "angular-notifier";
 
 @Component({
   selector: 'app-signin',
@@ -21,7 +22,8 @@ export class SigninComponent implements OnInit {
   public alert: Alert;
   submitted = false;
 
-  constructor(private userService: UserService, private fb: FormBuilder, private router: Router) { }
+  constructor(private userService: UserService, private fb: FormBuilder, private router: Router,
+    private notifier: NotifierService) { }
 
   ngOnInit() {
     this.signinForm = this.fb.group({
@@ -43,7 +45,9 @@ export class SigninComponent implements OnInit {
       )
     }
     else {
-      alert('invalid username/password');
+      this.notifier.getConfig().behaviour.autoHide = false;
+      this.notifier.notify('error', 'Invalid username/password');
+     // alert('invalid username/password');
     }
   }
 
@@ -54,7 +58,9 @@ export class SigninComponent implements OnInit {
   }
 
   onSignInFail() {
-    window.alert("Wrong username or passwordt. Please try again!");
+    this.notifier.getConfig().behaviour.autoHide = false;
+    this.notifier.notify('error', 'Wrong username or password. Please try again!');
+   // window.alert("Wrong username or passwordt. Please try again!");
   }
   get f() { return this.signinForm.controls; }
 

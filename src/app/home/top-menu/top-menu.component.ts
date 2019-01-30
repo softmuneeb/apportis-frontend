@@ -6,6 +6,7 @@ import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { Router } from '@angular/router';
 import { OrgService } from 'src/app/clinic-organization/org.service';
 import { environment } from 'src/environments/environment';
+import { NotifierService } from "angular-notifier";
 
 @Component({
   selector: 'app-top-menu',
@@ -29,7 +30,8 @@ export class TopMenuComponent implements OnInit {
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
     , private router: Router
-    , private orgService: OrgService) { }
+    , private orgService: OrgService,
+    private notifier: NotifierService) { }
 
   ngOnInit() {
 
@@ -108,7 +110,9 @@ export class TopMenuComponent implements OnInit {
         window.location.replace('/app');
       },
       (err: any) => {
-        window.alert("Failed to exit Organization!");
+        this.notifier.getConfig().behaviour.autoHide = false;
+        this.notifier.notify('error', 'Failed to exit Organization!');
+       // window.alert("Failed to exit Organization!");
       }
     );
 

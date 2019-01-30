@@ -5,6 +5,7 @@ import { CalendarEvent } from 'angular-calendar';
 import { Subject } from 'rxjs';
 import { ScheduleService } from '../ScheduleService';
 import { areRangesOverlapping } from 'date-fns';
+import { NotifierService } from "angular-notifier";
 
 @Component({
     selector: 'app-special-day',
@@ -32,7 +33,9 @@ export class SpecialDayComponent implements OnInit {
 
     @ViewChild('ctlMsgBox') ctlMsgBox;
 
-    constructor(public dialog: MatDialog, private scheduleService: ScheduleService) { }
+    constructor(public dialog: MatDialog, 
+        private scheduleService: ScheduleService,
+        private notifier: NotifierService) { }
 
     ngOnInit(): void {
         this.events = [];
@@ -97,16 +100,17 @@ export class SpecialDayComponent implements OnInit {
     public isInValid() {
         this.validDate = true;
         this.validName = true;
+        this.notifier.getConfig().behaviour.autoHide = false;
         for (let i = 0; i < this.specialDays.length; i++) {
             this.overlappedDates(this.specialDays[i].specialDt, this.specialDt);
             this.isInvalidName(this.specialDays[i].name);
         }
         if (!this.validName) {
-            alert("Please provide a unique name");
+            this.notifier.notify('error', 'Please provide a unique name');
             return;
         }
         if (!this.validDate) {
-            alert("Please select another date");
+            this.notifier.notify('error', 'Please select another date');
             return;
         }
     }

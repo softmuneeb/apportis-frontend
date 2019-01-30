@@ -62,7 +62,9 @@ export class OrgListComponent implements OnInit {
                 window.location.replace('/app');
             },
             (err: any) => {
-                window.alert("Failed to switch Organization!");
+               // window.alert("Failed to switch Organization!");
+               this.notifier.getConfig().behaviour.autoHide = false;
+               this.notifier.notify('error', 'Failed to switch Organization!');
             }
         );
 

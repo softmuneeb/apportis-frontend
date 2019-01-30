@@ -5,6 +5,7 @@ import { UserService } from 'src/app/user/user.service';
 import { Router } from '@angular/router';
 import { PublisherComponent } from '../publisher/publisher.component';
 import { Role } from 'src/app/common';
+import { NotifierService } from "angular-notifier";
 
 @Component({
     selector: 'app-tokbox',
@@ -20,7 +21,8 @@ export class TokboxComponent implements OnInit {
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
-        , private router: Router) {
+        , private router: Router
+        ,private notifier: NotifierService) {
 
     }
 
@@ -40,7 +42,9 @@ export class TokboxComponent implements OnInit {
                 .then(() => this.tokboxService.connect())
                 .catch((err) => {
                     console.error(err);
-                    alert('Unable to connect. Make sure you have updated the config.ts file with your OpenTok details.');
+                    this.notifier.getConfig().behaviour.autoHide = false;
+                    this.notifier.notify('error', 'Unable to connect. Make sure you have updated the config.ts file with your OpenTok details.');
+                   // alert('Unable to connect. Make sure you have updated the config.ts file with your OpenTok details.');
                 });
         })
     }

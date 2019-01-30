@@ -5,6 +5,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { UserToken } from '../UserToken';
 import { HttpErrorResponse } from '@angular/common/http';
 import { UserInfo } from 'src/app/user/UserInfo';
+import { NotifierService } from "angular-notifier";
 
 @Component({
   selector: 'app-new-password',
@@ -21,7 +22,10 @@ export class NewPasswordComponent implements OnInit {
   userToken: UserToken = new UserToken();
   tokenIsValid: boolean;
 
-  constructor(private userService: UserService, private router: Router, private route: ActivatedRoute) { }
+  constructor(private userService: UserService, 
+    private router: Router, 
+    private route: ActivatedRoute,
+    private notifier: NotifierService) { }
 
   ngOnInit() {
     this.route.queryParams.subscribe(params => {
@@ -42,15 +46,19 @@ export class NewPasswordComponent implements OnInit {
           this.router.navigate(["/redirect"]);  
         },
         (err: HttpErrorResponse) => {
+          this.notifier.getConfig().behaviour.autoHide = false;
           if (err.status === 500) {
-            window.alert('Invitation Expired or Already Used.');
+            this.notifier.notify('error', 'Invitation Expired or Already Used.');
+            //window.alert('Invitation Expired or Already Used.');
           } else {
-            window.alert("oops, something went wrong. Please try again later");
+            this.notifier.notify('error', 'oops, something went wrong. Please try again later');
+            //window.alert("oops, something went wrong. Please try again later");
           }
         }
       );
     } else {
-      window.alert("Your passwords did not match. Pleas try again!")
+      this.notifier.notify('error', 'Your passwords did not match. Please try again!');
+      //window.alert("Your passwords did not match. Pleas try again!")
     }
   }
 }
