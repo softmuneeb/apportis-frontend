@@ -80,7 +80,7 @@ export class UserService {
 
   //delete user 
   deleteUser(id: number) {
-    return this.http.delete(this.userApiUrl + "/?userid=" + id );
+    return this.http.delete(this.userApiUrl + "/?userid=" + id);
   }
 
   scheduleAppoinment(appointmentInfo: AppointmentInfo) {
@@ -123,4 +123,7 @@ export class UserService {
     return this.http.get(this.userApiUrl + "/swittosysadmin");
   }
 
+  public enableEmergency(enable: boolean) {
+    return this.http.post(this.userApiUrl + '/EmergencyEnable?enable=' + enable, null);
+  }
 }

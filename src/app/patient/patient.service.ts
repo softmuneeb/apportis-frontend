@@ -25,4 +25,12 @@ export class PatientService {
     public loadClinicians(clinicId: number) {
         return this.http.get(this.baseUrl + '/clinician/list?clinicId=' + clinicId);
     }
+
+    public helpNow(helpInfo) {
+        return this.http.post(this.baseUrl + '/patient/HelpNow', helpInfo);
+    }
+
+    public handleEmergency(id: string) {
+        return this.http.post(this.baseUrl + '/patient/HandleEmergency?id=' + id, null);
+    }
 }

@@ -6,12 +6,14 @@ import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { Router } from '@angular/router';
 import { OrgService } from 'src/app/clinic-organization/org.service';
 import { environment } from 'src/environments/environment';
-import { NotifierService } from "angular-notifier";
+import { PatientService } from 'src/app/patient/patient.service';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-top-menu',
   templateUrl: './top-menu.component.html',
-  styleUrls: ['./top-menu.component.css']
+  styleUrls: ['./top-menu.component.css'],
+  providers: [PatientService]
 })
 export class TopMenuComponent implements OnInit {
 
@@ -21,6 +23,7 @@ export class TopMenuComponent implements OnInit {
   public isOrgSwitched: boolean = false;
   public isReadyForEmergency: boolean = false;
   public showHelp: boolean = false;
+  private patientId;
 
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
@@ -30,8 +33,9 @@ export class TopMenuComponent implements OnInit {
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
     , private router: Router
-    , private orgService: OrgService,
-    private notifier: NotifierService) { }
+    , private orgService: OrgService
+    , private patientService: PatientService
+    , private notifier: NotifierService) { }
 
   ngOnInit() {
 
@@ -57,19 +61,29 @@ export class TopMenuComponent implements OnInit {
 
   public helpNowConfirm() {
     this.showHelp = false;
-    this.router.navigate(['/app/video/show'])
+    this.patientService.handleEmergency(this.patientId).subscribe(status => {
+      if (status) {
+        this.router.navigate(['/app/video/show']);
+      }
+      else {
+        alert('Already attended by another clincian.');
+      }
+    })
   }
 
   public emergencyChanged() {
     if (this.isReadyForEmergency) {
+      this.userService.enableEmergency(true).subscribe();
       this.apportisService.connection.on('helpNowRequested', (id: any) => {
         if (!this.showHelp) {
+          this.patientId = id;
           this.showHelp = true;
         }
       });
     }
     else {
       this.apportisService.connection.off('helpNowRequested');
+      this.userService.enableEmergency(false).subscribe();
     }
   }
 
@@ -81,8 +95,15 @@ export class TopMenuComponent implements OnInit {
     let info: any = {};
     info.latitude = position.coords.latitude;
     info.longitude = position.coords.longitude;
-    this.apportisService.sendMessage('HelpNow', info);
-    //this.router.navigate(['/app/video/show'])
+    this.patientService.helpNow(info).subscribe();
+
+    this.apportisService.connection.on('ClinicianAvailable', (status) => {
+      if (status) {
+        this.router.navigate(['/app/video/show'])
+      }
+      else
+        alert('No Clinician available this time. Please try after some time');
+    })
   }
 
   checkLogIn() {
@@ -112,7 +133,6 @@ export class TopMenuComponent implements OnInit {
       (err: any) => {
         this.notifier.getConfig().behaviour.autoHide = false;
         this.notifier.notify('error', 'Failed to exit Organization!');
-       // window.alert("Failed to exit Organization!");
       }
     );
 
