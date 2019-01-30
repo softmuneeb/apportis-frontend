@@ -7,7 +7,7 @@
 <mat-dialog-actions align="end">
     <button style="display:inline-block;width:80px;margin-left: 10px;margin-top: 0px;" class="btn btn-apportis-primary btn-block"
         (click)="ok()">OK</button>
-    <button style="display:inline-block;width:80px;margin-left: 10px;margin-top: 0px;" class="btn btn-apportis-primary btn-block"
+    <button *ngIf="!data.isAlert" style="display:inline-block;width:80px;margin-left: 10px;margin-top: 0px;" class="btn btn-apportis-primary btn-block"
         (click)="cancel()">Cancel</button>
 
 </mat-dialog-actions>

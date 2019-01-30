@@ -15,10 +15,23 @@ export class MsgBoxComponent {
             data: {
                 title: title,
                 msg: msg,
-                succsessFn: succsessFn
+                succsessFn: succsessFn,
+                isAlert: false
             }
         });
 
+    }
+
+    public alert(msg, title?, okFn?) {
+        this.dialog.open(MsgBoxPopupComponent, {
+            disableClose: true,
+            data: {
+                title: title,
+                msg: msg,
+                succsessFn: okFn,
+                isAlert: true
+            }
+        });
     }
 }
 
@@ -34,7 +47,8 @@ export class MsgBoxPopupComponent {
 
     public ok() {
         this.dialogRef.close();
-        this.data.succsessFn()
+        if (this.data.succsessFn)
+            this.data.succsessFn()
     }
 
     public cancel() {

@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef, ViewChild } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, ViewChild, OnDestroy } from '@angular/core';
 import { TokboxService } from './tokbox.service';
 import * as OT from '@opentok/client';
 import { UserService } from 'src/app/user/user.service';
@@ -12,7 +12,7 @@ import { NotifierService } from "angular-notifier";
     templateUrl: './tokbox.component.html',
     providers: [TokboxService]
 })
-export class TokboxComponent implements OnInit {
+export class TokboxComponent implements OnInit, OnDestroy {
     public session: OT.Session;
     public streams: Array<OT.Stream> = [];
 
@@ -22,8 +22,7 @@ export class TokboxComponent implements OnInit {
         , private tokboxService: TokboxService
         , private userService: UserService
         , private router: Router
-        ,private notifier: NotifierService) {
-
+        , private notifier: NotifierService) {
     }
 
     ngOnInit() {
@@ -44,10 +43,15 @@ export class TokboxComponent implements OnInit {
                     console.error(err);
                     this.notifier.getConfig().behaviour.autoHide = false;
                     this.notifier.notify('error', 'Unable to connect. Make sure you have updated the config.ts file with your OpenTok details.');
-                   // alert('Unable to connect. Make sure you have updated the config.ts file with your OpenTok details.');
+                    // alert('Unable to connect. Make sure you have updated the config.ts file with your OpenTok details.');
                 });
         })
     }
+
+    ngOnDestroy(): void {
+        this.publisher.publisher.destroy();
+    }
+
     public closeVideo() {
         this.publisher.publisher.destroy();
 
@@ -62,5 +66,6 @@ export class TokboxComponent implements OnInit {
         else
             this.router.navigate(['/app/dashboard']);
     }
+
 }
 

@@ -9,6 +9,7 @@ import { SideNavComponent } from './side-nav/side-nav.component';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { FormsModule } from '@angular/forms';
 import { VideoModule } from '../video/video.module';
+import { ApportisCommonModule } from '../common';
 
 @NgModule({
     declarations: [
@@ -24,6 +25,7 @@ import { VideoModule } from '../video/video.module';
         , MatSlideToggleModule
         , FormsModule
         , VideoModule
+        , ApportisCommonModule
     ],
     exports: [],
     providers: [],

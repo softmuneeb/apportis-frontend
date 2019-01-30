@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common/role';
@@ -8,6 +8,7 @@ import { OrgService } from 'src/app/clinic-organization/org.service';
 import { environment } from 'src/environments/environment';
 import { PatientService } from 'src/app/patient/patient.service';
 import { NotifierService } from 'angular-notifier';
+import { MsgBoxComponent } from 'src/app/common/msg-box';
 
 @Component({
   selector: 'app-top-menu',
@@ -24,11 +25,12 @@ export class TopMenuComponent implements OnInit {
   public isReadyForEmergency: boolean = false;
   public showHelp: boolean = false;
   private patientId;
+  profileImageUrl: any;
+  orgLogoImageUrl: string;
 
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
-  profileImageUrl: any;
-  orgLogoImageUrl: string;
+  @ViewChild('msgbox') msgbox: MsgBoxComponent;
 
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
@@ -66,7 +68,7 @@ export class TopMenuComponent implements OnInit {
         this.router.navigate(['/app/video/show']);
       }
       else {
-        alert('Already attended by another clincian.');
+        this.msgbox.alert('Already attended by another clincian.');
       }
     })
   }
@@ -78,6 +80,10 @@ export class TopMenuComponent implements OnInit {
         if (!this.showHelp) {
           this.patientId = id;
           this.showHelp = true;
+          this.apportisService.connection.on('helpNowCancelled', () => {
+            this.showHelp = false;
+            this.apportisService.connection.off('helpNowCancelled');
+          })
         }
       });
     }
@@ -102,7 +108,7 @@ export class TopMenuComponent implements OnInit {
         this.router.navigate(['/app/video/show'])
       }
       else
-        alert('No Clinician available this time. Please try after some time');
+        this.msgbox.alert('No Clinician available this time. Please try after some time', '');
     })
   }
 
