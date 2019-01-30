@@ -5,6 +5,7 @@ import { Role } from 'src/app/common/role';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { Router } from '@angular/router';
 import { OrgService } from 'src/app/clinic-organization/org.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-top-menu',
@@ -31,6 +32,7 @@ export class TopMenuComponent implements OnInit {
     , private orgService: OrgService) { }
 
   ngOnInit() {
+
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
 
@@ -59,7 +61,9 @@ export class TopMenuComponent implements OnInit {
   public emergencyChanged() {
     if (this.isReadyForEmergency) {
       this.apportisService.connection.on('helpNowRequested', (id: any) => {
-        this.showHelp = true;
+        if (!this.showHelp) {
+          this.showHelp = true;
+        }
       });
     }
     else {
@@ -68,8 +72,15 @@ export class TopMenuComponent implements OnInit {
   }
 
   helpNow() {
-    this.apportisService.sendMessage('HelpNow');
-    this.router.navigate(['/app/video/show'])
+    navigator.geolocation.getCurrentPosition(this.sendHelpNow.bind(this));
+  }
+
+  private sendHelpNow(position) {
+    let info: any = {};
+    info.latitude = position.coords.latitude;
+    info.longitude = position.coords.longitude;
+    this.apportisService.sendMessage('HelpNow', info);
+    //this.router.navigate(['/app/video/show'])
   }
 
   checkLogIn() {

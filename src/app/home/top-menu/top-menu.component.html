@@ -14,8 +14,8 @@
 
   <div id="topMenuContent" class="navbar-collapse collapse mr-1">
     <div class="ml-auto">
-      <!-- <button *ngIf="role == 'Patient'" class="btn btn-apportis-primary btn-block help-now-btn" (click)="helpNow()">Help
-        Now</button> -->
+      <button *ngIf="role == 'Patient'" class="btn btn-apportis-primary btn-block help-now-btn" (click)="helpNow()">Help
+        Now</button>
 
       <mat-slide-toggle (change)="emergencyChanged()" *ngIf="role == 'Clinician'" [(ngModel)]="isReadyForEmergency"
         style="margin-left:20px;" [checked]="false">
