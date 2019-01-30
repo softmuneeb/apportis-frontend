@@ -5,7 +5,7 @@
 </div>
 <div style="margin:20px;">
     <div class="row" style="margin:20px;">
-        <span class="col-md-2">
+        <span class="col-md-4">
             Client name:
         </span>
         <span class="col-md-3" style="padding-left:10px;">
@@ -14,7 +14,7 @@
     </div>
 
     <div class="row" style="margin:20px;">
-        <span class="col-md-2">
+        <span class="col-md-4">
             Appointment time:
         </span>
         <span class="col-md-3" style="padding-left:10px;">
@@ -25,10 +25,10 @@
     </div>
 
     <div class="row" style="margin:20px;">
-        <div class="col-md-2">
-            <button style="width:100px;" class="btn btn-apportis-tertiary btn-sm btn-block" routerLink="/app/appointment">Back</button>
+        <div class="col-md-4">
+            <button style="width:100px;" class="btn btn-apportis-tertiary btn-sm btn-block" (click)="closePopup()">Close</button>
         </div>
-        <div class="col-md-2">
+        <div class="col-md-4">
             <button style="width:100px;" class="btn btn-apportis-tertiary btn-sm btn-block" (click)="confirm()">Confirm</button>
         </div>
     </div>

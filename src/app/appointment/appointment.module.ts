@@ -9,21 +9,24 @@ import { AppointmentComponent } from './appointment/appointment.component';
 import { ApportisCalendarComponent } from "./calendar/apportis.calendar.component";
 import { MatSelectModule } from "@angular/material";
 import { AppointmentService } from "./appointment.service";
-import { AppointmentConfirmationComponent } from "./appointment-confirmation/appointment.confirmation.component";
+
 import { PatientAppointmentListComponent } from './patient-appointment-list/patient-appointment-list.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { VideoModule } from "../video/video.module";
 import { AppointmentCompletionComponent } from "./appointment-completion/appointment.comple.component";
+import { AppointmentConfirmationPopupComponent } from './appointment-confirmation-popup/app-confirmation-popup.component';
 
 @NgModule({
     declarations: [
         AppointmentListComponent,
         AppointmentComponent,
         ApportisCalendarComponent,
-        AppointmentConfirmationComponent,
+
         PatientAppointmentListComponent,
-        AppointmentCompletionComponent
+        AppointmentCompletionComponent,
+        AppointmentConfirmationPopupComponent
     ],
+    entryComponents: [AppointmentConfirmationPopupComponent],
     imports: [
         CommonModule,
         routing,

@@ -4,6 +4,8 @@ import { Appointment } from '../appointment';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CalendarDate } from '../calendar/apportis.calendar.component';
 import * as moment from 'moment';
+import { MatDialog } from '@angular/material';
+import{AppointmentConfirmationPopupComponent} from '../appointment-confirmation-popup/app-confirmation-popup.component';
 
 @Component({
   selector: 'app-appointment',
@@ -23,10 +25,12 @@ export class AppointmentComponent implements OnInit {
   public appointmentId: number;
   public dateSaved: CalendarDate;
   public time: string;
+  private dialogRef;
 
   constructor(private appointmentService: AppointmentService
     , private router: Router
-    , private route: ActivatedRoute) { }
+    , private route: ActivatedRoute
+    ,public dialog: MatDialog) { }
 
   ngOnInit() {
     this.appointmentId = 0;
@@ -139,7 +143,12 @@ export class AppointmentComponent implements OnInit {
       this.appointmentService.AppointmentInfo.slotSizeId = _the.slotSizeId;
       this.appointmentService.AppointmentInfo.appointmentId = this.appointmentId;
 
-      this.router.navigate(['app/appointment/confirm']);
+     //this.router.navigate(['app/appointment/confirm']);
+     this.dialogRef = this.dialog.open(AppointmentConfirmationPopupComponent, {
+      height: '300px',
+      width: '600px',
+      disableClose: true
+    });
     }
   }
 

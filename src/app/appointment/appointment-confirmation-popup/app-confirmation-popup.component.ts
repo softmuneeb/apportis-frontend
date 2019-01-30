@@ -1,21 +1,23 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Inject } from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
 import { AppointmentService } from '../appointment.service';
 import { Router } from '@angular/router';
 
 @Component({
-    selector: 'app-appintment-confirm',
-    templateUrl: './appintment-confirm.component.html'
+    selector: 'app-appt-confirmation-popup',
+    templateUrl: './app-confirmation-popup.component.html'
 })
-export class AppointmentConfirmationComponent implements OnInit {
+export class AppointmentConfirmationPopupComponent implements OnInit {
 
     public patientName: string;
     public appointmentDate: Date;
     public description: string;
 
-    constructor(private appointmentService: AppointmentService
-        , private router: Router) { }
-
-    ngOnInit(): void {
+    constructor(private appointmentService: AppointmentService, private router: Router,
+        @Inject(MAT_DIALOG_DATA) public data: any
+        , public dialogRef: MatDialogRef<AppointmentConfirmationPopupComponent>
+    ) { }
+    ngOnInit() {
         if (!this.appointmentService.AppointmentInfo)
             this.router.navigate(['app/appointment']);
         else {
@@ -24,7 +26,9 @@ export class AppointmentConfirmationComponent implements OnInit {
             this.appointmentDate = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + this.appointmentService.AppointmentInfo.startTime)
         }
     }
-
+    public closePopup() {
+        this.dialogRef.close();
+    }
     public confirm() {
         let appt: any = {};
         appt.description = this.description;
@@ -35,6 +39,7 @@ export class AppointmentConfirmationComponent implements OnInit {
         appt.appointmentId = this.appointmentService.AppointmentInfo.appointmentId;
         let date = this.appointmentService.AppointmentInfo.date;
         appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
+        this.dialogRef.close();
 
         this.appointmentService.createAppointment(appt).subscribe(() => {
             this.router.navigate(['app/appointment/list']);
@@ -42,5 +47,3 @@ export class AppointmentConfirmationComponent implements OnInit {
 
     }
 }
-
-
