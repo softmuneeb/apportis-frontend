@@ -49,6 +49,10 @@ export class PublisherComponent implements AfterViewInit {
     });
   }
 
+  unpublish() {
+    this.session.unpublish(this.publisher);
+  }
+
   moveRightCorner() {
     let element = jQuery(this.publisherDiv.nativeElement);
     element.find('div').css('height', '150px');

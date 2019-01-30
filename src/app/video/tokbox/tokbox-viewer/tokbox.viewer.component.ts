@@ -32,7 +32,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 this.session.on('streamCreated', (event) => {
                     this.streams.push(event.stream);
                     this.publisher.moveRightCorner();
-                    this.changeDetectorRef.detectChanges();
+                   // this.changeDetectorRef.detectChanges();
                 });
                 this.session.on('streamDestroyed', (event) => {
                     this.closeVideo();
@@ -40,21 +40,18 @@ export class TokboxComponent implements OnInit, OnDestroy {
             })
                 .then(() => this.tokboxService.connect())
                 .catch((err) => {
-                    console.error(err);
                     this.notifier.getConfig().behaviour.autoHide = false;
                     this.notifier.notify('error', 'Unable to connect. Make sure you have updated the config.ts file with your OpenTok details.');
-                    // alert('Unable to connect. Make sure you have updated the config.ts file with your OpenTok details.');
                 });
         })
     }
 
     ngOnDestroy(): void {
-        this.publisher.publisher.destroy();
+
     }
 
     public closeVideo() {
-        this.publisher.publisher.destroy();
-
+        this.publisher.unpublish();
         if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
             if (this.userService.appointmentId) {
                 this.router.navigate(['/app/appointment/complete', this.userService.appointmentId]);
