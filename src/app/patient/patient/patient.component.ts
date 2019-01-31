@@ -100,17 +100,19 @@ export class PatientComponent implements OnInit {
 
         this.submitted = true;
 
-        this.patientService.savePatient(this.userInfo).subscribe(() => {
-            this.router.navigate(['app/patient/list']);
-            this.notifier.getConfig().behaviour.autoHide = 5000;
-            this.notifier.notify('success', 'Client information has been saved!')
-        },
+        this.patientService.savePatient(this.userInfo).subscribe((data:any) => {
 
-            ((err: HttpErrorResponse) => {
-                this.notifier.getConfig().behaviour.autoHide = false;
-                this.notifier.notify('error', 'Please provide a unique email id!');
-
-            }));
+            console.log(data);
+            if (data == "success") {
+                this.notifier.getConfig().behaviour.autoHide = 5000;
+                this.notifier.notify('success', 'Client information has been saved!')
+              this.router.navigate(['app/patient/list']);
+            }
+            if (data == "exists") {
+              this.notifier.getConfig().behaviour.autoHide = false;
+              this.notifier.notify('error', 'Please provide a unique email id!');
+            }
+        })
     }
 
     initForm() {
