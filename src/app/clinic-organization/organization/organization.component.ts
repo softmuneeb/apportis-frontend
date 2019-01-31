@@ -120,10 +120,10 @@ export class OrganizationComponent implements OnInit {
             this.orgService.getCurrentOrganizationDetails().subscribe(
                 (data: any) => {
                     this.orgId = data.clinicalOrgId;
-                    this.showAppointmentTypes = false;
+                    this.showAppointmentTypes = true;
                     this.clinicOrgName = data.clinicalOrgName;
-                    if (data["orgLogoUrl"] != "")
-                        this.profileImageUrl = data["orgLogoUrl"];
+                    // if (data["orgLogoUrl"] != "")
+                    //     this.profileImageUrl = this.imageUrl;
                 }
             )
         }
