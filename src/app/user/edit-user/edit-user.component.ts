@@ -30,7 +30,8 @@ export class EditUserComponent implements OnInit {
 
 
   showClinicField: boolean = false;
-  emailPattern = "^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$"; 
+  emailPattern = "^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$";
+  title: string="New User";
 
 
   constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute, private notifier: NotifierService) { }
@@ -45,6 +46,10 @@ export class EditUserComponent implements OnInit {
 
 
   getUser(id: number) {
+    if (id > 0)
+      this.title = "Edit User";
+    else
+      this.title = "New User";
     this.userService.getAnyUserInfo(id).subscribe(
       (data: any) => {
         this.userInfo.firstName = data['user']['firstName'];
@@ -115,9 +120,9 @@ export class EditUserComponent implements OnInit {
 
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
-        this.router.navigate(["/app/user"])
         this.notifier.getConfig().behaviour.autoHide = 5000;
         this.notifier.notify('success', 'User Information has been saved!')
+        this.router.navigate(["/app/user"])
       },
       ((err: HttpErrorResponse) => {
         this.notifier.getConfig().behaviour.autoHide = false;

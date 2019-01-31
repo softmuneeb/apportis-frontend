@@ -31,6 +31,7 @@ export class UserListComponent implements OnInit {
   constructor(private userService: UserService, private adminService: AdminService, private router: Router, private notifier: NotifierService) { }
 
   ngOnInit() {
+    this.getUserList();
     this.getApplicationRole();
   }
 
