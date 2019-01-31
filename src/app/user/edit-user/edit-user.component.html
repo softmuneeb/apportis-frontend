@@ -22,7 +22,7 @@
     <div class="row" style="margin:15px;">
       <div class="col-md-6">
         <label class="control-label" for="email">Email</label>
-        <input name="email" type="email" required #email="ngModel" class="form-control" id="email" [(ngModel)]="userInfo.email"
+        <input name="email" type="email" required #email="ngModel" class="form-control" id="email" [(ngModel)]="userInfo.email" [pattern]="emailPattern"
           [class.is-invalid]="email.invalid && email.touched">
       </div>
       <div class="col-md-6">
