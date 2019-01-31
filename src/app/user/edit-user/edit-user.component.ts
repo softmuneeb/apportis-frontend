@@ -31,7 +31,7 @@ export class EditUserComponent implements OnInit {
 
   showClinicField: boolean = false;
   emailPattern = "^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$";
-  title: string="New User";
+  title: string = "New User";
 
 
   constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute, private notifier: NotifierService) { }
@@ -120,16 +120,17 @@ export class EditUserComponent implements OnInit {
 
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
-        this.notifier.getConfig().behaviour.autoHide = 5000;
-        this.notifier.notify('success', 'User Information has been saved!')
-        this.router.navigate(["/app/user"])
-      },
-      ((err: HttpErrorResponse) => {
-        this.notifier.getConfig().behaviour.autoHide = false;
-        this.notifier.notify('error', 'Please provide a unique email id!');
-
-      })
-
+        console.log(data);
+        if (data == "success") {
+          this.notifier.getConfig().behaviour.autoHide = 5000;
+          this.notifier.notify('success', 'User Information has been saved!')
+          this.router.navigate(["/app/user"])
+        }
+        if (data == "exists") {
+          this.notifier.getConfig().behaviour.autoHide = false;
+          this.notifier.notify('error', 'Please provide a unique email id!');
+        }
+      }
     )
   }
 }
