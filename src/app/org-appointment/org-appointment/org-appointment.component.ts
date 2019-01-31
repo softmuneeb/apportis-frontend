@@ -80,6 +80,9 @@ export class OrgAppointmentComponent implements OnInit {
             }
         );
     }
+    onChange(){
+        this.apptTypeName = this.apptTypeName.trim();
+    }
     onCancel() {
         this.router.navigate(['/app/appointmenttype/list']);
     }

@@ -141,7 +141,9 @@ export class OrganizationComponent implements OnInit {
             }
         )
     }
-
+    onChange(){
+        this.clinicOrgName = this.clinicOrgName.trim();
+    }
     onOrgSave() {
         this.isPageLoad = false;
         if (this.clinicOrgName) {
