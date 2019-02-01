@@ -26,7 +26,7 @@
             <mat-cell *matCellDef="let row">
                 <mat-form-field floatLabel="{{ row.editing ? 'float' : 'never'}}">
                     <input matInput [formControl]="row.validator.controls['SlotSize']" [readonly]="!row.editing"
-                        [(ngModel)]="row.currentData.slotSize" type="number" placeholder="Slot Size">
+                        [(ngModel)]="row.currentData.slotSize" type="number" min="0" placeholder="Slot Size">
                 </mat-form-field>
             </mat-cell>
         </ng-container>

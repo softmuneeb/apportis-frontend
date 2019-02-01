@@ -79,6 +79,10 @@ export class SchedulePopupComponent implements OnInit {
         let start: Date = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + this.startTime);
         let end: Date = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + this.endTime);
 
+        if(isNaN(end.getTime()))
+        {
+           return false; 
+        }
         if (start.getTime() > end.getTime()) {
             this.showMessage = true;
             return false;

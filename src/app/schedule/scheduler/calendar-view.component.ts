@@ -35,6 +35,11 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public validName: boolean = true;
   public scheduleDates: any = [];
 
+  public oldName;
+  public oldStartDate;
+  public oldEndDate;
+  public oldScheduleId: number = 0;;
+
   @ViewChild('ctlMsgBox') ctlMsgBox;
 
   constructor(public dialog: MatDialog
@@ -87,7 +92,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     this.schedule.startDt = this.startDt;
     this.schedule.endDt = this.endDt;
 
-    this.isInValid(this.startDt, this.endDt);
+    this.isInValid();
     if (!this.validDate || !this.validName) {
       return;
     }
@@ -111,13 +116,15 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.loadSchedules();
     });
   }
-  public isInValid(startDt, endDt) {
+  public isInValid() {
     this.notifier.getConfig().behaviour.autoHide = false;
     this.validDate = true;
     this.validName = true;
     for (let i = 0; i < this.schedules.length; i++) {
+      console.log(this.schedules[i]);
       this.scheduleDates.push(this.schedules[i].startDt.split(" - "));
-      this.overlappedDates(this.scheduleDates[i], startDt, endDt);
+      
+      this.overlappedDates(this.scheduleDates[i], this.startDt, this.endDt);
       this.isInvalidName(this.schedules[i].name);
     }
     if (!this.validName) {
@@ -137,7 +144,6 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   overlappedDates(scheduleDates: any[], start: Date, end: Date) {
     let schStart = new Date(scheduleDates[0]);
     let schEnd = new Date(scheduleDates[1]);
-
     if ((start >= schStart && start <= schEnd) || (end >= schStart && end <= schEnd))
       this.validDate = false;
     if ((start <= schStart) && (end >= schStart))
@@ -145,8 +151,9 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   }
   isInvalidName(schName: string) {
-    if (this.name == schName)
-      this.validName = false;
+    if (this.oldName != this.name)
+      if (this.name == schName)
+        this.validName = false;
   }
   public editSchedule(schedule) {
     this.scheduleId = schedule.scheduleId;
@@ -154,6 +161,11 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.startDt = new Date(info.startDt);
       this.endDt = new Date(info.endDt);
       this.name = info.name;
+
+      this.oldName = info.name;
+      this.oldStartDate = new Date(info.startDt);
+      this.oldEndDate = new Date(info.endDt);
+      this.oldScheduleId = schedule.scheduleId;
       this.events = [];
       for (let i = 0; i < info.scheduleHours.length; i++) {
         this.addEvent(info.scheduleHours[i].dayofWeek, info.scheduleHours[i].startTime,
