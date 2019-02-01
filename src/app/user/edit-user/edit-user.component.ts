@@ -37,7 +37,6 @@ export class EditUserComponent implements OnInit {
   constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute, private notifier: NotifierService) { }
 
   ngOnInit() {
-
     if (this.route.snapshot.queryParams[""] != null) {
       this.getUser(this.route.snapshot.queryParams[""]);
     }

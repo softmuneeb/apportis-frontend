@@ -1,4 +1,4 @@
-<div class="row page-header">
+<!-- <div class="row page-header">
     <div class="col-md-9">
         <span>Appointment Types</span>
     </div>
@@ -16,7 +16,7 @@
         </ng-container>
 
         <ng-container matColumnDef="AppointmentTypeId">
-            <th mat-header-cell *matHeaderCellDef> </th>
+            <th mat-header-cell *matHeaderCellDef> Action </th>
             <td mat-cell *matCellDef="let element" (click)="editOrgAppointment(element)">
                 <a title="Edit" class="grid-link">
                     <span class="grid-icon"><i class="fas fa-edit" aria-hidden="true"></i></span>
@@ -24,8 +24,68 @@
             </td>
         </ng-container>
 
-        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        <ng-container matColumnDef="expandedDetail">
+            <mat-cell *matCellDef="let detail">
+                Hello
+            </mat-cell>
+        </ng-container>
 
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" matRipple class="element-row" [class.expanded]="expandedElement == row"
+            (click)="expandedElement = row"></tr>
+        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']; when: isExpansionDetailRow" [@detailExpand]="row.element == expandedElement ? 'expanded' : 'collapsed'"
+            style="overflow: hidden"> </tr>
     </table>
+</div> -->
+
+<div class="container mat-elevation-z8" style="margin:15px; width: none; color: rgba(0,0,0,.54);">
+    <div class="row tb-row">
+        <div class="tb-row-content col-6" style="font-weight: bold;">
+            Appointment Type
+        </div>
+        <div class="tb-row-content col-6" style="font-weight: bold;">
+            Action
+        </div>
+    </div>
+
+    <div class="accordion" id="accordionExample" style="color: rgba(0,0,0,.87);">
+        <div *ngFor="let type of orgAppointmentDetailList; let index=index; let odd=odd; let even=even;">
+            <div class="row tb-row" [ngClass]="{odd: odd, even: even}">
+                <div class="tb-row-content col-6" data-toggle="collapse" [attr.data-target]="'#' + type.appointmentTypeName + type.appointmentTypeId"
+                    aria-expanded="true" aria-controls="collapseOne">
+                    {{type.appointmentTypeName}}
+                </div>
+
+                <div class="tb-row-content col-6" data-toggle="collapse" [attr.data-target]="'#' + type.appointmentTypeName + type.appointmentTypeId">
+                    <a title="Edit" class="grid-link">
+                        <span class="grid-icon">
+                            <i (click)="editOrgAppointment(type)" class="fas fa-edit" aria-hidden="true"></i>
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+            <div style="margin-top: 5px; margin-bottom: 5px; margin-left: 50px; margin-right: 50px; border: 1px solid rgba(0,0,0,.12);" id={{type.appointmentTypeName}}{{type.appointmentTypeId}} class="collapse hide" aria-labelledby="headingOne" data-parent="#accordionExample">
+                <div class="row detail-row" style="margin-left: 0px; margin-right: 0px;">
+                    <div class="detail-row-content col-6 offset-1">
+                        Slot Size
+                    </div>
+                    <div class="detail-row-content col-5">
+                        Billing Code
+                    </div>
+                </div>
+
+                <div *ngFor="let slot of type.slotSizes; let index=index; let odd=odd; let even=even;">
+                    <div class="row detail-row" [ngClass]="{odd: odd, even: even}" style="margin-left: 0px; margin-right: 0px">
+                        <div class="detail-row-content col-6 offset-1">
+                            {{slot.slotSize}}
+                        </div>
+                        <div class="detail-row-content col-5">
+                            {{slot.billingCode}}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

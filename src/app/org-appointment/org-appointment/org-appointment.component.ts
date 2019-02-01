@@ -50,6 +50,7 @@ export class OrgAppointmentComponent implements OnInit {
                         this.dataSource.datasourceSubject.subscribe(appSlotSize => {
                             this.appSlotSizes = appSlotSize;
                         });
+                        console.log(data);
                     }
                 );
             }
