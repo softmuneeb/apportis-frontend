@@ -67,20 +67,25 @@ export class OrgAppointmentComponent implements OnInit {
         this.apptInfo.AppointmentTypeId = this.apptId;
         this.apptInfo.AppointmentTypeName = this.apptTypeName;
         this.apptInfo.SlotSizes = this.appSlotSizes;
-
-        this.isPageLoad = false;
-        this.apptService.saveOrgAppointment(this.apptInfo).subscribe(
-            (data: HttpResponse<any>) => {
-                this.apptService.orgApptLoad = true;
-                setTimeout(() => {
-                    this.notifier.getConfig().behaviour.autoHide = 5000;
-                    this.notifier.notify('success', 'Your information has been saved!');
-                });
-                this.router.navigate(['/app/appointmenttype/list']);
-            }
-        );
+        if (this.appSlotSizes.length == 0) {
+            this.notifier.getConfig().behaviour.autoHide = false;
+            this.notifier.notify('error', 'Please Add Appointment Slots!');
+        }
+        else {
+            this.isPageLoad = false;
+            this.apptService.saveOrgAppointment(this.apptInfo).subscribe(
+                (data: HttpResponse<any>) => {
+                    this.apptService.orgApptLoad = true;
+                    setTimeout(() => {
+                        this.notifier.getConfig().behaviour.autoHide = 5000;
+                        this.notifier.notify('success', 'Your information has been saved!');
+                    });
+                    this.router.navigate(['/app/appointmenttype/list']);
+                }
+            );
+        }
     }
-    onChange(){
+    onChange() {
         this.apptTypeName = this.apptTypeName.trim();
     }
     onCancel() {
