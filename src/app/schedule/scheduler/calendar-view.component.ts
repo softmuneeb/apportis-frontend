@@ -36,8 +36,6 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public scheduleDates: any = [];
 
   public oldName;
-  // public oldStartDate;
-  // public oldEndDate;
   public oldScheduleId: number = 0;;
 
   @ViewChild('ctlMsgBox') ctlMsgBox;
@@ -94,59 +92,55 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     this.schedule.endDt = this.endDt;
 
     this.isInValid();
-    if (!this.validDate || !this.validName) {
-      return;
-    }
 
-
-    this.schedule.name = this.name;
-    this.schedule.scheduleId = this.scheduleId;
-    let schedules = [];
-    let schedule;
-    for (let i = 0; i < this.events.length; i++) {
-      schedule = {};
-      schedule.scheduleId = this.scheduleId;
-      schedule.dayofWeek = this.events[i].start.getDay();
-      schedule.startTime = this.events[i].start.getHours() + ':' + this.events[i].start.getMinutes();
-      schedule.endTime = this.events[i].end.getHours() + ':' + this.events[i].end.getMinutes();
-      schedules.push(schedule);
+    if (this.validDate && this.validName) {
+      this.schedule.name = this.name;
+      this.schedule.scheduleId = this.scheduleId;
+      let schedules = [];
+      let schedule;
+      for (let i = 0; i < this.events.length; i++) {
+        schedule = {};
+        schedule.scheduleId = this.scheduleId;
+        schedule.dayofWeek = this.events[i].start.getDay();
+        schedule.startTime = this.events[i].start.getHours() + ':' + this.events[i].start.getMinutes();
+        schedule.endTime = this.events[i].end.getHours() + ':' + this.events[i].end.getMinutes();
+        schedules.push(schedule);
+      }
+      this.schedule.scheduleHours = schedules;
+      console.log(this.schedule);
+      this.scheduleService.saveSchedule(this.schedule).subscribe(() => {
+        this.clearSchedule();
+        this.loadSchedules();
+      });
     }
-    this.schedule.scheduleHours = schedules;
-    console.log(this.schedule);
-    this.scheduleService.saveSchedule(this.schedule).subscribe(() => {
-      this.clearSchedule();
-      this.loadSchedules();
-    });
   }
   public isInValid() {
     this.notifier.getConfig().behaviour.autoHide = false;
     this.validDate = true;
     this.validName = true;
     for (let i = 0; i < this.schedules.length; i++) {
-
       this.scheduleDates.push(this.schedules[i].startDt.split(" - "));
+
       if (this.oldScheduleId != this.schedules[i].scheduleId)
         this.overlappedDates(this.scheduleDates[i], this.startDt, this.endDt);
+
       this.isInvalidName(this.schedules[i].name);
     }
     if (!this.validName) {
       this.notifier.notify('error', 'Please provide a unique name!');
-      return;
     }
-    if (!this.validDate) {
-      this.notifier.notify('error', 'Date Overlapped. Please select another date range!');
-      return;
-    }
-    if (this.startDt > this.endDt) {
+    else if (this.startDt > this.endDt) {
       this.validDate = false;
       this.notifier.notify('error', 'End Date should be greater than Start Date!');
     }
-
+    else if (!this.validDate) {
+      this.notifier.notify('error', 'Date Overlapped. Please select another date range!');
+    }
   }
   overlappedDates(scheduleDates: any[], start: Date, end: Date) {
     let schStart = new Date(scheduleDates[0]);
     let schEnd = new Date(scheduleDates[1]);
-debugger;
+    debugger;
     if ((start.getTime() >= schStart.getTime() && start.getTime() <= schEnd.getTime()) || (end.getTime() >= schStart.getTime() && end.getTime() <= schEnd.getTime()))
       this.validDate = false;
     if ((start.getTime() <= schStart.getTime()) && (end.getTime() >= schStart.getTime()))
@@ -158,6 +152,7 @@ debugger;
       if (this.name == schName)
         this.validName = false;
   }
+
   public editSchedule(schedule) {
     this.scheduleId = schedule.scheduleId;
     this.scheduleService.getSchedule(schedule.scheduleId).subscribe((info: any) => {
@@ -166,8 +161,6 @@ debugger;
       this.name = info.name;
 
       this.oldName = info.name;
-      // this.oldStartDate = new Date(info.startDt);
-      // this.oldEndDate = new Date(info.endDt);
       this.oldScheduleId = schedule.scheduleId;
       this.events = [];
       for (let i = 0; i < info.scheduleHours.length; i++) {
