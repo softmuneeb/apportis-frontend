@@ -57,7 +57,6 @@ export class SpecialDayComponent implements OnInit {
     private loadSpecialDays() {
         this.scheduleService.getSpecialDays().subscribe((data: any) => {
             this.specialDays = data;
-            console.log(this.specialDays);
         });
     }
 
