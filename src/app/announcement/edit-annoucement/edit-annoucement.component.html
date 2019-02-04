@@ -1,6 +1,6 @@
 <div class="row page-header">
   <div class="col-md-9">
-    <span>New Annoucement</span>
+    <span>{{header}}</span>
   </div>
 </div>
 
@@ -69,7 +69,8 @@
           <p><b>Toolbar</b></p>
         </ng-template>
       </ejs-richtexteditor> -->
-    <ejs-richtexteditor [toolbarSettings]='tools' [(ngModel)]="announcementInfo.announcementText" name="announcementText"></ejs-richtexteditor>
+    <ejs-richtexteditor [toolbarSettings]='tools' [(ngModel)]="announcementInfo.announcementText" name="announcementText"
+    required></ejs-richtexteditor>
   </div>
 </form>
 

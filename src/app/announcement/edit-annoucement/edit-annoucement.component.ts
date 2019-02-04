@@ -32,7 +32,7 @@ export class EditAnnoucementComponent implements OnInit {
   //   let rteObj: RichTextEditorComponent = this.rteObj;
   //   setTimeout(() => { this.textArea = rteObj.contentModule.getEditPanel() as HTMLElement; }, 600);
   // }
-
+  header: any;
   clinicList: ClinicInfo[] = [];
 
   announcementInfo: AnnouncementInfo = new AnnouncementInfo();
@@ -40,6 +40,7 @@ export class EditAnnoucementComponent implements OnInit {
   constructor(private announcementService: AnnouncementService, private adminService: AdminService, private router: Router, private route: ActivatedRoute, private notifier: NotifierService) { }
 
   ngOnInit() {
+    this.header = this.route.snapshot.queryParams[''] == null ? "New Announcement" : "Edit Announcement";
     if (this.route.snapshot.queryParams[''] != null) {
       this.getAnnouncement(this.route.snapshot.queryParams['']);
     }
@@ -47,15 +48,23 @@ export class EditAnnoucementComponent implements OnInit {
   }
 
   saveAnnoucement() {
+    if (this.announcementInfo.startDate > this.announcementInfo.endDate) {
+      this.notifier.getConfig().behaviour.autoHide = false;
+      this.notifier.notify('error', 'End Date shoumld be greater than start date');
+    }
+    else {
       this.announcementService.createAnnouncement(this.announcementInfo).subscribe(
-      (data: any) => {
-        this.router.navigate(["/app/announcement"]);
-        this.notifier.notify('success', 'Announcement has been created')
-      }
-    )
+        (data: any) => {
+          this.router.navigate(["/app/announcement"]);
+          this.notifier.getConfig().behaviour.autoHide = 5000;
+          this.notifier.notify('success', 'Announcement has been created')
+        }
+      )
+    }
   }
 
   getAnnouncement(id: number) {
+
     this.announcementService.getAnnouncement(id).subscribe(
       (data: any) => {
         this.announcementInfo.announcementId = data.announcementId;
