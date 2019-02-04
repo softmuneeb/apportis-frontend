@@ -80,6 +80,7 @@ export class EditAnnoucementComponent implements OnInit {
   getClinicList() {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
+        debugger;
         this.clinicList = data;
       }
     )
