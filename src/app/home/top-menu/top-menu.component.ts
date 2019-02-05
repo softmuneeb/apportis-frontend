@@ -27,6 +27,7 @@ export class TopMenuComponent implements OnInit {
   private patientId;
   profileImageUrl: any;
   orgLogoImageUrl: string;
+  public isHelpNowRequested: boolean = false;
 
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
@@ -94,6 +95,7 @@ export class TopMenuComponent implements OnInit {
   }
 
   helpNow() {
+    this.isHelpNowRequested = true;
     navigator.geolocation.getCurrentPosition(this.sendHelpNow.bind(this));
   }
 
@@ -101,14 +103,17 @@ export class TopMenuComponent implements OnInit {
     let info: any = {};
     info.latitude = position.coords.latitude;
     info.longitude = position.coords.longitude;
+    //info.PatientId = 10;
     this.patientService.helpNow(info).subscribe();
 
     this.apportisService.connection.on('ClinicianAvailable', (status) => {
+      this.apportisService.connection.off('ClinicianAvailable');
+      this.isHelpNowRequested = false;
       if (status) {
         this.router.navigate(['/app/video/show'])
       }
       else
-        this.msgbox.alert('No Clinician available this time. Please try after some time', '');
+        this.msgbox.alert('No Clinician available this time. Please try after some time.', '');
     })
   }
 

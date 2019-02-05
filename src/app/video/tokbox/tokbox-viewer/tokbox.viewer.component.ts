@@ -32,7 +32,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 this.session.on('streamCreated', (event) => {
                     this.streams.push(event.stream);
                     this.publisher.moveRightCorner();
-                   // this.changeDetectorRef.detectChanges();
+                    // this.changeDetectorRef.detectChanges();
                 });
                 this.session.on('streamDestroyed', (event) => {
                     this.closeVideo();
@@ -52,16 +52,20 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
     public closeVideo() {
         this.publisher.unpublish();
-        if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
-            if (this.userService.appointmentId) {
-                this.router.navigate(['/app/appointment/complete', this.userService.appointmentId]);
+        if (this.userService.CurrentUser) {
+            if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
+                if (this.userService.appointmentId) {
+                    this.router.navigate(['/app/appointment/complete', this.userService.appointmentId]);
+                }
+                else {
+                    this.router.navigate(['/app/dashboard']);
+                }
             }
-            else {
+            else
                 this.router.navigate(['/app/dashboard']);
-            }
         }
         else
-            this.router.navigate(['/app/dashboard']);
+            this.router.navigate(['/signin']);
     }
 
 }

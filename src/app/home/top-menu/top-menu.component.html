@@ -2,9 +2,10 @@
   <button type="button" class="btn btn-apportis-outline-primary mr-3" (click)="onToggleSidebar()">
     <i class="fas fa-bars"></i>
   </button>
-  <a class="navbar-brand" style="padding-top:0px;" [routerLink]="['/index']">
+  <a class="navbar-brand" style="padding-top:0px;">
     <img *ngIf="role == 'Patient' || role == 'System Admin'" src="../../assets/Apportis-logo.png" alt="logo-dark" style="max-width:180px;max-height:50px">
-    <img *ngIf="role == 'Clinician' || role == 'Organization Admin' || role == 'Clinic Admin'" src={{orgLogoImageUrl}} alt="logo-dark" style="max-width:180px;max-height:50px">
+    <img *ngIf="role == 'Clinician' || role == 'Organization Admin' || role == 'Clinic Admin'" src={{orgLogoImageUrl}}
+      alt="logo-dark" style="width:180px;height:50px">
   </a>
 
   <button class="navbar-toggler btn" type="button" data-toggle="collapse" data-target="#topMenuContent" aria-controls="topMenuContent"
@@ -14,8 +15,12 @@
 
   <div id="topMenuContent" class="navbar-collapse collapse mr-1">
     <div class="ml-auto">
-      <button *ngIf="role == 'Patient'" class="btn btn-apportis-primary btn-block help-now-btn" (click)="helpNow()">Help
-        Now</button>
+      <button [disabled]="isHelpNowRequested" *ngIf="role == 'Patient'" class="btn btn-apportis-primary btn-block help-now-btn"
+        (click)="helpNow()">
+        <span>Help Now</span>
+        <span *ngIf="isHelpNowRequested" style="padding-left:2px;">
+          <i class="fas fa-spinner fa-spin"></i>
+        </span> </button>
 
       <mat-slide-toggle (change)="emergencyChanged()" *ngIf="role == 'Clinician'" [(ngModel)]="isReadyForEmergency"
         style="margin-left:20px;" [checked]="false">

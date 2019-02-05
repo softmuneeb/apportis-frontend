@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -7,29 +7,76 @@ import { UserService } from 'src/app/user/user.service';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { SignInInfo } from './signinInfo';
 import { NotifierService } from "angular-notifier";
+import { ApportisHubService } from 'src/app/apportis.hub.service';
+import { PatientService } from 'src/app/patient/patient.service';
+import { MsgBoxComponent } from 'src/app/common/msg-box';
 
 @Component({
   selector: 'app-signin',
   templateUrl: './signin.component.html',
-  styleUrls: ['./signin.component.css']
+  styleUrls: ['./signin.component.css'],
+  providers: [PatientService]
 })
 export class SigninComponent implements OnInit {
 
+  public isHelpNowRequested: boolean = false;
 
   signinForm: FormGroup;
   signinInfo: SignInInfo = new SignInInfo();
+  @ViewChild('msgbox') msgbox: MsgBoxComponent;
 
   public alert: Alert;
   submitted = false;
+  public isHelpNowReponse: boolean = false;
 
-  constructor(private userService: UserService, private fb: FormBuilder, private router: Router,
-    private notifier: NotifierService) { }
+  constructor(private userService: UserService
+    , private fb: FormBuilder
+    , private router: Router
+    , private notifier: NotifierService
+    , private apportisHubService: ApportisHubService
+    , private patientService: PatientService) { }
 
   ngOnInit() {
     this.signinForm = this.fb.group({
       'email': new FormControl(this.signinInfo.email, [Validators.required, Validators.email]),
       'password': new FormControl(this.signinInfo.password, [Validators.required])
     })
+  }
+
+  public helpNow() {
+    this.isHelpNowRequested = true;
+    this.apportisHubService.iniitializeHub();
+    navigator.geolocation.getCurrentPosition(this.sendHelpNow.bind(this));
+  }
+
+  public sendHelpNow(position) {
+    this.apportisHubService.connected.subscribe(() => {
+      if (this.apportisHubService.connection) {
+        this.apportisHubService.sendMessage('GetConnectionId');
+        this.apportisHubService.connection.on('ConnectionId', (id) => {
+          this.apportisHubService.connection.off('ConnectionId');
+          if (!this.isHelpNowReponse) {
+            this.isHelpNowReponse = true;
+            let info: any = {};
+            info.latitude = position.coords.latitude;
+            info.longitude = position.coords.longitude;
+            info.uniqueId = id;
+            this.patientService.helpNow(info).subscribe();
+            this.apportisHubService.connection.on('ClinicianAvailable', (status) => {
+              if (status) {
+                this.router.navigate(['/app/video/show'])
+              }
+              else {
+                this.msgbox.alert('No Clinician available this time. Please try after some time.', '');
+              }
+              this.isHelpNowRequested = false;
+              this.isHelpNowReponse = false;
+              this.apportisHubService.connection.off('ClinicianAvailable')
+            });
+          }
+        })
+      }
+    });
   }
 
   onSubmit() {
@@ -47,7 +94,7 @@ export class SigninComponent implements OnInit {
     else {
       this.notifier.getConfig().behaviour.autoHide = false;
       this.notifier.notify('error', 'Invalid username/password');
-     // alert('invalid username/password');
+      // alert('invalid username/password');
     }
   }
 
@@ -60,7 +107,7 @@ export class SigninComponent implements OnInit {
   onSignInFail() {
     this.notifier.getConfig().behaviour.autoHide = false;
     this.notifier.notify('error', 'Wrong username or password. Please try again!');
-   // window.alert("Wrong username or passwordt. Please try again!");
+    // window.alert("Wrong username or passwordt. Please try again!");
   }
   get f() { return this.signinForm.controls; }
 
