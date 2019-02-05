@@ -47,6 +47,7 @@
 
 .tbl-schedule tr:hover {
     background-color: #ddd;
+    cursor: pointer;
 }
   
 .tbl-schedule th {
