@@ -20,7 +20,7 @@ export class AnnouncementDisplayComponent implements OnInit, AfterViewInit {
   constructor () { }
 
   ngOnInit() {
-    this.announcementBodyId = this.announcementTitle.replace(/\s/g, "") + this.announcementId;
+    this.announcementBodyId = 'A' + this.announcementId;
   }
 
   ngAfterViewInit() {

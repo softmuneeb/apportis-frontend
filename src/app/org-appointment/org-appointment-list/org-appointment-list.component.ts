@@ -22,6 +22,7 @@ export class OrgAppointmentListComponent implements OnInit {
     displayedColumns: string[] = ['AppointmentTypeName', 'AppointmentTypeId'];
     orgAppointmentList: any[] = [];
     orgAppointmentDetailList: any[] = [];
+    appointmentTypeId: string;
 
     isExpansionDetailRow = (i: number, row: Object) => row.hasOwnProperty('detailRow');
     expandedElement: any;
@@ -60,5 +61,9 @@ export class OrgAppointmentListComponent implements OnInit {
     }
     saveOrgAppointment() {
         this.router.navigate(['/app/appointmenttype']);
+    }
+
+    generateElementId(apptId: string) {
+        return 'A' + apptId;
     }
 }

@@ -1,4 +1,4 @@
-<!-- <div class="row page-header">
+<div class="row page-header">
     <div class="col-md-9">
         <span>Appointment Types</span>
     </div>
@@ -8,7 +8,7 @@
     </div>
 </div>
 
-<div style="margin:15px;">
+<!-- <div style="margin:15px;">
     <table style="width:100%" mat-table [dataSource]="orgAppointmentList" class="mat-elevation-z8">
         <ng-container matColumnDef="AppointmentTypeName">
             <th mat-header-cell *matHeaderCellDef> Appointment Type </th>
@@ -51,7 +51,7 @@
     <div class="accordion" id="accordionExample" style="color: rgba(0,0,0,.87);">
         <div *ngFor="let type of orgAppointmentDetailList; let index=index; let odd=odd; let even=even;">
             <div class="row tb-row" [ngClass]="{odd: odd, even: even}">
-                <div class="tb-row-content col-6" data-toggle="collapse" [attr.data-target]="'#' + type.appointmentTypeName + type.appointmentTypeId"
+                <div class="tb-row-content col-6" data-toggle="collapse" [attr.data-target]="'#' + generateElementId(type.appointmentTypeId)"
                     aria-expanded="true" aria-controls="collapseOne">
                     {{type.appointmentTypeName}}
                 </div>
@@ -65,7 +65,7 @@
                 </div>
             </div>
 
-            <div style="margin-top: 5px; margin-bottom: 5px; margin-left: 50px; margin-right: 50px; border: 1px solid rgba(0,0,0,.12);" id={{type.appointmentTypeName}}{{type.appointmentTypeId}} class="collapse hide" aria-labelledby="headingOne" data-parent="#accordionExample">
+            <div style="margin-top: 5px; margin-bottom: 5px; margin-left: 50px; margin-right: 50px; border: 1px solid rgba(0,0,0,.12);" [attr.id]="generateElementId(type.appointmentTypeId)" class="collapse hide" aria-labelledby="headingOne" data-parent="#accordionExample">
                 <div class="row detail-row" style="margin-left: 0px; margin-right: 0px;">
                     <div class="detail-row-content col-6 offset-1">
                         Slot Size
