@@ -24,7 +24,8 @@
 
       <mat-slide-toggle (change)="emergencyChanged()" *ngIf="role == 'Clinician'" [(ngModel)]="isReadyForEmergency"
         style="margin-left:20px;" [checked]="false">
-        <span style="font-size:13px;">Emergency</span>
+        <span *ngIf="!isReadyForEmergency" style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Not Available</span>
+        <span *ngIf="isReadyForEmergency" style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Available</span>
       </mat-slide-toggle>
       <ul class="navbar-nav ml-auto" style="display: inline-block;">
         <li class="nav-item dropdown ml-auto">

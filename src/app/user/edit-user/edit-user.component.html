@@ -38,7 +38,7 @@
           <label class="control-label" for="role">Clinics</label>
           <multi-select-dropdown  MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'" 
             [valueField]="'clinicId'" [dataSource]="clinicList" 
-            [(ngModel)]="userInfo.clinics" [class.is-invalid]="clinics.invalid && clinics.touched"></multi-select-dropdown>
+            [(ngModel)]="userInfo.clinics" [class.is-invalid]="clinics.invalid && clinics.touched"  [showSelectAll]="true"></multi-select-dropdown>
 
       </div>
     </div>
