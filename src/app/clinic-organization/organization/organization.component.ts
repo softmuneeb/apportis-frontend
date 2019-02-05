@@ -105,7 +105,25 @@ export class OrganizationComponent implements OnInit {
         //         );
         //     }
         // })
-        if (this.route.snapshot.queryParams[""] != null) {
+
+
+        this.apptService.getOrgAppointmentList().subscribe(
+            (data: any) => {
+                console.log(data);
+                this.orgAppointmentList = data;
+            }
+        )
+
+        this.userService.getUserInfo().subscribe(
+            (data: any) => {
+                this.role = data.roles[0];
+                this.getDetails();
+            }
+        )
+    }
+    getDetails() {
+
+        if (this.route.snapshot.queryParams[""] != null || this.role == "Organization Admin") {
             this.orgService.getOrganizationDetails(this.route.snapshot.queryParams[""]).subscribe(
                 (data: any) => {
                     this.orgId = data.clinicalOrgId;
@@ -122,26 +140,11 @@ export class OrganizationComponent implements OnInit {
                     this.orgId = data.clinicalOrgId;
                     this.showAppointmentTypes = true;
                     this.clinicOrgName = data.clinicalOrgName;
-                    // if (data["orgLogoUrl"] != "")
-                    //     this.profileImageUrl = this.imageUrl;
                 }
             )
         }
-
-        this.apptService.getOrgAppointmentList().subscribe(
-            (data: any) => {
-                console.log(data);
-                this.orgAppointmentList = data;
-            }
-        )
-
-        this.userService.getUserInfo().subscribe(
-            (data: any) => {
-                this.role = data.roles[0];
-            }
-        )
     }
-    onChange(){
+    onChange() {
         this.clinicOrgName = this.clinicOrgName.trim();
     }
     onOrgSave() {
