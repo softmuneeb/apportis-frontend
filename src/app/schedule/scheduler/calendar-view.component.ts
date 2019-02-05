@@ -88,8 +88,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public saveSchedule() {
 
     this.schedule = {};
-    this.schedule.startDt = this.startDt;
-    this.schedule.endDt = this.endDt;
+    this.schedule.startDt = this.startDt.toLocaleDateString();;
+    this.schedule.endDt = this.endDt.toLocaleDateString();;
 
     this.isInValid();
 
@@ -106,6 +106,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
         schedule.endTime = this.events[i].end.getHours() + ':' + this.events[i].end.getMinutes();
         schedules.push(schedule);
       }
+      debugger;
       this.schedule.scheduleHours = schedules;
       console.log(this.schedule);
       this.scheduleService.saveSchedule(this.schedule).subscribe(() => {

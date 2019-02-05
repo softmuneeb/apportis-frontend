@@ -31,9 +31,12 @@ export class SpecialDayComponent implements OnInit {
     public validName: boolean = true;
     public scheduleDates: any = [];
 
+    public oldName: string;
+    public oldSpecialDayId: number = 0;
+
     @ViewChild('ctlMsgBox') ctlMsgBox;
 
-    constructor(public dialog: MatDialog, 
+    constructor(public dialog: MatDialog,
         private scheduleService: ScheduleService,
         private notifier: NotifierService) { }
 
@@ -71,46 +74,43 @@ export class SpecialDayComponent implements OnInit {
 
     public saveSpecialDay() {
         this.isInValid();
-
-        if (!this.validDate || !this.validName) {
-            return;
+        if (this.validDate && this.validName) {
+            this.specialDay = {};
+            this.specialDay.specialDt = this.specialDt.toLocaleDateString();
+            this.specialDay.name = this.name;
+            this.specialDay.isHoliday = this.isHoliday;
+            this.specialDay.specialDayId = this.specialDayId;
+            let schedules = [];
+            let schedule;
+            for (let i = 0; i < this.events.length; i++) {
+                schedule = {};
+                schedule.dayofWeek = this.events[i].start.getDay();
+                schedule.startTime = this.events[i].start.getHours() + ':' + this.events[i].start.getMinutes();
+                schedule.endTime = this.events[i].end.getHours() + ':' + this.events[i].end.getMinutes();
+                schedules.push(schedule);
+            }
+            console.log(this.specialDay);
+            this.specialDay.events = schedules;
+            this.scheduleService.saveSpecialDay(this.specialDay).subscribe(() => {
+                this.clearSpecialDay();
+                this.loadSpecialDays();
+            });
         }
-
-        this.specialDay = {};
-        this.specialDay.specialDt = this.specialDt;
-        this.specialDay.name = this.name;
-        this.specialDay.isHoliday = this.isHoliday;
-        this.specialDay.specialDayId = this.specialDayId;
-        let schedules = [];
-        let schedule;
-        for (let i = 0; i < this.events.length; i++) {
-            schedule = {};
-            schedule.dayofWeek = this.events[i].start.getDay();
-            schedule.startTime = this.events[i].start.getHours() + ':' + this.events[i].start.getMinutes();
-            schedule.endTime = this.events[i].end.getHours() + ':' + this.events[i].end.getMinutes();
-            schedules.push(schedule);
-        }
-        this.specialDay.events = schedules;
-        this.scheduleService.saveSpecialDay(this.specialDay).subscribe(() => {
-            this.clearSpecialDay();
-            this.loadSpecialDays();
-        });
     }
     public isInValid() {
         this.validDate = true;
         this.validName = true;
         this.notifier.getConfig().behaviour.autoHide = false;
         for (let i = 0; i < this.specialDays.length; i++) {
-            this.overlappedDates(this.specialDays[i].specialDt, this.specialDt);
+            if (this.specialDays[i].specialDayId != this.oldSpecialDayId)
+                this.overlappedDates(this.specialDays[i].specialDt, this.specialDt);
             this.isInvalidName(this.specialDays[i].name);
         }
         if (!this.validName) {
             this.notifier.notify('error', 'Please provide a unique name');
-            return;
         }
-        if (!this.validDate) {
+        else if (!this.validDate) {
             this.notifier.notify('error', 'Please select another date');
-            return;
         }
     }
     overlappedDates(scheduleDate, spDate) {
@@ -121,8 +121,9 @@ export class SpecialDayComponent implements OnInit {
             this.validDate = false;
     }
     isInvalidName(schName: string) {
-        if (this.name == schName)
-            this.validName = false;
+        if (this.oldName != this.name)
+            if (this.name == schName)
+                this.validName = false;
     }
 
     public deleteSpecialDay(specialDay, e) {
@@ -141,6 +142,8 @@ export class SpecialDayComponent implements OnInit {
         this.specialDayId = specialday.specialDayId;
         this.scheduleService.getSpecialDay(specialday.specialDayId).subscribe((info: any) => {
             this.name = info.name;
+            this.oldName = info.name;
+            this.oldSpecialDayId = specialday.specialDayId;
             this.specialDt = new Date(info.specialDt);
             this.isHoliday = info.isHoliday;
             this.events = [];
