@@ -9,7 +9,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="row">
-                <div class="col-md-4 form-group required">
+                <div class="col-md-4 form-group required"  *ngIf="showDetails">
                     <label class="control-label" for="ClinicOrgName">Organization Name</label>
                     <input name ="orgName" #orgName="ngModel" [ngClass]="{'not-valid': !clinicOrgName && (!isPageLoad||orgName.touched)}" type="text" [(ngModel)]="clinicOrgName" class="form-control"
                     (change)="onChange()"  required>
@@ -20,7 +20,7 @@
                     <multi-select-dropdown MultiSelectRequired name="appointmentTypes" [textField]="'appointmentTypeName'" [(ngModel)]="appointmentTypesList"
                         [valueField]="'appointmentTypeId'" [dataSource]="orgAppointmentList"></multi-select-dropdown>
                 </div>
-                <div class="col-md-4">
+                <div class="col-md-4" *ngIf="showDetails">
                     <a (click)="imageClicked()">
                         <span id="noImg" class="logospan" *ngIf="!isImageSet">Click here to upload the logo</span>
                         <img id="img2" src={{profileImageUrl}} class="img-fluid" style="height:100px" *ngIf="isImageSet">
@@ -32,7 +32,7 @@
             </div>
         </div>
     </div>
-
+<div *ngIf="showDetails">
     <div class="row" style="padding:10px;" *ngIf="role == 'System Admin'">
         <div class="col-md-8">
             <div class="col-md-6">
@@ -51,5 +51,5 @@
             </div>
         </div>
     </div>
-
+</div>
 </div>

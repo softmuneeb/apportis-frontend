@@ -23,7 +23,8 @@ export class OrganizationComponent implements OnInit {
     isPageLoad: boolean = true;
     orgId: number;
     orgAppointmentList: any[] = [];
-    showAppointmentTypes: boolean = true;
+    showAppointmentTypes: boolean = false;
+    showDetails:boolean=false;
     appointmentTypesList: number[] = [];
 
     selectedFile: File = null;
@@ -127,8 +128,10 @@ export class OrganizationComponent implements OnInit {
                     this.orgId = data.clinicalOrgId;
                     this.showAppointmentTypes = false;
                     this.clinicOrgName = data.clinicalOrgName;
+                     this.showDetails = true;
                     if (data["orgLogoUrl"] != "")
                         this.profileImageUrl = data["orgLogoUrl"];
+                        
                 }
             );
         }
@@ -138,6 +141,7 @@ export class OrganizationComponent implements OnInit {
                     this.orgId = data.clinicalOrgId;
                     this.showAppointmentTypes = true;
                     this.clinicOrgName = data.clinicalOrgName;
+                    this.showDetails = true;
                 }
             )
         }
