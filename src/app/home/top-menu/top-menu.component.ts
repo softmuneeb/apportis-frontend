@@ -28,7 +28,6 @@ export class TopMenuComponent implements OnInit {
   profileImageUrl: any;
   orgLogoImageUrl: string;
   public isHelpNowRequested: boolean = false;
-  public showHelpNow: boolean = false;
 
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
@@ -43,10 +42,6 @@ export class TopMenuComponent implements OnInit {
 
   ngOnInit() {
 
-    setTimeout(() => {
-      this.showHelpNow = true;
-    }, 2000);
-
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
 
@@ -57,12 +52,13 @@ export class TopMenuComponent implements OnInit {
       this.isOrgSwitched = this.userService.CurrentUser.isOrgSwitched;
       this.userInfoLoaded.emit(info);
 
+      if (this.role == Role.Patient || this.role == Role.Clinician) {
+        this.apportisService.iniitializeHub();
+      }
+
     });
 
-    this.apportisService.iniitializeHub();
     this.getOrganizationLogo();
-
-
   }
 
   onToggleSidebar() {
@@ -106,7 +102,7 @@ export class TopMenuComponent implements OnInit {
       this.isHelpNowRequested = true;
       navigator.geolocation.getCurrentPosition(this.sendHelpNow.bind(this));
     }
-    else{
+    else {
       this.msgbox.alert('Connection to the server is not established. Please try again after some time.', '');
     }
   }
@@ -129,6 +125,7 @@ export class TopMenuComponent implements OnInit {
     this.patientService.helpNow(info).subscribe(status => {
     }, (err => {
       this.isHelpNowRequested = false;
+      this.apportisService.connection.off('ClinicianAvailable');
       this.msgbox.alert('Error occured. Please try again after some time.', '');
     }));
   }

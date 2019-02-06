@@ -44,7 +44,8 @@ export class SigninComponent implements OnInit {
 
   public helpNow() {
     this.isHelpNowRequested = true;
-    this.apportisHubService.iniitializeHub();
+    if (!this.apportisHubService.isConnected)
+      this.apportisHubService.iniitializeHub();
     navigator.geolocation.getCurrentPosition(this.sendHelpNow.bind(this));
   }
 
@@ -57,9 +58,9 @@ export class SigninComponent implements OnInit {
 
           this.apportisHubService.connection.on('ClinicianAvailable', (status) => {
             this.apportisHubService.connection.off('ClinicianAvailable');
-            this.apportisHubService.connection.stop();
 
             if (status) {
+              this.apportisHubService.connection.stop();
               this.router.navigate(['/app/video/show'])
             }
             else {
@@ -77,6 +78,7 @@ export class SigninComponent implements OnInit {
 
           }, (err => {
             this.msgbox.alert('Error occured. Please try after sometime.', '');
+            this.apportisHubService.connection.off('ClinicianAvailable');
             this.isHelpNowRequested = false;
           }));
 
