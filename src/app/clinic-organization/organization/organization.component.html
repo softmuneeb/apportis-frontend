@@ -9,16 +9,16 @@
     <div class="row">
         <div class="col-md-12">
             <div class="row">
-                <div class="col-md-4 form-group required"  *ngIf="showDetails">
+                <div class="col-md-4 form-group required" *ngIf="showDetails">
                     <label class="control-label" for="ClinicOrgName">Organization Name</label>
-                    <input name ="orgName" #orgName="ngModel" [ngClass]="{'not-valid': !clinicOrgName && (!isPageLoad||orgName.touched)}" type="text" [(ngModel)]="clinicOrgName" class="form-control"
-                    (change)="onChange()"  required>
+                    <input name="orgName" #orgName="ngModel" [ngClass]="{'not-valid': !clinicOrgName && (!isPageLoad||orgName.touched)}"
+                        type="text" [(ngModel)]="clinicOrgName" class="form-control" (change)="onChange()" required>
                 </div>
 
                 <div class="col-md-4 form-group" *ngIf="showAppointmentTypes">
                     <label class="control-label" for="appointmentTypes">Appointment Types</label>
-                    <multi-select-dropdown MultiSelectRequired name="appointmentTypes" [textField]="'appointmentTypeName'" [(ngModel)]="appointmentTypesList"
-                        [valueField]="'appointmentTypeId'" [dataSource]="orgAppointmentList"></multi-select-dropdown>
+                    <multi-select-dropdown MultiSelectRequired name="appointmentTypes" [textField]="'appointmentTypeName'"
+                        [(ngModel)]="appointmentTypesList" [valueField]="'appointmentTypeId'" [dataSource]="orgAppointmentList"></multi-select-dropdown>
                 </div>
                 <div class="col-md-4" *ngIf="showDetails">
                     <a (click)="imageClicked()">
@@ -32,24 +32,24 @@
             </div>
         </div>
     </div>
-<div *ngIf="showDetails">
-    <div class="row" style="padding:10px;" *ngIf="role == 'System Admin'">
-        <div class="col-md-8">
-            <div class="col-md-6">
-                <button style="width:100px;float:left;" (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary">Cancel</button>
-            </div>
-            <div class="col-md-6">
-                <button [disabled] = "!clinicOrgName" (click)="onOrgSave()" style="width:100px;float:right;" class="btn btn-sm btn-apportis-tertiary">Save</button>
+    <div *ngIf="showDetails">
+        <div class="row" style="padding:10px;" *ngIf="role == 'System Admin'">
+            <div class="col-md-8">
+                <div class="col-md-6">
+                    <button style="width:100px;float:left;" (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary">Cancel</button>
+                </div>
+                <div class="col-md-6">
+                    <button [disabled]="!clinicOrgName" (click)="onOrgSave()" style="width:100px;float:right;" class="btn btn-sm btn-apportis-tertiary">Save</button>
+                </div>
             </div>
         </div>
-    </div>
 
-    <div class="row" style="padding:10px;" *ngIf="role == 'Organization Admin'">
-        <div class="col-md-8">
-            <div class="col-md-6">
-                <button [disabled] = "!clinicOrgName" (click)="onOrgSave()" style="width:100px;float:left;" class="btn btn-sm btn-apportis-tertiary">Save</button>
+        <div class="row" style="padding:10px;" *ngIf="role == 'Organization Admin'">
+            <div class="col-md-8">
+                <div class="col-md-6">
+                    <button [disabled]="!clinicOrgName" (click)="onOrgSave()" style="width:100px;float:left;" class="btn btn-sm btn-apportis-tertiary">Save</button>
+                </div>
             </div>
         </div>
     </div>
-</div>
 </div>

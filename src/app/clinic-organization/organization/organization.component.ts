@@ -24,7 +24,7 @@ export class OrganizationComponent implements OnInit {
     orgId: number;
     orgAppointmentList: any[] = [];
     showAppointmentTypes: boolean = false;
-    showDetails:boolean=false;
+    showDetails: boolean = false;
     appointmentTypesList: number[] = [];
 
     selectedFile: File = null;
@@ -128,10 +128,10 @@ export class OrganizationComponent implements OnInit {
                     this.orgId = data.clinicalOrgId;
                     this.showAppointmentTypes = false;
                     this.clinicOrgName = data.clinicalOrgName;
-                     this.showDetails = true;
+                    this.showDetails = true;
                     if (data["orgLogoUrl"] != "")
                         this.profileImageUrl = data["orgLogoUrl"];
-                        
+
                 }
             );
         }
