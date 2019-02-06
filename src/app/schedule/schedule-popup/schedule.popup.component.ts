@@ -22,7 +22,8 @@ export class SchedulePopupComponent implements OnInit {
     public hideWeekDays: boolean = false;
     private eventId: number;
     public showMessage: boolean = false;
-    
+    public isSubmitted: boolean = false;
+
     constructor(
         @Inject(MAT_DIALOG_DATA) public data: any
         , public dialogRef: MatDialogRef<SchedulePopupComponent>,
@@ -79,9 +80,8 @@ export class SchedulePopupComponent implements OnInit {
         let start: Date = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + this.startTime);
         let end: Date = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + this.endTime);
 
-        if(isNaN(end.getTime()))
-        {
-           return false; 
+        if (isNaN(end.getTime())) {
+            return false;
         }
         if (start.getTime() > end.getTime()) {
             this.showMessage = true;
@@ -90,9 +90,10 @@ export class SchedulePopupComponent implements OnInit {
         return true;
     }
 
-    
+
     public addSchedule() {
         this.showMessage = false;
+        this.isSubmitted = true;
         if (this.isValid()) {
             let data: any = {};
             data.weekdays = [];
