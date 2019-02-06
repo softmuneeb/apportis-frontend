@@ -10,6 +10,12 @@ import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 export class ApportisHubService {
 
     private _connection: HubConnection;
+
+    private _isConnected: boolean;
+    public get isConnected(): boolean {
+        return this._isConnected;
+    }
+
     private connectLoader = new BehaviorSubject<any>(false);
     public connected = this.connectLoader.asObservable();
 
@@ -26,9 +32,14 @@ export class ApportisHubService {
             .withUrl(url)
             .build();
         this._connection.start().then(() => {
+            this._isConnected = true;
             this.connectLoader.next(true);
         }, (reason) => {
-            alert(reason)
+            this._isConnected = false;
+            console.log(reason);
+            setTimeout(() => {
+                this.iniitializeHub();
+            });
         });
     }
 

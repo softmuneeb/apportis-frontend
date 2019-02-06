@@ -28,6 +28,7 @@ export class TopMenuComponent implements OnInit {
   profileImageUrl: any;
   orgLogoImageUrl: string;
   public isHelpNowRequested: boolean = false;
+  public showHelpNow: boolean = false;
 
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
@@ -41,6 +42,10 @@ export class TopMenuComponent implements OnInit {
     , private notifier: NotifierService) { }
 
   ngOnInit() {
+
+    setTimeout(() => {
+      this.showHelpNow = true;
+    }, 2000);
 
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
@@ -56,6 +61,8 @@ export class TopMenuComponent implements OnInit {
 
     this.apportisService.iniitializeHub();
     this.getOrganizationLogo();
+
+
   }
 
   onToggleSidebar() {
@@ -69,7 +76,7 @@ export class TopMenuComponent implements OnInit {
         this.router.navigate(['/app/video/show']);
       }
       else {
-        this.msgbox.alert('Already attended by another clincian.');
+        this.msgbox.alert('Request has already been attended by another clincian.');
       }
     })
   }
@@ -95,26 +102,35 @@ export class TopMenuComponent implements OnInit {
   }
 
   helpNow() {
-    this.isHelpNowRequested = true;
-    navigator.geolocation.getCurrentPosition(this.sendHelpNow.bind(this));
+    if (this.apportisService.isConnected) {
+      this.isHelpNowRequested = true;
+      navigator.geolocation.getCurrentPosition(this.sendHelpNow.bind(this));
+    }
+    else{
+      this.msgbox.alert('Connection to the server is not established. Please try again after some time.', '');
+    }
   }
 
   private sendHelpNow(position) {
-    let info: any = {};
-    info.latitude = position.coords.latitude;
-    info.longitude = position.coords.longitude;
-    //info.PatientId = 10;
-    this.patientService.helpNow(info).subscribe();
-
     this.apportisService.connection.on('ClinicianAvailable', (status) => {
       this.apportisService.connection.off('ClinicianAvailable');
       this.isHelpNowRequested = false;
       if (status) {
-        this.router.navigate(['/app/video/show'])
+        this.router.navigate(['/app/video/show']);
       }
       else
-        this.msgbox.alert('No Clinician available this time. Please try after some time.', '');
-    })
+        this.msgbox.alert('No Clinician available this time. Please try again after some time.', '');
+    });
+
+    let info: any = {};
+    info.latitude = position.coords.latitude;
+    info.longitude = position.coords.longitude;
+
+    this.patientService.helpNow(info).subscribe(status => {
+    }, (err => {
+      this.isHelpNowRequested = false;
+      this.msgbox.alert('Error occured. Please try again after some time.', '');
+    }));
   }
 
   checkLogIn() {
