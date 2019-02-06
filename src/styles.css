@@ -29,6 +29,11 @@ body {
     /* font-family: "open sans-serif"; */
 }
 
+.footer {
+    display: inline-block; 
+    margin-top: 60px;
+}
+
 .btn-apportis-primary {
     background-color: #0eafb5;
     color: #fff;

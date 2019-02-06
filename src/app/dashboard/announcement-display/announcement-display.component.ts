@@ -31,6 +31,9 @@ export class AnnouncementDisplayComponent implements OnInit, AfterViewInit {
     var template = document.createElement('template');
     htmlString = htmlString.trim();
     template.innerHTML = htmlString;
-    return document.getElementById(this.announcementBodyId).appendChild(template.content.firstChild); 
+    var childNodes = Array.from(template.content.childNodes);
+    for (let node of childNodes) {
+      document.getElementById(this.announcementBodyId).appendChild(node);
+    } 
   }
 }
