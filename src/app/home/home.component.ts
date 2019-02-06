@@ -47,8 +47,8 @@ export class HomeComponent implements OnInit {
             this.showCheckIn = true;
           }
         });
-
-        connected.unsubscribe();
+        if (connected)
+          connected.unsubscribe();
       }
     });
   }
