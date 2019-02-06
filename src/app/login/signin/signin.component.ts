@@ -27,7 +27,6 @@ export class SigninComponent implements OnInit {
 
   public alert: Alert;
   submitted = false;
-  public isHelpNowReponse: boolean = false;
 
   constructor(private userService: UserService
     , private fb: FormBuilder
@@ -50,31 +49,41 @@ export class SigninComponent implements OnInit {
   }
 
   public sendHelpNow(position) {
-    this.apportisHubService.connected.subscribe(() => {
-      if (this.apportisHubService.connection) {
+    let connected = this.apportisHubService.connected.subscribe((conStatus) => {
+      if (conStatus && this.apportisHubService.connection) {
         this.apportisHubService.sendMessage('GetConnectionId');
         this.apportisHubService.connection.on('ConnectionId', (id) => {
           this.apportisHubService.connection.off('ConnectionId');
-          if (!this.isHelpNowReponse) {
-            this.isHelpNowReponse = true;
-            let info: any = {};
-            info.latitude = position.coords.latitude;
-            info.longitude = position.coords.longitude;
-            info.uniqueId = id;
-            this.patientService.helpNow(info).subscribe();
-            this.apportisHubService.connection.on('ClinicianAvailable', (status) => {
-              if (status) {
-                this.router.navigate(['/app/video/show'])
-              }
-              else {
-                this.msgbox.alert('No Clinician available this time. Please try after some time.', '');
-              }
-              this.isHelpNowRequested = false;
-              this.isHelpNowReponse = false;
-              this.apportisHubService.connection.off('ClinicianAvailable')
-            });
-          }
-        })
+
+          this.apportisHubService.connection.on('ClinicianAvailable', (status) => {
+            this.apportisHubService.connection.off('ClinicianAvailable');
+            this.apportisHubService.connection.stop();
+
+            if (status) {
+              this.router.navigate(['/app/video/show'])
+            }
+            else {
+              this.msgbox.alert('No Clinician available this time. Please try after some time.', '');
+            }
+            this.isHelpNowRequested = false;
+          });
+
+
+          let info: any = {};
+          info.latitude = position.coords.latitude;
+          info.longitude = position.coords.longitude;
+          info.uniqueId = id;
+          this.patientService.helpNow(info).subscribe(data => {
+
+          }, (err => {
+            this.msgbox.alert('Error occured. Please try after sometime.', '');
+            this.isHelpNowRequested = false;
+          }));
+
+        });
+        if (connected) {
+          connected.unsubscribe();
+        }
       }
     });
   }

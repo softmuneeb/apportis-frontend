@@ -39,7 +39,6 @@ export class TwilioService {
 
       room.participants.forEach(participant => {
         this.msgSubject.next("Already in Room: '" + participant.identity + "'");
-        // console.log("Already in Room: '" + participant.identity + "'");
         // this.attachParticipantTracks(participant);
       });
 
@@ -59,7 +58,6 @@ export class TwilioService {
         });
 
         // participant.on('trackAdded', track => {
-        //   console.log('track added')
         //   this.remoteVideo.nativeElement.appendChild(track.attach());
         //   // document.getElementById('remote-media-div').appendChild(track.attach());
         // });
@@ -67,14 +65,12 @@ export class TwilioService {
 
       // When a Participant adds a Track, attach it to the DOM.
       room.on('trackSubscribed', (track, participant) => {
-        console.log(participant.identity + " added track: " + track.kind);
         this.participantConnected.next(participant);
         this.attachTracks([track]);
       });
 
       // When a Participant removes a Track, detach it from the DOM.
       room.on('trackUnsubscribed', (track, participant) => {
-        console.log(participant.identity + " removed track: " + track.kind);
         // if (track.kind == "video")
         this.participantDisconnected.next(participant);
         this.detachTracks([track]);

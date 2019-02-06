@@ -18,7 +18,6 @@ export class PatientDashboardComponent implements OnInit {
   announcementList: AnnouncementInfo[];
 
   constructor(private announcementService: AnnouncementService, private router: Router) {
-    console.log('Constructor');
   }
 
   ngOnInit() {

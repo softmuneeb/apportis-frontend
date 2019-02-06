@@ -119,7 +119,6 @@ export class EditUserComponent implements OnInit {
 
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
-        console.log(data);
         if (data == "success") {
           this.notifier.getConfig().behaviour.autoHide = 5000;
           this.notifier.notify('success', 'User Information has been saved!')

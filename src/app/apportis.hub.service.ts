@@ -10,7 +10,7 @@ import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 export class ApportisHubService {
 
     private _connection: HubConnection;
-    private connectLoader = new BehaviorSubject<any>(null);
+    private connectLoader = new BehaviorSubject<any>(false);
     public connected = this.connectLoader.asObservable();
 
     public get connection(): HubConnection {
@@ -26,7 +26,9 @@ export class ApportisHubService {
             .withUrl(url)
             .build();
         this._connection.start().then(() => {
-            this.connectLoader.next(null);
+            this.connectLoader.next(true);
+        }, (reason) => {
+            alert(reason)
         });
     }
 

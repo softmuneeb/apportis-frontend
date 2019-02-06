@@ -27,10 +27,7 @@ export class ClinicListComponent implements OnInit {
     var ret = false;
     if (this.userService.CurrentUser !== undefined && this.userService.CurrentUser != null) {
       ret = this.userService.CurrentUser.roles[0].indexOf(Role.OrgAdmin) >= 0 ? true : false;
-      console.log('Role:' + this.userService.CurrentUser.roles[0]);
     }
-
-    console.log('isOrgAdmin:' + ret);
     return ret;
   }
 

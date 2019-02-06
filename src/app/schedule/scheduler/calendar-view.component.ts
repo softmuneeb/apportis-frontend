@@ -106,9 +106,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
         schedule.endTime = this.events[i].end.getHours() + ':' + this.events[i].end.getMinutes();
         schedules.push(schedule);
       }
-      debugger;
       this.schedule.scheduleHours = schedules;
-      console.log(this.schedule);
       this.scheduleService.saveSchedule(this.schedule).subscribe(() => {
         this.clearSchedule();
         this.loadSchedules();
@@ -242,7 +240,6 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
             label: '<i class="fas fa-fw fa-times"></i>',
             onClick: ({ event }: { event: CalendarEvent }): void => {
               this.events = this.events.filter(iEvent => iEvent !== event);
-              console.log('Event deleted', event);
             }
           }
         ]

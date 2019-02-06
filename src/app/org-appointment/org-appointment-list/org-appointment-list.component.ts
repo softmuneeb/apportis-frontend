@@ -38,7 +38,6 @@ export class OrgAppointmentListComponent implements OnInit {
         this.apptService.getOrgAppointmentList().subscribe(
             (data: any) => {
                 this.orgAppointmentList = data;
-                console.log(this.orgAppointmentList);
                 this.getAppointmentDetails();
             }
         )
@@ -46,14 +45,12 @@ export class OrgAppointmentListComponent implements OnInit {
 
     getAppointmentDetails() {
         for (let appointmentType of this.orgAppointmentList) {
-            console.log(appointmentType);
             this.apptService.getOrgAppointmentDetails(appointmentType.appointmentTypeId).subscribe(
                 (data: any) => {
                     this.orgAppointmentDetailList.push(data);
                 }
             );
         }
-        console.log(this.orgAppointmentDetailList);
     }
 
     editOrgAppointment(element: any) {

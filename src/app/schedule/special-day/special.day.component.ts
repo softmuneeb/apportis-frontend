@@ -89,7 +89,6 @@ export class SpecialDayComponent implements OnInit {
                 schedule.endTime = this.events[i].end.getHours() + ':' + this.events[i].end.getMinutes();
                 schedules.push(schedule);
             }
-            console.log(this.specialDay);
             this.specialDay.events = schedules;
             this.scheduleService.saveSpecialDay(this.specialDay).subscribe(() => {
                 this.clearSpecialDay();
@@ -201,7 +200,6 @@ export class SpecialDayComponent implements OnInit {
                         label: '<i class="fas fa-fw fa-times"></i>',
                         onClick: ({ event }: { event: CalendarEvent }): void => {
                             this.events = this.events.filter(iEvent => iEvent !== event);
-                            console.log('Event deleted', event);
                         }
                     }
                 ]

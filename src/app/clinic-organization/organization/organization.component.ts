@@ -58,7 +58,6 @@ export class OrganizationComponent implements OnInit {
                 reader.onload = function (e: any) {
                     _the.isImageSet = true;
                     _the.imageUrl = e.target.result;
-                    console.log(_the.imageUrl);
                 }
 
                 reader.readAsDataURL(files[0]);
@@ -109,7 +108,6 @@ export class OrganizationComponent implements OnInit {
 
         this.apptService.getOrgAppointmentList().subscribe(
             (data: any) => {
-                console.log(data);
                 this.orgAppointmentList = data;
             }
         )

@@ -66,7 +66,6 @@ export class ComboboxComponent implements OnInit, OnChanges, ControlValueAccesso
         if (this.dropDownWidth) {
             this.width = this.dropDownWidth;
         }
-        console.log(this.data.length);
     }
 
     ngOnChanges(changes: SimpleChanges) {

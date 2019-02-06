@@ -101,8 +101,6 @@ export class PatientComponent implements OnInit {
         this.submitted = true;
 
         this.patientService.savePatient(this.userInfo).subscribe((data:any) => {
-
-            console.log(data);
             if (data == "success") {
                 this.notifier.getConfig().behaviour.autoHide = 5000;
                 this.notifier.notify('success', 'Client information has been saved!')
