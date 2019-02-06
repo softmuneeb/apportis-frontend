@@ -117,6 +117,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     this.notifier.getConfig().behaviour.autoHide = false;
     this.validDate = true;
     this.validName = true;
+    this.scheduleDates = [];
     for (let i = 0; i < this.schedules.length; i++) {
       this.scheduleDates.push(this.schedules[i].startDt.split(" - "));
 
