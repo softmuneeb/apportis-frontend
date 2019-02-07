@@ -22,8 +22,8 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
             this.router.navigate(['app/appointment']);
         else {
             this.patientName = this.appointmentService.AppointmentInfo.patientName;
-            let date = this.appointmentService.AppointmentInfo.date;
-            this.appointmentDate = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + this.appointmentService.AppointmentInfo.startTime)
+            let date = new Date(this.appointmentService.AppointmentInfo.date);
+            this.appointmentDate = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.appointmentService.AppointmentInfo.startTime)
         }
     }
     public closePopup() {
@@ -37,8 +37,9 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         appt.startTime = this.appointmentService.AppointmentInfo.startTime;
         appt.endTime = this.appointmentService.AppointmentInfo.endTime;
         appt.appointmentId = this.appointmentService.AppointmentInfo.appointmentId;
-        let date = this.appointmentService.AppointmentInfo.date;
+        let date =  this.appointmentService.AppointmentInfo.date;
         appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
+ 
         this.dialogRef.close();
 
         this.appointmentService.createAppointment(appt).subscribe(() => {

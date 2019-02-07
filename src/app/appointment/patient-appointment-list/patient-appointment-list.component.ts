@@ -45,13 +45,13 @@ export class PatientAppointmentListComponent implements OnInit {
   checkAppointmentTime(item: any) {
     let userApptTime: Date = new Date(StringUtil.replaceAll(item.appointmentDt + ' ' + item.startTime, '-', '/'));
     //convert everything to milisecond and compare.
-    /*
+
     if (new Date().getTime() + 1800000 >= userApptTime.getTime())
       return true;
     else
       return false;
-      */
-     return true;
+      
+    //  return true;
   }
 
   public getDateValue(dt, time) {

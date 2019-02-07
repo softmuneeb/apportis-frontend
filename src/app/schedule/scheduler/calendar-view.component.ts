@@ -121,10 +121,10 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     for (let i = 0; i < this.schedules.length; i++) {
       this.scheduleDates.push(this.schedules[i].startDt.split(" - "));
 
-      if (this.oldScheduleId != this.schedules[i].scheduleId)
+      if (this.oldScheduleId != this.schedules[i].scheduleId) {
         this.overlappedDates(this.scheduleDates[i], this.startDt, this.endDt);
-
-      this.isInvalidName(this.schedules[i].name);
+        this.isInvalidName(this.schedules[i].name);
+      }
     }
     if (!this.validName) {
       this.notifier.notify('error', 'Please provide a unique name!');
@@ -148,9 +148,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   }
   isInvalidName(schName: string) {
-    if (this.oldName != this.name)
-      if (this.name == schName)
-        this.validName = false;
+    if (this.name == schName)
+      this.validName = false;
   }
 
   public editSchedule(schedule) {

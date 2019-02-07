@@ -101,9 +101,10 @@ export class SpecialDayComponent implements OnInit {
         this.validName = true;
         this.notifier.getConfig().behaviour.autoHide = false;
         for (let i = 0; i < this.specialDays.length; i++) {
-            if (this.specialDays[i].specialDayId != this.oldSpecialDayId)
+            if (this.specialDays[i].specialDayId != this.oldSpecialDayId) {
                 this.overlappedDates(this.specialDays[i].specialDt, this.specialDt);
-            this.isInvalidName(this.specialDays[i].name);
+                this.isInvalidName(this.specialDays[i].name);
+            }
         }
         if (!this.validName) {
             this.notifier.notify('error', 'Please provide a unique name');
@@ -120,9 +121,8 @@ export class SpecialDayComponent implements OnInit {
             this.validDate = false;
     }
     isInvalidName(schName: string) {
-        if (this.oldName != this.name)
-            if (this.name == schName)
-                this.validName = false;
+        if (this.name.toLowerCase() == schName.toLowerCase())
+            this.validName = false;
     }
 
     public deleteSpecialDay(specialDay, e) {
