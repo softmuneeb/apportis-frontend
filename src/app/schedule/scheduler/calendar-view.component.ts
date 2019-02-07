@@ -23,7 +23,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public name: string;
   public isHourly: boolean = false;
   public refresh: Subject<any> = new Subject();
-  public viewDate: Date = new Date('2018,12,24');
+  public viewDate: Date = new Date();
   private color: any = 'blue'
   public events: CalendarEvent[];
   private schedule: any = {};
@@ -59,6 +59,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   private loadSchedules() {
     this.scheduleService.getSchedules().subscribe((scheduleData: any[]) => {
+      console.log(scheduleData);
       this.schedules = scheduleData;
 
     });
