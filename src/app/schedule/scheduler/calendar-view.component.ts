@@ -251,7 +251,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   private getDate(weekday, time: string): Date {
     let date = this.viewDate
     weekday = weekday === undefined ? 0 : weekday;
-    date = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + time);
+    date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + time);
     date.setDate((date.getDate() - 1) + weekday);
     return date;
   }

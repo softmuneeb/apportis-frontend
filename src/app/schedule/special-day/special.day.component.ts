@@ -225,7 +225,7 @@ export class SpecialDayComponent implements OnInit {
     }
     private getDate(time: string): Date {
         let date = new Date(this.viewDate);
-        date = new Date(date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate() + ' ' + time);
+        date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + time);
         return date;
     }
 }
