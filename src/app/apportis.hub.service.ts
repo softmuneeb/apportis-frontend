@@ -34,12 +34,22 @@ export class ApportisHubService {
         this._connection.start().then(() => {
             this._isConnected = true;
             this.connectLoader.next(true);
+
+            this._connection.onclose(error => {
+                if (this._isConnected) {
+                    setTimeout(() => {
+                        this._isConnected = false;
+                        console.log(error);
+                        this.iniitializeHub();
+                    }, 1000);
+                }
+            })
         }, (reason) => {
             this._isConnected = false;
             console.log(reason);
             setTimeout(() => {
                 this.iniitializeHub();
-            });
+            }, 1000);
         });
     }
 
