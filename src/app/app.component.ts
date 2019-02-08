@@ -21,8 +21,6 @@ export class AppComponent implements OnInit {
       }
       // To send event to Google Analytics
       if (event instanceof NavigationEnd) {
-        (<any>window).ga('set', 'page', event.urlAfterRedirects);
-        (<any>window).ga('send', 'pageview');
         window.scrollTo(0,0);
       }
     });
