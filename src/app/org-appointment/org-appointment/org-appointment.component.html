@@ -5,15 +5,16 @@
 </div>
 <div class="container mt-3">
     <div class="row">
-        <div class="col-md-8">
-            <div class="row">
-                <div class="col-md-6 form-group required">
-                    <label class="control-label" for="apptTypeName">Appointment Type</label>
-                    <input [ngClass]="{'not-valid': !apptTypeName && (!isPageLoad|| appType.touched)}" type="text"
-                        [(ngModel)]="apptTypeName" class="form-control" name="appType" #appType="ngModel" 
-                        (change)="onChange()" required>
-                </div>
-            </div>
+        <div class="col-md-4 form-group required">
+            <label class="control-label" for="apptTypeName">Appointment Type</label>
+            <input [ngClass]="{'not-valid': !apptTypeName && (!isPageLoad|| appType.touched)}" type="text" [(ngModel)]="apptTypeName"
+                class="form-control" name="appType" #appType="ngModel" (change)="onChange()" required>
+        </div>
+
+        <div class="col-md-4 form-group required" *ngIf="role=='Clinic Admin'">
+            <label class="control-label" for="clinics" >Clinics</label>
+            <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [valueField]="'clinicId'"  [textField]="'clinicName'" [dataSource]="clinicList"
+                [showSelectAll]="true" [(ngModel)]="clinicIds" [class.is-invalid]="clinics.invalid && clinics.touched"></multi-select-dropdown>
 
         </div>
     </div>

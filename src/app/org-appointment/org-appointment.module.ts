@@ -5,6 +5,7 @@ import { FormGroup, FormBuilder, Validators, FormControl,ReactiveFormsModule, Fo
 import { OrgAppointmentRouting } from './org-appointment.routing';
 import { OrgAppointmentListComponent } from './org-appointment-list/org-appointment-list.component';
 import { OrgAppointmentComponent } from './org-appointment/org-appointment.component';
+import { ApportisCommonModule } from "../common";
 
 import {
     MatIconModule,
@@ -26,7 +27,8 @@ import {
         OrgAppointmentRouting,
         MatIconModule,
         MatButtonModule,
-        MatInputModule
+        MatInputModule,
+        ApportisCommonModule
       ]
     ,
     exports: [],

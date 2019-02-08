@@ -8,6 +8,8 @@ import { AppointmentValidatorService } from "../appointment-validator.service";
 import { AppointmentSlot } from './AppointmentSlot';
 import { AppointmentInfo } from "../appointment.info";
 import { NotifierService } from "angular-notifier";
+import { UserService } from "src/app/user/user.service";
+import { AdminService } from "src/app/user/admin.service";
 
 @Component({
     selector: 'app-org-appointment',
@@ -22,22 +24,34 @@ export class OrgAppointmentComponent implements OnInit {
     apptTypeName: string;
     isPageLoad: boolean = true;
     apptId: number;
+    clinicIds: number [];
 
     displayedColumns = ['slotSize', 'billingcode', 'appointmentTypeId'];
     dataSource: TableDataSource<any>;
     appSlotSizes: AppointmentSlot[] = [];
 
     apptInfo = new AppointmentInfo();
+    role: string;
+    clinicList: any[];
 
     constructor(private route: ActivatedRoute
         , private apptService: OrgAppointmentService
         , private router: Router
         , private apptValidator: ValidatorService
-        , private notifier: NotifierService) {
-
+        , private notifier: NotifierService
+        , private userService: UserService
+        , private adminService: AdminService) {
     }
 
     ngOnInit() {
+        this.userService.getUserInfo().subscribe(
+            (info: any) => {
+                if (info.roles[0] == "Clinic Admin") {
+                    this.getClinicList();
+                    this.role = info.roles[0];
+                }
+            }
+        );
         this.apptId = 0;
         this.route.params.subscribe(params => {
             if (params['apptId']) {
@@ -64,9 +78,11 @@ export class OrgAppointmentComponent implements OnInit {
 
     }
     saveOrgAppointment() {
+        debugger;
         this.apptInfo.AppointmentTypeId = this.apptId;
         this.apptInfo.AppointmentTypeName = this.apptTypeName;
         this.apptInfo.SlotSizes = this.appSlotSizes;
+        this.apptInfo.ClinicIds = this.clinicIds;
         if (this.appSlotSizes.length == 0) {
             this.notifier.getConfig().behaviour.autoHide = false;
             this.notifier.notify('error', 'Please Add Appointment Slots!');
@@ -90,5 +106,13 @@ export class OrgAppointmentComponent implements OnInit {
     }
     onCancel() {
         this.router.navigate(['/app/appointmenttype/list']);
+    }
+
+    getClinicList() {
+        this.adminService.getClinicList().subscribe(
+            (data: any) => {
+                this.clinicList = data;
+            }
+        )
     }
 }
