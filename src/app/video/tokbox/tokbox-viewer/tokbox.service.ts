@@ -25,20 +25,9 @@ export class TokboxService {
 
 
     initSession(token) {
-        // if (config.API_KEY && config.TOKEN && config.SESSION_ID) {
         this.session = this.getOT().initSession(this.API_KEY, this.SESSION_ID);
         this.token = token;
         return Promise.resolve(this.session);
-        // } 
-        // else {
-        //     return fetch(config.SAMPLE_SERVER_BASE_URL + '/session')
-        //         .then((data) => data.json())
-        //         .then((json) => {
-        //             this.session = this.getOT().initSession(json.apiKey, json.sessionId);
-        //             this.token = json.token;
-        //             return this.session;
-        //         });
-        // }
     }
 
     connect() {

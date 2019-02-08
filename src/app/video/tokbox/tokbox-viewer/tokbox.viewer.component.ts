@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { PublisherComponent } from '../publisher/publisher.component';
 import { Role } from 'src/app/common';
 import { NotifierService } from "angular-notifier";
+import { Ng4LoadingSpinnerService } from 'ng4-loading-spinner';
 
 @Component({
     selector: 'app-tokbox',
@@ -22,7 +23,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
         , private tokboxService: TokboxService
         , private userService: UserService
         , private router: Router
-        , private notifier: NotifierService) {
+        , private notifier: NotifierService
+        , private loadingSpinner: Ng4LoadingSpinnerService) {
     }
 
     ngOnInit() {
@@ -35,13 +37,15 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.changeDetectorRef.detectChanges();
                 });
                 this.session.on('streamDestroyed', (event) => {
+                    this.session.off('streamDestroyed');
+                    this.session.off('streamCreated');
                     this.closeVideo();
                 });
             })
                 .then(() => this.tokboxService.connect())
                 .catch((err) => {
                     this.notifier.getConfig().behaviour.autoHide = false;
-                    this.notifier.notify('error', 'Unable to connect. Make sure you have updated the config.ts file with your OpenTok details.');
+                    this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
                 });
         })
     }
@@ -51,6 +55,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     }
 
     public closeVideo() {
+        this.loadingSpinner.show();
         this.publisher.unpublish();
         if (this.userService.CurrentUser) {
             if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
