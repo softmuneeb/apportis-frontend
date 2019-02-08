@@ -23,7 +23,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public name: string;
   public isHourly: boolean = false;
   public refresh: Subject<any> = new Subject();
-  public viewDate: Date = new Date();
+  public viewDate: Date = new Date('2019/02/04'); //it should be monday
   private color: any = 'blue'
   public events: CalendarEvent[];
   private schedule: any = {};

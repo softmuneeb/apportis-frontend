@@ -32,7 +32,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 this.session.on('streamCreated', (event) => {
                     this.streams.push(event.stream);
                     this.publisher.moveRightCorner();
-                    // this.changeDetectorRef.detectChanges();
+                    this.changeDetectorRef.detectChanges();
                 });
                 this.session.on('streamDestroyed', (event) => {
                     this.closeVideo();
