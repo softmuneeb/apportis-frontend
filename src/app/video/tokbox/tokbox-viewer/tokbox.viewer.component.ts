@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef, ViewChild, OnDestroy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, ViewChild, OnDestroy, NgZone } from '@angular/core';
 import { TokboxService } from './tokbox.service';
 import * as OT from '@opentok/client';
 import { UserService } from 'src/app/user/user.service';
@@ -24,7 +24,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
         , private userService: UserService
         , private router: Router
         , private notifier: NotifierService
-        , private loadingSpinner: Ng4LoadingSpinnerService) {
+        , private loadingSpinner: Ng4LoadingSpinnerService
+        , private ngZone: NgZone) {
     }
 
     ngOnInit() {
@@ -35,11 +36,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.streams.push(event.stream);
                     this.publisher.moveRightCorner();
                     this.changeDetectorRef.detectChanges();
+
                 });
                 this.session.on('streamDestroyed', (event) => {
                     this.session.off('streamDestroyed');
                     this.session.off('streamCreated');
-                    this.closeVideo();
+                    this.ngZone.run(() => {
+                        this.closeVideo();
+                    });
                 });
             })
                 .then(() => this.tokboxService.connect())
