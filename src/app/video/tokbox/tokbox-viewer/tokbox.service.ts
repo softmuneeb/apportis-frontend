@@ -41,4 +41,9 @@ export class TokboxService {
             });
         });
     }
+
+    disconnect() {
+        if (this.session)
+            this.session.disconnect();
+    }
 }
