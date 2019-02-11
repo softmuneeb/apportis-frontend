@@ -45,4 +45,8 @@ export class AppointmentService {
   public completeAppointment(info) {
     return this.http.put(this.baseUrl + '/appointment/complete', info);
   }
+
+  public getClinicAppointmentType(clinicId: number) {
+    return this.http.get(this.baseUrl + '/appointment/clinic/types?clinicId=' + clinicId)
+  }
 }

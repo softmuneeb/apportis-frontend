@@ -7,6 +7,8 @@ import { AdminService } from 'src/app/user/admin.service';
 import { AddressInfo } from 'src/app/user/AddressInfo';
 import { ActivatedRoute } from '@angular/router';
 import { UserInfo } from 'src/app/user/UserInfo';
+import { AppointmentService } from 'src/app/appointment/appointment.service';
+import { OrgAppointmentService } from 'src/app/org-appointment/org-appointment.service';
 
 
 @Component({
@@ -33,12 +35,16 @@ export class EditClinicComponent implements OnInit {
   roleList: string[] = [];
   isPageLoad: boolean = true;
 
+  clinicAppointmentList: any[];
+  appointmentTypesList: number[];
+
   @ViewChild("addressEl") addressElementRef: ElementRef;
 
   constructor(private userService: UserService
     , private adminService: AdminService
     , private router: Router
-    , private route: ActivatedRoute) {
+    , private route: ActivatedRoute
+    , private apptService: OrgAppointmentService) {
 
   }
 
@@ -57,6 +63,12 @@ export class EditClinicComponent implements OnInit {
 
     this.initDone = true;
     this.initializeGooglePlacesAutoComplete();
+
+    this.apptService.getOrgAppointmentList().subscribe(
+      (data: any) => {
+          this.clinicAppointmentList = data;
+      }
+  )
   }
 
   initializeGooglePlacesAutoComplete() {
@@ -117,6 +129,8 @@ export class EditClinicComponent implements OnInit {
     // else
 
     this.clinicInfo.address = this.addressInfo;
+    this.clinicInfo.AppointmentTypes = this.appointmentTypesList;
+    debugger;
     this.adminService.saveClinic(this.clinicInfo).subscribe(
       (data: any) => {
         this.router.navigate(["/app/clinics"]);
@@ -134,7 +148,6 @@ export class EditClinicComponent implements OnInit {
 
   getClinicInfo(id: number) {
     
-
     this.adminService.getClinicInfo(id).subscribe(
       (data: any) => {
 

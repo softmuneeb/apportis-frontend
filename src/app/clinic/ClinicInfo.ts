@@ -7,4 +7,5 @@ export class ClinicInfo {
     address_id: number;
     clinicImgId: string;
     address: AddressInfo;
+    AppointmentTypes: number [];
 }

@@ -12,9 +12,11 @@
         </div>
 
         <div class="col-md-4 form-group required" *ngIf="role=='Clinic Admin'">
-            <label class="control-label" for="clinics" >Clinics</label>
-            <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [valueField]="'clinicId'"  [textField]="'clinicName'" [dataSource]="clinicList"
-                [showSelectAll]="true" [(ngModel)]="clinicIds" [class.is-invalid]="clinics.invalid && clinics.touched"></multi-select-dropdown>
+            <label class="control-label" for="clinics">Clinics</label>
+            <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [valueField]="'clinicId'"
+                [textField]="'clinicName'" [dataSource]="clinicList" [showSelectAll]="true" [(ngModel)]="clinicIds"
+                [class.is-invalid]="clinics.invalid && clinics.touched"
+                [ngClass]="{'not-valid': !clinicIds && (!isPageLoad|| clinics.touched)}"></multi-select-dropdown>
 
         </div>
     </div>
@@ -71,7 +73,7 @@
             <button style="width:100px;" (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary">Cancel</button>
         </div>
         <div class="col-sm-2" align='center'>
-            <button (click)="saveOrgAppointment()" [disabled]="!apptTypeName" style="width:100px;float:left;" class="btn btn-sm btn-apportis-tertiary">Save</button>
+            <button (click)="saveOrgAppointment()" [disabled]="!apptTypeName || !clinicIds" style="width:100px;float:left;" class="btn btn-sm btn-apportis-tertiary">Save</button>
         </div>
     </div>
 </div>

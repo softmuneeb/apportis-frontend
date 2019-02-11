@@ -3,27 +3,36 @@
     <span>Appointment</span>
   </div>
 </div>
-<div class="patient-header row">
-  <div class="col-md-4">
+<div class="patient-header row align-top" style="padding-right: 10px;">
+  <div class="col-md-3">
     <label>Client:</label>
-    <div style="display:inline-block;width:75%;margin-left: 5px;">
-      <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId" [fields]="{ text: 'displayName', value: 'patientId' }"
-        [placeholder]="'Select client'"></ejs-dropdownlist>
-    </div>
+      <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
+        [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select client'"></ejs-dropdownlist>
   </div>
-  <div class="col-md-4">
+  
+
+  <div class="col-md-3">
+    <label class="control-label" for="role">Clinics</label>
+    <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
+    [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select client'" (change)="getClinicAppointmentType($event)"></ejs-dropdownlist>
+
+    <!-- <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
+      [valueField]="'clinicId'" [dataSource]="clinicList" [(ngModel)]="clinicList"
+      [class.is-invalid]="clinics.invalid && clinics.touched" [showSelectAll]="true"></multi-select-dropdown> -->
+  </div>
+
+  <div class="col-md-3">
     <label>Appointment type:</label>
-    <div style="display:inline-block;width:50%;margin-left: 5px;">
-      <ejs-dropdownlist [dataSource]='appointmentTypes' [(ngModel)]="typeId" [fields]="{ text: 'typeName', value: 'typeId' }"
-        [placeholder]="'Select type'" (change)="typeChanged()"></ejs-dropdownlist>
-    </div>
+      <ejs-dropdownlist [dataSource]='appointmentTypeList' [(ngModel)]="typeId"
+        [fields]="{ text: 'typeName', value: 'typeId' }" [placeholder]="'Select type'" (change)="typeChanged()">
+      </ejs-dropdownlist>
   </div>
-  <div class="col-md-4">
+
+  <div class="col-md-3">
     <label>Duration (min):</label>
-    <div style="display:inline-block;width:30%;margin-left: 5px;">
-      <ejs-dropdownlist [dataSource]='slots' [(ngModel)]="slotSizeId" [fields]="{ text: 'slotSize', value: 'appointmentTypeSlotId' }"
-        [placeholder]="'Duration'" (change)="slotChanged()"></ejs-dropdownlist>
-    </div>
+      <ejs-dropdownlist [dataSource]='slots' [(ngModel)]="slotSizeId"
+        [fields]="{ text: 'slotSize', value: 'appointmentTypeSlotId' }" [placeholder]="'Duration'"
+        (change)="slotChanged()"></ejs-dropdownlist>
   </div>
 </div>
 
@@ -43,7 +52,8 @@
       <div *ngIf="schedules.length>0" style="max-height: 280px;overflow-y:auto;">
         <div class="schedule" *ngFor="let schedule of schedules">
           <span> {{schedule.startTime + ' - ' + schedule.endTime}}</span>
-          <a (click)="bookNow(schedule)" title="Book Now" *ngIf="!schedule.isBooked" class="grid-link" style="float:right;margin-right:10px;">
+          <a (click)="bookNow(schedule)" title="Book Now" *ngIf="!schedule.isBooked" class="grid-link"
+            style="float:right;margin-right:10px;">
             <span class="grid-icon">
               <i class="fas fa-hand-pointer" aria-hidden="true"></i>
             </span>

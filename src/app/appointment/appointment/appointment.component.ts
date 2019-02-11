@@ -5,7 +5,9 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { CalendarDate } from '../calendar/apportis.calendar.component';
 import * as moment from 'moment';
 import { MatDialog } from '@angular/material';
-import{AppointmentConfirmationPopupComponent} from '../appointment-confirmation-popup/app-confirmation-popup.component';
+import { AppointmentConfirmationPopupComponent } from '../appointment-confirmation-popup/app-confirmation-popup.component';
+import { AdminService } from 'src/app/user/admin.service';
+import { debug } from 'util';
 
 @Component({
   selector: 'app-appointment',
@@ -27,10 +29,16 @@ export class AppointmentComponent implements OnInit {
   public time: string;
   private dialogRef;
 
+  //Variables for setting appointmentType on a clinic level
+  clinicList: any[];
+  clinicId: number;
+  appointmentTypeList: any[];
+
   constructor(private appointmentService: AppointmentService
     , private router: Router
     , private route: ActivatedRoute
-    ,public dialog: MatDialog) { }
+    , public dialog: MatDialog
+    , private adminService: AdminService) { }
 
   ngOnInit() {
     this.appointmentId = 0;
@@ -41,8 +49,8 @@ export class AppointmentComponent implements OnInit {
       }
     });
     this.loadPatients();
-    this.loadAppointmentTypes();
-
+    //this.loadAppointmentTypes();
+    this.getClinicList();
   }
 
   private loadAppointment() {
@@ -80,8 +88,9 @@ export class AppointmentComponent implements OnInit {
   public typeChanged() {
     let _the = this;
     setTimeout(() => {
-      if (_the.typeId && this.appointmentTypes) {
-        let types = this.appointmentTypes.filter(function (item) {
+      //if (_the.typeId && this.appointmentTypes) {
+        if (_the.typeId && this.appointmentTypeList) {
+        let types = this.appointmentTypeList.filter(function (item) {
           return item.typeId == _the.typeId;
         });
 
@@ -143,14 +152,38 @@ export class AppointmentComponent implements OnInit {
       this.appointmentService.AppointmentInfo.slotSizeId = _the.slotSizeId;
       this.appointmentService.AppointmentInfo.appointmentId = this.appointmentId;
 
-     //this.router.navigate(['app/appointment/confirm']);
-     this.dialogRef = this.dialog.open(AppointmentConfirmationPopupComponent, {
-      height: '300px',
-      width: '600px',
-      disableClose: true
-    });
+      //this.router.navigate(['app/appointment/confirm']);
+      this.dialogRef = this.dialog.open(AppointmentConfirmationPopupComponent, {
+        height: '300px',
+        width: '600px',
+        disableClose: true
+      });
     }
   }
 
+  getClinicList() {
+    this.adminService.getClinicList().subscribe(
+      (data: any) => {
+        this.clinicList = data;
+      }
+    )
+  }
+
+  getClinicAppointmentType(event: any) {
+    if (event.e != undefined && event != null) {
+      this.appointmentService.getClinicAppointmentType(event.itemData.clinicId).subscribe(
+        (data: any) => {
+          this.appointmentTypeList = data;
+          this.typeChanged();
+          if (this.appointmentId > 0) {
+            this.loadAppointment();
+          }
+        }
+      )
+    }
+    else {
+      return;
+    }
+  }
 
 }

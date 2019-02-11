@@ -101,6 +101,7 @@ export class OrgAppointmentComponent implements OnInit {
             );
         }
     }
+    
     onChange() {
         this.apptTypeName = this.apptTypeName.trim();
     }
