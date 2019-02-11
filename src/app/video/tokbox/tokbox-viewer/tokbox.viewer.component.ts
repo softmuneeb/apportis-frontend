@@ -24,7 +24,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
         , private userService: UserService
         , private router: Router
         , private notifier: NotifierService
-        , private loadingSpinner: Ng4LoadingSpinnerService
         , private ngZone: NgZone) {
     }
 
@@ -41,9 +40,16 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 this.session.on('streamDestroyed', (event) => {
                     this.session.off('streamDestroyed');
                     this.session.off('streamCreated');
+                   
                     this.ngZone.run(() => {
-                        this.closeVideo();
+                        this.publisher.unpublish();
+                        this.session.disconnect();
+                        // this.session.forceDisconnect(event.stream.connection, () => {
+
+                        // });
                     });
+
+                    this.redirect();
                 });
             })
                 .then(() => this.tokboxService.connect())
@@ -59,8 +65,11 @@ export class TokboxComponent implements OnInit, OnDestroy {
     }
 
     public closeVideo() {
-        this.loadingSpinner.show();
         this.publisher.unpublish();
+        this.redirect();
+    }
+
+    private redirect(){
         if (this.userService.CurrentUser) {
             if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
                 if (this.userService.appointmentId) {
@@ -76,6 +85,5 @@ export class TokboxComponent implements OnInit, OnDestroy {
         else
             this.router.navigate(['/signin']);
     }
-
 }
 
