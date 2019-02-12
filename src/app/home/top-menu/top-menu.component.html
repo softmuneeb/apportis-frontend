@@ -1,8 +1,8 @@
-<nav class="navbar navbar-expand-lg fixed-top px-3" style="padding:5px; box-shadow: 0 1px 1px 0px #ddd; background-color: #fff;">
+<nav class="navbar navbar-expand fixed-top px-3" style="padding:5px; box-shadow: 0 1px 1px 0px #ddd; background-color: #fff;">
   <button type="button" class="btn btn-apportis-outline-primary mr-3" (click)="onToggleSidebar()">
     <i class="fas fa-bars"></i>
   </button>
-  <a class="navbar-brand" style="padding-top:0px;">
+  <a class="navbar-brand mr-auto" style="padding-top:0px;">
     <img *ngIf="role == 'Patient' || role == 'System Admin'" src="../../assets/Apportis-logo.png" alt="logo-dark" style="max-width:180px;max-height:50px">
     <img *ngIf="role == 'Clinician' || role == 'Organization Admin' || role == 'Clinic Admin'" src={{orgLogoImageUrl}}
       alt="logo-dark" style="width:180px;height:50px">
@@ -34,7 +34,7 @@
             <img *ngIf="profileImageUrl" style="height:35px;border-radius: 16px;width: 35px;vertical-align: top;" class="img-circle"
               [src]="profileImageUrl">
             <i *ngIf="!profileImageUrl" class="fas fa-user-circle img-circle" style="font-size:20px;vertical-align: super;"></i>
-            <div style="display: inline-block;margin-left: 10px;">
+            <div class="d-none d-md-inline-block" style="display: inline-block;margin-left: 10px;">
               <div style="line-height: 1;"> {{username}}</div>
               <div style="line-height: 1;font-size: 12px;">{{role!='Patient'?role:'Client'}}</div>
             </div>

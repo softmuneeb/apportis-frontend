@@ -38,6 +38,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public oldName;
   public oldScheduleId: number = 0;;
 
+  public scheduleInfo: any;
+
   @ViewChild('ctlMsgBox') ctlMsgBox;
 
   constructor(public dialog: MatDialog
@@ -156,6 +158,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public editSchedule(schedule) {
     this.scheduleId = schedule.scheduleId;
     this.scheduleService.getSchedule(schedule.scheduleId).subscribe((info: any) => {
+      this.scheduleInfo = info;
       this.startDt = new Date(info.startDt);
       this.endDt = new Date(info.endDt);
       this.name = info.name;
@@ -176,7 +179,9 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       height: '300px',
       width: '600px',
       disableClose: true,
-      data: { 'date': e.date }
+      data: { 'date': e.date,
+              'scheduleHours': this.scheduleInfo.scheduleHours
+            }
     });
     this.editEvent(e.date);
   }

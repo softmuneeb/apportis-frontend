@@ -22,6 +22,7 @@ export class SchedulePopupComponent implements OnInit {
     public hideWeekDays: boolean = false;
     private eventId: number;
     public showMessage: boolean = false;
+    public showOverlappingMessage: boolean = false;
     public isSubmitted: boolean = false;
 
     constructor(
@@ -76,6 +77,7 @@ export class SchedulePopupComponent implements OnInit {
     }
 
     private isValid() {
+        debugger;
         let date: Date = new Date();
         let start: Date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.startTime);
         let end: Date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.endTime);
@@ -84,14 +86,67 @@ export class SchedulePopupComponent implements OnInit {
         }
         if (start.getTime() > end.getTime()) {
             this.showMessage = true;
+            this.showOverlappingMessage = false;
             return false;
+        }
+        for (let hour of this.data.scheduleHours) {
+            let scheduleStarttime = new Date (date.getFullYear() + '/' + (date.getMonth() + 1) + '/' +                  date.getDate() + ' ' + hour.startTime);
+
+            if (this.sun && hour.dayofWeek == 0) {
+                if (start.getTime() < scheduleStarttime.getTime() && end.getTime() > scheduleStarttime.getTime()) {
+                    this.showOverlappingMessage = true;
+                    this.showMessage = false;
+                    return false;
+                }
+            }
+            if (this.mon && hour.dayofWeek == 1) {
+                if (start.getTime() < scheduleStarttime.getTime() && end.getTime() > scheduleStarttime.getTime()) {
+                    this.showOverlappingMessage = true;
+                    this.showMessage = false;
+                    return false;
+                }
+            }
+            if (this.tue && hour.dayofWeek == 2) {
+                if (start.getTime() < scheduleStarttime.getTime() && end.getTime() > scheduleStarttime.getTime()) {
+                    this.showOverlappingMessage = true;
+                    this.showMessage = false;
+                    return false;
+                }
+            }
+            if (this.wed && hour.dayofWeek == 3) {
+                if (start.getTime() < scheduleStarttime.getTime() && end.getTime() > scheduleStarttime.getTime()) {
+                    this.showOverlappingMessage = true;
+                    this.showMessage = false;
+                    return false;
+                }
+            }
+            if (this.thu && hour.dayofWeek == 4) {
+                if (start.getTime() < scheduleStarttime.getTime() && end.getTime() > scheduleStarttime.getTime()) {
+                    this.showOverlappingMessage = true;
+                    this.showMessage = false;
+                    return false;
+                }
+            }
+            if (this.fri && hour.dayofWeek == 5) {
+                if (start.getTime() < scheduleStarttime.getTime() && end.getTime() > scheduleStarttime.getTime()) {
+                    this.showOverlappingMessage = true;
+                    this.showMessage = false;
+                    return false;
+                }
+            }
+            if (this.sat && hour.dayofWeek == 6) {
+                if (start.getTime() < scheduleStarttime.getTime() && end.getTime() > scheduleStarttime.getTime()) {
+                    this.showOverlappingMessage = true;
+                    this.showMessage = false;
+                    return false;
+                }
+            }
         }
         return true;
     }
 
 
     public addSchedule() {
-       
         this.showMessage = false;
         this.isSubmitted = true;
         if (this.isValid()) {

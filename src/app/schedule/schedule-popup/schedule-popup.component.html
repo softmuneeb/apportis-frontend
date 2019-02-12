@@ -28,7 +28,14 @@
         End time should be greater than start time.
     </span>
 </div>
-<div [ngStyle]="{'marginTop': !showMessage?'40px':'10px'}">
+
+<div *ngIf="showOverlappingMessage">
+    <span style="color:red;">
+        End time should not overlap existing schedule.
+    </span>
+</div>
+
+<div [ngStyle]="{'marginTop': (!showMessage && !showOverlappingMessage)?'40px':'10px'}">
     <div style="display:inline-block;width:54px;">
         <button class="btn btn-apportis-primary btn-block" (click)="addSchedule()">Add</button>
     </div>
