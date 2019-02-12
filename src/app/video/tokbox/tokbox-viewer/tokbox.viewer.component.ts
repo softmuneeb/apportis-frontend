@@ -35,21 +35,16 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.streams.push(event.stream);
                     this.publisher.moveRightCorner();
                     this.changeDetectorRef.detectChanges();
-
                 });
-                this.session.on('streamDestroyed', (event) => {
-                    this.session.off('streamDestroyed');
-                    this.session.off('streamCreated');
-                   
+
+                this.session.on('streamDestroyed', (event) => {                  
                     this.ngZone.run(() => {
+                        this.session.off('streamDestroyed');
+                        this.session.off('streamCreated');
                         this.publisher.unpublish();
                         this.session.disconnect();
-                        // this.session.forceDisconnect(event.stream.connection, () => {
-
-                        // });
-                    });
-
-                    this.redirect();
+                        this.redirect();
+                    });                  
                 });
             })
                 .then(() => this.tokboxService.connect())
@@ -66,6 +61,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
     public closeVideo() {
         this.publisher.unpublish();
+        this.session.off('streamDestroyed');
+        this.session.off('streamCreated');
         this.redirect();
     }
 

@@ -8,8 +8,8 @@ import { environment } from 'src/environments/environment';
 export class TokboxService {
     session: OT.Session;
     token: string;
-    API_KEY: string = '46255232';
-    SESSION_ID: string = '2_MX40NjI1NTIzMn5-MTU0ODEzOTgyNzczNH5HZ0o2aWI2bk42VzJKTHNmVURoSzdWQWZ-UH4';
+    API_KEY: string = '46255142';
+    SESSION_ID: string = '2_MX40NjI1NTE0Mn5-MTU0OTk3NjY5NTY2NX51Q3RwUUZzd3NtUmF1WnRidW5KTmpxOWR-UH4';
     // TOKEN: string = 'T1==cGFydG5lcl9pZD00NjI1NTIzMiZzaWc9ZmU1ZjY3MWQ2NDExMjhjOThiMTZmMzQzNDYxMThkY2FhNjgxMjIyNTpzZXNzaW9uX2lkPTJfTVg0ME5qSTFOVEl6TW41LU1UVTBPREV6T1RneU56Y3pOSDVIWjBvMmFXSTJiazQyVnpKS1RITm1WVVJvU3pkV1FXWi1VSDQmY3JlYXRlX3RpbWU9MTU0ODIyNjY3OSZub25jZT03MTE5MDQmcm9sZT1QVUJMSVNIRVI=';
     private videoApiUrl = environment.apibaseUrl + "/video/";
 
