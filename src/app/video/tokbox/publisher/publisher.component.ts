@@ -1,4 +1,4 @@
-import { Component, ElementRef, AfterViewInit, ViewChild, Input, Output, EventEmitter } from '@angular/core';
+import { Component, ElementRef, AfterViewInit, ViewChild, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { TokboxService } from '../tokbox-viewer/tokbox.service';
 
 declare var jQuery: any;
@@ -12,7 +12,7 @@ const publish = () => {
   templateUrl: './publisher.component.html'
 })
 
-export class PublisherComponent implements AfterViewInit {
+export class PublisherComponent implements OnInit {
   @ViewChild('publisherDiv') publisherDiv: ElementRef;
   @Input() session: OT.Session;
   @Output() videoClosed = new EventEmitter();
@@ -23,17 +23,17 @@ export class PublisherComponent implements AfterViewInit {
     this.publishing = false;
   }
 
-  ngAfterViewInit() {
+  ngOnInit() {
     const OT = this.opentokService.getOT();
     this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append' });
 
-    if (this.session) {
-      if (this.session['isConnected']()) {
-        this.publish();
-      }
-      else
-        this.session.on('sessionConnected', () => this.publish());
-    }
+    // if (this.session) {
+    //   if (this.session['isConnected']()) {
+    //     this.publish();
+    //   }
+    //   else
+    //     this.session.on('sessionConnected', () => this.publish());
+    // }
   }
 
   public closeVideo() {
@@ -51,8 +51,11 @@ export class PublisherComponent implements AfterViewInit {
   }
 
   unpublish() {
-    this.session.unpublish(this.publisher);
-    this.publisher.destroy();
+    if (this.session) {
+      this.session.unpublish(this.publisher);
+      this.session.disconnect();
+      this.session = null;
+    }
   }
 
   moveRightCorner() {

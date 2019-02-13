@@ -56,16 +56,22 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
                 this.session.on('streamDestroyed', (event) => {
                     this.ngZone.run(() => {
+                        console.log('streamDestroyed');
                         this.session.off('streamDestroyed');
                         this.session.off('streamCreated');
                         this.publisher.unpublish();
-                        this.session.disconnect();
+                        //setTimeout(() => {
+
+                        //}, 1000);
+
                         this.redirect();
                         //this.closeVideo();
                     });
                 });
             })
-                .then(() => this.tokboxService.connect())
+                .then(() => this.tokboxService.connect().then(() => {
+                    this.publisher.publish();
+                }))
                 .catch((err) => {
                     this.notifier.getConfig().behaviour.autoHide = false;
                     this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
@@ -77,13 +83,15 @@ export class TokboxComponent implements OnInit, OnDestroy {
         this.session = null;
     }
     public closeVideo() {
+        this.session.off('streamDestroyed');
+        this.session.off('streamCreated');
         this.ngZone.run(() => {
-            this.publisher.unpublish();
-            this.session.off('streamDestroyed');
-            this.session.off('streamCreated');
+
             for (let i = 0; i < this.subscribers.length; i++) {
                 this.session.unsubscribe(this.subscribers[i]);
             }
+
+            this.publisher.unpublish();
             // this.session.disconnect();
             this.redirect();
         });
