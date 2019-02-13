@@ -21,10 +21,11 @@
                         [(ngModel)]="appointmentTypesList" [valueField]="'appointmentTypeId'" [dataSource]="orgAppointmentList"></multi-select-dropdown>
                 </div>
                 <div class="col-md-4" *ngIf="showDetails">
+                    <label class="control-label" for="ClinicOrgImage">Organization Logo Image</label>
                     <a (click)="imageClicked()">
                         <span id="noImg" class="logospan" *ngIf="!isImageSet">Click here to upload the logo</span>
-                        <img id="img2" src={{profileImageUrl}} class="img-fluid" style="height:100px" *ngIf="isImageSet">
-                        <img src="#" [hidden]="true" class="img-circle img-display" id="profileImage" (click)="imageClicked()">
+                        <img id="img2" src={{profileImageUrl}} class="img-fluid" style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;" *ngIf="isImageSet">
+                        <img src="#" [hidden]="true" class="img-circle img-display" id="profileImage" (click)="imageClicked()" style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;">
                     </a>
                     <br>
                     <input style="display:none;" accept="image/*" type="file" id="profileFile" #file (change)="fileChanged(file.files,$event)">
@@ -33,7 +34,7 @@
         </div>
     </div>
     <div *ngIf="showDetails">
-        <div class="row" style="padding:10px;" *ngIf="role == 'System Admin'">
+        <div class="row" style="padding-top:10px;" *ngIf="role == 'System Admin'">
             <div class="col-md-8">
                 <div class="col-md-6">
                     <button style="width:100px;float:left;" (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary">Cancel</button>
@@ -44,7 +45,7 @@
             </div>
         </div>
 
-        <div class="row" style="padding:10px;" *ngIf="role == 'Organization Admin'">
+        <div class="row" style="padding-top:10px;" *ngIf="role == 'Organization Admin'">
             <div class="col-md-8">
                 <div class="col-md-6">
                     <button [disabled]="!clinicOrgName" (click)="onOrgSave()" style="width:100px;float:left;" class="btn btn-sm btn-apportis-tertiary">Save</button>

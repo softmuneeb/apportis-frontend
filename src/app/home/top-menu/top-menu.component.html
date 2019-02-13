@@ -2,7 +2,7 @@
   <button type="button" class="btn btn-apportis-outline-primary mr-3" (click)="onToggleSidebar()">
     <i class="fas fa-bars"></i>
   </button>
-  <a class="navbar-brand mr-auto" style="padding-top:0px;">
+  <a class="navbar-brand mr-auto" style="padding-top: 0.2rem; padding-bottom: .2rem;">
     <img *ngIf="role == 'Patient' || role == 'System Admin'" src="../../assets/Apportis-logo.png" alt="logo-dark" style="max-width:180px;max-height:50px">
     <img *ngIf="role == 'Clinician' || role == 'Organization Admin' || role == 'Clinic Admin'" src={{orgLogoImageUrl}}
       alt="logo-dark" style="width:180px;height:50px">
@@ -13,7 +13,7 @@
     <span class="navbar-toggler-icon"></span>
   </button>
 
-  <div id="topMenuContent" class="navbar-collapse collapse mr-1">
+  <div id="topMenuContent" class="navbar-collapse collapse">
     <div class="ml-auto">
       <button [disabled]="isHelpNowRequested" *ngIf="role == 'Patient'" class="btn btn-apportis-primary btn-block help-now-btn"
         (click)="helpNow()">
@@ -30,7 +30,7 @@
       <ul class="navbar-nav ml-auto" style="display: inline-block;">
         <li class="nav-item dropdown ml-auto">
           <a class="nav-link dropdown-toggle ml-auto" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown"
-            aria-haspopup="true" aria-expanded="false">
+            aria-haspopup="true" aria-expanded="false" style="padding-right: 0px !important">
             <img *ngIf="profileImageUrl" style="height:35px;border-radius: 16px;width: 35px;vertical-align: top;" class="img-circle"
               [src]="profileImageUrl">
             <i *ngIf="!profileImageUrl" class="fas fa-user-circle img-circle" style="font-size:20px;vertical-align: super;"></i>

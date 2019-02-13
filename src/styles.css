@@ -322,3 +322,13 @@ app-publisher div{
     border-radius: 15px;
 }
 
+/* Syncfusion input height */
+.e-input-group {
+    height: calc(2.25rem + 2px);
+    
+}
+
+.e-input-group:focus {
+    box-shadow: none !important;
+    border-color: #0eafb5 !important; 
+}

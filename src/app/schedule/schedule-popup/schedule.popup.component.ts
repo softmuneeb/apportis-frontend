@@ -23,6 +23,7 @@ export class SchedulePopupComponent implements OnInit {
     private eventId: number;
     public showMessage: boolean = false;
     public showOverlappingMessage: boolean = false;
+    public overlappingMessage: string = '';
     public isSubmitted: boolean = false;
 
     constructor(
@@ -90,54 +91,41 @@ export class SchedulePopupComponent implements OnInit {
             return false;
         }
         for (let hour of this.data.scheduleHours) {
-            let scheduleStarttime = new Date (date.getFullYear() + '/' + (date.getMonth() + 1) + '/' +                  date.getDate() + ' ' + hour.startTime);
+            let scheduleStartTime = new Date (date.getFullYear() + '/' + (date.getMonth() + 1) + '/' +                  date.getDate() + ' ' + hour.startTime);
+            let scheduleEndTime = new Date (date.getFullYear() + '/' + (date.getMonth() + 1) + '/' +                  date.getDate() + ' ' + hour.endTime);
 
             if (this.sun && hour.dayofWeek == 0) {
-                if (start.getTime() < scheduleStarttime.getTime() && end.getTime() > scheduleStarttime.getTime()) {
-                    this.showOverlappingMessage = true;
-                    this.showMessage = false;
+                if (this.checkHourOverlap(start, end, scheduleStartTime, scheduleEndTime) == false) {
                     return false;
                 }
             }
             if (this.mon && hour.dayofWeek == 1) {
-                if (start.getTime() < scheduleStarttime.getTime() && end.getTime() > scheduleStarttime.getTime()) {
-                    this.showOverlappingMessage = true;
-                    this.showMessage = false;
+                if (this.checkHourOverlap(start, end, scheduleStartTime, scheduleEndTime) == false) {
                     return false;
                 }
             }
             if (this.tue && hour.dayofWeek == 2) {
-                if (start.getTime() < scheduleStarttime.getTime() && end.getTime() > scheduleStarttime.getTime()) {
-                    this.showOverlappingMessage = true;
-                    this.showMessage = false;
+                if (this.checkHourOverlap(start, end, scheduleStartTime, scheduleEndTime) == false) {
                     return false;
                 }
             }
             if (this.wed && hour.dayofWeek == 3) {
-                if (start.getTime() < scheduleStarttime.getTime() && end.getTime() > scheduleStarttime.getTime()) {
-                    this.showOverlappingMessage = true;
-                    this.showMessage = false;
+                if (this.checkHourOverlap(start, end, scheduleStartTime, scheduleEndTime) == false) {
                     return false;
                 }
             }
             if (this.thu && hour.dayofWeek == 4) {
-                if (start.getTime() < scheduleStarttime.getTime() && end.getTime() > scheduleStarttime.getTime()) {
-                    this.showOverlappingMessage = true;
-                    this.showMessage = false;
+                if (this.checkHourOverlap(start, end, scheduleStartTime, scheduleEndTime) == false) {
                     return false;
                 }
             }
             if (this.fri && hour.dayofWeek == 5) {
-                if (start.getTime() < scheduleStarttime.getTime() && end.getTime() > scheduleStarttime.getTime()) {
-                    this.showOverlappingMessage = true;
-                    this.showMessage = false;
+                if (this.checkHourOverlap(start, end, scheduleStartTime, scheduleEndTime) == false) {
                     return false;
                 }
             }
             if (this.sat && hour.dayofWeek == 6) {
-                if (start.getTime() < scheduleStarttime.getTime() && end.getTime() > scheduleStarttime.getTime()) {
-                    this.showOverlappingMessage = true;
-                    this.showMessage = false;
+                if (this.checkHourOverlap(start, end, scheduleStartTime, scheduleEndTime) == false) {
                     return false;
                 }
             }
@@ -204,6 +192,21 @@ export class SchedulePopupComponent implements OnInit {
             case 6:
                 this.sat = true;
                 break;
+        }
+    }
+
+    checkHourOverlap(start: Date, end: Date, scheduleStartTime: Date, scheduleEndTime: Date) {
+        if ( (scheduleStartTime.getTime() <= start.getTime()) && (start.getTime() <= scheduleEndTime.getTime())) {
+            this.showOverlappingMessage = true;
+            this.overlappingMessage = 'Start time should not overlap existing schedule.';
+            this.showMessage = false;
+            return false;
+        }
+        if (start.getTime() < scheduleStartTime.getTime() && end.getTime() > scheduleStartTime.getTime()) {
+            this.showOverlappingMessage = true;
+            this.overlappingMessage = 'End time should not overlap existing schedule.';
+            this.showMessage = false;
+            return false;
         }
     }
 }

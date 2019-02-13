@@ -36,6 +36,9 @@ export class UserListComponent implements OnInit {
   }
 
   getUserList() {
+    if (this.role == null || this.role == undefined){
+      this.role = '';
+    }
     this.adminService.getUserList(this.firstName, this.lastName, this.role).subscribe(
       (data: any) => {
         this.userList = data;
@@ -47,7 +50,7 @@ export class UserListComponent implements OnInit {
   getApplicationRole() {
     var emptyRole: RoleInfo = new RoleInfo();
     emptyRole.application_role_id = "";
-    emptyRole.role_name = "";
+    emptyRole.role_name = "All";
     this.adminService.getApplicationRole().subscribe(
       (data: any) => {
         this.roleList = data;
