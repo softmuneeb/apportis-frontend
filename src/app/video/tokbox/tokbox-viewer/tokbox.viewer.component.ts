@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef, ViewChild, OnDestroy, NgZone } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, ViewChild, OnDestroy, NgZone, ViewChildren } from '@angular/core';
 import { TokboxService } from './tokbox.service';
 import * as OT from '@opentok/client';
 import { UserService } from 'src/app/user/user.service';
@@ -18,6 +18,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     public streams: Array<OT.Stream> = [];
 
     @ViewChild('publisher') publisher: PublisherComponent;
+    @ViewChildren('subscribe') subscribers;
 
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
@@ -37,14 +38,15 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.changeDetectorRef.detectChanges();
                 });
 
-                this.session.on('streamDestroyed', (event) => {                  
+                this.session.on('streamDestroyed', (event) => {
                     this.ngZone.run(() => {
                         this.session.off('streamDestroyed');
                         this.session.off('streamCreated');
                         this.publisher.unpublish();
                         this.session.disconnect();
                         this.redirect();
-                    });                  
+                        //this.closeVideo();
+                    });
                 });
             })
                 .then(() => this.tokboxService.connect())
@@ -56,17 +58,22 @@ export class TokboxComponent implements OnInit, OnDestroy {
     }
 
     ngOnDestroy(): void {
-
+        this.session = null;
     }
-
     public closeVideo() {
-        this.publisher.unpublish();
-        this.session.off('streamDestroyed');
-        this.session.off('streamCreated');
-        this.redirect();
+        this.ngZone.run(() => {
+            this.publisher.unpublish();
+            this.session.off('streamDestroyed');
+            this.session.off('streamCreated');
+            // for (let i = 0; i < this.subscribers.length; i++) {
+            //     this.session.unsubscribe(this.subscribers[i]);
+            // }
+            // this.session.disconnect();
+            this.redirect();
+        });
     }
 
-    private redirect(){
+    private redirect() {
         if (this.userService.CurrentUser) {
             if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
                 if (this.userService.appointmentId) {

@@ -31,7 +31,8 @@ export class PublisherComponent implements AfterViewInit {
       if (this.session['isConnected']()) {
         this.publish();
       }
-      this.session.on('sessionConnected', () => this.publish());
+      else
+        this.session.on('sessionConnected', () => this.publish());
     }
   }
 
@@ -51,6 +52,7 @@ export class PublisherComponent implements AfterViewInit {
 
   unpublish() {
     this.session.unpublish(this.publisher);
+    this.publisher.destroy();
   }
 
   moveRightCorner() {
