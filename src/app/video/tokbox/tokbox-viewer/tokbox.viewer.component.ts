@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef, ViewChild, OnDestroy, NgZone, ViewChildren } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, ViewChild, OnDestroy, NgZone, ViewChildren, ElementRef } from '@angular/core';
 import { TokboxService } from './tokbox.service';
 import * as OT from '@opentok/client';
 import { UserService } from 'src/app/user/user.service';
@@ -6,7 +6,6 @@ import { Router } from '@angular/router';
 import { PublisherComponent } from '../publisher/publisher.component';
 import { Role } from 'src/app/common';
 import { NotifierService } from "angular-notifier";
-import { Ng4LoadingSpinnerService } from 'ng4-loading-spinner';
 
 @Component({
     selector: 'app-tokbox',
@@ -16,9 +15,12 @@ import { Ng4LoadingSpinnerService } from 'ng4-loading-spinner';
 export class TokboxComponent implements OnInit, OnDestroy {
     public session: OT.Session;
     public streams: Array<OT.Stream> = [];
+    public videoStream: OT.Stream;
+    public audioStream: OT.Stream;
+    public subscribers: Array<any> = [];
 
     @ViewChild('publisher') publisher: PublisherComponent;
-    @ViewChildren('subscribe') subscribers;
+    @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
 
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
@@ -33,6 +35,20 @@ export class TokboxComponent implements OnInit, OnDestroy {
             this.tokboxService.initSession(info.token).then((session: OT.Session) => {
                 this.session = session;
                 this.session.on('streamCreated', (event) => {
+                    let subscriber;
+                    if (event.stream.hasVideo) {
+                        this.videoStream = event.stream;
+                        subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+                            if (err) {
+                                alert(err.message);
+                            }
+                        });
+                    }
+                    else {
+                        this.audioStream = event.stream;
+                        subscriber = this.session.subscribe(event.stream);
+                    }
+                    this.subscribers.push(subscriber);
                     this.streams.push(event.stream);
                     this.publisher.moveRightCorner();
                     this.changeDetectorRef.detectChanges();
@@ -65,9 +81,9 @@ export class TokboxComponent implements OnInit, OnDestroy {
             this.publisher.unpublish();
             this.session.off('streamDestroyed');
             this.session.off('streamCreated');
-            // for (let i = 0; i < this.subscribers.length; i++) {
-            //     this.session.unsubscribe(this.subscribers[i]);
-            // }
+            for (let i = 0; i < this.subscribers.length; i++) {
+                this.session.unsubscribe(this.subscribers[i]);
+            }
             // this.session.disconnect();
             this.redirect();
         });

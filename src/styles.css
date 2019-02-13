@@ -304,15 +304,11 @@ app-publisher div{
     height: 100% !important;
     width: 100% !important;
 }
-app-subscriber{
-    display: block;
-    height: 100%; 
-}
-
-app-subscriber div{
+.OT_subscriber{
     height: 100% !important;
     width: 100% !important;
 }
+
 .video-close{
     font-size: 20px;
     position: fixed;
