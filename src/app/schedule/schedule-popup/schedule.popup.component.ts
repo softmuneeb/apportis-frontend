@@ -59,9 +59,9 @@ export class SchedulePopupComponent implements OnInit {
     }
 
     private loadTimes() {
-        this.times.push({ 'name': ("12:00 AM"), 'value': "12:00 AM" });
-        this.times.push({ 'name': ("12:30 AM"), 'value': "12:30 AM" });
-        for (let i = 1; i < 12; i++) {
+        this.times.push({ 'name': ("08:00 AM"), 'value': "08:00 AM" });
+        this.times.push({ 'name': ("08:30 AM"), 'value': "08:30 AM" });
+        for (let i = 9; i < 12; i++) {
             this.times.push({ 'name': ("0" + i).slice(-2) + ':00 AM', 'value': ("0" + i).slice(-2) + ':00 AM' });
             this.times.push({ 'name': ("0" + i).slice(-2) + ':30 AM', 'value': ("0" + i).slice(-2) + ':30 AM' });
         }
