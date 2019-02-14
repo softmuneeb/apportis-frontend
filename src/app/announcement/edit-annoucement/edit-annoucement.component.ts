@@ -53,6 +53,7 @@ export class EditAnnoucementComponent implements OnInit {
       this.notifier.notify('error', 'End Date should be greater than start date');
     }
     else {
+      debugger;
       this.announcementService.createAnnouncement(this.announcementInfo).subscribe(
         (data: any) => {
           this.router.navigate(["/app/announcement"]);

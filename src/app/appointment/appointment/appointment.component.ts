@@ -116,6 +116,7 @@ export class AppointmentComponent implements OnInit {
   }
 
   private loadSchedules() {
+    debugger;
     let slotSize = this.getSlotSize();
     if (slotSize > 0 && this.selectedDate) {
       let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();

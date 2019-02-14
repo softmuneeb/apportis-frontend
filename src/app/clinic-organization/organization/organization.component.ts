@@ -121,7 +121,7 @@ export class OrganizationComponent implements OnInit {
         )
     }
     getDetails() {
-
+        debugger;
         if (this.route.snapshot.queryParams[""] != null || this.role == "Organization Admin") {
             this.orgService.getOrganizationDetails(this.route.snapshot.queryParams[""]).subscribe(
                 (data: any) => {

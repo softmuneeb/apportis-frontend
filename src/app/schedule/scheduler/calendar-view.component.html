@@ -59,7 +59,7 @@
     <div style="margin-top:20px"></div>
     <div style="font-size:13px !important">
       <mwl-calendar-week-view [hourSegments]="!isHourly?2:1" (hourSegmentClicked)="onDayClick($event)" [viewDate]="viewDate"
-        [events]="events" [refresh]="refresh">
+        [events]="events" [refresh]="refresh" [dayStartHour]="8" [dayEndHour]="23">
       </mwl-calendar-week-view>
     </div>
 

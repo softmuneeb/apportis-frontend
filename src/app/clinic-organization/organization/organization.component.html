@@ -22,13 +22,15 @@
                 </div>
                 <div class="col-md-4" *ngIf="showDetails">
                     <label class="control-label" for="ClinicOrgImage">Organization Logo Image</label>
+                    
                     <a (click)="imageClicked()">
-                        <span id="noImg" class="logospan" *ngIf="!isImageSet">Click here to upload the logo</span>
+                        <span id="noImg" class="logospan" *ngIf="!isImageSet">Click here to upload logo (Recommended 180px by 50px for best image quality)</span>
                         <img id="img2" src={{profileImageUrl}} class="img-fluid" style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;" *ngIf="isImageSet">
                         <img src="#" [hidden]="true" class="img-circle img-display" id="profileImage" (click)="imageClicked()" style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;">
                     </a>
                     <br>
                     <input style="display:none;" accept="image/*" type="file" id="profileFile" #file (change)="fileChanged(file.files,$event)">
+                    
                 </div>
             </div>
         </div>
