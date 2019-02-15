@@ -78,29 +78,40 @@ export class TopMenuComponent implements OnInit {
   }
 
   public emergencyChanged() {
-    if (this.isReadyForEmergency) {
-      this.userService.enableEmergency(true).subscribe();
-      this.apportisService.connection.on('helpNowRequested', (id: any) => {
-        if (!this.showHelp) {
-          this.patientId = id;
-          this.showHelp = true;
-          this.apportisService.connection.on('helpNowCancelled', () => {
-            this.showHelp = false;
-            this.apportisService.connection.off('helpNowCancelled');
-          })
-        }
-      });
+    if (this.apportisService.isConnected) {
+      if (this.isReadyForEmergency) {
+        this.userService.enableEmergency(true).subscribe();
+        this.apportisService.connection.on('helpNowRequested', (id: any) => {
+          if (!this.showHelp) {
+            this.patientId = id;
+            this.showHelp = true;
+            this.apportisService.connection.on('helpNowCancelled', () => {
+              this.showHelp = false;
+              this.apportisService.connection.off('helpNowCancelled');
+            })
+          }
+        });
+      }
+      else {
+        this.apportisService.connection.off('helpNowRequested');
+        this.userService.enableEmergency(false).subscribe();
+      }
     }
     else {
-      this.apportisService.connection.off('helpNowRequested');
-      this.userService.enableEmergency(false).subscribe();
+      this.msgbox.alert('Connection to the server is not established. Please try again after some time.', '');
+      setTimeout(() => {
+        this.isReadyForEmergency = false;
+      });
     }
   }
 
   helpNow() {
     if (this.apportisService.isConnected) {
       this.isHelpNowRequested = true;
-      navigator.geolocation.getCurrentPosition(this.sendHelpNow.bind(this));
+      navigator.geolocation.getCurrentPosition(this.sendHelpNow.bind(this), () => {
+        this.isHelpNowRequested = false;
+        this.msgbox.alert('Your location is not available. Please refresh your screen and try again after some time.', '');
+      }, { timeout: 5000 });
     }
     else {
       this.msgbox.alert('Connection to the server is not established. Please try again after some time.', '');
@@ -123,6 +134,11 @@ export class TopMenuComponent implements OnInit {
     info.longitude = position.coords.longitude;
 
     this.patientService.helpNow(info).subscribe(status => {
+      if (!status) {
+        this.isHelpNowRequested = false;
+        this.apportisService.connection.off('ClinicianAvailable');
+        this.msgbox.alert('Error occured. Please try again after some time.', '');
+      }
     }, (err => {
       this.isHelpNowRequested = false;
       this.apportisService.connection.off('ClinicianAvailable');
