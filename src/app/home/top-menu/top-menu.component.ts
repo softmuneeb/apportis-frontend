@@ -109,8 +109,7 @@ export class TopMenuComponent implements OnInit {
     if (this.apportisService.isConnected) {
       this.isHelpNowRequested = true;
       navigator.geolocation.getCurrentPosition(this.sendHelpNow.bind(this), () => {
-        this.isHelpNowRequested = false;
-        this.msgbox.alert('Your location is not available. Please refresh your screen and try again after some time.', '');
+        this.sendHelpNow(null);
       }, { timeout: 5000 });
     }
     else {
@@ -130,8 +129,10 @@ export class TopMenuComponent implements OnInit {
     });
 
     let info: any = {};
-    info.latitude = position.coords.latitude;
-    info.longitude = position.coords.longitude;
+    if (position) {
+      info.latitude = position.coords.latitude;
+      info.longitude = position.coords.longitude;
+    }
 
     this.patientService.helpNow(info).subscribe(status => {
       if (!status) {
