@@ -180,7 +180,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       width: '600px',
       disableClose: true,
       data: { 'date': e.date,
-              'scheduleHours': this.scheduleInfo.scheduleHours
+              'scheduleHours': this.scheduleInfo.scheduleHours,
+              'isHourly' : this.isHourly
             }
     });
     this.editEvent(e.date);

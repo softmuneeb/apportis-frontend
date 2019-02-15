@@ -159,6 +159,7 @@ a, a:hover {
 .mat-slide-toggle.mat-checked .mat-slide-toggle-bar{
     background-color: red;
 }
+
 .cal-week-view .cal-event-actions{
     float: right;
 }

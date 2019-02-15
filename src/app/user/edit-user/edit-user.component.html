@@ -3,8 +3,8 @@
     <h5>{{title}}</h5>
   </div>
 </div>
- 
-<form #userForm="ngForm" >
+
+<form #userForm="ngForm">
   <div class="container mt-4 form-group required">
     <div class="row" style="margin:15px;">
       <div class="col-md-6">
@@ -14,16 +14,16 @@
       </div>
       <div class="col-md-6">
         <label class="control-label" for="lastName">Last Name</label>
-        <input name="lastName" type="text" required #lastName="ngModel" class="form-control" id="lastName" [(ngModel)]="userInfo.lastName"
-          [class.is-invalid]="lastName.invalid && lastName.touched">
+        <input name="lastName" type="text" required #lastName="ngModel" class="form-control" id="lastName"
+          [(ngModel)]="userInfo.lastName" [class.is-invalid]="lastName.invalid && lastName.touched">
       </div>
     </div>
 
     <div class="row" style="margin:15px;">
       <div class="col-md-6">
         <label class="control-label" for="email">Email</label>
-        <input name="email" type="email" required #email="ngModel" class="form-control" id="email" [(ngModel)]="userInfo.email" [pattern]="emailPattern"
-          [class.is-invalid]="email.invalid && email.touched">
+        <input name="email" type="email" required #email="ngModel" class="form-control" id="email"
+          [(ngModel)]="userInfo.email" [pattern]="emailPattern" [class.is-invalid]="email.invalid && email.touched">
       </div>
       <div class="col-md-6">
         <label class="control-label" for="role">Role</label>
@@ -31,14 +31,22 @@
          required #role="ngModel" [class.is-invalid]="role.invalid && role.touched">
           <option *ngFor="let userRole of roleList" value={{userRole.application_role_id}} [attr.selected]="userInfo.roleName === userRole.role_name ? 'selected' : null">{{userRole.role_name}}</option>
         </select>
+
+        <!-- <multi-select-dropdown MultiSelectRequired #role="ngModel" name="role" [textField]="'role_name'"
+          [valueField]="'application_role_id'" [dataSource]="roleList" [(ngModel)]="userInfo.roleId"
+          [class.is-invalid]="role.invalid && role.touched"></multi-select-dropdown> -->
+
+        <!-- <ejs-dropdownlist required (change)="showRoleSelect()" #role="ngModel" name="role" [dataSource]='roleList' [fields]="{text: 'role_name', value: 'application_role_id'}"
+          [(ngModel)]="userInfo.roleId" [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist> -->
+
       </div>
     </div>
     <div class="row" style="margin:15px;" *ngIf="showClinicField">
       <div class="col-md-6">
-          <label class="control-label" for="role">Clinics</label>
-          <multi-select-dropdown  MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'" 
-            [valueField]="'clinicId'" [dataSource]="clinicList" 
-            [(ngModel)]="userInfo.clinics" [class.is-invalid]="clinics.invalid && clinics.touched"  [showSelectAll]="true"></multi-select-dropdown>
+        <label class="control-label" for="role">Clinics</label>
+        <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
+          [valueField]="'clinicId'" [dataSource]="clinicList" [(ngModel)]="userInfo.clinics"
+          [class.is-invalid]="clinics.invalid && clinics.touched" [showSelectAll]="true"></multi-select-dropdown>
 
       </div>
     </div>
@@ -46,10 +54,12 @@
 </form>
 
 <div class="row" style="padding:10px;">
-  <div class="col-sm-2 offset-lg-4 offset-md-4"  align='center'>
-    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary" type="submit" routerLink="/app/user">Cancel</button>
+  <div class="col-sm-2 offset-lg-4 offset-md-4" align='center'>
+    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary" type="submit"
+      routerLink="/app/user">Cancel</button>
   </div>
   <div class="col-sm-2" align='center'>
-    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="saveUser()" [disabled]="!userForm.form.valid">Save</button>
+    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="saveUser()"
+      [disabled]="!userForm.form.valid">Save</button>
   </div>
 </div>
