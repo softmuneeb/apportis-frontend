@@ -9,6 +9,7 @@ import { HttpClient, HttpParams, HttpHeaders, HttpRequest } from '@angular/commo
 export class OrgService {
   public orgApiUrl = environment.apibaseUrl + "/organization";
   orgListLoad: boolean = false;
+  orgImageURL: string ='';
 
   constructor(private http: HttpClient) {
   }

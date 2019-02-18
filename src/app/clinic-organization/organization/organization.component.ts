@@ -36,7 +36,6 @@ export class OrganizationComponent implements OnInit {
         return this._profileImageUrl;
     }
     set profileImageUrl(user: any) {
-        debugger;
         this._profileImageUrl = user;
         this.isImageSet = true;
     }
@@ -75,8 +74,12 @@ export class OrganizationComponent implements OnInit {
         }
     }
 
-    constructor(private route: ActivatedRoute, private orgService: OrgService, private router: Router, private notifier: NotifierService, private apptService: OrgAppointmentService, private userService: UserService) {
-
+    constructor(private route: ActivatedRoute
+        , private orgService: OrgService
+        , private router: Router
+        , private notifier: NotifierService
+        , private apptService: OrgAppointmentService
+        , private userService: UserService) {
     }
 
     ngOnInit() {
@@ -121,7 +124,6 @@ export class OrganizationComponent implements OnInit {
         )
     }
     getDetails() {
-        debugger;
         if (this.route.snapshot.queryParams[""] != null || this.role == "Organization Admin") {
             this.orgService.getOrganizationDetails(this.route.snapshot.queryParams[""]).subscribe(
                 (data: any) => {
@@ -162,6 +164,7 @@ export class OrganizationComponent implements OnInit {
                     this.notifier.getConfig().behaviour.autoHide = 5000;
                     this.notifier.notify('success', 'Your information has been saved!');
                 }
+                location.reload();
             },
                 ((err: HttpErrorResponse) => {
 

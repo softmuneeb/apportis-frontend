@@ -28,7 +28,6 @@ export class EditUserComponent implements OnInit {
   //@Input() 
   userInfo: UserInfo = new UserInfo();
 
-
   showClinicField: boolean = false;
   emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
   title: string = "New User";
@@ -72,6 +71,7 @@ export class EditUserComponent implements OnInit {
   }
 
   showRoleSelect() {
+    debugger;
     if (this.userInfo.roleId === undefined) {
       this.showClinicField = false;
       return;

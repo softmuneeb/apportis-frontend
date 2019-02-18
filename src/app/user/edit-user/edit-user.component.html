@@ -27,17 +27,17 @@
       </div>
       <div class="col-md-6">
         <label class="control-label" for="role">Role</label>
-        <select (change)="showRoleSelect()" name="role" type="text" class="form-control" id="role" [(ngModel)]="userInfo.roleId"
+        <!-- <select (change)="showRoleSelect()" name="role" type="text" class="form-control" id="role" [(ngModel)]="userInfo.roleId"
          required #role="ngModel" [class.is-invalid]="role.invalid && role.touched">
           <option *ngFor="let userRole of roleList" value={{userRole.application_role_id}} [attr.selected]="userInfo.roleName === userRole.role_name ? 'selected' : null">{{userRole.role_name}}</option>
-        </select>
+        </select> -->
 
         <!-- <multi-select-dropdown MultiSelectRequired #role="ngModel" name="role" [textField]="'role_name'"
           [valueField]="'application_role_id'" [dataSource]="roleList" [(ngModel)]="userInfo.roleId"
           [class.is-invalid]="role.invalid && role.touched"></multi-select-dropdown> -->
 
-        <!-- <ejs-dropdownlist required (change)="showRoleSelect()" #role="ngModel" name="role" [dataSource]='roleList' [fields]="{text: 'role_name', value: 'application_role_id'}"
-          [(ngModel)]="userInfo.roleId" [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist> -->
+        <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='roleList' [fields]="{text: 'role_name', value: 'application_role_id'}"
+          [(ngModel)]="userInfo.roleId" (ngModelChange)="showRoleSelect()" [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist>
 
       </div>
     </div>
