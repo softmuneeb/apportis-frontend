@@ -13,10 +13,10 @@ import { ApportisCommonModule } from '../common';
 
 @NgModule({
     declarations: [
-        HomeComponent
-        , TopMenuComponent
-        , FooterComponent,
-        SideNavComponent,
+        HomeComponent,
+        TopMenuComponent,
+        FooterComponent,
+        SideNavComponent
     ],
     imports: [
         CommonModule

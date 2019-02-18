@@ -44,45 +44,23 @@ export class SigninComponent implements OnInit {
 
   public helpNow() {
     this.isHelpNowRequested = true;
-    if (!this.apportisHubService.isConnected)
+    if (!this.apportisHubService.isConnected) {
       this.apportisHubService.iniitializeHub();
-    navigator.geolocation.getCurrentPosition(this.sendHelpNow.bind(this));
+      navigator.geolocation.getCurrentPosition(this.sendHelpNow.bind(this), () => {
+        this.sendHelpNow(null);
+      }, { timeout: 3000 });
+    }
+    else {
+      navigator.geolocation.getCurrentPosition(this.helpNowProcess.bind(this), () => {
+        this.helpNowProcess(null);
+      }, { timeout: 3000 });
+    }
   }
 
   public sendHelpNow(position) {
     let connected = this.apportisHubService.connected.subscribe((conStatus) => {
       if (conStatus && this.apportisHubService.connection) {
-        this.apportisHubService.sendMessage('GetConnectionId');
-        this.apportisHubService.connection.on('ConnectionId', (id) => {
-          this.apportisHubService.connection.off('ConnectionId');
-
-          this.apportisHubService.connection.on('ClinicianAvailable', (status) => {
-            this.apportisHubService.connection.off('ClinicianAvailable');
-
-            if (status) {
-              this.apportisHubService.connection.stop();
-              this.router.navigate(['/app/video/show'])
-            }
-            else {
-              this.msgbox.alert('No Clinician available this time. Please try after some time.', '');
-            }
-            this.isHelpNowRequested = false;
-          });
-
-
-          let info: any = {};
-          info.latitude = position.coords.latitude;
-          info.longitude = position.coords.longitude;
-          info.uniqueId = id;
-          this.patientService.helpNow(info).subscribe(data => {
-
-          }, (err => {
-            this.msgbox.alert('Error occured. Please try after sometime.', '');
-            this.apportisHubService.connection.off('ClinicianAvailable');
-            this.isHelpNowRequested = false;
-          }));
-
-        });
+        this.helpNowProcess(position);
         if (connected) {
           connected.unsubscribe();
         }
@@ -90,6 +68,48 @@ export class SigninComponent implements OnInit {
     });
   }
 
+  private helpNowProcess(position) {
+    if (this.apportisHubService.connection) {
+      this.apportisHubService.sendMessage('GetConnectionId');
+      this.apportisHubService.connection.on('ConnectionId', (id) => {
+        this.apportisHubService.connection.off('ConnectionId');
+
+        this.apportisHubService.connection.on('ClinicianAvailable', (status) => {
+          this.apportisHubService.connection.off('ClinicianAvailable');
+
+          this.apportisHubService.closeConenction();
+          this.isHelpNowRequested = false;
+          if (status) {
+            this.userService.isHelpFromSignin  = true;
+            this.router.navigate(['/app/video/show'])
+          }
+          else {
+            this.msgbox.alert('No Clinician available this time. Please try again after sometime.', '');
+          }
+        });
+        let info: any = {};
+        if (position) {
+          info.latitude = position.coords.latitude;
+          info.longitude = position.coords.longitude;
+        }
+        info.uniqueId = id;
+        this.patientService.helpNow(info).subscribe(status => {
+          if (!status) {
+            this.isHelpNowRequested = false;
+            this.apportisHubService.connection.off('ClinicianAvailable');
+            this.msgbox.alert('Error occured. Please try again after sometime.', '');
+            this.apportisHubService.closeConenction();
+          }
+        }, (err => {
+          this.msgbox.alert('Error occured. Please try again after sometime.', '');
+          this.apportisHubService.connection.off('ClinicianAvailable');
+          this.isHelpNowRequested = false;
+          this.apportisHubService.closeConenction();
+        }));
+
+      });
+    }
+  }
   onSubmit() {
     this.submitted = true;
     if (this.signinForm.valid) {

@@ -41,24 +41,24 @@ export class TopMenuComponent implements OnInit {
     , private notifier: NotifierService) { }
 
   ngOnInit() {
+    if (!this.userService.isHelpFromSignin) {
+      this.userService.getUserInfo().subscribe((info: any) => {
+        this.username = info.firstName + ' ' + info.lastName;
 
-    this.userService.getUserInfo().subscribe((info: any) => {
-      this.username = info.firstName + ' ' + info.lastName;
+        this.role = info.roles[0];
+        this.profileImageUrl = info.profileImageUrl;
+        this.userService.CurrentUser = info;
 
-      this.role = info.roles[0];
-      this.profileImageUrl = info.profileImageUrl;
-      this.userService.CurrentUser = info;
+        this.isOrgSwitched = this.userService.CurrentUser.isOrgSwitched;
+        this.userInfoLoaded.emit(info);
 
-      this.isOrgSwitched = this.userService.CurrentUser.isOrgSwitched;
-      this.userInfoLoaded.emit(info);
+        if (this.role == Role.Patient || this.role == Role.Clinician) {
+          this.apportisService.iniitializeHub();
+        }
 
-      if (this.role == Role.Patient || this.role == Role.Clinician) {
-        this.apportisService.iniitializeHub();
-      }
-
-    });
-
-    this.getOrganizationLogo();
+      });
+      this.getOrganizationLogo();
+    }
   }
 
   onToggleSidebar() {
@@ -110,7 +110,7 @@ export class TopMenuComponent implements OnInit {
       this.isHelpNowRequested = true;
       navigator.geolocation.getCurrentPosition(this.sendHelpNow.bind(this), () => {
         this.sendHelpNow(null);
-      }, { timeout: 5000 });
+      }, { timeout: 3000 });
     }
     else {
       this.msgbox.alert('Connection to the server is not established. Please try again after some time.', '');

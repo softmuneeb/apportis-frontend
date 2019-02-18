@@ -3,11 +3,16 @@ import * as signalR from '@aspnet/signalr';
 import { environment } from 'src/environments/environment';
 import { HubConnection } from '@aspnet/signalr';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
+import { UserService } from './user/user.service';
 
 @Injectable({
     providedIn: 'root'
 })
 export class ApportisHubService {
+
+    constructor(private userService: UserService) {
+
+    }
 
     private _connection: HubConnection;
 
@@ -23,7 +28,8 @@ export class ApportisHubService {
         return this._connection;
     }
 
-    public iniitializeHub() {
+    public iniitializeHub(reconnectOnError: boolean = true) {
+        this._isConnected == false;
         let url = environment.hubUrl;
         if (localStorage.getItem('AuthToken')) {
             url = url + '?token=' + localStorage.getItem('AuthToken');
@@ -33,23 +39,26 @@ export class ApportisHubService {
             .build();
         this._connection.start().then(() => {
             this._isConnected = true;
+            if (this.userService.isReadyForEmergency) {
+                this.userService.enableEmergency(true).subscribe();
+            }
             this.connectLoader.next(true);
 
             this._connection.onclose(error => {
-                if (this._isConnected) {
+                if (this._isConnected && reconnectOnError) {
                     setTimeout(() => {
-                        this._isConnected = false;
                         console.log(error);
-                        this.iniitializeHub();
+                        this.iniitializeHub(reconnectOnError);
                     }, 1000);
                 }
             })
         }, (reason) => {
-            this._isConnected = false;
-            console.log(reason);
-            setTimeout(() => {
-                this.iniitializeHub();
-            }, 1000);
+            if (reconnectOnError || this._isConnected == false) {
+                console.log(reason);
+                setTimeout(() => {
+                    this.iniitializeHub(reconnectOnError);
+                }, 1000);
+            }
         });
     }
 
@@ -60,5 +69,10 @@ export class ApportisHubService {
             else
                 this._connection.invoke(event);
         }
+    }
+
+    public closeConenction() {
+        this._isConnected = false;
+        this._connection.stop();
     }
 }
