@@ -24,6 +24,7 @@ export class SigninComponent implements OnInit {
   signinForm: FormGroup;
   signinInfo: SignInInfo = new SignInInfo();
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
+  private subConnection;
 
   public alert: Alert;
   submitted = false;
@@ -45,7 +46,7 @@ export class SigninComponent implements OnInit {
   public helpNow() {
     this.isHelpNowRequested = true;
     if (!this.apportisHubService.isConnected) {
-      this.apportisHubService.iniitializeHub();
+      this.apportisHubService.iniitializeHub(false);
       navigator.geolocation.getCurrentPosition(this.sendHelpNow.bind(this), () => {
         this.sendHelpNow(null);
       }, { timeout: 3000 });
@@ -58,18 +59,18 @@ export class SigninComponent implements OnInit {
   }
 
   public sendHelpNow(position) {
-    let connected = this.apportisHubService.connected.subscribe((conStatus) => {
+    this.subConnection = this.apportisHubService.connected.subscribe((conStatus) => {
       if (conStatus && this.apportisHubService.connection) {
-        this.helpNowProcess(position);
-        if (connected) {
-          connected.unsubscribe();
+        if (this.subConnection) {
+          this.subConnection.unsubscribe();
         }
+        this.helpNowProcess(position);
       }
     });
   }
 
   private helpNowProcess(position) {
-    if (this.apportisHubService.connection) {
+    if (this.apportisHubService.connection && this.apportisHubService.isConnected) {
       this.apportisHubService.sendMessage('GetConnectionId');
       this.apportisHubService.connection.on('ConnectionId', (id) => {
         this.apportisHubService.connection.off('ConnectionId');
@@ -80,7 +81,7 @@ export class SigninComponent implements OnInit {
           this.apportisHubService.closeConenction();
           this.isHelpNowRequested = false;
           if (status) {
-            this.userService.isHelpFromSignin  = true;
+            this.userService.isHelpFromSignin = true;
             this.router.navigate(['/app/video/show'])
           }
           else {
