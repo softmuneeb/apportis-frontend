@@ -36,11 +36,10 @@ export class EditAnnoucementComponent implements OnInit {
   clinicList: ClinicInfo[] = [];
 
   announcementInfo: AnnouncementInfo = new AnnouncementInfo();
-  target: number;
   announcementTarget = [
-    {'name' : ("Clinician"), 'value' : "1"},
-    {'name' : ("Patient"), 'value' : "2"},
-    {'name' : ("Both"), 'value' : "3"},
+    {'name' : ("Clinician"), 'targetId' : "1"},
+    {'name' : ("Patient"), 'targetId' : "2"},
+    {'name' : ("Both"), 'targetId' : "3"},
   ];
 
   constructor(private announcementService: AnnouncementService, private adminService: AdminService, private router: Router, private route: ActivatedRoute, private notifier: NotifierService) { }
@@ -71,9 +70,9 @@ export class EditAnnoucementComponent implements OnInit {
   }
 
   getAnnouncement(id: number) {
-
     this.announcementService.getAnnouncement(id).subscribe(
       (data: any) => {
+        debugger;
         this.announcementInfo.announcementId = data.announcementId;
         this.announcementInfo.announcementText = data.announcementText;
         this.announcementInfo.title = data.title;
