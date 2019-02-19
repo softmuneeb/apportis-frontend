@@ -105,33 +105,11 @@ export class EditUserComponent implements OnInit {
   }
 
   saveUser() {
-    if (window.navigator.geolocation) {
-      window.navigator.geolocation.getCurrentPosition(this.setPosition.bind(this));
-    }
-    else {
-      this.userService.createUser(this.userInfo).subscribe(
-        (data: any) => {
-          if (data == "success") {
-            this.notifier.getConfig().behaviour.autoHide = 5000;
-            this.notifier.notify('success', 'User Information has been saved!')
-            this.router.navigate(["/app/user"])
-          }
-          if (data == "exists") {
-            this.notifier.getConfig().behaviour.autoHide = false;
-            this.notifier.notify('error', 'Please provide a unique email id!');
-          }
-        }
-      )
-    }
-  }
-
-
-  setPosition(position) {
-    let addressInfo = new AddressInfo();
-    addressInfo.latitude = position.coords.latitude;
-    addressInfo.longitude = position.coords.longitude;
-    this.userInfo.address = addressInfo;
-
+    // debugger;
+    // var x = window.navigator.geolocation.getCurrentPosition(this.setPosition.bind(this));
+    // if (window.navigator.geolocation) {
+    //   window.navigator.geolocation.getCurrentPosition(this.setPosition.bind(this));
+    // }
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
         if (data == "success") {
@@ -146,4 +124,27 @@ export class EditUserComponent implements OnInit {
       }
     )
   }
+
+
+  // setPosition(position) {
+  //   debugger;
+  //   let addressInfo = new AddressInfo();
+  //   addressInfo.latitude = position.coords.latitude;
+  //   addressInfo.longitude = position.coords.longitude;
+  //   this.userInfo.address = addressInfo;
+
+  //   this.userService.createUser(this.userInfo).subscribe(
+  //     (data: any) => {
+  //       if (data == "success") {
+  //         this.notifier.getConfig().behaviour.autoHide = 5000;
+  //         this.notifier.notify('success', 'User Information has been saved!')
+  //         this.router.navigate(["/app/user"])
+  //       }
+  //       if (data == "exists") {
+  //         this.notifier.getConfig().behaviour.autoHide = false;
+  //         this.notifier.notify('error', 'Please provide a unique email id!');
+  //       }
+  //     }
+  //   )
+  // }
 }
