@@ -108,6 +108,21 @@ export class EditUserComponent implements OnInit {
     if (window.navigator.geolocation) {
       window.navigator.geolocation.getCurrentPosition(this.setPosition.bind(this));
     }
+    else {
+      this.userService.createUser(this.userInfo).subscribe(
+        (data: any) => {
+          if (data == "success") {
+            this.notifier.getConfig().behaviour.autoHide = 5000;
+            this.notifier.notify('success', 'User Information has been saved!')
+            this.router.navigate(["/app/user"])
+          }
+          if (data == "exists") {
+            this.notifier.getConfig().behaviour.autoHide = false;
+            this.notifier.notify('error', 'Please provide a unique email id!');
+          }
+        }
+      )
+    }
   }
 
 

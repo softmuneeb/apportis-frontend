@@ -49,17 +49,18 @@ export class AppointmentComponent implements OnInit {
       }
     });
     this.loadPatients();
-    //this.loadAppointmentTypes();
     this.getClinicList();
+    this.loadAppointmentTypes();
   }
 
   private loadAppointment() {
-    this.appointmentService.getAppointment(this.appointmentId).subscribe((info: any) => {
+    this.appointmentService.getAppointment(this.appointmentId).subscribe((info: any) => {;
       let d = <CalendarDate>{};
       d.mDate = moment(new Date(info.appointmentDt));
       this.dateSaved = d;
       this.selectedDate = new Date(info.appointmentDt);
       this.time = info.startTime + ' - ' + info.endTime;
+      this.clinicId = info.clinicId;
       this.typeId = info.typeId;
       this.patientId = info.patientId;
       this.typeChanged();
@@ -116,7 +117,6 @@ export class AppointmentComponent implements OnInit {
   }
 
   private loadSchedules() {
-    debugger;
     let slotSize = this.getSlotSize();
     if (slotSize > 0 && this.selectedDate) {
       let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
@@ -183,7 +183,15 @@ export class AppointmentComponent implements OnInit {
       )
     }
     else {
-      return;
+      this.appointmentService.getClinicAppointmentType(this.clinicId).subscribe(
+        (data: any) => {
+          this.appointmentTypeList = data;
+          this.typeChanged();
+          if (this.appointmentId > 0) {
+            this.loadAppointment();
+          }
+        }
+      )
     }
   }
 
