@@ -34,9 +34,9 @@
       <div class="row">
         <div class="col-md-6">
           <label class="control-label">Start date</label>
-          <mat-form-field class="col-md-12">
-            <input name="startDate" [(ngModel)]="announcementInfo.startDate" matInput [matDatepicker]="pickerStart">
-            <mat-datepicker-toggle matSuffix [for]="pickerStart"></mat-datepicker-toggle>
+          <mat-form-field class="row col-md-12">
+            <input name="startDate" [(ngModel)]="announcementInfo.startDate" matInput [matDatepicker]="pickerStart" style=" display: inline-block;">
+            <mat-datepicker-toggle matSuffix [for]="pickerStart" style="float: right;" ></mat-datepicker-toggle>
             <mat-datepicker #pickerStart></mat-datepicker>
           </mat-form-field>
         </div>
@@ -44,8 +44,8 @@
         <div class="col-md-6">
           <label class="control-label">End date</label>
           <mat-form-field class="col-md-12">
-            <input name="endDate" [(ngModel)]="announcementInfo.endDate" matInput [matDatepicker]="pickerEnd">
-            <mat-datepicker-toggle matSuffix [for]="pickerEnd"></mat-datepicker-toggle>
+            <input name="endDate" [(ngModel)]="announcementInfo.endDate" matInput [matDatepicker]="pickerEnd" style=" display: inline-block;">
+            <mat-datepicker-toggle matSuffix [for]="pickerEnd" style="float: right;"></mat-datepicker-toggle>
             <mat-datepicker #pickerEnd></mat-datepicker>
           </mat-form-field>
         </div>
