@@ -2,5 +2,6 @@ export const environment = {
   production: true,
   apibaseUrl: "https://apportis-224102.appspot.com/api",
   hubUrl: "https://apportis-224102.appspot.com/apportis",
-  apiKey:"AIzaSyBlHoZo5pWtVnYkGH7A37ewwtAi_T01Rq4"
+  apiKey:"AIzaSyBlHoZo5pWtVnYkGH7A37ewwtAi_T01Rq4",
+  tokboxApiKey : "46255142"
 };
