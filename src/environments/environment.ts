@@ -6,4 +6,5 @@ export const environment = {
   //apibaseUrl: "http://localhost:55555/api",
   //hubUrl: "http://localhost:55555/apportis",
   apiKey:"AIzaSyBlHoZo5pWtVnYkGH7A37ewwtAi_T01Rq4"
+  
 };
