@@ -3,6 +3,7 @@ import { AppointmentInfo } from 'src/app/schedule/AppointmentInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Router } from '@angular/router';
 import { AppointmentService } from '../appointment.service';
+import { ApportisHubService } from '../../apportis.hub.service';
 
 @Component({
   selector: 'app-appointment-list',
@@ -18,6 +19,7 @@ export class AppointmentListComponent implements OnInit {
   constructor(private appointmentService: AppointmentService,
     private router: Router
     , private userService: UserService
+    , private apportisHubService: ApportisHubService
   ) {
   }
 
@@ -35,6 +37,7 @@ export class AppointmentListComponent implements OnInit {
 
   public connect(element) {
     this.userService.appointmentId = element.appointmentId;
+    this.apportisHubService.sendMessage('Checkin', element.appointmentId);
     this.router.navigate(['/app/video/show']);
   }
   public formatAppointmentDate(dt: string) {
