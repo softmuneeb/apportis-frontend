@@ -7,4 +7,5 @@ export const environment = {
   //hubUrl: "http://localhost:55555/apportis",
   apiKey:"AIzaSyBlHoZo5pWtVnYkGH7A37ewwtAi_T01Rq4",
   tokboxApiKey : "46255142"
+
 };
