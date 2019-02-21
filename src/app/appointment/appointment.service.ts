@@ -49,4 +49,8 @@ export class AppointmentService {
   public getClinicAppointmentType(clinicId: number) {
     return this.http.get(this.baseUrl + '/appointment/clinic/types?clinicId=' + clinicId)
   }
+
+  public checkIn(appointmentId) {
+    return this.http.post(this.baseUrl + '/patient/Checkin?appointmentId=' + appointmentId, null);
+  }
 }

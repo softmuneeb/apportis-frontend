@@ -5,6 +5,7 @@ import { Appointment } from '../appointment';
 import { AppointmentService } from '../appointment.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { StringUtil } from 'src/app/common/utils/string.util';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-patient-appointment-list',
@@ -19,7 +20,7 @@ export class PatientAppointmentListComponent implements OnInit {
   constructor(private userService: UserService
     , private appointmentService: AppointmentService
     , private router: Router
-    , private apportisHubService: ApportisHubService) { }
+    , private notifier: NotifierService) { }
 
   ngOnInit() {
     this.getAppointmentList();
@@ -37,8 +38,18 @@ export class PatientAppointmentListComponent implements OnInit {
 
   public connect(element: any) {
     this.userService.appointmentId = element.appointmentId;
-    this.apportisHubService.sendMessage('Checkin', element.appointmentId);
-    this.router.navigate(['/app/video/show']);
+
+    this.appointmentService.checkIn(element.appointmentId).subscribe((info: any) => {
+      if (info) {
+        this.router.navigate(['/app/video/show', info.sessionId]);
+      }
+      else {
+        this.notifier.getConfig().behaviour.autoHide = false;
+        this.notifier.notify("error", "Clinician is not ready yet. Please try again after sometime.")
+      }
+    })
+    // this.apportisHubService.sendMessage('Checkin', element.appointmentId);
+
   }
 
   //Check if the user is 30 minute or less from their appointment time
@@ -50,7 +61,7 @@ export class PatientAppointmentListComponent implements OnInit {
       return true;
     else
       return false;
-      
+
     //  return true;
   }
 

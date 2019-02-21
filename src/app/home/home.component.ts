@@ -61,7 +61,7 @@ export class HomeComponent implements OnInit {
 
   public confirmCheckIn() {
     this.showCheckIn = false;
-    this.router.navigate(['/app/video/show']);
+    this.router.navigate(['/app/video/show', this.objAppt.sessionId]);
   }
 
   toggleSidebar() {

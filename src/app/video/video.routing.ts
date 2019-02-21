@@ -5,7 +5,7 @@ import { TokboxComponent } from "./tokbox/tokbox-viewer/tokbox.viewer.component"
 
 
 const routes: Routes = [
-    { path: 'show', component: TokboxComponent },
+    { path: 'show/:sessionId', component: TokboxComponent },
     // { path: 'twilio', component: VideoPopupComponent }
 ]
 
