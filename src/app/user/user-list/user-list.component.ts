@@ -28,7 +28,11 @@ export class UserListComponent implements OnInit {
   deleteConfirm: boolean = false;
   itemTobeDeleted: UserInfo;
   
-  constructor(private userService: UserService, private adminService: AdminService, private router: Router, private notifier: NotifierService) { }
+  constructor(
+    private userService: UserService
+    , private adminService: AdminService
+    , private router: Router
+    , private notifier: NotifierService) { }
 
   ngOnInit() {
     this.getUserList();

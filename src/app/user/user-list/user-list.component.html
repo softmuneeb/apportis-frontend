@@ -21,7 +21,8 @@
     </div>
     <div class="col-md-4">
       <label for="role">Role</label>
-      <ejs-dropdownlist [dataSource]='roleList' [fields]="{text: 'role_name', value: 'application_role_id'}" [(ngModel)]="role" [placeholder]="'All'"></ejs-dropdownlist>
+      <ejs-dropdownlist [dataSource]='roleList' [fields]="{text: 'role_name', value: 'application_role_id'}"
+        [(ngModel)]="role" [placeholder]="'All'"></ejs-dropdownlist>
     </div>
   </div>
 
@@ -63,7 +64,8 @@
           <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true" (click)="edit(element)"></i></span>
         </a>
         <a title="Delete" class="grid-link">
-          <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true" (click)="confirmDelete(element)"></i></span>
+          <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
+              (click)="confirmDelete(element)"></i></span>
         </a>
       </td>
     </ng-container>
@@ -74,15 +76,15 @@
 </div>
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
-    <div style="margin:12px;">
-        <div style="margin-left:10px;">
-            <div>Are you sure that you want to delete this user?</div>
-        </div>
-        <div style="margin-top: 10px;margin-left: 10px;">
-            <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary btn-block"
-                (click)="delete()">Confirm</button>
-            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px" class="btn btn-apportis-primary btn-block"
-                (click)="cancelDelete()">Cancel</button>
-        </div>
+  <div style="margin:12px;">
+    <div style="margin-left:10px;">
+      <div>Are you sure that you want to delete this user?</div>
+    </div>
+    <div style="margin-top: 10px;margin-left: 10px;">
+      <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary btn-block"
+        (click)="delete()">Confirm</button>
+      <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+        class="btn btn-apportis-primary btn-block" (click)="cancelDelete()">Cancel</button>
     </div>
   </div>
+</div>

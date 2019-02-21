@@ -2,6 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { PatientService } from '../patient.service';
 import { Router } from '@angular/router';
 import { AdminService } from 'src/app/user/admin.service';
+import { UserService } from 'src/app/user/user.service';
+import { UserInfo } from 'src/app/user/UserInfo';
+import { NotifierService } from 'angular-notifier';
 
 
 @Component({
@@ -14,10 +17,17 @@ export class PatientListComponent implements OnInit {
     public patientName: string = '';
     public clinicId: number = 0;
 
-    public displayedColumns: string[] = ['firstName', 'lastName', 'email', 'patientId'];
+    public displayedColumns: string[] = ['firstName', 'lastName', 'email', 'action', 'note'];
 
-    constructor(private adminService: AdminService, private patientService: PatientService
-        , private router: Router) { }
+    //Check and item for delete
+    deleteConfirm: boolean = false;
+    itemTobeDeleted: any;
+
+    constructor(
+        private adminService: AdminService
+        , private patientService: PatientService
+        , private router: Router
+        , private notifier: NotifierService) { }
 
     ngOnInit(): void {
         this.loadClinics();
@@ -34,7 +44,7 @@ export class PatientListComponent implements OnInit {
         });
     }
 
-    public clinicChanged(){
+    public clinicChanged() {
         setTimeout(() => {
             this.loadPatients();
         });
@@ -45,9 +55,32 @@ export class PatientListComponent implements OnInit {
     }
     loadClinics() {
         this.adminService.getClinicList().subscribe(
-          (data: any) => {
-            this.clinicList = data;
-          }
+            (data: any) => {
+                this.clinicList = data;
+            }
         )
-      }
+    }
+
+    openNote(element) {
+        this.router.navigate(['/app/patient/note', element.patientId]);
+    }
+
+    delete() {
+        this.patientService.deletePatient(this.itemTobeDeleted.patientId).subscribe(
+            (data: any) => {
+                this.loadPatients();
+                this.notifier.notify('success', 'Announcement has been deleted')
+                this.deleteConfirm = false;
+            }
+        )
+    }
+
+    confirmDelete(patient) {
+        this.deleteConfirm = true;
+        this.itemTobeDeleted = patient;
+    }
+
+    cancelDelete() {
+        this.deleteConfirm = false;
+    }
 }

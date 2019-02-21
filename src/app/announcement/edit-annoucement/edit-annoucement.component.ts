@@ -92,12 +92,4 @@ export class EditAnnoucementComponent implements OnInit {
     )
   }
 
-  // showClinicList() {
-  //   if (this.announcementInfo.targetType == 1) {
-  //     this.getClinicList();
-  //   }
-  //   else {
-  //     this.showClinicField = false;
-  //   }
-  // }
 }

@@ -38,7 +38,6 @@ export class HomeComponent implements OnInit {
     , private router: Router) { }
 
   ngOnInit() {
-    debugger;
     let connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         this.apportisHubservice.connection.on('patientCheckedIn', (objAppt: any) => {

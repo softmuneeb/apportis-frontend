@@ -33,4 +33,12 @@ export class PatientService {
     public handleEmergency(id: string) {
         return this.http.post(this.baseUrl + '/patient/HandleEmergency?id=' + id, null);
     }
+
+    public deletePatient(id: number) {
+        return this.http.delete(this.baseUrl + '/patient/?userid=' + id);
+    }
+
+    public getPatientNote(id: number) {
+        return this.http.get(this.baseUrl + '/patient/note/?userid=' + id);
+    }
 }

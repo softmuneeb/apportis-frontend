@@ -50,13 +50,6 @@ export class EditClinicComponent implements OnInit {
 
   ngOnInit() {
     this.getApplicationRole();
-    /*
-    this.route.queryParams.subscribe(params => {
-      this.clinicInfo.clinic_id = params["clinic_id"];
-      this.clinicInfo.clinic_name = params["clinic_name"];
-      
-    });
-    */
     if (this.route.snapshot.queryParams[''] != null) {
       this.getClinicInfo(this.route.snapshot.queryParams['']);
     }

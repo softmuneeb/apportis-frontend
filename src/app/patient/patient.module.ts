@@ -8,12 +8,13 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PatientService } from './patient.service';
 import { MatTableModule } from '@angular/material';
 import { ApportisCommonModule } from "../common";
-
+import { PatientNoteComponent } from './patient-note/patient-note.component';
 
 @NgModule({
     declarations: [
         PatientComponent,
-        PatientListComponent
+        PatientListComponent,
+        PatientNoteComponent
     ],
     imports: [
         CommonModule,
@@ -21,7 +22,7 @@ import { ApportisCommonModule } from "../common";
         FormsModule,
         ReactiveFormsModule,
         MatTableModule,
-        ApportisCommonModule
+        ApportisCommonModule,
     ],
     exports: [],
     providers: [

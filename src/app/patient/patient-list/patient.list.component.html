@@ -10,12 +10,13 @@
 <div class="row" style="margin:15px;">
     <div class="col-md-6">
         <label>Client name</label>
-        <input (keyup)="patientNameChanged()" [(ngModel)]="patientName" style="width:100%" type="text" class="form-control">
+        <input (keyup)="patientNameChanged()" [(ngModel)]="patientName" style="width:100%" type="text"
+            class="form-control">
     </div>
     <div class="col-md-6" *ngIf="clinicList != null">
         <label>Clinic:</label>
-        <ejs-dropdownlist (change)="clinicChanged()" [dataSource]='clinicList' [(ngModel)]="clinicId" [fields]="{ text: 'clinicName', value: 'clinicId' }"
-            [placeholder]="'All'"></ejs-dropdownlist>
+        <ejs-dropdownlist (change)="clinicChanged()" [dataSource]='clinicList' [(ngModel)]="clinicId"
+            [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'All'"></ejs-dropdownlist>
     </div>
 </div>
 <div style="margin:15px;">
@@ -36,16 +37,44 @@
             <td mat-cell *matCellDef="let element"> {{element.email}} </td>
         </ng-container>
 
-        <ng-container matColumnDef="patientId">
+        <ng-container matColumnDef="action">
             <th mat-header-cell *matHeaderCellDef> Action </th>
             <td mat-cell *matCellDef="let element">
                 <a title="Edit" class="grid-link" (click)="editUser(element)">
-                    <span class="grid-icon"><i class="fas fa-edit" aria-hidden="true"></i></span>
+                    <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true"></i></span>
+                </a>
+                <a title="Delete" class="grid-link">
+                    <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
+                            (click)="confirmDelete(element)"></i></span>
                 </a>
             </td>
         </ng-container>
 
+        <ng-container matColumnDef="note">
+            <th mat-header-cell *matHeaderCellDef> Note </th>
+            <td mat-cell *matCellDef="let element">
+                <a title="Edit" class="grid-link" (click)="openNote(element)">
+                    <span class="grid-icon"><i class="fas fa-notes-medical ml-2" aria-hidden="true"></i></span>
+                </a>
+            </td>
+        </ng-container>
+
+
         <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
         <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
     </table>
+</div>
+
+<div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
+    <div style="margin:12px;">
+        <div style="margin-left:10px;">
+            <div>Are you sure that you want to delete this user?</div>
+        </div>
+        <div style="margin-top: 10px;margin-left: 10px;">
+            <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary btn-block"
+                (click)="delete()">Confirm</button>
+            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+                class="btn btn-apportis-primary btn-block" (click)="cancelDelete()">Cancel</button>
+        </div>
+    </div>
 </div>

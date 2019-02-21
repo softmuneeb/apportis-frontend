@@ -38,7 +38,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public oldName;
   public oldScheduleId: number = 0;;
 
-  public scheduleInfo: any;
+  public scheduleInfo: any = [];
 
   @ViewChild('ctlMsgBox') ctlMsgBox;
 
@@ -86,6 +86,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     this.name = null;
     this.scheduleId = null;
     this.eventId = 0;
+    this.scheduleInfo = [];
   }
 
   public saveSchedule() {
@@ -175,15 +176,18 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   }
 
   onDayClick(e) {
-    this.dialogRef = this.dialog.open(SchedulePopupComponent, {
-      height: '300px',
-      width: '600px',
-      disableClose: true,
-      data: { 'date': e.date,
-              'scheduleHours': this.scheduleInfo.scheduleHours,
-              'isHourly' : this.isHourly
-            }
-    });
+    if (this.scheduleInfo) {
+      this.dialogRef = this.dialog.open(SchedulePopupComponent, {
+        height: '300px',
+        width: '600px',
+        disableClose: true,
+        data: {
+          'date': e.date,
+          'scheduleHours': this.scheduleInfo.scheduleHours,
+          'isHourly': this.isHourly
+        }
+      });
+    }
     this.editEvent(e.date);
   }
 

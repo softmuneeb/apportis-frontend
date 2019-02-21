@@ -1,0 +1,38 @@
+<div class="row page-header">
+  <div class="col-md-9">
+    <span>Notes</span>
+  </div>
+
+</div>
+
+<div style="margin:15px;">
+  <table style="width:100%" mat-table [dataSource]="patientNote" class="mat-elevation-z8">
+
+    <ng-container matColumnDef="client">
+      <th mat-header-cell *matHeaderCellDef> Client </th>
+      <td mat-cell *matCellDef="let element"> {{userInfo.firstName}} {{userInfo.lastName}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="clinician">
+      <th mat-header-cell *matHeaderCellDef> Taken By </th>
+      <td mat-cell *matCellDef="let element"> {{element.clinicianName}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="appointmentDate">
+      <th mat-header-cell *matHeaderCellDef> Taken On </th>
+      <td mat-cell *matCellDef="let element"> {{element.appointmentDate | date: 'MM/dd/yyyy'}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="note">
+      <th mat-header-cell *matHeaderCellDef> Note </th>
+      <td mat-cell *matCellDef="let element"> {{element.note}} </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>
+
+<div align="center" *ngIf="checkEmptyNote()">
+  This client does not have any note.
+</div>
