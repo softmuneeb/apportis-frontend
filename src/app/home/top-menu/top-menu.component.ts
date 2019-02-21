@@ -67,9 +67,9 @@ export class TopMenuComponent implements OnInit {
 
   public helpNowConfirm() {
     this.showHelp = false;
-    this.patientService.handleEmergency(this.patientId).subscribe(status => {
-      if (status) {
-        this.router.navigate(['/app/video/show']);
+    this.patientService.handleEmergency(this.patientId).subscribe((info: any) => {
+      if (info.status) {
+        this.router.navigate(['/app/video/show', info.sessionId]);
       }
       else {
         this.msgbox.alert('Request has already been attended by another clincian.');
@@ -118,11 +118,11 @@ export class TopMenuComponent implements OnInit {
   }
 
   private sendHelpNow(position) {
-    this.apportisService.connection.on('ClinicianAvailable', (status) => {
+    this.apportisService.connection.on('ClinicianAvailable', (data: any) => {
       this.apportisService.connection.off('ClinicianAvailable');
       this.isHelpNowRequested = false;
-      if (status) {
-        this.router.navigate(['/app/video/show']);
+      if (data.status) {
+        this.router.navigate(['/app/video/show', data.sessionId]);
       }
       else
         this.msgbox.alert('No Clinician available this time. Please try again after some time.', '');

@@ -30,10 +30,10 @@ export class UserService {
   public CurrentUserAddress: AddressInfo = null;
 
   public userInfoLoaded = new BehaviorSubject<any>(null);
-  public isReadyForEmergency : boolean = false;
+  public isReadyForEmergency: boolean = false;
 
   public IsOrgSwitched: boolean = false;
-  public isHelpFromSignin : boolean = false;
+  public isHelpFromSignin: boolean = false;
 
   private _currentUser: UserData;
   get CurrentUser(): UserData {
@@ -129,5 +129,9 @@ export class UserService {
   public enableEmergency(enable: boolean) {
     this.isReadyForEmergency = enable;
     return this.http.post(this.userApiUrl + '/EmergencyEnable?enable=' + enable, null);
+  }
+
+  public getSessionId(): any {
+    return this.http.get(this.userApiUrl + "/SessionId");
   }
 }

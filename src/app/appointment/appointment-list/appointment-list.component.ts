@@ -37,8 +37,13 @@ export class AppointmentListComponent implements OnInit {
 
   public connect(element) {
     this.userService.appointmentId = element.appointmentId;
+    this.userService.getSessionId().subscribe((info: any) => {
+      if (info) {
+        this.router.navigate(['/app/video/show', info.sessionId]);
+      }
+    });
     //this.apportisHubService.sendMessage('Checkin', element.appointmentId);
-    this.router.navigate(['/app/video/show']);
+
   }
   public formatAppointmentDate(dt: string) {
     return new Date(dt);

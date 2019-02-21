@@ -75,14 +75,14 @@ export class SigninComponent implements OnInit {
       this.apportisHubService.connection.on('ConnectionId', (id) => {
         this.apportisHubService.connection.off('ConnectionId');
 
-        this.apportisHubService.connection.on('ClinicianAvailable', (status) => {
+        this.apportisHubService.connection.on('ClinicianAvailable', (data: any) => {
           this.apportisHubService.connection.off('ClinicianAvailable');
 
           this.apportisHubService.closeConenction();
           this.isHelpNowRequested = false;
-          if (status) {
+          if (data.status) {
             this.userService.isHelpFromSignin = true;
-            this.router.navigate(['/app/video/show'])
+            this.router.navigate(['/app/video/show', data.sessionId])
           }
           else {
             this.msgbox.alert('No Clinician available this time. Please try again after sometime.', '');
