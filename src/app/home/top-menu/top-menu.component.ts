@@ -156,12 +156,12 @@ export class TopMenuComponent implements OnInit {
   }
 
   signOut() {
+    this.apportisService.closeConenction();
     this.userService.CurrentUser = null;
     localStorage.clear();
   }
   switchToSysAdmin() {
     //this.orgService.orgId = element.clinicalOrgId;
-    // debugger;
     this.userService.switchToSysAdmin().subscribe(
       (data: any) => {
         //this.userService.IsOrgSwitched = true;

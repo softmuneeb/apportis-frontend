@@ -92,7 +92,6 @@ export class SchedulePopupComponent implements OnInit {
     }
 
     private isValid() {
-        debugger;
         if (this.data.scheduleHours != null && this.data.scheduleHours != undefined) {
             let date: Date = new Date();
             let start: Date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.startTime);
@@ -151,7 +150,6 @@ export class SchedulePopupComponent implements OnInit {
 
 
     public addSchedule() {
-        debugger;
         this.showMessage = false;
         this.isSubmitted = true;
         if (this.isValid()) {

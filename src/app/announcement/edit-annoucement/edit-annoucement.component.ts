@@ -58,7 +58,6 @@ export class EditAnnoucementComponent implements OnInit {
       this.notifier.notify('error', 'End Date should be greater than start date');
     }
     else {
-      debugger;
       this.announcementService.createAnnouncement(this.announcementInfo).subscribe(
         (data: any) => {
           this.router.navigate(["/app/announcement"]);
@@ -72,7 +71,6 @@ export class EditAnnoucementComponent implements OnInit {
   getAnnouncement(id: number) {
     this.announcementService.getAnnouncement(id).subscribe(
       (data: any) => {
-        debugger;
         this.announcementInfo.announcementId = data.announcementId;
         this.announcementInfo.announcementText = data.announcementText;
         this.announcementInfo.title = data.title;
@@ -86,7 +84,6 @@ export class EditAnnoucementComponent implements OnInit {
   getClinicList() {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
-        debugger;
         this.clinicList = data;
       }
     )

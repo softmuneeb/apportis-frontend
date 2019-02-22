@@ -117,13 +117,9 @@ export class EditClinicComponent implements OnInit {
   }
 
   saveClinic() {
-    // if (this.addressInfo.address1 != '' && this.addressInfo.address1 != null)
-    //   this.clinicInfo.address = this.addressInfo;
-    // else
 
     this.clinicInfo.address = this.addressInfo;
     this.clinicInfo.AppointmentTypes = this.appointmentTypesList;
-    debugger;
     this.adminService.saveClinic(this.clinicInfo).subscribe(
       (data: any) => {
         this.router.navigate(["/app/clinics"]);

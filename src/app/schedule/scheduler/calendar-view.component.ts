@@ -144,7 +144,6 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   overlappedDates(scheduleDates: any[], start: Date, end: Date) {
     let schStart = new Date(scheduleDates[0]);
     let schEnd = new Date(scheduleDates[1]);
-    debugger;
     if ((start.getTime() >= schStart.getTime() && start.getTime() <= schEnd.getTime()) || (end.getTime() >= schStart.getTime() && end.getTime() <= schEnd.getTime()))
       this.validDate = false;
     if ((start.getTime() <= schStart.getTime()) && (end.getTime() >= schStart.getTime()))

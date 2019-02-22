@@ -71,7 +71,6 @@ export class EditUserComponent implements OnInit {
   }
 
   showRoleSelect() {
-    debugger;
     if (this.userInfo.roleId === undefined) {
       this.showClinicField = false;
       return;
@@ -105,11 +104,7 @@ export class EditUserComponent implements OnInit {
   }
 
   saveUser() {
-    // debugger;
-    // var x = window.navigator.geolocation.getCurrentPosition(this.setPosition.bind(this));
-    // if (window.navigator.geolocation) {
-    //   window.navigator.geolocation.getCurrentPosition(this.setPosition.bind(this));
-    // }
+
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
         if (data == "success") {
