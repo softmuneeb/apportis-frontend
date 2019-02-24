@@ -80,7 +80,7 @@ export class UserListComponent implements OnInit {
     this.userService.deleteUser(this.itemTobeDeleted.apportisUserId).subscribe(
       (data: any) => {
         this.getUserList();
-        this.notifier.notify('success', 'Announcement has been deleted')
+        this.notifier.notify('success', 'User has been deleted')
         this.deleteConfirm = false;
       }
     )

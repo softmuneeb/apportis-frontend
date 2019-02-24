@@ -4,7 +4,7 @@ import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common/role';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { Router } from '@angular/router';
-import { OrgService } from 'src/app/clinic-organization/org.service';
+import { OrgService } from 'src/app/organization/org.service';
 import { environment } from 'src/environments/environment';
 import { PatientService } from 'src/app/patient/patient.service';
 import { NotifierService } from 'angular-notifier';
