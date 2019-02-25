@@ -71,7 +71,8 @@ export class EditUserComponent implements OnInit {
   }
 
   showRoleSelect() {
-    if (this.userInfo.roleId === undefined) {
+    debugger;
+    if (this.userInfo.roleId === undefined || this.userInfo.roleId === null) {
       this.showClinicField = false;
       return;
     }

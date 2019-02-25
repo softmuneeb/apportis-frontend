@@ -12,3 +12,9 @@
     margin-left: 30px;
     font-size: 13px;
 }
+
+@-moz-document url-prefix() {
+    .e-ddl.e-popup {
+        position: absolute !important;
+    }
+}
