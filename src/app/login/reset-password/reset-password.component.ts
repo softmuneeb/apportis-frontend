@@ -35,10 +35,8 @@ export class ResetPasswordComponent implements OnInit {
         this.notifier.getConfig().behaviour.autoHide = false;
         if (err.status === 500) {
           this.notifier.notify('error', 'Invitation Expired or Already Used.');
-          //window.alert('Invitation Expired or Already Used.');
         } else {
           this.notifier.notify('error', 'oops, something went wrong. Please try again later');
-          //window.alert("oops, something went wrong. Please try again later");
         }
       }
     );
