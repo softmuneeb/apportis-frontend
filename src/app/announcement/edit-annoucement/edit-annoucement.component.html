@@ -22,7 +22,7 @@
           <option value=3>Both</option>
         </select> -->
 
-        <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='announcementTarget' [fields]="{text: 'name', value: 'value'}"
+        <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='announcementTarget' [fields]="{text: 'name', value: 'targetId'}"
           [(ngModel)]="announcementInfo.targetType" 
           [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist>
       </div>
