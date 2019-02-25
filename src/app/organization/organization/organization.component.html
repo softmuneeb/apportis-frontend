@@ -18,7 +18,8 @@
                 <div class="col-md-4 form-group" *ngIf="showAppointmentTypes">
                     <label class="control-label" for="appointmentTypes">Appointment Types</label>
                     <multi-select-dropdown MultiSelectRequired name="appointmentTypes" [textField]="'appointmentTypeName'"
-                        [(ngModel)]="appointmentTypesList" [valueField]="'appointmentTypeId'" [dataSource]="orgAppointmentList"></multi-select-dropdown>
+                        [(ngModel)]="appointmentTypesList" [valueField]="'appointmentTypeId'" [dataSource]="orgAppointmentList"
+                        [showSelectAll]="true" ></multi-select-dropdown>
                 </div>
                 <div class="col-md-4" *ngIf="showDetails">
                     <label class="control-label" for="ClinicOrgImage">Organization Logo Image</label>

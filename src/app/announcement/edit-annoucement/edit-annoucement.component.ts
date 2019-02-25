@@ -42,6 +42,7 @@ export class EditAnnoucementComponent implements OnInit {
     {'name' : ("Both"), 'targetId' : "3"},
   ];
 
+
   constructor(private announcementService: AnnouncementService, private adminService: AdminService, private router: Router, private route: ActivatedRoute, private notifier: NotifierService) { }
 
   ngOnInit() {
@@ -53,6 +54,7 @@ export class EditAnnoucementComponent implements OnInit {
   }
 
   saveAnnoucement() {
+    debugger;
     if (this.announcementInfo.startDate > this.announcementInfo.endDate) {
       this.notifier.getConfig().behaviour.autoHide = false;
       this.notifier.notify('error', 'End Date should be greater than start date');
