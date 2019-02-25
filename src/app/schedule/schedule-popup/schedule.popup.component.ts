@@ -32,6 +32,7 @@ export class SchedulePopupComponent implements OnInit {
         private notifier: NotifierService) { }
 
     ngOnInit(): void {
+        debugger;
         this.setDay(this.data.date.getDay());
         this.loadTimes();
         this.setEndTime();

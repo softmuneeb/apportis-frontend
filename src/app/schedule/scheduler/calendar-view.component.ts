@@ -212,7 +212,6 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   }
 
   private addEvent(weekday: number, startTime: string, endTime: string, date: Date, id) {
-
     if (id) {
       let eventIndex = -1;
       this.events.map(function (item, index) {
@@ -240,7 +239,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
                 height: '300px',
                 width: '600px',
                 disableClose: true,
-                data: { 'date': date, 'event': event }
+                data: { 'date': date, 'event': event, 'isHourly': this.isHourly }
               });
 
               this.editEvent(date);
