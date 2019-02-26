@@ -39,8 +39,10 @@ export class HomeComponent implements OnInit {
 
   ngOnInit() {
     let connected = this.apportisHubservice.connected.subscribe((status) => {
+      debugger;
       if (status && this.apportisHubservice.connection) {
         this.apportisHubservice.connection.on('patientCheckedIn', (objAppt: any) => {
+          debugger;
           if (objAppt) {
             this.objAppt = objAppt;
             this.objAppt.appointmentDt = new Date(objAppt.appointmentDt + ' ' + objAppt.startTime)
@@ -78,6 +80,4 @@ export class HomeComponent implements OnInit {
       }
     });
   }
-
-
 }

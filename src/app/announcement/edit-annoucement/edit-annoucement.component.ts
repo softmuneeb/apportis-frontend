@@ -24,14 +24,7 @@ export class EditAnnoucementComponent implements OnInit {
       'Outdent', 'Indent', '|',
       'CreateTable', 'CreateLink', '|', 'Undo', 'Redo']
   };
-  // public maxLength: number = 1000;
-  // public textArea: HTMLElement;
-  // public myCodeMirror: any;
-
-  // ngAfterViewInit(): void {
-  //   let rteObj: RichTextEditorComponent = this.rteObj;
-  //   setTimeout(() => { this.textArea = rteObj.contentModule.getEditPanel() as HTMLElement; }, 600);
-  // }
+  
   header: any;
   clinicList: ClinicInfo[] = [];
 
@@ -76,9 +69,10 @@ export class EditAnnoucementComponent implements OnInit {
         this.announcementInfo.announcementId = data.announcementId;
         this.announcementInfo.announcementText = data.announcementText;
         this.announcementInfo.title = data.title;
-        this.announcementInfo.targetType = data.targetType;
+        this.announcementInfo.targetType = data.targetType.toString();
         this.announcementInfo.startDate = data.startDate;
         this.announcementInfo.endDate = data.endDate;
+        this.announcementInfo.clinics = data.clinics;
       }
     )
   }
