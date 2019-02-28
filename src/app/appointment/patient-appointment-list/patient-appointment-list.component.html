@@ -38,3 +38,7 @@
         <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
     </table>
 </div>
+
+<div align="center" *ngIf="noAvailAppointment">
+    You don't have any available appointment.
+</div>

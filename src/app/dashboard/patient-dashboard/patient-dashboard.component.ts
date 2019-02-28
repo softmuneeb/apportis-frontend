@@ -16,6 +16,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 export class PatientDashboardComponent implements OnInit {
 
   announcementList: AnnouncementInfo[];
+  noAvailAnnouncement: boolean;
 
   constructor(private announcementService: AnnouncementService, private router: Router) {
   }
@@ -28,6 +29,7 @@ export class PatientDashboardComponent implements OnInit {
     this.announcementService.getAnnouncementList().subscribe(
       (data: any) => {
         this.announcementList = data;
+        this.announcementList.length == 0 ? this.noAvailAnnouncement = true : this.noAvailAnnouncement = false;
       }
     )
   }

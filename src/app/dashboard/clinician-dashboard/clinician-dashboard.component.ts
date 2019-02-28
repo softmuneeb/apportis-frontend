@@ -11,6 +11,7 @@ import { AnnouncementInfo } from '../../announcement/announcementInfo';
 export class ClinicianDashboardComponent implements OnInit {
 
   announcementList: AnnouncementInfo[];
+  noAvailAnnouncement: boolean;
   
   constructor(private announcementService: AnnouncementService, private router: Router) { }
 
@@ -22,6 +23,7 @@ export class ClinicianDashboardComponent implements OnInit {
     this.announcementService.getAnnouncementList().subscribe(
       (data: any) => {
         this.announcementList = data;
+        this.announcementList.length == 0 ? this.noAvailAnnouncement = true : this.noAvailAnnouncement = false;
       }
     )
   }

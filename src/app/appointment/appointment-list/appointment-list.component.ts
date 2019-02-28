@@ -14,6 +14,7 @@ export class AppointmentListComponent implements OnInit {
 
   public displayedColumns: string[] = ['appointmentDt', 'patientName', 'startTime', 'endTime', 'isPatientCheckedIn', 'appointmentId'];
   public apptList: any[];
+  public noAvailAppointment: boolean;
 
 
   constructor(private appointmentService: AppointmentService,
@@ -31,6 +32,7 @@ export class AppointmentListComponent implements OnInit {
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
         this.apptList = data;
+        this.apptList.length == 0 ? this.noAvailAppointment = true : this.noAvailAppointment = false;
       }
     )
   }
