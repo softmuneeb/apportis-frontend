@@ -101,11 +101,13 @@ export class UserService {
   }
 
   setAuthToken(token: string) {
-    localStorage.setItem("AuthToken", token);
+    //localStorage.setItem("AuthToken", token);
+    sessionStorage.setItem("AuthToken", token);
   }
 
   getAuthToken() {
-    return localStorage.getItem("AuthToken");
+    //return localStorage.getItem("AuthToken");
+    return sessionStorage.getItem("AuthToken");
   }
 
   getUserToken(token: string) {
