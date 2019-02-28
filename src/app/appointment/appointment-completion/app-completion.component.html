@@ -6,7 +6,7 @@
 <div style="margin:50px;">
     <div class="row" style="margin-top:10px;">
         <div class="col-md-2">
-            <span>Patient</span>
+            <span>Client:</span>
         </div>
         <div class="col-md-9">
             <span>{{appt.patientName}}</span>
@@ -14,7 +14,7 @@
     </div>
     <div class="row" style="margin-top:10px;">
         <div class="col-md-2">
-            <span>Appointment Time</span>
+            <span>Appointment Time:</span>
         </div>
         <div class="col-md-9" *ngIf="appt.apptTime">
             <span>
@@ -26,7 +26,7 @@
     </div>
     <div class="row" style="margin-top:10px;">
         <div class="col-md-2">
-            <span>Notes</span>
+            <span>Notes:</span>
         </div>
         <div class="col-md-9" *ngIf="appt.apptTime">
             <textarea [(ngModel)]="notes" class="form-control"></textarea>
