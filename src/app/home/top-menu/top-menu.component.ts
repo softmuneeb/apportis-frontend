@@ -9,6 +9,7 @@ import { environment } from 'src/environments/environment';
 import { PatientService } from 'src/app/patient/patient.service';
 import { NotifierService } from 'angular-notifier';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
+import { Session } from '@opentok/client';
 
 @Component({
   selector: 'app-top-menu',
@@ -148,8 +149,8 @@ export class TopMenuComponent implements OnInit {
   }
 
   checkLogIn() {
-    if (localStorage.getItem("username") != null) {
-      this.username = localStorage.getItem("username");
+    if (sessionStorage.getItem("username") != null) {
+      this.username = sessionStorage.getItem("username");
       return true;
     }
     return false;
@@ -158,7 +159,7 @@ export class TopMenuComponent implements OnInit {
   signOut() {
     this.apportisService.closeConenction();
     this.userService.CurrentUser = null;
-    localStorage.clear();
+    sessionStorage.clear();
   }
   switchToSysAdmin() {
     //this.orgService.orgId = element.clinicalOrgId;

@@ -22,7 +22,7 @@ export class TokenInterceptor implements HttpInterceptor {
     this.spinnerCount += 1;
     this.spinnerService.show();
 
-    const token = localStorage.getItem('AuthToken');
+    const token = sessionStorage.getItem('AuthToken');
 
     if(token && token != null && !this.excludeHosts.includes(this.parseHostname(request.url))){
       request = request.clone({
