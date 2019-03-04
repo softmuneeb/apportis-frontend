@@ -1,18 +1,26 @@
 <div class="row" style="margin-right:0px;margin-left:0px;">
     <div class="offset-md-4 col-md-4 p-5 bg-apportis-secondary" style="margin-top: 5%">
-        <button [disabled]="isHelpNowRequested" class="btn btn-apportis-primary btn-block btn-help-now" (click)="helpNow()">
-            <span>Help Now</span>
-            <span *ngIf="isHelpNowRequested" style="padding-left:2px;">
-                <i class="fas fa-spinner fa-spin"></i>
-            </span> </button>
-        <div class="text-center mb-5">
+
+        <div class="text-center mb-4">
             <img src="../../assets/Apportis-logo.png" alt="logo-dark" style="width:50%;height:50%">
         </div>
+
+        <div align="center" class="mb-4">
+            <button [disabled]="isHelpNowRequested" class="btn btn-apportis-primary btn-block btn-help-now"
+                (click)="helpNow()">
+                <span>Help Now</span>
+                <span *ngIf="isHelpNowRequested" style="padding-left:2px;">
+                    <i class="fas fa-spinner fa-spin"></i>
+                </span>
+            </button>
+        </div>
+
         <form [formGroup]="signinForm">
             <div class="form-group">
                 <label for="email">Email address</label>
                 <input formControlName="email" name="email" type="email" class="form-control" id="email"
-                    aria-describedby="emailHelp" required [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
+                    aria-describedby="emailHelp" required
+                    [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
             </div>
             <div class="form-group">
                 <label for="password">Password </label>
@@ -23,7 +31,8 @@
             <div class="mb-3">
                 <a routerLink="/resetpassword">Forgot password?</a>
             </div>
-            <button (click)="onSubmit()" style="width:20%;display: inline-block;" [disabled]="signinForm.invalid" class="btn btn-apportis-primary btn-block mb-3">Log
+            <button (click)="onSubmit()" style="width:20%;display: inline-block;" [disabled]="signinForm.invalid"
+                class="btn btn-apportis-primary btn-block mb-3">Log
                 in</button>
         </form>
     </div>

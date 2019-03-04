@@ -36,19 +36,27 @@
           [valueField]="'application_role_id'" [dataSource]="roleList" [(ngModel)]="userInfo.roleId"
           [class.is-invalid]="role.invalid && role.touched"></multi-select-dropdown> -->
 
-        <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='roleList' [fields]="{text: 'role_name', value: 'application_role_id'}"
-          [(ngModel)]="userInfo.roleId" (ngModelChange)="showRoleSelect()" [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist>
+        <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='roleList'
+          [fields]="{text: 'role_name', value: 'application_role_id'}" [(ngModel)]="userInfo.roleId"
+          (ngModelChange)="showRoleSelect()" [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist>
 
       </div>
     </div>
-    <div class="row" style="margin:15px;" *ngIf="showClinicField">
-      <div class="col-md-6">
+    <div class="row" style="margin:15px;">
+      <div class="col-md-6" *ngIf="showClinicField">
         <label class="control-label" for="role">Clinics</label>
         <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
           [valueField]="'clinicId'" [dataSource]="clinicList" [(ngModel)]="userInfo.clinics"
           [class.is-invalid]="clinics.invalid && clinics.touched" [showSelectAll]="true"></multi-select-dropdown>
-
       </div>
+
+      <div class="col-md-6" *ngIf="showTimeZoneField">
+        <label class="control-label" for="timeZone">Time zone</label>
+        <ejs-dropdownlist required #timeZone="ngModel" name="timeZone" [dataSource]='timeZoneList'
+          [fields]="{text: 'fullName', value: 'abbreviation'}" [(ngModel)]="userInfo.timeZone"
+          [class.is-invalid]="timeZone.invalid && timeZone.touched"></ejs-dropdownlist>
+      </div>
+
     </div>
   </div>
 </form>

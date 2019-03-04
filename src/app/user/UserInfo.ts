@@ -19,4 +19,5 @@ export class UserInfo {
     roleName: string;
     clinics: number[];
     profileImageUrl:string;
+    timeZone: string;
 }

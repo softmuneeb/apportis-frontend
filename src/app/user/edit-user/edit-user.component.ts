@@ -29,8 +29,29 @@ export class EditUserComponent implements OnInit {
   userInfo: UserInfo = new UserInfo();
 
   showClinicField: boolean = false;
+  showTimeZoneField: boolean = false;
   emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
   title: string = "New User";
+
+  timeZoneList = [
+    {'abbreviation' : "NST", 'fullName' : "Newfoundland Standard Time (NST)"},
+    {'abbreviation' : "NDT", 'fullName' : "Newfoundland Daylight Time (NDT)"},
+    {'abbreviation' : "AST", 'fullName' : "Atlantic Standard Time (AST)"},
+    {'abbreviation' : "ADT", 'fullName' : "Atlantic Daylight Time (ADT)"},
+    {'abbreviation' : "EST", 'fullName' : "Eastern Standard Time (EST)"},
+    {'abbreviation' : "EDT", 'fullName' : "Eastern Daylight Time (EDT)"},
+    {'abbreviation' : "CST", 'fullName' : "Central Standard Time (CST)"},
+    {'abbreviation' : "CDT", 'fullName' : "Central Daylight Time (CDT)"},
+    {'abbreviation' : "MST", 'fullName' : "Mountain Standard Time (MST)"},
+    {'abbreviation' : "MDT", 'fullName' : "Mountain Daylight Time (MDT)"},
+    {'abbreviation' : "PST", 'fullName' : "Pacific Standard Time (PST)"},
+    {'abbreviation' : "PDT", 'fullName' : "Pacific Daylight Time (PDT)"},
+    {'abbreviation' : "AKST", 'fullName' : "Alaska Standard Time (AKST)"},
+    {'abbreviation' : "AKDT", 'fullName' : "Alaska Daylight Time (AKDT)"},
+    {'abbreviation' : "HAST", 'fullName' : "Hawaii-Aleutian Standard Time (HAST)"},
+    {'abbreviation' : "HADT", 'fullName' : "Hawaii-Aleutian Daylight Time (HADT)"}
+  ];
+  timeZoneAbbr: string;
 
 
   constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute, private notifier: NotifierService) { }
@@ -74,6 +95,7 @@ export class EditUserComponent implements OnInit {
     debugger;
     if (this.userInfo.roleId === undefined || this.userInfo.roleId === null) {
       this.showClinicField = false;
+      this.showTimeZoneField = false;
       return;
     }
     let strRoleName: string = "";
@@ -83,16 +105,27 @@ export class EditUserComponent implements OnInit {
         break;
       }
     }
-    if (strRoleName == Role.ClinicAdmin || strRoleName == Role.Clinician) {
+    if (strRoleName == Role.ClinicAdmin ) {
       this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;
           this.showClinicField = true;
+          this.showTimeZoneField = false;
+        }
+      );
+    }
+    else if (strRoleName == Role.Clinician) {
+      this.adminService.getClinicList().subscribe(
+        (data: any) => {
+          this.clinicList = data;
+          this.showClinicField = true;
+          this.showTimeZoneField = true;
         }
       );
     }
     else {
       this.showClinicField = false;
+      this.showTimeZoneField = false;
     }
   }
 

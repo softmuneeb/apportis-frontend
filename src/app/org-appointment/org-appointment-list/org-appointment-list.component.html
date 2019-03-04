@@ -8,36 +8,6 @@
     </div>
 </div>
 
-<!-- <div style="margin:15px;">
-    <table style="width:100%" mat-table [dataSource]="orgAppointmentList" class="mat-elevation-z8">
-        <ng-container matColumnDef="AppointmentTypeName">
-            <th mat-header-cell *matHeaderCellDef> Appointment Type </th>
-            <td mat-cell *matCellDef="let element"> {{element.appointmentTypeName}} </td>
-        </ng-container>
-
-        <ng-container matColumnDef="AppointmentTypeId">
-            <th mat-header-cell *matHeaderCellDef> Action </th>
-            <td mat-cell *matCellDef="let element" (click)="editOrgAppointment(element)">
-                <a title="Edit" class="grid-link">
-                    <span class="grid-icon"><i class="fas fa-edit" aria-hidden="true"></i></span>
-                </a>
-            </td>
-        </ng-container>
-
-        <ng-container matColumnDef="expandedDetail">
-            <mat-cell *matCellDef="let detail">
-                Hello
-            </mat-cell>
-        </ng-container>
-
-        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns;" matRipple class="element-row" [class.expanded]="expandedElement == row"
-            (click)="expandedElement = row"></tr>
-        <tr mat-row *matRowDef="let row; columns: ['expandedDetail']; when: isExpansionDetailRow" [@detailExpand]="row.element == expandedElement ? 'expanded' : 'collapsed'"
-            style="overflow: hidden"> </tr>
-    </table>
-</div> -->
-
 <div class="container mat-elevation-z8" style="margin:15px; width: none; color: rgba(0,0,0,.54);">
     <div class="row tb-row">
         <div class="tb-row-content col-6" style="font-weight: bold;">
@@ -56,7 +26,7 @@
                     {{type.appointmentTypeName}}
                 </div>
 
-                <div class="tb-row-content col-6" data-toggle="collapse" [attr.data-target]="'#' + type.appointmentTypeName + type.appointmentTypeId">
+                <div class="tb-row-content col-6" data-toggle="collapse" [attr.data-target]="'#' + generateElementId(type.appointmentTypeId)">
                     <a title="Edit" class="grid-link">
                         <span class="grid-icon">
                             <i (click)="editOrgAppointment(type)" class="fas fa-edit" aria-hidden="true"></i>
