@@ -34,24 +34,13 @@ export class EditUserComponent implements OnInit {
   title: string = "New User";
 
   timeZoneList = [
-    {'abbreviation' : "NST", 'fullName' : "Newfoundland Standard Time (NST)"},
-    {'abbreviation' : "NDT", 'fullName' : "Newfoundland Daylight Time (NDT)"},
-    {'abbreviation' : "AST", 'fullName' : "Atlantic Standard Time (AST)"},
-    {'abbreviation' : "ADT", 'fullName' : "Atlantic Daylight Time (ADT)"},
-    {'abbreviation' : "EST", 'fullName' : "Eastern Standard Time (EST)"},
-    {'abbreviation' : "EDT", 'fullName' : "Eastern Daylight Time (EDT)"},
-    {'abbreviation' : "CST", 'fullName' : "Central Standard Time (CST)"},
-    {'abbreviation' : "CDT", 'fullName' : "Central Daylight Time (CDT)"},
-    {'abbreviation' : "MST", 'fullName' : "Mountain Standard Time (MST)"},
-    {'abbreviation' : "MDT", 'fullName' : "Mountain Daylight Time (MDT)"},
-    {'abbreviation' : "PST", 'fullName' : "Pacific Standard Time (PST)"},
-    {'abbreviation' : "PDT", 'fullName' : "Pacific Daylight Time (PDT)"},
-    {'abbreviation' : "AKST", 'fullName' : "Alaska Standard Time (AKST)"},
-    {'abbreviation' : "AKDT", 'fullName' : "Alaska Daylight Time (AKDT)"},
-    {'abbreviation' : "HAST", 'fullName' : "Hawaii-Aleutian Standard Time (HAST)"},
-    {'abbreviation' : "HADT", 'fullName' : "Hawaii-Aleutian Daylight Time (HADT)"}
+    {'abbreviation' : "PST8PDT", 'fullName' : "Pacific Time Zone"},
+    {'abbreviation' : "MST7MDT", 'fullName' : "Mountain Time Zone"},
+    {'abbreviation' : "CST6CDT", 'fullName' : "Central Time Zone"},
+    {'abbreviation' : "EST", 'fullName' : "Eastern Time Zone"},
+    {'abbreviation' : "HST", 'fullName' : "Hawaii Time Zone"},
+    {'abbreviation' : "US/Alaska", 'fullName' : "Alaska Time Zone"}
   ];
-  timeZoneAbbr: string;
 
 
   constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute, private notifier: NotifierService) { }

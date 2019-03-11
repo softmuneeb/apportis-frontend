@@ -19,13 +19,32 @@ import { NotifierService } from "angular-notifier";
 export class PatientComponent implements OnInit {
     public isOrgAdmin: boolean = true;
     public userform: FormGroup;
-    private userInfo: UserInfo;
+    private userInfo: UserInfo = new UserInfo();
     private addressInfo: AddressInfo = new AddressInfo();
     private userId: number;
     public clinicList: ClinicInfo[];
     public userClinics: number[];
     //public clinicianId: number;
     submitted = false;
+
+    timeZoneList = [
+        {'abbreviation' : "NST", 'fullName' : "Newfoundland Standard Time"},
+        {'abbreviation' : "NDT", 'fullName' : "Newfoundland Daylight Time"},
+        {'abbreviation' : "AST", 'fullName' : "Atlantic Standard Time"},
+        {'abbreviation' : "ADT", 'fullName' : "Atlantic Daylight Time"},
+        {'abbreviation' : "EST", 'fullName' : "Eastern Standard Time"},
+        {'abbreviation' : "EDT", 'fullName' : "Eastern Daylight Time"},
+        {'abbreviation' : "CST", 'fullName' : "Central Standard Time"},
+        {'abbreviation' : "CDT", 'fullName' : "Central Daylight Time"},
+        {'abbreviation' : "MST", 'fullName' : "Mountain Standard Time"},
+        {'abbreviation' : "MDT", 'fullName' : "Mountain Daylight Time"},
+        {'abbreviation' : "PST", 'fullName' : "Pacific Standard Time"},
+        {'abbreviation' : "PDT", 'fullName' : "Pacific Daylight Time"},
+        {'abbreviation' : "AKST", 'fullName' : "Alaska Standard Time"},
+        {'abbreviation' : "AKDT", 'fullName' : "Alaska Daylight Time"},
+        {'abbreviation' : "HAST", 'fullName' : "Hawaii-Aleutian Standard Time"},
+        {'abbreviation' : "HADT", 'fullName' : "Hawaii-Aleutian Daylight Time"}
+      ];
 
     constructor(private userService: UserService
         , private adminService: AdminService
