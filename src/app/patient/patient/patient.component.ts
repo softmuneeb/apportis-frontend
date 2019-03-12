@@ -19,7 +19,7 @@ import { NotifierService } from "angular-notifier";
 export class PatientComponent implements OnInit {
     public isOrgAdmin: boolean = true;
     public userform: FormGroup;
-    private userInfo: UserInfo = new UserInfo();
+    public userInfo: UserInfo = new UserInfo();
     private addressInfo: AddressInfo = new AddressInfo();
     private userId: number;
     public clinicList: ClinicInfo[];
