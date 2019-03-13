@@ -33,15 +33,16 @@ export class EditUserComponent implements OnInit {
   emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
   title: string = "New User";
 
-  timeZoneList = [
-    {'abbreviation' : "PST8PDT", 'fullName' : "Pacific Time Zone"},
-    {'abbreviation' : "MST7MDT", 'fullName' : "Mountain Time Zone"},
-    {'abbreviation' : "CST6CDT", 'fullName' : "Central Time Zone"},
-    {'abbreviation' : "EST", 'fullName' : "Eastern Time Zone"},
-    {'abbreviation' : "HST", 'fullName' : "Hawaii Time Zone"},
-    {'abbreviation' : "US/Alaska", 'fullName' : "Alaska Time Zone"}
-  ];
+  // timeZoneList = [
+  //   {'abbreviation' : "PST8PDT", 'fullName' : "Pacific Time Zone"},
+  //   {'abbreviation' : "MST7MDT", 'fullName' : "Mountain Time Zone"},
+  //   {'abbreviation' : "CST6CDT", 'fullName' : "Central Time Zone"},
+  //   {'abbreviation' : "EST", 'fullName' : "Eastern Time Zone"},
+  //   {'abbreviation' : "HST", 'fullName' : "Hawaii Time Zone"},
+  //   {'abbreviation' : "US/Alaska", 'fullName' : "Alaska Time Zone"}
+  // ];
 
+  timezoneList: any = [];
 
   constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute, private notifier: NotifierService) { }
 
@@ -50,6 +51,7 @@ export class EditUserComponent implements OnInit {
       this.getUser(this.route.snapshot.queryParams[""]);
     }
     this.getApplicationRole();
+    this.getUserTimezone();
   }
 
 
@@ -81,7 +83,6 @@ export class EditUserComponent implements OnInit {
   }
 
   showRoleSelect() {
-    debugger;
     if (this.userInfo.roleId === undefined || this.userInfo.roleId === null) {
       this.showClinicField = false;
       this.showTimeZoneField = false;
@@ -127,7 +128,6 @@ export class EditUserComponent implements OnInit {
   }
 
   saveUser() {
-
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
         if (data == "success") {
@@ -139,6 +139,20 @@ export class EditUserComponent implements OnInit {
           this.notifier.getConfig().behaviour.autoHide = false;
           this.notifier.notify('error', 'Please provide a unique email id!');
         }
+      }
+    )
+  }
+
+  getUserTimezone() {
+    this.userService.getUserTimezone().subscribe(
+      (data: any) => {
+        debugger;
+        data = Object.entries(data);
+        for (let timezone of data) {
+          debugger;
+          this.timezoneList.push({"fullName": timezone[0], "abbreviation": timezone[1]});
+        }
+        debugger;
       }
     )
   }

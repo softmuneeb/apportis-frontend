@@ -136,4 +136,8 @@ export class UserService {
   public getSessionId(): any {
     return this.http.get(this.userApiUrl + "/SessionId");
   }
+
+  public getUserTimezone(): any {
+    return this.http.get(this.userApiUrl + "/timezone");
+  }
 }
