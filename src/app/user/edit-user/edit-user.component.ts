@@ -33,16 +33,7 @@ export class EditUserComponent implements OnInit {
   emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
   title: string = "New User";
 
-  // timeZoneList = [
-  //   {'abbreviation' : "PST8PDT", 'fullName' : "Pacific Time Zone"},
-  //   {'abbreviation' : "MST7MDT", 'fullName' : "Mountain Time Zone"},
-  //   {'abbreviation' : "CST6CDT", 'fullName' : "Central Time Zone"},
-  //   {'abbreviation' : "EST", 'fullName' : "Eastern Time Zone"},
-  //   {'abbreviation' : "HST", 'fullName' : "Hawaii Time Zone"},
-  //   {'abbreviation' : "US/Alaska", 'fullName' : "Alaska Time Zone"}
-  // ];
-
-  timezoneList: any = [];
+  timeZoneList: any = [];
 
   constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute, private notifier: NotifierService) { }
 
@@ -62,6 +53,7 @@ export class EditUserComponent implements OnInit {
       this.title = "New User";
     this.userService.getAnyUserInfo(id).subscribe(
       (data: any) => {
+        debugger;
         this.userInfo.firstName = data['user']['firstName'];
         this.userInfo.lastName = data['user']['lastName'];
         this.userInfo.email = data['user']['email'];
@@ -69,6 +61,7 @@ export class EditUserComponent implements OnInit {
         this.userInfo.roleName = data['user']['roleName'];
         this.userInfo.apportisUserId = data['user']['apportisUserId'];
         this.userInfo.clinics = data['user']['clinics'];
+        this.userInfo.timeZone = data['user']['timeZone'];
         this.showRoleSelect();
       }
     )
@@ -146,13 +139,18 @@ export class EditUserComponent implements OnInit {
   getUserTimezone() {
     this.userService.getUserTimezone().subscribe(
       (data: any) => {
-        debugger;
         data = Object.entries(data);
         for (let timezone of data) {
-          debugger;
-          this.timezoneList.push({"fullName": timezone[0], "abbreviation": timezone[1]});
+          this.timeZoneList.push({"fullName": timezone[0], "abbreviation": timezone[1][0]});
         }
-        debugger;
+      }
+    )
+  }
+
+  getUserClinic(id: number)  {
+    this.adminService.getClinicInfo(id).subscribe(
+      (data: any) => {
+        
       }
     )
   }

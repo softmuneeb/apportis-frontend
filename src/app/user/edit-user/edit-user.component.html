@@ -52,7 +52,7 @@
 
       <div class="col-md-6" *ngIf="showTimeZoneField">
         <label class="control-label" for="timeZone">Time zone</label>
-        <ejs-dropdownlist required #timeZone="ngModel" name="timeZone" [dataSource]='timezoneList'
+        <ejs-dropdownlist required #timeZone="ngModel" name="timeZone" [dataSource]='timeZoneList'
           [fields]="{text: 'fullName', value: 'abbreviation'}" [(ngModel)]="userInfo.timeZone"
           [class.is-invalid]="timeZone.invalid && timeZone.touched"></ejs-dropdownlist>
       </div>

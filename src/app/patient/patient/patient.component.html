@@ -61,42 +61,42 @@
                 <input type="text" formControlName="address2" class="form-control" id="address2">
             </div>
         </div>
+
         <div class="row">
-            <div class="col-md-2 form-group">
+            <div class="col-md-6 form-group">
                 <label for="city">City</label>
                 <input type="text" formControlName="city" class="form-control" id="city">
             </div>
-            <div class="col-md-2 form-group">
+            <div class="col-md-3 form-group">
                 <label for="state">State</label>
                 <input type="text" formControlName="state" class="form-control" id="state">
             </div>
-            <div class="col-md-2 form-group">
+            <div class="col-md-3 form-group">
                 <label for="zip">Zipcode</label>
                 <input type="text" formControlName="zip" class="form-control" id="zip">
             </div>
-
-            <div class="col-md-6">
-                <label class="control-label" for="timeZone">Time zone</label>
-                <ejs-dropdownlist required #timeZone="ngModel" name="timeZone" [dataSource]='timeZoneList'
-                    [fields]="{text: 'fullName', value: 'fullName'}" [(ngModel)]="userInfo.timeZone"
-                    [class.is-invalid]="timeZone.invalid && timeZone.touched"></ejs-dropdownlist>
-            </div>
-
         </div>
+
         <div class="row" *ngIf="isOrgAdmin">
             <div class="col-md-6 form-group required">
                 <label class="control-label" for="clinics">Clinics</label>
                 <!--
-                <select (change)="clinicChanged()" [(ngModel)]="clinicId" class="form-control">
-                    <option disabled selected></option>
-                    <option *ngFor="let clinic of clinics" [ngValue]="clinic.clinicId">
-                        {{clinic.clinicName}}
-                    </option>
-                </select>
-            -->
-                <multi-select-dropdown formControlName="clinics" [textField]="'clinicName'" [valueField]="'clinicId'"
-                    [dataSource]="clinicList" [showSelectAll]="true"></multi-select-dropdown>
-
+                    <select (change)="clinicChanged()" [(ngModel)]="clinicId" class="form-control">
+                        <option disabled selected></option>
+                        <option *ngFor="let clinic of clinics" [ngValue]="clinic.clinicId">
+                            {{clinic.clinicName}}
+                        </option>
+                    </select>
+                -->
+                <multi-select-dropdown formControlName="clinics" [textField]="'clinicName'" [valueField]="'clinicId'" [textField]="'clinicName'" [dataSource]="clinicList" [showSelectAll]="true" [(ngModel)]="userInfo.clinicId"
+                [ngClass]="{ 'is-invalid': (f.clinics.touched||submitted)  && f.clinics.errors }"></multi-select-dropdown>
+            </div>
+            <div class="col-md-6 form-group required">
+                <label class="control-label" for="timeZone">Time zone</label>
+                <ejs-dropdownlist formControlName="timeZone" required name="timeZone" [dataSource]='timeZoneList' 
+                    [fields]="{text: 'fullName', value: 'abbreviation'}" [(ngModel)]="userInfo.timeZone"
+                    [ngClass]="{ 'is-invalid': (f.timeZone.touched||submitted)  && f.timeZone.errors }"
+                ></ejs-dropdownlist>
             </div>
         </div>
 

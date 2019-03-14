@@ -27,24 +27,7 @@ export class PatientComponent implements OnInit {
     //public clinicianId: number;
     submitted = false;
 
-    timeZoneList = [
-        {'abbreviation' : "NST", 'fullName' : "Newfoundland Standard Time"},
-        {'abbreviation' : "NDT", 'fullName' : "Newfoundland Daylight Time"},
-        {'abbreviation' : "AST", 'fullName' : "Atlantic Standard Time"},
-        {'abbreviation' : "ADT", 'fullName' : "Atlantic Daylight Time"},
-        {'abbreviation' : "EST", 'fullName' : "Eastern Standard Time"},
-        {'abbreviation' : "EDT", 'fullName' : "Eastern Daylight Time"},
-        {'abbreviation' : "CST", 'fullName' : "Central Standard Time"},
-        {'abbreviation' : "CDT", 'fullName' : "Central Daylight Time"},
-        {'abbreviation' : "MST", 'fullName' : "Mountain Standard Time"},
-        {'abbreviation' : "MDT", 'fullName' : "Mountain Daylight Time"},
-        {'abbreviation' : "PST", 'fullName' : "Pacific Standard Time"},
-        {'abbreviation' : "PDT", 'fullName' : "Pacific Daylight Time"},
-        {'abbreviation' : "AKST", 'fullName' : "Alaska Standard Time"},
-        {'abbreviation' : "AKDT", 'fullName' : "Alaska Daylight Time"},
-        {'abbreviation' : "HAST", 'fullName' : "Hawaii-Aleutian Standard Time"},
-        {'abbreviation' : "HADT", 'fullName' : "Hawaii-Aleutian Daylight Time"}
-      ];
+    timeZoneList: any = [];
 
     constructor(private userService: UserService
         , private adminService: AdminService
@@ -69,6 +52,7 @@ export class PatientComponent implements OnInit {
         })
         this.getClinicList();
         this.showClinics();
+        this.getUserTimezone();
     }
 
     getClinicList() {
@@ -99,7 +83,6 @@ export class PatientComponent implements OnInit {
     }
 
     public savePatient() {
-
         let f: any = this.userform.value;
         if (this.userInfo == null)
             this.userInfo = new UserInfo();
@@ -116,23 +99,25 @@ export class PatientComponent implements OnInit {
         this.userInfo.address.state = this.userform.value.state;
         this.userInfo.address.zip = this.userform.value.zip;
         this.userInfo.email = f.email;
+        this.userInfo.timeZone = this.userform.value.timeZone
 
         this.submitted = true;
 
-        this.patientService.savePatient(this.userInfo).subscribe((data:any) => {
+        this.patientService.savePatient(this.userInfo).subscribe((data: any) => {
             if (data == "success") {
                 this.notifier.getConfig().behaviour.autoHide = 5000;
                 this.notifier.notify('success', 'Client information has been saved!')
-              this.router.navigate(['app/patient/list']);
+                this.router.navigate(['app/patient/list']);
             }
             if (data == "exists") {
-              this.notifier.getConfig().behaviour.autoHide = false;
-              this.notifier.notify('error', 'Please provide a unique email id!');
+                this.notifier.getConfig().behaviour.autoHide = false;
+                this.notifier.notify('error', 'Please provide a unique email id!');
             }
         })
     }
 
     initForm() {
+        debugger;
         this.userform = this.fb.group({
             'firstName': new FormControl(this.userInfo.firstName, Validators.required),
             'lastName': new FormControl(this.userInfo.lastName, Validators.required),
@@ -144,6 +129,7 @@ export class PatientComponent implements OnInit {
             'state': new FormControl(this.addressInfo.state),
             'zip': new FormControl(this.addressInfo.zip),
             'clinics': new FormControl(this.userInfo.clinics),
+            'timeZone': new FormControl(this.userInfo.timeZone)
         });
     }
 
@@ -158,8 +144,20 @@ export class PatientComponent implements OnInit {
             'city': new FormControl(''),
             'state': new FormControl(''),
             'zip': new FormControl(''),
-            'clinics': new FormControl('')
+            'clinics': new FormControl(''),
+            'timeZone': new FormControl('')
         });
     }
     get f() { return this.userform.controls; }
+
+    getUserTimezone() {
+        this.userService.getUserTimezone().subscribe(
+            (data: any) => {
+                data = Object.entries(data);
+                for (let timezone of data) {
+                    this.timeZoneList.push({ "fullName": timezone[0], "abbreviation": timezone[1][0] });
+                }
+            }
+        )
+    }
 }
