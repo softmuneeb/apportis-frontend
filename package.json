@@ -4,7 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng build --aot --build-optimizer --output-hashing=all --configuration=dev",
+    "build-dev": "node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng build --aot --build-optimizer --output-hashing=all --configuration=dev",
     "build-stage": "node --max_old_space_size=4096 ./node_modules/@angular/cli/bin/ng build --prod --aot --build-optimizer --output-hashing=all --configuration=stage",
     "test": "ng test",
     "lint": "ng lint",
