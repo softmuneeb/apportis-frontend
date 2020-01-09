@@ -3,6 +3,7 @@ import { UserService } from '../user/user.service';
 import { Router } from '@angular/router';
 import { HttpResponse } from '@angular/common/http';
 import { Role } from '../common';
+import { ThemeService } from '../theme/theme.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -12,10 +13,11 @@ import { Role } from '../common';
 export class DashboardComponent implements OnInit {
 
   userRole: string;
-
-  constructor(private userService: UserService, private router: Router) { }
+flag=true;
+  constructor(private userService: UserService, private router: Router,private themService: ThemeService) { }
 
   ngOnInit() {
+    this.themService.setActiveThem('Default');
     //alert(this.userService.CurrentUser);
     if (this.userService.CurrentUser) {
       this.getUserRole();
@@ -67,4 +69,5 @@ export class DashboardComponent implements OnInit {
       this.router.navigate(["/app/organization/list"]);
     }
   }
+
 }

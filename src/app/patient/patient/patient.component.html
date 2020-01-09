@@ -30,50 +30,50 @@
         <div class="row">
             <div class="col-md-6 form-group required">
                 <label class="control-label" for="firstName">First Name</label>
-                <input type="text" required formControlName="firstName" class="form-control"
+                <input type="text" required formControlName="firstName" class="form-control-theme" 
                     [ngClass]="{ 'is-invalid': (f.firstName.touched||submitted)  && f.firstName.errors }" />
             </div>
 
             <div class="col-md-6 form-group required">
                 <label class="control-label" for="lastName">Last name</label>
-                <input type="text" formControlName="lastName" class="form-control" id="lastname" required
+                <input type="text" formControlName="lastName" class="form-control-theme"  id="lastname" required
                     [ngClass]="{ 'is-invalid': (f.lastName.touched||submitted)  && f.lastName.errors }">
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 form-group required">
                 <label class="control-label" for="email">Email</label>
-                <input type="email" formControlName="email" class="form-control" id="email" required
+                <input type="email" formControlName="email" class="form-control-theme"  id="email" required
                     [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
             </div>
             <div class="col-md-6 form-group">
                 <label for="phone">Phone number</label>
-                <input type="number" formControlName="phone" class="form-control" id="phone">
+                <input type="number" formControlName="phone" class="form-control-theme"  id="phone">
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 form-group">
                 <label for="address1">Address 1</label>
-                <input type="text" formControlName="address1" class="form-control" id="address1">
+                <input type="text" formControlName="address1" class="form-control-theme"  id="address1">
             </div>
             <div class="col-md-6 form-group">
                 <label for="address2">Address 2</label>
-                <input type="text" formControlName="address2" class="form-control" id="address2">
+                <input type="text" formControlName="address2" class="form-control-theme"  id="address2">
             </div>
         </div>
 
         <div class="row">
             <div class="col-md-6 form-group">
                 <label for="city">City</label>
-                <input type="text" formControlName="city" class="form-control" id="city">
+                <input type="text" formControlName="city" class="form-control-theme"  id="city">
             </div>
             <div class="col-md-3 form-group">
                 <label for="state">State</label>
-                <input type="text" formControlName="state" class="form-control" id="state">
+                <input type="text" formControlName="state" class="form-control-theme"  id="state">
             </div>
             <div class="col-md-3 form-group">
                 <label for="zip">Zipcode</label>
-                <input type="text" formControlName="zip" class="form-control" id="zip">
+                <input type="text" formControlName="zip" class="form-control-theme"  id="zip">
             </div>
         </div>
 

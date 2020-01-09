@@ -9,19 +9,12 @@
     <div class="row" style="padding:10px;">
       <div class="col-md-6">
         <label class="control-label" for="title">Title</label>
-        <input name="title" type="text" class="form-control" id="title" [(ngModel)]="announcementInfo.title" required
+        <input name="title" type="text" class="form-control-theme"  id="title" [(ngModel)]="announcementInfo.title" required
           #title="ngModel" [class.is-invalid]="title.invalid && title.touched">
       </div>
 
       <div class="col-md-6">
         <label class="control-label" for="role">Target</label>
-        <!-- <select name="role" type="text" class="form-control" id="role" [(ngModel)]="announcementInfo.targetType"
-          required #targetList="ngModel" [class.is-invalid]="targetList.invalid && targetList.touched">
-          <option value=1>Clinician</option>
-          <option value=2>Client</option>
-          <option value=3>Both</option>
-        </select> -->
-
         <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='announcementTarget' [fields]="{text: 'name', value: 'targetId'}"
           [(ngModel)]="announcementInfo.targetType" 
           [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist>

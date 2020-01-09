@@ -54,7 +54,7 @@
     padding-top: 8px;
     padding-bottom: 8px;
     text-align: left;
-    background-color: #56b0b6;
+    background-color: var(--btn-apportis-secondary);
     color: white;
     cursor:default;
 }

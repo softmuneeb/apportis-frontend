@@ -117,7 +117,6 @@ export class PatientComponent implements OnInit {
     }
 
     initForm() {
-        debugger;
         this.userform = this.fb.group({
             'firstName': new FormControl(this.userInfo.firstName, Validators.required),
             'lastName': new FormControl(this.userInfo.lastName, Validators.required),

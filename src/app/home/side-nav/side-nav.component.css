@@ -5,16 +5,15 @@ ul li{
     margin-left: -40px;
     padding: 0.5rem 1rem;
     margin-bottom: 0.25rem;
-    background-color: #0eb8be;
+    background-color: var(--background-tertiary);
     white-space: nowrap;
 }
   
 ul li:hover, ul li.active{
-    background-color: #0ca1a6;
+    background-color: var(--background-secondary);
     cursor: pointer;
 }
 
 ul li:focus{
     outline: none;
 }
-  

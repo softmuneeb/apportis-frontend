@@ -21,7 +21,7 @@
     margin-left: -260px;
     overflow-y: hidden;
     overflow-x: hidden;
-    background: #0eafb5;
+    background:var(--background-primary);
     border-right: 1px solid #e2e2e2;
     -moz-transition: all 0.5s;
     -webkit-transition: all 0.5s;

@@ -78,7 +78,6 @@ export class OrgAppointmentComponent implements OnInit {
 
     }
     saveOrgAppointment() {
-        debugger;
         this.apptInfo.AppointmentTypeId = this.apptId;
         this.apptInfo.AppointmentTypeName = this.apptTypeName;
         this.apptInfo.SlotSizes = this.appSlotSizes;

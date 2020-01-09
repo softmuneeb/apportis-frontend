@@ -47,7 +47,6 @@ export class EditAnnoucementComponent implements OnInit {
   }
 
   saveAnnoucement() {
-    debugger;
     if (this.announcementInfo.startDate > this.announcementInfo.endDate) {
       this.notifier.getConfig().behaviour.autoHide = false;
       this.notifier.notify('error', 'End Date should be greater than start date');

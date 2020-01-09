@@ -148,7 +148,7 @@ $light-blue-grey:'#888';
 }
 .calendar .month-grid .week-date.selected{
     font-weight: bold;
-    background-color: #0eafb5;
+    background-color:var(--background-primary);
     border-radius: 20px;
     color:#fff;
 }

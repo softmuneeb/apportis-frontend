@@ -61,7 +61,6 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   private loadSchedules() {
     this.scheduleService.getSchedules().subscribe((scheduleData: any[]) => {
-      console.log(scheduleData);
       this.schedules = scheduleData;
 
     });

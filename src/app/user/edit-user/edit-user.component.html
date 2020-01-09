@@ -1,4 +1,4 @@
-<div class="row p-2" style="background-color: #0eafb5; color: #ffffff;">
+<div class="row p-2 bak-color">
   <div class="col-md-3">
     <h5>{{title}}</h5>
   </div>
@@ -9,12 +9,12 @@
     <div class="row" style="margin:15px;">
       <div class="col-md-6">
         <label class="control-label" for="firstName">First Name</label>
-        <input name="firstName" type="text" required #firstName="ngModel" class="form-control" id="firstName"
+        <input name="firstName" type="text" required #firstName="ngModel" class="form-control-theme"  id="firstName"
           [(ngModel)]="userInfo.firstName" [class.is-invalid]="firstName.invalid && firstName.touched">
       </div>
       <div class="col-md-6">
         <label class="control-label" for="lastName">Last Name</label>
-        <input name="lastName" type="text" required #lastName="ngModel" class="form-control" id="lastName"
+        <input name="lastName" type="text" required #lastName="ngModel" class="form-control-theme"  id="lastName"
           [(ngModel)]="userInfo.lastName" [class.is-invalid]="lastName.invalid && lastName.touched">
       </div>
     </div>
@@ -22,7 +22,7 @@
     <div class="row" style="margin:15px;">
       <div class="col-md-6">
         <label class="control-label" for="email">Email</label>
-        <input name="email" type="email" required #email="ngModel" class="form-control" id="email"
+        <input name="email" type="email" required #email="ngModel" class="form-control-theme"  id="email"
           [(ngModel)]="userInfo.email" [pattern]="emailPattern" [class.is-invalid]="email.invalid && email.touched">
       </div>
       <div class="col-md-6">

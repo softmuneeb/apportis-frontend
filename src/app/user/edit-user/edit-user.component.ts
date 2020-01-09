@@ -53,7 +53,6 @@ export class EditUserComponent implements OnInit {
       this.title = "New User";
     this.userService.getAnyUserInfo(id).subscribe(
       (data: any) => {
-        debugger;
         this.userInfo.firstName = data['user']['firstName'];
         this.userInfo.lastName = data['user']['lastName'];
         this.userInfo.email = data['user']['email'];

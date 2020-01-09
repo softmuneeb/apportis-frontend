@@ -11,7 +11,7 @@
     <div class="col-md-6">
         <label>Client name</label>
         <input (keyup)="patientNameChanged()" [(ngModel)]="patientName" style="width:100%" type="text"
-            class="form-control">
+            class="form-control-theme">
     </div>
     <div class="col-md-6" *ngIf="clinicList != null">
         <label>Clinic:</label>
@@ -71,10 +71,10 @@
             <div>Are you sure that you want to delete this user?</div>
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
-            <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary btn-block"
+            <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block" 
                 (click)="delete()">Confirm</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary btn-block" (click)="cancelDelete()">Cancel</button>
+                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">Cancel</button>
         </div>
     </div>
 </div>

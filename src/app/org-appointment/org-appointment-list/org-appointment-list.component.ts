@@ -47,7 +47,6 @@ export class OrgAppointmentListComponent implements OnInit {
         for (let appointmentType of this.orgAppointmentList) {
             this.apptService.getOrgAppointmentDetails(appointmentType.appointmentTypeId).subscribe(
                 (data: any) => {
-                    debugger;
                     this.orgAppointmentDetailList.push(data);
                 }
             );

@@ -56,7 +56,6 @@ export class PatientAppointmentListComponent implements OnInit {
 
   //Check if the user is 30 minute or less from their appointment time
   checkAppointmentTime(item: any) {
-    debugger;
     let userApptStartTime: Date = new Date(StringUtil.replaceAll(item.appointmentDt + ' ' + item.startTime, '-', '/'));
     let userApptEndTime: Date = new Date(StringUtil.replaceAll(item.appointmentDt + ' ' + item.endTime, '-', '/'));
     //convert everything to milisecond and compare.

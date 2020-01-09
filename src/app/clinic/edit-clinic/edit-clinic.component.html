@@ -1,4 +1,4 @@
-<div class="row p-2" style="background-color: #0eafb5; color: #ffffff;">
+<div class="row p-2 bak-color">
   <div class="col-md-3"> New Clinic</div>
 </div>
 
@@ -8,7 +8,7 @@
     <div class="row" style="margin-left: 15px;">
       <div class="col-md-4 form-group required" >
         <label class="control-label" for="name">Name</label>
-        <input name="name" type="text" class="form-control" id="name" [(ngModel)]="clinicInfo.clinicName" required
+        <input name="name" type="text" class="form-control-theme"  id="name" [(ngModel)]="clinicInfo.clinicName" required
           #name="ngModel" [class.is-invalid]="name.invalid && name.touched">
       </div>
 
@@ -22,7 +22,7 @@
 
     <div class="col-md-8 form-group required" style="margin:15px;">
       <label class="control-label" for="address">Address</label>
-      <input name="address" type="text" class="form-control" id="address" #addressEl required [(ngModel)]="currentAddress"
+      <input name="address" type="text" class="form-control-theme"  id="address" #addressEl required [(ngModel)]="currentAddress"
         #address="ngModel" [class.is-invalid]="address.invalid && address.touched">
     </div>
 
@@ -36,19 +36,4 @@
     </div>
     
   </div>
-
-  <!-- <div class="container mt-3">
-    <div class="row  justify-content-md-center">
-      
-        <div class="col-md-2">
-          <button (click)="saveClinic()" style="width:100px;float:left;" class="btn btn-apportis-primary btn-block btn-md mb-3">Save</button>
-        </div>
-        <div class="col-md-2">
-          <button style="width:100px;float:right;" routerLink="/app/clinics" class="btn btn-apportis-primary btn-block btn-md mb-3">Cancel</button>
-        </div>
-      
-    </div>
-  </div> -->
-
-
 </form>

@@ -10,6 +10,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { FormsModule } from '@angular/forms';
 import { VideoModule } from '../video/video.module';
 import { ApportisCommonModule } from '../common';
+import { ThemeModule } from '../theme/theme.module';
 
 @NgModule({
     declarations: [
@@ -26,6 +27,7 @@ import { ApportisCommonModule } from '../common';
         , FormsModule
         , VideoModule
         , ApportisCommonModule
+        ,ThemeModule
     ],
     exports: [],
     providers: [],
