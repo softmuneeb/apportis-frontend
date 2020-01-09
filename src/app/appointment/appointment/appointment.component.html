@@ -14,8 +14,8 @@
   <div class="col-md-3">
     <label class="control-label" for="role">Clinics</label>
     <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
-      [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select clinic'"
-      (change)="getClinicAppointmentType($event)"></ejs-dropdownlist>
+      [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select clinic'" (select)="getClinicAppointmentType($event)"
+      ></ejs-dropdownlist>
 
     <!-- <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
       [valueField]="'clinicId'" [dataSource]="clinicList" [(ngModel)]="clinicList"

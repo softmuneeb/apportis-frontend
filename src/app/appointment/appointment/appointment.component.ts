@@ -48,25 +48,28 @@ export class AppointmentComponent implements OnInit {
         this.appointmentId = params['id'];
       }
     });
-    this.loadPatients();
+
     this.getClinicList();
-    this.loadAppointmentTypes();
+    this.loadPatients();
+    //this.loadAppointmentTypes();
   }
 
   private loadAppointment() {
-    this.appointmentService.getAppointment(this.appointmentId).subscribe((info: any) => {;
+    this.appointmentService.getAppointment(this.appointmentId).subscribe((info: any) => {
+      console.log(info);
       let d = <CalendarDate>{};
       d.mDate = moment(new Date(info.appointmentDt));
       this.dateSaved = d;
       this.selectedDate = new Date(info.appointmentDt);
       this.time = info.startTime + ' - ' + info.endTime;
       this.clinicId = info.clinicId;
+      console.log(this.clinicId);
+
       this.typeId = info.typeId;
       this.patientId = info.patientId;
       this.typeChanged();
       this.slotSizeId = info.slotId;
       this.loadSchedules();
-
     });
   }
 
@@ -171,7 +174,8 @@ export class AppointmentComponent implements OnInit {
   }
 
   getClinicAppointmentType(event: any) {
-    if (event.e != undefined && event != null) {
+    console.log(this.clinicId);
+    if (event.e != undefined && event.e != null) {
       this.appointmentService.getClinicAppointmentType(event.itemData.clinicId).subscribe(
         (data: any) => {
           this.appointmentTypeList = data;
@@ -185,6 +189,7 @@ export class AppointmentComponent implements OnInit {
     else {
       this.appointmentService.getClinicAppointmentType(this.clinicId).subscribe(
         (data: any) => {
+          debugger;
           this.appointmentTypeList = data;
           this.typeChanged();
           if (this.appointmentId > 0) {
