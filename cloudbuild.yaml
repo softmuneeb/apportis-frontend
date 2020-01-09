@@ -5,3 +5,4 @@ steps:
   args: [ 'run', 'build-${_BRANCH}']
 - name: 'gcr.io/cloud-builders/gcloud'
   args: ['app', 'deploy', '--version=1']
+timeout: 1200s
