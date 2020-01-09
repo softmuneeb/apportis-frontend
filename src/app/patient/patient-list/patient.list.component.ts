@@ -69,7 +69,7 @@ export class PatientListComponent implements OnInit {
         this.patientService.deletePatient(this.itemTobeDeleted.patientId).subscribe(
             (data: any) => {
                 this.loadPatients();
-                this.notifier.notify('success', 'Announcement has been deleted')
+                this.notifier.notify('success', 'Client information has been deleted')
                 this.deleteConfirm = false;
             }
         )
