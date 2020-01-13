@@ -4,6 +4,8 @@ import { Router } from '@angular/router';
 import { HttpResponse } from '@angular/common/http';
 import { Role } from '../common';
 import { ThemeService } from '../theme/theme.service';
+import { OrgService } from '../organization/org.service';
+import { Constants } from '../app.constants';
 
 @Component({
   selector: 'app-dashboard',
@@ -13,22 +15,21 @@ import { ThemeService } from '../theme/theme.service';
 export class DashboardComponent implements OnInit {
 
   userRole: string;
-flag=true;
-  constructor(private userService: UserService, private router: Router,private themService: ThemeService) { }
+  flag = true;
+  constructor(private userService: UserService, private router: Router, private themService: ThemeService
+    , private orgService: OrgService) { }
 
   ngOnInit() {
-    this.themService.setActiveThem('Default');
-    //alert(this.userService.CurrentUser);
-    if (this.userService.CurrentUser) {
+     if (this.userService.CurrentUser) {
       this.getUserRole();
-      this.reDirectRoute();
+      this.setTheme(this.userRole);
     }
     else {
       let userLoad = this.userService.userInfoLoaded.subscribe(userInfo => {
         if (userInfo) {
           this.getUserRole();
           userLoad.unsubscribe();
-          this.reDirectRoute();
+          this.setTheme(this.userRole);
         }
       });
     }
@@ -48,18 +49,38 @@ flag=true;
       this.userRole = Role.Clinician;
 
   }
-
+  setTheme(role: string) {
+    if (role != "System Admin") {
+      this.orgService.getOrganizationTheme().subscribe((theme: any) => {
+        if (theme != null && theme != "") {
+          if (theme.name != null && theme.name != "") 
+          this.themService.setActiveThem(theme.name);
+          else
+          this.themService.setActiveThem(Constants.Default);
+        }
+        else {
+          this.themService.setActiveThem(Constants.Default);
+        }
+        //redirect 
+        this.reDirectRoute();
+      });
+    }
+    else {
+      this.themService.setActiveThem(Constants.Default);
+      this.reDirectRoute();
+    }
+  }
   reDirectRoute() {
     // if (this.userRole == Role.Patient){
     //   this.router.navigate(["/app/appointment/patientlist"]);
     // }
-    if (this.userRole == Role.Patient){
+    if (this.userRole == Role.Patient) {
       this.router.navigate(["/app/dashboard/patient"]);
     }
-    else if (this.userRole == Role.Clinician ){
+    else if (this.userRole == Role.Clinician) {
       this.router.navigate(["/app/dashboard/clinician"]);
     }
-    else if (this.userRole == Role.ClinicAdmin){
+    else if (this.userRole == Role.ClinicAdmin) {
       this.router.navigate(["/app/clinics"]);
     }
     else if (this.userRole == Role.OrgAdmin) {

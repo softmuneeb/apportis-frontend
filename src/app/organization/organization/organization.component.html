@@ -7,51 +7,78 @@
 
 <div class="container mt-3">
     <div class="row">
-        <div class="col-md-12">
-            <div class="row">
-                <div class="col-md-4 form-group required" *ngIf="showDetails">
-                    <label class="control-label" for="ClinicOrgName">Organization Name</label>
-                    <input name="orgName" #orgName="ngModel" [ngClass]="{'not-valid': !clinicOrgName && (!isPageLoad||orgName.touched)}"
-                        type="text" [(ngModel)]="clinicOrgName" class="form-control-theme"  (change)="onChange()" required>
-                </div>
-
-                <div class="col-md-4 form-group" *ngIf="showAppointmentTypes">
-                    <label class="control-label" for="appointmentTypes">Appointment Types</label>
-                    <multi-select-dropdown MultiSelectRequired name="appointmentTypes" [textField]="'appointmentTypeName'"
-                        [(ngModel)]="appointmentTypesList" [valueField]="'appointmentTypeId'" [dataSource]="orgAppointmentList"
-                        [showSelectAll]="true" ></multi-select-dropdown>
-                </div>
-                <div class="col-md-4" *ngIf="showDetails">
-                    <label class="control-label" for="ClinicOrgImage">Organization Logo Image</label>
-                    
-                    <a (click)="imageClicked()">
-                        <span id="noImg" class="logospan" *ngIf="!isImageSet">Click here to upload logo (Recommended 180px by 50px for best image quality)</span>
-                        <img id="img2" src={{profileImageUrl}} class="img-fluid" style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;" *ngIf="isImageSet">
-                        <img src="#" [hidden]="true" class="img-circle img-display" id="profileImage" (click)="imageClicked()" style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;">
-                    </a>
-                    <br>
-                    <input style="display:none;" accept="image/*" type="file" id="profileFile" #file (change)="fileChanged(file.files,$event)">
-                    
-                </div>
-            </div>
+        <div class="col-md-3 form-group required" *ngIf="showDetails">
+            <label class="control-label" for="ClinicOrgName">Organization Name</label>
+        </div>
+        <div class="col-md-5 form-group" *ngIf="showDetails">
+            <input name="orgName" #orgName="ngModel" style="width: 100%;"
+                [ngClass]="{'not-valid': !clinicOrgName && (!isPageLoad||orgName.touched)}" type="text"
+                [(ngModel)]="clinicOrgName" class="form-control-theme" (change)="onChange()" required>
         </div>
     </div>
-    <div *ngIf="showDetails">
-        <div class="row" style="padding-top:10px;" *ngIf="role == 'System Admin'">
-            <div class="col-md-8">
-                <div class="col-md-6">
-                    <button style="width:100px;float:left;" (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary">Cancel</button>
-                </div>
-                <div class="col-md-6">
-                    <button [disabled]="!clinicOrgName" (click)="onOrgSave()" style="width:100px;float:right;" class="btn btn-sm btn-apportis-tertiary">Save</button>
+    <div class="row">
+        <div class="col-md-3 form-group" *ngIf="showAppointmentTypes">
+            <label class="control-label" for="appointmentTypes">Appointment Types</label>
+
+        </div>
+        <div class="col-md-5 form-group" *ngIf="showAppointmentTypes">
+            <multi-select-dropdown MultiSelectRequired name="appointmentTypes" [textField]="'appointmentTypeName'"
+                [(ngModel)]="appointmentTypesList" [valueField]="'appointmentTypeId'" [dataSource]="orgAppointmentList"
+                [showSelectAll]="true">
+            </multi-select-dropdown>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 form-group" *ngIf="showDetails">
+            <label class="control-label" for="theme">Theme</label>
+        </div>
+        <div class="col-md-5 form-group" *ngIf="showDetails">
+            <ejs-dropdownlist required #theme="ngModel" name="theme" [dataSource]='themeList'
+            [fields]="{text: 'name', value: 'id'}" [(ngModel)]="themId"
+            (ngModelChange)="showRoleSelect()"></ejs-dropdownlist>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3" *ngIf="showDetails">
+            <label class="control-label" for="ClinicOrgImage">Organization Logo Image</label>
+        </div>
+        <div class="col-md-5" *ngIf="showDetails">
+            <a (click)="imageClicked()">
+                <span id="noImg" class="logospan" *ngIf="!isImageSet">Click here to upload logo (Recommended 180px
+                    by
+                    50px for best image quality)</span>
+                <img id="img2" src={{profileImageUrl}} class="img-fluid"
+                    style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;"
+                    *ngIf="isImageSet">
+                <img src="#" [hidden]="true" class="img-circle img-display" id="profileImage" (click)="imageClicked()"
+                    style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;">
+            </a>
+            <input style="display:none;" accept="image/*" type="file" id="profileFile" #file
+                (change)="fileChanged(file.files,$event)">
+        </div>
+    </div>
+    <br><br><br>
+    <div *ngIf="showDetails" class="row">
+        <div class="col-md-12">
+            <div class="row" style="padding-top:10px;" *ngIf="role == 'System Admin'">
+                <div class="col-md-12">
+                    <div class="col-md-6">
+                        <button style="width:100px;float:left;" (click)="onCancel()"
+                            class="btn btn-sm btn-apportis-tertiary">Cancel</button>
+                    </div>
+                    <div class="col-md-6">
+                        <button [disabled]="!clinicOrgName" (click)="onOrgSave()" style="width:100px;float:right;"
+                            class="btn btn-sm btn-apportis-tertiary">Save</button>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="row" style="padding-top:10px;" *ngIf="role == 'Organization Admin'">
-            <div class="col-md-8">
-                <div class="col-md-6">
-                    <button [disabled]="!clinicOrgName" (click)="onOrgSave()" style="width:100px;float:left;" class="btn btn-sm btn-apportis-tertiary">Save</button>
+            <div class="row" style="padding-top:10px;" *ngIf="role == 'Organization Admin'">
+                <div class="col-md-12">
+                    <div class="col-md-6">
+                        <button [disabled]="!clinicOrgName" (click)="onOrgSave()" style="width:100px;float:left;"
+                            class="btn btn-sm btn-apportis-tertiary">Save</button>
+                    </div>
                 </div>
             </div>
         </div>

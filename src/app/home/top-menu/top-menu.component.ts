@@ -10,6 +10,7 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { NotifierService } from 'angular-notifier';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { Session } from '@opentok/client';
+import { ThemeService } from 'src/app/theme/theme.service';
 
 @Component({
   selector: 'app-top-menu',
@@ -39,7 +40,8 @@ export class TopMenuComponent implements OnInit {
     , private router: Router
     , private orgService: OrgService
     , private patientService: PatientService
-    , private notifier: NotifierService) { }
+    , private notifier: NotifierService
+    ,private themeService:ThemeService) { }
 
   ngOnInit() {
     if (!this.userService.isHelpFromSignin) {
@@ -59,6 +61,9 @@ export class TopMenuComponent implements OnInit {
 
       });
       this.getOrganizationLogo();
+      this.themeService.orgLogoImageUrl.subscribe(logo => {
+        this.orgLogoImageUrl = logo;
+      });
     }
   }
 
@@ -185,11 +190,13 @@ export class TopMenuComponent implements OnInit {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
         if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
-          this.orgLogoImageUrl = data.orgLogoUrl;
+          this.themeService.orgLogoImageUrl.next(data.orgLogoUrl);
+          this.orgLogoImageUrl=this.themeService.orgLogoImageUrl.value;
         }
         else {
           //setting this as a default image for now. We will need to replace University_Hospital with a generic placeholder image if the organization doesn't have a logo.
-          this.orgLogoImageUrl = '../../assets/logo.png'
+          this.themeService.orgLogoImageUrl.next('../../assets/logo.png')
+          this.orgLogoImageUrl=this.themeService.orgLogoImageUrl.value;
         }
       }
     )

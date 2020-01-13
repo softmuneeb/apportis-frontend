@@ -19,12 +19,12 @@ export class OrgService {
   getOrganizationDetails(orgId) {
     return this.http.get(this.orgApiUrl + "/organizationdetails/?organizationId=" + orgId);
   }
-  saveOrganization(orgName: string, orgId, logoImage: any, appointmentTypesList: number[]) {
+  saveOrganization(orgName: string, orgId, logoImage: any, appointmentTypesList: number[],themeId:string) {
     const details = new FormData();
     details.append('ClinicalOrgId', orgId);
     details.append('ClinicalOrgName', orgName);
     details.append('LogoImage', logoImage);
- 
+    details.append('ThemeId', themeId);
     appointmentTypesList.forEach(element => {
       details.append('AppointmentTypes', JSON.stringify(element));
     });
@@ -36,5 +36,10 @@ export class OrgService {
   getCurrentOrganizationDetails() {
     return this.http.get(this.orgApiUrl + "/organizationdetails");
   }
-  
+  getThemes() {
+    return this.http.get(this.orgApiUrl + "/theme");
+  }
+  getOrganizationTheme() {
+    return this.http.get(this.orgApiUrl + "/orgtheme");
+  }
 }

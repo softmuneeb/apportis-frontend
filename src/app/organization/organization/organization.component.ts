@@ -8,6 +8,9 @@ import { OrgAppointmentService } from "src/app/org-appointment/org-appointment.s
 import { MultiSelectDropdownComponent } from 'src/app/common/multi-select-dropdown/multi-select-dropdown.component';
 import { UserService } from "../../user/user.service";
 import { invalid } from "@angular/compiler/src/render3/view/util";
+import { ThemeInfo } from "../themeinfo";
+import { ThemeService } from "src/app/theme/theme.service";
+import { Constants } from "src/app/app.constants";
 
 @Component({
     selector: 'app-organization',
@@ -26,6 +29,8 @@ export class OrganizationComponent implements OnInit {
     showAppointmentTypes: boolean = false;
     showDetails: boolean = false;
     appointmentTypesList: number[] = [];
+    themeList: ThemeInfo[] = [];
+    themId: number;
 
     selectedFile: File = null;
     imageUrl: string = "assets/logo.png";
@@ -79,7 +84,8 @@ export class OrganizationComponent implements OnInit {
         , private router: Router
         , private notifier: NotifierService
         , private apptService: OrgAppointmentService
-        , private userService: UserService) {
+        , private userService: UserService
+        ,private themService: ThemeService) {
     }
 
     ngOnInit() {
@@ -109,7 +115,7 @@ export class OrganizationComponent implements OnInit {
         //     }
         // })
 
-
+        this.getAllThemes();
         this.apptService.getOrgAppointmentList().subscribe(
             (data: any) => {
                 this.orgAppointmentList = data;
@@ -131,8 +137,24 @@ export class OrganizationComponent implements OnInit {
                     this.showAppointmentTypes = false;
                     this.clinicOrgName = data.clinicalOrgName;
                     this.showDetails = true;
+                    if(data.themeId==null){
+                    if(this.themeList.length>0){
+                        this.themId=this.themeList[0].id;
+                        var theme = this.themeList.filter(
+                            t => t.id === this.themId)[0].name;
+                        this.themService.setActiveThem(theme);
+                      }
+                    }
+                    else{
+                    this.themId=data.themeId;
+                    var theme = this.themeList.filter(
+                        t => t.id === this.themId)[0].name;
+                    this.themService.setActiveThem(theme);
+                    }
+
                     if (data["orgLogoUrl"] != "")
                         this.profileImageUrl = data["orgLogoUrl"];
+                        this.themService.orgLogoImageUrl.next(this.profileImageUrl);
 
                 }
             );
@@ -154,17 +176,25 @@ export class OrganizationComponent implements OnInit {
     onOrgSave() {
         this.isPageLoad = false;
         if (this.clinicOrgName) {
-            this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList).subscribe((data: HttpResponse<any>) => {
+            this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList,this.themId.toString()).subscribe((data: HttpResponse<any>) => {
                 this.orgService.orgListLoad = true;
                 //only navigate to organization list if user role is System admin.
                 //Otherwise, stay in the current routes
                 if (this.role == 'System Admin') {
+                    this.themService.setActiveThem(Constants.Default);
                     this.router.navigate(['/app/organization/list']);
                 } else {
                     this.notifier.getConfig().behaviour.autoHide = 5000;
                     this.notifier.notify('success', 'Your information has been saved!');
+                    //set theme
+                    var theme = this.themeList.filter(
+                        t => t.id === this.themId)[0].name;
+                    this.themService.setActiveThem(theme);
+                    this.getDetails();
+                    this.router.navigate(['/app/organization/info']);
                 }
-                location.reload();
+                //location.reload();
+                
             },
                 ((err: HttpErrorResponse) => {
 
@@ -175,5 +205,19 @@ export class OrganizationComponent implements OnInit {
 
     onCancel() {
         this.router.navigate(['/app/organization/list']);
+    }
+
+    getAllThemes() {
+        this.orgService.getThemes().subscribe(
+            (data: any) => {
+                this.themeList = data;
+                if(this.themeList.length>0){
+                  this.themId=this.themeList[0].id;
+                }
+            }
+        )
+    }
+    showRoleSelect() {
+
     }
 }

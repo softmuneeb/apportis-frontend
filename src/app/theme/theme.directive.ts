@@ -3,13 +3,14 @@ import {DOCUMENT} from '@angular/common';
 import {themes} from './themes.const';
 import {ThemeService} from './theme.service';
 import {Subscription} from 'rxjs';
+import { Constants } from '../app.constants';
 
 @Directive({
   selector: '[appTheme]'
 })
 export class ThemeDirective implements OnInit, OnDestroy {
 
-  private themeName = 'Default';
+  private themeName = Constants.Default;
   private themServiceSubscription: Subscription;
   constructor( private elementRef: ElementRef,
                @Inject(DOCUMENT) private document: any,
