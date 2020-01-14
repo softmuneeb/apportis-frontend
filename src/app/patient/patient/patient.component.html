@@ -3,115 +3,121 @@
         <span>Client</span>
     </div>
 </div>
-<!--
 <div class="row" style="margin:20px;">
-    <div class="col-md-4">
-        <label>Clinic</label>
-        <select (change)="clinicChanged()" [(ngModel)]="clinicId" class="form-control">
-            <option disabled selected></option>
-            <option *ngFor="let clinic of clinics" [ngValue]="clinic.clinicId">
-                {{clinic.clinicName}}
-            </option>
-        </select>
-    </div>
-    <div class="col-md-4" *ngIf="!isClinician">
-        <label>Clinician</label>
-        <select class="form-control" [(ngModel)]="clinicianId">
-            <option disabled selected></option>
-            <option *ngFor="let clinician of clinicians" [ngValue]="clinician.apportisUserId">
-                {{clinician.displayName}}
-            </option>
-        </select>
-    </div>
-</div>
--->
-<div class="row" style="margin:20px;">
-    <form [formGroup]="userform" class="col-md-8">
+    <form [formGroup]="userform" class="col-md-12">
         <div class="row">
-            <div class="col-md-6 form-group required">
+            <div class="col-md-2 form-group required">
                 <label class="control-label" for="firstName">First Name</label>
-                <input type="text" required formControlName="firstName" class="form-control-theme" 
+            </div>
+            <div class="col-md-4 form-group required">
+                <input type="text" required formControlName="firstName" style="width: 100%;" class="form-control-theme"
                     [ngClass]="{ 'is-invalid': (f.firstName.touched||submitted)  && f.firstName.errors }" />
             </div>
-
-            <div class="col-md-6 form-group required">
+        </div>
+        <div class="row">
+            <div class="col-md-2 form-group required">
                 <label class="control-label" for="lastName">Last name</label>
-                <input type="text" formControlName="lastName" class="form-control-theme"  id="lastname" required
+            </div>
+            <div class="col-md-4 form-group required">
+                <input type="text" formControlName="lastName" style="width: 100%;" class="form-control-theme"
+                    id="lastname" required
                     [ngClass]="{ 'is-invalid': (f.lastName.touched||submitted)  && f.lastName.errors }">
             </div>
         </div>
         <div class="row">
-            <div class="col-md-6 form-group required">
+            <div class="col-md-2 form-group required">
                 <label class="control-label" for="email">Email</label>
-                <input type="email" formControlName="email" class="form-control-theme"  id="email" required
-                    [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
             </div>
-            <div class="col-md-6 form-group">
+            <div class="col-md-4 form-group required">
+                <input type="email" formControlName="email" style="width: 100%;" class="form-control-theme" id="email"
+                    required [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2 form-group">
                 <label for="phone">Phone number</label>
-                <input type="number" formControlName="phone" class="form-control-theme"  id="phone">
+            </div>
+            <div class="col-md-4 form-group">
+                <input type="number" formControlName="phone" style="width: 100%;" class="form-control-theme" id="phone">
             </div>
         </div>
         <div class="row">
-            <div class="col-md-6 form-group">
+            <div class="col-md-2 form-group">
                 <label for="address1">Address 1</label>
-                <input type="text" formControlName="address1" class="form-control-theme"  id="address1">
             </div>
-            <div class="col-md-6 form-group">
+            <div class="col-md-4 form-group">
+                <input type="text" formControlName="address1" style="width: 100%;" class="form-control-theme"
+                    id="address1">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2 form-group">
                 <label for="address2">Address 2</label>
-                <input type="text" formControlName="address2" class="form-control-theme"  id="address2">
+            </div>
+            <div class="col-md-4 form-group">
+                <input type="text" formControlName="address2" style="width: 100%;" class="form-control-theme"
+                    id="address2">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2 form-group">
+                <label for="city">City</label>
+            </div>
+            <div class="col-md-4 form-group">
+                <input type="text" formControlName="city" style="width: 100%;" class="form-control-theme" id="city">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2 form-group">
+                <label for="state">State</label>
+            </div>
+            <div class="col-md-4 form-group">
+
+                <input type="text" formControlName="state" style="width: 100%;" class="form-control-theme" id="state">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2 form-group">
+                <label for="zip">Zipcode</label>
+            </div>
+            <div class="col-md-4 form-group">
+                <input type="text" formControlName="zip" style="width: 100%;" class="form-control-theme" id="zip">
+            </div>
+        </div>
+        <div class="row" *ngIf="isOrgAdmin">
+            <div class="col-md-2 form-group required">
+                <label class="control-label" for="clinics">Clinics</label>
+            </div>
+            <div class="col-md-4 form-group required">
+                <multi-select-dropdown formControlName="clinics" [textField]="'clinicName'" [valueField]="'clinicId'"
+                    [textField]="'clinicName'" [dataSource]="clinicList" [showSelectAll]="true"
+                    [(ngModel)]="userInfo.clinicId"
+                    [ngClass]="{ 'is-invalid': (f.clinics.touched||submitted)  && f.clinics.errors }">
+                </multi-select-dropdown>
+            </div>
+        </div>
+        <div class="row" *ngIf="isOrgAdmin">
+            <div class="col-md-2 form-group required">
+                <label class="control-label" for="timeZone">Time zone</label>
+            </div>
+            <div class="col-md-4 form-group required">
+                <ejs-dropdownlist formControlName="timeZone" required name="timeZone" [dataSource]='timeZoneList'
+                    [fields]="{text: 'fullName', value: 'abbreviation'}" [(ngModel)]="userInfo.timeZone"
+                    [ngClass]="{ 'is-invalid': (f.timeZone.touched||submitted)  && f.timeZone.errors }">
+                </ejs-dropdownlist>
             </div>
         </div>
 
         <div class="row">
-            <div class="col-md-6 form-group">
-                <label for="city">City</label>
-                <input type="text" formControlName="city" class="form-control-theme"  id="city">
-            </div>
-            <div class="col-md-3 form-group">
-                <label for="state">State</label>
-                <input type="text" formControlName="state" class="form-control-theme"  id="state">
-            </div>
-            <div class="col-md-3 form-group">
-                <label for="zip">Zipcode</label>
-                <input type="text" formControlName="zip" class="form-control-theme"  id="zip">
-            </div>
-        </div>
-
-        <div class="row" *ngIf="isOrgAdmin">
-            <div class="col-md-6 form-group required">
-                <label class="control-label" for="clinics">Clinics</label>
-                <!--
-                    <select (change)="clinicChanged()" [(ngModel)]="clinicId" class="form-control">
-                        <option disabled selected></option>
-                        <option *ngFor="let clinic of clinics" [ngValue]="clinic.clinicId">
-                            {{clinic.clinicName}}
-                        </option>
-                    </select>
-                -->
-                <multi-select-dropdown formControlName="clinics" [textField]="'clinicName'" [valueField]="'clinicId'" [textField]="'clinicName'" [dataSource]="clinicList" [showSelectAll]="true" [(ngModel)]="userInfo.clinicId"
-                [ngClass]="{ 'is-invalid': (f.clinics.touched||submitted)  && f.clinics.errors }"></multi-select-dropdown>
-            </div>
-            <div class="col-md-6 form-group required">
-                <label class="control-label" for="timeZone">Time zone</label>
-                <ejs-dropdownlist formControlName="timeZone" required name="timeZone" [dataSource]='timeZoneList' 
-                    [fields]="{text: 'fullName', value: 'abbreviation'}" [(ngModel)]="userInfo.timeZone"
-                    [ngClass]="{ 'is-invalid': (f.timeZone.touched||submitted)  && f.timeZone.errors }"
-                ></ejs-dropdownlist>
-            </div>
-        </div>
-
-        <div class="row" style="padding:20px;">
-            <div class="col-md-12 offset-md-2">
-                <div class="col-md-6">
+                <div class="col-md-2" align='center'>
                     <button style="width:100px;float:left;" class="btn btn-apportis-tertiary btn-sm mb-3"
                         routerLink="/app/patient/list">Cancel</button>
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-2" align='center'>
                     <button style="width:100px;float:right;" class="btn btn-apportis-tertiary btn-sm mb-3"
                         (click)="savePatient(); "
                         [disabled]="userform.invalid || (isOrgAdmin && !userform.controls['clinics'].value)">Save</button>
                 </div>
-            </div>
         </div>
     </form>
 </div>

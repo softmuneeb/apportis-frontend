@@ -34,8 +34,8 @@
         </div>
         <div class="col-md-5 form-group" *ngIf="showDetails">
             <ejs-dropdownlist required #theme="ngModel" name="theme" [dataSource]='themeList'
-            [fields]="{text: 'name', value: 'id'}" [(ngModel)]="themId"
-            (ngModelChange)="showRoleSelect()"></ejs-dropdownlist>
+                [fields]="{text: 'name', value: 'id'}" [(ngModel)]="themId" (ngModelChange)="showRoleSelect()">
+            </ejs-dropdownlist>
         </div>
     </div>
     <div class="row">
@@ -57,30 +57,22 @@
                 (change)="fileChanged(file.files,$event)">
         </div>
     </div>
-    <br><br><br>
-    <div *ngIf="showDetails" class="row">
-        <div class="col-md-12">
-            <div class="row" style="padding-top:10px;" *ngIf="role == 'System Admin'">
-                <div class="col-md-12">
-                    <div class="col-md-6">
-                        <button style="width:100px;float:left;" (click)="onCancel()"
-                            class="btn btn-sm btn-apportis-tertiary">Cancel</button>
-                    </div>
-                    <div class="col-md-6">
-                        <button [disabled]="!clinicOrgName" (click)="onOrgSave()" style="width:100px;float:right;"
-                            class="btn btn-sm btn-apportis-tertiary">Save</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row" style="padding-top:10px;" *ngIf="role == 'Organization Admin'">
-                <div class="col-md-12">
-                    <div class="col-md-6">
-                        <button [disabled]="!clinicOrgName" (click)="onOrgSave()" style="width:100px;float:left;"
-                            class="btn btn-sm btn-apportis-tertiary">Save</button>
-                    </div>
-                </div>
-            </div>
+    <br><br>
+    <div class="row" *ngIf="role == 'System Admin' && showDetails">
+        <div class="col-md-2" align='center'>
+            <button style="width:100px;float:left;" (click)="onCancel()"
+                class="btn btn-sm btn-apportis-tertiary">Cancel</button>
+        </div>
+        <div class="col-md-2" align='center'>
+            <button [disabled]="!clinicOrgName" (click)="onOrgSave()" style="width:100px;float:right;"
+                class="btn btn-sm btn-apportis-tertiary">Save</button>
         </div>
     </div>
+    <div class="row" *ngIf="role == 'Organization Admin' && showDetails">
+        <div class="col-md-2" align='center'>
+            <button [disabled]="!clinicOrgName" (click)="onOrgSave()" style="width:100px;float:left;"
+                class="btn btn-sm btn-apportis-tertiary">Save</button>
+        </div>
+    </div>
+
 </div>
