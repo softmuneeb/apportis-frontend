@@ -6,57 +6,65 @@
 
 <form #userForm="ngForm">
   <div class="container mt-4 form-group required">
-    <div class="row" style="margin:15px;">
-      <div class="col-md-6">
+    <div class="row">
+      <div class="col-md-2 form-group required">
         <label class="control-label" for="firstName">First Name</label>
-        <input name="firstName" type="text" required #firstName="ngModel" class="form-control-theme"  id="firstName"
-          [(ngModel)]="userInfo.firstName" [class.is-invalid]="firstName.invalid && firstName.touched">
       </div>
-      <div class="col-md-6">
-        <label class="control-label" for="lastName">Last Name</label>
-        <input name="lastName" type="text" required #lastName="ngModel" class="form-control-theme"  id="lastName"
-          [(ngModel)]="userInfo.lastName" [class.is-invalid]="lastName.invalid && lastName.touched">
+      <div class="col-md-4 form-group">
+        <input name="firstName" type="text" required #firstName="ngModel" class="form-control-theme" id="firstName"
+          [(ngModel)]="userInfo.firstName" [class.is-invalid]="firstName.invalid && firstName.touched"
+          style="width: 100%;">
       </div>
     </div>
-
-    <div class="row" style="margin:15px;">
-      <div class="col-md-6">
-        <label class="control-label" for="email">Email</label>
-        <input name="email" type="email" required #email="ngModel" class="form-control-theme"  id="email"
-          [(ngModel)]="userInfo.email" [pattern]="emailPattern" [class.is-invalid]="email.invalid && email.touched">
+    <div class="row">
+      <div class="col-md-2 form-group required">
+        <label class="control-label" for="lastName">Last Name</label>
       </div>
-      <div class="col-md-6">
+      <div class="col-md-4 form-group">
+        <input name="lastName" type="text" required #lastName="ngModel" class="form-control-theme" id="lastName"
+          [(ngModel)]="userInfo.lastName" [class.is-invalid]="lastName.invalid && lastName.touched"
+          style="width: 100%;">
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-2 form-group required">
+        <label class="control-label" for="email">Email</label>
+      </div>
+      <div class="col-md-4 form-group">
+        <input name="email" type="email" required #email="ngModel" class="form-control-theme" id="email"
+          [(ngModel)]="userInfo.email" [pattern]="emailPattern" [class.is-invalid]="email.invalid && email.touched"
+          style="width: 100%;">
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-2 form-group required">
         <label class="control-label" for="role">Role</label>
-        <!-- <select (change)="showRoleSelect()" name="role" type="text" class="form-control" id="role" [(ngModel)]="userInfo.roleId"
-         required #role="ngModel" [class.is-invalid]="role.invalid && role.touched">
-          <option *ngFor="let userRole of roleList" value={{userRole.application_role_id}} [attr.selected]="userInfo.roleName === userRole.role_name ? 'selected' : null">{{userRole.role_name}}</option>
-        </select> -->
-
-        <!-- <multi-select-dropdown MultiSelectRequired #role="ngModel" name="role" [textField]="'role_name'"
-          [valueField]="'application_role_id'" [dataSource]="roleList" [(ngModel)]="userInfo.roleId"
-          [class.is-invalid]="role.invalid && role.touched"></multi-select-dropdown> -->
-
+      </div>
+      <div class="col-md-4 form-group">
         <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='roleList'
           [fields]="{text: 'role_name', value: 'application_role_id'}" [(ngModel)]="userInfo.roleId"
           (ngModelChange)="showRoleSelect()" [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist>
-
       </div>
     </div>
-    <div class="row" style="margin:15px;">
-      <div class="col-md-6" *ngIf="showClinicField">
+    <div class="row">
+      <div class="col-md-2 form-group required" *ngIf="showClinicField">
         <label class="control-label" for="role">Clinics</label>
+      </div>
+      <div class="col-md-4 form-group" *ngIf="showClinicField">
         <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
-          [valueField]="'clinicId'" [dataSource]="clinicList" [(ngModel)]="userInfo.clinics"
-          [class.is-invalid]="clinics.invalid && clinics.touched" [showSelectAll]="true"></multi-select-dropdown>
+        [valueField]="'clinicId'" [dataSource]="clinicList" [(ngModel)]="userInfo.clinics"
+        [class.is-invalid]="clinics.invalid && clinics.touched" [showSelectAll]="true"></multi-select-dropdown>
       </div>
-
-      <div class="col-md-6" *ngIf="showTimeZoneField">
+    </div>
+    <div class="row">
+      <div class="col-md-2 form-group required" *ngIf="showTimeZoneField">
         <label class="control-label" for="timeZone">Time zone</label>
-        <ejs-dropdownlist required #timeZone="ngModel" name="timeZone" [dataSource]='timeZoneList'
-          [fields]="{text: 'fullName', value: 'abbreviation'}" [(ngModel)]="userInfo.timeZone"
-          [class.is-invalid]="timeZone.invalid && timeZone.touched"></ejs-dropdownlist>
       </div>
-
+      <div class="col-md-4 form-group" *ngIf="showTimeZoneField">
+        <ejs-dropdownlist required #timeZone="ngModel" name="timeZone" [dataSource]='timeZoneList'
+        [fields]="{text: 'fullName', value: 'abbreviation'}" [(ngModel)]="userInfo.timeZone"
+        [class.is-invalid]="timeZone.invalid && timeZone.touched"></ejs-dropdownlist>
+      </div>
     </div>
   </div>
 </form>
