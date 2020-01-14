@@ -1,9 +1,11 @@
-import {Directive, ElementRef, Inject, OnDestroy, OnInit} from '@angular/core';
-import {DOCUMENT} from '@angular/common';
-import {themes} from './themes.const';
-import {ThemeService} from './theme.service';
-import {Subscription} from 'rxjs';
+import { Directive, ElementRef, Inject, OnDestroy, OnInit } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { themes } from './themes.const';
+import { ThemeService } from './theme.service';
+import { Subscription } from 'rxjs';
 import { Constants } from '../app.constants';
+import { OrgService } from '../organization/org.service';
+import { UserService } from '../user/user.service';
 
 @Directive({
   selector: '[appTheme]'
@@ -12,18 +14,36 @@ export class ThemeDirective implements OnInit, OnDestroy {
 
   private themeName = Constants.Default;
   private themServiceSubscription: Subscription;
-  constructor( private elementRef: ElementRef,
-               @Inject(DOCUMENT) private document: any,
-               private themService: ThemeService) { }
+  constructor(private elementRef: ElementRef,
+    @Inject(DOCUMENT) private document: any,
+    private themService: ThemeService
+    , private orgService: OrgService
+    , private userService: UserService) { }
 
   ngOnInit() {
-    this.updateTheme(this.themeName);
-    this.themService.getActiveTheme()
-      .subscribe(themeName => {
-        this.themeName = themeName ;
+    if(this.userService.getAuthToken()){
+      this.orgService.getOrganizationTheme().subscribe((theme: any) => {
+        if (theme != null && theme != "") {
+          if (theme.name != null && theme.name != "") {
+            this.themeName = theme.name;
+          }
+        }
         this.updateTheme(this.themeName);
-
+        this.themService.getActiveTheme()
+          .subscribe(themeName => {
+            this.themeName = themeName;
+            this.updateTheme(themeName);
+          });
       });
+    }
+    else{
+      this.updateTheme(this.themeName);
+      this.themService.getActiveTheme()
+        .subscribe(themeName => {
+          this.themeName = themeName;
+          this.updateTheme(themeName);
+        });
+    }
   }
 
   updateTheme(themeName) {

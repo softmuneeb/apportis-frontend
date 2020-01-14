@@ -20,16 +20,18 @@ export class DashboardComponent implements OnInit {
     , private orgService: OrgService) { }
 
   ngOnInit() {
-     if (this.userService.CurrentUser) {
+    //set theme
+    this.setTheme();
+    if (this.userService.CurrentUser) {
       this.getUserRole();
-      this.setTheme(this.userRole);
+      this.reDirectRoute()
     }
     else {
       let userLoad = this.userService.userInfoLoaded.subscribe(userInfo => {
         if (userInfo) {
           this.getUserRole();
           userLoad.unsubscribe();
-          this.setTheme(this.userRole);
+          this.reDirectRoute();
         }
       });
     }
@@ -49,26 +51,20 @@ export class DashboardComponent implements OnInit {
       this.userRole = Role.Clinician;
 
   }
-  setTheme(role: string) {
-    if (role != "System Admin") {
+  setTheme() {
       this.orgService.getOrganizationTheme().subscribe((theme: any) => {
         if (theme != null && theme != "") {
-          if (theme.name != null && theme.name != "") 
-          this.themService.setActiveThem(theme.name);
-          else
-          this.themService.setActiveThem(Constants.Default);
+          if (theme.name != null && theme.name != "") {
+            this.themService.setActiveThem(theme.name);
+          }
+          else {
+            this.themService.setActiveThem(Constants.Default);
+          }
         }
         else {
           this.themService.setActiveThem(Constants.Default);
         }
-        //redirect 
-        this.reDirectRoute();
       });
-    }
-    else {
-      this.themService.setActiveThem(Constants.Default);
-      this.reDirectRoute();
-    }
   }
   reDirectRoute() {
     // if (this.userRole == Role.Patient){

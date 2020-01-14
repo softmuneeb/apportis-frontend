@@ -181,7 +181,6 @@ export class OrganizationComponent implements OnInit {
                 //only navigate to organization list if user role is System admin.
                 //Otherwise, stay in the current routes
                 if (this.role == 'System Admin') {
-                    this.themService.setActiveThem(Constants.Default);
                     this.router.navigate(['/app/organization/list']);
                 } else {
                     this.notifier.getConfig().behaviour.autoHide = 5000;
@@ -189,11 +188,10 @@ export class OrganizationComponent implements OnInit {
                     //set theme
                     var theme = this.themeList.filter(
                         t => t.id === this.themId)[0].name;
-                    this.themService.setActiveThem(theme);
                     this.getDetails();
-                    this.router.navigate(['/app/organization/info']);
+                    location.reload();
                 }
-                //location.reload();
+               // location.reload();
                 
             },
                 ((err: HttpErrorResponse) => {

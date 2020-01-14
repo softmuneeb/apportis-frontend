@@ -10,6 +10,8 @@ import { NotifierService } from "angular-notifier";
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { PatientService } from 'src/app/patient/patient.service';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
+import { ThemeService } from 'src/app/theme/theme.service';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
   selector: 'app-signin',
@@ -34,7 +36,8 @@ export class SigninComponent implements OnInit {
     , private router: Router
     , private notifier: NotifierService
     , private apportisHubService: ApportisHubService
-    , private patientService: PatientService) { }
+    , private patientService: PatientService
+    , private themService: ThemeService) { }
 
   ngOnInit() {
     this.signinForm = this.fb.group({
@@ -133,6 +136,15 @@ export class SigninComponent implements OnInit {
 
   onSigninSuccess(data: any) {
     this.userService.setAuthToken(data['token']);
+    //set Theme
+    if (data['theme'] != null && data['theme'] != "") {
+      //set current theme
+      this.themService.setActiveThem(data['theme'])
+    }
+    else{
+      //set current theme
+      this.themService.setActiveThem(Constants.Default)
+    }
     this.router.navigate(["/app/dashboard"]);
   }
 

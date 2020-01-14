@@ -4,6 +4,8 @@ import { OrgService } from '../org.service';
 import { UserService } from '../../user/user.service';
 import { NotifierService } from "angular-notifier";
 import { Role } from 'src/app/common/role';
+import { ThemeService } from 'src/app/theme/theme.service';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
     selector: 'app-org-list',
@@ -14,7 +16,8 @@ export class OrgListComponent implements OnInit {
     displayedColumns: string[] = ['ClinicalOrgName', 'SelectOrganization', 'ClinicalOrgId'];
     orgList: any[] = [];
 
-    constructor(private userService: UserService, private orgService: OrgService, private router: Router, private notifier: NotifierService) { }
+    constructor(private userService: UserService, private orgService: OrgService, private router: Router
+        , private notifier: NotifierService, private themService: ThemeService) { }
 
     ngOnInit(): void {
         if (this.orgService.orgListLoad) {
@@ -23,8 +26,9 @@ export class OrgListComponent implements OnInit {
                 this.notifier.notify('success', 'Your information has been saved!');
                 this.orgService.orgListLoad = false;
             });
-
         }
+        //set default theme for system admin
+        this.themService.setActiveThem(Constants.Default);
         this.getOrganizationList();
     }
 
@@ -62,9 +66,9 @@ export class OrgListComponent implements OnInit {
                 window.location.replace('/app');
             },
             (err: any) => {
-               // window.alert("Failed to switch Organization!");
-               this.notifier.getConfig().behaviour.autoHide = false;
-               this.notifier.notify('error', 'Failed to switch Organization!');
+                // window.alert("Failed to switch Organization!");
+                this.notifier.getConfig().behaviour.autoHide = false;
+                this.notifier.notify('error', 'Failed to switch Organization!');
             }
         );
 
