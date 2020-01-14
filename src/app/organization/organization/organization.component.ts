@@ -85,7 +85,7 @@ export class OrganizationComponent implements OnInit {
         , private notifier: NotifierService
         , private apptService: OrgAppointmentService
         , private userService: UserService
-        ,private themService: ThemeService) {
+        , private themService: ThemeService) {
     }
 
     ngOnInit() {
@@ -114,7 +114,8 @@ export class OrganizationComponent implements OnInit {
         //         );
         //     }
         // })
-
+        if (this.themService.currentTheme.value != null && this.themService.currentTheme.value != "")
+            this.themService.setActiveThem(this.themService.currentTheme.value);
         this.getAllThemes();
         this.apptService.getOrgAppointmentList().subscribe(
             (data: any) => {
@@ -137,24 +138,28 @@ export class OrganizationComponent implements OnInit {
                     this.showAppointmentTypes = false;
                     this.clinicOrgName = data.clinicalOrgName;
                     this.showDetails = true;
-                    if(data.themeId==null){
-                    if(this.themeList.length>0){
-                        this.themId=this.themeList[0].id;
+                    if (data.themeId == null) {
+                        if (this.themeList.length > 0) {
+                            this.themId = this.themeList[0].id;
+                            var theme = this.themeList.filter(
+                                t => t.id === this.themId)[0].name;
+                            this.themService.setActiveThem(theme);
+                        }
+                    }
+                    else {
+                        this.themId = data.themeId;
                         var theme = this.themeList.filter(
                             t => t.id === this.themId)[0].name;
-                        this.themService.setActiveThem(theme);
-                      }
-                    }
-                    else{
-                    this.themId=data.themeId;
-                    var theme = this.themeList.filter(
-                        t => t.id === this.themId)[0].name;
-                    this.themService.setActiveThem(theme);
+
+                        if (this.role == "System Admin")
+                            this.themService.setActiveThem(Constants.Default);
+                        else
+                            this.themService.setActiveThem(theme);
                     }
 
                     if (data["orgLogoUrl"] != "")
                         this.profileImageUrl = data["orgLogoUrl"];
-                        this.themService.orgLogoImageUrl.next(this.profileImageUrl);
+                    this.themService.orgLogoImageUrl.next(this.profileImageUrl);
 
                 }
             );
@@ -176,7 +181,7 @@ export class OrganizationComponent implements OnInit {
     onOrgSave() {
         this.isPageLoad = false;
         if (this.clinicOrgName) {
-            this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList,this.themId.toString()).subscribe((data: HttpResponse<any>) => {
+            this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList, this.themId.toString()).subscribe((data: HttpResponse<any>) => {
                 this.orgService.orgListLoad = true;
                 //only navigate to organization list if user role is System admin.
                 //Otherwise, stay in the current routes
@@ -191,8 +196,8 @@ export class OrganizationComponent implements OnInit {
                     this.getDetails();
                     location.reload();
                 }
-               // location.reload();
-                
+                // location.reload();
+
             },
                 ((err: HttpErrorResponse) => {
 
@@ -209,8 +214,8 @@ export class OrganizationComponent implements OnInit {
         this.orgService.getThemes().subscribe(
             (data: any) => {
                 this.themeList = data;
-                if(this.themeList.length>0){
-                  this.themId=this.themeList[0].id;
+                if (this.themeList.length > 0) {
+                    this.themId = this.themeList[0].id;
                 }
             }
         )

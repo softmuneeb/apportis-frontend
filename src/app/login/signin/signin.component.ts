@@ -139,10 +139,12 @@ export class SigninComponent implements OnInit {
     //set Theme
     if (data['theme'] != null && data['theme'] != "") {
       //set current theme
+      this.themService.currentTheme.next(data['theme'])
       this.themService.setActiveThem(data['theme'])
     }
     else{
       //set current theme
+      this.themService.currentTheme.next(Constants.Default)
       this.themService.setActiveThem(Constants.Default)
     }
     this.router.navigate(["/app/dashboard"]);

@@ -62,6 +62,14 @@ export class OrgListComponent implements OnInit {
                 //this.userService.CurrentUser.roles[0] = Role.OrgAdmin;
 
                 this.userService.setAuthToken(data['token']);
+                if (data['theme'] != null && data['theme'] != "") {
+                    //set current theme
+                    this.themService.currentTheme.next(data['theme'])
+                  }
+                  else{
+                    //set current theme
+                    this.themService.currentTheme.next(Constants.Default)
+                  }
                 //this.router.navigateByUrl('/app');
                 window.location.replace('/app');
             },

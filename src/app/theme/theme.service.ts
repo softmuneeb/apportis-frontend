@@ -7,6 +7,7 @@ import {BehaviorSubject} from 'rxjs';
 export class ThemeService {
   private activeThem = new BehaviorSubject<string>(null);
   public orgLogoImageUrl=new BehaviorSubject<string>(null);
+  public currentTheme=new BehaviorSubject<string>(null);
   constructor() { }
 
   public getActiveTheme() {
