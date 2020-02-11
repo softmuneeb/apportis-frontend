@@ -8,6 +8,7 @@ import { TokboxComponent } from './tokbox/tokbox-viewer/tokbox.viewer.component'
 import { PublisherComponent } from './tokbox/publisher/publisher.component';
 import { SubscriberComponent } from './tokbox/subscriber/subscriber.component';
 
+
 @NgModule({
     declarations: [
         VideoPopupComponent,

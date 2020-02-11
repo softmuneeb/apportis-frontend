@@ -22,6 +22,8 @@ import { CheckBoxModule, ButtonModule } from '@syncfusion/ej2-angular-buttons';
 import { NumericTextBoxModule } from '@syncfusion/ej2-angular-inputs';
 import { MultiSelectAllModule } from '@syncfusion/ej2-angular-dropdowns';
 import { ThemeModule } from './theme/theme.module';
+import { ClinicianVideoComponent } from './clinician-video/clinician-video.component';
+import {MatExpansionModule} from '@angular/material/expansion';
 
 
 const customNotifierOptions: NotifierOptions = {
@@ -70,6 +72,7 @@ const customNotifierOptions: NotifierOptions = {
   declarations: [
     AppComponent,
     LandingScreenComponent,
+    ClinicianVideoComponent,
   ],
   imports: [
     HomeModule,
@@ -80,6 +83,7 @@ const customNotifierOptions: NotifierOptions = {
     MatSelectModule,
     MatTableModule,
     MatIconModule,
+    MatExpansionModule,
     BrowserModule,
     RouterModule.forRoot(AppRoutes, {
       //onSameUrlNavigation: 'ignore',
