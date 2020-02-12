@@ -27,6 +27,9 @@ export class TopMenuComponent implements OnInit {
   public isReadyForEmergency: boolean = false;
   public showHelp: boolean = false;
   private patientId;
+  private uniqueId;
+  private patientLat;
+  private patientLng;
   profileImageUrl: any;
   orgLogoImageUrl: string;
   public isHelpNowRequested: boolean = false;
@@ -73,24 +76,44 @@ export class TopMenuComponent implements OnInit {
 
   public helpNowConfirm() {
     this.showHelp = false;
-    this.patientService.handleEmergency(this.patientId).subscribe((info: any) => {
-      if (info.status) {
-       // this.router.navigate(['/app/video/show', info.sessionId]);
-       this.router.navigate(['/clinicianvideo'])
+    //get county and zip
+
+    var geocoder = new google.maps.Geocoder();
+    geocoder.geocode({ 'location': { lat: this.patientLat, lng: this.patientLng } }, function (results, status) {
+      if (results[1]) {
+        for (var i = 0; i < results.length; i++) {
+          if (results[i].types[0] === "postal_code") {
+            var zipcode = results[i].address_components[0].long_name;
+          }
+          if (results[i].types[0] === "locality") {
+            var county = results[i].address_components[1].long_name;
+          }
+
+          if(zipcode!="" && county!="")
+          break;
+        }
+        this.patientService.handleEmergency(this.uniqueId).subscribe((info: any) => {
+          if (info.status) {
+          this.router.navigate(['/app/clinicianvideo',{sessionId: info.sessionId,patientId:this.patientId, zipcode: zipcode,county:county} ]);
+          }
+          else {
+            this.msgbox.alert('Request has already been attended by another clincian.');
+          }
+        })
       }
-      else {
-        this.msgbox.alert('Request has already been attended by another clincian.');
-      }
-    })
+    });
   }
 
   public emergencyChanged() {
     if (this.apportisService.isConnected) {
       if (this.isReadyForEmergency) {
         this.userService.enableEmergency(true).subscribe();
-        this.apportisService.connection.on('helpNowRequested', (id: any) => {
+        this.apportisService.connection.on('helpNowRequested', (id: any,patientid:any,patientLat:any,patientLng:any) => {
           if (!this.showHelp) {
-            this.patientId = id;
+            this.uniqueId = id;
+            this.patientId=patientid;
+            this.patientLat=patientLat;
+            this.patientLng=patientLng;
             this.showHelp = true;
             this.apportisService.connection.on('helpNowCancelled', () => {
               this.showHelp = false;
