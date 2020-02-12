@@ -1,20 +1,20 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ClinicianVideoComponent } from './clinician-video.component';
+import { ClinicianComponent } from './clinician.component';
 
-describe('ClinicianVideoComponent', () => {
-  let component: ClinicianVideoComponent;
-  let fixture: ComponentFixture<ClinicianVideoComponent>;
+describe('ClinicianComponent', () => {
+  let component: ClinicianComponent;
+  let fixture: ComponentFixture<ClinicianComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ ClinicianVideoComponent ]
+      declarations: [ ClinicianComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(ClinicianVideoComponent);
+    fixture = TestBed.createComponent(ClinicianComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

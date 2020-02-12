@@ -1,0 +1,120 @@
+<div class="home-wrapper">
+
+  <div class="row justify-content-between pageheader">
+ 
+     <div class="col-3">
+       <img *ngIf="role == 'Patient' || role == 'System Admin'" src="../../assets/apportis-new-logo.png" alt="logo-dark"
+         style="max-width:180px;max-height:50px">
+       <img *ngIf="role == 'Clinician' || role == 'Organization Admin' || role == 'Clinic Admin'" src={{orgLogoImageUrl}}
+         alt="logo-dark" style="width:180px;height:50px">
+     </div>
+ 
+     <div class="col-3 textalign">
+       <img *ngIf="profileImageUrl" style="height:35px;border-radius: 16px;width: 35px;vertical-align: top;"
+         class="img-circle" [src]="profileImageUrl">
+       <i *ngIf="!profileImageUrl" class="fas fa-user-circle img-circle"
+         style="font-size:20px;vertical-align: super;"></i>
+       <div class="d-none d-md-inline-block" style="display: inline-block;margin-left: 10px;">
+         <div style="line-height: 1;"> {{username}}</div>
+         <div style="line-height: 1;font-size: 12px;text-align: left!important">{{role!='Patient'?role:'Client'}}</div>
+       </div>
+     </div>
+ 
+   </div>
+ 
+ 
+   <div class="border">
+ 
+     <div class="padding">
+       <div class="row">
+         <div class="col" *ngIf="anonymous!='anonymous'">
+           col2
+         </div>
+         <div class="col">
+           <div class="row rowheight">
+             <span class="border col-md-12">
+               video
+             </span>
+ 
+           </div>
+           <div class="row height">
+             <span class="border col-md-12">
+               This patient is not registered
+             </span>
+           </div>
+         </div>
+         <div class="col-md-3">
+           <div class="bgcolor align" >
+             Info
+           </div>
+ 
+           <mat-accordion>
+             <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
+               <mat-expansion-panel-header>
+                 <mat-panel-title>
+                   Location
+                 </mat-panel-title>
+                 <mat-panel-description>
+                 </mat-panel-description>
+               </mat-expansion-panel-header>
+             </mat-expansion-panel>
+             <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
+               <mat-expansion-panel-header>
+                 <mat-panel-title>
+                   Emergency Contact
+                 </mat-panel-title>
+                 <mat-panel-description>
+                 </mat-panel-description>
+               </mat-expansion-panel-header>
+             </mat-expansion-panel>
+           </mat-accordion>
+ 
+         </div>
+ 
+       </div>
+     </div>
+ 
+ 
+   </div>
+ </div>
+ 
+ <!-- <mat-sidenav-container class="example-container">
+     <mat-sidenav #sidenav mode="side" position="end">
+       <div >
+         <div class="bgcolor align" >
+           Info
+         </div>
+ 
+         <mat-accordion>
+           <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
+             <mat-expansion-panel-header>
+               <mat-panel-title>
+                 Location
+               </mat-panel-title>
+               <mat-panel-description>
+               </mat-panel-description>
+             </mat-expansion-panel-header>
+           </mat-expansion-panel>
+           <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
+             <mat-expansion-panel-header>
+               <mat-panel-title>
+                 Emergency Contact
+               </mat-panel-title>
+               <mat-panel-description>
+               </mat-panel-description>
+             </mat-expansion-panel-header>
+           </mat-expansion-panel>
+         </mat-accordion>
+ 
+       </div>
+     </mat-sidenav>
+   
+     <mat-sidenav-content>
+       <p><button mat-button (click)="sidenav.toggle()">Toggle</button></p>
+       <p>
+         this is th text body.
+       </p>
+     </mat-sidenav-content>
+   </mat-sidenav-container> -->
+ 
+ 

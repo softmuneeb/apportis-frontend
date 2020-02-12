@@ -44,7 +44,7 @@ export class TopMenuComponent implements OnInit {
     , private orgService: OrgService
     , private patientService: PatientService
     , private notifier: NotifierService
-    ,private themeService:ThemeService) { }
+    , private themeService: ThemeService) { }
 
   ngOnInit() {
     if (!this.userService.isHelpFromSignin) {
@@ -77,9 +77,9 @@ export class TopMenuComponent implements OnInit {
   public helpNowConfirm() {
     this.showHelp = false;
     //get county and zip
-
+    var _this = this;
     var geocoder = new google.maps.Geocoder();
-    geocoder.geocode({ 'location': { lat: this.patientLat, lng: this.patientLng } }, function (results, status) {
+    geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
       if (results[1]) {
         for (var i = 0; i < results.length; i++) {
           if (results[i].types[0] === "postal_code") {
@@ -89,15 +89,15 @@ export class TopMenuComponent implements OnInit {
             var county = results[i].address_components[1].long_name;
           }
 
-          if(zipcode!="" && county!="")
-          break;
+          if (zipcode != "" && zipcode != undefined && county != "" && county != undefined)
+            break;
         }
-        this.patientService.handleEmergency(this.uniqueId).subscribe((info: any) => {
+        _this.patientService.handleEmergency(_this.uniqueId).subscribe((info: any) => {
           if (info.status) {
-          this.router.navigate(['/app/clinicianvideo',{sessionId: info.sessionId,patientId:this.patientId, zipcode: zipcode,county:county} ]);
+            _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.patientId, zipcode, county]);
           }
           else {
-            this.msgbox.alert('Request has already been attended by another clincian.');
+            _this.msgbox.alert('Request has already been attended by another clincian.');
           }
         })
       }
@@ -108,12 +108,12 @@ export class TopMenuComponent implements OnInit {
     if (this.apportisService.isConnected) {
       if (this.isReadyForEmergency) {
         this.userService.enableEmergency(true).subscribe();
-        this.apportisService.connection.on('helpNowRequested', (id: any,patientid:any,patientLat:any,patientLng:any) => {
+        this.apportisService.connection.on('helpNowRequested', (id: any, patientid: any, patientLat: any, patientLng: any) => {
           if (!this.showHelp) {
             this.uniqueId = id;
-            this.patientId=patientid;
-            this.patientLat=patientLat;
-            this.patientLng=patientLng;
+            this.patientId = patientid;
+            this.patientLat = patientLat;
+            this.patientLng = patientLng;
             this.showHelp = true;
             this.apportisService.connection.on('helpNowCancelled', () => {
               this.showHelp = false;
@@ -215,12 +215,12 @@ export class TopMenuComponent implements OnInit {
       (data: any) => {
         if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
           this.themeService.orgLogoImageUrl.next(data.orgLogoUrl);
-          this.orgLogoImageUrl=this.themeService.orgLogoImageUrl.value;
+          this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;
         }
         else {
           //setting this as a default image for now. We will need to replace University_Hospital with a generic placeholder image if the organization doesn't have a logo.
           this.themeService.orgLogoImageUrl.next('../../assets/logo.png')
-          this.orgLogoImageUrl=this.themeService.orgLogoImageUrl.value;
+          this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;
         }
       }
     )

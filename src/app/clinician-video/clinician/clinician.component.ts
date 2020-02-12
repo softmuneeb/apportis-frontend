@@ -1,21 +1,20 @@
 import { Component, OnInit } from '@angular/core';
-import { UserInfo } from '../user/UserInfo';
-import { UserService } from '../user/user.service';
-import { OrgService } from '../organization/org.service';
-import { ThemeService } from '../theme/theme.service';
 import { FormControl } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { UserInfo } from 'src/app/user/UserInfo';
+import { UserService } from 'src/app/user/user.service';
+import { OrgService } from 'src/app/organization/org.service';
+import { ThemeService } from 'src/app/theme/theme.service';
 import { PatientService } from 'src/app/patient/patient.service';
-import { DataParam } from './dataparam';
+import { ActivatedRoute, Router } from '@angular/router';
 
 
 @Component({
-  selector: 'app-clinician-video',
-  templateUrl: './clinician-video.component.html',
-  styleUrls: ['./clinician-video.component.css'],
-  providers: [PatientService]
+  selector: 'app-clinician',
+  templateUrl: './clinician.component.html',
+  styleUrls: ['./clinician.component.css']
 })
-export class ClinicianVideoComponent implements OnInit {
+export class ClinicianComponent implements OnInit {
+
 
   userInfo: UserInfo = new UserInfo();
   username: string;
@@ -25,31 +24,44 @@ export class ClinicianVideoComponent implements OnInit {
   anonymous: string = "anonymous";
   iscollaspe: boolean = true;
   mode = new FormControl('over');
-  dtparam:DataParam={County:"Ernakulam",Zip:"682030"};
+  county:string="";
+  zipcode:string="";
+  patientId:number;
 
-  constructor(private userService: UserService, private orgService: OrgService, 
-    private themeService: ThemeService,private patientService: PatientService) { }
+  constructor(private userService: UserService,
+             private orgService: OrgService, 
+             private themeService: ThemeService,
+             private patientService: PatientService,
+             private route: ActivatedRoute,
+             private router: Router) { }
 
   ngOnInit() {
-
-
     this.userService.getUserInfo().subscribe((info: any) => {
-      
       this.username = info.firstName + ' ' + info.lastName;
-
       this.role = info.roles[0];
       this.profileImageUrl = info.profileImageUrl;
       this.userService.CurrentUser = info;
-
     });
     this.getOrganizationLogo();
     this.themeService.orgLogoImageUrl.subscribe(logo => {
       this.orgLogoImageUrl = logo;
     });
-debugger;
-    this.patientService.getUserProfileInfo(this.dtparam).subscribe((info:any) => {
-     console.log("contact",info)
-    })
+    this.route.params.subscribe(params => {
+      if (params['sessionId']) {
+        this.county=params['county'];
+        this.zipcode=params['zipcode'];
+        this.patientId=params['patientId'];
+        console.log(this.patientId);
+        console.log(this.zipcode);
+        this.patientService.getUserContactInfo(this.county,this.zipcode).subscribe((info:any) => {
+         })
+      }
+      else {
+        this.router.navigate(['/app/dashboard']);
+    }
+
+    });
+    
   }
 
   getOrganizationLogo() {
@@ -67,6 +79,5 @@ debugger;
       }
     )
   }
-
 
 }

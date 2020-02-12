@@ -1,9 +1,11 @@
 import { Routes, RouterModule, } from '@angular/router';
 import { ModuleWithProviders } from '@angular/core';
-import { ClinicianVideoComponent } from './clinician-video.component';
+import { ClinicianComponent } from './clinician/clinician.component';
 
 
-const routes: Routes = []
+const routes: Routes = [
+    { path: 'show/:sessionId/:patientId/:zipcode/:county', component: ClinicianComponent},
+]
 
 export const routing: ModuleWithProviders = RouterModule.forChild(routes);
 
