@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { HttpClient } from '@angular/common/http';
+import { DataParam } from '../clinician-video/dataparam';
 
 @Injectable()
 export class PatientService {
@@ -41,4 +42,9 @@ export class PatientService {
     public getPatientNote(id: number) {
         return this.http.get(this.baseUrl + '/patient/note/?userid=' + id);
     }
+
+    public getUserProfileInfo(dtparam:DataParam) {
+        debugger
+        return this.http.post(this.baseUrl + '/patient/ContactInfo',dtparam);
+      }
 }

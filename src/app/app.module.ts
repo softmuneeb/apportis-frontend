@@ -24,6 +24,8 @@ import { MultiSelectAllModule } from '@syncfusion/ej2-angular-dropdowns';
 import { ThemeModule } from './theme/theme.module';
 import { ClinicianVideoComponent } from './clinician-video/clinician-video.component';
 import {MatExpansionModule} from '@angular/material/expansion';
+import {MatSidenavModule} from '@angular/material';
+import {MatRadioModule} from '@angular/material/radio'; 
 
 
 const customNotifierOptions: NotifierOptions = {
@@ -84,7 +86,9 @@ const customNotifierOptions: NotifierOptions = {
     MatTableModule,
     MatIconModule,
     MatExpansionModule,
+    MatSidenavModule,
     BrowserModule,
+    MatRadioModule,
     RouterModule.forRoot(AppRoutes, {
       //onSameUrlNavigation: 'ignore',
       onSameUrlNavigation: 'reload'

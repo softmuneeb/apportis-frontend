@@ -1,14 +1,19 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TopMenuComponent } from '../home/top-menu';
 import { ClinicianVideoComponent } from './clinician-video.component';
 import {MatExpansionModule} from '@angular/material/expansion'; 
+import {MatSidenavModule} from '@angular/material'
+import {FormsModule, ReactiveFormsModule} from '@angular/forms';
+import {MatRadioModule} from '@angular/material/radio'; 
 
 @NgModule({
   imports: [
     CommonModule,
-    TopMenuComponent,
-    MatExpansionModule
+    MatExpansionModule,
+    MatSidenavModule,
+    FormsModule,
+    ReactiveFormsModule,
+    MatRadioModule
   ],
   exports: [ 
   ],
