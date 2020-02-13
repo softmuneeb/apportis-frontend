@@ -20,6 +20,7 @@ export class CommonPublisherComponent implements OnInit {
   @Output() videoClosed = new EventEmitter();
   publisher: OT.Publisher;
   publishing: Boolean;
+  imageUrl: string = "assets/disconnect.svg"
   constructor(private opentokService: CommonTokboxService) {
     this.publishing = false;
   }

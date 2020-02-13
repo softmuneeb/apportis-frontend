@@ -12,6 +12,7 @@ export class CommonSubscriberComponent implements AfterViewInit {
   @Output() videoClosed = new EventEmitter();
   @Input() session: OT.Session;
   @Input() stream: OT.Stream;
+  imageUrl: string = "assets/disconnect.svg"
   constructor() { }
   
   ngAfterViewInit() {
