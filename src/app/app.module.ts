@@ -25,7 +25,6 @@ import { ThemeModule } from './theme/theme.module';
 import {MatExpansionModule} from '@angular/material/expansion';
 import {MatSidenavModule} from '@angular/material';
 import {MatRadioModule} from '@angular/material/radio';
-import {AccordionModule} from 'primeng/accordion'; 
 import { AvatarModule } from 'ngx-avatar';
 
 
@@ -102,7 +101,6 @@ const customNotifierOptions: NotifierOptions = {
     NgbModule,
     NotifierModule.withConfig(customNotifierOptions),
     ThemeModule,
-    AccordionModule,
     MatFormFieldModule,
     AvatarModule
     
