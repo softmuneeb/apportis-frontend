@@ -316,6 +316,9 @@ app-publisher div{
     height: 100% !important;
     width: 100% !important;
 }
+::ng-deep .OT_publisher{
+    position:inherit!important;
+}
 
 .video-close{
     font-size: 20px;

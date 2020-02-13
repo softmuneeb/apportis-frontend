@@ -7,6 +7,7 @@ import {MatRadioModule} from '@angular/material/radio';
 import { routing } from './clinician-video.routing';
 import { ClinicianComponent } from './clinician/clinician.component';
 import { PatientService } from '../patient/patient.service';
+import { ApportisCommonModule } from '../common/apportis.common.module';
 
 @NgModule({
   declarations: [ClinicianComponent],
@@ -17,7 +18,8 @@ import { PatientService } from '../patient/patient.service';
     FormsModule,
     ReactiveFormsModule,
     MatRadioModule,
-    routing
+    routing,
+    ApportisCommonModule
   ],
   exports: [ 
   ],

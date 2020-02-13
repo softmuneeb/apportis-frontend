@@ -27,6 +27,7 @@ export class ClinicianComponent implements OnInit {
   county:string="";
   zipcode:string="";
   patientId:number;
+  sessionId:string;
 
   constructor(private userService: UserService,
              private orgService: OrgService, 
@@ -48,6 +49,7 @@ export class ClinicianComponent implements OnInit {
     });
     this.route.params.subscribe(params => {
       if (params['sessionId']) {
+        this.sessionId=params['sessionId'];
         this.county=params['county'];
         this.zipcode=params['zipcode'];
         this.patientId=params['patientId'];
