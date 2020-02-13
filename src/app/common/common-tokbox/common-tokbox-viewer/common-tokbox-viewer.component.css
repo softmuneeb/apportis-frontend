@@ -9,13 +9,11 @@
 
 .video-close-cs{
     font-size: 20px;
-    position: relative;
-    right:  10px;
-    top: 10vw;
+    position: absolute;
+    top: 0vw;
     color: #fff;
     padding: 10px;
     text-align: center;
     z-index: 5002;
     border-radius: 15px;
-    float: right;
 }
