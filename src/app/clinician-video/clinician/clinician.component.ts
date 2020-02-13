@@ -30,6 +30,9 @@ export class ClinicianComponent implements OnInit {
   sessionId: string;
   patientTitle: string;
   locationdetails: any;
+  patientdetails:any;
+
+
   constructor(private userService: UserService,
     private orgService: OrgService,
     private themeService: ThemeService,
@@ -61,6 +64,7 @@ export class ClinicianComponent implements OnInit {
         else {
           this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
             this.patientTitle=patientinfo.displayName;
+            this.patientdetails=patientinfo;
           });
         }
 

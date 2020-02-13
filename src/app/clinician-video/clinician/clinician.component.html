@@ -45,11 +45,24 @@
              </span>
  
            </div>
-           <div class="row height colpadding centeralign">
-             <div class="border col-md-12">
-               This patient is not registered<br>
-               <button class="btn btn-apportis-tertiary btn-sm mb-3" type="submit" routerLink="editannouncement">
-                Register</button>
+           <div class="row height colpadding ">
+             <div class="border col-md-12 ">
+               <div class="centeralign" *ngIf="patientId==0">
+                This patient is not registered<br>
+                <button class="btn btn-apportis-tertiary btn-sm mb-3" type="submit" routerLink="editannouncement">
+                 Register</button>
+                </div>
+
+                <div  *ngIf="patientId>0">
+                  {{patientdetails.patientdetails}}<br>
+                  {{patientdetails.address1}}<br>
+                  {{patientdetails.address2}}<br>
+                  {{patientdetails.city}}<br>
+                  {{patientdetails.state}}<br>
+                 
+                  <button class="btn btn-apportis-tertiary btn-sm mb-3" type="submit" routerLink="editannouncement">
+                   Book an Appointment</button>
+                  </div>
              </div>
 
 

@@ -60,9 +60,8 @@ html,body {
 
 .centeralign{
 text-align: center;
-vertical-align: middle;
+margin-top: 30px!important;
 }
-
 .back-color{
     background-color: var(--background-primary)
   }
