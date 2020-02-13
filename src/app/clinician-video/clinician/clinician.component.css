@@ -12,11 +12,12 @@ html,body {
   
   }
   .align{
-      color: black;
-      height: 28px;
-      padding: 0 24px;
-      vertical-align: middle;
-  }
+    height: 28px;
+    padding: 0 24px;
+    vertical-align: middle;
+    color:#ffffff;
+    font-size: 17px;
+}
   
   .rowheight{
       height: 380px;
@@ -61,3 +62,10 @@ html,body {
 text-align: center;
 vertical-align: middle;
 }
+
+.back-color{
+    background-color: var(--background-primary)
+  }
+  .mat-expansion{
+    background-color: var(--btn-apportis-secondary)
+  }
