@@ -24,18 +24,18 @@ export class ClinicianComponent implements OnInit {
   anonymous: string = "anonymous";
   iscollaspe: boolean = true;
   mode = new FormControl('over');
-  county:string="";
-  zipcode:string="";
-  patientId:number;
-  sessionId:string;
-  patientTitle:string;
-  locationdetails:any;
+  county: string = "";
+  zipcode: string = "";
+  patientId: number;
+  sessionId: string;
+  patientTitle: string;
+  locationdetails: any;
   constructor(private userService: UserService,
-             private orgService: OrgService, 
-             private themeService: ThemeService,
-             private patientService: PatientService,
-             private route: ActivatedRoute,
-             private router: Router) { }
+    private orgService: OrgService,
+    private themeService: ThemeService,
+    private patientService: PatientService,
+    private route: ActivatedRoute,
+    private router: Router) { }
 
   ngOnInit() {
     this.userService.getUserInfo().subscribe((info: any) => {
@@ -50,25 +50,30 @@ export class ClinicianComponent implements OnInit {
     });
     this.route.params.subscribe(params => {
       if (params['sessionId']) {
-        this.sessionId=params['sessionId'];
-        this.county=params['county'];
-        this.zipcode=params['zipcode'];
-        this.patientId=params['patientId'];
+        this.sessionId = params['sessionId'];
+        this.county = params['county'];
+        this.zipcode = params['zipcode'];
+        this.patientId = params['patientId'];
 
-        if(this.patientId==0){
-          this.patientTitle="Anonymous Patient"
+        if (this.patientId == 0) {
+          this.patientTitle = "Anonymous Patient"
         }
- 
-        this.patientService.getUserContactInfo(this.county,this.zipcode).subscribe((info:any) => {
-          this.locationdetails=info;
-         })
+        else {
+          this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
+            this.patientTitle=patientinfo.displayName;
+          });
+        }
+
+        this.patientService.getUserContactInfo(this.county, this.zipcode).subscribe((info: any) => {
+          this.locationdetails = info;
+        })
       }
       else {
         this.router.navigate(['/app/dashboard']);
-    }
+      }
 
     });
-    
+
   }
 
   getOrganizationLogo() {
