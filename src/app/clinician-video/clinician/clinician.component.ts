@@ -58,6 +58,7 @@ export class ClinicianComponent implements OnInit {
         if(this.patientId==0){
           this.patientTitle="Anonymous Patient"
         }
+ 
         this.patientService.getUserContactInfo(this.county,this.zipcode).subscribe((info:any) => {
           this.locationdetails=info;
          })

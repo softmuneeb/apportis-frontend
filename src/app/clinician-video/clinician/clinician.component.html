@@ -31,9 +31,9 @@
          <div class="col" *ngIf="anonymous!='anonymous'">
            col2
          </div>
-         <div class="col border">
-          <div class="row colpadding">
-            <span class="col-md-12">
+         <div class="col">
+          <div class="row colpadding ">
+            <span class="col-md-12 background-primary">
               <h4>
               {{patientTitle}}
               </h4>
@@ -56,7 +56,7 @@
            </div>
          </div>
          <div class="col-md-3" *ngIf="locationdetails">
-           <div class="bgcolor align" >
+           <div class="background-primary align" >
              Info
            </div>
  
@@ -70,9 +70,12 @@
                  </mat-panel-description>
                </mat-expansion-panel-header>
                
-               <span>
+               <span *ngIf="locationdetails">
                 {{locationdetails.city}}<br>
                 {{locationdetails.county}},{{locationdetails.state}}
+              </span>
+              <span *ngIf="!locationdetails">
+                No records Found !
               </span>
              </mat-expansion-panel>
              <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
@@ -84,6 +87,7 @@
                  </mat-panel-description>
                </mat-expansion-panel-header>
 
+               <div *ngIf="locationdetails.emergencyInfo.length>0">
               <div class="container" *ngFor="let contact of locationdetails.emergencyInfo">
                 <div class="row avatarpadding">
                   <div class="col-xs">
@@ -101,6 +105,10 @@
                 </div>
                 <mat-divider></mat-divider>
               </div>
+            </div>
+            <div *ngIf="locationdetails.emergencyInfo.length==0">
+              No Records Found !
+            </div>
              </mat-expansion-panel>
            </mat-accordion>
  
@@ -113,43 +121,5 @@
    </div>
  </div>
  
- <!-- <mat-sidenav-container class="example-container">
-     <mat-sidenav #sidenav mode="side" position="end">
-       <div >
-         <div class="bgcolor align" >
-           Info
-         </div>
- 
-         <mat-accordion>
-           <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
-             <mat-expansion-panel-header>
-               <mat-panel-title>
-                 Location
-               </mat-panel-title>
-               <mat-panel-description>
-               </mat-panel-description>
-             </mat-expansion-panel-header>
-           </mat-expansion-panel>
-           <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
-             <mat-expansion-panel-header>
-               <mat-panel-title>
-                 Emergency Contact
-               </mat-panel-title>
-               <mat-panel-description>
-               </mat-panel-description>
-             </mat-expansion-panel-header>
-           </mat-expansion-panel>
-         </mat-accordion>
- 
-       </div>
-     </mat-sidenav>
-   
-     <mat-sidenav-content>
-       <p><button mat-button (click)="sidenav.toggle()">Toggle</button></p>
-       <p>
-         this is th text body.
-       </p>
-     </mat-sidenav-content>
-   </mat-sidenav-container> -->
  
  
