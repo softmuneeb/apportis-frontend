@@ -7,13 +7,3 @@
     background-color: #fff;
 }
 
-.video-close-cs{
-    font-size: 20px;
-    position: absolute;
-    top: 0vw;
-    color: #fff;
-    padding: 10px;
-    text-align: center;
-    z-index: 5002;
-    border-radius: 15px;
-}

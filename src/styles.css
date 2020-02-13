@@ -348,3 +348,14 @@ app-publisher div{
     background-color: var(--background-primary);
     color: #ffffff;
 }
+
+.video-close-cs{
+    font-size: 20px;
+    position: absolute;
+    top: 0vw;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    z-index: 5002;
+    border-radius: 15px;
+}

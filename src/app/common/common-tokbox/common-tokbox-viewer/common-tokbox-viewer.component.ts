@@ -19,7 +19,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   public videoStream: OT.Stream;
   public audioStream: OT.Stream;
   public subscribers: Array<any> = [];
-  imageUrl: string = "assets/disconnect.svg"
   @ViewChild('publisher') publisher: CommonPublisherComponent;
   @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
   @Input("sessionId") sessionId: string;
