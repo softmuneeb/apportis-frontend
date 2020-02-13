@@ -28,7 +28,8 @@ export class ClinicianComponent implements OnInit {
   zipcode:string="";
   patientId:number;
   sessionId:string;
-
+  patientTitle:string;
+  locationdetails:any;
   constructor(private userService: UserService,
              private orgService: OrgService, 
              private themeService: ThemeService,
@@ -53,9 +54,12 @@ export class ClinicianComponent implements OnInit {
         this.county=params['county'];
         this.zipcode=params['zipcode'];
         this.patientId=params['patientId'];
-        console.log(this.patientId);
-        console.log(this.zipcode);
+
+        if(this.patientId==0){
+          this.patientTitle="Anonymous Patient"
+        }
         this.patientService.getUserContactInfo(this.county,this.zipcode).subscribe((info:any) => {
+          this.locationdetails=info;
          })
       }
       else {

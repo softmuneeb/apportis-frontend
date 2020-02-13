@@ -8,7 +8,7 @@ import { TokenInterceptor } from './common/token-interceptor';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { MatDatepickerModule, MatInputModule, MatNativeDateModule, MatSelectModule, MatTableModule } from '@angular/material';
+import { MatDatepickerModule, MatInputModule, MatNativeDateModule, MatSelectModule, MatTableModule, MatFormFieldModule, MatDividerModule } from '@angular/material';
 import { MatIconModule } from '@angular/material/icon';
 import { DatePipe } from '@angular/common';
 
@@ -24,7 +24,9 @@ import { MultiSelectAllModule } from '@syncfusion/ej2-angular-dropdowns';
 import { ThemeModule } from './theme/theme.module';
 import {MatExpansionModule} from '@angular/material/expansion';
 import {MatSidenavModule} from '@angular/material';
-import {MatRadioModule} from '@angular/material/radio'; 
+import {MatRadioModule} from '@angular/material/radio';
+import {AccordionModule} from 'primeng/accordion'; 
+import { AvatarModule } from 'ngx-avatar';
 
 
 const customNotifierOptions: NotifierOptions = {
@@ -87,6 +89,7 @@ const customNotifierOptions: NotifierOptions = {
     MatSidenavModule,
     BrowserModule,
     MatRadioModule,
+    MatDividerModule,
     RouterModule.forRoot(AppRoutes, {
       //onSameUrlNavigation: 'ignore',
       onSameUrlNavigation: 'reload'
@@ -98,7 +101,10 @@ const customNotifierOptions: NotifierOptions = {
     BrowserAnimationsModule,
     NgbModule,
     NotifierModule.withConfig(customNotifierOptions),
-    ThemeModule
+    ThemeModule,
+    AccordionModule,
+    MatFormFieldModule,
+    AvatarModule
     
   ],
   providers: [

@@ -13,8 +13,9 @@ html,body {
   }
   .align{
       color: black;
-      height: 48px;
+      height: 28px;
       padding: 0 24px;
+      vertical-align: middle;
   }
   
   .rowheight{
@@ -22,7 +23,7 @@ html,body {
   }
   .height{
       padding-top: 10px;
-      height: 100px;
+      height: 150px;
   }
   .pageheader{
       background-color:#fff;
@@ -39,7 +40,24 @@ html,body {
       padding-right: 1rem!important;
       padding-left: 1rem!important;
       padding-top: 1rem!important;
-      padding-bottom: 1rem!important;
-      
+      padding-bottom: 1rem!important;     
   }
-  
+.colpadding{
+    padding-right: 1rem!important; 
+    padding-left: 1rem!important;
+    padding-bottom: 5px!important; 
+}
+  .avatarpadding{
+    padding-right: 5px!important;
+    padding-left: 5px!important;
+    padding-top: 8px!important;
+    padding-bottom: 8px!important;     
+}
+.marginleft{
+    margin-left: 1px!important;
+}
+
+.centeralign{
+text-align: center;
+vertical-align: middle;
+}

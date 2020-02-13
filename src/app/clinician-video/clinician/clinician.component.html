@@ -9,7 +9,7 @@
          alt="logo-dark" style="width:180px;height:50px">
      </div>
  
-     <div class="col-3 textalign">
+     <div class="col-3 textalign background-primary">
        <img *ngIf="profileImageUrl" style="height:35px;border-radius: 16px;width: 35px;vertical-align: top;"
          class="img-circle" [src]="profileImageUrl">
        <i *ngIf="!profileImageUrl" class="fas fa-user-circle img-circle"
@@ -18,32 +18,44 @@
          <div style="line-height: 1;"> {{username}}</div>
          <div style="line-height: 1;font-size: 12px;text-align: left!important">{{role!='Patient'?role:'Client'}}</div>
        </div>
+
      </div>
  
    </div>
  
  
-   <div class="border">
+   <div>
  
      <div class="padding">
        <div class="row">
          <div class="col" *ngIf="anonymous!='anonymous'">
            col2
          </div>
-         <div class="col">
-           <div class="row rowheight">
+         <div class="col border">
+          <div class="row colpadding">
+            <span class="col-md-12">
+              <h4>
+              {{patientTitle}}
+              </h4>
+            </span>
+          </div>
+           <div class="row rowheight colpadding">
              <span class="border col-md-12">
               <app-common-tokbox  [sessionId]="sessionId"> </app-common-tokbox>
              </span>
  
            </div>
-           <div class="row height">
-             <span class="border col-md-12">
-               This patient is not registered
-             </span>
+           <div class="row height colpadding centeralign">
+             <div class="border col-md-12">
+               This patient is not registered<br>
+               <button class="btn btn-apportis-tertiary btn-sm mb-3" type="submit" routerLink="editannouncement">
+                Register</button>
+             </div>
+
+
            </div>
          </div>
-         <div class="col-md-3">
+         <div class="col-md-3" *ngIf="locationdetails">
            <div class="bgcolor align" >
              Info
            </div>
@@ -57,6 +69,11 @@
                  <mat-panel-description>
                  </mat-panel-description>
                </mat-expansion-panel-header>
+               
+               <span>
+                {{locationdetails.city}}<br>
+                {{locationdetails.county}},{{locationdetails.state}}
+              </span>
              </mat-expansion-panel>
              <mat-expansion-panel (opened)="panelOpenState = true" (closed)="panelOpenState = false">
                <mat-expansion-panel-header>
@@ -66,6 +83,24 @@
                  <mat-panel-description>
                  </mat-panel-description>
                </mat-expansion-panel-header>
+
+              <div class="container" *ngFor="let contact of locationdetails.emergencyInfo">
+                <div class="row avatarpadding">
+                  <div class="col-xs">
+                    <ngx-avatar name={{contact.name}}></ngx-avatar>
+                  </div>
+                  <div class="col">
+                    <div class="row marginleft">
+                      {{contact.name}}
+                    </div>
+                    <div class="row marginleft">
+                      {{contact.value}}
+                    </div>
+                   </div>  
+                  
+                </div>
+                <mat-divider></mat-divider>
+              </div>
              </mat-expansion-panel>
            </mat-accordion>
  
