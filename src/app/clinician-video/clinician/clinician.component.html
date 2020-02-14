@@ -94,7 +94,7 @@
 
            </div>
          </div>
-         <div class="col-md-3 nopadding" *ngIf="locationdetails">
+         <div class="col-md-3 nopadding" >
           <div class="back-color align">
             Info
           </div>
@@ -110,25 +110,25 @@
   
               <div id="collapseOne" class="collapse" data-parent="#accordion">
                 <div class="card-body" style="height: 120px;text-align: center;padding-top:33px">
-                  <span *ngIf="locationdetails">
+                  <span *ngIf="locationdetails?.length > 0">
                     {{locationdetails.city}}<br>
                     {{locationdetails.county}},{{locationdetails.state}}
                   </span>
-                  <span *ngIf="!locationdetails">
+                  <span *ngIf="objectLength">
                     No records Found !
                   </span>
                 </div>
                 
               </div>
             </div>
-            <div class="card">
+            <div class="card" >
               <a class="collapsed card-link card-header card-back-color" data-toggle="collapse" href="#collapseTwo">
                 Emergency Contact
                 <i class="fa fa-plus" style="padding-left:8rem!important;" aria-hidden="true"></i>
               </a>
               <div id="collapseTwo" class="collapse" data-parent="#accordion">
-                <div class="card-body">
-                  <div *ngIf="locationdetails.emergencyInfo.length>0">
+                <div class="card-body" *ngIf="locationdetails?.length > 0">
+                  <div *ngIf=" locationdetails.emergencyInfo.length>0">
                     <div class="container" *ngFor="let contact of locationdetails.emergencyInfo">
                       <div class="row avatarpadding">
                         <div class="col-xs">
@@ -147,9 +147,10 @@
                       <mat-divider></mat-divider>
                     </div>
                   </div>
-                  <div *ngIf="locationdetails.emergencyInfo.length==0">
-                    No Records Found !
-                  </div>
+
+                </div>
+                <div class="card-body" *ngIf="objectLength">
+                  No Records Found !
                 </div>
               </div>
             </div>

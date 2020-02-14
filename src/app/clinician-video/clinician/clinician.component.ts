@@ -34,6 +34,7 @@ export class ClinicianComponent implements OnInit {
   locationdetails: any;
   patientdetails: any;
   testConfig:countUpTimerConfigModel;
+  objectLength:any
 
   constructor(private userService: UserService,
     private orgService: OrgService,
@@ -75,6 +76,9 @@ export class ClinicianComponent implements OnInit {
 
         this.patientService.getUserContactInfo(this.county, this.zipcode).subscribe((info: any) => {
           this.locationdetails = info;
+          
+          this.objectLength = Object.keys(this.locationdetails).length == 0
+          console.log("tete",this.objectLength)
         })
       }
       else {
@@ -129,6 +133,7 @@ export class ClinicianComponent implements OnInit {
       this.iscollaspe=true; 
     }
   }
+
   
 
 }
