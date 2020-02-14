@@ -6,6 +6,7 @@ import { OrgService } from 'src/app/organization/org.service';
 import { ThemeService } from 'src/app/theme/theme.service';
 import { PatientService } from 'src/app/patient/patient.service';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ApportisHubService } from 'src/app/apportis.hub.service';
 
 
 @Component({
@@ -38,7 +39,8 @@ export class ClinicianComponent implements OnInit {
     private themeService: ThemeService,
     private patientService: PatientService,
     private route: ActivatedRoute,
-    private router: Router) { }
+    private router: Router,
+    private apportisService: ApportisHubService) { }
 
   ngOnInit() {
     this.userService.getUserInfo().subscribe((info: any) => {
@@ -94,6 +96,12 @@ export class ClinicianComponent implements OnInit {
         }
       }
     )
+  }
+
+  signOut() {
+    this.apportisService.closeConenction();
+    this.userService.CurrentUser = null;
+    sessionStorage.clear();
   }
 
 }
