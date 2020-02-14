@@ -26,6 +26,7 @@ import {MatExpansionModule} from '@angular/material/expansion';
 import {MatSidenavModule} from '@angular/material';
 import {MatRadioModule} from '@angular/material/radio';
 import { AvatarModule } from 'ngx-avatar';
+import { NgxTimerModule } from 'ngx-timer';
 
 
 const customNotifierOptions: NotifierOptions = {
@@ -89,6 +90,7 @@ const customNotifierOptions: NotifierOptions = {
     BrowserModule,
     MatRadioModule,
     MatDividerModule,
+    NgxTimerModule,
     RouterModule.forRoot(AppRoutes, {
       //onSameUrlNavigation: 'ignore',
       onSameUrlNavigation: 'reload'

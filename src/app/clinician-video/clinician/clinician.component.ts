@@ -7,6 +7,7 @@ import { ThemeService } from 'src/app/theme/theme.service';
 import { PatientService } from 'src/app/patient/patient.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
+import { countUpTimerConfigModel, CountupTimerService, timerTexts } from 'ngx-timer';
 
 
 @Component({
@@ -31,8 +32,8 @@ export class ClinicianComponent implements OnInit {
   sessionId: string;
   patientTitle: string;
   locationdetails: any;
-  patientdetails:any;
-
+  patientdetails: any;
+  testConfig:countUpTimerConfigModel;
 
   constructor(private userService: UserService,
     private orgService: OrgService,
@@ -40,8 +41,10 @@ export class ClinicianComponent implements OnInit {
     private patientService: PatientService,
     private route: ActivatedRoute,
     private router: Router,
-    private apportisService: ApportisHubService) { }
+    private apportisService: ApportisHubService,
+    private countupTimerService: CountupTimerService) { }
 
+    
   ngOnInit() {
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
@@ -65,8 +68,8 @@ export class ClinicianComponent implements OnInit {
         }
         else {
           this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
-            this.patientTitle=patientinfo.displayName;
-            this.patientdetails=patientinfo;
+            this.patientTitle = patientinfo.displayName;
+            this.patientdetails = patientinfo;
           });
         }
 
@@ -80,6 +83,14 @@ export class ClinicianComponent implements OnInit {
 
     });
 
+   this.testConfig = new countUpTimerConfigModel();
+   this.testConfig.timerClass  = 'test_Timer_class';
+    this.testConfig.timerTexts = new timerTexts();
+    this.testConfig.timerTexts.hourText = ":";
+    this.testConfig.timerTexts.minuteText = ":";
+    this.testConfig.timerTexts.secondsText = " ";
+    this.stopTimer();
+    this.countupTimerService.startTimer();
   }
 
   getOrganizationLogo() {
@@ -103,5 +114,21 @@ export class ClinicianComponent implements OnInit {
     this.userService.CurrentUser = null;
     sessionStorage.clear();
   }
+
+
+  stopTimer = () =>{
+    this.countupTimerService.stopTimer();
+  }
+
+  isexpanded(){
+    if(this.iscollaspe==true){
+      this.iscollaspe=false;
+    }
+    else
+    {
+      this.iscollaspe=true; 
+    }
+  }
+  
 
 }

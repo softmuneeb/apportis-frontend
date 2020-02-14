@@ -9,6 +9,7 @@ import { ClinicianComponent } from './clinician/clinician.component';
 import { PatientService } from '../patient/patient.service';
 import { ApportisCommonModule } from '../common/apportis.common.module';
 import { AvatarModule } from 'ngx-avatar';
+import { NgxTimerModule } from 'ngx-timer';
 
 @NgModule({
   declarations: [ClinicianComponent],
@@ -23,7 +24,8 @@ import { AvatarModule } from 'ngx-avatar';
     ApportisCommonModule,
     MatFormFieldModule,
     AvatarModule,
-    MatDividerModule
+    MatDividerModule,
+    NgxTimerModule
   ],
   exports: [ 
   ],
