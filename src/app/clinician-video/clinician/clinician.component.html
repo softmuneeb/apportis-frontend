@@ -30,29 +30,34 @@
       </div>
     </div>
   </nav> 
-   <div>
+   <div >
  
-     <div class="padding">
-       <div class="row">
+     <div class="padding" >
+       <div class="row border border-color">
          <div class="col" *ngIf="anonymous!='anonymous'">
            col2
          </div>
-         <div class="col">
+         <div class="col-md-9 border border-color outerborder">
           <div class="row colpadding">
-            <span class="col-md-12 back-color" style="color:#ffffff;">
-              <h4>
+            <span class="col-md-12 title-color textpadding fontstyle">
+              
               {{patientTitle}}
-              </h4>
+              
             </span>
           </div>
-           <div class="row rowheight colpadding">
-             <span class="border col-md-12">
+           <div class="row rowheight">
+             <span class="col-md-12">
               <app-common-tokbox  [sessionId]="sessionId"> </app-common-tokbox>
              </span>
  
            </div>
-           <div class="row height colpadding ">
-             <div class="border col-md-12 ">
+           <div class="row height colpadding">
+             <div class="border border-color col-md-12" style="border-bottom: none!important">
+               <div class="row border border-color innerborder" *ngIf="patientdetails && patientId>0">
+                <span class="title-color" style="padding-top: 8px;padding-bottom: 8px;padding-left: 18px!important">
+                  Patient Info
+                </span>
+               </div>
                <div class="row justify-content-between">
                 <div class="col centeralign" *ngIf="patientId==0">
                   This patient is not registered<br>
@@ -60,15 +65,16 @@
                    Register</button>
                   </div>
   
-                  <div  class="col" *ngIf="patientId>0">
-                    {{patientdetails.displayName}}<br>
-                    {{patientdetails.address1}}<br>
-                    {{patientdetails.address2}}<br>
-                    {{patientdetails.city}}<br>
-                    {{patientdetails.state}}<br>
+                  <div class="col textpadding" *ngIf="patientdetails && patientId>0" style="padding-left:18px!important" >
+                  
+                   <span > {{patientdetails.displayName}} </span><br>
+                    {{patientdetails.address1}},{{patientdetails.address2}}<br>
+                    {{patientdetails.city}},{{patientdetails.state}}-{{patientdetails.zipCode}}<br>
+                    {{patientdetails.email}}<br>
+                    {{patientdetails.phone}}<br>
                    
                     </div>
-                    <div class="col">
+                    <div class="col" *ngIf="patientdetails && patientId>0">
                       
                     <button class="btn btn-apportis-tertiary btn-sm mb-3 btnalign" type="submit" routerLink="editannouncement">
                       Book an Appointment</button>
@@ -80,64 +86,62 @@
 
            </div>
          </div>
-         <div class="col-md-3" *ngIf="locationdetails">
-           <div class="back-color align" >
-             Info
-           </div>
- 
-           <mat-accordion>
-             <mat-expansion-panel>
-               <mat-expansion-panel-header>
-                 <mat-panel-title>
-                   Location
-                 </mat-panel-title>
-                 <mat-panel-description>
-                 </mat-panel-description>
-               </mat-expansion-panel-header>
-               
-               <span *ngIf="locationdetails">
-                {{locationdetails.city}}<br>
-                {{locationdetails.county}},{{locationdetails.state}}
-              </span>
-              <span *ngIf="!locationdetails">
-                No records Found !
-              </span>
-             </mat-expansion-panel>
-             <mat-expansion-panel>
-               <mat-expansion-panel-header>
-                 <mat-panel-title>
-                   Emergency Contact
-                 </mat-panel-title>
-                 <mat-panel-description>
-                 </mat-panel-description>
-               </mat-expansion-panel-header>
+         <div class="col-md-3 nopadding" *ngIf="locationdetails">
+          <div class="back-color align">
+            Info
+          </div>
 
-               <div *ngIf="locationdetails.emergencyInfo.length>0">
-              <div class="container" *ngFor="let contact of locationdetails.emergencyInfo">
-                <div class="row avatarpadding">
-                  <div class="col-xs">
-                    <ngx-avatar name={{contact.name}}></ngx-avatar>
-                  </div>
-                  <div class="col">
-                    <div class="row marginleft">
-                      {{contact.name}}
-                    </div>
-                    <div class="row marginleft">
-                      {{contact.value}}
-                    </div>
-                   </div>  
-                  
+          <div id="accordion">
+            <div class="card">
+              <a class="card-link card-header card-back-color" data-toggle="collapse" href="#collapseOne">
+                Location
+              </a>
+              <div id="collapseOne" class="collapse" data-parent="#accordion">
+                <div class="card-body" style="height: 120px;text-align: center;padding-top:33px">
+                  <span *ngIf="locationdetails">
+                    {{locationdetails.city}}<br>
+                    {{locationdetails.county}},{{locationdetails.state}}
+                  </span>
+                  <span *ngIf="!locationdetails">
+                    No records Found !
+                  </span>
                 </div>
-                <mat-divider></mat-divider>
               </div>
             </div>
-            <div *ngIf="locationdetails.emergencyInfo.length==0">
-              No Records Found !
+            <div class="card">
+              <a class="collapsed card-link card-header card-back-color" data-toggle="collapse" href="#collapseTwo">
+                Emergency Contact
+              </a>
+              <div id="collapseTwo" class="collapse" data-parent="#accordion">
+                <div class="card-body">
+                  <div *ngIf="locationdetails.emergencyInfo.length>0">
+                    <div class="container" *ngFor="let contact of locationdetails.emergencyInfo">
+                      <div class="row avatarpadding">
+                        <div class="col-xs">
+                          <ngx-avatar name={{contact.name}}></ngx-avatar>
+                        </div>
+                        <div class="col">
+                          <div class="row marginleft">
+                            {{contact.name}}
+                          </div>
+                          <div class="row marginleft">
+                            {{contact.value}}
+                          </div>
+                         </div>  
+                        
+                      </div>
+                      <mat-divider></mat-divider>
+                    </div>
+                  </div>
+                  <div *ngIf="locationdetails.emergencyInfo.length==0">
+                    No Records Found !
+                  </div>
+                </div>
+              </div>
             </div>
-             </mat-expansion-panel>
-           </mat-accordion>
- 
-         </div>
+          </div>
+
+        </div>
  
        </div>
      </div>

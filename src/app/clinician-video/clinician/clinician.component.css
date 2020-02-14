@@ -1,52 +1,38 @@
-
-html,body {
-    width: 100%;
-    height: 100%;
-    margin: 0;
-  }
-  .paddingtop{
-      padding-top: 10px;
-  }
-  .bgcolor{
-      background-color:#17a2b8;
-  
-  }
   .align{
     height: 35px;
     padding: 0 24px;
     vertical-align: middle;
     color:#ffffff;
     font-size: 17px;
+    padding-top: 5px!important;
 }
   
   .rowheight{
-      height: 380px;
+      height: 500px;
   }
   .height{
       padding-top: 10px;
-      height: 150px;
+      /* height: 120px; */
   }
-  .pageheader{
-      background-color:#fff;
-      color: grey;
-      font-size: 15px;
-      height: 75px;
-      padding: 10px;
-      font-weight: bold;
-  }
-  .textalign{
-      text-align: right!important;
-  }
+.nopadding{
+    padding-right: 0px!important;
+    padding-left: 0px!important;
+}
   .padding{
       padding-right: 1rem!important;
       padding-left: 1rem!important;
       padding-top: 4rem!important;
-      padding-bottom: 1rem!important;     
+      padding-bottom: 0rem!important;     
   }
 .colpadding{
     padding-right: 1rem!important; 
     padding-left: 1rem!important;
-    padding-bottom: 5px!important; 
+}
+.textpadding{
+    padding-right: 0.5rem!important;
+      padding-left: 0.5rem!important;
+      padding-top: 0.5rem!important;
+      padding-bottom: 0.5rem!important;   
 }
   .avatarpadding{
     padding-right: 5px!important;
@@ -63,10 +49,17 @@ text-align: center;
 margin-top: 30px!important;
 }
 .btnalign{
-    margin-top: 5rem;
-    margin-left: 15rem;
-}.back-color{
+    margin-top: 6rem;
+    margin-left: 18rem;
+}
+.back-color{
     background-color: var(--background-primary)
+  }
+  .title-color{
+    color: var(--background-primary);   
+  }
+  .border-color{
+    border-color: var(--background-primary)!important;   
   }
   .mat-expansion{
     background-color: var(--btn-apportis-secondary)
@@ -77,4 +70,27 @@ margin-top: 30px!important;
 }
 .dropdown-toggle::after{
     display: none !important;
+}
+
+.outerborder{
+    border-left: none!important;
+    border-bottom: none!important;
+    border-top: none!important;
+}
+
+.innerborder{
+    border-left: none!important;
+    border-right: none!important;
+    border-top: none!important;
+}
+.card-back-color{
+    background-color: #6C757D;
+    color:#ffffff;
+}
+:host >>>.card-header{
+    padding: .25rem 1.3rem
+}
+
+.fontstyle{
+  font-size: 22px;
 }
