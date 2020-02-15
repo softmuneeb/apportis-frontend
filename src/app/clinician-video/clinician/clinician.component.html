@@ -61,10 +61,10 @@
                <div class="row justify-content-between">
                 <div class="col centeralign" *ngIf="patientId==0">
                   This patient is not registered<br>
-                  <button class="btn btn-apportis-tertiary btn-sm mb-3" type="submit" routerLink="editannouncement">
+                  <button style="margin-top: 15px!important;" class="btn btn-apportis-tertiary btn-sm mb-3" type="submit" routerLink="editannouncement">
                    Register</button>
                   </div>
-                  <div class="counteralign" *ngIf="patientId==0">
+                  <div class="counter" *ngIf="patientId==0">
                     <span class="title-color"> Help Now Session</span>
                     <countup-timer [countUpTimerConfig]="timerConfig"></countup-timer>
                   </div>
