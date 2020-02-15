@@ -8,7 +8,7 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { countUpTimerConfigModel, CountupTimerService, timerTexts } from 'ngx-timer';
-
+declare var $: any;
 
 @Component({
   selector: 'app-clinician',
@@ -33,8 +33,8 @@ export class ClinicianComponent implements OnInit {
   patientTitle: string;
   locationdetails: any;
   patientdetails: any;
-  testConfig:countUpTimerConfigModel;
-  objectLength:any
+  timerConfig: countUpTimerConfigModel;
+
 
   constructor(private userService: UserService,
     private orgService: OrgService,
@@ -45,7 +45,7 @@ export class ClinicianComponent implements OnInit {
     private apportisService: ApportisHubService,
     private countupTimerService: CountupTimerService) { }
 
-    
+
   ngOnInit() {
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
@@ -76,9 +76,6 @@ export class ClinicianComponent implements OnInit {
 
         this.patientService.getUserContactInfo(this.county, this.zipcode).subscribe((info: any) => {
           this.locationdetails = info;
-          
-          this.objectLength = Object.keys(this.locationdetails).length == 0
-          console.log("tete",this.objectLength)
         })
       }
       else {
@@ -87,14 +84,15 @@ export class ClinicianComponent implements OnInit {
 
     });
 
-   this.testConfig = new countUpTimerConfigModel();
-   this.testConfig.timerClass  = 'test_Timer_class';
-    this.testConfig.timerTexts = new timerTexts();
-    this.testConfig.timerTexts.hourText = ":";
-    this.testConfig.timerTexts.minuteText = ":";
-    this.testConfig.timerTexts.secondsText = " ";
+    this.timerConfig = new countUpTimerConfigModel();
+    this.timerConfig.timerClass = 'timer_class';
+    this.timerConfig.timerTexts = new timerTexts();
+    this.timerConfig.timerTexts.hourText = ":";
+    this.timerConfig.timerTexts.minuteText = ":";
+    this.timerConfig.timerTexts.secondsText = " ";
     this.stopTimer();
     this.countupTimerService.startTimer();
+    this.expandCollapse();
   }
 
   getOrganizationLogo() {
@@ -114,26 +112,31 @@ export class ClinicianComponent implements OnInit {
   }
 
   signOut() {
+    this.stopTimer();
     this.apportisService.closeConenction();
     this.userService.CurrentUser = null;
     sessionStorage.clear();
   }
 
 
-  stopTimer = () =>{
+  stopTimer = () => {
     this.countupTimerService.stopTimer();
   }
 
-  isexpanded(){
-    if(this.iscollaspe==true){
-      this.iscollaspe=false;
-    }
-    else
-    {
-      this.iscollaspe=true; 
-    }
-  }
+  expandCollapse() {
+    $(document).ready(function () {
+      // Add minus icon for collapse element which is open by default
+      $(".collapse.show").each(function () {
+        $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
+      });
 
-  
+      // Toggle plus minus icon on show hide of collapse element
+      $(".collapse").on('show.bs.collapse', function () {
+        $(this).prev(".card-header").find(".fa").removeClass("fa-plus").addClass("fa-minus");
+      }).on('hide.bs.collapse', function () {
+        $(this).prev(".card-header").find(".fa").removeClass("fa-minus").addClass("fa-plus");
+      });
+    });
+  }
 
 }
