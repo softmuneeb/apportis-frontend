@@ -85,16 +85,16 @@ export class TopMenuComponent implements OnInit {
           if (results[i].types[0] === "postal_code") {
             var zipcode = results[i].address_components[0].long_name;
           }
-          if (results[i].types[0] === "locality") {
-            var county = results[i].address_components[1].long_name;
-          }
+          // if (results[i].types[0] === "locality") {
+          //   var county = results[i].address_components[1].long_name;
+          // }
 
-          if (zipcode != "" && zipcode != undefined && county != "" && county != undefined)
+          if (zipcode != "" && zipcode != undefined)
             break;
         }
         _this.patientService.handleEmergency(_this.uniqueId).subscribe((info: any) => {
           if (info.status) {
-            _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.patientId, zipcode, county]);
+            _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.patientId, zipcode]);
           }
           else {
             _this.msgbox.alert('Request has already been attended by another clincian.');

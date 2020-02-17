@@ -60,12 +60,12 @@ export class ClinicianComponent implements OnInit {
     this.route.params.subscribe(params => {
       if (params['sessionId']) {
         this.sessionId = params['sessionId'];
-        if (params['county'] != undefined && params['zipcode'] != 'undefined' && params['patientId'] != 'undefined') {
+        if (params['zipcode'] != 'undefined' && params['patientId'] != 'undefined') {
 
-          this.county = params['county'];
           this.zipcode = params['zipcode'];
           this.patientId = params['patientId'];
-
+        }
+        if (params['patientId'] != 'undefined') {
           if (this.patientId == 0) {
             this.patientTitle = "Anonymous Patient"
           }
@@ -75,8 +75,9 @@ export class ClinicianComponent implements OnInit {
               this.patientdetails = patientinfo;
             });
           }
-
-          this.patientService.getUserContactInfo(this.county, this.zipcode).subscribe((info: any) => {
+        }
+        if (params['zipcode'] != 'undefined') {
+          this.patientService.getUserContactInfo(this.zipcode).subscribe((info: any) => {
             this.locationdetails = info;
           })
         }
