@@ -41,7 +41,7 @@ export class AppointmentListComponent implements OnInit {
     this.userService.appointmentId = element.appointmentId;
     this.userService.getSessionId().subscribe((info: any) => {
       if (info) {
-        this.router.navigate(['/app/video/show', info.sessionId]);
+        this.router.navigate(['/clinicianvideo/show', info.sessionId]);
       }
     });
     //this.apportisHubService.sendMessage('Checkin', element.appointmentId);

@@ -5,6 +5,7 @@ import { ClinicianComponent } from './clinician/clinician.component';
 
 const routes: Routes = [
     { path: 'show/:sessionId/:patientId/:zipcode/:county', component: ClinicianComponent},
+    { path: 'show/:sessionId', component: ClinicianComponent},
 ]
 
 export const routing: ModuleWithProviders = RouterModule.forChild(routes);

@@ -60,7 +60,27 @@ export class HomeComponent implements OnInit {
 
   public confirmCheckIn() {
     this.showCheckIn = false;
-    this.router.navigate(['/app/video/show', this.objAppt.sessionId]);
+    var _this = this;
+    _this.userService.appointmentId=_this.objAppt.appointmentId
+    var geocoder = new google.maps.Geocoder();
+    geocoder.geocode({ 'location': { lat: _this.objAppt.latitude, lng: _this.objAppt.longitude } }, function (results, status) {
+      if (results[1]) {
+        for (var i = 0; i < results.length; i++) {
+          if (results[i].types[0] === "postal_code") {
+            var zipcode = results[i].address_components[0].long_name;
+          }
+          if (results[i].types[0] === "locality") {
+            var county = results[i].address_components[1].long_name;
+          }
+
+          if (zipcode != "" && zipcode != undefined && county != "" && county != undefined)
+            break;
+        }
+
+            _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, _this.objAppt.patientId, zipcode, county]);
+      }
+    });
+    //this.router.navigate(['/app/video/show', this.objAppt.sessionId]);
   }
 
   toggleSidebar() {
