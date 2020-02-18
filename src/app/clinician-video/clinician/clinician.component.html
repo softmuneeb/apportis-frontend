@@ -40,7 +40,7 @@
          <div class="col-md-9 border border-color outerborder" id="videoInfo">
           <div class="row">
             <div class="col-md-11">
-              <span class="col-md-11 title-color fontstyle" style="padding-bottom: 0.5rem!important;">
+              <span class="col-md-11 title-color fontstyle" style="padding-bottom: 0.5rem;">
                 {{patientTitle}}
                 
               </span>
@@ -63,15 +63,14 @@
                 </span>
                 
                </div>
-               <div class="row justify-content-between">
+               <div class="row ">
                 <div class="col centeralign" *ngIf="patientId==0">
                   This patient is not registered<br>
                   <button style="margin-top: 15px!important;" class="btn btn-apportis-tertiary btn-sm mb-3" type="submit" routerLink="editannouncement">
                    Register</button>
                   </div>
                   <div class="counter" *ngIf="patientId==0">
-                    <span class="title-color"> Help Now Session</span>
-                    <countup-timer [countUpTimerConfig]="timerConfig"></countup-timer>
+                     <countup-timer [countUpTimerConfig]="timerConfig"></countup-timer>
                   </div>
   
                   <div class="col textpadding" *ngIf="patientdetails && patientId>0" style="padding-left:18px!important" >
@@ -85,7 +84,6 @@
                     </div>
                     <div class="col" *ngIf="patientdetails && patientId>0">
                      <div class="counteralign">
-                        <span class="title-color"> Help Now Session</span>
                         <countup-timer [countUpTimerConfig]="timerConfig"></countup-timer>
                       </div>
                       

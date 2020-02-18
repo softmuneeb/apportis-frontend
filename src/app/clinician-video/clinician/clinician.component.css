@@ -45,22 +45,21 @@
 }
 .counter{
   padding-top: 0.5rem;
-  padding-left: 15rem;
-  padding-right: 2rem;
-}
+  padding-right: 10rem!important;
+  }
 .centeralign{
-  margin-left: 20rem;
+  margin-left: 8rem;
   text-align: center;
   padding-bottom: 2rem;
   padding-top: 0.5rem;
 }
 .btnalign{
     margin-top: 2rem;
-    margin-left: 18rem;
+    margin-left: 18rem!important;
 }
 .counteralign{
     padding-top: 0.5rem;
-    padding-left: 18rem;
+    padding-left: 18rem!important;
 }
 .back-color{
     background-color: var(--background-primary)
