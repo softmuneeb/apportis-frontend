@@ -48,7 +48,7 @@
   padding-right: 10rem!important;
   }
 .centeralign{
-  margin-left: 8rem;
+  /* margin-left: 8rem; */
   text-align: center;
   padding-bottom: 2rem;
   padding-top: 0.5rem;
@@ -59,7 +59,8 @@
 }
 .counteralign{
     padding-top: 0.5rem;
-    padding-left: 18rem!important;
+    padding-right: 1rem!important;
+    float: right;
 }
 .back-color{
     background-color: var(--background-primary)
@@ -123,11 +124,11 @@ a:hover{
 }
 #videoInfo {
   width: 75%;
+  min-height: 100vh;
   position: absolute;
   transition: all 0.5s;
   padding-left: 0px;
   padding-right: 0px;
-  overflow-x: hidden;
 }
 
 

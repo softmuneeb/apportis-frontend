@@ -1,4 +1,3 @@
-<div class="home-wrapper">
   <nav class="navbar navbar-expand fixed-top px-3"
     style="padding:5px; box-shadow: 0 1px 1px 0px #ddd; background-color: #fff;">
     <a class="navbar-brand mr-auto" style="padding-top: 0.2rem; padding-bottom: .2rem;">
@@ -33,135 +32,129 @@
       </div>
     </div>
   </nav>
-  <div class="padding">
-    <div class="border border-color" id="videoInfo">
-      <div class="col" *ngIf="anonymous!='anonymous'">
-        col2
+  <div>
+  <div class="border border-color container-fluid" id="videoInfo" style="margin-top: 50px;">
+    <div class="row" style="height: 5%;">
+      <div class="col-md-11">
+        <span class="title-color fontstyle" style="padding-bottom: 0.5rem;padding-left:10px;">
+          {{patientTitle}}
+
+        </span>
       </div>
-      <div class="col-md-12 border border-color outerborder">
-        <div class="row">
-          <div class="col-md-11">
-            <span class="col-md-11 title-color fontstyle" style="padding-bottom: 0.5rem;padding-left:0">
-              {{patientTitle}}
-
-            </span>
-          </div>
-          <span class="col-xs" id="leftslide" style="display: none; padding-left:6rem!important;font-size:18px;cursor: pointer;">
-            <i class="fas fa-angle-double-left title-color"></i>
-          </span>
-        </div>
-        <div class="row rowheight">
-          <span class="col-md-12 nopadding">
-            <app-common-tokbox [sessionId]="sessionId"> </app-common-tokbox>
-          </span>
-
-        </div>
-        <div class="row height colpadding">
-          <div class=" col-md-12" style="border-bottom: none!important">
-            <div class="row border border-color innerborder" *ngIf="patientdetails && patientId>0">
-              <span class="title-color" style="padding-top: 8px;padding-bottom: 8px;padding-left: 18px!important">
-                Patient Info
-              </span>
-
-            </div>
-            <div class="row ">
-              <div class="col centeralign" *ngIf="patientId==0">
-                This patient is not registered<br>
-                <button style="margin-top: 15px!important;" class="btn btn-apportis-tertiary btn-sm mb-3" type="submit"
-                  routerLink="editannouncement">
-                  Register</button>
-              </div>
-              <div class="counter" *ngIf="patientId==0">
-                <countup-timer [countUpTimerConfig]="timerConfig"></countup-timer>
-              </div>
-
-              <div class="col textpadding" *ngIf="patientdetails && patientId>0" style="padding-left:18px!important">
-
-                <span> {{patientdetails.displayName}} </span><br>
-                {{patientdetails.address1}},{{patientdetails.address2}}<br>
-                {{patientdetails.city}},{{patientdetails.state}}-{{patientdetails.zipCode}}<br>
-                {{patientdetails.email}}<br>
-                {{patientdetails.phone}}<br>
-
-              </div>
-              <div class="col" *ngIf="patientdetails && patientId>0">
-                <div class="counteralign">
-                  <countup-timer [countUpTimerConfig]="timerConfig"></countup-timer>
-                </div>
-
-                <button class="btn btn-apportis-tertiary btn-sm mb-3 btnalign" type="submit"
-                  routerLink="editannouncement">
-                  Book an Appointment</button>
-              </div>
-            </div>
-
-          </div>
-
-
-        </div>
+      <div class="col-md-1" id="leftslide" style="display: none; padding-left:5rem!important;font-size:18px;cursor: pointer;">
+        <i class="fas fa-angle-double-left title-color"></i>
       </div>
     </div>
-    <div class="col-md-3 nopadding" id="navInfo">
-      <div class="row">
-        <div class="col-md-12">
-          <div class="back-color align">
-            <span id="rightslide">
-              <i class="fas fa-angle-double-right" style="cursor:pointer;"></i>
-            </span>
-            Info
+    <div class="row" style="height: 80vh">
+      <div class="col-md-12">
+        <app-common-tokbox [sessionId]="sessionId"> </app-common-tokbox>
+      </div>
+
+    </div>
+    <div class="row" style="height: 15%;margin-right: 0px!important;">
+      <div class=" col-md-12" style="border-bottom: none!important">
+        <div class="row border border-color innerborder" *ngIf="patientdetails && patientId>0">
+          <div class="title-color col-md-12" style="padding-top: 8px;padding-bottom: 8px;padding-left: 18px!important">
+            Patient Info
           </div>
-          <div id="accordion">
-            <div class="card">
-              <div class="card-link card-header card-back-color">
-                <a class="card-back-color" data-toggle="collapse" href="#collapseOne">
-                  Location
-                  <i class="fa fa-plus" style="padding-left:13rem!important;" aria-hidden="true"></i>
-                </a>
-              </div>
+        </div>
+        <div class="row">
+          <div class="col-md-8 centeralign" *ngIf="patientId==0">
+            This patient is not registered<br>
+            <button style="margin-top: 15px!important;" class="btn btn-apportis-tertiary btn-sm mb-3" type="submit"
+              routerLink="editannouncement">
+              Register</button>
+          </div>
+          <div class="counter col-md-4" *ngIf="patientId==0">
+            <countup-timer [countUpTimerConfig]="timerConfig"></countup-timer>
+          </div>
 
-              <div id="collapseOne" class="collapse" data-parent="#accordion">
-                <div class="card-body" style="height: 120px;text-align: center;padding-top:33px">
-                  <span *ngIf="locationdetails">
-                    {{locationdetails.city}}<br>
-                    {{locationdetails.county}},{{locationdetails.state}}
-                  </span>
-                  <span *ngIf="!locationdetails">
-                    No records Found !
-                  </span>
-                </div>
+          <div class="col-md-8 textpadding" *ngIf="patientdetails && patientId>0" style="padding-left:25px!important">
 
-              </div>
+            <span> {{patientdetails.displayName}} </span><br>
+            {{patientdetails.address1}},{{patientdetails.address2}}<br>
+            {{patientdetails.city}},{{patientdetails.state}}-{{patientdetails.zipCode}}<br>
+            {{patientdetails.email}}<br>
+            {{patientdetails.phone}}<br>
+
+          </div>
+          <div class="col-md-4" *ngIf="patientdetails && patientId>0">
+            <div class="counteralign row">
+              <countup-timer [countUpTimerConfig]="timerConfig"></countup-timer>
             </div>
-            <div class="card">
-              <a class="collapsed card-link card-header card-back-color" data-toggle="collapse" href="#collapseTwo">
-                Emergency Contact
-                <i class="fa fa-plus" style="padding-left:8.2rem!important;" aria-hidden="true"></i>
-              </a>
-              <div id="collapseTwo" class="collapse" data-parent="#accordion">
-                <div class="card-body" *ngIf="locationdetails">
-                  <div *ngIf=" locationdetails.emergencyInfo.length>0">
-                    <div class="container" *ngFor="let contact of locationdetails.emergencyInfo">
-                      <div class="row avatarpadding">
-                        <div class="col-xs">
-                          <ngx-avatar name={{contact.name}}></ngx-avatar>
-                        </div>
-                        <div class="col">
-                          <div class="row marginleft">
-                            {{contact.name}}
-                          </div>
-                          <div class="row marginleft">
-                            {{contact.value}}
-                          </div>
-                        </div>
+            <div class="counteralign row">
+            <button class="btn btn-apportis-tertiary btn-sm mb-3 btnalign" type="submit"
+              routerLink="editannouncement">
+              Book an Appointment</button>
+            </div>
+          </div>
+        </div>
 
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 nopadding" id="navInfo">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="back-color align">
+          <span id="rightslide">
+            <i class="fas fa-angle-double-right" style="cursor:pointer;"></i>
+          </span>
+          Info
+        </div>
+        <div id="accordion">
+          <div class="card">
+            <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse" href="#collapseOne">
+              <a class="card-back-color">
+                Location
+              </a>
+              <i class="fa fa-plus" style="float: right;" aria-hidden="true" data-toggle="collapse" href="#collapseOne"></i>
+            </div>
+
+            <div id="collapseOne" class="collapse" data-parent="#accordion">
+              <div class="card-body" style="height: 120px;text-align: center;padding-top:33px">
+                <span *ngIf="locationdetails">
+                  {{locationdetails.city}}<br>
+                  {{locationdetails.county}},{{locationdetails.state}}
+                </span>
+                <span *ngIf="!locationdetails">
+                  No records Found !
+                </span>
+              </div>
+
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse" href="#collapseTwo">
+            <a class="card-back-color">
+              Emergency Contact
+              <i class="fa fa-plus" style="float: right;" aria-hidden="true"></i>
+            </a>
+            </div>
+            <div id="collapseTwo" class="collapse" data-parent="#accordion">
+              <div class="card-body" *ngIf="locationdetails">
+                <div *ngIf=" locationdetails.emergencyInfo.length>0">
+                  <div class="container" *ngFor="let contact of locationdetails.emergencyInfo">
+                    <div class="row avatarpadding">
+                      <div class="col-xs">
+                        <ngx-avatar name={{contact.name}}></ngx-avatar>
                       </div>
+                      <div class="col">
+                        <div class="row marginleft">
+                          {{contact.name}}
+                        </div>
+                        <div class="row marginleft">
+                          {{contact.value}}
+                        </div>
+                      </div>
+
                     </div>
                   </div>
+                </div>
 
-                </div>
-                <div class="card-body" *ngIf="!locationdetails || locationdetails.emergencyInfo.length==0">
-                  No Records Found !
-                </div>
+              </div>
+              <div class="card-body" *ngIf="!locationdetails || locationdetails.emergencyInfo.length==0">
+                No Records Found !
               </div>
             </div>
           </div>
