@@ -38,21 +38,21 @@
            col2
          </div>
          <div class="col-md-9 border border-color outerborder">
-          <div class="row colpadding">
-            <span class="col-md-12 title-color textpadding fontstyle">
+          <div class="row">
+            <span class="col-md-12 title-color fontstyle" style="padding-bottom: 0.5rem;">
               
               {{patientTitle}}
               
             </span>
           </div>
            <div class="row rowheight">
-             <span class="col-md-12">
+             <span class="col-md-12 nopadding">
               <app-common-tokbox  [sessionId]="sessionId"> </app-common-tokbox>
              </span>
  
            </div>
            <div class="row height colpadding">
-             <div class="border border-color col-md-12" style="border-bottom: none!important">
+             <div class=" col-md-12" style="border-bottom: none!important">
                <div class="row border border-color innerborder" *ngIf="patientdetails && patientId>0">
                 <span class="title-color" style="padding-top: 8px;padding-bottom: 8px;padding-left: 18px!important">
                   Patient Info
