@@ -150,12 +150,15 @@ export class ClinicianComponent implements OnInit {
         $("#navInfo").css("margin-right", "-260px");
         $("#navInfo").css("right", "260px");
         $('#leftslide').hide();
+        $(".timer-alignment").css("float", "right");
       });
       $('#rightslide').click(function () {
         $("#navInfo").css("width", "0");
         $("#navInfo").css("margin-right", "0");
         $("#navInfo").css("right", "0");
         $("#videoInfo").css("width", "100%");
+        $(".timer-alignment").css("float", "left");
+        
         $('#leftslide').show();
       });
     });

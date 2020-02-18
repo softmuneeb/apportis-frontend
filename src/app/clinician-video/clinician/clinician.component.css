@@ -55,7 +55,6 @@
 }
 .btnalign{
     margin-top: 2rem;
-    margin-left: 18rem!important;
 }
 .counteralign{
     padding-top: 0.5rem;
@@ -129,6 +128,9 @@ a:hover{
   transition: all 0.5s;
   padding-left: 0px;
   padding-right: 0px;
+}
+.timer-alignment{
+  float: right;
 }
 
 

@@ -79,13 +79,17 @@
 
           </div>
           <div class="col-md-4" *ngIf="patientdetails && patientId>0">
-            <div class="counteralign row">
+            <div class="row timer-alignment">
+              <div class="col-md-12">
               <countup-timer [countUpTimerConfig]="timerConfig"></countup-timer>
-            </div>
-            <div class="counteralign row">
+            </div></div>
+            <div style="clear:both"></div>
+            <div class="row timer-alignment">
+              <div class="col-md-12">
             <button class="btn btn-apportis-tertiary btn-sm mb-3 btnalign" type="submit"
               routerLink="editannouncement">
               Book an Appointment</button>
+            </div>
             </div>
           </div>
         </div>
