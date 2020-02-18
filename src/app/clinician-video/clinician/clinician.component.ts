@@ -97,6 +97,7 @@ export class ClinicianComponent implements OnInit {
     this.stopTimer();
     this.countupTimerService.startTimer();
     this.expandCollapse();
+
   }
 
   getOrganizationLogo() {
@@ -140,6 +141,8 @@ export class ClinicianComponent implements OnInit {
       }).on('hide.bs.collapse', function () {
         $(this).prev(".card-header").find(".fa").removeClass("fa-minus").addClass("fa-plus");
       });
+     
+      
     });
   }
 

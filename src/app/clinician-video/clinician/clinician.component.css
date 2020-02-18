@@ -37,6 +37,7 @@
   .avatarpadding{
     padding-right: 5px!important;
     padding-left: 5px!important;
+    padding-top:3px!important;
     padding-bottom: 8px!important;     
 }
 .marginleft{
@@ -104,3 +105,8 @@ a:hover{
 .fontstyle{
   font-size: 22px;
 }
+
+
+
+
+
