@@ -144,19 +144,20 @@ export class ClinicianComponent implements OnInit {
       }).on('hide.bs.collapse', function () {
         $(this).prev(".card-header").find(".fa").removeClass("fa-minus").addClass("fa-plus");
       });
-     
       $('#leftslide').click(function () {
-        $("#videoInfo").addClass("col-md-9").removeClass("col-md-12");
-        $('#navInfo').show('slide', { direction: 'right' }, 1000);
+        $("#videoInfo").css("width", "75%");
+        $("#navInfo").css("width", "25%");
+        $("#navInfo").css("margin-right", "-260px");
+        $("#navInfo").css("right", "260px");
         $('#leftslide').hide();
       });
-
       $('#rightslide').click(function () {
-        $('#navInfo').hide('slide', { direction: 'right' }, 1000);
-        $("#videoInfo").addClass("col-md-12").removeClass("col-md-9");
+        $("#navInfo").css("width", "0");
+        $("#navInfo").css("margin-right", "0");
+        $("#navInfo").css("right", "0");
+        $("#videoInfo").css("width", "100%");
         $('#leftslide').show();
       });
-      
     });
   }
 

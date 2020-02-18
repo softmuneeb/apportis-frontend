@@ -20,7 +20,7 @@
 }
   .padding{
       padding-right: 1rem!important;
-      padding-left: 1rem!important;
+      /* padding-left: 1rem!important; */
       padding-top: 4rem!important;
       padding-bottom: 0rem!important;     
   }
@@ -105,7 +105,30 @@ a:hover{
 .fontstyle{
   font-size: 22px;
 }
-
+#navInfo{
+  z-index: 999;
+  position: fixed;
+  right: 260px;
+  width: 25%;
+  top: 65px;
+  margin-right: -260px;
+  overflow-y: hidden;
+  overflow-x: hidden;
+  -moz-transition: all 0.5s;
+  -webkit-transition: all 0.5s;
+  transition: all 0.5s;
+}
+#navInfo:hover{
+  overflow-y: auto;
+}
+#videoInfo {
+  width: 75%;
+  position: absolute;
+  transition: all 0.5s;
+  padding-left: 0px;
+  padding-right: 0px;
+  overflow-x: hidden;
+}
 
 
 
