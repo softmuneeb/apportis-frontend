@@ -34,6 +34,8 @@ export class ClinicianComponent implements OnInit {
   locationdetails: any;
   patientdetails: any;
   timerConfig: countUpTimerConfigModel;
+  isleftslide:boolean;
+  isrightslide:boolean;
 
 
   constructor(private userService: UserService,
@@ -130,6 +132,7 @@ export class ClinicianComponent implements OnInit {
 
   expandCollapse() {
     $(document).ready(function () {
+      // $('#leftslide').hide();
       // Add minus icon for collapse element which is open by default
       $(".collapse.show").each(function () {
         $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
@@ -142,6 +145,17 @@ export class ClinicianComponent implements OnInit {
         $(this).prev(".card-header").find(".fa").removeClass("fa-minus").addClass("fa-plus");
       });
      
+      $('#leftslide').click(function () {
+        $("#videoInfo").addClass("col-md-9").removeClass("col-md-12");
+        $('#navInfo').show('slide', { direction: 'right' }, 1000);
+        $('#leftslide').hide();
+      });
+
+      $('#rightslide').click(function () {
+        $('#navInfo').hide('slide', { direction: 'right' }, 1000);
+        $("#videoInfo").addClass("col-md-12").removeClass("col-md-9");
+        $('#leftslide').show();
+      });
       
     });
   }

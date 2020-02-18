@@ -37,12 +37,16 @@
          <div class="col" *ngIf="anonymous!='anonymous'">
            col2
          </div>
-         <div class="col-md-9 border border-color outerborder">
+         <div class="col-md-9 border border-color outerborder" id="videoInfo">
           <div class="row">
-            <span class="col-md-12 title-color fontstyle" style="padding-bottom: 0.5rem;">
-              
-              {{patientTitle}}
-              
+            <div class="col-md-11">
+              <span class="col-md-11 title-color fontstyle" style="padding-bottom: 0.5rem!important;">
+                {{patientTitle}}
+                
+              </span>
+            </div>
+            <span class="col-xs" id="leftslide" style="display: none; padding-left:6rem!important;font-size:18px;" >
+              <i class="fas fa-angle-double-left title-color" ></i>
             </span>
           </div>
            <div class="row rowheight">
@@ -57,6 +61,7 @@
                 <span class="title-color" style="padding-top: 8px;padding-bottom: 8px;padding-left: 18px!important">
                   Patient Info
                 </span>
+                
                </div>
                <div class="row justify-content-between">
                 <div class="col centeralign" *ngIf="patientId==0">
@@ -94,8 +99,11 @@
 
            </div>
          </div>
-         <div class="col-md-3 nopadding" >
+         <div class="col-md-3 nopadding" id="navInfo"  >
           <div class="back-color align">
+            <span id="rightslide">
+              <i class="fas fa-angle-double-right" ></i>
+            </span>
             Info
           </div>
 
