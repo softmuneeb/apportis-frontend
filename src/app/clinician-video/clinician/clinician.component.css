@@ -141,4 +141,8 @@ top:0px;
   height: calc(100vh - 96px);
 }
 
+_::-webkit-full-page-media, _:future, :root #videoInfo {
 
+  margin-top: 50px!important;
+
+}
