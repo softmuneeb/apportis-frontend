@@ -111,7 +111,7 @@ a:hover{
 #videoInfo {
   width: 75%;
   margin-top: 65px;
-  min-height: 75vh;
+  height: calc(100vh - 65px);
   position: absolute;
   transition: all 0.5s;
   padding-left: 0px;
@@ -137,6 +137,8 @@ a:hover{
 :host >>>.OT_publisher .OT_edge-bar-item.OT_mode-auto{
 top:0px;
 }
-
+.video-info-height{
+  height: calc(100vh - 96px);
+}
 
 
