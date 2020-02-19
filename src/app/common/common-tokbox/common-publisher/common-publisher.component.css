@@ -1,3 +1,7 @@
 ::ng-deep .OT_publisher{
     position:inherit!important;
 }
+.app-publisher{
+    display: block;
+    z-index: 5001;
+}
