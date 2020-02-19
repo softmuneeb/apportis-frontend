@@ -361,3 +361,12 @@ app-publisher div{
     float: right;
     right: 10px;
 }
+app-common-publisher{
+    display: block;
+    height: 100%;
+    z-index: 5001;
+}
+app-common-publisher div{
+    height: 100% !important;
+    width: 100% !important;
+}
