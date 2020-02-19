@@ -67,6 +67,11 @@ export class ClinicianComponent implements OnInit {
           this.zipcode = params['zipcode'];
           this.patientId = params['patientId'];
         }
+        if(params['county']!= 'undefined'){
+          this.county=params['county'];
+        }else{
+          this.county="";
+        }
         if (params['patientId'] != 'undefined') {
           if (this.patientId == 0) {
             this.patientTitle = "Anonymous Patient"
@@ -79,7 +84,7 @@ export class ClinicianComponent implements OnInit {
           }
         }
         if (params['zipcode'] != 'undefined') {
-          this.patientService.getUserContactInfo(this.zipcode).subscribe((info: any) => {
+          this.patientService.getUserContactInfo(this.zipcode,this.county).subscribe((info: any) => {
             this.locationdetails = info;
           })
         }

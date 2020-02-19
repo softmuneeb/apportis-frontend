@@ -69,18 +69,13 @@ export class HomeComponent implements OnInit {
           if (results[i].types[0] === "postal_code") {
             var zipcode = results[i].address_components[0].long_name;
           }
-          if (results[i].types[0] === "locality") {
-            var county = results[i].address_components[1].long_name;
+          if (results[i].types[0] === "administrative_area_level_2") {
+            var county = results[i].address_components[0].long_name;
           }
-
-          if (zipcode != "" && zipcode != undefined)
-            break;
         }
-
-            _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, _this.objAppt.patientId, zipcode]);
+            _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, _this.objAppt.patientId, zipcode,county]);
       }
     });
-    //this.router.navigate(['/app/video/show', this.objAppt.sessionId]);
   }
 
   toggleSidebar() {

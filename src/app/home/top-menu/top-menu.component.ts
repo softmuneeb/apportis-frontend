@@ -79,22 +79,19 @@ export class TopMenuComponent implements OnInit {
     //get county and zip
     var _this = this;
     var geocoder = new google.maps.Geocoder();
-    geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
+    geocoder.geocode({ 'location': { lat: _this.patientLat, lng:_this.patientLng } }, function (results, status) {
       if (results[1]) {
         for (var i = 0; i < results.length; i++) {
           if (results[i].types[0] === "postal_code") {
             var zipcode = results[i].address_components[0].long_name;
           }
-          // if (results[i].types[0] === "locality") {
-          //   var county = results[i].address_components[1].long_name;
-          // }
-
-          if (zipcode != "" && zipcode != undefined)
-            break;
+          if (results[i].types[0] === "administrative_area_level_2") {
+            var county = results[i].address_components[0].long_name;
+          }
         }
         _this.patientService.handleEmergency(_this.uniqueId).subscribe((info: any) => {
           if (info.status) {
-            _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.patientId, zipcode]);
+            _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.patientId, zipcode,county]);
           }
           else {
             _this.msgbox.alert('Request has already been attended by another clincian.');

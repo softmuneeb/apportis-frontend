@@ -42,9 +42,10 @@ export class PatientService {
         return this.http.get(this.baseUrl + '/patient/note/?userid=' + id);
     }
 
-    public getUserContactInfo(zipcode:string) {
+    public getUserContactInfo(zipcode:string,county:string) {
         let info: any = {
-            ZipCode:zipcode
+            ZipCode:zipcode,
+            County:county
         };
         return this.http.post(this.baseUrl + '/patient/ContactInfo',info);
       }
