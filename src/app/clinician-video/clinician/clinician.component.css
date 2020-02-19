@@ -1,6 +1,13 @@
-
+#home {
+  display: flex;
+  width: 100%;
+  padding-left: 0;
+  -moz-transition: all 0.5s;
+  -webkit-transition: all 0.5s;
+  transition: all 0.5s;
+}
   .align{
-    height: 35px;
+    /* height: 35px; */
     padding: 0 4px; 
     vertical-align: middle;
     color:#ffffff;
@@ -90,6 +97,7 @@ a:hover{
   right: 260px;
   width: 25%;
   top: 65px;
+  height: calc(100vh - 65px);
   margin-right: -260px;
   overflow-y: hidden;
   overflow-x: hidden;
@@ -102,7 +110,8 @@ a:hover{
 }
 #videoInfo {
   width: 75%;
-  min-height: 100vh;
+  margin-top: 65px;
+  min-height: 75vh;
   position: absolute;
   transition: all 0.5s;
   padding-left: 0px;
@@ -118,6 +127,15 @@ a:hover{
 
   /* padding-bottom: 0.5rem!important; */
 
+}
+
+:host >>>.OT_publisher .OT_edge-bar-item, .OT_subscriber .OT_edge-bar-item {
+  transition-property: none;
+  transition-duration: 0s;
+  transition-timing-function: cubic-bezier(0,0, 0, 0);;
+}
+:host >>>.OT_publisher .OT_edge-bar-item.OT_mode-auto{
+top:0px;
 }
 
 
