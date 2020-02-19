@@ -370,3 +370,10 @@ app-common-publisher div{
     height: 100% !important;
     width: 100% !important;
 }
+@media screen and (-webkit-min-device-pixel-ratio:0) { 
+ 
+    /* Safari only override */
+    ::i-block-chrome,.video-info-margin{
+        margin-top: 50px;
+    } 
+}

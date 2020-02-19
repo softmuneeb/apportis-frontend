@@ -110,7 +110,7 @@ a:hover{
 }
 #videoInfo {
   width: 75%;
-  margin-top: 65px;
+  /* margin-top: 65px; */
   height: calc(100vh - 65px);
   position: absolute;
   transition: all 0.5s;
@@ -140,9 +140,8 @@ top:0px;
 .video-info-height{
   height: calc(100vh - 96px);
 }
-
-_::-webkit-full-page-media, _:future, :root #videoInfo {
-
-  margin-top: 50px!important;
-
+.video-info-margin{
+  margin-top: 65px;
 }
+
+
