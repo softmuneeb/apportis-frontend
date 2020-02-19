@@ -1,3 +1,4 @@
+
   .align{
     height: 35px;
     padding: 0 4px; 
@@ -6,28 +7,11 @@
     font-size: 17px;
     padding-top: 5px!important;
 }
-  
-  .rowheight{
-      height: 525px;
-  }
-  .height{
-      padding-top: 10px;
-      /* height: 120px; */
-  }
 .nopadding{
     padding-right: 0px!important;
     padding-left: 0px!important;
 }
-  .padding{
-      padding-right: 1rem!important;
-      /* padding-left: 1rem!important; */
-      padding-top: 4rem!important;
-      padding-bottom: 0rem!important;     
-  }
-.colpadding{
-    padding-right: 1rem!important; 
-    padding-left: 1rem!important;
-}
+
 .textpadding{
     padding-right: 0.5rem!important;
       padding-left: 0.5rem!important;
@@ -47,12 +31,7 @@
   padding-top: 0.5rem;
   padding-right: 10rem!important;
   }
-.centeralign{
-  /* margin-left: 8rem; */
-  text-align: center;
-  padding-bottom: 2rem;
-  padding-top: 0.5rem;
-}
+
 .btnalign{
     margin-top: 2rem;
 }
@@ -103,7 +82,7 @@ a:hover{
   text-decoration: none!important;
 }
 .fontstyle{
-  font-size: 22px;
+  font-size: 20px;
 }
 #navInfo{
   z-index: 999;
@@ -132,7 +111,14 @@ a:hover{
 .timer-alignment{
   float: right;
 }
+.btnclass{
+  cursor: pointer;
+  color: var(--background-primary)!important; 
+  text-decoration: underline!important;
 
+  /* padding-bottom: 0.5rem!important; */
+
+}
 
 
 
