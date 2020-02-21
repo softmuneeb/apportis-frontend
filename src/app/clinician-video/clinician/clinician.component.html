@@ -50,8 +50,7 @@
         | <countup-timer [countUpTimerConfig]="timerConfig" style="padding-left: 0.2rem ;float: right;"></countup-timer>
       </div>
 
-      <div class="col-md-1" id="leftslide"
-        style="display: none;font-size:18px;cursor: pointer;">
+      <div class="col-md-1" id="leftslide" style="display: none;font-size:18px;cursor: pointer;">
         <i class="fas fa-angle-double-left title-color" style="float: right;padding-top: 8px;"></i>
       </div>
     </div>
@@ -62,7 +61,7 @@
     </div>
 
   </div>
-  <div class="col-md-3 nopadding" id="navInfo" >
+  <div class="col-md-3 nopadding" id="navInfo">
     <div class="row">
       <div class="col-md-12">
         <div class="back-color align">
@@ -100,7 +99,8 @@
               href="#collapseTwo">
               <a class="card-back-color">
                 Emergency Contact
-                <i class="fa fa-plus" style="float: right;" aria-hidden="true"></i>
+                <i class="fa fa-plus" style="float: right;" aria-hidden="true" data-toggle="collapse"
+                  href="#collapseTwo"></i>
               </a>
             </div>
             <div id="collapseTwo" class="collapse" data-parent="#accordion">
@@ -123,11 +123,11 @@
                     </div>
                   </div>
                 </div>
+                <div class="card-body" *ngIf="!locationdetails || locationdetails.emergencyInfo.length==0">
+                  No Records Found !
+                </div>
+              </div>
 
-              </div>
-              <div class="card-body" *ngIf="!locationdetails || locationdetails.emergencyInfo.length==0">
-                No Records Found !
-              </div>
             </div>
           </div>
           <div class="card" *ngIf="patientdetails && patientId>0">
@@ -167,11 +167,33 @@
             </div>
 
             <div id="collapseFour" class="collapse" data-parent="#accordion">
-              <div class="card-body" style="height: 100px;">
-                <div class="row">
-                  <div class="col">
-                    This is the notes for the patient.
+              <div class="card-body" style="height:200px;padding: 1rem!important;">
+                <div *ngFor="let notes of filternotes">
+                  <div class="row">
+                    <div class="col">
+                      <span class="row">
+                        <span class="col" style="font-size: 14px;padding-bottom: 0.25rem;">
+                          {{ notes.note }}
+                        </span>
+                      </span>
+                      <span class="row">
+                        <span class="col" style="font-size: 14px;font-weight: bold;">
+                          {{ notes.clinicianName }}
+                        </span>
+                        <span class="col" style="font-size: 14px;text-align: right;">
+                          {{ notes.appointmentDate | date:'short' }}
+                        </span>
+                      </span>
+                    </div>
                   </div>
+                  <mat-divider></mat-divider>
+                  
+                </div>
+
+                <div class="row" style="font-size: 14px;text-align: right;">
+                 <div class="col btnclass sub_div">
+                  <a>See More ..</a>
+                 </div> 
                 </div>
               </div>
 

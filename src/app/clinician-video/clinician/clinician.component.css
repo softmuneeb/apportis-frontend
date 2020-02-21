@@ -144,4 +144,13 @@ top:0px;
   margin-top: 65px;
 }
 
+.sub_div { 
+  position: absolute; 
+  bottom: 0px; 
+} 
+
+.notesalign{
+  padding-top: 1rem!important;
+padding-bottom: 1rem!important;
+}
 
