@@ -1,71 +1,129 @@
 <div class="container mt-3">
-  <div class="row">
-    <app-profile-img #profileImg class="col-md-3"></app-profile-img>
+  <div class="row  container" >
+    
 
     <form [formGroup]="userform" class="col-md-8">
-      <div class="row">
-        <div class="col-md-6 form-group required">
+      <div class="row namerow">
+        <div class="col-md-3 form-group required " >
           <label class="control-label" for="firstname">First name</label>
-            <input type="text" formControlName="firstname" class="form-control-theme"  id="firstname" required
+        </div>
+          <div class="col-md-9 form-group ">
+            <input type="text" formControlName="firstname" class="form-control-theme textwidth"  id="firstname" required
             [ngClass]="{ 'is-invalid': (f.firstname.touched||submitted)  && f.firstname.errors }"> 
         </div>
-        <div class="col-md-6 form-group required">
+      </div>
+
+      <div class="row ">
+        <div class="col-md-3 form-group required ">
           <label class="control-label" for="lastname">Last name</label>
-          <input type="text" formControlName="lastname" class="form-control-theme"  id="lastname" required
+        </div>
+        <div class="col-md-9 form-group ">
+          <input type="text" formControlName="lastname" class="form-control-theme textwidth"  id="lastname" required
           [ngClass]="{ 'is-invalid': (f.lastname.touched||submitted)  && f.lastname.errors }">
         </div>
       </div>
+
+
       <div class="row">
-        <div class="col-md-6 form-group required">
+
+        <div class="col-md-3 form-group required">
           <label class="control-label" for="email">Email</label>
-          <input type="email" formControlName="email" class="form-control-theme"  id="email" required
+
+        </div>
+        <div class="col-md-9 form-group " >
+          <input type="email" formControlName="email" class="form-control-theme textwidth"  id="email" required
           [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
         </div>
-        <div class="col-md-6 form-group">
+      </div>
+
+      <div class="row">
+
+        <div class="col-md-3 form-group">
+
           <label for="phone">Phone number</label>
-          <input type="number" formControlName="phone" class="form-control-theme"  id="phone">
         </div>
+          <div class="col-md-9 form-group">
+          <input type="number" formControlName="phone" class="form-control-theme textwidth"  id="phone">
+               </div>
       </div>
       <div class="row">
-        <div class="col-md-6 form-group">
+        <div class="col-md-3 form-group">
           <label class="control-label" for="telemedicinename">Telemedicine name</label>
-          <input type="text" formControlName="telemedicinename" class="form-control-theme"  id="telemedicinename">
         </div>
-        <div class="col-md-6 form-group">
+          <div class="col-md-9 form-group">
+          <input type="text" formControlName="telemedicinename" class="form-control-theme textwidth"  id="telemedicinename">
+        </div>
+      </div>
+        <div class="row">
+        <div class="col-md-3 form-group">
           <label  for="nickname">Nick name</label>
-          <input type="text" formControlName="nickname" class="form-control-theme"  id="nickname" >
+        </div>
+          <div class="col-md-9 form-group">
+          <input type="text" formControlName="nickname" class="form-control-theme textwidth"  id="nickname" >
         </div>
       </div>
+
+
       <div class="row">
-        <div class="col-md-6 form-group">
+
+        <div class="col-md-3 form-group">
           <label for="address1">Address 1</label>
-          <input type="text" formControlName="address1" class="form-control-theme"  id="address1">
         </div>
-        <div class="col-md-6 form-group">
-          <label for="address2">Address 2</label>
-          <input type="text" formControlName="address2" class="form-control-theme"  id="address2">
+          <div class="col-md-9 form-group">
+          <input type="text" formControlName="address1" class="form-control-theme textwidth"  id="address1">
         </div>
+
       </div>
+      
       <div class="row">
-        <div class="col-md-4 form-group">
-          <label for="city">City</label>
-          <input type="text" formControlName="city" class="form-control-theme"  id="city">
+        <div class="col-md-3 form-group">
+         <label for="address2">Address 2</label>
         </div>
-        <div class="col-md-4 form-group">
-          <label for="state">State</label>
-          <input type="text" formControlName="state" class="form-control-theme"  id="state">
-        </div>
-        <div class="col-md-4 form-group">
-          <label for="zip">Zipcode</label>
-          <input type="text" formControlName="zip" class="form-control-theme"  id="zip">
+
+         <div class="col-md-9 form-group">
+          <input type="text" formControlName="address2" class="form-control-theme textwidth"  id="address2">
         </div>
       </div>
+
+
+      <div class="row">
+
+        <div class="col-md-3 form-group">
+          <label for="city">City</label>
+        </div>
+          <div class="col-md-9 form-group">
+          <input type="text" formControlName="city" class="form-control-theme textwidth"  id="city">
+        </div>
+                </div>
+
+        <div class="row">
+        <div class="col-md-3 form-group">
+          <label for="state">State</label>
+        </div>
+          <div class="col-md-9 form-group">
+          <input type="text" formControlName="state" class="form-control-theme textwidth"  id="state">
+        </div>
+        </div>
+
+        <div class="row">
+        <div class="col-md-3 form-group">
+          <label for="zip">Zipcode</label>
+        </div>
+          <div class="col-md-9 form-group">
+          <input type="text" formControlName="zip" class="form-control-theme textwidth"  id="zip">
+        </div>
+      </div>
+
+
       <div class="row mt-3">
         <div class="col-md-12 offset-md-4">
           <button style="width:100px;" type="submit" class="btn btn-apportis-tertiary btn-sm mb-3" [disabled]="userform.invalid" (click)="onSave(); ">Save</button>
         </div>
       </div>
     </form>
+  <div class="col-md-4" >
+    <app-profile-img #profileImg ></app-profile-img>
+  </div> 
   </div>
 
 </div>

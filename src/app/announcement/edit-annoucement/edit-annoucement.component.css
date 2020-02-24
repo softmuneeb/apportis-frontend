@@ -27,5 +27,14 @@
     border-radius: .25rem;
     caret-color: black; 
 }
+.textbox-add-css{
+    width: 100%; 
+    border-radius: 5px; 
+    height: 38px; 
+    border: solid ; 
+    border-color: #ccc; 
+    border-width: 1px ;
+
+}
 
 
