@@ -1,3 +1,8 @@
 label {
     margin-bottom: 2px !important;
 }
+
+.popupHeading{
+    font-size: 18px;
+    color: var(--background-primary);
+}
