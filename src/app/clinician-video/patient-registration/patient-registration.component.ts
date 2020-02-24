@@ -37,9 +37,9 @@ export class PatientRegistrationComponent implements OnInit {
       phone: new FormControl(null),
       address1: new FormControl(null),
       address2: new FormControl(null),
-      zip: new FormControl(null),
       city: new FormControl(null),
       state: new FormControl(null),
+      zip: new FormControl(null),
     });
     
   }

@@ -14,8 +14,8 @@
       <td>{{schedule.name}}</td>
       <td>{{schedule.startDt}}</td>
       <td>
-        <a style="cursor:pointer;" (click)="deleteSchedule(schedule,$event)">
-          <i class="fas fa-times" style="color:#903737" aria-hidden="true"></i>
+        <a (click)="deleteSchedule(schedule,$event)">
+          <i class="fas fa-times closebtn" aria-hidden="true"></i>
         </a>
       </td>
     </tr>

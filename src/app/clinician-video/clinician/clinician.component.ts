@@ -186,8 +186,8 @@ export class ClinicianComponent implements OnInit {
   
   onRegister(): void {
     const dialogRef = this.dialog.open(PatientRegistrationComponent, {
-      width: '420px',
-      height: '755px',
+      width: '500px',
+      height: '502px',
     });
     dialogRef.componentInstance.saveclickEvent.subscribe(($event:any)=>{
       let event = $event;

@@ -7,6 +7,7 @@ export const themes = {
       '--foreground-color-secondary':'#0eafb5',
       '--btn-apportis-color': '#418d84',
       '--btn-apportis-secondary': '#56b0b6',
+      '--btn-close-color': '#903737',
     },
     Blue: {
       '--background-primary' : '#0747A6',
@@ -16,6 +17,7 @@ export const themes = {
       '--foreground-color-secondary':'#0747A6',
       '--btn-apportis-color': '#0052CC',
       '--btn-apportis-secondary': '#3572b0',
+      '--btn-close-color': '#903737',
     },
     Dark: {
       '--background-primary' : '#121212',
@@ -25,6 +27,7 @@ export const themes = {
       '--foreground-color-secondary':'#121212',
       '--btn-apportis-color': '#FF0266',
       '--btn-apportis-secondary': '#616161',
+      '--btn-close-color': '#903737',
     }
   };
   

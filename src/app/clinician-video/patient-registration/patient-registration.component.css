@@ -6,3 +6,9 @@ label {
     font-size: 18px;
     color: var(--background-primary);
 }
+
+.closebtn{
+    color: var(--btn-close-color);
+    cursor: pointer;
+    float:right;
+}
