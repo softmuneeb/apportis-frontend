@@ -49,7 +49,6 @@ export class ClinicianComponent implements OnInit {
 
   constructor(private userService: UserService,
     private modalService: NgbModal,
-    public dialog: MatDialog,
     private orgService: OrgService,
     private themeService: ThemeService,
     private patientService: PatientService,

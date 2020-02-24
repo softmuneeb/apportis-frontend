@@ -1,23 +1,19 @@
-<div mat-dialog-title class="container nopadding" >
-  <div class="row">
-    <div class="col" >
-      <h3 class="title-color">Notes</h3>
-    </div>
-    <div class="col" style="text-align: right;" (click)="close()">
-        <i aria-hidden="true" class="fas fa-times" style="color:#903737" ></i>
-    </div>
+<div  class="container nopadding" >
+  <div style="padding-bottom:1rem;">
+    <span class="popupHeading"><b>Notes</b></span>
+    <a (click)="close()"><i class="fas fa-times closebtn"></i></a>
   </div>
 
 <div mat-dialog-content>
-  <div *ngFor="let notes of patientNote" >
-    <div class="row nopadding">
+  <div *ngFor="let notes of patientNote" class="container nopadding">
+    <div class="row ">
       <div class="col">
-        <div class="row nopadding">
+        <div class="row ">
           <div class="col" style="font-size: 14px;line-height:1.25rem!important;">
             {{ notes.note }}
           </div>
         </div>
-        <div class="row">
+        <div class="row" style="padding-top: 0.25rem!important;">
           <div class="col" style="font-size: 14px;font-weight: bold;">
             {{ notes.clinicianName }}
           </div>
