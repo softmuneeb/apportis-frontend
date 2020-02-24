@@ -378,3 +378,9 @@ app-common-publisher div{
         margin-top: 50px!important;
     }
 }}
+
+
+.mat-dialog-container {
+    padding-bottom: 0px !important;
+    padding-top: 5px !important;
+  }

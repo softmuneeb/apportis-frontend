@@ -8,6 +8,8 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { countUpTimerConfigModel, CountupTimerService, timerTexts } from 'ngx-timer';
+import { MatDialog } from '@angular/material';
+import { PatientRegistrationComponent } from '../patient-registration/patient-registration.component';
 declare var $: any;
 
 @Component({
@@ -47,7 +49,8 @@ export class ClinicianComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private apportisService: ApportisHubService,
-    private countupTimerService: CountupTimerService) { }
+    private countupTimerService: CountupTimerService,
+    public dialog: MatDialog) { }
 
 
   ngOnInit() {
@@ -180,4 +183,27 @@ export class ClinicianComponent implements OnInit {
     });
   }
 
+  
+  onRegister(): void {
+    const dialogRef = this.dialog.open(PatientRegistrationComponent, {
+      width: '420px',
+      height: '755px',
+    });
+    dialogRef.componentInstance.saveclickEvent.subscribe(($event:any)=>{
+      let event = $event;
+      this.patientId = event.apportisUserId;
+      this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
+        this.patientTitle = patientinfo.displayName;
+        this.patientdetails = patientinfo;
+      });
+     
+    })
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed');
+      console.log(result,'result')
+      
+    });
+  }
+
+  
 }

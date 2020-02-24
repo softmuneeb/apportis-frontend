@@ -45,7 +45,8 @@
 
       <div class="col-md-3 nopadding" style="padding-top: 0.25rem;text-align: right;">
 
-        <a class="btnclass" *ngIf="patientId==0" routerLink="editannouncement">Register</a>
+        <!-- <a class="btnclass" *ngIf="patientId==0" routerLink="editannouncement">Register</a> -->
+        <a class="btnclass" *ngIf="patientId==0" (click)="onRegister()">Register</a>
         <a class="btnclass" *ngIf="patientdetails && patientId>0">Book an Appointment</a>
         | <countup-timer [countUpTimerConfig]="timerConfig" style="padding-left: 0.2rem ;float: right;"></countup-timer>
       </div>

@@ -10,9 +10,10 @@ import { PatientService } from '../patient/patient.service';
 import { ApportisCommonModule } from '../common/apportis.common.module';
 import { AvatarModule } from 'ngx-avatar';
 import { NgxTimerModule } from 'ngx-timer';
+import { PatientRegistrationComponent } from './patient-registration/patient-registration.component';
 
 @NgModule({
-  declarations: [ClinicianComponent],
+  declarations: [ClinicianComponent, PatientRegistrationComponent],
   imports: [
     CommonModule,
     MatExpansionModule,
@@ -31,6 +32,9 @@ import { NgxTimerModule } from 'ngx-timer';
   ],
   providers: [
     PatientService
+  ],
+  entryComponents: [
+    PatientRegistrationComponent
   ]
 })
 export class ClinicianVideoModule { }
