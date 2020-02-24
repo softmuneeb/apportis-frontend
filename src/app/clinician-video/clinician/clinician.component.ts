@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { UserService } from 'src/app/user/user.service';
@@ -8,8 +8,12 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { countUpTimerConfigModel, CountupTimerService, timerTexts } from 'ngx-timer';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { MatDialog } from '@angular/material';
+import { ClinicianPopupComponent } from '../clinician-popup/clinician-popup.component';
 import { PatientRegistrationComponent } from '../patient-registration/patient-registration.component';
+
+
 declare var $: any;
 
 @Component({
@@ -17,9 +21,10 @@ declare var $: any;
   templateUrl: './clinician.component.html',
   styleUrls: ['./clinician.component.css']
 })
+
 export class ClinicianComponent implements OnInit {
 
-
+  closeResult: string;
   userInfo: UserInfo = new UserInfo();
   username: string;
   role: string;
@@ -36,13 +41,15 @@ export class ClinicianComponent implements OnInit {
   locationdetails: any;
   patientdetails: any;
   timerConfig: countUpTimerConfigModel;
-  isleftslide:boolean;
-  isrightslide:boolean;
-  filternotes:any=[];
+  isleftslide: boolean;
+  isrightslide: boolean;
+  filternotes: any = [];
   patientNote: any = [];
 
 
   constructor(private userService: UserService,
+    private modalService: NgbModal,
+    public dialog: MatDialog,
     private orgService: OrgService,
     private themeService: ThemeService,
     private patientService: PatientService,
@@ -72,10 +79,10 @@ export class ClinicianComponent implements OnInit {
           this.zipcode = params['zipcode'];
           this.patientId = params['patientId'];
         }
-        if(params['county']!= 'undefined'){
-          this.county=params['county'];
-        }else{
-          this.county="";
+        if (params['county'] != 'undefined') {
+          this.county = params['county'];
+        } else {
+          this.county = "";
         }
         if (params['patientId'] != 'undefined') {
           if (this.patientId == 0) {
@@ -89,15 +96,14 @@ export class ClinicianComponent implements OnInit {
           }
         }
         if (params['zipcode'] != 'undefined') {
-          this.patientService.getUserContactInfo(this.zipcode,this.county).subscribe((info: any) => {
+          this.patientService.getUserContactInfo(this.zipcode, this.county).subscribe((info: any) => {
             this.locationdetails = info;
           })
         }
         this.patientService.getPatientNote(this.patientId).subscribe(
           (note: any) => {
             this.patientNote = note;
-            this.filternotes=this.patientNote.slice(0,2);
-            console.log(this.patientNote);
+            this.filternotes = this.patientNote.slice(0, 2);
           }
         );
       }
@@ -150,7 +156,7 @@ export class ClinicianComponent implements OnInit {
   expandCollapse() {
     $(document).ready(function () {
       // $('#leftslide').hide();
-  
+
 
       // Toggle plus minus icon on show hide of collapse element
       $(".collapse").on('show.bs.collapse', function () {
@@ -158,10 +164,10 @@ export class ClinicianComponent implements OnInit {
       }).on('hide.bs.collapse', function () {
         $(this).prev(".card-header").find(".fa").removeClass("fa-minus").addClass("fa-plus");
       });
-    // Add minus icon for collapse element which is open by default
-    $(".collapse.show").each(function () {
-      $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
-    });
+      // Add minus icon for collapse element which is open by default
+      $(".collapse.show").each(function () {
+        $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
+      });
 
       $('#leftslide').click(function () {
         $("#videoInfo").css("width", "75%");
@@ -177,9 +183,20 @@ export class ClinicianComponent implements OnInit {
         // $("#navInfo").css("right", "0");
         $("#videoInfo").css("width", "100%");
         $(".timer-alignment").css("float", "left");
-        
+
         $('#leftslide').show();
       });
+
+
+    });
+  }
+
+  openModelNotes() {
+    debugger;
+    const dialogRef = this.dialog.open(ClinicianPopupComponent, {
+   
+      width: '50%',
+      data: this.patientNote
     });
   }
 

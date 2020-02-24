@@ -168,14 +168,20 @@
             </div>
 
             <div id="collapseFour" class="collapse" data-parent="#accordion">
-              <div class="card-body" style="height:200px;padding: 1rem!important;">
+              <div class="card-body" style="height:180px;padding: 1rem!important;">
                 <div *ngFor="let notes of filternotes">
                   <div class="row">
                     <div class="col">
                       <span class="row">
-                        <span class="col" style="font-size: 14px;padding-bottom: 0.25rem;">
-                          {{ notes.note }}
+                        <ng-template #toolTipContent>
+                          <span >
+                            {{notes.note}}
+                          </span>
+                        </ng-template>
+                        <span class="col" style="font-size: 14px;padding-bottom: 0.25rem;" [ngbTooltip]="toolTipContent"  >
+                          {{ notes.note | slice:0:50 }}{{ notes.note.length > 50 ? '...' : '' }}
                         </span>
+                       
                       </span>
                       <span class="row">
                         <span class="col" style="font-size: 14px;font-weight: bold;">
@@ -185,17 +191,18 @@
                           {{ notes.appointmentDate | date:'short' }}
                         </span>
                       </span>
+
                     </div>
                   </div>
                   <mat-divider></mat-divider>
-                  
                 </div>
 
-                <div class="row" style="font-size: 14px;text-align: right;">
-                 <div class="col btnclass sub_div">
-                  <a>See More ..</a>
-                 </div> 
+                <div class="row" style="font-size: 14px;text-align: right;" *ngIf="patientNote.length>2">
+                  <div class="col btnclass sub_div">
+                    <a (click)="openModelNotes()">See More ..</a>
+                  </div>
                 </div>
+               
               </div>
 
             </div>

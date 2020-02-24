@@ -154,3 +154,8 @@ top:0px;
 padding-bottom: 1rem!important;
 }
 
+:host >>> .tooltip-inner {
+  min-width: 20rem;
+
+}
+

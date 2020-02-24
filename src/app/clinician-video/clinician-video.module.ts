@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {MatExpansionModule} from '@angular/material/expansion'; 
-import {MatSidenavModule, MatFormFieldModule, MatDividerModule} from '@angular/material'
+import {MatSidenavModule, MatFormFieldModule, MatDividerModule, MatDialog, MatDialogModule, MatIconModule} from '@angular/material'
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {MatRadioModule} from '@angular/material/radio'; 
 import { routing } from './clinician-video.routing';
@@ -10,10 +10,17 @@ import { PatientService } from '../patient/patient.service';
 import { ApportisCommonModule } from '../common/apportis.common.module';
 import { AvatarModule } from 'ngx-avatar';
 import { NgxTimerModule } from 'ngx-timer';
+import {TooltipModule} from "ngx-tooltip";
+import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
+import { ClinicianPopupComponent } from './clinician-popup/clinician-popup.component';
 import { PatientRegistrationComponent } from './patient-registration/patient-registration.component';
 
+
+
+
+
 @NgModule({
-  declarations: [ClinicianComponent, PatientRegistrationComponent],
+  declarations: [ClinicianComponent, ClinicianPopupComponent,PatientRegistrationComponent],
   imports: [
     CommonModule,
     MatExpansionModule,
@@ -26,7 +33,12 @@ import { PatientRegistrationComponent } from './patient-registration/patient-reg
     MatFormFieldModule,
     AvatarModule,
     MatDividerModule,
-    NgxTimerModule
+    NgxTimerModule,
+    TooltipModule,
+    NgbModule,
+    MatDialogModule,
+    MatIconModule
+    
   ],
   exports: [ 
   ],
@@ -34,7 +46,7 @@ import { PatientRegistrationComponent } from './patient-registration/patient-reg
     PatientService
   ],
   entryComponents: [
-    PatientRegistrationComponent
-  ]
+    PatientRegistrationComponent,
+    ClinicianPopupComponent]
 })
 export class ClinicianVideoModule { }

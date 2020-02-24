@@ -29,6 +29,7 @@ import { AvatarModule } from 'ngx-avatar';
 import { NgxTimerModule } from 'ngx-timer';
 
 
+
 const customNotifierOptions: NotifierOptions = {
   position: {
         horizontal: {
