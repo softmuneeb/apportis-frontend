@@ -6,12 +6,37 @@
     border: solid #ced4da 1px; 
     border-radius: .25rem; 
     //padding: .375rem .75rem;
-    padding-left: 5px;
-    padding-right: 5px;
-    padding-top: 0px;
-    border-width: 1px;
-    width:430px;
-    font-size: 13px;
+    padding-left: 10px;
+    padding-right: 6px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    width:94%;
+    font-size: 11px;
     height:  calc(2.25rem + 2px);
     align-items: center;
 }
+.textbox-height-class{
+    // height: 34px !important;
+    height: calc(2.25rem + 2px) !important;
+
+    border-radius: .25rem;
+    border: 1px solid #ced4da;
+    padding: .375rem .75rem;
+  
+
+}
+.multi-select-dropdown
+ {
+    padding-left: 10px;
+    background-color: green($color: red);
+
+}
+.page-header
+{
+    padding-bottom: 12px !important;
+}
+// .matselect-placeholder::mat-select-placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
+//     color: red;
+//     opacity: 1; 
+//    }
+

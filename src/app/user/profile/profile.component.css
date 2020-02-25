@@ -2,6 +2,12 @@
 .maindiv{
     padding-left: 15px;
 }
-.textwidth{
-    width: 300px;
+
+input[type=text],input[type=number],input[type=email]{
+    height: calc(2.25rem + 2px) !important;
+    border-radius: .25rem;
+    border: 1px solid #ced4da;
+    padding: .375rem .75rem;
+    width: 100%;
+    font-size: medium;
 }

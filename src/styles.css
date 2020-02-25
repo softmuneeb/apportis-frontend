@@ -28,11 +28,19 @@ body {
     min-height: 100%;
     /* font-family: "open sans-serif"; */
 }
+*{
+    font-family: "Helvetica Neue", "Helvetica", "Arial", sans-serif, "-apple-system", "BlinkMacSystemFont";
+}
 
 .footer {
     display: inline-block; 
     margin-top: 60px;
 }
+/* .mat-form-field-infix{
+  
+    border: 1px solid #ced4da;
+    padding: .375rem .75rem;
+} */
 
 .btn-apportis-primary {
     background-color: #0eafb5;
@@ -141,9 +149,22 @@ a, a:hover {
 .page-header{
     background-color: var(--background-primary);
     color: #ffffff;
-    font-size: 15px;
-    padding: 6px;
+    font-size: 14px;
+    padding-top: 0.5rem;
+    padding-right: 1rem;
+    padding-bottom: 3px;
+    padding-left: 1rem;
     font-weight: bold;
+}
+.e-multi-select-wrapper .e-delim-values{
+    padding-left: 12px !important;
+    font-size: 14px;
+
+}
+.label-page{
+    padding-top: 6%;
+    font-size: 15px;
+
 }
 .page-header-no-link{
     padding: 10px;
