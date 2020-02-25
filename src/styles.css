@@ -398,4 +398,9 @@ app-common-publisher div{
     .video-info-margin { 
         margin-top: 50px!important;
     }
+
+    :host >>> .tooltip-inner {
+        min-width: 24em;
+        position: fixed;
+      }
 }}
