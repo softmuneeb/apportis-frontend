@@ -155,13 +155,13 @@ padding-bottom: 1rem!important;
 }
 
 :host >>> .tooltip-inner {
-  min-width: 20rem;
-
+  min-width: 24em;
 }
-.alignicon{
-  
+
+.alignicon{ 
   padding-top: 0.5rem!important;
 }
+
 textarea:focus { 
   outline: none !important;
   border-color: var(--background-primary)!important;   
