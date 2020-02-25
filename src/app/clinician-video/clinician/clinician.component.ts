@@ -91,6 +91,7 @@ export class ClinicianComponent implements OnInit {
             this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
               this.patientTitle = patientinfo.displayName;
               this.patientdetails = patientinfo;
+              this.expandCollapse();
             });
           }
         }
