@@ -1,0 +1,103 @@
+<div class="row " style="margin-bottom: 20px;">
+  <div class="col-md-10 popupHeading">
+    <span>Book Appointment</span>
+  </div>
+  <div class="col-md-2">
+    <a style="cursor: pointer;" (click)="onClose()"><i class="fas fa-times closebtn"></i></a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-5">
+    <div *ngIf="patientDetails">
+      <label for="name"><b>{{patientDetails.displayName}}</b></label><br />
+      <label for="address">{{patientDetails.address1}},</label><br />
+      <label for="">{{patientDetails.city}},{{patientDetails.state}} {{patientDetails.zipCode}}</label><br />
+      <label for="email">{{patientDetails.email}}</label><br />
+      <label for="phone">{{patientDetails.phone}}</label>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div style="text-align: right;">
+      <div class="row">
+        <div class="col-md-5" style="text-align: right;">
+          <label for="clinic">Clinic</label>
+        </div>
+        <div>
+          <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
+            [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select clinic'"
+            (select)="getClinicAppointmentType($event)"></ejs-dropdownlist>
+        </div>
+      </div>
+
+      <br>
+
+      <div class="row">
+        <div class="col-md-5" style="text-align: right;">
+          <label for="type">Type</label>
+        </div>
+        <div>
+          <ejs-dropdownlist [dataSource]='appointmentTypeList' [(ngModel)]="typeId"
+            [fields]="{ text: 'typeName', value: 'typeId' }" [placeholder]="'Select type'" (change)="typeChanged()">
+          </ejs-dropdownlist>
+        </div>
+      </div>
+
+      <br>
+
+      <div class="row">
+        <div class="col-md-5" style="text-align: right;">
+          <label for="duration">Duration(min)</label>
+        </div>
+        <div>
+          <ejs-dropdownlist [dataSource]='slots' [(ngModel)]="slotSizeId"
+            [fields]="{ text: 'slotSize', value: 'appointmentTypeSlotId' }" [placeholder]="'Duration'"
+            (change)="slotChanged()"></ejs-dropdownlist>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<hr>
+
+<div class="row" style="margin-top:20px;">
+  <div class="col-md-6" style="padding-right: 50px;">
+    <app-apportis-calendar [dateSelected]="dateSaved" (onSelectDate)="dateSelected($event)">
+    </app-apportis-calendar>
+  </div>
+  <div class="col-md-6" style="margin-top: 12px;">
+    <div style="padding-left: 40px;">
+      <div *ngIf="schedules.length>0" class="schedule_main">
+        <div class="schedule" *ngFor="let schedule of schedules">
+          <div style="padding-top: 10px;">
+            <a class="anchor" (click)="onTimingSelect(schedule)" *ngIf="!schedule.isBooked">
+              {{schedule.startTime + ' - ' + schedule.endTime}}
+              <img src="assets/images/tick.svg" alt="icon" class="img_tick">
+            </a>
+          </div>
+
+
+        </div>
+      </div>
+      <div *ngIf="schedules.length==0" class="schedule" style="max-height: 280px;">
+        <span>No available timings</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr>
+<div *ngIf="patientDetails ">
+<div class="row confirm" *ngIf="viewConfirm || appointmentId">
+  <div class="col-md-10">
+    <label for="">Appointment for {{patientDetails.displayName}} on {{selectedDate | date:'d MMM, y'}}
+      {{time}}</label>
+  </div>
+  <div class="col-md-1">
+    <button class="btn btn-apportis-primary-theme" style="float: right;" (click)="onConfirm()">Confirm</button>
+  </div>
+</div>
+</div>

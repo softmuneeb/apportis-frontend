@@ -14,6 +14,7 @@ import { MultiSelectValidator} from './multi-select-validator';
 import { CommonTokboxViewerComponent } from './common-tokbox/common-tokbox-viewer/common-tokbox-viewer.component';
 import { CommonPublisherComponent } from './common-tokbox/common-publisher/common-publisher.component';
 import { CommonSubscriberComponent } from './common-tokbox/common-subscriber/common-subscriber.component';
+import { ApportisCalendarComponent } from './calendar/apportis.calendar.component';
 
 @NgModule({
     declarations: [
@@ -25,7 +26,8 @@ import { CommonSubscriberComponent } from './common-tokbox/common-subscriber/com
         MultiSelectValidator,
         CommonTokboxViewerComponent,
         CommonPublisherComponent,
-        CommonSubscriberComponent
+        CommonSubscriberComponent,
+        ApportisCalendarComponent
     ],
     imports: [
         CommonModule,
@@ -47,7 +49,8 @@ import { CommonSubscriberComponent } from './common-tokbox/common-subscriber/com
         DropDownListModule,
         CommonTokboxViewerComponent,
         CommonPublisherComponent,
-        CommonSubscriberComponent
+        CommonSubscriberComponent,
+        ApportisCalendarComponent
     ],
     providers: [],
 })

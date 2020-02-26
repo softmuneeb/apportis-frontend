@@ -1,0 +1,31 @@
+.popupHeading{
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--background-primary);
+}
+
+
+.schedule_main{
+    max-height: 280px;
+    overflow-y:auto;
+}
+
+.anchor{
+    cursor: pointer;
+    padding-bottom: 3px;
+}
+
+.img_tick{
+    float: right;
+    padding-right: 10px;
+}
+
+.confirm{
+    margin-top: 20px;
+}
+
+.closebtn{
+    color: var(--btn-close-color);
+    cursor: pointer;
+    float:right;
+}

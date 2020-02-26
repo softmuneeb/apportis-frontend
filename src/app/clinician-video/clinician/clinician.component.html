@@ -35,7 +35,7 @@
 <div id="home">
   <div class="border border-color container-fluid video-info-margin" id="videoInfo">
     <div class="row" style="height: 30px">
-      <div class="col-md-8">
+      <div class="col-md-4">
         <span class="title-color fontstyle" style="padding-left:1rem!important;">
           {{patientTitle}}
 
@@ -43,18 +43,26 @@
       </div>
 
 
-      <div class="col-md-3 nopadding" style="padding-top: 0.25rem;text-align: right;">
+      <div class="col-md-7 nopadding" style="padding-top: 0.25rem;text-align: right;">
 
         <!-- <a class="btnclass" *ngIf="patientId==0" routerLink="editannouncement">Register</a> -->
-        <a class="btnclass" *ngIf="patientId==0" (click)="onRegister()">Register</a>
-        <a class="btnclass" *ngIf="patientdetails && patientId>0">Book an Appointment</a>
-        | <countup-timer [countUpTimerConfig]="timerConfig" style="padding-left: 0.2rem ;float: right;"></countup-timer>
-      </div>
+        <!-- <a class="btnclass" *ngIf="patientdetails && patientId>0">Book an Appointment</a> -->
 
+        <a class="btnclass" *ngIf="patientId==0" (click)="onRegister()">Register</a>
+        <a class="btnclass" *ngIf="appointmentDt == null && patientId>0" (click)="onBookAppointment()">Book an Appointment</a>
+        <span class="nextlbl" *ngIf="appointmentDt">Next Appointment {{patientdetails.appointmentDt | date:'d MMM yyyy'}} {{patientdetails.startTime}} to {{patientdetails.endTime}}</span>&nbsp;
+        <a class="grid-link mr-2" *ngIf="appointmentDt">
+          <span class="grid-icon"><i class="fas fa-edit" aria-hidden="true" (click)="onBookAppointment()"></i></span>
+      </a>
+        | <countup-timer [countUpTimerConfig]="timerConfig" style="padding-left: 0.2rem ;float: right;"></countup-timer>
+      
+      </div>
+      
       <div class="col-md-1" id="leftslide" style="display: none;font-size:18px;cursor: pointer;">
         <i class="fas fa-angle-double-left title-color" style="float: right;padding-top: 8px;"></i>
       </div>
     </div>
+
     <div class="row video-info-height">
       <div class="col-md-12">
         <app-common-tokbox [sessionId]="sessionId"> </app-common-tokbox>

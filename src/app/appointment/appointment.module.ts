@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { AppointmentListComponent } from './appointment-list/appointment-list.component';
 import { MatTableModule } from '@angular/material/table';
 import { AppointmentComponent } from './appointment/appointment.component';
-import { ApportisCalendarComponent } from "./calendar/apportis.calendar.component";
+import { ApportisCalendarComponent } from "../common/calendar/apportis.calendar.component";
 import { MatSelectModule } from "@angular/material";
 import { AppointmentService } from "./appointment.service";
 
@@ -20,7 +20,7 @@ import { AppointmentConfirmationPopupComponent } from './appointment-confirmatio
     declarations: [
         AppointmentListComponent,
         AppointmentComponent,
-        ApportisCalendarComponent,
+      //  ApportisCalendarComponent,
 
         PatientAppointmentListComponent,
         AppointmentCompletionComponent,

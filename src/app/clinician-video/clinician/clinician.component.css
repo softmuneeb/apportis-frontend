@@ -158,6 +158,10 @@ padding-bottom: 1rem!important;
   min-width: 24em;
 }
 
+.nextlbl{
+  color: var(--background-primary)
+}
+
 .alignicon{ 
   padding-top: 0.5rem!important;
 }

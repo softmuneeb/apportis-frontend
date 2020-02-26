@@ -12,7 +12,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { MatDialog } from '@angular/material';
 import { ClinicianPopupComponent } from '../clinician-popup/clinician-popup.component';
 import { PatientRegistrationComponent } from '../patient-registration/patient-registration.component';
-
+import { BookAppointmentComponent } from '../book-appointment/book-appointment.component';
 
 declare var $: any;
 
@@ -45,6 +45,7 @@ export class ClinicianComponent implements OnInit {
   isrightslide: boolean;
   filternotes: any = [];
   patientNote: any = [];
+  appointmentDt: any = null;
 
 
   constructor(private userService: UserService,
@@ -91,6 +92,7 @@ export class ClinicianComponent implements OnInit {
             this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
               this.patientTitle = patientinfo.displayName;
               this.patientdetails = patientinfo;
+              this.appointmentDt = patientinfo.appointmentDt;
               this.expandCollapse();
             });
           }
@@ -212,6 +214,7 @@ export class ClinicianComponent implements OnInit {
       this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
         this.patientTitle = patientinfo.displayName;
         this.patientdetails = patientinfo;
+        this.appointmentDt = patientinfo.appointmentDt;
       });
      
     })
@@ -219,6 +222,27 @@ export class ClinicianComponent implements OnInit {
       console.log('The dialog was closed');
       console.log(result,'result')
       
+    });
+  }
+
+  onBookAppointment(){
+    const dialogRef = this.dialog.open(BookAppointmentComponent, {
+      width: '730px',
+      height: '690px',
+      disableClose: true,
+      data: {
+        patient_id: this.patientId,
+        appointment_id: this.patientdetails.appointmentId
+      }
+    });
+  
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed');
+      this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
+        this.patientTitle = patientinfo.displayName;
+        this.patientdetails = patientinfo;
+        this.appointmentDt = patientinfo.appointmentDt;
+      });
     });
   }
 

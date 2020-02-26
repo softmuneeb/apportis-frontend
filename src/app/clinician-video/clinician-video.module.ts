@@ -14,13 +14,16 @@ import {TooltipModule} from "ngx-tooltip";
 import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
 import { ClinicianPopupComponent } from './clinician-popup/clinician-popup.component';
 import { PatientRegistrationComponent } from './patient-registration/patient-registration.component';
+import { BookAppointmentComponent } from './book-appointment/book-appointment.component';
+import { AppointmentService } from '../appointment/appointment.service';
 
 
 
 
 
 @NgModule({
-  declarations: [ClinicianComponent, ClinicianPopupComponent,PatientRegistrationComponent],
+  declarations: [ClinicianComponent, PatientRegistrationComponent, BookAppointmentComponent,ClinicianPopupComponent
+  ],
   imports: [
     CommonModule,
     MatExpansionModule,
@@ -43,10 +46,12 @@ import { PatientRegistrationComponent } from './patient-registration/patient-reg
   exports: [ 
   ],
   providers: [
-    PatientService
+    PatientService,
+    AppointmentService
   ],
   entryComponents: [
     PatientRegistrationComponent,
-    ClinicianPopupComponent]
+    BookAppointmentComponent,
+    ClinicianPopupComponent
 })
 export class ClinicianVideoModule { }
