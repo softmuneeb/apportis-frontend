@@ -171,6 +171,10 @@ textarea:focus {
 { @supports (-webkit-appearance:none) {
 
     :host >>> .tooltip-inner {
-        min-width: fit-content;
+        min-width: 24em;
       }
+
+    :host >>> .tooltip {
+        right: 10px!important;
+      } 
 }}
