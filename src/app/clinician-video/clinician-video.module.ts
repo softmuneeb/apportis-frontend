@@ -53,5 +53,6 @@ import { AppointmentService } from '../appointment/appointment.service';
     PatientRegistrationComponent,
     BookAppointmentComponent,
     ClinicianPopupComponent
+  ],
 })
 export class ClinicianVideoModule { }
