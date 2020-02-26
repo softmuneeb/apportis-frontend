@@ -36,6 +36,14 @@ body {
     display: inline-block; 
     margin-top: 60px;
 }
+
+.btn-cancel{
+    width:7rem;     
+    margin-right: 50px;
+  
+  }
+
+
 /* .mat-form-field-infix{
   
     border: 1px solid #ced4da;

@@ -3,7 +3,7 @@
         <span>Appointment Type</span>
     </div>
 </div>
-<div class="container mt-3">
+<div class="container-fluid mt-3">
     <div class="row">
         <div class="col-md-2 form-group required">
             <label class="control-label label-page" for="apptTypeName">Appointment Type</label>
@@ -24,7 +24,7 @@
     </div>
 </div>
 
-<div class="container">
+<div class="container-fluid">
     <mat-table style="width:100%" #table [dataSource]="dataSource" class="mat-elevation-z8">
         <ng-container matColumnDef="slotSize">
             <mat-header-cell *matHeaderCellDef style="font-size: 14px;"><b> Slot Size</b> </mat-header-cell>
@@ -68,17 +68,14 @@
 
 </div>
 
-<div class="container ">
+<div class="container-fluid ">
     <div class="message " *ngIf="appSlotSizes.length == 0">Click plus(+) button to create a slot.</div>
 
-    <div class="row" style="padding-top: 20px;"  >
-        <div class="col-md-8">
-
-        </div>
-        <div class="col-md-2  " style="padding-bottom: 10px;text-align: right; "  >
-            <button style="width: 100px; " (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary">Cancel</button>
-        </div>
-        <div class="col-md-2" style="text-align: right;"  >
+    <div class="row" style="padding-top: 20px; text-align: right;"  >
+     
+        <div class="col-md-12  " style="padding-bottom: 10px;float: left; "  >
+            <button style="width: 100px; " (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary btn-cancel">Cancel</button>
+    
             <button (click)="saveOrgAppointment()" [disabled]="!apptTypeName" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">Save</button>
         </div>
     </div>

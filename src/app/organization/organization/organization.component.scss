@@ -10,7 +10,7 @@
     padding-right: 6px;
     padding-top: 8px;
     padding-bottom: 8px;
-    width:94%;
+      width:94.5%;
     font-size: 11px;
     height:  calc(2.25rem + 2px);
     align-items: center;
@@ -35,6 +35,10 @@
 {
     padding-bottom: 12px !important;
 }
+.container-fluid{
+    padding-left: 3% !important;
+  
+  }
 // .matselect-placeholder::mat-select-placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
 //     color: red;
 //     opacity: 1; 
