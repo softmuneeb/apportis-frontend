@@ -175,6 +175,6 @@ textarea:focus {
   }
 
   :host >>> .tooltip {
-    left: -10px!important;
+    right: -10px!important;
   }
 }}
