@@ -170,11 +170,11 @@ textarea:focus {
 @media not all and (min-resolution:.001dpcm)
 { @supports (-webkit-appearance:none) {
 
-    :host >>> .tooltip-inner {
-        min-width: 24em;
-      }
+  :host >>> .tooltip-inner {
+    min-width: 24em;
+  }
 
-    :host >>> .tooltip {
-        right: 10px!important;
-      } 
+  :host >>> .tooltip {
+    left: -10px!important;
+  }
 }}
