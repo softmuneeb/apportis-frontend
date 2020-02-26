@@ -166,3 +166,11 @@ textarea:focus {
   outline: none !important;
   border-color: var(--background-primary)!important;   
 }
+
+@media not all and (min-resolution:.001dpcm)
+{ @supports (-webkit-appearance:none) {
+
+    :host >>> .tooltip-inner {
+        min-width: fit-content;
+      }
+}}
