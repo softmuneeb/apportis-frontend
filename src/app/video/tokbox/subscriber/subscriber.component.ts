@@ -21,46 +21,6 @@ export class SubscriberComponent implements OnInit {
         alert(err.message);
       }
     });
-    var indicatorBlinker = new IndicatorBlinker(subscriber);
-
-    var IndicatorBlinker = function (subscriber) {
-      var timer;
-      var indicatorOn = false;
-      subscriber.on({
-        videoDisabled: function (event) {
-          start();
-        },
-        videoDisableWarning: function (event) {
-          start();
-        },
-        videoDisableWarningLifted: function (event) {
-          stop();
-        },
-        videoEnabled: function (event) {
-          stop();
-        }
-      });
-      var start = function () {
-        subscriber.setStyle('videoDisabledDisplayMode', 'on');
-        if (timer) {
-          clearInterval(timer);
-        }
-        timer = setInterval(function () {
-          if (indicatorOn) {
-            subscriber.setStyle('videoDisabledDisplayMode', 'off');
-          } else {
-            subscriber.setStyle('videoDisabledDisplayMode', 'on');
-          }
-          indicatorOn = !indicatorOn;
-        }, 1000);
-        indicatorOn = true;
-      };
-      var stop = function () {
-        if (timer) {
-          clearInterval(timer);
-        }
-      };
-    };
   }
 
   public closeVideo() {
