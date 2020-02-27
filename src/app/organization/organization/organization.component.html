@@ -75,8 +75,8 @@
 
 
     <div class="row" *ngIf="role == 'Organization Admin' && showDetails">
-        <div class="col-md-3" align='center'>
-            <button [disabled]="!clinicOrgName" (click)="onOrgSave()" style="width:100px;float:left;"
+        <div class="col-md-9" align='right'>
+            <button [disabled]="!clinicOrgName" (click)="onOrgSave()" style="width:100px;"
                 class="btn btn-sm btn-apportis-tertiary">Save</button>
         </div>
     </div>

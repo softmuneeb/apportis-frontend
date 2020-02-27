@@ -14,7 +14,8 @@ import { NotifierService } from "angular-notifier";
 
 @Component({
     selector: 'app-patient',
-    templateUrl: './patient.component.html'
+    templateUrl: './patient.component.html',
+    styleUrls: ['./patient.component.css']
 })
 export class PatientComponent implements OnInit {
     public isOrgAdmin: boolean = true;
