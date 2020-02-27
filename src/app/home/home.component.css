@@ -14,7 +14,7 @@
   #side-nav {
     z-index: 999;
     position: fixed;
-    left: 260px;
+    /* left: 260px; */
     width: 0;
     top: 65px;
     height: calc(100vh - 65px);
@@ -38,7 +38,7 @@
   
   #main-content {
     width: 100%;
-    position: absolute;
+    position: relative;
     transition: all 0.5s;
     margin-top: 65px;
     min-height: 75vh;
@@ -48,8 +48,8 @@
   }
   
   #home-wrapper.active #main-content {
-    position: absolute;
-    margin-right: -260px;
+    position: relative;
+ 
   }
   
   @media(min-width:992px) {
@@ -69,16 +69,17 @@
       width: 0;
     }
     #main-content {
-      position: relative;
+      position: fixed;
     }
     #home-wrapper.active #main-content {
-      position: relative;
+      position: fixed;
       margin-right: 0;
     } 
+
   }
 
 #footer{
-    position: absolute;
+    position: relative;
     left: 0;
     height: 65px;
     width: 100%;
