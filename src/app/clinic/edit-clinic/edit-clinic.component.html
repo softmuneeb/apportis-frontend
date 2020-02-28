@@ -1,76 +1,60 @@
+
+
 <div class="row p-2 bak-color">
   <div class="col-md-3"> New Clinic</div>
 </div>
 
-<form novalidate #f="ngForm">
-  <div class="mt-4 container">
-
-    <div class="row" style="margin-left: 15px;">
-
+<form #userForm="ngForm">
+  <div class="container-fluid mt-4 form-group" >
+    <div class="row">
       <div class="col-md-2 form-group required">
-
         <label class="control-label" for="name">Name</label>
       </div>
-      <div class="col-md-4 form-group required">
-        <input name="name" type="text" class="form-control-theme textwidth" id="name"
-          [(ngModel)]="clinicInfo.clinicName" required #name="ngModel"
-          [class.is-invalid]="name.invalid && name.touched">
+      <div class="col-md-4 form-group">
+        <input name="name" type="text" class="form-control-theme textbox-height-class textwidth"  id="name"
+        [(ngModel)]="clinicInfo.clinicName" required #name="ngModel"
+        [class.is-invalid]="name.invalid && name.touched" style="width: 100%;">
       </div>
+      <div class="col-md-5"></div>
     </div>
 
-    <div class="row" style="margin-left: 15px;">
-
-      <div class="col-md-2 form-group">
+    <div class="row">
+      <div class="col-md-2 form-group " >
         <label class="control-label" for="appointmentTypes">Appointment Types</label>
       </div>
-      <div class="col-md-4 form-group">
+      <div class="col-md-4 form-group" >
         <multi-select-dropdown MultiSelectRequired name="appointmentTypes" [textField]="'appointmentTypeName'"
-          [(ngModel)]="appointmentTypesList" [valueField]="'appointmentTypeId'" [dataSource]="clinicAppointmentList"
-          [showSelectAll]="true"></multi-select-dropdown>
+        [(ngModel)]="appointmentTypesList" [valueField]="'appointmentTypeId'" [dataSource]="clinicAppointmentList"
+        [showSelectAll]="true"></multi-select-dropdown>
       </div>
     </div>
-
-    <div class="row" style="margin-left: 15px;">
-
-      <div class="col-md-2 form-group required">
+    <div class="row">
+      <div class="col-md-2 form-group required" >
         <label class="control-label" for="address">Address</label>
       </div>
-      <div class="col-md-4 form-group required">
-        <input name="address" type="text" class="form-control-theme textwidth" id="address" #addressEl required
-          [(ngModel)]="currentAddress" #address="ngModel" [class.is-invalid]="address.invalid && address.touched">
-
-
+      <div class="col-md-4 form-group">
+        <input name="address" type="text" class="form-control-theme textbox-height-class textwidth" id="address" #addressEl required
+        [(ngModel)]="currentAddress" #address="ngModel" [class.is-invalid]="address.invalid && address.touched">
 
       </div>
     </div>
 
-    <!-- <div class="row" style=" margin-left: 15px;">
-      <div class=" col-md-6 align-self-end">
-       <div style=" padding-left: 5%">
-        <button style="width:7rem; float: left;" routerLink="/app/clinics"  class="btn btn-sm btn-apportis-tertiary ">Cancel</button>
-       </div> 
-       <div>
-        <button (click)="saveClinic()" style="width: 7rem;" class="btn btn-sm btn-apportis-tertiary"
-        [disabled]="name.invalid || address.invalid">Save</button>
-       </div>
-        
-      </div>
 
-    </div> -->
-    <div class="row" style=" margin-left: 15px;">
-      <div class="col-md-2">
 
-      </div>
-      <div class="col-md-2" >
-        <button style="width:7rem; float: left;" routerLink="/app/clinics"
-          class="btn btn-sm btn-apportis-tertiary ">Cancel</button>
-      </div>
-      <div class="col-md-8" >
-        <button (click)="saveClinic()" style="width: 7rem; float: left;" class="btn btn-sm btn-apportis-tertiary"
-          [disabled]="name.invalid || address.invalid">Save</button>
-      </div>
+<div class="row " >
+
+    <div class="col-md-6 " align='right'   >
+      <div >
+        <button  class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
+        routerLink="/app/clinics">Cancel</button>
+    
+      <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"  (click)="saveClinic()"
+        >Save</button>
     </div>
+  </div>
 
-  </div> <!-- container close -->
+</div>
 
+
+</div>
 </form>
