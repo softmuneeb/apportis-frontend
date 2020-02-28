@@ -9,6 +9,17 @@
     <div class="row" style="padding:10px;">
       <div class="col-md-6">
         <label class="control-label" for="title">Title</label>
+<div class="row page-header">
+  <div class="col-md-9">
+    <span>{{header}}</span>
+  </div>
+</div>
+
+<form #userForm="ngForm">
+  <div class="form-group required">
+    <div class="row" style="padding:10px;">
+      <div class="col-md-6">
+        <label class="control-label" for="title">Title</label>
         <input name="title" type="text" class="form-control"  id="title" [(ngModel)]="announcementInfo.title" required 
           #title="ngModel" [class.is-invalid]="title.invalid && title.touched">
       </div>
@@ -70,11 +81,18 @@
   </div>
 </form>
 
-<div class="row justify-content-end" style="padding:10px;">
+<!-- <div class="row justify-content-end" style="padding:10px;">
   <div class="col-sm-2 offset-lg-4 offset-md-4" align='right'>
     <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary" routerLink="/app/announcement">Cancel</button>
   </div>
   <div class="col-sm-2" align='right'>
+    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="saveAnnoucement()" [disabled]="!userForm.form.valid">Save</button>
+  </div>
+</div> -->
+<div class="row justify-content-end" style="padding:10px;"  align='right'>
+  <div class="col-md-12 ">
+    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary btn-cancel" routerLink="/app/announcement">Cancel</button>
+
     <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="saveAnnoucement()" [disabled]="!userForm.form.valid">Save</button>
   </div>
 </div>
