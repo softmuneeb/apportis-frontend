@@ -5,14 +5,14 @@
 </div>
 <div class="container-fluid ">
     <div class="row form-group required ">
-        <div class="col-md-2 ">
+        <div class="col-md-4">
             <label class="control-label label-page" for="apptTypeName">Appointment Type</label>
             <input [ngClass]="{'not-valid': !apptTypeName && (!isPageLoad|| appType.touched)}" type="text" [(ngModel)]="apptTypeName"
-            class="form-control-theme textbox-height-class"  name="appType" #appType="ngModel" (change)="onChange()" required>
+            class="form-control"  name="appType" #appType="ngModel" (change)="onChange()" required>
             </div>
        
 
-        <div class="col-md-4 " *ngIf="role=='Clinic Admin'">
+        <div class="col-md-4" *ngIf="role=='Clinic Admin'">
             <label class="control-label label-page" for="clinics">Clinics</label>
             <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [valueField]="'clinicId'"
                 [textField]="'clinicName'" [dataSource]="clinicList" [showSelectAll]="true" [(ngModel)]="clinicIds"
