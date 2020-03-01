@@ -114,12 +114,4 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     else
       this.router.navigate(['/signin']);
   }
-  public audio(){
-    this.subscriber.subscribeToVideo(false);
-    this.isAudioOnly=true;
-  }
-  public video(){
-    this.subscriber.subscribeToVideo(true);
-    this.isAudioOnly=false;
-  }
 }

@@ -4,10 +4,4 @@
     <a id="lnkClose" class="grid-link" (click)="closeVideo()">
         <i class="fas fa-times video-close" aria-hidden="true"></i>
     </a>
-    <a *ngIf="!isAudioOnly" id="audio-only" class="grid-link" (click)="audio()">
-        <i class="fa fa-audio-description audio-icon" aria-hidden="true"></i>
-    </a>
-    <a *ngIf="isAudioOnly" id="video" class="grid-link" (click)="video()">
-        <i class="fa fa-video-camera video-icon" aria-hidden="true"></i>
-    </a>
 </div>

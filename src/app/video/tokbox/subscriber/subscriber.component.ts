@@ -12,8 +12,6 @@ export class SubscriberComponent implements OnInit {
   @Input() session: OT.Session;
   @Input() stream: OT.Stream;
   subscriber: OT.Subscriber;
-  isAudio:boolean=false;
-  isVideo:boolean=true;
   constructor() { }
 
   ngOnInit() {
@@ -28,11 +26,5 @@ export class SubscriberComponent implements OnInit {
 
   public closeVideo() {
     this.videoClosed.emit();
-  }
-  public audio(){
-    this.subscriber.subscribeToVideo(false);
-  }
-  public video(){
-    this.subscriber.subscribeToVideo(true);
   }
 }

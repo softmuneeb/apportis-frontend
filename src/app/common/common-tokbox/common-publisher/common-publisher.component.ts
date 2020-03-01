@@ -20,6 +20,7 @@ export class CommonPublisherComponent implements OnInit {
   @Output() videoClosed = new EventEmitter();
   publisher: OT.Publisher;
   publishing: Boolean;
+  isAudioOnly:boolean=false;
   constructor(private opentokService: CommonTokboxService) {
     this.publishing = false;
   }
@@ -63,5 +64,13 @@ export class CommonPublisherComponent implements OnInit {
     element.parent().css('right', '0px');
 
     jQuery('#lnkClose').css('display', 'none');
+  }
+  public audio(){
+    this.publisher.publishVideo(false);
+    this.isAudioOnly=true;
+  }
+  public video(){
+    this.publisher.publishVideo(true);
+    this.isAudioOnly=false;
   }
 }

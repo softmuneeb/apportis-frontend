@@ -1,4 +1,10 @@
 <div [ngClass]="{'publishing': publishing}" class="publisher" #publisherDiv></div>
 <a id="lnkClose" class="grid-link" (click)="closeVideo()">
-    <i class="fas fa-times video-close"  aria-hidden="true"></i>
+    <i class="fas fa-times video-close" aria-hidden="true"></i>
+</a>
+<a *ngIf="!isAudioOnly" id="audio-common" class="grid-link" (click)="audio()">
+    <i class="fa fa-audio-description audio-icon" aria-hidden="true"></i>
+</a>
+<a *ngIf="isAudioOnly" id="video-common" class="grid-link" (click)="video()">
+    <i class="fa fa-play video-icon" aria-hidden="true"></i>
 </a>

@@ -2,3 +2,9 @@
 <a id="lnkClose" class="grid-link" (click)="closeVideo()">
     <img class="video-close-cs" src="../../assets/call-disconnect.png" alt="image"/>
 </a>
+<a *ngIf="!isAudioOnly" id="audio-common" class="grid-link" (click)="audio()">
+    <i class="fa fa-audio-description audio-icon" aria-hidden="true"></i>
+  </a>
+  <a *ngIf="isAudioOnly" id="video-common" class="grid-link" (click)="video()">
+    <i class="fa fa-play video-icon" aria-hidden="true"></i>
+  </a>
