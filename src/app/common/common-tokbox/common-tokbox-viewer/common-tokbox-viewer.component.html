@@ -2,6 +2,12 @@
   <app-common-publisher (videoClosed)="closeVideo()" #publisher [session]="session"></app-common-publisher>
   <div #subscriberDiv></div>
   <a id="lnkClose" class="grid-link" (click)="closeVideo()">
-      <img class="video-close-cs" src="../../assets/call-disconnect.png" alt="image"/>
+    <img class="video-close-cs" src="../../assets/call-disconnect.png" alt="image" />
   </a>
-</div>
+  <a *ngIf="!isAudioOnly" id="audio-common" class="grid-link" (click)="audio()">
+    <i class="fa fa-audio-description audio-icon" aria-hidden="true"></i>
+  </a>
+  <a *ngIf="isAudioOnly" id="video-common" class="grid-link" (click)="video()">
+    <i class="fa fa-video-camera video-icon" aria-hidden="true"></i>
+  </a>
+</div> 
