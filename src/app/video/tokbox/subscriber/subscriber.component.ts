@@ -11,11 +11,10 @@ export class SubscriberComponent implements OnInit {
   @Output() videoClosed = new EventEmitter();
   @Input() session: OT.Session;
   @Input() stream: OT.Stream;
-  subscriber: OT.Subscriber;
-  constructor() { }
+ constructor() { }
 
   ngOnInit() {
-     this.subscriber = this.session.subscribe(this.stream, this.subscriberDiv.nativeElement, {
+    const subscriber = this.session.subscribe(this.stream, this.subscriberDiv.nativeElement, {
      }, (err) => {
       if (err) {
         alert(err.message);

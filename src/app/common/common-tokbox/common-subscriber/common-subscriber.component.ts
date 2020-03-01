@@ -12,18 +12,17 @@ export class CommonSubscriberComponent implements OnInit {
   @Output() videoClosed = new EventEmitter();
   @Input() session: OT.Session;
   @Input() stream: OT.Stream;
-  subscriber: OT.Subscriber;
+
   constructor() { }
 
   ngOnInit() {
-    this.subscriber = this.session.subscribe(this.stream, this.subscriberDiv.nativeElement,
+    const subscriber = this.session.subscribe(this.stream, this.subscriberDiv.nativeElement,
       {
       }, (err) => {
         if (err) {
           alert(err.message);
         }
       });
-      this.subscriber.subscribeToVideo(false);
   }
 
   public closeVideo() {
