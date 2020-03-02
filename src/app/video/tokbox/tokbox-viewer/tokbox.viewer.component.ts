@@ -46,6 +46,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                         alert(err.message);
                                     }
                                 });
+                                this.publisher.audio();
                             }
                             else {
                                 this.audioStream = event.stream;
@@ -68,7 +69,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     })
                         .then(() => this.tokboxService.connect().then(() => {
                             this.publisher.publish();
-                            this.publisher.audio();
                         }))
                         .catch((err) => {
                             this.notifier.getConfig().behaviour.autoHide = false;
