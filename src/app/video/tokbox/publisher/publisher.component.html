@@ -3,8 +3,8 @@
     <i class="fas fa-times video-close" aria-hidden="true"></i>
 </a>
 <a *ngIf="!isAudioOnly" id="audio-common" class="grid-link" (click)="audio()">
-    <i class="fa fa-audio-description audio-icon" aria-hidden="true"></i>
+    <img class="audio-icon" src="../../assets/headphones.png" alt="image" />
 </a>
 <a *ngIf="isAudioOnly" id="video-common" class="grid-link" (click)="video()">
-    <i class="fa fa-play video-icon" aria-hidden="true"></i>
+    <img class="video-icon" src="../../assets/video-camera.png" alt="image" />
 </a>

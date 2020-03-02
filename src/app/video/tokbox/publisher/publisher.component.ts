@@ -18,7 +18,7 @@ export class PublisherComponent implements OnInit {
   @Output() videoClosed = new EventEmitter();
   publisher: OT.Publisher;
   publishing: Boolean;
-  isAudioOnly:boolean=false;
+  isAudioOnly: boolean = false;
   constructor(private opentokService: TokboxService) {
     this.publishing = false;
   }
@@ -26,14 +26,10 @@ export class PublisherComponent implements OnInit {
   ngOnInit() {
     const OT = this.opentokService.getOT();
     this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append' });
+    //Default audio
+    this.publisher.publishVideo(false);
+    this.isAudioOnly = true;
 
-    // if (this.session) {
-    //   if (this.session['isConnected']()) {
-    //     this.publish();
-    //   }
-    //   else
-    //     this.session.on('sessionConnected', () => this.publish());
-    // }
   }
 
   public closeVideo() {
@@ -71,12 +67,12 @@ export class PublisherComponent implements OnInit {
 
     jQuery('#lnkClose').css('display', 'none');
   }
-  public audio(){
+  public audio() {
     this.publisher.publishVideo(false);
-    this.isAudioOnly=true;
+    this.isAudioOnly = true;
   }
-  public video(){
+  public video() {
     this.publisher.publishVideo(true);
-    this.isAudioOnly=false;
+    this.isAudioOnly = false;
   }
 }
