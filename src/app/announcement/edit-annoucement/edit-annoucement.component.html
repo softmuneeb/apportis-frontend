@@ -4,18 +4,20 @@
   </div>
 </div>
 
+<div class="container-fluid">
+
 
 <form #userForm="ngForm">
-  <div class="form-group required">
-    <div class="row" style="padding:10px;">
-      <div class="col-md-6">
-        <label class="control-label" for="title">Title</label>
-        <input name="title" type="text" class="form-control"  id="title" [(ngModel)]="announcementInfo.title" required 
+  <div class="form-group required" >
+    <div class="row" style="padding: 10px;">
+      <div class="col-md-6" style="padding-bottom: 10px;">
+        <label class="control-label" for="title" style="padding-bottom: 5px;" >Title</label>
+        <input name="title" type="text" class="form-control textbox-add-css"  id="title" [(ngModel)]="announcementInfo.title" required 
           #title="ngModel" [class.is-invalid]="title.invalid && title.touched">
       </div>
 
-      <div class="col-md-6">
-        <label class="control-label" for="role">Target</label>
+      <div class="col-md-6" style="padding-bottom: 10px;" >
+        <label class="control-label" for="role" style="padding-bottom: 5px;">Target</label>
         <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='announcementTarget' [fields]="{text: 'name', value: 'targetId'}"
           [(ngModel)]="announcementInfo.targetType" 
           [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist>
@@ -56,7 +58,7 @@
 
 
 
-  <div style="padding: 10px">
+  <div  style="padding: 12px;">
     <!-- <ejs-richtexteditor #toolsRTE id='alltoolRTE'>
         <ng-template #valueTemplate>
           <p>The rich text editor is WYSIWYG ("what you see is what you get") editor useful to create and edit content, and
@@ -81,8 +83,9 @@
 </div> -->
 <div class="row justify-content-end" style="padding:10px;"  align='right'>
   <div class="col-md-12 ">
-    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary btn-cancel" routerLink="/app/announcement">Cancel</button>
+    <button style="width: 100px;" class="btn btn-sm btn-apportis-tertiary btn-cancel" routerLink="/app/announcement">Cancel </button>
 
     <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="saveAnnoucement()" [disabled]="!userForm.form.valid">Save</button>
   </div>
+</div>
 </div>
