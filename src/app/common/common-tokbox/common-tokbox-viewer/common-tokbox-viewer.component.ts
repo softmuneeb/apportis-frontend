@@ -19,6 +19,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   public videoStream: OT.Stream;
   public audioStream: OT.Stream;
   public subscribers: Array<any> = [];
+  public subscriber: OT.Subscriber;
   @ViewChild('publisher') publisher: CommonPublisherComponent;
   @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
   @Input("sessionId") sessionId: string;
@@ -38,10 +39,10 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
         this.tokboxService.initSession(info.token).then((session: OT.Session) => {
           this.session = session;
           this.session.on('streamCreated', (event) => {
-            let subscriber;
+           // let subscriber;
             if (event.stream.hasVideo) {
               this.videoStream = event.stream;
-              subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+              this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
                 if (err) {
                   alert(err.message);
                 }
@@ -49,9 +50,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             }
             else {
               this.audioStream = event.stream;
-              subscriber = this.session.subscribe(event.stream);
+              this.subscriber = this.session.subscribe(event.stream);
             }
-            this.subscribers.push(subscriber);
+            this.subscribers.push(this.subscriber);
             this.streams.push(event.stream);
             this.publisher.moveRightCorner();
             this.changeDetectorRef.detectChanges();

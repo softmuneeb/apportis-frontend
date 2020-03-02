@@ -27,8 +27,8 @@ export class PublisherComponent implements OnInit {
     const OT = this.opentokService.getOT();
     this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append' });
     //Default audio
-    this.publisher.publishVideo(false);
-    this.isAudioOnly = true;
+   // this.publisher.publishVideo(false);
+   // this.isAudioOnly = true;
 
   }
 
