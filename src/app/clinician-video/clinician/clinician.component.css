@@ -171,6 +171,18 @@ textarea:focus {
   border-color: var(--background-primary)!important;   
 }
 
+.timercount{
+  padding-left: 1.2rem ;
+  float: left;
+  font-size: 14px;
+  padding-top: 5px;
+}
+
+.grid-icon{
+  font-size: 14px;
+}
+
+
 @media not all and (min-resolution:.001dpcm)
 { @supports (-webkit-appearance:none) {
 
