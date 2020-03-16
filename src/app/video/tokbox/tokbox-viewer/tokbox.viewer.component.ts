@@ -49,7 +49,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                 // let subscriber;
                                 if (event.stream.hasVideo) {
                                     this.videoStream = event.stream;
-                                    this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {width:"100%!important",height:"100%!important"}, (err) => {
+                                    this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
                                         if (err) {
                                             alert(err.message);
                                         }
