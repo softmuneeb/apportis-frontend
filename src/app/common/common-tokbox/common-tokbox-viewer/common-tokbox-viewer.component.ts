@@ -100,6 +100,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           this.tokboxService.getToken(sessionId).subscribe((info: any) => {
             this.tokboxService.initSession(info.token).then((session: OT.Session) => {
               this.session = session;
+              this.session.on('streamCreated', (event) => {
               if (this.event.stream.hasVideo) {
                 this.videoStream = this.event.stream;
                 this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
@@ -116,6 +117,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
               this.streams.push(this.event.stream);
               this.publisher.moveRightCorner();
               this.changeDetectorRef.detectChanges();
+            });
             })
               .then(() => this.tokboxService.connect().then(() => {
                 this.publisher.publish();
@@ -124,7 +126,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                 this.notifier.getConfig().behaviour.autoHide = false;
                 this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
               });
-          })
+          });
         }
         else {
           this.router.navigate(['/app/dashboard']);

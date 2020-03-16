@@ -1,7 +1,7 @@
 <div *ngIf="session" class="video-view-cs">
   <app-common-publisher (videoClosed)="closeVideo()" #publisher [session]="session"></app-common-publisher>
   <div #subscriberDiv></div>
-  <div *ngIf="isFirstVisitor" #subscriberDivFirstVisitor [style.width.px]="width" [style.height.px]="height"></div>
+  <div *ngIf="isFirstVisitor" #subscriberDivFirstVisitor></div>
   <a id="lnkClose" class="grid-link" (click)="closeVideo()">
     <img class="video-close-cs" src="../../assets/call-disconnect.png" alt="image" />
   </a>
