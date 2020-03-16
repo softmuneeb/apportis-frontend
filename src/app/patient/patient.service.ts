@@ -56,4 +56,22 @@ export class PatientService {
     public getPatientInfo(id: number){
         return this.http.get(this.baseUrl + '/patient/PatientInfo/?id=' + id);
     }
+
+    public connectToClinician(clinicianId:number,uniqueId:string,sessionId) {
+        let info: any = {
+            Clinician:clinicianId,
+            UniqueId:uniqueId,
+            SessionId:sessionId
+        };
+        return this.http.post(this.baseUrl + '/patient/invitation',info);
+      }
+
+      public sendInvitation(uniqueId:string,sessionId,email:string) {
+        let info: any = {
+            UniqueId:uniqueId,
+            SessionId:sessionId,
+            Email:email
+        };
+        return this.http.post(this.baseUrl + '/patient/send-invitation',info);
+      }
 }

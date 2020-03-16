@@ -6,6 +6,7 @@ import { Role } from 'src/app/common';
 import { NotifierService } from "angular-notifier";
 import { CommonPublisherComponent } from '../common-publisher/common-publisher.component';
 import { CommonTokboxService } from './common-tokbox.service';
+import { ApportisHubService } from 'src/app/apportis.hub.service';
 
 @Component({
   selector: 'app-common-tokbox',
@@ -23,13 +24,15 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   @ViewChild('publisher') publisher: CommonPublisherComponent;
   @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
   @Input("sessionId") sessionId: string;
+  public event: any;
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: CommonTokboxService
     , private userService: UserService
     , private router: Router
     , private notifier: NotifierService
     , private ngZone: NgZone
-    , private route: ActivatedRoute) {
+    , private route: ActivatedRoute
+    , private apportisService: ApportisHubService) {
   }
 
 
@@ -39,10 +42,11 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
         this.tokboxService.initSession(info.token).then((session: OT.Session) => {
           this.session = session;
           this.session.on('streamCreated', (event) => {
-           // let subscriber;
+            this.event = event;
+            // let subscriber;
             if (event.stream.hasVideo) {
-              this.videoStream = event.stream;
-              this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+              this.videoStream = this.event.stream;
+              this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
                 if (err) {
                   alert(err.message);
                 }
@@ -50,10 +54,10 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             }
             else {
               this.audioStream = event.stream;
-              this.subscriber = this.session.subscribe(event.stream);
+              this.subscriber = this.session.subscribe(this.event.stream);
             }
             this.subscribers.push(this.subscriber);
-            this.streams.push(event.stream);
+            this.streams.push(this.event.stream);
             this.publisher.moveRightCorner();
             this.changeDetectorRef.detectChanges();
           });
@@ -78,6 +82,46 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     }
     else {
       this.router.navigate(['/app/dashboard']);
+    }
+
+    ///
+    if (this.apportisService.isConnected) {
+      this.apportisService.connection.on('helpNowInvitation', (id: any, sessionId: any) => {
+        if (sessionId) {
+          this.tokboxService.getToken(sessionId).subscribe((info: any) => {
+            this.tokboxService.initSession(info.token).then((session: OT.Session) => {
+              this.session = session;
+              if (this.event.stream.hasVideo) {
+                this.videoStream = this.event.stream;
+                this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+                  if (err) {
+                    alert(err.message);
+                  }
+                });
+              }
+              else {
+                this.audioStream = this.event.stream;
+                this.subscriber = this.session.subscribe(this.event.stream);
+              }
+              this.subscribers.push(this.subscriber);
+              this.streams.push(this.event.stream);
+              this.publisher.moveRightCorner();
+              this.changeDetectorRef.detectChanges();
+            })
+              .then(() => this.tokboxService.connect().then(() => {
+                this.publisher.publish();
+              }))
+              .catch((err) => {
+                this.notifier.getConfig().behaviour.autoHide = false;
+                this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
+              });
+          })
+        }
+        else {
+          this.router.navigate(['/app/dashboard']);
+        }
+        console.log("helpNowInvitation");
+      });
     }
   }
 

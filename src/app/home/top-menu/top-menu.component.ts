@@ -91,7 +91,7 @@ export class TopMenuComponent implements OnInit {
         }
         _this.patientService.handleEmergency(_this.uniqueId).subscribe((info: any) => {
           if (info.status) {
-            _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.patientId, zipcode,county]);
+            _this.router.navigate(['/clinicianvideo/show', info.sessionId,_this.uniqueId, _this.patientId, zipcode,county]);
           }
           else {
             _this.msgbox.alert('Request has already been attended by another clincian.');

@@ -73,7 +73,7 @@ export class HomeComponent implements OnInit {
             var county = results[i].address_components[0].long_name;
           }
         }
-            _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, _this.objAppt.patientId, zipcode,county]);
+            _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId,_this.objAppt.uniqueId, _this.objAppt.patientId, zipcode,county]);
       }
     });
   }

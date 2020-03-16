@@ -46,7 +46,7 @@ export class ClinicianComponent implements OnInit {
   filternotes: any = [];
   patientNote: any = [];
   appointmentDt: any = null;
-
+  uniqueId: string;
 
   constructor(private userService: UserService,
     private modalService: NgbModal,
@@ -74,6 +74,9 @@ export class ClinicianComponent implements OnInit {
     this.route.params.subscribe(params => {
       if (params['sessionId']) {
         this.sessionId = params['sessionId'];
+        if (params['uniqueId'] != 'undefined' && params['uniqueId'] != 'undefined') {
+          this.uniqueId = params['uniqueId']
+        }
         if (params['zipcode'] != 'undefined' && params['patientId'] != 'undefined') {
 
           this.zipcode = params['zipcode'];
@@ -196,19 +199,19 @@ export class ClinicianComponent implements OnInit {
   openModelNotes() {
     debugger;
     const dialogRef = this.dialog.open(ClinicianPopupComponent, {
-   
+
       width: '50%',
       data: this.patientNote
     });
   }
 
-  
+
   onRegister(): void {
     const dialogRef = this.dialog.open(PatientRegistrationComponent, {
       width: '500px',
       height: '502px',
     });
-    dialogRef.componentInstance.saveclickEvent.subscribe(($event:any)=>{
+    dialogRef.componentInstance.saveclickEvent.subscribe(($event: any) => {
       let event = $event;
       this.patientId = event.apportisUserId;
       this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
@@ -216,16 +219,16 @@ export class ClinicianComponent implements OnInit {
         this.patientdetails = patientinfo;
         this.appointmentDt = patientinfo.appointmentDt;
       });
-     
+
     })
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed');
-      console.log(result,'result')
-      
+      console.log(result, 'result')
+
     });
   }
 
-  onBookAppointment(){
+  onBookAppointment() {
     const dialogRef = this.dialog.open(BookAppointmentComponent, {
       width: '730px',
       height: '690px',
@@ -235,7 +238,7 @@ export class ClinicianComponent implements OnInit {
         appointment_id: this.patientdetails.appointmentId
       }
     });
-  
+
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed');
       this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
@@ -246,5 +249,12 @@ export class ClinicianComponent implements OnInit {
     });
   }
 
-  
+  invite() {
+    var email="vinoop.purakkal@expeedsoftware.com";
+    this.patientService.sendInvitation(this.uniqueId,this.sessionId,email).subscribe(x=>{
+      console.log(x);
+    });
+  }
+
+
 }
