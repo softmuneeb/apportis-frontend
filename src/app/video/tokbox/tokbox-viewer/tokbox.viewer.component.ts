@@ -49,7 +49,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                 // let subscriber;
                                 if (event.stream.hasVideo) {
                                     this.videoStream = event.stream;
-                                    this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+                                    this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {width:"100%!important",height:"100%!important"}, (err) => {
                                         if (err) {
                                             alert(err.message);
                                         }
@@ -60,6 +60,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                     this.audioStream = event.stream;
                                     this.subscriber = this.session.subscribe(event.stream);
                                 }
+                                // this.subscriber.element.style.width="100% !important";
+                                // this.subscriber.element.style.height="100% !important";
                                 this.subscribers.push(this.subscriber);
                                 this.streams.push(event.stream);
                                 this.publisher.moveRightCorner();

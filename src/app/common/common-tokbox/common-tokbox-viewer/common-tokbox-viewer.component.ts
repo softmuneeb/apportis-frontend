@@ -7,6 +7,7 @@ import { NotifierService } from "angular-notifier";
 import { CommonPublisherComponent } from '../common-publisher/common-publisher.component';
 import { CommonTokboxService } from './common-tokbox.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
+import { count } from 'rxjs/operators';
 
 @Component({
   selector: 'app-common-tokbox',
@@ -21,10 +22,14 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   public audioStream: OT.Stream;
   public subscribers: Array<any> = [];
   public subscriber: OT.Subscriber;
+  isFirstVisitor:boolean=false;
   @ViewChild('publisher') publisher: CommonPublisherComponent;
   @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
+  @ViewChild('subscriberDivFirstVisitor') subscriberDivFirstVisitor: ElementRef;
   @Input("sessionId") sessionId: string;
   public event: any;
+  public width="100%!important";
+  public height="100%!important"
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: CommonTokboxService
     , private userService: UserService
@@ -56,6 +61,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
               this.audioStream = event.stream;
               this.subscriber = this.session.subscribe(this.event.stream);
             }
+           // this.subscriber.element.style.width="100%";
+            //this.subscriber.element.style.height="100%";
+
             this.subscribers.push(this.subscriber);
             this.streams.push(this.event.stream);
             this.publisher.moveRightCorner();
@@ -88,12 +96,13 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     if (this.apportisService.isConnected) {
       this.apportisService.connection.on('helpNowInvitation', (id: any, sessionId: any) => {
         if (sessionId) {
+          this.isFirstVisitor=true;
           this.tokboxService.getToken(sessionId).subscribe((info: any) => {
             this.tokboxService.initSession(info.token).then((session: OT.Session) => {
               this.session = session;
               if (this.event.stream.hasVideo) {
                 this.videoStream = this.event.stream;
-                this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+                this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
                   if (err) {
                     alert(err.message);
                   }
