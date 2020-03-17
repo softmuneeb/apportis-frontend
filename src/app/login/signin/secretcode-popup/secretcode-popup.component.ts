@@ -20,7 +20,7 @@ export class SecretcodePopupComponent implements OnInit {
     this.dialogRef.close();
 }
 
-private submit(){
+ submit(){
       this.messageEvent.emit(this.secretcode);
       this.dialogRef.close();
     }
