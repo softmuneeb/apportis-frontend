@@ -44,7 +44,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   ngOnInit() {
     if (this.is_Patient) {
       if (this.sessionId) {
-        this.is_Patient = false;
         this.tokboxService.getToken(this.sessionId).subscribe((info: any) => {
           this.tokboxService.initSession(info.token).then((session: OT.Session) => {
             this.session = session;
@@ -74,6 +73,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                 this.streams.push(event.stream);
                 this.publisher.moveRightCorner();
                 this.changeDetectorRef.detectChanges();
+                this.is_Patient = false;
               }
             });
 
