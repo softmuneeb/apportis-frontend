@@ -7,6 +7,7 @@ import { NotifierService } from "angular-notifier";
 import { CommonPublisherComponent } from '../common-publisher/common-publisher.component';
 import { CommonTokboxService } from './common-tokbox.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
+import { PatientService } from 'src/app/patient/patient.service';
 import { count } from 'rxjs/operators';
 
 @Component({
@@ -28,6 +29,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
   @ViewChild('subscriberDivFirstVisitor') subscriberDivFirstVisitor: ElementRef;
   @Input("sessionId") sessionId: string;
+  @Input("s_id") s_id: number;
   public event: any;
   public height = 100;
   constructor(private changeDetectorRef: ChangeDetectorRef
@@ -37,7 +39,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     , private notifier: NotifierService
     , private ngZone: NgZone
     , private route: ActivatedRoute
-    , private apportisService: ApportisHubService) {
+    , private apportisService: ApportisHubService
+    , private patientservice:PatientService) {
   }
 
 
@@ -153,6 +156,12 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     this.session = null;
   }
   public closeVideo() {
+  
+    debugger;
+    this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
+    })
+
+
     this.session.off('streamDestroyed');
     this.session.off('streamCreated');
     this.ngZone.run(() => {

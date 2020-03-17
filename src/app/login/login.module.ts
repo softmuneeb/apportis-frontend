@@ -7,23 +7,30 @@ import { NewPasswordComponent } from './new-password/new-password.component';
 import { ApportisCommonModule } from '../common';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { RedirectComponent } from './redirect/redirect.component';
+import { SecretcodePopupComponent } from './signin/secretcode-popup/secretcode-popup.component';
+import {MatButtonModule} from '@angular/material/button'; 
+import { MatDividerModule } from '@angular/material';
 
 @NgModule({
     declarations: [
         SigninComponent,
         NewPasswordComponent,
         ResetPasswordComponent,
-        RedirectComponent
+        RedirectComponent,
+        SecretcodePopupComponent
     ],
     imports: [
         CommonModule, 
         routing,
         FormsModule,
         ReactiveFormsModule,
-        ApportisCommonModule,        
+        ApportisCommonModule,
+        MatDividerModule ,
+        MatButtonModule    
     ],
     exports: [],
     providers: [],
+    entryComponents: [SecretcodePopupComponent]
 })
 export class LoginModule {
 

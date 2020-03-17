@@ -5,6 +5,7 @@ import { HubConnection } from '@aspnet/signalr';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import { UserService } from './user/user.service';
 
+
 @Injectable({
     providedIn: 'root'
 })
@@ -20,6 +21,7 @@ export class ApportisHubService {
     public get isConnected(): boolean {
         return this._isConnected;
     }
+
 
     private connectLoader = new BehaviorSubject<any>(false);
     public connected = this.connectLoader.asObservable();
@@ -75,4 +77,6 @@ export class ApportisHubService {
         this._isConnected = false;
         this._connection.stop();
     }
+
+
 }

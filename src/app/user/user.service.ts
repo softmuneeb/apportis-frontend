@@ -9,6 +9,7 @@ import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import { UserToken } from '../login/UserToken';
 import { UserData } from './user.data';
 
+
 @Injectable({
   providedIn: 'root'
 })
@@ -43,6 +44,9 @@ export class UserService {
     this._currentUser = user;
     this.userInfoLoaded.next(user);
   }
+
+
+
 
   constructor(private http: HttpClient) {
   }
@@ -110,6 +114,16 @@ export class UserService {
     return sessionStorage.getItem("AuthToken");
   }
 
+  setIpaddress(ip: string) {
+    sessionStorage.setItem("ipaddress", ip);
+  }
+
+  getIpaddress() {
+    return sessionStorage.getItem("ipaddress");
+  }
+
+
+  
   getUserToken(token: string) {
     return this.http.get(this.userApiUrl + "/validation/" + token);
   }
@@ -140,4 +154,10 @@ export class UserService {
   public getUserTimezone(): any {
     return this.http.get(this.userApiUrl + "/timezone");
   }
+
+  public getIPAddress()  
+  {  
+    return this.http.get("http://api.ipify.org/?format=json");  
+  } 
+
 }

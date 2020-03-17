@@ -12,6 +12,10 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { ThemeService } from 'src/app/theme/theme.service';
 import { Constants } from 'src/app/app.constants';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environments/environment';
+import { SecretcodePopupComponent } from './secretcode-popup/secretcode-popup.component';
+import { MatDialog } from '@angular/material';
 
 @Component({
   selector: 'app-signin',
@@ -30,6 +34,8 @@ export class SigninComponent implements OnInit {
 
   public alert: Alert;
   submitted = false;
+  ipAddress: any;
+  secretCode:string;
 
   constructor(private userService: UserService
     , private fb: FormBuilder
@@ -37,7 +43,11 @@ export class SigninComponent implements OnInit {
     , private notifier: NotifierService
     , private apportisHubService: ApportisHubService
     , private patientService: PatientService
-    , private themService: ThemeService) { }
+    , private themService: ThemeService,
+    public dialog: MatDialog,
+    private http: HttpClient) {
+      this.getIpAddress(); 
+  }
 
   ngOnInit() {
     this.signinForm = this.fb.group({
@@ -46,6 +56,20 @@ export class SigninComponent implements OnInit {
     })
   }
 
+  public openPopup(){ 
+      const dialogRef = this.dialog.open(SecretcodePopupComponent, {
+          width: '35%',
+        data:""
+      });
+      dialogRef.componentInstance.messageEvent.subscribe(($event:any)=>{
+        let event = $event;
+        this.secretCode = event;
+        console.log("secretCode",this.secretCode)
+        this.helpNow();
+      })
+    
+      
+  }
   public helpNow() {
     this.isHelpNowRequested = true;
     if (!this.apportisHubService.isConnected) {
@@ -97,6 +121,15 @@ export class SigninComponent implements OnInit {
           info.longitude = position.coords.longitude;
         }
         info.uniqueId = id;
+
+        //getting browser type and ipaddress
+        info.browserType = this.getBrowserType();
+        info.ip = this.ipAddress;
+        if(this.secretCode!=undefined){
+          info.secretCode=this.secretCode;
+        }
+        //-------
+       
         this.patientService.helpNow(info).subscribe(status => {
           if (!status) {
             this.isHelpNowRequested = false;
@@ -114,6 +147,40 @@ export class SigninComponent implements OnInit {
       });
     }
   }
+
+  public getBrowserType() {
+    const agent = window.navigator.userAgent.toLowerCase()
+    switch (true) {
+      case agent.indexOf('edge') > -1:
+        return 'edge';
+      case agent.indexOf('opr') > -1 && !!(<any>window).opr:
+        return 'opera';
+      case agent.indexOf('chrome') > -1 && !!(<any>window).chrome:
+        return 'chrome';
+      case agent.indexOf('trident') > -1:
+        return 'ie';
+      case agent.indexOf('firefox') > -1:
+        return 'firefox';
+      case agent.indexOf('safari') > -1:
+        return 'safari';
+      default:
+        return 'other';
+    }
+  }
+
+  public getIpAddress() {
+ 
+    this.http.get<{ ip: string }>(environment.ipaddress)
+      .subscribe(data => {
+        this.ipAddress = data.ip;
+        console.log("signin",this.ipAddress)
+        this.userService.setIpaddress(this.ipAddress);
+       })
+     
+   
+
+  }
+
   onSubmit() {
     this.submitted = true;
     if (this.signinForm.valid) {
@@ -142,7 +209,7 @@ export class SigninComponent implements OnInit {
       this.themService.currentTheme.next(data['theme'])
       this.themService.setActiveThem(data['theme'])
     }
-    else{
+    else {
       //set current theme
       this.themService.currentTheme.next(Constants.Default)
       this.themService.setActiveThem(Constants.Default)

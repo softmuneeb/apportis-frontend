@@ -66,7 +66,7 @@
 
     <div class="row video-info-height">
       <div class="col-md-12">
-        <app-common-tokbox [sessionId]="sessionId"> </app-common-tokbox>
+        <app-common-tokbox [sessionId]="sessionId" [s_id]="s_id"> </app-common-tokbox>
       </div>
     </div>
 
@@ -166,7 +166,7 @@
             </div>
           </div>
 
-          <div class="card" *ngIf="patientdetails && patientId>0">
+          <div class="card" style="position: relative;">
             <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
               href="#collapseFour">
               <a class="card-back-color">
@@ -192,6 +192,11 @@
                           [ngbTooltip]="toolTipContent" >
                           {{ notes.note | slice:0:50 }}{{ notes.note.length > 50 ? '...' : '' }}
                         </span>
+                        <span class="col-xs"  *ngIf="notes.sessionId == s_id" style="padding-bottom: 0.25rem;cursor: pointer;">
+                          <div class="col alignicon" (click)="editNotes()">
+                            <a><i class="fas fa-edit" style="font-size: 15px;"></i></a>
+                          </div>
+                        </span>
 
                       </span>
                       <span class="row">
@@ -208,13 +213,13 @@
                   <mat-divider></mat-divider>
                 </div>
 
-                <div class="row" style="font-size: 14px;padding-top:0.7rem; " *ngIf="patientNote.length>2">
+                <div class="row" style="font-size: 14px;padding-top:0.7rem; position: absolute; bottom: 0px;" >
                   <div class="col"  >
-                    <textarea class="form-group form-control rounded-0" rows="2"></textarea>
+                    <textarea class="form-group form-control rounded-0" rows="2" [(ngModel)]="notes" [readonly]="isReadonly"></textarea>
                   </div>
-                  <div class="col-xs"  >
-                    <div class="row" style="margin-right: 0.4rem!important;">
-                      <div class="col alignicon">
+                  <div class="col-xs" style="cursor: pointer;" >
+                    <div class="row" style="margin-right: 0.4rem!important;" >
+                      <div class="col alignicon" (click)="saveNotes()">
                         <a><i class="fas fa-save" style="font-size: 20px;"></i></a>
                       </div>
                     </div>

@@ -30,7 +30,8 @@
 
         <div align="center" class="p-2 bg-apportis-secondary">
             <button style="border: 1px solid #000000;" [disabled]="isHelpNowRequested" class="btn btn-apportis-primary btn-block btn-help-now"
-                (click)="helpNow()">
+                (click)="openPopup()">
+                <!-- (click)="helpNow()" -->
                 <span style="font-size: 30px; font-weight: bold;">GET HELP NOW</span>
                 <span *ngIf="isHelpNowRequested">
                     <i class="fas fa-spinner fa-spin"></i>

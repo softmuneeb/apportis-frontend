@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { HttpClient } from '@angular/common/http';
 
+
 @Injectable()
 export class PatientService {
     private baseUrl = environment.apibaseUrl;
@@ -55,6 +56,25 @@ export class PatientService {
 
     public getPatientInfo(id: number){
         return this.http.get(this.baseUrl + '/patient/PatientInfo/?id=' + id);
+    }
+
+    public insertSession(session:any){
+        return this.http.post(this.baseUrl + '/patient/createsession',session);
+    }
+
+    public updateEndtime(sessionId:number){
+        debugger;
+        return this.http.post(this.baseUrl + '/patient/updateendtime',{
+            SessionId:sessionId
+        });
+    }
+    
+    public insertNotes(notes:any){
+        return this.http.post(this.baseUrl + '/patient/insertnotes',notes);
+    }
+    
+    public updateNotes(notes:any){
+        return this.http.post(this.baseUrl + '/patient/updatenotes',notes);
     }
 
     public connectToClinician(clinicianId:number,uniqueId:string,sessionId) {

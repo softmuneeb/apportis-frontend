@@ -11,6 +11,7 @@ import { NotifierService } from 'angular-notifier';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { Session } from '@opentok/client';
 import { ThemeService } from 'src/app/theme/theme.service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-top-menu',
@@ -30,6 +31,10 @@ export class TopMenuComponent implements OnInit {
   private uniqueId;
   private patientLat;
   private patientLng;
+  private browserType;
+  private ipAddress;
+  private ip;
+  private secretCode;
   profileImageUrl: any;
   orgLogoImageUrl: string;
   public isHelpNowRequested: boolean = false;
@@ -44,7 +49,8 @@ export class TopMenuComponent implements OnInit {
     , private orgService: OrgService
     , private patientService: PatientService
     , private notifier: NotifierService
-    , private themeService: ThemeService) { }
+    , private themeService: ThemeService
+    , private http: HttpClient) { console.log() }
 
   ngOnInit() {
     if (!this.userService.isHelpFromSignin) {
@@ -79,7 +85,7 @@ export class TopMenuComponent implements OnInit {
     //get county and zip
     var _this = this;
     var geocoder = new google.maps.Geocoder();
-    geocoder.geocode({ 'location': { lat: _this.patientLat, lng:_this.patientLng } }, function (results, status) {
+    geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
       if (results[1]) {
         for (var i = 0; i < results.length; i++) {
           if (results[i].types[0] === "postal_code") {
@@ -90,9 +96,28 @@ export class TopMenuComponent implements OnInit {
           }
         }
         _this.patientService.handleEmergency(_this.uniqueId).subscribe((info: any) => {
+
           if (info.status) {
-            _this.router.navigate(['/clinicianvideo/show', info.sessionId,_this.uniqueId, _this.patientId, zipcode,county]);
-          }
+           var session = {
+              appointmentId: 0,
+              patientId: _this.patientId,
+              clinicianId: 0,
+              anonymousUserId: 0,
+              latitude: _this.patientLat,
+              longitude: _this.patientLng,
+              ipAddress: _this.ipAddress,
+              browserType: _this.browserType,
+              secretCode:_this.secretCode
+            }
+
+            //call the method for insert session
+            _this.patientService.insertSession(session).subscribe((res: any) => {
+              
+              _this.router.navigate(['/clinicianvideo/show', info.sessionId,_this.uniqueId, _this.patientId, zipcode,county]);
+
+            })
+
+                      }
           else {
             _this.msgbox.alert('Request has already been attended by another clincian.');
           }
@@ -105,12 +130,15 @@ export class TopMenuComponent implements OnInit {
     if (this.apportisService.isConnected) {
       if (this.isReadyForEmergency) {
         this.userService.enableEmergency(true).subscribe();
-        this.apportisService.connection.on('helpNowRequested', (id: any, patientid: any, patientLat: any, patientLng: any) => {
+        this.apportisService.connection.on('helpNowRequested', (id: any, patientid: any, patientLat: any, patientLng: any, browserType: any, ipAddress: any,secretCode:any) => {
           if (!this.showHelp) {
             this.uniqueId = id;
             this.patientId = patientid;
             this.patientLat = patientLat;
             this.patientLng = patientLng;
+            this.browserType = browserType;
+            this.ipAddress = ipAddress;
+            this.secretCode=secretCode;
             this.showHelp = true;
             this.apportisService.connection.on('helpNowCancelled', () => {
               this.showHelp = false;
@@ -160,6 +188,11 @@ export class TopMenuComponent implements OnInit {
       info.latitude = position.coords.latitude;
       info.longitude = position.coords.longitude;
     }
+
+    //getting browser type and ipaddress
+    info.browserType = this.getBrowserType();
+    info.ip = this.userService.getIpaddress();
+    info.secretCode="";
 
     this.patientService.helpNow(info).subscribe(status => {
       if (!status) {
@@ -222,4 +255,25 @@ export class TopMenuComponent implements OnInit {
       }
     )
   }
+
+  public getBrowserType() {
+    const agent = window.navigator.userAgent.toLowerCase()
+    switch (true) {
+      case agent.indexOf('edge') > -1:
+        return 'edge';
+      case agent.indexOf('opr') > -1 && !!(<any>window).opr:
+        return 'opera';
+      case agent.indexOf('chrome') > -1 && !!(<any>window).chrome:
+        return 'chrome';
+      case agent.indexOf('trident') > -1:
+        return 'ie';
+      case agent.indexOf('firefox') > -1:
+        return 'firefox';
+      case agent.indexOf('safari') > -1:
+        return 'safari';
+      default:
+        return 'other';
+    }
+  }
+
 }
