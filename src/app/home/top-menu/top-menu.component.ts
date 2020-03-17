@@ -112,9 +112,7 @@ export class TopMenuComponent implements OnInit {
 
             //call the method for insert session
             _this.patientService.insertSession(session).subscribe((res: any) => {
-              
-              _this.router.navigate(['/clinicianvideo/show', info.sessionId,_this.uniqueId, _this.patientId, zipcode,county]);
-
+              _this.router.navigate(['/clinicianvideo/show', info.sessionId,_this.uniqueId,res, _this.patientId, zipcode,county]);
             })
 
                       }
