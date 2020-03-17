@@ -28,8 +28,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   @ViewChild('subscriberDivFirstVisitor') subscriberDivFirstVisitor: ElementRef;
   @Input("sessionId") sessionId: string;
   public event: any;
-  public width="100%!important";
-  public height="100%!important"
+  public height=100;
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: CommonTokboxService
     , private userService: UserService
@@ -61,9 +60,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
               this.audioStream = event.stream;
               this.subscriber = this.session.subscribe(this.event.stream);
             }
-           // this.subscriber.element.style.width="100%";
-            //this.subscriber.element.style.height="100%";
-
             this.subscribers.push(this.subscriber);
             this.streams.push(this.event.stream);
             this.publisher.moveRightCorner();
@@ -97,6 +93,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       this.apportisService.connection.on('helpNowInvitation', (id: any, sessionId: any) => {
         if (sessionId) {
           this.isFirstVisitor=true;
+          this.height=50;
           this.tokboxService.getToken(sessionId).subscribe((info: any) => {
             this.tokboxService.initSession(info.token).then((session: OT.Session) => {
               this.session = session;
