@@ -51,7 +51,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           this.session.on('streamCreated', (event) => {
             // let subscriber;
             if (event.stream.hasVideo) {
-              this.videoStream = this.event.stream;
+              this.videoStream = event.stream;
               this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
                 if (err) {
                   alert(err.message);
