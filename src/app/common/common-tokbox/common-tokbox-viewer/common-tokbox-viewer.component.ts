@@ -48,7 +48,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           this.session.on('streamCreated', (event) => {
             this.event = event;
             // let subscriber;
-            if (event.stream.hasVideo) {
+            if (this.event.stream.hasVideo) {
               this.videoStream = this.event.stream;
               this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
                 if (err) {
@@ -58,7 +58,11 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             }
             else {
               this.audioStream = event.stream;
-              this.subscriber = this.session.subscribe(this.event.stream);
+              this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+                if (err) {
+                  alert(err.message);
+                }
+              });
             }
             this.subscribers.push(this.subscriber);
             this.streams.push(this.event.stream);
@@ -109,12 +113,24 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
               }
               else {
                 this.audioStream = this.event.stream;
-                this.subscriber = this.session.subscribe(this.event.stream);
+                this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
+                  if (err) {
+                    alert(err.message);
+                  }
+                });
               }
               this.subscribers.push(this.subscriber);
               this.streams.push(this.event.stream);
-              this.publisher.moveRightCorner();
-              this.changeDetectorRef.detectChanges();
+              //this.publisher.moveRightCorner();
+              //this.changeDetectorRef.detectChanges();
+            });
+            this.session.on('streamDestroyed', (event) => {
+              this.ngZone.run(() => {
+                this.session.off('streamDestroyed');
+                this.session.off('streamCreated');
+                this.publisher.unpublish();
+                this.redirect();
+              });
             });
             })
               .then(() => this.tokboxService.connect().then(() => {
