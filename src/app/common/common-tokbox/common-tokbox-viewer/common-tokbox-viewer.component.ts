@@ -121,8 +121,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
               }
               this.subscribers.push(this.subscriber);
               this.streams.push(this.event.stream);
-              //this.publisher.moveRightCorner();
-              //this.changeDetectorRef.detectChanges();
+              this.publisher.moveRightCorner();
+              this.changeDetectorRef.detectChanges();
             });
             this.session.on('streamDestroyed', (event) => {
               this.ngZone.run(() => {
