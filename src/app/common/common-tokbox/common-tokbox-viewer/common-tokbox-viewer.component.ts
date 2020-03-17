@@ -23,6 +23,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   public subscribers: Array<any> = [];
   public subscriber: OT.Subscriber;
   isFirstVisitor:boolean=false;
+  is_Patient:boolean=true;
   @ViewChild('publisher') publisher: CommonPublisherComponent;
   @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
   @ViewChild('subscriberDivFirstVisitor') subscriberDivFirstVisitor: ElementRef;
@@ -41,16 +42,18 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
 
 
   ngOnInit() {
+    if(this.is_Patient){
     if (this.sessionId) {
+      this.is_Patient=false;
       this.tokboxService.getToken(this.sessionId).subscribe((info: any) => {
         this.tokboxService.initSession(info.token).then((session: OT.Session) => {
           this.session = session;
           this.session.on('streamCreated', (event) => {
-            this.event = event;
+            var event = event;
             // let subscriber;
-            if (this.event.stream.hasVideo) {
+            if (event.stream.hasVideo) {
               this.videoStream = this.event.stream;
-              this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+              this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
                 if (err) {
                   alert(err.message);
                 }
@@ -58,14 +61,14 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             }
             else {
               this.audioStream = event.stream;
-              this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+              this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
                 if (err) {
                   alert(err.message);
                 }
               });
             }
             this.subscribers.push(this.subscriber);
-            this.streams.push(this.event.stream);
+            this.streams.push(event.stream);
             this.publisher.moveRightCorner();
             this.changeDetectorRef.detectChanges();
           });
@@ -91,36 +94,38 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     else {
       this.router.navigate(['/app/dashboard']);
     }
+  }
 
     ///
     if (this.apportisService.isConnected) {
       this.apportisService.connection.on('helpNowInvitation', (id: any, sessionId: any) => {
         if (sessionId) {
           this.isFirstVisitor=true;
+
           this.height=50;
           this.tokboxService.getToken(sessionId).subscribe((info: any) => {
             this.tokboxService.initSession(info.token).then((session: OT.Session) => {
               this.session = session;
               this.session.on('streamCreated', (event) => {
-                this.event = event;
+                //this.event = event;
               if (this.event.stream.hasVideo) {
-                this.videoStream = this.event.stream;
-                this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
+                this.videoStream = event.stream;
+                this.subscriber = this.session.subscribe(event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
                   if (err) {
                     alert(err.message);
                   }
                 });
               }
               else {
-                this.audioStream = this.event.stream;
-                this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
+                this.audioStream = event.stream;
+                this.subscriber = this.session.subscribe(event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
                   if (err) {
                     alert(err.message);
                   }
                 });
               }
               this.subscribers.push(this.subscriber);
-              this.streams.push(this.event.stream);
+              this.streams.push(event.stream);
               this.publisher.moveRightCorner();
               this.changeDetectorRef.detectChanges();
             });
