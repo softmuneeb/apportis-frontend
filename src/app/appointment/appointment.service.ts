@@ -50,10 +50,12 @@ export class AppointmentService {
     return this.http.get(this.baseUrl + '/appointment/clinic/types?clinicId=' + clinicId)
   }
 
-  public checkIn(appointmentId,latitude,longitude) {
+  public checkIn(appointmentId,latitude,longitude,ip,browserType) {
     return this.http.post(this.baseUrl + '/patient/Checkin?appointmentId=' + appointmentId, {
       Latitude:latitude,
-      Longitude:longitude
+      Longitude:longitude,
+      Ip:ip,
+      BrowserType:browserType
     });
   }
 }

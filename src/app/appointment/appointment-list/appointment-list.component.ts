@@ -38,6 +38,7 @@ export class AppointmentListComponent implements OnInit {
   }
 
   public connect(element) {
+    debugger;
     this.userService.appointmentId = element.appointmentId;
     this.userService.getSessionId().subscribe((info: any) => {
       if (info) {

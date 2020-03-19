@@ -4,6 +4,7 @@ import { Role } from '../common';
 import { ApportisHubService } from '../apportis.hub.service';
 import { StringUtil } from '../common/utils/string.util';
 import { Router } from '@angular/router';
+import { PatientService } from '../patient/patient.service';
 
 @Component({
   selector: 'app-home',
@@ -14,6 +15,8 @@ export class HomeComponent implements OnInit {
 
   public showCheckIn: boolean = false;
   public objAppt: any = {};
+  private browserType;
+  private ipAddress;
 
   isSidenavActive: boolean = false;
   public roleMenuitems;
@@ -35,6 +38,7 @@ export class HomeComponent implements OnInit {
 
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
+   , private patientService: PatientService
     , private router: Router) { }
 
   ngOnInit() {
@@ -42,6 +46,7 @@ export class HomeComponent implements OnInit {
       if (status && this.apportisHubservice.connection) {
         this.apportisHubservice.connection.on('patientCheckedIn', (objAppt: any) => {
           if (objAppt) {
+            debugger;
             this.objAppt = objAppt;
             this.objAppt.appointmentDt = new Date(objAppt.appointmentDt + ' ' + objAppt.startTime)
             this.showCheckIn = true;
@@ -59,11 +64,13 @@ export class HomeComponent implements OnInit {
   }
 
   public confirmCheckIn() {
+    debugger;
     this.showCheckIn = false;
     var _this = this;
-    _this.userService.appointmentId=_this.objAppt.appointmentId
+    _this.userService.appointmentId = _this.objAppt.appointmentId
     var geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: _this.objAppt.latitude, lng: _this.objAppt.longitude } }, function (results, status) {
+     
       if (results[1]) {
         for (var i = 0; i < results.length; i++) {
           if (results[i].types[0] === "postal_code") {
@@ -73,7 +80,24 @@ export class HomeComponent implements OnInit {
             var county = results[i].address_components[0].long_name;
           }
         }
-            _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId,_this.objAppt.uniqueId, _this.objAppt.patientId, zipcode,county]);
+        //call the method for insert session
+        var session = {
+          appointmentId: _this.objAppt.appointmentId,
+          patientId:  _this.objAppt.patientId,
+          clinicianId: 0,
+          anonymousUserId: 0,
+          latitude: _this.objAppt.latitude,
+          longitude: _this.objAppt.longitude,
+          ipAddress: _this.objAppt.ip,
+          browserType: _this.objAppt.browserType,
+          secretCode:0
+        }
+        _this.patientService.insertSession(session).subscribe((res: any) => {
+          debugger;
+          _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0,res.sessionId,res.secretCode, _this.objAppt.patientId, zipcode, county]);
+        })
+
+       
       }
     });
   }

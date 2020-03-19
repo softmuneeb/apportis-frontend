@@ -27,6 +27,7 @@ import {MatSidenavModule} from '@angular/material';
 import {MatRadioModule} from '@angular/material/radio';
 import { AvatarModule } from 'ngx-avatar';
 import { NgxTimerModule } from 'ngx-timer';
+import { PatientService } from './patient/patient.service';
 
 
 
@@ -110,6 +111,7 @@ const customNotifierOptions: NotifierOptions = {
   ],
   providers: [
     [DatePipe],
+    PatientService,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: TokenInterceptor,

@@ -18,7 +18,12 @@ export class PatientAppointmentListComponent implements OnInit {
   displayedColumns: string[] = ['appointmentDt', 'clinicianName', 'checkIn'];
   public apptList;
   public noAvailAppointment: boolean;
+  private browserType;
+  private ipAddress;
+  
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
+
+
   constructor(private userService: UserService
     , private appointmentService: AppointmentService
     , private router: Router
@@ -55,7 +60,10 @@ export class PatientAppointmentListComponent implements OnInit {
 
   }
   private sendConnect(position) {
-    this.appointmentService.checkIn(this.userService.appointmentId,position.coords.latitude,position.coords.longitude).subscribe((info: any) => {
+       //getting browser type and ipaddress
+       this.browserType = this.getBrowserType();
+       this.ipAddress = this.userService.getIpaddress();
+    this.appointmentService.checkIn(this.userService.appointmentId,position.coords.latitude,position.coords.longitude,this.ipAddress,this.browserType).subscribe((info: any) => {
       if (info) {
         this.router.navigate(['/app/video/show', info.sessionId]);
       }
@@ -64,6 +72,27 @@ export class PatientAppointmentListComponent implements OnInit {
         this.notifier.notify("error", "Clinician is not ready yet. Please try again after sometime.")
       }
     })
+  }
+
+
+  public getBrowserType() {
+    const agent = window.navigator.userAgent.toLowerCase()
+    switch (true) {
+      case agent.indexOf('edge') > -1:
+        return 'edge';
+      case agent.indexOf('opr') > -1 && !!(<any>window).opr:
+        return 'opera';
+      case agent.indexOf('chrome') > -1 && !!(<any>window).chrome:
+        return 'chrome';
+      case agent.indexOf('trident') > -1:
+        return 'ie';
+      case agent.indexOf('firefox') > -1:
+        return 'firefox';
+      case agent.indexOf('safari') > -1:
+        return 'safari';
+      default:
+        return 'other';
+    }
   }
   //Check if the user is 30 minute or less from their appointment time
   checkAppointmentTime(item: any) {
