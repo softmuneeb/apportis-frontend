@@ -7,11 +7,12 @@ import { PublisherComponent } from '../publisher/publisher.component';
 import { Role } from 'src/app/common';
 import { NotifierService } from "angular-notifier";
 import { PatientService } from 'src/app/patient/patient.service';
+import { ApportisHubService } from 'src/app/apportis.hub.service';
 
 @Component({
     selector: 'app-tokbox',
     templateUrl: './tokbox.component.html',
-    providers: [TokboxService,PatientService]
+    providers: [TokboxService, PatientService]
 })
 export class TokboxComponent implements OnInit, OnDestroy {
     public session: OT.Session;
@@ -29,14 +30,22 @@ export class TokboxComponent implements OnInit, OnDestroy {
         , private notifier: NotifierService
         , private ngZone: NgZone
         , private route: ActivatedRoute
-        , private patientService: PatientService) {
+        , private patientService: PatientService
+        , private apportisHubService: ApportisHubService) {
     }
 
     ngOnInit() {
 
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
-
+                ///get secretcode
+                if (this.apportisHubService.isConnected) {
+                    this.apportisHubService.connection.on('helpNowSecretCode', (code: any) => {
+                       debugger;
+                       this.apportisHubService.closeConenction();
+                        console.log(code);
+                    });
+                }
                 if (params['invitation'] != undefined && params['invitation']) {
 
                     this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'], params['sessionId']).subscribe(data => {
@@ -141,7 +150,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
         this.session = null;
     }
     public closeVideo() {
-        debugger
         this.session.off('streamDestroyed');
         this.session.off('streamCreated');
         this.ngZone.run(() => {

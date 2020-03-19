@@ -105,7 +105,7 @@ export class SigninComponent implements OnInit {
         this.apportisHubService.connection.on('ClinicianAvailable', (data: any) => {
           this.apportisHubService.connection.off('ClinicianAvailable');
 
-          this.apportisHubService.closeConenction();
+         // this.apportisHubService.closeConenction();
           this.isHelpNowRequested = false;
           if (data.status) {
             this.userService.isHelpFromSignin = true;

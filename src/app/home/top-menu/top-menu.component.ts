@@ -107,7 +107,8 @@ export class TopMenuComponent implements OnInit {
               longitude: _this.patientLng,
               ipAddress: _this.ipAddress,
               browserType: _this.browserType,
-              secretCode:_this.secretCode
+              secretCode:_this.secretCode,
+              uniqueId:_this.uniqueId
             }
 
             //call the method for insert session
