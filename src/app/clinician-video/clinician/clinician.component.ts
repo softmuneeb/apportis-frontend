@@ -37,7 +37,7 @@ export class ClinicianComponent implements OnInit {
   zipcode: string = "";
   patientId: number;
   sessionId: string;
-  s_id:number;
+  s_id: number;
   patientTitle: string;
   locationdetails: any;
   patientdetails: any;
@@ -47,11 +47,12 @@ export class ClinicianComponent implements OnInit {
   filternotes: any = [];
   patientNote: any = [];
   appointmentDt: any = null;
-  notes:string="";
+  notes: string = "";
   uniqueId: string;
-  toeditNotes="";
-  enableEdit:boolean=false;
-  isReadonly:boolean=false;
+  toeditNotes = "";
+  secretCode = "";
+  enableEdit: boolean = false;
+  isReadonly: boolean = false;
 
 
   constructor(private userService: UserService,
@@ -78,11 +79,12 @@ export class ClinicianComponent implements OnInit {
       this.orgLogoImageUrl = logo;
     });
     this.route.params.subscribe(params => {
-      console.log("params",params)
+      console.log("params", params)
       if (params['sessionId']) {
-        
-        this.s_id=params['s_id'];
-        
+
+        this.s_id = params['s_id'];
+        this.secretCode = params['secretCode'];
+
         this.sessionId = params['sessionId'];
         if (params['uniqueId'] != 'undefined' && params['uniqueId'] != 'undefined') {
           this.uniqueId = params['uniqueId']
@@ -209,58 +211,57 @@ export class ClinicianComponent implements OnInit {
 
   openModelNotes() {
     const dialogRef = this.dialog.open(ClinicianPopupComponent, {
-        width: '50%',
+      width: '50%',
       data: this.patientNote
     });
   }
 
-  saveNotes()
-  {
-    this.toeditNotes=this.notes;
+  saveNotes() {
+    this.toeditNotes = this.notes;
 
-    var notesdetails={
-      sessionID:this.s_id,
-      notes:this.notes,
-      createUserId:0,
-      createdTs:"",
-      updateUserId:0,
-      updatedTs:""
+    var notesdetails = {
+      sessionID: this.s_id,
+      notes: this.notes,
+      createUserId: 0,
+      createdTs: "",
+      updateUserId: 0,
+      updatedTs: ""
     }
 
-    if(!this.enableEdit){
+    if (!this.enableEdit) {
       this.patientService.insertNotes(notesdetails).subscribe((res: any) => {
-       this.enableEdit=true;
-       this.isReadonly=true;
-       this.notes="";
+        this.enableEdit = true;
+        this.isReadonly = true;
+        this.notes = "";
         this.patientService.getPatientNote(this.s_id).subscribe(
           (note: any) => {
             this.patientNote = note;
             this.filternotes = this.patientNote.slice(0, 2);
           }
         );
-    
-        }) 
+
+      })
     }
-    else{
+    else {
       this.patientService.updateNotes(notesdetails).subscribe((res: any) => {
-        this.isReadonly=true;
-        this.enableEdit=true;
-        this.notes="";
+        this.isReadonly = true;
+        this.enableEdit = true;
+        this.notes = "";
         this.patientService.getPatientNote(this.s_id).subscribe(
           (note: any) => {
             this.patientNote = note;
             this.filternotes = this.patientNote.slice(0, 2);
           }
         );
-    
-        }) 
+
+      })
     }
- 
+
   }
-  
-  editNotes(){
-  this.isReadonly=false;
-  this.notes=this.toeditNotes;
+
+  editNotes() {
+    this.isReadonly = false;
+    this.notes = this.toeditNotes;
   }
 
   onRegister(): void {
@@ -276,6 +277,20 @@ export class ClinicianComponent implements OnInit {
         this.patientdetails = patientinfo;
         this.appointmentDt = patientinfo.appointmentDt;
       });
+      //update patientid
+      var details = {
+        secretCode: this.secretCode,
+        patientId: this.patientId
+      }
+      this.patientService.updateNotesAfterRegister(details).subscribe((res: any) => {
+        this.patientService.getPatientNote(this.s_id).subscribe(
+          (note: any) => {
+            this.patientNote = note;
+            this.filternotes = this.patientNote.slice(0, 2);
+          }
+        );
+
+      })
 
     })
     dialogRef.afterClosed().subscribe(result => {
@@ -307,8 +322,8 @@ export class ClinicianComponent implements OnInit {
   }
 
   invite() {
-    var email="vinoop.purakkal@expeedsoftware.com";
-    this.patientService.sendInvitation(this.uniqueId,this.sessionId,email).subscribe(x=>{
+    var email = "vinoop.purakkal@expeedsoftware.com";
+    this.patientService.sendInvitation(this.uniqueId, this.sessionId, email).subscribe(x => {
       console.log(x);
     });
   }

@@ -77,6 +77,10 @@ export class PatientService {
         return this.http.post(this.baseUrl + '/patient/updatenotes',notes);
     }
 
+    public updateNotesAfterRegister(data:any){
+        return this.http.post(this.baseUrl + '/patient/updatenotesregister',data);
+    }
+
     public connectToClinician(clinicianId:number,uniqueId:string,sessionId) {
         let info: any = {
             Clinician:clinicianId,
