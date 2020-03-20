@@ -1,7 +1,15 @@
-<div *ngIf="session" class="video-view">
-    <app-publisher (videoClosed)="closeVideo()" #publisher [session]="session"></app-publisher>
-    <div #subscriberDiv></div>
-    <a id="lnkClose" class="grid-link" (click)="closeVideo()">
-        <i class="fas fa-times video-close" aria-hidden="true"></i>
-    </a>
+<div>
+
+  
+    <div *ngIf="session" class="video-view">
+        <app-publisher (videoClosed)="closeVideo()" #publisher [session]="session"></app-publisher>
+        <div #subscriberDiv></div>
+        <a id="lnkClose" class="grid-link" (click)="closeVideo()">
+            <i class="fas fa-times video-close" aria-hidden="true"></i>
+            <i class="video-label" aria-hidden="true" *ngIf="secretCode">Your Secret code is {{ secretCode }}</i>
+        </a>
+    </div>
+
+
+
 </div>

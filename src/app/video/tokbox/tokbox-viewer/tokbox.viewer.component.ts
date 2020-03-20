@@ -21,8 +21,10 @@ export class TokboxComponent implements OnInit, OnDestroy {
     public audioStream: OT.Stream;
     public subscribers: Array<any> = [];
     public subscriber: OT.Subscriber;
+    secretCode:any;
     @ViewChild('publisher') publisher: PublisherComponent;
     @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
+
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -35,7 +37,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit() {
-
+debugger
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
                 ///get secretcode
@@ -43,7 +45,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.apportisHubService.connection.on('helpNowSecretCode', (code: any) => {
                        debugger;
                        this.apportisHubService.closeConenction();
-                        console.log(code);
+                         console.log("secretcode",code);
+                        this.secretCode=code;
                     });
                 }
                 if (params['invitation'] != undefined && params['invitation']) {
