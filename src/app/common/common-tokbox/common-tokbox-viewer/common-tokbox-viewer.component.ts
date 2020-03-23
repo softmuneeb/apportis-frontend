@@ -72,6 +72,13 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                   });
                // }
               }
+              /////
+              this.subscriber.on('videoDimensionsChanged', function(event) {
+                this.subscriber.element.style.width = event.newValue.width + 'px';
+                this.subscriber.element.style.height = event.newValue.height + 'px';
+                // You may want to adjust other UI.
+              });
+              ///////
              // if (this.is_Patient) {
                 this.subscribers.push(this.subscriber);
                 this.streams.push(event.stream);
@@ -80,11 +87,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                 this.is_Patient = false;
              // }
             });
-            this.subscriber.on('videoDimensionsChanged', function(event) {
-              this.subscriber.element.style.width = event.newValue.width + 'px';
-              this.subscriber.element.style.height = event.newValue.height + 'px';
-              // You may want to adjust other UI.
-            });
+
             this.session.on('streamDestroyed', (event) => {
               this.ngZone.run(() => {
                 this.session.off('streamDestroyed');
