@@ -194,3 +194,10 @@ textarea:focus {
     left: 10px!important;
   }
 }}
+
+.viewcursor{
+  cursor: pointer;
+  color: var(--background-primary)!important;
+  text-decoration: underline!important;
+  font-size: 12px!important;
+}

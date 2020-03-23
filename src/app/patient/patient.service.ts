@@ -98,4 +98,10 @@ export class PatientService {
         };
         return this.http.post(this.baseUrl + '/patient/send-invitation',info);
       }
+
+
+    public getanonymousId(code: string){
+        return this.http.get(this.baseUrl + '/patient/anonymousid/?code=' + code);
+    }
+
 }

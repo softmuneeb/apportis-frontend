@@ -12,6 +12,7 @@ export class SecretcodePopupComponent implements OnInit {
 
   constructor(private dialogRef: MatDialogRef<SecretcodePopupComponent>) { }
   @Output() messageEvent = new EventEmitter<string>();
+  @Output() anonymoususerEvent = new EventEmitter<string>();
   
   ngOnInit() {
   }
@@ -24,5 +25,6 @@ export class SecretcodePopupComponent implements OnInit {
       this.messageEvent.emit(this.secretcode);
       this.dialogRef.close();
     }
+  
 
 }

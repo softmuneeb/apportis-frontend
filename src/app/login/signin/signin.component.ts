@@ -58,14 +58,28 @@ export class SigninComponent implements OnInit {
 
   public openPopup(){ 
       const dialogRef = this.dialog.open(SecretcodePopupComponent, {
-          width: '35%',
+          width: '25%',
         data:""
       });
+      
       dialogRef.componentInstance.messageEvent.subscribe(($event:any)=>{
+        debugger;
         let event = $event;
         this.secretCode = event;
-        console.log("secretCode",this.secretCode)
-        this.helpNow();
+        if(this.secretCode==undefined){
+          this.helpNow();
+        }
+        else{
+          this.patientService.getanonymousId(this.secretCode).subscribe((id: any) => {
+            if(id>0){
+              this.helpNow();
+            }
+            else{
+              this.msgbox.alert('Invalid Request Code', '');
+            }
+          });
+        }
+        
       })
     
       
