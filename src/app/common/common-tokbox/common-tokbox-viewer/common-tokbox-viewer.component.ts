@@ -52,6 +52,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.session = session;
             this.session.on('streamCreated', (event) => {
               this.event = event;
+              this.isFirstVisitor=false;
               // let subscriber;
              // if (event.stream.hasVideo && this.is_Patient) {
               if (event.stream.hasVideo) {
@@ -81,7 +82,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                    // if (event.stream.hasVideo && this.is_Patient) {
                     if (this.event.stream.hasVideo) {
                       this.videoStream = event.stream;
-                      this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+                      this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
                         if (err) {
                           alert(err.message);
                         }
@@ -90,7 +91,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                     else {
                      // if (this.is_Patient) {
                         this.audioStream = this.event.stream;
-                        this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+                        this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
                           if (err) {
                             alert(err.message);
                           }
@@ -110,13 +111,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                 });
               }
               ////
-              /////
-              this.subscriber.on('videoDimensionsChanged', function(event) {
-                this.subscriber.element.style.width = event.newValue.width + 'px';
-                this.subscriber.element.style.height = event.newValue.height + 'px';
-                // You may want to adjust other UI.
-              });
-              ///////
              // if (this.is_Patient) {
                 this.subscribers.push(this.subscriber);
                 this.streams.push(event.stream);
