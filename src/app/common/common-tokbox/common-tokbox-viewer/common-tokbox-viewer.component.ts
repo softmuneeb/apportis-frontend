@@ -72,6 +72,52 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                   });
                // }
               }
+              ////
+              if (this.apportisService.isConnected) {
+                this.apportisService.connection.on('helpNowInvitation', (id: any, sessionId: any) => {
+                  this.session.on('streamCreated', (event) => {
+                    this.event = event;
+                    // let subscriber;
+                   // if (event.stream.hasVideo && this.is_Patient) {
+                    if (event.stream.hasVideo) {
+                      this.videoStream = event.stream;
+                      this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+                        if (err) {
+                          alert(err.message);
+                        }
+                      });
+                    }
+                    else {
+                     // if (this.is_Patient) {
+                        this.audioStream = event.stream;
+                        this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+                          if (err) {
+                            alert(err.message);
+                          }
+                        });
+                     // }
+                    }
+                    /////
+                    this.subscriber.on('videoDimensionsChanged', function(event) {
+                      this.subscriber.element.style.width = event.newValue.width + 'px';
+                      this.subscriber.element.style.height = event.newValue.height + 'px';
+                      // You may want to adjust other UI.
+                    });
+                    ///////
+                   // if (this.is_Patient) {
+                      this.subscribers.push(this.subscriber);
+                      this.streams.push(event.stream);
+                      this.publisher.moveRightCorner();
+                      this.changeDetectorRef.detectChanges();
+                      this.is_Patient = false;
+                      this.tokboxService.connect().then(() => {
+                        this.publisher.publish();
+                      })
+                   // }
+                  });
+                });
+              }
+              ////
               /////
               this.subscriber.on('videoDimensionsChanged', function(event) {
                 this.subscriber.element.style.width = event.newValue.width + 'px';
