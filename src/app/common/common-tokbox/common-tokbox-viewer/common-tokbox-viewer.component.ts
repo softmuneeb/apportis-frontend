@@ -22,6 +22,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   public videoStream: OT.Stream;
   public audioStream: OT.Stream;
   public subscribers: Array<any> = [];
+  public subscribersCount: Array<any> = [];
   public subscriber: OT.Subscriber;
   isFirstVisitor: boolean = false;
   is_Patient: boolean = true;
@@ -52,6 +53,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.session = session;
             this.session.on('streamCreated', (event) => {
               this.event = event;
+              this.subscribersCount.push(event);
               // let subscriber;
              // if (event.stream.hasVideo && this.is_Patient) {
               if (event.stream.hasVideo) {
