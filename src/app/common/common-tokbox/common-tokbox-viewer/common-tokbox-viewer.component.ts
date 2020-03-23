@@ -45,7 +45,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
 
 
   ngOnInit() {
-    if (this.is_Patient) {
+   // if (this.is_Patient) {
       if (this.sessionId) {
         this.tokboxService.getToken(this.sessionId).subscribe((info: any) => {
           this.tokboxService.initSession(info.token).then((session: OT.Session) => {
@@ -53,7 +53,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.session.on('streamCreated', (event) => {
               this.event = event;
               // let subscriber;
-              if (event.stream.hasVideo && this.is_Patient) {
+             // if (event.stream.hasVideo && this.is_Patient) {
+              if (event.stream.hasVideo) {
                 this.videoStream = event.stream;
                 this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
                   if (err) {
@@ -62,24 +63,28 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                 });
               }
               else {
-                if (this.is_Patient) {
+               // if (this.is_Patient) {
                   this.audioStream = event.stream;
                   this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
                     if (err) {
                       alert(err.message);
                     }
                   });
-                }
+               // }
               }
-              if (this.is_Patient) {
+             // if (this.is_Patient) {
                 this.subscribers.push(this.subscriber);
                 this.streams.push(event.stream);
                 this.publisher.moveRightCorner();
                 this.changeDetectorRef.detectChanges();
                 this.is_Patient = false;
-              }
+             // }
             });
-
+            this.subscriber.on('videoDimensionsChanged', function(event) {
+              this.subscriber.element.style.width = event.newValue.width + 'px';
+              this.subscriber.element.style.height = event.newValue.height + 'px';
+              // You may want to adjust other UI.
+            });
             this.session.on('streamDestroyed', (event) => {
               this.ngZone.run(() => {
                 this.session.off('streamDestroyed');
@@ -101,54 +106,54 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       else {
         this.router.navigate(['/app/dashboard']);
       }
-    }
+    //}
 
     ///
-    if (this.apportisService.isConnected) {
-      this.apportisService.connection.on('helpNowInvitation', (id: any, sessionId: any) => {
-        if (sessionId) {
-          this.isFirstVisitor = true;
+    // if (this.apportisService.isConnected) {
+    //   this.apportisService.connection.on('helpNowInvitation', (id: any, sessionId: any) => {
+    //     if (sessionId) {
+    //       this.isFirstVisitor = true;
 
-          this.height = 50;
-          this.tokboxService.getToken(sessionId).subscribe((info: any) => {
-            this.tokboxService.initSession(info.token).then((session: OT.Session) => {
-              this.session = session;
-              if (this.event.stream.hasVideo) {
-                this.videoStream = this.event.stream;
-                this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
-                  if (err) {
-                    alert(err.message);
-                  }
-                });
-              }
-              else {
-                this.audioStream = this.event.stream;
-                this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
-                  if (err) {
-                    alert(err.message);
-                  }
-                });
-              }
-              this.subscribers.push(this.subscriber);
-              this.streams.push(this.event.stream);
-              this.publisher.moveRightCorner();
-              this.changeDetectorRef.detectChanges();
-            })
-              .then(() => this.tokboxService.connect().then(() => {
-                this.publisher.publish();
-              }))
-              .catch((err) => {
-                this.notifier.getConfig().behaviour.autoHide = false;
-                this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
-              });
-          });
-        }
-        else {
-          this.router.navigate(['/app/dashboard']);
-        }
-        console.log("helpNowInvitation");
-      });
-    }
+    //       this.height = 50;
+    //       this.tokboxService.getToken(sessionId).subscribe((info: any) => {
+    //         this.tokboxService.initSession(info.token).then((session: OT.Session) => {
+    //           this.session = session;
+    //           if (this.event.stream.hasVideo) {
+    //             this.videoStream = this.event.stream;
+    //             this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
+    //               if (err) {
+    //                 alert(err.message);
+    //               }
+    //             });
+    //           }
+    //           else {
+    //             this.audioStream = this.event.stream;
+    //             this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
+    //               if (err) {
+    //                 alert(err.message);
+    //               }
+    //             });
+    //           }
+    //           this.subscribers.push(this.subscriber);
+    //           this.streams.push(this.event.stream);
+    //           this.publisher.moveRightCorner();
+    //           this.changeDetectorRef.detectChanges();
+    //         })
+    //           .then(() => this.tokboxService.connect().then(() => {
+    //             this.publisher.publish();
+    //           }))
+    //           .catch((err) => {
+    //             this.notifier.getConfig().behaviour.autoHide = false;
+    //             this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
+    //           });
+    //       });
+    //     }
+    //     else {
+    //       this.router.navigate(['/app/dashboard']);
+    //     }
+    //     console.log("helpNowInvitation");
+    //   });
+    // }
   }
 
 
