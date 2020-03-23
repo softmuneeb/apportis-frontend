@@ -50,7 +50,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
         this.tokboxService.getToken(this.sessionId).subscribe((info: any) => {
           this.tokboxService.initSession(info.token).then((session: OT.Session) => {
             this.session = session;
-            this.isFirstVisitor=false;
             this.session.on('streamCreated', (event) => {
               this.event = event;
               // let subscriber;
@@ -82,7 +81,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                    // if (event.stream.hasVideo && this.is_Patient) {
                     if (this.event.stream.hasVideo) {
                       this.videoStream = event.stream;
-                      this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
+                      this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
                         if (err) {
                           alert(err.message);
                         }
@@ -91,7 +90,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                     else {
                      // if (this.is_Patient) {
                         this.audioStream = this.event.stream;
-                        this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
+                        this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
                           if (err) {
                             alert(err.message);
                           }
