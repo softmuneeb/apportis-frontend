@@ -23,7 +23,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   public audioStream: OT.Stream;
   public subscribers: Array<any> = [];
   public subscriber: OT.Subscriber;
-  isFirstVisitor: boolean = false;
+  isFirstVisitor: boolean = true;
   is_Patient: boolean = true;
   @ViewChild('publisher') publisher: CommonPublisherComponent;
  @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
@@ -47,6 +47,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   ngOnInit() {
    // if (this.is_Patient) {
       if (this.sessionId) {
+        this.isFirstVisitor=false;
         this.tokboxService.getToken(this.sessionId).subscribe((info: any) => {
           this.tokboxService.initSession(info.token).then((session: OT.Session) => {
             this.session = session;
