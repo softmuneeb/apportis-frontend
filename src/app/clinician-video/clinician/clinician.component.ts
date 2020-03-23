@@ -322,7 +322,7 @@ export class ClinicianComponent implements OnInit {
   }
 
   invite() {
-    var email = "vinoop.purakkal@expeedsoftware.com";
+    var email = "vinuxlnt@gmail.com";//"vinoop.purakkal@expeedsoftware.com";
     this.patientService.sendInvitation(this.uniqueId, this.sessionId, email).subscribe(x => {
       console.log(x);
     });
