@@ -47,10 +47,10 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   ngOnInit() {
    // if (this.is_Patient) {
       if (this.sessionId) {
-        this.isFirstVisitor=false;
         this.tokboxService.getToken(this.sessionId).subscribe((info: any) => {
           this.tokboxService.initSession(info.token).then((session: OT.Session) => {
             this.session = session;
+            this.isFirstVisitor=false;
             this.session.on('streamCreated', (event) => {
               this.event = event;
               // let subscriber;
