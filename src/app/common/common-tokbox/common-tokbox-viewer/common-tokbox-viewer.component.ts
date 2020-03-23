@@ -74,43 +74,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                // }
               }
               ////
-              if (this.apportisService.isConnected) {
-                this.apportisService.connection.on('helpNowInvitation', (id: any, sessionId: any) => {
-                    // let subscriber;
-                    this.isFirstVisitor=true;
-                    this.height = 50;
-                   // if (event.stream.hasVideo && this.is_Patient) {
-                    if (this.event.stream.hasVideo) {
-                      this.videoStream = event.stream;
-                      this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
-                        if (err) {
-                          alert(err.message);
-                        }
-                      });
-                    }
-                    else {
-                     // if (this.is_Patient) {
-                        this.audioStream = this.event.stream;
-                        this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
-                          if (err) {
-                            alert(err.message);
-                          }
-                        });
-                     // }
-                    }
-                   // if (this.is_Patient) {
-                      this.subscribers.push(this.subscriber);
-                      this.streams.push(this.event.stream);
-                      this.publisher.moveRightCorner();
-                      this.changeDetectorRef.detectChanges();
-                      this.is_Patient = false;
-                      this.tokboxService.connect().then(() => {
-                        this.publisher.publish();
-                      })
-                   // }
-                });
-              }
-              ////
              // if (this.is_Patient) {
                 this.subscribers.push(this.subscriber);
                 this.streams.push(event.stream);
@@ -142,7 +105,46 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
         this.router.navigate(['/app/dashboard']);
       }
     //}
-
+            /////
+            if (this.apportisService.isConnected) {
+              this.apportisService.connection.on('helpNowInvitation', (id: any, sessionId: any) => {
+                  // let subscriber;
+                  this.isFirstVisitor=true;
+                  this.height = 50;
+                  this.session.on('streamCreated', (event) => {
+                 // if (event.stream.hasVideo && this.is_Patient) {
+                  if (event.stream.hasVideo) {
+                    this.videoStream = event.stream;
+                    this.subscriber = this.session.subscribe(event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
+                      if (err) {
+                        alert(err.message);
+                      }
+                    });
+                  }
+                  else {
+                   // if (this.is_Patient) {
+                      this.audioStream = event.stream;
+                      this.subscriber = this.session.subscribe(event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
+                        if (err) {
+                          alert(err.message);
+                        }
+                      });
+                   // }
+                  }
+                 // if (this.is_Patient) {
+                    this.subscribers.push(this.subscriber);
+                    this.streams.push(event.stream);
+                    this.publisher.moveRightCorner();
+                    this.changeDetectorRef.detectChanges();
+                    this.is_Patient = false;
+                    this.tokboxService.connect().then(() => {
+                      this.publisher.publish();
+                    })
+                  });
+                 // }
+              });
+            }
+            ////
     ///
     // if (this.apportisService.isConnected) {
     //   this.apportisService.connection.on('helpNowInvitation', (id: any, sessionId: any) => {
