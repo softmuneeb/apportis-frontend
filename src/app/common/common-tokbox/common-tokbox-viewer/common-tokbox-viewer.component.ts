@@ -22,12 +22,11 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   public videoStream: OT.Stream;
   public audioStream: OT.Stream;
   public subscribers: Array<any> = [];
-  public subscribersCount: Array<any> = [];
   public subscriber: OT.Subscriber;
   isFirstVisitor: boolean = false;
   is_Patient: boolean = true;
   @ViewChild('publisher') publisher: CommonPublisherComponent;
-  @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
+ @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
   @ViewChild('subscriberDivFirstVisitor') subscriberDivFirstVisitor: ElementRef;
   @Input("sessionId") sessionId: string;
   @Input("s_id") s_id: number;
@@ -53,7 +52,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.session = session;
             this.session.on('streamCreated', (event) => {
               this.event = event;
-              this.subscribersCount.push(event);
               // let subscriber;
              // if (event.stream.hasVideo && this.is_Patient) {
               if (event.stream.hasVideo) {
@@ -77,13 +75,13 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
               ////
               if (this.apportisService.isConnected) {
                 this.apportisService.connection.on('helpNowInvitation', (id: any, sessionId: any) => {
-                  this.session.on('streamCreated', (event) => {
-                    this.event = event;
                     // let subscriber;
+                    this.isFirstVisitor=true;
+                    this.height = 50;
                    // if (event.stream.hasVideo && this.is_Patient) {
-                    if (event.stream.hasVideo) {
+                    if (this.event.stream.hasVideo) {
                       this.videoStream = event.stream;
-                      this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+                      this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
                         if (err) {
                           alert(err.message);
                         }
@@ -91,24 +89,17 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                     }
                     else {
                      // if (this.is_Patient) {
-                        this.audioStream = event.stream;
-                        this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+                        this.audioStream = this.event.stream;
+                        this.subscriber = this.session.subscribe(this.event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
                           if (err) {
                             alert(err.message);
                           }
                         });
                      // }
                     }
-                    /////
-                    this.subscriber.on('videoDimensionsChanged', function(event) {
-                      this.subscriber.element.style.width = event.newValue.width + 'px';
-                      this.subscriber.element.style.height = event.newValue.height + 'px';
-                      // You may want to adjust other UI.
-                    });
-                    ///////
                    // if (this.is_Patient) {
                       this.subscribers.push(this.subscriber);
-                      this.streams.push(event.stream);
+                      this.streams.push(this.event.stream);
                       this.publisher.moveRightCorner();
                       this.changeDetectorRef.detectChanges();
                       this.is_Patient = false;
@@ -116,7 +107,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                         this.publisher.publish();
                       })
                    // }
-                  });
                 });
               }
               ////
