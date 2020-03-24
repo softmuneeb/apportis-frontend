@@ -26,7 +26,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   isFirstVisitor: boolean = true;
   is_Patient: boolean = true;
   @ViewChild('publisher') publisher: CommonPublisherComponent;
- @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
+  @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
   @ViewChild('subscriberDivFirstVisitor') subscriberDivFirstVisitor: ElementRef;
   @Input("sessionId") sessionId: string;
   @Input("s_id") s_id: number;
@@ -40,56 +40,106 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     , private ngZone: NgZone
     , private route: ActivatedRoute
     , private apportisService: ApportisHubService
-    , private patientservice:PatientService) {
+    , private patientservice: PatientService) {
   }
 
 
   ngOnInit() {
-   // if (this.is_Patient) {
-      if (this.sessionId) {
+    // if (this.is_Patient) {
+    if (this.sessionId) {
+      this.tokboxService.getToken(this.sessionId).subscribe((info: any) => {
+        this.tokboxService.initSession(info.token).then((session: OT.Session) => {
+          this.session = session;
+          this.session.on('streamCreated', (event) => {
+            this.event = event;
+            this.isFirstVisitor = false;
+            // let subscriber;
+            // if (event.stream.hasVideo && this.is_Patient) {
+            if (event.stream.hasVideo) {
+              this.videoStream = event.stream;
+              this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+                if (err) {
+                  alert(err.message);
+                }
+              });
+            }
+            else {
+              // if (this.is_Patient) {
+              this.audioStream = event.stream;
+              this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+                if (err) {
+                  alert(err.message);
+                }
+              });
+              // }
+            }
+            ////
+            // if (this.is_Patient) {
+            this.subscribers.push(this.subscriber);
+            this.streams.push(event.stream);
+            this.publisher.moveRightCorner();
+            this.changeDetectorRef.detectChanges();
+            this.is_Patient = false;
+            // }
+          });
+
+          this.session.on('streamDestroyed', (event) => {
+            this.ngZone.run(() => {
+              this.session.off('streamDestroyed');
+              this.session.off('streamCreated');
+              this.publisher.unpublish();
+              this.redirect();
+            });
+          });
+        })
+          .then(() => this.tokboxService.connect().then(() => {
+            this.publisher.publish();
+          }))
+          .catch((err) => {
+            this.notifier.getConfig().behaviour.autoHide = false;
+            this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
+          });
+      })
+    }
+    else {
+      this.router.navigate(['/app/dashboard']);
+    }
+    //}
+    /////
+    if (this.apportisService.isConnected) {
+      this.apportisService.connection.on('helpNowInvitation', (id: any, sessionId: any) => {
+        // let subscriber;
+        this.isFirstVisitor = true;
+        this.height = 50;
         this.tokboxService.getToken(this.sessionId).subscribe((info: any) => {
           this.tokboxService.initSession(info.token).then((session: OT.Session) => {
             this.session = session;
             this.session.on('streamCreated', (event) => {
-              this.event = event;
-              this.isFirstVisitor=false;
-              // let subscriber;
-             // if (event.stream.hasVideo && this.is_Patient) {
+              // if (event.stream.hasVideo && this.is_Patient) {
               if (event.stream.hasVideo) {
                 this.videoStream = event.stream;
-                this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+                this.subscriber = this.session.subscribe(event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
                   if (err) {
                     alert(err.message);
                   }
                 });
               }
               else {
-               // if (this.is_Patient) {
-                  this.audioStream = event.stream;
-                  this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
-                    if (err) {
-                      alert(err.message);
-                    }
-                  });
-               // }
+                // if (this.is_Patient) {
+                this.audioStream = event.stream;
+                this.subscriber = this.session.subscribe(event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
+                  if (err) {
+                    alert(err.message);
+                  }
+                });
+                // }
               }
-              ////
-             // if (this.is_Patient) {
-                this.subscribers.push(this.subscriber);
-                this.streams.push(event.stream);
-                this.publisher.moveRightCorner();
-                this.changeDetectorRef.detectChanges();
-                this.is_Patient = false;
-             // }
-            });
-
-            this.session.on('streamDestroyed', (event) => {
-              this.ngZone.run(() => {
-                this.session.off('streamDestroyed');
-                this.session.off('streamCreated');
-                this.publisher.unpublish();
-                this.redirect();
-              });
+              // if (this.is_Patient) {
+              this.subscribers.push(this.subscriber);
+              this.streams.push(event.stream);
+              this.publisher.moveRightCorner();
+              this.changeDetectorRef.detectChanges();
+              this.is_Patient = false;
             });
           })
             .then(() => this.tokboxService.connect().then(() => {
@@ -99,52 +149,11 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
               this.notifier.getConfig().behaviour.autoHide = false;
               this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
             });
-        })
-      }
-      else {
-        this.router.navigate(['/app/dashboard']);
-      }
-    //}
-            /////
-            if (this.apportisService.isConnected) {
-              this.apportisService.connection.on('helpNowInvitation', (id: any, sessionId: any) => {
-                  // let subscriber;
-                  this.isFirstVisitor=true;
-                  this.height = 50;
-                  this.session.on('streamCreated', (event) => {
-                 // if (event.stream.hasVideo && this.is_Patient) {
-                  if (event.stream.hasVideo) {
-                    this.videoStream = event.stream;
-                    this.subscriber = this.session.subscribe(event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
-                      if (err) {
-                        alert(err.message);
-                      }
-                    });
-                  }
-                  else {
-                   // if (this.is_Patient) {
-                      this.audioStream = event.stream;
-                      this.subscriber = this.session.subscribe(event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
-                        if (err) {
-                          alert(err.message);
-                        }
-                      });
-                   // }
-                  }
-                 // if (this.is_Patient) {
-                    this.subscribers.push(this.subscriber);
-                    this.streams.push(event.stream);
-                    this.publisher.moveRightCorner();
-                    this.changeDetectorRef.detectChanges();
-                    this.is_Patient = false;
-                    this.tokboxService.connect().then(() => {
-                      this.publisher.publish();
-                    })
-                  });
-                 // }
-              });
-            }
-            ////
+        });
+        // }
+      });
+    }
+    ////
     ///
     // if (this.apportisService.isConnected) {
     //   this.apportisService.connection.on('helpNowInvitation', (id: any, sessionId: any) => {
@@ -198,7 +207,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     this.session = null;
   }
   public closeVideo() {
-  
+
     debugger;
     this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
     })
