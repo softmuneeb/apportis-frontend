@@ -50,9 +50,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       this.tokboxService.getToken(this.sessionId).subscribe((info: any) => {
         this.tokboxService.initSession(info.token).then((session: OT.Session) => {
           this.session = session;
+          this.isFirstVisitor = false;
           this.session.on('streamCreated', (event) => {
             this.event = event;
-            this.isFirstVisitor = false;
             // let subscriber;
             // if (event.stream.hasVideo && this.is_Patient) {
             if (event.stream.hasVideo) {
@@ -83,14 +83,14 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             // }
           });
 
-          this.session.on('streamDestroyed', (event) => {
-            this.ngZone.run(() => {
-              this.session.off('streamDestroyed');
-              this.session.off('streamCreated');
-              this.publisher.unpublish();
-              this.redirect();
-            });
-          });
+          // this.session.on('streamDestroyed', (event) => {
+          //   this.ngZone.run(() => {
+          //     this.session.off('streamDestroyed');
+          //     this.session.off('streamCreated');
+          //     this.publisher.unpublish();
+          //     this.redirect();
+          //   });
+          // });
         })
           .then(() => this.tokboxService.connect().then(() => {
             this.publisher.publish();
