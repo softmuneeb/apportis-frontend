@@ -117,7 +117,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
             }
             else {
                 for (let i = 0; i < this.subscribers.length; i++) {
-                    if (this.subscriberDiv.nativeElement.id == this.subscribers[i].element.id) {
+                    if (this.subscriberDiv.nativeElement.id == this.subscribers[i].id) {
                         this.session.unsubscribe(this.subscribers[i]);
                     }
                 }

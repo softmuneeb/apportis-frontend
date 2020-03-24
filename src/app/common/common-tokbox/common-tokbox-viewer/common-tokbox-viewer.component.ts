@@ -145,7 +145,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                 this.session.off('streamDestroyed');
                 this.session.off('streamCreated');
                 this.publisher.unpublish();
-                this.redirect();
+                this.fixStyle()
+               // this.redirect();
               });
             });
           })
@@ -209,7 +210,12 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     // }
   }
 
-
+fixStyle(){
+  if(this.subscribers.length==1){
+    this.height=100;
+    this.isFirstVisitor=false;
+  }
+}
   ngOnDestroy(): void {
     this.session = null;
   }
