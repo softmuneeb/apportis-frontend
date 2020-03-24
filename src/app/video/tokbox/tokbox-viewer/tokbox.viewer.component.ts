@@ -109,15 +109,22 @@ export class TokboxComponent implements OnInit, OnDestroy {
         debugger;
         this.session.off('streamDestroyed');
         this.session.off('streamCreated');
-        if (!this.invitation) {
-            this.ngZone.run(() => {
+        this.ngZone.run(() => {
+            if (!this.invitation) {
                 for (let i = 0; i < this.subscribers.length; i++) {
                     this.session.unsubscribe(this.subscribers[i]);
                 }
-                this.publisher.unpublish();
-                this.redirect();
-            });
-        }
+            }
+            else {
+                for (let i = 0; i < this.subscribers.length; i++) {
+                    if (this.subscriberDiv.nativeElement.id == this.subscribers[i].element.id) {
+                        this.session.unsubscribe(this.subscribers[i]);
+                    }
+                }
+            }
+            this.publisher.unpublish();
+            this.redirect();
+        });
     }
 
     private redirect() {
