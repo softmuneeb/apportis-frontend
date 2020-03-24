@@ -107,6 +107,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     }
     public closeVideo() {
         debugger;
+        var _this=this;
         this.session.off('streamDestroyed');
         this.session.off('streamCreated');
         this.ngZone.run(() => {
@@ -117,13 +118,15 @@ export class TokboxComponent implements OnInit, OnDestroy {
             }
             else {
                 for (let i = 0; i < this.subscribers.length; i++) {
-                    if (this.subscriberDiv.nativeElement.id == this.subscribers[i].id) {
-                        this.session.unsubscribe(this.subscribers[i]);
+                    console.log(_this.subscriberDiv.nativeElement.id);
+                    console.log(_this.subscribers[i].id);
+                    if (_this.subscriberDiv.nativeElement.id == _this.subscribers[i].id) {
+                        _this.session.unsubscribe(_this.subscribers[i]);
                     }
                 }
             }
-            this.publisher.unpublish();
-            this.redirect();
+            _this.publisher.unpublish();
+            _this.redirect();
         });
     }
 
