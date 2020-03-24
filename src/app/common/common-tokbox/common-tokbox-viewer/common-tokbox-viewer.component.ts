@@ -55,23 +55,45 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.event = event;
             // let subscriber;
             // if (event.stream.hasVideo && this.is_Patient) {
-            if (event.stream.hasVideo) {
-              this.videoStream = event.stream;
-              this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
-                if (err) {
-                  alert(err.message);
-                }
-              });
+            if (this.subscribers.length == 0) {
+              if (event.stream.hasVideo) {
+                this.videoStream = event.stream;
+                this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+                  if (err) {
+                    alert(err.message);
+                  }
+                });
+              }
+              else {
+                // if (this.is_Patient) {
+                this.audioStream = event.stream;
+                this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
+                  if (err) {
+                    alert(err.message);
+                  }
+                });
+                // }
+              }
             }
-            else {
-              // if (this.is_Patient) {
-              this.audioStream = event.stream;
-              this.subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
-                if (err) {
-                  alert(err.message);
-                }
-              });
-              // }
+            else if (this.subscribers.length == 1) {
+              if (event.stream.hasVideo) {
+                this.videoStream = event.stream;
+                this.subscriber = this.session.subscribe(event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
+                  if (err) {
+                    alert(err.message);
+                  }
+                });
+              }
+              else {
+                // if (this.is_Patient) {
+                this.audioStream = event.stream;
+                this.subscriber = this.session.subscribe(event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
+                  if (err) {
+                    alert(err.message);
+                  }
+                });
+                // }
+              }
             }
             ////
             // if (this.is_Patient) {
