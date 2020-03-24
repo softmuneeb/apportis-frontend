@@ -105,14 +105,14 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             // }
           });
 
-          // this.session.on('streamDestroyed', (event) => {
-          //   this.ngZone.run(() => {
-          //     this.session.off('streamDestroyed');
-          //     this.session.off('streamCreated');
-          //     this.publisher.unpublish();
-          //     this.redirect();
-          //   });
-          // });
+          this.session.on('streamDestroyed', (event) => {
+            this.ngZone.run(() => {
+              this.session.off('streamDestroyed');
+              this.session.off('streamCreated');
+              this.publisher.unpublish();
+              this.redirect();
+            });
+          });
         })
           .then(() => this.tokboxService.connect().then(() => {
             this.publisher.publish();
@@ -131,37 +131,14 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     if (this.apportisService.isConnected) {
       this.apportisService.connection.on('helpNowInvitation', (id: any, sessionId: any) => {
         // let subscriber;
-        this.isFirstVisitor = true;
-        this.height = 50;
+        if(this.subscribers.length==1){
+          this.isFirstVisitor = true;
+          this.height = 50;
+        }
         this.tokboxService.getToken(this.sessionId).subscribe((info: any) => {
           this.tokboxService.initSession(info.token).then((session: OT.Session) => {
             this.session = session;
             this.session.on('streamCreated', (event) => {
-              // if (event.stream.hasVideo && this.is_Patient) {
-              if (event.stream.hasVideo) {
-                this.videoStream = event.stream;
-                this.subscriber = this.session.subscribe(event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
-                  if (err) {
-                    alert(err.message);
-                  }
-                });
-              }
-              else {
-                // if (this.is_Patient) {
-                this.audioStream = event.stream;
-                this.subscriber = this.session.subscribe(event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
-                  if (err) {
-                    alert(err.message);
-                  }
-                });
-                // }
-              }
-              // if (this.is_Patient) {
-              this.subscribers.push(this.subscriber);
-              this.streams.push(event.stream);
-              this.publisher.moveRightCorner();
-              this.changeDetectorRef.detectChanges();
-              this.is_Patient = false;
             });
             this.session.on('streamDestroyed', (event) => {
               this.ngZone.run(() => {
