@@ -131,7 +131,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     if (this.apportisService.isConnected) {
       this.apportisService.connection.on('helpNowInvitation', (id: any, sessionId: any) => {
         // let subscriber;
-        if(this.subscribers.length==1){
+        if (this.subscribers.length == 1) {
           this.isFirstVisitor = true;
           this.height = 50;
         }
@@ -139,6 +139,30 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           this.tokboxService.initSession(info.token).then((session: OT.Session) => {
             this.session = session;
             this.session.on('streamCreated', (event) => {
+              if (this.subscribers.length == 1) {
+                if (event.stream.hasVideo) {
+                  this.videoStream = event.stream;
+                  this.subscriber = this.session.subscribe(event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
+                    if (err) {
+                      alert(err.message);
+                    }
+                  });
+                }
+                else {
+                  // if (this.is_Patient) {
+                  this.audioStream = event.stream;
+                  this.subscriber = this.session.subscribe(event.stream, this.subscriberDivFirstVisitor.nativeElement, {}, (err) => {
+                    if (err) {
+                      alert(err.message);
+                    }
+                  });
+                  // }
+                }
+                this.subscribers.push(this.subscriber);
+                this.streams.push(event.stream);
+                this.publisher.moveRightCorner();
+                this.changeDetectorRef.detectChanges();
+              }
             });
             this.session.on('streamDestroyed', (event) => {
               this.ngZone.run(() => {
@@ -146,7 +170,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                 this.session.off('streamCreated');
                 this.publisher.unpublish();
                 this.fixStyle()
-               // this.redirect();
+                // this.redirect();
               });
             });
           })
@@ -210,18 +234,16 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     // }
   }
 
-fixStyle(){
-  if(this.subscribers.length==1){
-    this.height=100;
-    this.isFirstVisitor=false;
+  fixStyle() {
+    if (this.subscribers.length == 1) {
+      this.height = 100;
+      this.isFirstVisitor = false;
+    }
   }
-}
   ngOnDestroy(): void {
     this.session = null;
   }
   public closeVideo() {
-
-    debugger;
     this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
     })
 
