@@ -110,7 +110,7 @@ export class TopMenuComponent implements OnInit {
               secretCode:_this.secretCode,
               uniqueId:_this.uniqueId
             }
-
+debugger;
             //call the method for insert session
             _this.patientService.insertSession(session).subscribe((res: any) => {
 

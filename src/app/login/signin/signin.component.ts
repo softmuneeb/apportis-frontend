@@ -63,13 +63,12 @@ export class SigninComponent implements OnInit {
       });
       
       dialogRef.componentInstance.messageEvent.subscribe(($event:any)=>{
-        debugger;
         let event = $event;
-        this.secretCode = event;
-        if(this.secretCode=="anonymous"){
+        if(event=="anonymous"){
           this.helpNow();
         }
         else{
+          this.secretCode = event;
           this.patientService.getanonymousId(this.secretCode).subscribe((id: any) => {
             if(id>0){
               this.helpNow();
@@ -143,7 +142,6 @@ export class SigninComponent implements OnInit {
           info.secretCode=this.secretCode;
         }
         //-------
-       
         this.patientService.helpNow(info).subscribe(status => {
           if (!status) {
             this.isHelpNowRequested = false;

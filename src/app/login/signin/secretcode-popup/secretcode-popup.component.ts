@@ -9,7 +9,7 @@ import { MsgBoxComponent } from 'src/app/common/msg-box';
 })
 export class SecretcodePopupComponent implements OnInit {
 
-  secretcode:string;
+  secretcode:string="";
   isEnable:boolean=false;
   constructor(private dialogRef: MatDialogRef<SecretcodePopupComponent>) { }
   @Output() messageEvent = new EventEmitter<string>();
