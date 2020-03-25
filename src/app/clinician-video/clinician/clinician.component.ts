@@ -302,8 +302,9 @@ export class ClinicianComponent implements OnInit {
 
   onBookAppointment() {
     const dialogRef = this.dialog.open(BookAppointmentComponent, {
-      width: '730px',
+      width: '578px',
       height: '690px',
+      
       disableClose: true,
       data: {
         patient_id: this.patientId,

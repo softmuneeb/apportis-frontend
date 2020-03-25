@@ -66,7 +66,7 @@ export class SigninComponent implements OnInit {
         debugger;
         let event = $event;
         this.secretCode = event;
-        if(this.secretCode==undefined){
+        if(this.secretCode=="anonymous"){
           this.helpNow();
         }
         else{

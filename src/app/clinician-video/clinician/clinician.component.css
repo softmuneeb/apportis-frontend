@@ -124,7 +124,7 @@ a:hover{
   cursor: pointer;
   color: var(--background-primary)!important; 
   text-decoration: underline!important;
-
+  padding-top: 4px;
   /* padding-bottom: 0.5rem!important; */
 
 }
@@ -175,7 +175,7 @@ textarea:focus {
   padding-left: 1.2rem ;
   float: left;
   font-size: 14px;
-  padding-top: 5px;
+  padding-top: 8px;
 }
 
 .grid-icon{
@@ -201,3 +201,4 @@ textarea:focus {
   text-decoration: underline!important;
   font-size: 12px!important;
 }
+
