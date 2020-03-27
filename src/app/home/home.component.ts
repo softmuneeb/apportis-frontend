@@ -46,7 +46,6 @@ export class HomeComponent implements OnInit {
       if (status && this.apportisHubservice.connection) {
         this.apportisHubservice.connection.on('patientCheckedIn', (objAppt: any) => {
           if (objAppt) {
-            debugger;
             this.objAppt = objAppt;
             this.objAppt.appointmentDt = new Date(objAppt.appointmentDt + ' ' + objAppt.startTime)
             this.showCheckIn = true;
@@ -64,7 +63,6 @@ export class HomeComponent implements OnInit {
   }
 
   public confirmCheckIn() {
-    debugger;
     this.showCheckIn = false;
     var _this = this;
     _this.userService.appointmentId = _this.objAppt.appointmentId
@@ -93,7 +91,6 @@ export class HomeComponent implements OnInit {
           secretCode:0
         }
         _this.patientService.insertSession(session).subscribe((res: any) => {
-          debugger;
           _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0,res.sessionId,res.secretCode, _this.objAppt.patientId, zipcode, county]);
         })
 

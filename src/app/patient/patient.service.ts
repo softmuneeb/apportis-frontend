@@ -63,7 +63,6 @@ export class PatientService {
     }
 
     public updateEndtime(sessionId:number){
-        debugger;
         return this.http.post(this.baseUrl + '/patient/updateendtime',{
             SessionId:sessionId
         });
