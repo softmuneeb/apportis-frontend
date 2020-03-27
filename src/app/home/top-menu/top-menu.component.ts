@@ -86,15 +86,45 @@ export class TopMenuComponent implements OnInit {
     var _this = this;
     var geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
+      var zipcode="";
+      var county="";
       if (results[1]) {
         for (var i = 0; i < results.length; i++) {
           if (results[i].types[0] === "postal_code") {
-            var zipcode = results[i].address_components[0].long_name;
+             zipcode = results[i].address_components[0].long_name;
           }
           if (results[i].types[0] === "administrative_area_level_2") {
-            var county = results[i].address_components[0].long_name;
+             county = results[i].address_components[0].long_name;
           }
         }
+        _this.patientService.handleEmergency(_this.uniqueId).subscribe((info: any) => {
+
+          if (info.status) {
+           var session = {
+              appointmentId: 0,
+              patientId: _this.patientId,
+              clinicianId: 0,
+              anonymousUserId: 0,
+              latitude: _this.patientLat,
+              longitude: _this.patientLng,
+              ipAddress: _this.ipAddress,
+              browserType: _this.browserType,
+              secretCode:_this.secretCode,
+              uniqueId:_this.uniqueId
+            }
+            //call the method for insert session
+            _this.patientService.insertSession(session).subscribe((res: any) => {
+
+              _this.router.navigate(['/clinicianvideo/show', info.sessionId,_this.uniqueId,res.sessionId,res.secretCode,_this.patientId, zipcode,county]);
+            })
+
+                      }
+          else {
+            _this.msgbox.alert('Request has already been attended by another clincian.');
+          }
+        })
+      }
+      else{
         _this.patientService.handleEmergency(_this.uniqueId).subscribe((info: any) => {
 
           if (info.status) {

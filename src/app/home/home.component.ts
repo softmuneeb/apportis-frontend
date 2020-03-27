@@ -38,7 +38,7 @@ export class HomeComponent implements OnInit {
 
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
-   , private patientService: PatientService
+    , private patientService: PatientService
     , private router: Router) { }
 
   ngOnInit() {
@@ -68,33 +68,49 @@ export class HomeComponent implements OnInit {
     _this.userService.appointmentId = _this.objAppt.appointmentId
     var geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: _this.objAppt.latitude, lng: _this.objAppt.longitude } }, function (results, status) {
-     
+      var zipcode="";
+      var county="";
       if (results[1]) {
         for (var i = 0; i < results.length; i++) {
           if (results[i].types[0] === "postal_code") {
-            var zipcode = results[i].address_components[0].long_name;
+             zipcode = results[i].address_components[0].long_name;
           }
           if (results[i].types[0] === "administrative_area_level_2") {
-            var county = results[i].address_components[0].long_name;
+             county = results[i].address_components[0].long_name;
           }
         }
         //call the method for insert session
         var session = {
           appointmentId: _this.objAppt.appointmentId,
-          patientId:  _this.objAppt.patientId,
+          patientId: _this.objAppt.patientId,
           clinicianId: 0,
           anonymousUserId: 0,
           latitude: _this.objAppt.latitude,
           longitude: _this.objAppt.longitude,
           ipAddress: _this.objAppt.ip,
           browserType: _this.objAppt.browserType,
-          secretCode:0
+          secretCode: 0
         }
         _this.patientService.insertSession(session).subscribe((res: any) => {
-          _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0,res.sessionId,res.secretCode, _this.objAppt.patientId, zipcode, county]);
+          _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county]);
         })
-
-       
+      }
+      else {
+        //call the method for insert session
+        var session = {
+          appointmentId: _this.objAppt.appointmentId,
+          patientId: _this.objAppt.patientId,
+          clinicianId: 0,
+          anonymousUserId: 0,
+          latitude: _this.objAppt.latitude,
+          longitude: _this.objAppt.longitude,
+          ipAddress: _this.objAppt.ip,
+          browserType: _this.objAppt.browserType,
+          secretCode: 0
+        }
+        _this.patientService.insertSession(session).subscribe((res: any) => {
+          _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county]);
+        })
       }
     });
   }
