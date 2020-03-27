@@ -117,6 +117,10 @@ export class BookAppointmentComponent implements OnInit {
       let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
       this.appointmentService.getAppointmentSlots(sDate, slotSize).subscribe((info: any) => {
         this.schedules = info.slots;
+        this.schedules.forEach(element => {
+          element.isSelect=false;
+        });
+        console.log(this.schedules);
       })
     }
   }
@@ -167,9 +171,16 @@ export class BookAppointmentComponent implements OnInit {
   }
 
   onTimingSelect(schedule) {
+    schedule.isSelect=true;
     this.savedata = schedule;
     this.viewConfirm = true;
     this.time = schedule.startTime + ' to ' + schedule.endTime;
+
+    this.schedules.forEach(x=>{
+       if(x.startTime!=schedule.startTime && x.endTime!=schedule.endTime){
+         x.isSelect=false;
+       }
+    });
   }
 
   onConfirm() {
