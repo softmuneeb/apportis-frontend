@@ -50,7 +50,7 @@ export class TopMenuComponent implements OnInit {
     , private patientService: PatientService
     , private notifier: NotifierService
     , private themeService: ThemeService
-    , private http: HttpClient) { console.log() }
+    , private http: HttpClient) { }
 
   ngOnInit() {
     if (!this.userService.isHelpFromSignin) {

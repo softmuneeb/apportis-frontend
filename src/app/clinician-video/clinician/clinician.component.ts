@@ -79,7 +79,6 @@ export class ClinicianComponent implements OnInit {
       this.orgLogoImageUrl = logo;
     });
     this.route.params.subscribe(params => {
-      console.log("params", params)
       if (params['sessionId']) {
 
         this.s_id = params['s_id'];

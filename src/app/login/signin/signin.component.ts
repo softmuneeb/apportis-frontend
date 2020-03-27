@@ -185,7 +185,6 @@ export class SigninComponent implements OnInit {
     this.http.get<{ ip: string }>(environment.ipaddress)
       .subscribe(data => {
         this.ipAddress = data.ip;
-        console.log("signin",this.ipAddress)
         this.userService.setIpaddress(this.ipAddress);
        })
      
