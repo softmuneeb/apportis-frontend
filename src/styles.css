@@ -330,6 +330,7 @@ a, a:hover {
 }
 .cdk-overlay-pane{
     max-width: 100% !important;
+    min-width:280px!important;
 }
 
 ::-webkit-media-controls-volume-slider {
