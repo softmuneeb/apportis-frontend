@@ -79,39 +79,27 @@ export class HomeComponent implements OnInit {
              county = results[i].address_components[0].long_name;
           }
         }
-        //call the method for insert session
-        var session = {
-          appointmentId: _this.objAppt.appointmentId,
-          patientId: _this.objAppt.patientId,
-          clinicianId: 0,
-          anonymousUserId: 0,
-          latitude: _this.objAppt.latitude,
-          longitude: _this.objAppt.longitude,
-          ipAddress: _this.objAppt.ip,
-          browserType: _this.objAppt.browserType,
-          secretCode: 0
-        }
-        _this.patientService.insertSession(session).subscribe((res: any) => {
-          _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county]);
-        })
       }
       else {
-        //call the method for insert session
-        var session = {
-          appointmentId: _this.objAppt.appointmentId,
-          patientId: _this.objAppt.patientId,
-          clinicianId: 0,
-          anonymousUserId: 0,
-          latitude: _this.objAppt.latitude,
-          longitude: _this.objAppt.longitude,
-          ipAddress: _this.objAppt.ip,
-          browserType: _this.objAppt.browserType,
-          secretCode: 0
-        }
-        _this.patientService.insertSession(session).subscribe((res: any) => {
-          _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county]);
-        })
+        zipcode="";
+        county="";
       }
+
+      //call the method for insert session
+      var session = {
+        appointmentId: _this.objAppt.appointmentId,
+        patientId: _this.objAppt.patientId,
+        clinicianId: 0,
+        anonymousUserId: 0,
+        latitude: _this.objAppt.latitude,
+        longitude: _this.objAppt.longitude,
+        ipAddress: _this.objAppt.ip,
+        browserType: _this.objAppt.browserType,
+        secretCode: 0
+      }
+      _this.patientService.insertSession(session).subscribe((res: any) => {
+        _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county]);
+      })
     });
   }
 

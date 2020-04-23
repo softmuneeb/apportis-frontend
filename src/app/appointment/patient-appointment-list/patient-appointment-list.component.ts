@@ -20,7 +20,7 @@ export class PatientAppointmentListComponent implements OnInit {
   public noAvailAppointment: boolean;
   private browserType;
   private ipAddress;
-  
+
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
 
 
@@ -28,7 +28,7 @@ export class PatientAppointmentListComponent implements OnInit {
     , private appointmentService: AppointmentService
     , private router: Router
     , private notifier: NotifierService
-    ,private apportisService: ApportisHubService) { }
+    , private apportisService: ApportisHubService) { }
 
   ngOnInit() {
     this.getAppointmentList();
@@ -60,10 +60,16 @@ export class PatientAppointmentListComponent implements OnInit {
 
   }
   private sendConnect(position) {
-       //getting browser type and ipaddress
-       this.browserType = this.getBrowserType();
-       this.ipAddress = this.userService.getIpaddress();
-    this.appointmentService.checkIn(this.userService.appointmentId,position.coords.latitude,position.coords.longitude,this.ipAddress,this.browserType).subscribe((info: any) => {
+    //getting browser type and ipaddress
+    this.browserType = this.getBrowserType();
+    this.ipAddress = this.userService.getIpaddress();
+    var latitude=0;
+    var longitude = 0;
+    if (position) {
+      latitude = position.coords.latitude;
+      longitude = position.coords.longitude
+    }
+    this.appointmentService.checkIn(this.userService.appointmentId, latitude, longitude, this.ipAddress, this.browserType).subscribe((info: any) => {
       if (info) {
         this.router.navigate(['/app/video/show', info.sessionId]);
       }
