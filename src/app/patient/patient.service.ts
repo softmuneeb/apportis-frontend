@@ -7,7 +7,9 @@ import { HttpClient } from '@angular/common/http';
 export class PatientService {
     private baseUrl = environment.apibaseUrl;
 
+
     constructor(private http: HttpClient) { }
+  
 
     public getPatients(patient: string, clinic: number) {
         return this.http.get(this.baseUrl + '/patient/list?patient=' + patient + '&clinic=' + clinic);
@@ -46,60 +48,64 @@ export class PatientService {
         return this.http.get(this.baseUrl + '/patient/note/?userid=' + id);
     }
 
-    public getUserContactInfo(zipcode:string,county:string) {
-        let info: any = {
-            ZipCode:zipcode,
-            County:county
-        };
-        return this.http.post(this.baseUrl + '/patient/ContactInfo',info);
-      }
+    public getPatientNoteByPatientId(id: number) {
+        return this.http.get(this.baseUrl + '/patient/patientNote/?patientId=' + id);
+    }
 
-    public getPatientInfo(id: number){
+    public getUserContactInfo(zipcode: string, county: string) {
+        let info: any = {
+            ZipCode: zipcode,
+            County: county
+        };
+        return this.http.post(this.baseUrl + '/patient/ContactInfo', info);
+    }
+
+    public getPatientInfo(id: number) {
         return this.http.get(this.baseUrl + '/patient/PatientInfo/?id=' + id);
     }
 
-    public insertSession(session:any){
-        return this.http.post(this.baseUrl + '/patient/createsession',session);
+    public insertSession(session: any) {
+        return this.http.post(this.baseUrl + '/patient/createsession', session);
     }
 
-    public updateEndtime(sessionId:number){
-        return this.http.post(this.baseUrl + '/patient/updateendtime',{
-            SessionId:sessionId
+    public updateEndtime(sessionId: number) {
+        return this.http.post(this.baseUrl + '/patient/updateendtime', {
+            SessionId: sessionId
         });
     }
-    
-    public insertNotes(notes:any){
-        return this.http.post(this.baseUrl + '/patient/insertnotes',notes);
-    }
-    
-    public updateNotes(notes:any){
-        return this.http.post(this.baseUrl + '/patient/updatenotes',notes);
+
+    public insertNotes(notes: any) {
+        return this.http.post(this.baseUrl + '/patient/insertnotes', notes);
     }
 
-    public updateNotesAfterRegister(data:any){
-        return this.http.post(this.baseUrl + '/patient/updatenotesregister',data);
+    public updateNotes(notes: any) {
+        return this.http.post(this.baseUrl + '/patient/updatenotes', notes);
     }
 
-    public connectToClinician(clinicianId:number,uniqueId:string,sessionId) {
+    public updateNotesAfterRegister(data: any) {
+        return this.http.post(this.baseUrl + '/patient/updatenotesregister', data);
+    }
+
+    public connectToClinician(clinicianId: number, uniqueId: string, sessionId) {
         let info: any = {
-            Clinician:clinicianId,
-            UniqueId:uniqueId,
-            SessionId:sessionId
+            Clinician: clinicianId,
+            UniqueId: uniqueId,
+            SessionId: sessionId
         };
-        return this.http.post(this.baseUrl + '/patient/invitation',info);
-      }
+        return this.http.post(this.baseUrl + '/patient/invitation', info);
+    }
 
-      public sendInvitation(uniqueId:string,sessionId,email:string) {
+    public sendInvitation(uniqueId: string, sessionId, email: string) {
         let info: any = {
-            UniqueId:uniqueId,
-            SessionId:sessionId,
-            Email:email
+            UniqueId: uniqueId,
+            SessionId: sessionId,
+            Email: email
         };
-        return this.http.post(this.baseUrl + '/patient/send-invitation',info);
-      }
+        return this.http.post(this.baseUrl + '/patient/send-invitation', info);
+    }
 
 
-    public getanonymousId(code: string){
+    public getanonymousId(code: string) {
         return this.http.get(this.baseUrl + '/patient/anonymousid/?code=' + code);
     }
 

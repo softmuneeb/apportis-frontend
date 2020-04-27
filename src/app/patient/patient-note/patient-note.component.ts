@@ -11,7 +11,7 @@ import { isEmpty } from 'rxjs/operators';
 })
 export class PatientNoteComponent implements OnInit {
 
-  public displayedColumns: string[] = ['client','clinician', 'appointmentDate', 'note'];
+  public displayedColumns: string[] = ['client', 'clinician', 'appointmentDate', 'note'];
 
   public patientNote: any = [];
   public userInfo: UserInfo = new UserInfo();
@@ -31,7 +31,7 @@ export class PatientNoteComponent implements OnInit {
     )
 
     if (this.route.snapshot.params) {
-      this.patientService.getPatientNote(this.route.snapshot.params['id']).subscribe(
+      this.patientService.getPatientNoteByPatientId(this.route.snapshot.params['id']).subscribe(
         (note: any) => {
           this.patientNote = note;
         }
