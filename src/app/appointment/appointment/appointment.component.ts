@@ -98,6 +98,7 @@ export class AppointmentComponent implements OnInit {
         if (types.length > 0) {
 
           this.slots = types[0].slotSizes;
+          console.log("test1",this.slots)
         }
       }
     });
@@ -114,6 +115,7 @@ export class AppointmentComponent implements OnInit {
       }
     }
     return 0;
+    console.log("test2",this.slots)
   }
 
   private loadSchedules() {

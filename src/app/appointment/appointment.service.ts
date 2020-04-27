@@ -37,9 +37,19 @@ export class AppointmentService {
   public getAppointments() {
     return this.http.get(this.baseUrl + '/appointment/list');
   }
+  
+  public getCancelledAppointments() {
+    return this.http.get(this.baseUrl + '/appointment/cancelledlist');
+  }
 
   public getAppointment(appointmentId: number) {
     return this.http.get(this.baseUrl + '/appointment/info?appointmentId=' + appointmentId)
+  }
+
+  public cancelAppointment(info){
+    debugger
+    console.log("service",info)
+    return this.http.put(this.baseUrl + '/appointment/cancel' , info)
   }
 
   public completeAppointment(info) {

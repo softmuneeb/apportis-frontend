@@ -4,6 +4,8 @@ import { UserService } from 'src/app/user/user.service';
 import { Router } from '@angular/router';
 import { AppointmentService } from '../appointment.service';
 import { ApportisHubService } from '../../apportis.hub.service';
+import { MsgBoxComponent } from 'src/app/common/msg-box';
+import { ok } from 'assert';
 
 @Component({
   selector: 'app-appointment-list',
@@ -12,9 +14,13 @@ import { ApportisHubService } from '../../apportis.hub.service';
 })
 export class AppointmentListComponent implements OnInit {
 
-  public displayedColumns: string[] = ['appointmentDt', 'patientName', 'startTime', 'endTime', 'isPatientCheckedIn', 'appointmentId'];
+  public displayedColumns: string[] = ['appointmentDt', 'patientName', 'startTime', 'endTime', 'isPatientCheckedIn', 'appointmentId', 'appointmentdl'];
   public apptList: any[];
   public noAvailAppointment: boolean;
+  public cancelledapptList: any[];
+  public noCancelAppointment: boolean;
+
+  @ViewChild('msgbox') msgbox: MsgBoxComponent;
 
 
   constructor(private appointmentService: AppointmentService,
@@ -26,6 +32,7 @@ export class AppointmentListComponent implements OnInit {
 
   ngOnInit() {
     this.getAppointmentList();
+    this.getCancelledAppointmentList();
   }
 
   getAppointmentList() {
@@ -36,7 +43,14 @@ export class AppointmentListComponent implements OnInit {
       }
     )
   }
-
+  getCancelledAppointmentList() {
+    this.appointmentService.getCancelledAppointments().subscribe(
+      (data: any) => {
+        this.cancelledapptList = data;
+        this.cancelledapptList.length == 0 ? this.noCancelAppointment = true : this.noCancelAppointment = false;
+      }
+    )
+  }
   public connect(element) {
     this.userService.appointmentId = element.appointmentId;
     this.userService.getSessionId().subscribe((info: any) => {
@@ -53,6 +67,20 @@ export class AppointmentListComponent implements OnInit {
 
   public editAppointment(element) {
     this.router.navigate(['/app/appointment/info', element.appointmentId]);
+  }
+
+  public cancelAppointment(element) {
+
+    this.msgbox.confirm("Do you want to Cancel this Appointment !!", "Confirm Cancel",
+      () => {
+        this.appointmentService.cancelAppointment(element).subscribe(() => {
+          //this.router.navigate(['/app/dashboard']);
+          this.getAppointmentList();
+          this.getCancelledAppointmentList();
+        })
+      }
+    )
+
   }
 
 }

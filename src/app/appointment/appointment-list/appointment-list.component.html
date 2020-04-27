@@ -4,55 +4,118 @@
     </div>
     <div class="col-md-3 text-center">
         <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/appointment">
-            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> appointment</button>
+            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> Appointment</button>
     </div>
 </div>
 
+<ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item">
+      <a class="nav-link active" id="home-tab" data-toggle="tab" href="#home" role="tab" 
+      aria-controls="home" aria-selected="true">Scheduled</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" id="profile-tab" data-toggle="tab" href="#profile" 
+      role="tab" aria-controls="profile" aria-selected="false">Cancelled</a>
+    </li>
+  </ul>
+  <div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active" id="home" role="tabpanel" 
+    aria-labelledby="home-tab">
+    <div class="table-responsive" style="padding:15px;">
+              
+        <table class="table table-striped table-hover" *ngIf="apptList">
+            <thead>
+                <tr>
+                    <th scope="col">Appt Date</th>
+                    <th scope="col">Client Name</th>
+                    <th scope="col">Start Time</th>
+                    <th scope="col">End Time</th>
+                    <th scope="col">Client Ready</th>
+                    <th scope="col">
+                        <span></span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let appt of apptList; index as i">
+                    <td>
+                        {{ appt.appointmentDt | date }}
+                    </td>
+                    <td>{{ appt.patientName}}</td>
+                    <td>{{ appt.startTime}}</td>
+                    <td>{{ appt.endTime}}</td>
+                    <td>{{ appt.isPatientCheckedIn ? 'Yes':'No'}}</td>
+                    <td >
+                        <span  class="padright">
+                            <button *ngIf="!appt.isPatientCheckedIn" class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                (click)="editAppointment(appt);">Edit</button>
+                            <button *ngIf="appt.isPatientCheckedIn" class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                (click)="connect(appt);">Connect</button>
+                        </span>
+                        <span >
 
-<div style="margin:15px;">
-    <table style="width:100%" mat-table [dataSource]="apptList" class="mat-elevation-z8">
+                            <button class="btn btn-apportis-tertiary btn-sm  grid-btn margintop "
+                                (click)="cancelAppointment(appt);">Cancel</button>
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
 
-        <ng-container matColumnDef="appointmentDt">
-            <th mat-header-cell *matHeaderCellDef> Appt. date </th>
-            <td mat-cell *matCellDef="let element"> {{element.appointmentDt | date}} </td>
-        </ng-container>
+    </div>
 
-        <ng-container matColumnDef="startTime">
-            <th mat-header-cell *matHeaderCellDef> Start time </th>
-            <td mat-cell *matCellDef="let element"> {{element.startTime}} </td>
-        </ng-container>
+    <div align="center" *ngIf="noAvailAppointment">
+        You don't have any available appointment.
+    </div> 
 
-        <ng-container matColumnDef="endTime">
-            <th mat-header-cell *matHeaderCellDef> End time </th>
-            <td mat-cell *matCellDef="let element"> {{element.endTime}} </td>
-        </ng-container>
+    </div>
+    <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+        <div class="table-responsive" style="padding:15px;">
+              
+            <table class="table table-striped table-hover" *ngIf="cancelledapptList">
+                <thead>
+                    <tr>
+                        <th scope="col">Appt Date</th>
+                        <th scope="col">Client Name</th>
+                        <th scope="col">Start Time</th>
+                        <th scope="col">End Time</th>
+                      
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let appt of cancelledapptList; index as i">
+                        <td>
+                            {{ appt.appointmentDt | date }}
+                        </td>
+                        <td>{{ appt.patientName}}</td>
+                        <td>{{ appt.startTime}}</td>
+                        <td>{{ appt.endTime}}</td>
 
-        <ng-container matColumnDef="patientName">
-            <th mat-header-cell *matHeaderCellDef> Client Name </th>
-            <td mat-cell *matCellDef="let element"> {{element.patientName}} </td>
-        </ng-container>
+                    </tr>
+                </tbody>
+            </table>
+    
+        </div>
+    
+        <div align="center" *ngIf="noCancelAppointment">
+            You don't have any Cancelled appointment.
+        </div>
+    
+    </div>
+    </div>
+<!-- <div class="container">
+    <ul class="nav nav-tabs">
+        <li><a data-toggle="tab" href="#menu1">Scheduled</a></li>
+        <li><a data-toggle="tab" href="#menu2">Cancelled</a></li>
+    </ul>
 
-        <ng-container matColumnDef="isPatientCheckedIn">
-            <th mat-header-cell *matHeaderCellDef> Client Ready?</th>
-            <td mat-cell *matCellDef="let element">
-                <span>{{element.isPatientCheckedIn ? 'Yes':'No'}}</span>
-            </td>
-        </ng-container>
-        <ng-container matColumnDef="appointmentId">
-            <th mat-header-cell *matHeaderCellDef> Actions</th>
-            <td mat-cell *matCellDef="let element">
-                <button *ngIf="!element.isPatientCheckedIn" class="btn btn-apportis-tertiary btn-sm btn-block grid-btn"
-                    (click)="editAppointment(element);">Edit</button>
-                <button *ngIf="element.isPatientCheckedIn" class="btn btn-apportis-tertiary btn-sm btn-block grid-btn"
-                    (click)="connect(element);">Connect</button>
-            </td>
-        </ng-container>
+    <div class="tab-content">
+        <div id="menu1" class="tab-pane fade in active">
+            
+        </div>
+    </div>
 
-        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-    </table>
-</div>
+</div> -->
 
-<div align="center" *ngIf="noAvailAppointment">
-    You don't have any available appointment.
-</div>
+
+   
+    <app-msg-box #msgbox></app-msg-box>
