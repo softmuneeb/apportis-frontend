@@ -498,3 +498,22 @@ app-common-publisher div{
 .cdk-overlay-container{
     z-index:5004!important;
 }
+
+/* bootstrap table style */
+.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #f0f6f7;
+  }
+
+.table-striped{
+    box-shadow: 0px 2px 18px 0px rgba(0,0,0,0.5);
+}
+
+table.table tr th{
+    color:#757575 !important;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+table.table tr td{
+    font-size: 14px;
+}
