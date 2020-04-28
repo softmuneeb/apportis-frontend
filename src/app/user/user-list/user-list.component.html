@@ -19,8 +19,7 @@
       <input name="address" type="text" class="form-control" id="address" [(ngModel)]="lastName">
     </div>
     <div class="col-md-4">
-      <label for="role" class="control-label label-page"
-      >Role</label>
+      <label for="role" class="control-label label-page">Role</label>
       <ejs-dropdownlist [dataSource]='roleList' [fields]="{text: 'role_name', value: 'application_role_id'}"
         [(ngModel)]="role" [placeholder]="'All'"></ejs-dropdownlist>
     </div>
@@ -32,47 +31,39 @@
 </div>
 
 <div style="margin:15px;" *ngIf="disColumn">
-  <table style="width:100%" mat-table [dataSource]="userList" class="mat-elevation-z8">
 
-    <!-- Name Column -->
-    <ng-container matColumnDef="name">
-      <th mat-header-cell *matHeaderCellDef> Name </th>
-      <td mat-cell *matCellDef="let element"> {{element.firstName}} {{element.lastName}} </td>
-    </ng-container>
 
-    <!-- Weight Column -->
-    <ng-container matColumnDef="email">
-      <th mat-header-cell *matHeaderCellDef> Email </th>
-      <td mat-cell *matCellDef="let element"> {{element.email}} </td>
-    </ng-container>
+  <table class="table table-striped table-sm ">
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Email</th>
+        <th scope="col">Role</th>
+        <th scope="col">Status</th>
+        <th scope="col">Action</th>
+ </tr>
+    </thead>
+    <tbody>
 
-    <!-- Symbol Column -->
-    <ng-container matColumnDef="role">
-      <th mat-header-cell *matHeaderCellDef> Role </th>
-      <td mat-cell *matCellDef="let element"> {{element.roleName}} </td>
-    </ng-container>
-
-    <ng-container matColumnDef="status">
-      <th mat-header-cell *matHeaderCellDef> Status </th>
-      <td mat-cell *matCellDef="let element"> {{element.isActive?"Active":"Inactive"}} </td>
-    </ng-container>
-
-    <ng-container matColumnDef="action">
-      <th mat-header-cell *matHeaderCellDef> Action </th>
-      <td mat-cell *matCellDef="let element">
-        <a title="Edit" class="grid-link">
-          <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true" (click)="edit(element)"></i></span>
-        </a>
-        <a title="Delete" class="grid-link">
-          <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
-              (click)="confirmDelete(element)"></i></span>
-        </a>
-      </td>
-    </ng-container>
-
-    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      <tr *ngFor="let ulObj of userList; index as i">
+        <td> {{ulObj.firstName}} {{ulObj.lastName}} </td>
+        <td> {{ulObj.email}} </td>
+        <td> {{ulObj.roleName}} </td>
+        <td> {{ulObj.isActive?"Active":"Inactive"}} </td>
+        <td>
+          <a title="Edit" class="grid-link">
+            <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true" (click)="edit(ulObj)"></i></span>
+          </a>
+          <a title="Delete" class="grid-link">
+            <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
+                (click)="confirmDelete(ulObj)"></i></span>
+          </a>
+        </td>
+      </tr>
+    </tbody>
   </table>
+
+
 </div>
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
@@ -81,10 +72,10 @@
       <div>Are you sure that you want to delete this user?</div>
     </div>
     <div style="margin-top: 10px;margin-left: 10px;">
-      <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block" 
+      <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
         (click)="delete()">Confirm</button>
       <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-        class="btn btn-apportis-primary-theme btn-block"  (click)="cancelDelete()">Cancel</button>
+        class="btn btn-apportis-primary-theme btn-block" (click)="cancelDelete()">Cancel</button>
     </div>
   </div>
 </div>

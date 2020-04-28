@@ -13,7 +13,6 @@ import { NotifierService } from 'angular-notifier';
 })
 export class UserListComponent implements OnInit {
 
-  displayedColumns: string[] = ['name', 'email', 'role', 'status', 'action'];
   
   userList: UserInfo[] = [];
   roleList: RoleInfo[] = [];
