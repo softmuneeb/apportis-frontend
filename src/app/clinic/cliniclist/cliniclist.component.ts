@@ -13,7 +13,6 @@ import { NotifierService } from 'angular-notifier';
 })
 export class ClinicListComponent implements OnInit {
 
-  displayedColumns: string[] = ['name', 'city', 'state', 'action'];
 
   clinicList: ClinicInfo[];
 
