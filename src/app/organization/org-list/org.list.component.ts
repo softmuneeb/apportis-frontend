@@ -3,17 +3,14 @@ import { Router, NavigationExtras } from '@angular/router';
 import { OrgService } from '../org.service';
 import { UserService } from '../../user/user.service';
 import { NotifierService } from "angular-notifier";
-import { Role } from 'src/app/common/role';
 import { ThemeService } from 'src/app/theme/theme.service';
 import { Constants } from 'src/app/app.constants';
-
 @Component({
     selector: 'app-org-list',
     templateUrl: './org-list.component.html',
     styleUrls: ['./org-list.component.scss']
 })
 export class OrgListComponent implements OnInit {
-    displayedColumns: string[] = ['ClinicalOrgName', 'SelectOrganization', 'ClinicalOrgId'];
     orgList: any[] = [];
 
     constructor(private userService: UserService, private orgService: OrgService, private router: Router
@@ -39,10 +36,10 @@ export class OrgListComponent implements OnInit {
             }
         )
     }
-    editOrganization(element: any) {
+    editOrganization(clinicalOrgId: any) {
         let params: NavigationExtras = {
             queryParams: {
-                "": element.clinicalOrgId,
+                "": clinicalOrgId,
             }
         }
         this.router.navigate(["/app/organization/info"], params);
@@ -54,9 +51,9 @@ export class OrgListComponent implements OnInit {
         this.router.navigate(['/app/organization']);
     }
 
-    switchOrganization(element: any) {
+    switchOrganization(clinicalOrgId: any) {
         //this.orgService.orgId = element.clinicalOrgId;
-        this.userService.switchOrganization(element.clinicalOrgId).subscribe(
+        this.userService.switchOrganization(clinicalOrgId).subscribe(
             (data: any) => {
                 //this.userService.IsOrgSwitched = true;
                 //this.userService.CurrentUser.roles[0] = Role.OrgAdmin;
@@ -65,11 +62,11 @@ export class OrgListComponent implements OnInit {
                 if (data['theme'] != null && data['theme'] != "") {
                     //set current theme
                     this.themService.currentTheme.next(data['theme'])
-                  }
-                  else{
+                }
+                else {
                     //set current theme
                     this.themService.currentTheme.next(Constants.Default)
-                  }
+                }
                 //this.router.navigateByUrl('/app');
                 window.location.replace('/app');
             },
@@ -79,7 +76,5 @@ export class OrgListComponent implements OnInit {
                 this.notifier.notify('error', 'Failed to switch Organization!');
             }
         );
-
     }
-
 }
