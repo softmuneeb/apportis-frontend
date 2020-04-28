@@ -6,6 +6,11 @@ padding-right: 10px!important;
     margin-top: 0px!important;
     } 
 
+    .heading{
+        font-weight: bold;
+        font-size: 14px;
+    }
+
 @media (max-width: 1200 px ) {
     .margintop{
         margin-top: 0px!important;
