@@ -17,8 +17,6 @@ export class PatientListComponent implements OnInit {
     public patientName: string = '';
     public clinicId: number = 0;
 
-    public displayedColumns: string[] = ['firstName', 'lastName', 'email', 'action', 'note'];
-
     //Check and item for delete
     deleteConfirm: boolean = false;
     itemTobeDeleted: any;

@@ -7,59 +7,75 @@
 <div class="container-fluid">
 
 
-<form #userForm="ngForm">
-  <div class="form-group required" >
-    <div class="row" style="padding: 10px;">
-      <div class="col-md-6" style="padding-bottom: 10px;">
-        <label class="control-label" for="title" style="padding-bottom: 5px;" >Title</label>
-        <input name="title" type="text" class="form-control textbox-add-css"  id="title" [(ngModel)]="announcementInfo.title" required 
-          #title="ngModel" [class.is-invalid]="title.invalid && title.touched">
-      </div>
-
-      <div class="col-md-6" style="padding-bottom: 10px;" >
-        <label class="control-label" for="role" style="padding-bottom: 5px;">Target</label>
-        <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='announcementTarget' [fields]="{text: 'name', value: 'targetId'}"
-          [(ngModel)]="announcementInfo.targetType" 
-          [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist>
-      </div>
-    </div>
-  </div>
-
-  <div class="row" style="padding:10px;">
-    <div class="col-md-6">
-      <div class="row">
-        <div class="col-md-6">
-          <label class="control-label">Start date</label>
-          <mat-form-field class="row col-md-12">
-            <input name="startDate" [(ngModel)]="announcementInfo.startDate" matInput [matDatepicker]="pickerStart" style=" display: inline-block;">
-            <mat-datepicker-toggle matSuffix [for]="pickerStart" style="float: right;" ></mat-datepicker-toggle>
-            <mat-datepicker #pickerStart></mat-datepicker>
-          </mat-form-field>
+  <form #userForm="ngForm">
+    <div class="form-group required">
+      <div class="row" style="padding: 10px;">
+        <div class="col-md-6" style="padding-bottom: 10px;">
+          <label class="control-label" for="title" style="padding-bottom: 5px;">Title</label>
+          <input name="title" type="text" class="form-control textbox-add-css" id="title"
+            [(ngModel)]="announcementInfo.title" required #title="ngModel"
+            [class.is-invalid]="title.invalid && title.touched">
         </div>
 
-        <div class="col-md-6">
-          <label class="control-label">End date</label>
-          <mat-form-field class="col-md-12">
-            <input name="endDate" [(ngModel)]="announcementInfo.endDate" matInput [matDatepicker]="pickerEnd" style=" display: inline-block;">
-            <mat-datepicker-toggle matSuffix [for]="pickerEnd" style="float: right;"></mat-datepicker-toggle>
-            <mat-datepicker #pickerEnd></mat-datepicker>
-          </mat-form-field>
+        <div class="col-md-6" style="padding-bottom: 10px;">
+          <label class="control-label" for="role" style="padding-bottom: 5px;">Target</label>
+          <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='announcementTarget'
+            [fields]="{text: 'name', value: 'targetId'}" [(ngModel)]="announcementInfo.targetType"
+            [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist>
         </div>
       </div>
     </div>
 
-    <div class="col-md-6 form-group required" >
-      <label class="control-label" for="role" style="margin-bottom: 14px;">Clinics</label>
-      <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"  [valueField]="'clinicId'" [dataSource]="clinicList" [showSelectAll]="true" [(ngModel)]="announcementInfo.clinics"
-        [class.is-invalid]="clinics.invalid && clinics.touched"></multi-select-dropdown>
+    <div class="row" style="padding:10px;">
+      <div class="col-md-6 form-group">
+        <div class="row">
+          <div class="col-md-6">
+            <label class="control-label" style="margin-bottom: 14px;">Start date</label>
 
+            <div class="input-group">
+
+              <input class="form-control" placeholder="yyyy-mm-dd" name="dp" [(ngModel)]="startDate" ngbDatepicker
+                #d="ngbDatepicker" (click)="d.toggle()">
+
+              <div class="input-group-append cal-icon">
+                <img src="../../assets/calendar-normal.svg" (click)="d.toggle()" type="button">
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="col-md-6 form-group">
+            <label class="control-label " style="margin-bottom: 14px;">End date</label>
+            <div class="input-group ">
+
+              <input class="form-control" placeholder="yyyy-mm-dd" name="dpEd" [(ngModel)]="endDate" ngbDatepicker
+                #dEd="ngbDatepicker" (click)="dEd.toggle()" >
+
+              <div class="input-group-append cal-icon">
+                <img src="../../assets/calendar-normal.svg" (click)="dEd.toggle()" type="button">
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6 form-group required">
+        <label class="control-label" for="role" style="margin-bottom: 14px;">Clinics</label>
+        <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
+          [valueField]="'clinicId'" [dataSource]="clinicList" [showSelectAll]="true"
+          [(ngModel)]="announcementInfo.clinics" [class.is-invalid]="clinics.invalid && clinics.touched">
+        </multi-select-dropdown>
+
+      </div>
     </div>
-  </div>
 
 
 
-  <div  style="padding: 12px;">
-    <!-- <ejs-richtexteditor #toolsRTE id='alltoolRTE'>
+    <div style="padding: 12px;">
+      <!-- <ejs-richtexteditor #toolsRTE id='alltoolRTE'>
         <ng-template #valueTemplate>
           <p>The rich text editor is WYSIWYG ("what you see is what you get") editor useful to create and edit content, and
             return the valid <a href="https://ej2.syncfusion.com/home/" target="_blank">HTML markup</a> or <a href="https://ej2.syncfusion.com/home/"
@@ -68,24 +84,17 @@
           <p><b>Toolbar</b></p>
         </ng-template>
       </ejs-richtexteditor> -->
-    <ejs-richtexteditor [toolbarSettings]='tools' [(ngModel)]="announcementInfo.announcementText" name="announcementText"
-    required></ejs-richtexteditor>
-  </div>
-</form>
+      <ejs-richtexteditor [toolbarSettings]='tools' [(ngModel)]="announcementInfo.announcementText"
+        name="announcementText" required></ejs-richtexteditor>
+    </div>
+  </form>
+  <div class="row justify-content-end" style="padding:10px;" align='right'>
+    <div class="col-md-12 ">
+      <button style="width: 100px;" class="btn btn-sm btn-apportis-tertiary btn-cancel"
+        routerLink="/app/announcement">Cancel </button>
 
-<!-- <div class="row justify-content-end" style="padding:10px;">
-  <div class="col-sm-2 offset-lg-4 offset-md-4" align='right'>
-    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary" routerLink="/app/announcement">Cancel</button>
+      <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="saveAnnoucement()"
+        [disabled]="!userForm.form.valid">Save</button>
+    </div>
   </div>
-  <div class="col-sm-2" align='right'>
-    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="saveAnnoucement()" [disabled]="!userForm.form.valid">Save</button>
-  </div>
-</div> -->
-<div class="row justify-content-end" style="padding:10px;"  align='right'>
-  <div class="col-md-12 ">
-    <button style="width: 100px;" class="btn btn-sm btn-apportis-tertiary btn-cancel" routerLink="/app/announcement">Cancel </button>
-
-    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="saveAnnoucement()" [disabled]="!userForm.form.valid">Save</button>
-  </div>
-</div>
 </div>

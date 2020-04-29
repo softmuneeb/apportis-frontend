@@ -522,5 +522,7 @@ table.table tr th{
 table.table tr td{
     padding: 10px 0px 5px 20px;
 }
-
+.cal-icon{
+    padding-left: 5px;
+}
 

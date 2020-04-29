@@ -10,6 +10,7 @@ import { ToolbarService, LinkService, ImageService, HtmlEditorService } from '@s
 import { RichTextEditorAllModule} from '@syncfusion/ej2-angular-richtexteditor';
 import { MatFormFieldModule, MatInputModule } from '@angular/material';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 
 @NgModule({
     declarations: [
@@ -26,7 +27,8 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
         MatFormFieldModule,
         MatInputModule,
         MatDatepickerModule,
-        RichTextEditorAllModule
+        RichTextEditorAllModule,
+        NgbModule
     ],
     exports: [
     ],

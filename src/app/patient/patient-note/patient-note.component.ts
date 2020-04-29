@@ -11,8 +11,6 @@ import { isEmpty } from 'rxjs/operators';
 })
 export class PatientNoteComponent implements OnInit {
 
-  public displayedColumns: string[] = ['client', 'clinician', 'appointmentDate', 'note'];
-
   public patientNote: any = [];
   public userInfo: UserInfo = new UserInfo();
 

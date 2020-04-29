@@ -1,4 +1,5 @@
 <div class="row page-header">
+
     <div class="col-md-9">
         <span>Clients</span>
     </div>
@@ -20,48 +21,39 @@
     </div>
 </div>
 <div style="margin:15px;">
-    <table style="width:100%" mat-table [dataSource]="patients" class="mat-elevation-z8">
+    <table class="table table-striped table-sm ">
+        <thead>
+            <tr>
+                <th scope="col"> First name </th>
+                <th scope="col">Last name </th>
+                <th scope="col">Email</th>
+                <th scope="col">Action</th>
+                <th scope="col">Note</th>
 
-        <ng-container matColumnDef="firstName">
-            <th mat-header-cell *matHeaderCellDef> First name </th>
-            <td mat-cell *matCellDef="let element"> {{element.firstName}} </td>
-        </ng-container>
+            </tr>
+        </thead>
+        <tbody>
 
-        <ng-container matColumnDef="lastName">
-            <th mat-header-cell *matHeaderCellDef> Last name </th>
-            <td mat-cell *matCellDef="let element"> {{element.lastName}} </td>
-        </ng-container>
-
-        <ng-container matColumnDef="email">
-            <th mat-header-cell *matHeaderCellDef> Email </th>
-            <td mat-cell *matCellDef="let element"> {{element.email}} </td>
-        </ng-container>
-
-        <ng-container matColumnDef="action">
-            <th mat-header-cell *matHeaderCellDef> Action </th>
-            <td mat-cell *matCellDef="let element">
-                <a title="Edit" class="grid-link" (click)="editUser(element)">
-                    <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true"></i></span>
-                </a>
-                <a title="Delete" class="grid-link">
-                    <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
-                            (click)="confirmDelete(element)"></i></span>
-                </a>
-            </td>
-        </ng-container>
-
-        <ng-container matColumnDef="note">
-            <th mat-header-cell *matHeaderCellDef> Note </th>
-            <td mat-cell *matCellDef="let element">
-                <a title="Edit" class="grid-link" (click)="openNote(element)">
-                    <span class="grid-icon"><i class="fas fa-notes-medical ml-2" aria-hidden="true"></i></span>
-                </a>
-            </td>
-        </ng-container>
-
-
-        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            <tr *ngFor="let pl of patients; index as i">
+                <td> {{pl.firstName}} </td>
+                <td> {{pl.lastName}} </td>
+                <td> {{pl.email}} </td>
+                <td>
+                    <a title="Edit" class="grid-link" (click)="editUser(pl)">
+                        <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true"></i></span>
+                    </a>
+                    <a title="Delete" class="grid-link">
+                        <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
+                                (click)="confirmDelete(pl)"></i></span>
+                    </a>
+                </td>
+                <td>
+                    <a title="Edit" class="grid-link" (click)="openNote(pl)">
+                        <span class="grid-icon"><i class="fas fa-notes-medical ml-2" aria-hidden="true"></i></span>
+                    </a>
+                </td>
+            </tr>
+        </tbody>
     </table>
 </div>
 
@@ -71,8 +63,8 @@
             <div>Are you sure that you want to delete this user?</div>
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
-            <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block" 
-                (click)="delete()">Confirm</button>
+            <button style="width:100px;display: inline-block;margin-top:0px;"
+                class="btn btn-apportis-primary-theme btn-block" (click)="delete()">Confirm</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
                 class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">Cancel</button>
         </div>
