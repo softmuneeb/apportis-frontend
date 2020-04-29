@@ -3,7 +3,6 @@ import { AnnouncementInfo } from '../announcementInfo';
 import { AnnouncementService } from '../announcement.service';
 import { Router, NavigationExtras } from '@angular/router';
 import { NotifierService } from 'angular-notifier';
-
 @Component({
   selector: 'app-announcement-list',
   templateUrl: './announcement-list.component.html',
@@ -12,8 +11,6 @@ import { NotifierService } from 'angular-notifier';
 export class AnnouncementListComponent implements OnInit {
 
   items: any[] = [];
-
-  displayedColumns: string[] = ['title', 'startDate', 'endDate', 'action'];
   announcementList: AnnouncementInfo[];
 
   deleteConfirm: boolean = false;
@@ -60,7 +57,8 @@ export class AnnouncementListComponent implements OnInit {
     this.itemTobeDeleted = announcement;
   }
 
-  cancelDelete(){
+  cancelDelete() {
     this.deleteConfirm = false;
   }
+
 }
