@@ -15,7 +15,6 @@ import { MsgBoxComponent } from 'src/app/common/msg-box';
 })
 export class PatientAppointmentListComponent implements OnInit {
 
-  displayedColumns: string[] = ['appointmentDt', 'clinicianName', 'checkIn'];
   public apptList;
   public noAvailAppointment: boolean;
   private browserType;

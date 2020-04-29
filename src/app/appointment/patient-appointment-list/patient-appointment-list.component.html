@@ -2,39 +2,34 @@
     <div class="col-md-9">
         <span>Appointments</span>
     </div>
-    <!-- <div class="col-md-3 text-center">
-        <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/appointment">
-            <i class="fa fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> appointment</button>
-    </div> -->
 </div>
-
-
 <div style="margin:15px;">
-    <table style="width:100%" mat-table [dataSource]="apptList" class="mat-elevation-z8">
+    <table class="table table-striped table-sm " *ngIf="apptList">
+        <thead>
+            <tr>
+                <th scope="col">Appt. Time</th>
+                <th scope="col">Clinician Name </th>
 
-        <ng-container matColumnDef="appointmentDt">
-            <th mat-header-cell *matHeaderCellDef> Appt. Time </th>
-            <td mat-cell *matCellDef="let element">
-                {{ getDateValue(element.appointmentDt,element.startTime) | date: 'mediumDate'}}
-                &nbsp;
-                {{ getDateValue(element.appointmentDt,element.startTime) | date: 'shortTime'}}
-            </td>
-        </ng-container>
+                <th scope="col">Action</th>
 
-        <ng-container matColumnDef="clinicianName">
-            <th mat-header-cell *matHeaderCellDef> Clinician Name </th>
-            <td mat-cell *matCellDef="let element"> {{element.clinicianName}} </td>
-        </ng-container>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let appt of apptList; index as i">
+                <td>
+                    {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'mediumDate'}}
+                    &nbsp;
+                    {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'shortTime'}}
+                </td>
+                <td> {{appt.clinicianName}} </td>
+                <td>
 
-        <ng-container matColumnDef="checkIn">
-            <th mat-header-cell *matHeaderCellDef> Action </th>
-            <td mat-cell *matCellDef="let element">
-                <button *ngIf="checkAppointmentTime(element)" class="btn btn-apportis-primary-theme btn-block grid-btn" (click)="connect(element);">Connect</button>
-            </td>
-        </ng-container>
+                    <button *ngIf="checkAppointmentTime(appt)" class="btn btn-apportis-primary-theme btn-block grid-btn"
+                        (click)="connect(appt);">Connect</button>
+                </td>
 
-        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </tr>
+        </tbody>
     </table>
 </div>
 
