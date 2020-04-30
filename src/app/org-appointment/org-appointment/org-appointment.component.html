@@ -14,8 +14,8 @@
 
         <div class="col-md-4" *ngIf="role=='Clinic Admin'">
             <label class="control-label label-page" for="clinics">Clinics</label>
-            <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [valueField]="'clinicId'"
-                [textField]="'clinicName'" [dataSource]="clinicList" [showSelectAll]="true" [(ngModel)]="clinicIds"
+            <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" 
+                [textField]="'clinicName'" [dataSource]="clinicList" [showSelectAll]="true"  [(ngModel)]="clinicIds" [valueField]="'clinicId'"
                 [class.is-invalid]="clinics.invalid && clinics.touched"
                 [ngClass]="{'not-valid': !clinicIds && (!isPageLoad|| clinics.touched)}"></multi-select-dropdown>
 
@@ -23,8 +23,45 @@
     </div>
 </div>
 
-<div class="container-fluid">
-    <mat-table style="width:100%" #table [dataSource]="dataSource" class="mat-elevation-z8">
+<div >
+    <div class="table-responsive padding form-group"  >
+        <table class="table">
+            <thead> 
+                <tr>
+                    <th scope="col">Slot Size(Mins)</th>
+                    <th scope="col">Billing Code</th>
+                    <th scope="col" >
+                    <span  style="padding-right:2rem;" (click)="open(add)"><i class="fa fa-plus" aria-hidden="true"></i>
+                    </span>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let slot of slotDetails; let i = index">
+
+                    <td >
+                        <input readonly="true" class="form-control" type="number" value="0" placeholder="Slot Size" [(ngModel)]="slot.slotSize">
+                    </td>
+                    <td>
+                        <input readonly="true" type="text" class="form-control"  placeholder="Billing Code" [(ngModel)]="slot.billingCode">
+                    </td>
+                    <td style="padding-right:8rem;">
+                        <span style="padding-right:1rem;" (click)="onEdit(edit,slot,i)">
+                            <i class="fas fa-edit topalign" aria-hidden="true"></i>
+                        </span>
+                        <span (click)="onDelete(i)">
+                            <i class="fas fa-times topalign" aria-hidden="true"></i>
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+        <div class="message " *ngIf="appSlotSizes.length == 0">Click plus(+) button to create a slot.</div>
+
+    </div>
+ 
+    <!-- <mat-table style="width:100%" #table [dataSource]="dataSource" class="mat-elevation-z8">
         <ng-container matColumnDef="slotSize">
             <mat-header-cell *matHeaderCellDef style="font-size: 14px;"><b> Slot Size</b> </mat-header-cell>
             <mat-cell *matCellDef="let row">
@@ -62,20 +99,79 @@
 
         <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
         <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
-    </mat-table>
+    </mat-table> -->
 
 
 </div>
 
-<div class="container-fluid ">
-    <div class="message " *ngIf="appSlotSizes.length == 0">Click plus(+) button to create a slot.</div>
-
+<div style="padding-left:2rem;padding-right: 2rem!important;" >
     <div class="row" style="padding-top: 20px; text-align: right;"  >
      
-        <div class="col-md-12  " style="padding-bottom: 10px;float: left; "  >
+        <div class="col-md-12" style="padding-bottom: 10px;float: left; "  >
             <button style="width: 100px; " (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary btn-cancel">Cancel</button>
     
             <button (click)="saveOrgAppointment()" [disabled]="!apptTypeName" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">Save</button>
         </div>
     </div>
 </div>
+
+<ng-template #add let-modal>
+    <div class="modal-header">
+      <h4 class="modal-title" id="modal-basic-title">Add Slot Details</h4>
+      <button type="button" class="close" aria-label="Close" (click)="modal.dismiss()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form>
+        <div class="container">
+            <!-- <input class="form-control" type="number" value="0" placeholder="Slot Size" [(ngModel)]="slot.slotSize"> -->
+            <span class="modelinput form-group required">
+                <input class="form-control " [ngClass]="{'not-valid': !modelSlotsize && (appSlot.touched)}" 
+                type="number" placeholder="Slot Size" [(ngModel)]="modelSlotsize" 
+                name="appSlot" #appSlot="ngModel" (change)="onpopUpChange()" required>
+            
+            </span>
+              
+        <span class="modelinput">
+            <input type="text" class="form-control"  placeholder="Billing Code" 
+            [(ngModel)]="modelbillingcode"  name="appBillingCode" #appBillingCode="ngModel">
+        </span>
+               
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-sm btn-apportis-tertiary" (click)="modal.close()" [disabled]="!modelSlotsize">Save</button>
+    </div>
+  </ng-template>
+  
+  <ng-template #edit let-modal>
+    <div class="modal-header">
+      <h4 class="modal-title" id="modal-basic-title">Edit Slot Details</h4>
+      <button type="button" class="close" aria-label="Close" (click)="modal.dismiss()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form>
+        <div class="container">
+            <!-- <input class="form-control" type="number" value="0" placeholder="Slot Size" [(ngModel)]="slot.slotSize"> -->
+            <span class="modelinput">
+                <input class="form-control " [ngClass]="{'not-valid': !modelSlotsize && (appSlot.touched)}" 
+                type="number" placeholder="Slot Size" [(ngModel)]="modelSlotsize" 
+                name="appSlot" #appSlot="ngModel" (change)="onpopUpChange()" required>
+            </span>
+              
+        <span class="modelinput">
+            <input type="text" class="form-control"  placeholder="Billing Code" 
+            [(ngModel)]="modelbillingcode"  name="appBillingCode" #appBillingCode="ngModel">   
+        </span>
+               
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-sm btn-apportis-tertiary" (click)="modal.close()" [disabled]="!modelSlotsize">Save</button>
+    </div>
+  </ng-template>

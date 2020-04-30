@@ -509,6 +509,9 @@ app-common-publisher div{
 .table-striped{
     box-shadow: 0px 2px 18px 0px rgba(0,0,0,0.5);
 }
+.table.table{
+    box-shadow: 0px 2px 18px 0px rgba(0,0,0,0.5);
+}
 
 
 /* grid header and columns css */

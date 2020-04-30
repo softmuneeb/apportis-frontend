@@ -10,6 +10,9 @@ import { AppointmentInfo } from "../appointment.info";
 import { NotifierService } from "angular-notifier";
 import { UserService } from "src/app/user/user.service";
 import { AdminService } from "src/app/user/admin.service";
+import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
+
+declare var $: any;
 
 @Component({
     selector: 'app-org-appointment',
@@ -24,8 +27,12 @@ export class OrgAppointmentComponent implements OnInit {
     apptTypeName: string;
     isPageLoad: boolean = true;
     apptId: number;
-    clinicIds: number [];
-
+    clinicIds: number[];
+    selectedClinicId: number[];
+    slotDetails: any = [];
+    modelSlotsize: any;
+    modelbillingcode: any;
+    closeResult = '';
     displayedColumns = ['slotSize', 'billingcode', 'appointmentTypeId'];
     dataSource: TableDataSource<any>;
     appSlotSizes: AppointmentSlot[] = [];
@@ -40,7 +47,8 @@ export class OrgAppointmentComponent implements OnInit {
         , private apptValidator: ValidatorService
         , private notifier: NotifierService
         , private userService: UserService
-        , private adminService: AdminService) {
+        , private adminService: AdminService,
+        private modalService: NgbModal) {
     }
 
     ngOnInit() {
@@ -49,17 +57,26 @@ export class OrgAppointmentComponent implements OnInit {
                 if (info.roles[0] == "Clinic Admin") {
                     this.getClinicList();
                     this.role = info.roles[0];
+                    this.getData();
                 }
             }
         );
+      
+
+    }
+
+    getData(){
         this.apptId = 0;
         this.route.params.subscribe(params => {
             if (params['apptId']) {
                 this.apptId = params['apptId'];
                 this.apptService.getOrgAppointmentDetails(this.apptId).subscribe(
                     (data: any) => {
+                        console.log(data)
                         this.apptTypeName = data.appointmentTypeName;
                         this.appSlotSizes = data.slotSizes;
+                        this.slotDetails = this.appSlotSizes;
+                        this.clinicIds = data.clinicIds;
                         this.dataSource = new TableDataSource<any>(this.appSlotSizes, AppointmentSlot, this.apptValidator);
                         this.dataSource.datasourceSubject.subscribe(appSlotSize => {
                             this.appSlotSizes = appSlotSize;
@@ -77,6 +94,7 @@ export class OrgAppointmentComponent implements OnInit {
         })
 
     }
+
     saveOrgAppointment() {
         this.apptInfo.AppointmentTypeId = this.apptId;
         this.apptInfo.AppointmentTypeName = this.apptTypeName;
@@ -100,9 +118,12 @@ export class OrgAppointmentComponent implements OnInit {
             );
         }
     }
-    
+
     onChange() {
         this.apptTypeName = this.apptTypeName.trim();
+    }
+    onpopUpChange() {
+        this.modelSlotsize = this.modelSlotsize.trim();
     }
     onCancel() {
         this.router.navigate(['/app/appointmenttype/list']);
@@ -115,4 +136,35 @@ export class OrgAppointmentComponent implements OnInit {
             }
         )
     }
+
+    // This method associate to Delete Button.
+    onDelete(index: number) {
+        // Delete the corresponding registration entry from the list.
+        this.slotDetails.splice(index, 1);
+    }
+    onEdit(content, slot: any, index: number) {
+        console.log(slot)
+        this.modelSlotsize = slot.slotSize;
+        this.modelbillingcode = slot.billingCode
+
+        this.modalService.open(content, { centered: true }).result.then((result) => {
+            // console.log(this.modelSlotsize,this.modelbillingcode)
+            this.slotDetails[index].slotSize = this.modelSlotsize;
+            this.slotDetails[index].billingCode = this.modelbillingcode;
+            this.modelSlotsize = null;
+            this.modelbillingcode = "";
+        });;
+    }
+
+    open(content) {
+
+        const modalRef = this.modalService.open(content, { centered: true }).result.then((result) => {
+            // console.log(this.modelSlotsize,this.modelbillingcode)
+            this.slotDetails.push({ slotSize: this.modelSlotsize, billingCode: this.modelbillingcode });
+            this.appSlotSizes = this.slotDetails;
+            this.modelSlotsize = null;
+            this.modelbillingcode = "";
+        });
+    }
+
 }
