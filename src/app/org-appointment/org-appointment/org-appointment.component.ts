@@ -57,7 +57,6 @@ export class OrgAppointmentComponent implements OnInit {
                 if (info.roles[0] == "Clinic Admin") {
                     this.getClinicList();
                     this.role = info.roles[0];
-                    this.getData();
                 }
             }
         );
@@ -133,6 +132,8 @@ export class OrgAppointmentComponent implements OnInit {
         this.adminService.getClinicList().subscribe(
             (data: any) => {
                 this.clinicList = data;
+                //get data
+                this.getData();
             }
         )
     }
