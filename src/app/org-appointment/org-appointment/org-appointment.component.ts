@@ -40,7 +40,7 @@ export class OrgAppointmentComponent implements OnInit {
     apptInfo = new AppointmentInfo();
     role: string;
     clinicList: any[];
-
+    is_map_with_Appointment:boolean=false;
     constructor(private route: ActivatedRoute
         , private apptService: OrgAppointmentService
         , private router: Router
@@ -57,21 +57,24 @@ export class OrgAppointmentComponent implements OnInit {
                 if (info.roles[0] == "Clinic Admin") {
                     this.getClinicList();
                     this.role = info.roles[0];
+                }else{
+                    this.getData();
                 }
             }
         );
-      
+
 
     }
 
-    getData(){
+    getData() {
         this.apptId = 0;
         this.route.params.subscribe(params => {
             if (params['apptId']) {
                 this.apptId = params['apptId'];
+                //is check appointmentTypeId is associate with appointment.
+                this.checkTypeAssociateWithAppointment(this.apptId);
                 this.apptService.getOrgAppointmentDetails(this.apptId).subscribe(
                     (data: any) => {
-                        console.log(data)
                         this.apptTypeName = data.appointmentTypeName;
                         this.appSlotSizes = data.slotSizes;
                         this.slotDetails = this.appSlotSizes;
@@ -144,12 +147,10 @@ export class OrgAppointmentComponent implements OnInit {
         this.slotDetails.splice(index, 1);
     }
     onEdit(content, slot: any, index: number) {
-        console.log(slot)
         this.modelSlotsize = slot.slotSize;
         this.modelbillingcode = slot.billingCode
 
         this.modalService.open(content, { centered: true }).result.then((result) => {
-            // console.log(this.modelSlotsize,this.modelbillingcode)
             this.slotDetails[index].slotSize = this.modelSlotsize;
             this.slotDetails[index].billingCode = this.modelbillingcode;
             this.modelSlotsize = null;
@@ -158,13 +159,20 @@ export class OrgAppointmentComponent implements OnInit {
     }
 
     open(content) {
-
         const modalRef = this.modalService.open(content, { centered: true }).result.then((result) => {
-            // console.log(this.modelSlotsize,this.modelbillingcode)
             this.slotDetails.push({ slotSize: this.modelSlotsize, billingCode: this.modelbillingcode });
             this.appSlotSizes = this.slotDetails;
             this.modelSlotsize = null;
             this.modelbillingcode = "";
+        });
+    }
+    checkTypeAssociateWithAppointment(appointmentTypeId) {
+        this.apptService.getTypeAssociateWithAppointment(appointmentTypeId).subscribe((data:boolean) => {
+            this.is_map_with_Appointment=data;
+            if(data){
+                this.notifier.getConfig().behaviour.autoHide = 7000;
+                this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing appointment(s)!");
+            }
         });
     }
 

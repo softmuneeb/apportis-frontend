@@ -60,48 +60,6 @@
         <div class="message " *ngIf="appSlotSizes.length == 0">Click plus(+) button to create a slot.</div>
 
     </div>
- 
-    <!-- <mat-table style="width:100%" #table [dataSource]="dataSource" class="mat-elevation-z8">
-        <ng-container matColumnDef="slotSize">
-            <mat-header-cell *matHeaderCellDef style="font-size: 14px;"><b> Slot Size</b> </mat-header-cell>
-            <mat-cell *matCellDef="let row">
-                <mat-form-field floatLabel="{{ row.editing ? 'float' : 'never'}}">
-                    <input matInput [formControl]="row.validator.controls['SlotSize']" [readonly]="!row.editing"
-                        [(ngModel)]="row.currentData.slotSize" type="number" min="0" placeholder="Slot Size">
-                </mat-form-field>
-            </mat-cell>
-        </ng-container>
-        <ng-container matColumnDef="billingcode">
-            <mat-header-cell *matHeaderCellDef style="font-size: 14px;"> <b>Billing Code</b> </mat-header-cell>
-            <mat-cell *matCellDef="let row">
-                <mat-form-field floatLabel="{{ row.editing ? 'float' : 'never'}}">
-                    <input matInput [formControl]="row.validator.controls['BillingCode']" [(ngModel)]="row.currentData.billingCode"
-                        placeholder="Billing Code">
-                </mat-form-field>
-            </mat-cell>
-        </ng-container>
-        <ng-container matColumnDef="appointmentTypeId">
-            <mat-header-cell *matHeaderCellDef>
-                <button mat-icon-button color="accent" (click)="dataSource.createNew()"><i class="fas fa-plus mat-icon"></i></button>
-            </mat-header-cell>
-            <mat-cell *matCellDef="let row">
-                <button *ngIf="!row.editing" mat-icon-button color="primary" focusable="false" (click)="row.startEdit()">
-                    <i class="fas fa-edit mat-icon"></i>
-                </button>
-                <button *ngIf="row.editing" mat-icon-button color="primary" focusable="false" (click)="row.confirmEditCreate()">
-                    <i class="fas fa-check mat-icon"></i>
-                </button>
-                <button mat-icon-button color="primary" focusable="false" (click)="row.cancelOrDelete()">
-                    <i class="fas fa-times mat-icon"></i>
-                </button>
-            </mat-cell>
-        </ng-container>
-
-        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
-        <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
-    </mat-table> -->
-
-
 </div>
 
 <div style="padding-left:2rem;padding-right: 2rem!important;" >
@@ -110,7 +68,7 @@
         <div class="col-md-12" style="padding-bottom: 10px;float: left; "  >
             <button style="width: 100px; " (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary btn-cancel">Cancel</button>
     
-            <button (click)="saveOrgAppointment()" [disabled]="!apptTypeName" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">Save</button>
+            <button *ngIf="!is_map_with_Appointment" (click)="saveOrgAppointment()" [disabled]="!apptTypeName" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">Save</button>
         </div>
     </div>
 </div>

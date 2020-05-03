@@ -26,15 +26,18 @@ export class OrgAppointmentListComponent implements OnInit {
 
     isExpansionDetailRow = (i: number, row: Object) => row.hasOwnProperty('detailRow');
     expandedElement: any;
-
+    //Check and item for delete
+    deleteConfirm: boolean = false;
+    itemTobeDeleted: any;
     constructor(private apptService: OrgAppointmentService
-        , private router: Router) {
+        , private router: Router, private notifier: NotifierService) {
 
     }
     ngOnInit() {
         this.getOrgAppointmentList();
     }
     getOrgAppointmentList() {
+        this.orgAppointmentList=[];
         this.apptService.getOrgAppointmentList().subscribe(
             (data: any) => {
                 this.orgAppointmentList = data;
@@ -44,6 +47,7 @@ export class OrgAppointmentListComponent implements OnInit {
     }
 
     getAppointmentDetails() {
+        this.orgAppointmentDetailList=[];
         for (let appointmentType of this.orgAppointmentList) {
             this.apptService.getOrgAppointmentDetails(appointmentType.appointmentTypeId).subscribe(
                 (data: any) => {
@@ -55,6 +59,28 @@ export class OrgAppointmentListComponent implements OnInit {
 
     editOrgAppointment(element: any) {
         this.router.navigate(['/app/appointmenttype/info', element.appointmentTypeId]);
+    }
+    delete() {
+        this.apptService.deleteAppointmentType(this.itemTobeDeleted).subscribe(
+            (data: any) => {
+                if(data.status=="exists"){
+                    this.notifier.notify('error', 'You can not delete this appointment type, since it is already associated with existing appointment(s)!')
+                    this.deleteConfirm = false;
+                }else{
+                this.getOrgAppointmentList();
+                this.notifier.notify('success', 'Appointment type information has been deleted')
+                this.deleteConfirm = false;
+                }
+            }
+        )
+    }
+
+    confirmDelete(element: any) {
+        this.deleteConfirm = true;
+        this.itemTobeDeleted = element.appointmentTypeId;
+    }
+    cancelDelete() {
+        this.deleteConfirm = false;
     }
     saveOrgAppointment() {
         this.router.navigate(['/app/appointmenttype']);

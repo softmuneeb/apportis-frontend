@@ -21,7 +21,13 @@ export class OrgAppointmentService {
   getOrgAppointmentDetails(apptId) {
     return this.http.get(this.orgAppApiUrl + "/appointmenttypeinfo/?orgAppointmentTypeId=" + apptId);
   }
-  saveOrgAppointment(apptInfo:AppointmentInfo){
-    return this.http.post(this.orgAppApiUrl + "/saveappointmenttypeinfo",apptInfo)
+  saveOrgAppointment(apptInfo: AppointmentInfo) {
+    return this.http.post(this.orgAppApiUrl + "/saveappointmenttypeinfo", apptInfo)
+  }
+  getTypeAssociateWithAppointment(apptId) {
+    return this.http.get(this.orgAppApiUrl + "/map-appointment/?orgAppointmentTypeId=" + apptId);
+  }
+  public deleteAppointmentType(apptId: number) {
+    return this.http.delete(this.orgAppApiUrl + '/delete/?orgAppointmentTypeId=' + apptId);
   }
 }
