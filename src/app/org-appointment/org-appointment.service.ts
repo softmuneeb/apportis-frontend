@@ -27,6 +27,9 @@ export class OrgAppointmentService {
   getTypeAssociateWithAppointment(apptId) {
     return this.http.get(this.orgAppApiUrl + "/map-appointment/?orgAppointmentTypeId=" + apptId);
   }
+  getTypeAssociateWithOrganizationClinic(apptId) {
+    return this.http.get(this.orgAppApiUrl + "/map/?orgAppointmentTypeId=" + apptId);
+  }
   public deleteAppointmentType(apptId: number) {
     return this.http.delete(this.orgAppApiUrl + '/delete/?orgAppointmentTypeId=' + apptId);
   }

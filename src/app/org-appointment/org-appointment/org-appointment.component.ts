@@ -40,7 +40,7 @@ export class OrgAppointmentComponent implements OnInit {
     apptInfo = new AppointmentInfo();
     role: string;
     clinicList: any[];
-    is_map_with_Appointment:boolean=false;
+    is_map_with_Appointment: boolean = false;
     constructor(private route: ActivatedRoute
         , private apptService: OrgAppointmentService
         , private router: Router
@@ -54,10 +54,10 @@ export class OrgAppointmentComponent implements OnInit {
     ngOnInit() {
         this.userService.getUserInfo().subscribe(
             (info: any) => {
-                if (info.roles[0] == "Clinic Admin") {
+                this.role = info.roles[0];
+                if (this.role == "Clinic Admin") {
                     this.getClinicList();
-                    this.role = info.roles[0];
-                }else{
+                } else {
                     this.getData();
                 }
             }
@@ -71,8 +71,14 @@ export class OrgAppointmentComponent implements OnInit {
         this.route.params.subscribe(params => {
             if (params['apptId']) {
                 this.apptId = params['apptId'];
-                //is check appointmentTypeId is associate with appointment.
-                this.checkTypeAssociateWithAppointment(this.apptId);
+                debugger;
+                if (this.role == "Clinic Admin") {
+                    //is check appointmentTypeId is associate with appointment.
+                    this.checkTypeAssociateWithAppointment(this.apptId);
+                }
+                else if (this.role == "System Admin" || this.role == "Organization Admin") {
+                    this.checkTypeAssociateWithOrganizationClinic(this.apptId);
+                }
                 this.apptService.getOrgAppointmentDetails(this.apptId).subscribe(
                     (data: any) => {
                         this.apptTypeName = data.appointmentTypeName;
@@ -167,11 +173,24 @@ export class OrgAppointmentComponent implements OnInit {
         });
     }
     checkTypeAssociateWithAppointment(appointmentTypeId) {
-        this.apptService.getTypeAssociateWithAppointment(appointmentTypeId).subscribe((data:boolean) => {
-            this.is_map_with_Appointment=data;
-            if(data){
+        this.apptService.getTypeAssociateWithAppointment(appointmentTypeId).subscribe((data: boolean) => {
+            this.is_map_with_Appointment = data;
+            if (data) {
                 this.notifier.getConfig().behaviour.autoHide = 7000;
                 this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing appointment(s)!");
+            }
+        });
+    }
+
+    checkTypeAssociateWithOrganizationClinic(appointmentTypeId) {
+        this.apptService.getTypeAssociateWithOrganizationClinic(appointmentTypeId).subscribe((data: boolean) => {
+            this.is_map_with_Appointment = data;
+            if (data) {
+                this.notifier.getConfig().behaviour.autoHide = 7000;
+                if (this.role == "System Admin")
+                    this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing organization(s)!");
+                else
+                    this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing clinic(s)!");
             }
         });
     }
