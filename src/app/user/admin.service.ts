@@ -25,7 +25,10 @@ export class AdminService {
   deleteClinic(clinicId: number) {
     return this.http.delete(this.orgApiUrl + "/clinic/?clinicId=" + clinicId);
   }
-
+  getAssosiateAppointmenttypeList() {
+    return this.http.get(this.orgApiUrl + "/assosiateappointmenttype");
+  }
+  
   getClinicList() {
     return this.http.get(this.orgApiUrl + "/clinic");
   }

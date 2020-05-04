@@ -71,6 +71,7 @@ export class OrgAppointmentComponent implements OnInit {
         this.route.params.subscribe(params => {
             if (params['apptId']) {
                 this.apptId = params['apptId'];
+              //  debugger;
                 if (this.role == "Clinic Admin") {
                     //is check appointmentTypeId is associate with appointment.
                     this.checkTypeAssociateWithAppointment(this.apptId);
@@ -129,9 +130,7 @@ export class OrgAppointmentComponent implements OnInit {
     onChange() {
         this.apptTypeName = this.apptTypeName.trim();
     }
-    onpopUpChange() {
-        this.modelSlotsize = this.modelSlotsize.trim();
-    }
+ 
     onCancel() {
         this.router.navigate(['/app/appointmenttype/list']);
     }
@@ -160,16 +159,25 @@ export class OrgAppointmentComponent implements OnInit {
             this.slotDetails[index].billingCode = this.modelbillingcode;
             this.modelSlotsize = null;
             this.modelbillingcode = "";
-        });;
+        }
+        , (reason) => {
+            this.modalService.dismissAll();
+        });
     }
 
     open(content) {
+        this.modelSlotsize = null;
+            this.modelbillingcode = "";
+
         const modalRef = this.modalService.open(content, { centered: true }).result.then((result) => {
             this.slotDetails.push({ slotSize: this.modelSlotsize, billingCode: this.modelbillingcode });
             this.appSlotSizes = this.slotDetails;
             this.modelSlotsize = null;
             this.modelbillingcode = "";
-        });
+        }, (reason) => {
+            this.modalService.dismissAll();
+          });
+ 
     }
     checkTypeAssociateWithAppointment(appointmentTypeId) {
         this.apptService.getTypeAssociateWithAppointment(appointmentTypeId).subscribe((data: boolean) => {

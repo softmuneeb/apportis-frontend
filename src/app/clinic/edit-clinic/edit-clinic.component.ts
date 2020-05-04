@@ -36,6 +36,7 @@ export class EditClinicComponent implements OnInit {
   isPageLoad: boolean = true;
 
   clinicAppointmentList: any[];
+  associateAppointmentType: any[];
   appointmentTypesList: number[];
 
   @ViewChild("addressEl") addressElementRef: ElementRef;
@@ -62,6 +63,13 @@ export class EditClinicComponent implements OnInit {
           this.clinicAppointmentList = data;
       }
   )
+
+  this.adminService.getAssosiateAppointmenttypeList().subscribe(
+    (data:any)=>{
+      this.associateAppointmentType=data;
+    }
+  )
+  this.clinicAppointmentList =  this.associateAppointmentType.filter( s => !this.clinicAppointmentList.includes( s.org_appointment_type_id ) ) 
   }
 
   initializeGooglePlacesAutoComplete() {
