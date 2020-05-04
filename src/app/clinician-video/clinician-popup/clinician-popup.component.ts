@@ -1,5 +1,6 @@
-import { Component, OnInit, Inject } from '@angular/core';
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material";
+import { Component, OnInit, Input } from '@angular/core';
+import { NgbModal, NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+// import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material";
 
 @Component({
   selector: 'app-clinician-popup',
@@ -8,16 +9,17 @@ import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material";
 })
 export class ClinicianPopupComponent implements OnInit {
 
-  patientNote: any = [];
+  @Input() public patientNote;
+  //patientNote: any = [];
 
-  constructor( @Inject(MAT_DIALOG_DATA) data,private dialogRef: MatDialogRef<ClinicianPopupComponent>) {
-    this.patientNote = data;
+  constructor(public activeModal: NgbActiveModal) {
+   // this.patientNote = patientNotes;
    }
 
   ngOnInit() {
   }
 
   close() {
-    this.dialogRef.close();
+    this.activeModal.close();
 }
 }

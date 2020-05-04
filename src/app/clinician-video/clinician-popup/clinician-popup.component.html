@@ -1,19 +1,19 @@
-<div  class="container nopadding" >
+<div  class="container paddingtop" >
   <div style="padding-bottom: 0.75rem!important;">
     <span class="popupHeading"><b>Notes</b></span>
     <a (click)="close()"><i class="fas fa-times closebtn"></i></a>
   </div>
 
-<div mat-dialog-content>
-  <div *ngFor="let notes of patientNote" class="container nopadding">
-    <div class="row " style="padding-bottom: 0.5rem!important;padding-bottom: 0.75rem!important;">
+<div >
+  <div *ngFor="let notes of patientNote" class="container">
+    <div class="row " style="padding-bottom: 0.5rem!important;">
       <div class="col">
         <div class="row ">
-          <div class="col" style="font-size: 14px;line-height:1.5rem!important;">
+          <div class="col" style="font-size: 14px;line-height:1rem!important;">
             {{ notes.note }}
           </div>
         </div>
-        <div class="row" style="padding-top: 0.75rem!important;">
+        <div class="row" style="padding-top: 0.25rem!important;">
           <div class="col" style="font-size: 12px;">
             {{ notes.clinicianName }}
           </div>

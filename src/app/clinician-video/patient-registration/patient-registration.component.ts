@@ -5,6 +5,8 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { MatDialogRef } from '@angular/material';
 import { NotifierService } from 'angular-notifier';
 import { AddressInfo } from 'src/app/user/AddressInfo';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+
 
 @Component({
   selector: 'app-patient-registration',
@@ -14,7 +16,7 @@ import { AddressInfo } from 'src/app/user/AddressInfo';
 export class PatientRegistrationComponent implements OnInit {
 
   
-  @Output() saveclickEvent = new EventEmitter<any>();
+   @Output() saveclickEvent = new EventEmitter<any>();
 
   public patientRegisterform: FormGroup;
   public userInfo: UserInfo = new UserInfo();
@@ -23,9 +25,10 @@ export class PatientRegistrationComponent implements OnInit {
   constructor(private fb: FormBuilder,
     private patientService: PatientService,
     private notifier: NotifierService,
-    public dialogRef: MatDialogRef<PatientRegistrationComponent>,
+    // public dialogRef: MatDialogRef<PatientRegistrationComponent>,
+    public activeModal: NgbActiveModal
    ) {
-    dialogRef.disableClose = true;
+    //dialogRef.disableClose = true;
     }
 
   ngOnInit() {
@@ -69,7 +72,7 @@ export class PatientRegistrationComponent implements OnInit {
         this.notifier.getConfig().behaviour.autoHide = 5000;
         this.notifier.notify('success', 'Client information has been saved!')
         this.saveclickEvent.emit(data);
-        this.dialogRef.close();
+        this.activeModal.close(data);
 
       }
       if (data.apportisUserId == null) {
@@ -81,7 +84,7 @@ export class PatientRegistrationComponent implements OnInit {
 
 
   onClose(){
-    this.dialogRef.close();
+    this.activeModal.close();
   }
 
   

@@ -1,12 +1,13 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { Component, OnInit, Inject, Input } from '@angular/core';
 import { CalendarDate } from 'src/app/common/calendar/apportis.calendar.component';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { PatientService } from 'src/app/patient/patient.service';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
+// import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
 import * as moment from 'moment';
 import { AdminService } from 'src/app/user/admin.service';
 import { Appointment } from 'src/app/appointment/appointment';
 import { NotifierService } from 'angular-notifier';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-book-appointment',
@@ -14,6 +15,7 @@ import { NotifierService } from 'angular-notifier';
   styleUrls: ['./book-appointment.component.css']
 })
 export class BookAppointmentComponent implements OnInit {
+  @Input() public data;
 
   patientDetails: any;
   public appointmentTypes: any[];
@@ -34,12 +36,13 @@ export class BookAppointmentComponent implements OnInit {
   savedata: any;
 
   constructor(
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    // @Inject(MAT_DIALOG_DATA) public data: any,
     public patientService: PatientService,
     private appointmentService: AppointmentService,
     private adminService: AdminService,
-    public dialogRef: MatDialogRef<BookAppointmentComponent>,
+    // public dialogRef: MatDialogRef<BookAppointmentComponent>,
     private notifier: NotifierService,
+    public activeModal: NgbActiveModal
   ) { }
 
   ngOnInit() {
@@ -199,12 +202,12 @@ export class BookAppointmentComponent implements OnInit {
     this.appointmentService.createAppointment(appt).subscribe((data) => {
       this.notifier.getConfig().behaviour.autoHide = 5000;
       this.notifier.notify('success', 'Appointment has been saved!')
-      this.dialogRef.close();
+      this.activeModal.close();
     })
   }
 
   onClose() {
-    this.dialogRef.close();
+    this.activeModal.close();
   }
 
 }

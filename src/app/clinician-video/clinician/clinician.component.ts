@@ -209,10 +209,9 @@ export class ClinicianComponent implements OnInit {
   }
 
   openModelNotes() {
-    const dialogRef = this.dialog.open(ClinicianPopupComponent, {
-      width: '50%',
-      data: this.patientNote
-    });
+    const dialogRef = this.modalService.open(ClinicianPopupComponent);
+    dialogRef.componentInstance.patientNote=this.patientNote;
+    
   }
 
   saveNotes() {
@@ -264,19 +263,51 @@ export class ClinicianComponent implements OnInit {
   }
 
   onRegister(): void {
-    const dialogRef = this.dialog.open(PatientRegistrationComponent, {
-      width: '500px',
-      height: '502px',
-    });
-    dialogRef.componentInstance.saveclickEvent.subscribe(($event: any) => {
-      let event = $event;
-      this.patientId = event.apportisUserId;
+    // const dialogRef = this.dialog.open(PatientRegistrationComponent, {
+    //   width: '500px',
+    //   height: '502px',
+    // });
+    // dialogRef.componentInstance.saveclickEvent.subscribe(($event: any) => {
+    //   let event = $event;
+    //   this.patientId = event.apportisUserId;
+    //   this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
+    //     this.patientTitle = patientinfo.displayName;
+    //     this.patientdetails = patientinfo;
+    //     this.appointmentDt = patientinfo.appointmentDt;
+    //   });
+    //   //update patientid
+    //   var details = {
+    //     secretCode: this.secretCode,
+    //     patientId: this.patientId
+    //   }
+      // this.patientService.updateNotesAfterRegister(details).subscribe((res: any) => {
+      //   this.patientService.getPatientNote(this.s_id).subscribe(
+      //     (note: any) => {
+      //       this.patientNote = note;
+      //       this.filternotes = this.patientNote.slice(0, 2);
+      //     }
+      //   );
+
+      // })
+
+    // })
+    // dialogRef.afterClosed().subscribe(result => {
+    //   console.log('The dialog was closed');
+    //   console.log(result, 'result')
+
+    // });
+    const modalRef = this.modalService.open(PatientRegistrationComponent);
+    modalRef.result.then((result) => 
+    {
+      if (result)
+      {
+        this.patientId = result.apportisUserId;
       this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
         this.patientTitle = patientinfo.displayName;
         this.patientdetails = patientinfo;
         this.appointmentDt = patientinfo.appointmentDt;
       });
-      //update patientid
+           //update patientid
       var details = {
         secretCode: this.secretCode,
         patientId: this.patientId
@@ -290,35 +321,42 @@ export class ClinicianComponent implements OnInit {
         );
 
       })
-
+      }
     })
-    dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed');
-      console.log(result, 'result')
-
-    });
   }
 
   onBookAppointment() {
-    const dialogRef = this.dialog.open(BookAppointmentComponent, {
-      width: '578px',
-      height: '690px',
-      
-      disableClose: true,
-      data: {
-        patient_id: this.patientId,
-        appointment_id: this.patientdetails.appointmentId
-      }
-    });
 
-    dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed');
+    const dialogRef = this.modalService.open(BookAppointmentComponent,{size: 'lg',windowClass : 'modalstyle'});
+    dialogRef.componentInstance.data={patient_id:this.patientId,appointment_id: this.patientdetails.appointmentId};
+    dialogRef.result.then((result) => 
+    { 
       this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
         this.patientTitle = patientinfo.displayName;
         this.patientdetails = patientinfo;
         this.appointmentDt = patientinfo.appointmentDt;
       });
-    });
+    })
+
+    // const dialogRef = this.dialog.open(BookAppointmentComponent, {
+    //   width: '578px',
+    //   height: '690px',
+      
+    //   disableClose: true,
+    //   data: {
+    //     patient_id: this.patientId,
+    //     appointment_id: this.patientdetails.appointmentId
+    //   }
+    // });
+
+    // dialogRef.afterClosed().subscribe(result => {
+    //   console.log('The dialog was closed');
+    //   this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
+    //     this.patientTitle = patientinfo.displayName;
+    //     this.patientdetails = patientinfo;
+    //     this.appointmentDt = patientinfo.appointmentDt;
+    //   });
+    // });
   }
 
   invite() {
