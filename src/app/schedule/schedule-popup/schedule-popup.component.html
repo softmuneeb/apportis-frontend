@@ -1,13 +1,14 @@
 <h1 mat-dialog-title>Add schedule</h1>
 <div style="border-bottom: 1px solid #ddd"></div>
 <div style="margin-top:10px;" *ngIf="!hideWeekDays">
-    <mat-checkbox [(ngModel)]="sun" style="font-size:13px;">Sun</mat-checkbox>
-    <mat-checkbox [(ngModel)]="mon" class="week-chk">Mon</mat-checkbox>
-    <mat-checkbox [(ngModel)]="tue" class="week-chk">Tue</mat-checkbox>
-    <mat-checkbox [(ngModel)]="wed" class="week-chk">Wed</mat-checkbox>
-    <mat-checkbox [(ngModel)]="thu" class="week-chk">Thu</mat-checkbox>
-    <mat-checkbox [(ngModel)]="fri" class="week-chk">Fri</mat-checkbox>
-    <mat-checkbox [(ngModel)]="sat" class="week-chk">Sat</mat-checkbox>
+    <input type="checkbox" name="sunday" [value]="true" [(ngModel)]="sun" style="font-size:13px;">Sun
+    <input type="checkbox" name="monday" [value]="true" [(ngModel)]="mon" class="week-chk">Mon
+    <input type="checkbox" name="tueday" [value]="true" [(ngModel)]="tue" class="week-chk">Tue
+    <input type="checkbox" name="wednesday" [value]="true" [(ngModel)]="wed" class="week-chk">Wed
+    <input type="checkbox" name="thursday" [value]="true" [(ngModel)]="thu" class="week-chk">Thu
+    <input type="checkbox" name="friday" [value]="true" [(ngModel)]="fri" class="week-chk">Fri
+    <input type="checkbox" name="saturday" [value]="true" [(ngModel)]="sat" class="week-chk">Sat
+
 </div>
 
 <div class="form-group" style="font-size:13px;margin-top:18px;">
