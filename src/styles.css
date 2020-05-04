@@ -501,6 +501,10 @@ app-common-publisher div{
     z-index:5004!important;
 }
 
+
+.fade{
+    z-index:5004!important;  
+}
 /* bootstrap table style */
 .table-striped tbody tr:nth-of-type(odd) {
     background-color: #f0f6f7;
