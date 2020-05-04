@@ -77,7 +77,7 @@ export class PatientRegistrationComponent implements OnInit {
       }
       if (data.apportisUserId == null) {
         this.notifier.getConfig().behaviour.autoHide = false;
-        this.notifier.notify('error', 'Please provide a unique email id!');
+        this.notifier.notify('error', 'Email address already exists, please use a different email.');
       }
     })
   }
