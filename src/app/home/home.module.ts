@@ -11,6 +11,7 @@ import { FormsModule } from '@angular/forms';
 import { VideoModule } from '../video/video.module';
 import { ApportisCommonModule } from '../common';
 import { ThemeModule } from '../theme/theme.module';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
     declarations: [
@@ -28,6 +29,7 @@ import { ThemeModule } from '../theme/theme.module';
         , VideoModule
         , ApportisCommonModule
         ,ThemeModule
+        ,NgbModule
     ],
     exports: [],
     providers: [],

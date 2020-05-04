@@ -7,11 +7,9 @@ import { Ng4LoadingSpinnerModule } from 'ng4-loading-spinner';
 import { TokenInterceptor } from './common/token-interceptor';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
- import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { MatDatepickerModule, MatInputModule, MatNativeDateModule, MatSelectModule, MatTableModule, MatFormFieldModule, MatDividerModule } from '@angular/material';
 import { MatIconModule } from '@angular/material/icon';
 import { DatePipe } from '@angular/common';
-
 
 import { HomeModule } from './home';
 import { AppComponent } from './app.component';
@@ -103,7 +101,6 @@ const customNotifierOptions: NotifierOptions = {
     ReactiveFormsModule,
     Ng4LoadingSpinnerModule.forRoot(),
     BrowserAnimationsModule,
-     NgbModule,
     NotifierModule.withConfig(customNotifierOptions),
     ThemeModule,
     MatFormFieldModule,
