@@ -36,9 +36,10 @@ export class EditClinicComponent implements OnInit {
   isPageLoad: boolean = true;
 
   clinicAppointmentList: any[];
+  newclinicAppointmentList: any[];
   associateAppointmentType: any[];
   appointmentTypesList: number[];
-
+  clinicId: number;
   @ViewChild("addressEl") addressElementRef: ElementRef;
 
   constructor(private userService: UserService
@@ -52,6 +53,7 @@ export class EditClinicComponent implements OnInit {
   ngOnInit() {
     this.getApplicationRole();
     if (this.route.snapshot.queryParams[''] != null) {
+      this.clinicId = this.route.snapshot.queryParams[''];
       this.getClinicInfo(this.route.snapshot.queryParams['']);
     }
 
@@ -60,17 +62,42 @@ export class EditClinicComponent implements OnInit {
 
     this.apptService.getOrgAppointmentList().subscribe(
       (data: any) => {
-          this.clinicAppointmentList = data;
+        this.clinicAppointmentList = data;
+        if (this.clinicId > 0) {
+          this.adminService.getAssosiateAppointmenttypeList(this.clinicId).subscribe(
+            (data: any) => {
+              this.associateAppointmentType = data;
+    
+              if (this.associateAppointmentType.length > 0) {
+    
+                // this.clinicAppointmentList.filter((fl) => this.associateAppointmentType.includes(fl.appointmentTypeId))
+                const myArrayFiltered = this.clinicAppointmentList.filter((el) => {
+                  return this.associateAppointmentType.some((f) => {
+                    return f.appointmentTypeId !== el.appointmentTypeId;
+                  });
+                });
+                this.newclinicAppointmentList = myArrayFiltered;
+                console.log(this.newclinicAppointmentList)
+              }
+              else {
+                this.newclinicAppointmentList = this.clinicAppointmentList;
+              }
+    
+            })
+        }
+    
+        else {
+          this.newclinicAppointmentList = this.clinicAppointmentList;
+          console.log("new",this.newclinicAppointmentList)
+        }
       }
-  )
+    )
+    
+  
 
-  this.adminService.getAssosiateAppointmenttypeList().subscribe(
-    (data:any)=>{
-      this.associateAppointmentType=data;
-    }
-  )
-  this.clinicAppointmentList =  this.associateAppointmentType.filter( s => !this.clinicAppointmentList.includes( s.org_appointment_type_id ) ) 
+
   }
+
 
   initializeGooglePlacesAutoComplete() {
     let autocomplete = new google.maps.places.Autocomplete(this.addressElementRef.nativeElement, {
@@ -97,10 +124,10 @@ export class EditClinicComponent implements OnInit {
           }
           if (place.address_components[i].types[j] == "route") {
             let streetName = place.address_components[i].long_name;
-            if(addressInfo.address1 != undefined)
-            addressInfo.address1 = addressInfo.address1 + streetName;
+            if (addressInfo.address1 != undefined)
+              addressInfo.address1 = addressInfo.address1 + streetName;
             else
-            addressInfo.address1 =  streetName;
+              addressInfo.address1 = streetName;
           }
           if (place.address_components[i].types[j] == "locality") {
             let city = place.address_components[i].long_name;
@@ -144,7 +171,7 @@ export class EditClinicComponent implements OnInit {
   }
 
   getClinicInfo(id: number) {
-    
+
     this.adminService.getClinicInfo(id).subscribe(
       (data: any) => {
 
@@ -153,24 +180,24 @@ export class EditClinicComponent implements OnInit {
         this.clinicInfo.address_id = data.clinic.addressId;
         this.currentAddress = data.clinic.address.address1;
 
-        this.addressInfo.address1=data.clinic.address.address1;
+        this.addressInfo.address1 = data.clinic.address.address1;
 
         this.currentAddress = this.currentAddress + ', ';
-        if (data.clinic.address.address2 != ""){
+        if (data.clinic.address.address2 != "") {
           this.currentAddress = this.currentAddress + ', ' + data.clinic.address.address2 + ', ';
           this.addressInfo.address2 = data.clinic.address.address2;
         }
-        if (data.clinic.address.city != null){
+        if (data.clinic.address.city != null) {
           this.currentAddress = this.currentAddress + data.clinic.address.city + ', ';
-          this.addressInfo.city=data.clinic.address.city;
+          this.addressInfo.city = data.clinic.address.city;
         }
-         
-        if (data.clinic.address.state != null){
+
+        if (data.clinic.address.state != null) {
           this.currentAddress = this.currentAddress + data.clinic.address.state + ', ';
           this.addressInfo.state = data.clinic.address.state;
         }
-         
-        if (data.clinic.address.zip != null){
+
+        if (data.clinic.address.zip != null) {
           this.currentAddress = this.currentAddress + data.clinic.address.zip;
           this.addressInfo.zip = data.clinic.address.zip;
         }
