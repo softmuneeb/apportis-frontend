@@ -27,6 +27,8 @@ import {MatRadioModule} from '@angular/material/radio';
 import { AvatarModule } from 'ngx-avatar';
 import { NgxTimerModule } from 'ngx-timer';
 import { PatientService } from './patient/patient.service';
+import { AddResourcesComponent } from './resources/add-resources/add-resources.component';
+import { ResourcesListComponent } from './resources/resources-list/resources-list.component';
 
 
 
@@ -76,6 +78,8 @@ const customNotifierOptions: NotifierOptions = {
   declarations: [
     AppComponent,
     LandingScreenComponent,
+    AddResourcesComponent,
+    ResourcesListComponent,
   ],
   imports: [
     HomeModule,
