@@ -25,29 +25,33 @@
 <div class="app-schduler" [ngStyle]="{'height': isHourly ? '98%' : '99%'}">
     <div class="container mb-3">
         <div style="margin-top:20px"></div>
-        <div style="font-size:13px !important">
-            <mat-form-field>
-                <input [(ngModel)]="name" matInput placeholder="Name" required>
-            </mat-form-field>
-            <mat-form-field style="display:inline-block;margin-left:20px;">
-                <input [(ngModel)]="specialDt" matInput [matDatepicker]="pickerDt" placeholder="Date" required>
-                <mat-datepicker-toggle matSuffix [for]="pickerDt"></mat-datepicker-toggle>
-                <mat-datepicker #pickerDt></mat-datepicker>
-            </mat-form-field>
-            <mat-checkbox style="margin-left:20px;position: relative;top: 8px;" [(ngModel)]="isHoliday" class="week-chk">Holiday</mat-checkbox>
 
-            <div style="display:inline-block;float:right;">
-                <div style="display:inline-block;margin-right: 20px;">
-                    <mat-slide-toggle (change)="hourlyChange()" [(ngModel)]="isHourly" style="margin-left:20px;position: relative;top: 15px;"
-                        [checked]="false">
-                        Hourly
-                    </mat-slide-toggle>
-                </div>
-                <div style="display:inline-block;position: relative;top: 5px;">
-                    <button class="btn btn-apportis-primary-theme btn-block"  (click)="saveSpecialDay();" [disabled]="(!name||!specialDt)"
-                    style="position: relative;top: 6px;">Save</button>
-                </div>
+
+        <div class="row">
+            <div class="col-md-3">
+                <input class="form-control" [(ngModel)]="name" placeholder="Name" required>
             </div>
+
+            <div class="col-md-3">
+                <div class="input-group">
+                    <input class="form-control" placeholder="yyyy-mm-dd" name="dp" [(ngModel)]="specialDt" ngbDatepicker
+                      #d="ngbDatepicker" (click)="d.toggle()">
+                    <div class="input-group-append cal-icon">
+                      <img src="../../assets/calendar-normal.svg" (click)="d.toggle()" type="button">
+                    </div>
+                  </div>
+            </div>
+
+            <div class="col-md-3" style="margin-top: 8px;">
+                <input type="checkbox" name="hour" [(ngModel)]="isHoliday"  class="chk-box">Holiday
+            </div>
+
+            <div class="col-md-3" style="padding-left: 0px;text-align:right;margin-top: 5px;">
+            <input type="checkbox" name="hour" (change)="hourlyChange()" [(ngModel)]="isHourly" class="chk-box">Hourly
+            <button class="btn btn-apportis-primary-theme btn-block"  (click)="saveSpecialDay();" [disabled]="(!name||!specialDt)" style="width: 50px;display: inline-block;margin-left: 10px;"
+                   >Save</button>
+            </div>
+
         </div>
 
         <div style="margin-top:20px"></div>

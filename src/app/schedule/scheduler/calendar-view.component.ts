@@ -6,6 +6,7 @@ import { ScheduleService } from "../ScheduleService";
 import { SchedulePopupComponent } from '../schedule-popup';
 import { areRangesOverlapping } from 'date-fns';
 import { NotifierService } from "angular-notifier";
+import { NgbDate, NgbCalendar } from '@ng-bootstrap/ng-bootstrap';
 
 
 declare var jQuery;
@@ -17,8 +18,12 @@ declare var jQuery;
 })
 export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
-  public startDt;
-  public endDt;
+  // public startDt;
+  // public endDt;
+  public startDt: NgbDate | null;
+  public endDt: NgbDate | null;
+  sdate: Date;
+  edate: Date;
   public schedules: any = [];
   public name: string;
   public isHourly: boolean = false;
@@ -44,10 +49,13 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   constructor(public dialog: MatDialog
     , private scheduleService: ScheduleService,
-    private notifier: NotifierService
+    private notifier: NotifierService,
+    private calendar: NgbCalendar,
   ) { }
 
   ngOnInit() {
+    this.startDt = this.calendar.getToday() ; // intilisation
+    this.endDt = this.calendar.getNext(this.startDt, 'd', 1);
     this.loadSchedules();
     this.events = [];
   }
@@ -90,11 +98,19 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   public saveSchedule() {
 
-    this.schedule = {};
-    this.schedule.startDt = this.startDt.toLocaleDateString();;
-    this.schedule.endDt = this.endDt.toLocaleDateString();;
+    let startdate: Date;
+    let endDate: Date;
+    startdate = new Date(this.startDt.year, this.startDt.month - 1, this.startDt.day);
+    endDate = new Date(this.endDt.year, this.endDt.month - 1, this.endDt.day);
 
-    this.isInValid();
+    this.schedule = {};
+    // this.schedule.startDt = this.startDt.toLocaleDateString();;
+    // this.schedule.endDt = this.endDt.toLocaleDateString();;
+
+    this.schedule.startDt = startdate;
+    this.schedule.endDt = endDate;
+
+    this.isInValid(startdate, endDate);
 
     if (this.validDate && this.validName) {
       this.schedule.name = this.name;
@@ -116,7 +132,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       });
     }
   }
-  public isInValid() {
+  public isInValid(startdate, endDate) {
     this.notifier.getConfig().behaviour.autoHide = false;
     this.validDate = true;
     this.validName = true;
@@ -125,7 +141,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.scheduleDates.push(this.schedules[i].startDt.split(" - "));
 
       if (this.oldScheduleId != this.schedules[i].scheduleId) {
-        this.overlappedDates(this.scheduleDates[i], this.startDt, this.endDt);
+        this.overlappedDates(this.scheduleDates[i], startdate, endDate);
         this.isInvalidName(this.schedules[i].name);
       }
     }
@@ -158,8 +174,12 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     this.scheduleId = schedule.scheduleId;
     this.scheduleService.getSchedule(schedule.scheduleId).subscribe((info: any) => {
       this.scheduleInfo = info;
-      this.startDt = new Date(info.startDt);
-      this.endDt = new Date(info.endDt);
+      this.sdate = new Date(info.startDt);
+      this.startDt = new NgbDate(this.sdate.getFullYear(), this.sdate.getMonth() + 1, this.sdate.getDate());
+      this.edate = new Date(info.endDt);
+      this.endDt = new NgbDate(this.edate.getFullYear(), this.edate.getMonth() + 1, this.edate.getDate());
+      // this.startDt = new Date(info.startDt);
+      // this.endDt = new Date(info.endDt);
       this.name = info.name;
 
       this.oldName = info.name;

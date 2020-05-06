@@ -6,6 +6,7 @@ import { Subject } from 'rxjs';
 import { ScheduleService } from '../ScheduleService';
 import { areRangesOverlapping } from 'date-fns';
 import { NotifierService } from "angular-notifier";
+import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
     selector: 'app-special-day',
@@ -20,6 +21,7 @@ export class SpecialDayComponent implements OnInit {
     public isHoliday: boolean = false;
     public name: string;
     public specialDt;
+    public sdate: Date;
     public events: CalendarEvent[];
     private color: any = 'blue'
     public refresh: Subject<any> = new Subject();
@@ -38,7 +40,8 @@ export class SpecialDayComponent implements OnInit {
 
     constructor(public dialog: MatDialog,
         private scheduleService: ScheduleService,
-        private notifier: NotifierService) { }
+        private notifier: NotifierService,
+        private modalService: NgbModal,) { }
 
     ngOnInit(): void {
         this.events = [];
@@ -51,7 +54,7 @@ export class SpecialDayComponent implements OnInit {
             height: '300px',
             width: '600px',
             disableClose: true,
-            data: { 'date': e.date, hideWeekDays: true },
+            data: { 'date': e.date, hideWeekDays: true, isHourly:this.isHourly },
         });
 
         this.editEvent(e.date);
@@ -73,14 +76,17 @@ export class SpecialDayComponent implements OnInit {
     }
 
     public saveSpecialDay() {
-        this.isInValid();
+        let startdate: Date;
+        startdate = new Date(this.specialDt.year, this.specialDt.month - 1, this.specialDt.day);
+       
+        this.isInValid(startdate);
         if (this.validDate && this.validName) {
             this.specialDay = {};
-            this.specialDay.specialDt = this.specialDt.toLocaleDateString();
+            this.specialDay.specialDt = startdate;
             this.specialDay.name = this.name;
             this.specialDay.isHoliday = this.isHoliday;
             this.specialDay.specialDayId = this.specialDayId;
-            let schedules = [];
+            let schedules = []; 
             let schedule;
             for (let i = 0; i < this.events.length; i++) {
                 schedule = {};
@@ -96,13 +102,13 @@ export class SpecialDayComponent implements OnInit {
             });
         }
     }
-    public isInValid() {
+    public isInValid(startdate) {
         this.validDate = true;
         this.validName = true;
         this.notifier.getConfig().behaviour.autoHide = false;
         for (let i = 0; i < this.specialDays.length; i++) {
             if (this.specialDays[i].specialDayId != this.oldSpecialDayId) {
-                this.overlappedDates(this.specialDays[i].specialDt, this.specialDt);
+                this.overlappedDates(this.specialDays[i].specialDt, startdate);
                 this.isInvalidName(this.specialDays[i].name);
             }
         }
@@ -143,7 +149,10 @@ export class SpecialDayComponent implements OnInit {
             this.name = info.name;
             this.oldName = info.name;
             this.oldSpecialDayId = specialday.specialDayId;
-            this.specialDt = new Date(info.specialDt);
+            this.sdate = new Date(info.specialDt);
+            this.specialDt = new NgbDate(this.sdate.getFullYear(), this.sdate.getMonth() + 1, this.sdate.getDate());
+        
+           // this.specialDt = new Date(info.specialDt);
             this.isHoliday = info.isHoliday;
             this.events = [];
             for (let i = 0; i < info.events.length; i++) {

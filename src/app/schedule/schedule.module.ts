@@ -19,6 +19,7 @@ import { SpecialDayComponent } from './special-day';
 import { ApportisCalendarViewComponent } from './scheduler';
 import { SchedulePopupComponent } from './schedule-popup';
 import { ApportisCommonModule } from '../common';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 
 @NgModule({
@@ -47,7 +48,8 @@ import { ApportisCommonModule } from '../common';
         MatCheckboxModule,
         MatButtonModule,
         MatSelectModule,
-        MatSlideToggleModule
+        MatSlideToggleModule,
+        NgbModule
     ],
     exports: [],
     providers: [ScheduleService],
