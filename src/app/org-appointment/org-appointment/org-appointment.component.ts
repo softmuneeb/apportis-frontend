@@ -109,8 +109,8 @@ export class OrgAppointmentComponent implements OnInit {
         this.apptInfo.SlotSizes = this.appSlotSizes;
         this.apptInfo.ClinicIds = this.clinicIds;
         if (this.appSlotSizes.length == 0) {
-            this.notifier.getConfig().behaviour.autoHide = false;
-            this.notifier.notify('error', 'Please Add Appointment Slots!');
+            this.notifier.getConfig().behaviour.autoHide = 5000;
+            this.notifier.notify('error', 'You need to have minimum one appointment slot for an appointment type!');
         }
         else {
             this.isPageLoad = false;
