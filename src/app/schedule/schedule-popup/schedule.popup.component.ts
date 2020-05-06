@@ -1,6 +1,7 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { Component, OnInit, Inject, Input } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
 import { NotifierService } from "angular-notifier";
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
     selector: 'app-schedule-popup',
@@ -8,6 +9,7 @@ import { NotifierService } from "angular-notifier";
     styleUrls: ['./schedule-popup.component.css']
 })
 export class SchedulePopupComponent implements OnInit {
+    @Input() public data;
     public sun: boolean = false;
     public mon: boolean = false;
     public tue: boolean = false;
@@ -27,9 +29,10 @@ export class SchedulePopupComponent implements OnInit {
     public isSubmitted: boolean = false;
 
     constructor(
-        @Inject(MAT_DIALOG_DATA) public data: any
-        , public dialogRef: MatDialogRef<SchedulePopupComponent>,
-        private notifier: NotifierService) { }
+        // @Inject(MAT_DIALOG_DATA) public data: any
+        // , public dialogRef: MatDialogRef<SchedulePopupComponent>,
+        private notifier: NotifierService,
+        public activeModal: NgbActiveModal) { }
 
     ngOnInit(): void {
         this.setDay(this.data.date.getDay());
@@ -173,7 +176,7 @@ export class SchedulePopupComponent implements OnInit {
             data.startTime = this.startTime;
             data.endTime = this.endTime;
             data.id = this.eventId;
-            this.dialogRef.close(data);
+            this.activeModal.close(data);
         }
     }
 
@@ -181,7 +184,7 @@ export class SchedulePopupComponent implements OnInit {
         this.eventId = 0;
         this.startTime = null;
         this.endTime = null;
-        this.dialogRef.close();
+        this.activeModal.close();
     }
 
     public setDay(day: number) {

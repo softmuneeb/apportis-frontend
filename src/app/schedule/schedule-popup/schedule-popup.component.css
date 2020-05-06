@@ -19,3 +19,9 @@
         position: absolute !important;
     }
 }
+
+.popupHeading{
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--background-primary);
+}

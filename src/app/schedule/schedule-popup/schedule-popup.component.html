@@ -1,4 +1,5 @@
-<h1 mat-dialog-title>Add schedule</h1>
+<div style="padding: 15px !important;">
+<span class="popupHeading"><b>Add schedule</b></span>
 <div style="border-bottom: 1px solid #ddd"></div>
 <div style="margin-top:10px;" *ngIf="!hideWeekDays">
     <input type="checkbox" name="sunday" [value]="true" [(ngModel)]="sun" style="font-size:13px;margin-right: 5px;">Sun
@@ -43,4 +44,5 @@
     <div style="display:inline-block;width:54px;margin-left:10px;">
         <button class="btn btn-apportis-primary-theme btn-block"  (click)="closeSchedule()">Close</button>
     </div>
+</div>
 </div>

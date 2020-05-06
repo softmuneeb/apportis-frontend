@@ -6,7 +6,7 @@ import { ScheduleService } from "../ScheduleService";
 import { SchedulePopupComponent } from '../schedule-popup';
 import { areRangesOverlapping } from 'date-fns';
 import { NotifierService } from "angular-notifier";
-import { NgbDate, NgbCalendar } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDate, NgbCalendar, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 
 declare var jQuery;
@@ -51,6 +51,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     , private scheduleService: ScheduleService,
     private notifier: NotifierService,
     private calendar: NgbCalendar,
+    private modalService: NgbModal,
   ) { }
 
   ngOnInit() {
@@ -164,7 +165,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     if ((start.getTime() <= schStart.getTime()) && (end.getTime() >= schStart.getTime()))
       this.validDate = false;
 
-  }
+  } 
   isInvalidName(schName: string) {
     if (this.name == schName)
       this.validName = false;
@@ -195,29 +196,46 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   onDayClick(e) {
     if (this.scheduleInfo) {
-      this.dialogRef = this.dialog.open(SchedulePopupComponent, {
-        height: '300px',
-        width: '600px',
-        disableClose: true,
-        data: {
-          'date': e.date,
-          'scheduleHours': this.scheduleInfo.scheduleHours,
-          'isHourly': this.isHourly
-        }
-      });
+      // this.dialogRef = this.dialog.open(SchedulePopupComponent, {
+      //   height: '300px',
+      //   width: '600px',
+      //   disableClose: true,
+      //   data: {
+      //     'date': e.date,
+      //     'scheduleHours': this.scheduleInfo.scheduleHours,
+      //     'isHourly': this.isHourly
+      //   }
+      // });
+
+
+      this.dialogRef = this.modalService.open(SchedulePopupComponent, {size: 'lg',windowClass : 'modalstyle'});
+      this.dialogRef.componentInstance.data={date: e.date,scheduleHours: this.scheduleInfo.scheduleHours,isHourly: this.isHourly};
+      
+
+
     }
     this.editEvent(e.date);
   }
 
   private editEvent(date) {
-    this.dialogRef.afterClosed().subscribe(data => {
+
+    this.dialogRef.result.then((data) => {
       if (data) {
         for (let i = 0; i < data.weekdays.length; i++) {
           this.addEvent(data.weekdays[i], data.startTime, data.endTime, date, data.id);
         }
       }
       this.refresh.next();
-    })
+    });
+
+    // this.dialogRef.afterClosed().subscribe(data => {
+    //   if (data) {
+    //     for (let i = 0; i < data.weekdays.length; i++) {
+    //       this.addEvent(data.weekdays[i], data.startTime, data.endTime, date, data.id);
+    //     }
+    //   }
+    //   this.refresh.next();
+    // })
   }
 
   private isTimeExists(start: Date, end: Date) {
@@ -254,12 +272,16 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
           {
             label: '<i class="fas fa-fw fa-edit"></i>',
             onClick: ({ event }: { event: CalendarEvent }): void => {
-              this.dialogRef = this.dialog.open(SchedulePopupComponent, {
-                height: '300px',
-                width: '600px',
-                disableClose: true,
-                data: { 'date': date, 'event': event, 'isHourly': this.isHourly }
-              });
+              // this.dialogRef = this.dialog.open(SchedulePopupComponent, {
+              //   height: '300px',
+              //   width: '600px',
+              //   disableClose: true,
+              //   data: { 'date': date, 'event': event, 'isHourly': this.isHourly }
+              // });
+
+              this.dialogRef = this.modalService.open(SchedulePopupComponent, {size: 'lg',windowClass : 'modalstyle'});
+              this.dialogRef.componentInstance.data={date: date,event: event, isHourly: this.isHourly};
+              
 
               this.editEvent(date);
             }

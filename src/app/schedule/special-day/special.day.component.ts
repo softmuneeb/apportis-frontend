@@ -50,12 +50,16 @@ export class SpecialDayComponent implements OnInit {
     }
 
     public onHourClick(e) {
-        this.dialogRef = this.dialog.open(SchedulePopupComponent, {
-            height: '300px',
-            width: '600px',
-            disableClose: true,
-            data: { 'date': e.date, hideWeekDays: true, isHourly:this.isHourly },
-        });
+        // this.dialogRef = this.dialog.open(SchedulePopupComponent, {
+        //     height: '300px',
+        //     width: '600px',
+        //     disableClose: true,
+        //     data: { 'date': e.date, hideWeekDays: true, isHourly:this.isHourly },
+        // });
+
+        this.dialogRef = this.modalService.open(SchedulePopupComponent, {size: 'lg',windowClass : 'modalstyle'});
+        this.dialogRef.componentInstance.data={date: e.date,hideWeekDays: true,isHourly: this.isHourly};
+        
 
         this.editEvent(e.date);
     }
@@ -195,12 +199,15 @@ export class SpecialDayComponent implements OnInit {
                     {
                         label: '<i class="fas fa-fw fa-edit"></i>',
                         onClick: ({ event }: { event: CalendarEvent }): void => {
-                            this.dialogRef = this.dialog.open(SchedulePopupComponent, {
-                                height: '300px',
-                                width: '600px',
-                                disableClose: true,
-                                data: { 'date': date, hideWeekDays: true, 'event': event }
-                            });
+                            // this.dialogRef = this.dialog.open(SchedulePopupComponent, {
+                            //     height: '300px',
+                            //     width: '600px',
+                            //     disableClose: true,
+                            //     data: { 'date': date, hideWeekDays: true, 'event': event }
+                            // });
+                            this.dialogRef = this.modalService.open(SchedulePopupComponent, {size: 'lg',windowClass : 'modalstyle'});
+                            this.dialogRef.componentInstance.data={date: date,hideWeekDays: true, event: event, isHourly: this.isHourly};
+                            
 
                             this.editEvent(date);
                         }
@@ -217,7 +224,15 @@ export class SpecialDayComponent implements OnInit {
     }
 
     private editEvent(date) {
-        this.dialogRef.afterClosed().subscribe(data => {
+        // this.dialogRef.afterClosed().subscribe(data => {
+        //     if (data) {
+        //         for (let i = 0; i < data.weekdays.length; i++) {
+        //             this.addEvent(data, date);
+        //         }
+        //     }
+        //     this.refresh.next();
+        // });
+        this.dialogRef.result.then((data) => {
             if (data) {
                 for (let i = 0; i < data.weekdays.length; i++) {
                     this.addEvent(data, date);
