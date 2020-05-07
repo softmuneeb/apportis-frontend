@@ -29,6 +29,7 @@ import { NgxTimerModule } from 'ngx-timer';
 import { PatientService } from './patient/patient.service';
 import { AddResourcesComponent } from './resources/add-resources/add-resources.component';
 import { ResourcesListComponent } from './resources/resources-list/resources-list.component';
+import { TokboxService } from './video/tokbox/tokbox-viewer/tokbox.service';
 
 
 
@@ -113,6 +114,7 @@ const customNotifierOptions: NotifierOptions = {
   providers: [
     [DatePipe],
     PatientService,
+    TokboxService,
     {
       provide: HTTP_INTERCEPTORS,
       useClass: TokenInterceptor,

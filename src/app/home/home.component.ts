@@ -99,7 +99,8 @@ export class HomeComponent implements OnInit {
         secretCode: 0
       }
       _this.patientService.insertSession(session).subscribe((res: any) => {
-        _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county]);
+        // _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county]);
+        _this.router.navigate(['/app/mvideo/show', _this.objAppt.sessionId]);
       })
     });
   }

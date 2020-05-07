@@ -1,0 +1,16 @@
+<div>
+  <div *ngIf="session" class="video-view">
+    <app-video-publisher (videoClosed)="closeVideo()" #publisher [session]="session"></app-video-publisher>
+    <div #subscriberDiv *ngFor="let stream of streams"></div>
+    <!-- <app-subscriber  *ngFor="let stream of streams" [stream]="stream" [session]="session"></app-subscriber> -->
+    <a id="lnkClose" class="grid-link" (click)="closeVideo()">
+      <i class="fas fa-times video-close" aria-hidden="true"></i>
+    </a>
+    <a id="lnkClose" class="grid-link" (click)="invite()">
+      <i class="fas fa-paper-plane video-close" aria-hidden="true"></i>
+    </a>
+  </div>
+
+
+
+</div>
