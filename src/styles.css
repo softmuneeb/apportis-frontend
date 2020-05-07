@@ -366,10 +366,10 @@ app-publisher div{
     height: 100% !important;
     width: 100% !important;
 }
-.OT_subscriber{
+/* .OT_subscriber{
     height: 100% !important;
     width: 100% !important;
-}
+} */
 ::ng-deep .OT_publisher{
     position:inherit!important;
 }
@@ -551,7 +551,7 @@ table.table tr td{
     padding-left: 5px;
 }
 
-/* app-video-publisher{
+app-video-publisher{
     display: block;
     height: 100%;
     z-index: 5001;
@@ -559,9 +559,9 @@ table.table tr td{
 app-video-publisher div{
     height: 100% !important;
     width: 100% !important;
-} */
+}
 
-app-publisher, app-subscriber {
+ app-subscriber {
     display: block;
     float: left;
   }
