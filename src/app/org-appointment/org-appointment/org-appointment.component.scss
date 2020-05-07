@@ -44,3 +44,31 @@
 .modelinput{
     padding: 0.5rem;
 }
+
+.btnround{
+    border-top-right-radius: 4rem!important;
+    border-bottom-right-radius: 4rem!important;
+}
+.btnleftround{
+    border-top-left-radius: 4rem!important;
+    border-bottom-left-radius: 4rem!important;
+}
+.btnsize{
+width: 50%;
+}
+.txtsize{
+width: 50%;
+}
+.selected{
+    background-color: var(--btn-apportis-color);
+    color: #fff;
+    border-color:var(--btn-apportis-color);
+}
+.unselected{
+    background-color: #fff;
+    color: #757575;
+}
+
+.nopadding{
+    padding:0px!important;
+}

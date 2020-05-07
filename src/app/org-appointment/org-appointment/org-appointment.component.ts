@@ -36,6 +36,11 @@ export class OrgAppointmentComponent implements OnInit {
     displayedColumns = ['slotSize', 'billingcode', 'appointmentTypeId'];
     dataSource: TableDataSource<any>;
     appSlotSizes: AppointmentSlot[] = [];
+    fee:number;
+    isSelected:boolean=true;
+    isCharged:boolean=false;
+
+
 
     apptInfo = new AppointmentInfo();
     role: string;
@@ -63,15 +68,16 @@ export class OrgAppointmentComponent implements OnInit {
             }
         );
 
-
     }
+
+
 
     getData() {
         this.apptId = 0;
         this.route.params.subscribe(params => {
             if (params['apptId']) {
                 this.apptId = params['apptId'];
-              //  debugger;
+                //  debugger;
                 if (this.role == "Clinic Admin") {
                     //is check appointmentTypeId is associate with appointment.
                     this.checkTypeAssociateWithAppointment(this.apptId);
@@ -130,7 +136,7 @@ export class OrgAppointmentComponent implements OnInit {
     onChange() {
         this.apptTypeName = this.apptTypeName.trim();
     }
- 
+
     onCancel() {
         this.router.navigate(['/app/appointmenttype/list']);
     }
@@ -152,32 +158,48 @@ export class OrgAppointmentComponent implements OnInit {
     }
     onEdit(content, slot: any, index: number) {
         this.modelSlotsize = slot.slotSize;
-        this.modelbillingcode = slot.billingCode
+        this.modelbillingcode = slot.billingCode;
+        this.fee=slot.fee;
+        if(this.fee>0){
+            this.isCharged=true;
+        }
 
         this.modalService.open(content, { centered: true }).result.then((result) => {
             this.slotDetails[index].slotSize = this.modelSlotsize;
             this.slotDetails[index].billingCode = this.modelbillingcode;
+           
+            if(this.isCharged){
+                this.slotDetails[index].fee=this.fee
+            }
+            else{
+                this.slotDetails[index].fee="";
+            }
+
+            this.fee=0;
             this.modelSlotsize = null;
             this.modelbillingcode = "";
         }
-        , (reason) => {
-            this.modalService.dismissAll();
-        });
+            , (reason) => {
+                this.modalService.dismissAll();
+            });
     }
+
+
 
     open(content) {
         this.modelSlotsize = null;
-            this.modelbillingcode = "";
+        this.modelbillingcode = "";
 
         const modalRef = this.modalService.open(content, { centered: true }).result.then((result) => {
-            this.slotDetails.push({ slotSize: this.modelSlotsize, billingCode: this.modelbillingcode });
+            this.slotDetails.push({ slotSize: this.modelSlotsize, billingCode: this.modelbillingcode ,fee:this.fee});
             this.appSlotSizes = this.slotDetails;
             this.modelSlotsize = null;
             this.modelbillingcode = "";
+            this.fee=0;
         }, (reason) => {
             this.modalService.dismissAll();
-          });
- 
+        });
+
     }
     checkTypeAssociateWithAppointment(appointmentTypeId) {
         this.apptService.getTypeAssociateWithAppointment(appointmentTypeId).subscribe((data: boolean) => {
@@ -202,4 +224,10 @@ export class OrgAppointmentComponent implements OnInit {
         });
     }
 
+    onfreeclick(){
+        this.isCharged=false;
+    }
+    onchargeclick(){
+        this.isCharged=true;
+    }
 }

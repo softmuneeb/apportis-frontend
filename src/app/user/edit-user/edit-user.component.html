@@ -1,91 +1,93 @@
 <div class="row page-header">
-  <div class="col-md-3">
+  <div class="col-md-7">
     <label >
       {{title}}
     </label> 
   </div>
 </div>
 
-<form #userForm="ngForm">
-  <div class="container-fluid mt-4 form-group required" >
-    <div class="row">
-      <div class="col-md-2 form-group required">
-        <label class="control-label label-page " for="firstName">First Name</label>
+<div class="container-fluid mt-3">
+  <form #userForm="ngForm">
+    <div class="form-group required" >
+      <div class="row">
+        <div class="col-md-2 form-group required">
+          <label class="control-label label-page " for="firstName">First Name</label>
+        </div>
+        <div class="col-md-5 form-group">
+          <input name="firstName" type="text" required #firstName="ngModel" class="form-control-theme textbox-height-class" id="firstName"
+            [(ngModel)]="userInfo.firstName" [class.is-invalid]="firstName.invalid && firstName.touched"
+            style="width: 100%;">
+        </div>
+        
       </div>
-      <div class="col-md-4 form-group">
-        <input name="firstName" type="text" required #firstName="ngModel" class="form-control-theme textbox-height-class" id="firstName"
-          [(ngModel)]="userInfo.firstName" [class.is-invalid]="firstName.invalid && firstName.touched"
-          style="width: 100%;">
+      <div class="row">
+        <div class="col-md-2 form-group required">
+          <label class="control-label label-page" for="lastName">Last Name</label>
+        </div>
+        <div class="col-md-5 form-group">
+          <input name="lastName" type="text" required #lastName="ngModel" class="form-control-theme textbox-height-class" id="lastName"
+            [(ngModel)]="userInfo.lastName" [class.is-invalid]="lastName.invalid && lastName.touched"
+            style="width: 100%;">
+        </div>
       </div>
-      <div class="col-md-5"></div>
+      <div class="row">
+        <div class="col-md-2 form-group required">
+          <label class="control-label label-page" for="email">Email</label>
+        </div>
+        <div class="col-md-5 form-group">
+          <input name="email" type="email" required #email="ngModel" class="form-control-theme textbox-height-class" id="email"
+            [(ngModel)]="userInfo.email" [pattern]="emailPattern" [class.is-invalid]="email.invalid && email.touched"
+            style="width: 100%;">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-2 form-group required">
+          <label class="control-label label-page" for="role">Role</label>
+        </div>
+        <div class="col-md-5 form-group">
+          <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='roleList'
+            [fields]="{text: 'role_name', value: 'application_role_id'}" [(ngModel)]="userInfo.roleId"
+            (ngModelChange)="showRoleSelect()" [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-5 form-group required" *ngIf="showClinicField">
+          <label class="control-label" for="role">Clinics</label>
+        </div>
+        <div class="col-md-4 form-group" *ngIf="showClinicField">
+          <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
+          [valueField]="'clinicId'" [dataSource]="clinicList" [(ngModel)]="userInfo.clinics"
+          [class.is-invalid]="clinics.invalid && clinics.touched" [showSelectAll]="true"></multi-select-dropdown>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-2 form-group required" *ngIf="showTimeZoneField">
+          <label class="control-label label-page" for="timeZone">Time zone</label>
+        </div>
+        <div class="col-md-5 form-group" *ngIf="showTimeZoneField">
+          <ejs-dropdownlist required #timeZone="ngModel" name="timeZone" [dataSource]='timeZoneList'
+          [fields]="{text: 'fullName', value: 'abbreviation'}" [(ngModel)]="userInfo.timeZone"
+          [class.is-invalid]="timeZone.invalid && timeZone.touched"></ejs-dropdownlist>
+        </div>
+      </div>
+  
+  
+  
+  <div class="row rowaddo " >
+  
+      <div class="col-md-7 " align='right'   >
+        <div >
+          <button  class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
+          routerLink="/app/user">Cancel</button>
+      
+        <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="saveUser()"
+          [disabled]="!userForm.form.valid">Save</button>
+      </div>
     </div>
-    <div class="row">
-      <div class="col-md-2 form-group required">
-        <label class="control-label label-page" for="lastName">Last Name</label>
-      </div>
-      <div class="col-md-4 form-group">
-        <input name="lastName" type="text" required #lastName="ngModel" class="form-control-theme textbox-height-class" id="lastName"
-          [(ngModel)]="userInfo.lastName" [class.is-invalid]="lastName.invalid && lastName.touched"
-          style="width: 100%;">
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-2 form-group required">
-        <label class="control-label label-page" for="email">Email</label>
-      </div>
-      <div class="col-md-4 form-group">
-        <input name="email" type="email" required #email="ngModel" class="form-control-theme textbox-height-class" id="email"
-          [(ngModel)]="userInfo.email" [pattern]="emailPattern" [class.is-invalid]="email.invalid && email.touched"
-          style="width: 100%;">
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-2 form-group required">
-        <label class="control-label label-page" for="role">Role</label>
-      </div>
-      <div class="col-md-4 form-group">
-        <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='roleList'
-          [fields]="{text: 'role_name', value: 'application_role_id'}" [(ngModel)]="userInfo.roleId"
-          (ngModelChange)="showRoleSelect()" [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-2 form-group required" *ngIf="showClinicField">
-        <label class="control-label" for="role">Clinics</label>
-      </div>
-      <div class="col-md-4 form-group" *ngIf="showClinicField">
-        <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
-        [valueField]="'clinicId'" [dataSource]="clinicList" [(ngModel)]="userInfo.clinics"
-        [class.is-invalid]="clinics.invalid && clinics.touched" [showSelectAll]="true"></multi-select-dropdown>
-      </div>
-    </div>
-    <div class="row">
-      <div class="col-md-2 form-group required" *ngIf="showTimeZoneField">
-        <label class="control-label label-page" for="timeZone">Time zone</label>
-      </div>
-      <div class="col-md-4 form-group" *ngIf="showTimeZoneField">
-        <ejs-dropdownlist required #timeZone="ngModel" name="timeZone" [dataSource]='timeZoneList'
-        [fields]="{text: 'fullName', value: 'abbreviation'}" [(ngModel)]="userInfo.timeZone"
-        [class.is-invalid]="timeZone.invalid && timeZone.touched"></ejs-dropdownlist>
-      </div>
-    </div>
-
-
-
-<div class="row rowaddo " >
-
-    <div class="col-md-6 " align='right'   >
-      <div >
-        <button  class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
-        routerLink="/app/user">Cancel</button>
-    
-      <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="saveUser()"
-        [disabled]="!userForm.form.valid">Save</button>
-    </div>
+  
   </div>
-
+  
+  
+  </div>
+  </form>
 </div>
-
-
-</div>
-</form>
