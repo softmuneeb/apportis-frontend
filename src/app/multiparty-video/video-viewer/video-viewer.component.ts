@@ -74,7 +74,7 @@ export class VideoViewerComponent implements OnInit {
                     alert(err.message);
                   }
                 });
-                this.publisher.audio();
+               // this.publisher.audio();
               }
               else {
                 this.audioStream = event.stream;
