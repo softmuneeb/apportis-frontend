@@ -561,8 +561,8 @@ app-video-publisher div{
     width: 100% !important;
 } */
 
-/* app-publisher, app-subscriber {
+app-publisher, app-subscriber {
     display: block;
     float: left;
-  } */
+  }
 
