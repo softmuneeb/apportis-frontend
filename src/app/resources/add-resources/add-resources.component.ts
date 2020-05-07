@@ -4,7 +4,7 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { FormControl } from '@angular/forms';
 import { AdminService } from 'src/app/user/admin.service';
 import { ResourcesService } from '../resources.service';
-import { resourceinfo } from 'src/app/resources/resourceinfo';
+import { docinfo } from '../docinfo';
 
 @Component({
   selector: 'app-add-resources',
@@ -15,7 +15,7 @@ export class AddResourcesComponent implements OnInit {
   selectedFile: File = null;
   clinicList: any;
   categoryList: any;
-  public resourceInfo: resourceinfo;
+  public resourceInfo: docinfo;
   resourceDetails: any;
   constructor(private modalService: NgbModal,
     private router: Router,
