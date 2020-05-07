@@ -77,7 +77,6 @@ export class OrgAppointmentComponent implements OnInit {
         this.route.params.subscribe(params => {
             if (params['apptId']) {
                 this.apptId = params['apptId'];
-                //  debugger;
                 if (this.role == "Clinic Admin") {
                     //is check appointmentTypeId is associate with appointment.
                     this.checkTypeAssociateWithAppointment(this.apptId);

@@ -517,24 +517,7 @@ app-common-publisher div{
     box-shadow: 0px 2px 18px 0px rgba(0,0,0,0.5);
 }
 
-.search-txt-box{
-    border: 1px solid #CCCCCC; 
-    border-radius: 25px; 
-    /* width: 25vw;  */
-    width: 30%; 
-    /* background-image: url('/../../assets/searchicon.svg' ); */
-    background-repeat: no-repeat;
-     background-position: 10px;
-     padding-left: 35px;
-     font-size: 1.3vw;
-     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif!important;
-     font-style: normal!important;
-    }
-    .search-box-align{
-        padding-top: 0.3rem;
-        padding-right: 1.8rem;
-        text-align: right;
-        }
+
 
 /* grid header and columns css */
 table.table tr th{

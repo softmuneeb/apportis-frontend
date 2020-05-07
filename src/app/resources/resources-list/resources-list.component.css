@@ -1,3 +1,4 @@
+/* search bar css */
 .input-icons i { 
     position: absolute; 
 } 
@@ -11,3 +12,27 @@
     min-width: 40px; 
 } 
   
+.search-txt-box{
+    border: 1px solid #CCCCCC; 
+    border-radius: 25px; 
+    /* width: 25vw;  */
+    width: 30%; 
+    background-repeat: no-repeat;
+     background-position: 10px;
+     padding-left: 35px;
+     font-size: 1.3vw;
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif!important;
+     font-style: normal!important;
+    }
+    .search-box-align{
+        padding-top: 0.3rem;
+        padding-right: 1.8rem;
+        text-align: right;
+        }
+
+@media screen and (max-width: 550px){
+
+    .search-txt-box{
+    height: 30px;
+    }
+}

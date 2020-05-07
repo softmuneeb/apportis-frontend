@@ -14,93 +14,79 @@ import { NotifierService } from 'angular-notifier';
   styleUrls: ['./resources-list.component.css']
 })
 export class ResourcesListComponent implements OnInit {
-  closeResult = '';
 
+  resourceList: any = [];
+
+  //check for app user details
   role: string;
   is_Org_or_Cli_admin: boolean = false;
-  resourceList: any = [];
-    //Check and item for delete
-    deleteConfirm: boolean = false;
-    itemTobeDeleted: any;
-    searchText:any;
-    
+
+  //Check and item for delete
+  deleteConfirm: boolean = false;
+  itemTobeDeleted: any;
+
+  searchText: any;
+
   constructor(private router: Router,
     private userService: UserService,
     private resourceService: ResourcesService,
     private modalService: NgbModal,
-    private notifier: NotifierService ) { }
+    private notifier: NotifierService) { }
 
   ngOnInit() {
     this.userinfo();
     this.getResourceList();
-
   }
 
-
+  //  To get Appuser name
   userinfo() {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
         this.role = info.roles[0];
-        if (this.role == Constants.Orgadmin || this.role==Constants.Cliadmin) {
+        if (this.role == Constants.Orgadmin || this.role == Constants.Cliadmin) {
           this.is_Org_or_Cli_admin = true;
         }
-      }
-    );
+      });
   }
 
+  //upload resource popup
   open() {
     const modalRef = this.modalService.open(AddResourcesComponent);
     modalRef.result.then((result) => {
-      debugger;
-      console.log(result);
+      this.getResourceList();
     }).catch((error) => {
-      console.log(error);
+      this.getResourceList();
     });
   }
 
+  //get all list of resource to uploaded
   getResourceList() {
     this.resourceService.getResourceList().subscribe((list: any) => {
-      console.log("resource", list);
-
       if (list) {
         this.resourceList = list;
-        console.log("resource", list);
       }
     });
   }
-  applyFilter(event: Event) {
-    const filterValue = (event.target as HTMLInputElement).value;
-    this.resourceList.filter = filterValue.trim().toLowerCase();
-  }
-  delete() {
-    this.resourceService.deleteresources(this.itemTobeDeleted.resourceId,this.itemTobeDeleted.docUrl).subscribe(
-        (data: any) => {
-            this.getResourceList();
-            this.notifier.notify('success', 'Resource information has been deleted')
-            this.deleteConfirm = false;
-        }
-    );
-}
 
-confirmDelete(deleteData) {
+  //To delete resource from list
+  delete() {
+    this.resourceService.deleteresources(this.itemTobeDeleted.resourceId, this.itemTobeDeleted.docUrl).subscribe(
+      (data: any) => {
+        this.getResourceList();
+        this.notifier.notify('success', 'Resource information has been deleted')
+        this.deleteConfirm = false;
+      });
+  }
+  confirmDelete(deleteData) {
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
-}
-
-cancelDelete() {
+  }
+  cancelDelete() {
     this.deleteConfirm = false;
-}
+  }
 
-downloadFile(fileUrl){
-
-  // var _window = window.open(fileUrl, '_blank');
-  //       _window.document.close();
-  //       _window.document.execCommand('SaveAs', true, fileUrl)
-  //       _window.close();
-
-  window.open(fileUrl, "_blank");
-  // window.location.href = fileUrl;
-
-
-}
+  // To download uploaded file from cloud, Access clinic admin ,org admin, clinician and patient  
+  downloadFile(fileUrl) {
+    window.open(fileUrl, "_blank");
+  }
 }

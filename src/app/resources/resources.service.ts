@@ -18,7 +18,8 @@ export class ResourcesService {
   }
 
   saveResource(resourceInfo) {
-    debugger;
+
+    //convert Formdata format
     const details = new FormData();
     details.append('documentTitle', resourceInfo.documentTitle);
     details.append('description', resourceInfo.description);
@@ -27,14 +28,15 @@ export class ResourcesService {
     resourceInfo.clinicId.forEach(element => {
       details.append('clinicId', JSON.stringify(element));
     });
+
     return this.http.post(this.baseUrl + "/resources/save", details);
 
   }
 
-  deleteresources(resourceId,docUrl) {
-    return this.http.delete(this.baseUrl + '/resources/delete?resourceId=' + resourceId+"&docUrl="+docUrl);
+  deleteresources(resourceId, docUrl) {
+    return this.http.delete(this.baseUrl + '/resources/delete?resourceId=' + resourceId + "&docUrl=" + docUrl);
   }
 
-  
+
 
 }

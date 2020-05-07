@@ -1,29 +1,24 @@
-
 <div class="row page-header">
-  <div class="col-md-9">
-      <span>Resources</span>
-  </div>
+    <div class="col-md-9">
+        <span>Resources</span>
+    </div>
 
-  <div class="col-md-3 text-center">
- 
-      <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="open()" *ngIf="is_Org_or_Cli_admin">
-          <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> Resources</button>
-  </div>
+    <div class="col-md-3 text-center">
+
+        <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="open()"
+            *ngIf="is_Org_or_Cli_admin">
+            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> Resources</button>
+    </div>
 </div>
-  
-
-
-
 
 <div class="row">
 
     <div class="col-md-12 search-box-align">
-        <div class="input-icons"> 
-            <i class="fas fa-search" style="padding:6px;"></i> 
-            <input class="search-txt-box " type="text"  
-        [(ngModel)]="searchText" autocomplete="true"> 
+        <div class="input-icons">
+            <i class="fas fa-search" style="padding:6px;"></i>
+            <input class="search-txt-box " type="text" [(ngModel)]="searchText" autocomplete="true">
         </div>
-       
+
 
     </div>
 
@@ -35,31 +30,25 @@
             <tr>
                 <th scope="col">Title</th>
                 <th scope="col">Description</th>
-                <!-- <th scope="col" *ngIf="is_Org_or_Cli_admin">Clinic</th> -->
                 <!-- <th scope="col" >Clinic</th> -->
-                <th scope="col" >Category</th>
-                <th scope="col" >Location</th>
+                <th scope="col">Category</th>
+                <th scope="col">Location</th>
                 <th scope="col">Date Uploaded</th>
                 <th scope="col">Action</th>
             </tr>
         </thead>
         <tbody>
-
-                <tr *ngFor="let element of resourceList  | filter:searchText">
-
+            <tr *ngFor="let element of resourceList  | filter:searchText">
                 <td> {{element.documentTitle}} </td>
                 <td> {{element.description}}</td>
-                <!-- <td> {{element.documentTitle}} </td> -->
                 <td> {{element.category }}</td>
-                <td> {{element.docUrl}} </td>
+                <td> {{element.clinicName}} </td>
                 <td>{{element.createTs | date}} </td>
                 <td>
-                
                     <a title="Download" class="grid-link mr-2">
-                      <span class="grid-icon"><i class="fas fa-download" aria-hidden="true"
-                        (click)=" downloadFile(element.docUrl)"></i></span>
-                  </a>
-                  
+                        <span class="grid-icon"><i class="fas fa-download" aria-hidden="true"
+                                (click)=" downloadFile(element.docUrl)"></i></span>
+                    </a>
                     <a title="Delete" class="grid-link" *ngIf="is_Org_or_Cli_admin">
                         <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                                 (click)="confirmDelete(element)"></i></span>
