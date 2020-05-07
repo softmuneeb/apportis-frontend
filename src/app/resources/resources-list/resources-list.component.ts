@@ -22,7 +22,8 @@ export class ResourcesListComponent implements OnInit {
     //Check and item for delete
     deleteConfirm: boolean = false;
     itemTobeDeleted: any;
-
+    searchText:any;
+    
   constructor(private router: Router,
     private userService: UserService,
     private resourceService: ResourcesService,

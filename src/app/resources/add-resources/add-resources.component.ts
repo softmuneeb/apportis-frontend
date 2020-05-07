@@ -89,4 +89,11 @@ this.closeModal();
             }
 }
 
-}}
+}
+onClose(){
+
+}
+onSubmit(){
+  
+}
+}
