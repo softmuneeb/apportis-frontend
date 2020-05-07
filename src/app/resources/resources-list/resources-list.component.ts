@@ -17,7 +17,7 @@ export class ResourcesListComponent implements OnInit {
   closeResult = '';
 
   role: string;
-  is_Org_admin: boolean = false;
+  is_Org_or_Cli_admin: boolean = false;
   resourceList: any = [];
     //Check and item for delete
     deleteConfirm: boolean = false;
@@ -41,8 +41,8 @@ export class ResourcesListComponent implements OnInit {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
         this.role = info.roles[0];
-        if (this.role == Constants.Orgadmin) {
-          this.is_Org_admin = true;
+        if (this.role == Constants.Orgadmin || this.role==Constants.Cliadmin) {
+          this.is_Org_or_Cli_admin = true;
         }
       }
     );
@@ -51,6 +51,7 @@ export class ResourcesListComponent implements OnInit {
   open() {
     const modalRef = this.modalService.open(AddResourcesComponent);
     modalRef.result.then((result) => {
+      debugger;
       console.log(result);
     }).catch((error) => {
       console.log(error);
@@ -82,7 +83,6 @@ export class ResourcesListComponent implements OnInit {
 }
 
 confirmDelete(deleteData) {
-  debugger;
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
 }

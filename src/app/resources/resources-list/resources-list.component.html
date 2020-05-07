@@ -6,7 +6,7 @@
 
   <div class="col-md-3 text-center">
  
-      <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="open()">
+      <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="open()" *ngIf="is_Org_or_Cli_admin">
           <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> Resources</button>
   </div>
 </div>
@@ -35,7 +35,7 @@
             <tr>
                 <th scope="col">Title</th>
                 <th scope="col">Description</th>
-                <!-- <th scope="col" *ngIf="is_Org_admin">Clinic</th> -->
+                <!-- <th scope="col" *ngIf="is_Org_or_Cli_admin">Clinic</th> -->
                 <!-- <th scope="col" >Clinic</th> -->
                 <th scope="col" >Category</th>
                 <th scope="col" >Location</th>
@@ -60,7 +60,7 @@
                         (click)=" downloadFile(element.docUrl)"></i></span>
                   </a>
                   
-                    <a title="Delete" class="grid-link">
+                    <a title="Delete" class="grid-link" *ngIf="is_Org_or_Cli_admin">
                         <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                                 (click)="confirmDelete(element)"></i></span>
                     </a>
