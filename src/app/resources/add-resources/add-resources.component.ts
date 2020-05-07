@@ -52,7 +52,6 @@ export class AddResourcesComponent implements OnInit {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
         this.clinicList = data;
-        console.log("clist", this.clinicList);
       });
   }
   //to get list of category 
