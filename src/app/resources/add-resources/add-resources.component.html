@@ -1,63 +1,74 @@
 <div class="modal-header">
   <h4 class="modal-title">Add Resource</h4>
-  <button type="button" aria-label="Close" (click)="activeModal.dismiss('Cross click')">
-    <i class="fas  fa-times" aria-hidden="true"></i>
-  </button>
+  <a (click)="onClose()"><i class="fas fa-times closebtn" (click)="activeModal.dismiss('Cross click')"></i></a>
 </div>
 <div class="modal-body">
+  <form style="position: relative;" #resourceUploadForm="ngForm"
+    (ngSubmit)="resourceUploadForm.form.valid && onSubmit()">
 
-  <div class="row form-group">
-    <div class="col-md-4">
-      <label>Document title</label>
+  <div class="row ">
+    <div class="col-md-4 form-group  required">
+      <label class="control-label label-page" for="title">Document title</label>
     </div>
 
-    <div class="col-md-6">
-      <input type="text" class="form-control"  [(ngModel)]="resourceInfo.documentTitle" ></div>
+    <div class="col-md-8 form-group">
+      <input type="text" class="form-control" #documenttitle="ngModel" name="documenttitle" required
+        [(ngModel)]="resourceInfo.documentTitle"></div>
   </div>
-  <div class="row form-group">
-    <div class="col-md-4">
-      <label>File Description</label>
+  <div class="row ">
+    <div class="col-md-4 form-group  required">
+      <label class="control-label label-page">File Description</label>
 
     </div>
-    <div class="col-md-6 ">
-      <input type="text" class="form-control"  [(ngModel)]="resourceInfo.description"></div>
+    <div class="col-md-8 form-group">
+      <input type="text" class="form-control" #fileDescription="ngModel" name="fileDescription" required
+        [(ngModel)]="resourceInfo.description"></div>
 
   </div>
-  <div class="row form-group">
-    <div class="col-md-4">
-      <label>Clinic</label>
+  <div class="row ">
+    <div class="col-md-4 form-group  required">
+      <label class="control-label label-page">Clinic</label>
 
     </div>
-    <div class="col-md-6 ">
+    <div class="col-md-8 form-group">
       <multi-select-dropdown MultiSelectRequired name="clinics" [textField]="'clinicName'" [valueField]="'clinicId'"
-        [dataSource]="clinicList" [showSelectAll]="true"  [(ngModel)]="resourceInfo.clinicId"></multi-select-dropdown>
+        [dataSource]="clinicList" [showSelectAll]="true" #clinics="ngModel" required
+        [(ngModel)]="resourceInfo.clinicId"></multi-select-dropdown>
     </div>
   </div>
-  <div class="row form-group">
-    <div class="col-md-4">
-      <label>Category</label>
+  <div class="row ">
+    <div class="col-md-4 form-group  required">
+      <label class="control-label label-page">Category</label>
 
     </div>
-    <div class="col-md-6 ">
-      <ejs-dropdownlist required name="timeZone" [dataSource]='categoryList'
-        [fields]="{text: 'value', value: 'codeId'}" placeholder="Select"  [(ngModel)]="resourceInfo.categoryCd">
+    <div class="col-md-8 form-group">
+      <ejs-dropdownlist required name="timeZone" [dataSource]='categoryList' [fields]="{text: 'value', value: 'codeId'}"
+        placeholder="Select" #category="ngModel" name="category" required [(ngModel)]="resourceInfo.categoryCd">
       </ejs-dropdownlist>
     </div>
   </div>
-  <div class="row form-group">
-    <div class="col-md-4">
-      <label>File</label>
+  <div class="row ">
+    <div class="col-md-4 form-group  required">
+      <label class="control-label label-page">File</label>
 
     </div>
-    <div class="col-md-6 ">
-      <!-- <input type="file" class="form-control"  [(ngModel)]="resourceInfo.docUrl"></div> -->
-      <input   type="file" id="profileFile" #file
-      (change)="fileChanged(file.files,$event)" >
+    <div class="col-md-8 form-group">
+      <input type="file" id="profileFile" #file (change)="fileChanged(file.files,$event)"
+      #file="ngModel" name="file" required [(ngModel)]="resourceInfo.docUrl"
+      >
+    </div>
+
   </div>
-</div>
-<div class="modal-footer">
-  <button class="btn btn-sm btn-apportis-tertiary" type="submit"
-    (click)="saveResources()">Save</button>
-    <!-- <button class="btn btn-sm btn-apportis-tertiary" type="submit"
-    (click)="activeModal.dismiss('Close clicked')">Save</button> -->
-</div>
+  </form>
+  <div class="modal-footer">
+    <div>
+      <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
+        type="submit">Cancel</button>
+
+      <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " 
+      [disabled]="!resourceUploadForm.form.valid"
+      type="submit"
+        (click)="saveResources(); ">Save</button>
+    </div>
+
+  </div>

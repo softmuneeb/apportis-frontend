@@ -522,7 +522,7 @@ app-common-publisher div{
     border-radius: 25px; 
     /* width: 25vw;  */
     width: 30%; 
-    background-image: url('/../../assets/searchicon.svg' );
+    /* background-image: url('/../../assets/searchicon.svg' ); */
     background-repeat: no-repeat;
      background-position: 10px;
      padding-left: 35px;
@@ -531,7 +531,8 @@ app-common-publisher div{
      font-style: normal!important;
     }
     .search-box-align{
-        padding-top: 10px;
+        padding-top: 0.3rem;
+        padding-right: 1.8rem;
         text-align: right;
         }
 

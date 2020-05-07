@@ -71,7 +71,7 @@ export class ResourcesListComponent implements OnInit {
     this.resourceList.filter = filterValue.trim().toLowerCase();
   }
   delete() {
-    this.resourceService.deleteresources(this.itemTobeDeleted).subscribe(
+    this.resourceService.deleteresources(this.itemTobeDeleted.resourceId,this.itemTobeDeleted.docUrl).subscribe(
         (data: any) => {
             this.getResourceList();
             this.notifier.notify('success', 'Resource information has been deleted')
@@ -80,13 +80,26 @@ export class ResourcesListComponent implements OnInit {
     );
 }
 
-confirmDelete(id) {
+confirmDelete(deleteData) {
   debugger;
     this.deleteConfirm = true;
-    this.itemTobeDeleted = id;
+    this.itemTobeDeleted = deleteData;
 }
 
 cancelDelete() {
     this.deleteConfirm = false;
+}
+
+downloadFile(fileUrl){
+
+  // var _window = window.open(fileUrl, '_blank');
+  //       _window.document.close();
+  //       _window.document.execCommand('SaveAs', true, fileUrl)
+  //       _window.close();
+
+  window.open(fileUrl, "_blank");
+  // window.location.href = fileUrl;
+
+
 }
 }

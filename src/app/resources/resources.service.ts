@@ -31,12 +31,10 @@ export class ResourcesService {
 
   }
 
-
-
-  deleteresources(id) {
-    return this.http.delete(this.baseUrl + '/resources/delete/?id=' + id);
-
-
+  deleteresources(resourceId,docUrl) {
+    return this.http.delete(this.baseUrl + '/resources/delete?resourceId=' + resourceId+"&docUrl="+docUrl);
   }
+
+  
 
 }

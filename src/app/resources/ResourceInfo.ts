@@ -1,4 +1,4 @@
-export class ResourceInfo {
+export class resourceinfo {
     documentTitle: string;
     description:string;
     clinicalOrgId:number;

@@ -1,0 +1,12 @@
+.closebtn{
+    color: var(--btn-close-color);
+    cursor: pointer;
+    float:right;
+}
+
+.modal-footer{
+padding-top: 0.75rem;
+    padding-right: 0 !important;
+    padding-bottom: 0.75rem;
+    padding-left: 0.75rem;
+}
