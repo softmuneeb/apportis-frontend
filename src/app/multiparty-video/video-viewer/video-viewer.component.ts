@@ -119,7 +119,7 @@ export class VideoViewerComponent implements OnInit {
       this.router.navigate(['/signin']);
   }
   invite() {
-    var email = "vinuxlnt@gmail.com";//"vinoop.purakkal@expeedsoftware.com";
+    var email = "vinuxlnt@gmail.com;rajesh.karthikeyan@expeedsoftware.com";//"vinoop.purakkal@expeedsoftware.com";
     this.patientService.sendInvitation("unique", this.sessionId, email).subscribe(x => {
       console.log(x);
     });
