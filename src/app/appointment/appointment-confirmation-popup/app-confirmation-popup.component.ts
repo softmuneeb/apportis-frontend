@@ -37,6 +37,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         appt.startTime = this.appointmentService.AppointmentInfo.startTime;
         appt.endTime = this.appointmentService.AppointmentInfo.endTime;
         appt.appointmentId = this.appointmentService.AppointmentInfo.appointmentId;
+        appt.clinicId = this.appointmentService.AppointmentInfo.clinicId;
         let date =  this.appointmentService.AppointmentInfo.date;
         appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
  

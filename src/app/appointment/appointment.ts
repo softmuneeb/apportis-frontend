@@ -6,4 +6,5 @@ export interface Appointment {
     date: Date;
     slotSizeId: number;
     appointmentId: number;
+    clinicId: number;
 }

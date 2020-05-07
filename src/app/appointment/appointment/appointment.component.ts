@@ -51,7 +51,7 @@ export class AppointmentComponent implements OnInit {
 
     this.getClinicList();
     this.loadPatients();
-    this.loadAppointmentTypes();
+    // this.loadAppointmentTypes();
   }
 
   private loadAppointment() {
@@ -152,7 +152,7 @@ export class AppointmentComponent implements OnInit {
       this.appointmentService.AppointmentInfo.patientId = _the.patientId;
       this.appointmentService.AppointmentInfo.slotSizeId = _the.slotSizeId;
       this.appointmentService.AppointmentInfo.appointmentId = this.appointmentId;
-
+      this.appointmentService.AppointmentInfo.clinicId = this.clinicId;
       //this.router.navigate(['app/appointment/confirm']);
       this.dialogRef = this.dialog.open(AppointmentConfirmationPopupComponent, {
         height: '300px',
@@ -166,6 +166,7 @@ export class AppointmentComponent implements OnInit {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
         this.clinicList = data;
+         this.loadAppointmentTypes();
       }
     )
   }
