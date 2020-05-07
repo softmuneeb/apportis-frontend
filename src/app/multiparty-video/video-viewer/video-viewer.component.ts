@@ -16,15 +16,10 @@ import { TokboxService } from 'src/app/video/tokbox/tokbox-viewer/tokbox.service
 export class VideoViewerComponent implements OnInit {
   public session: OT.Session;
   public streams: Array<OT.Stream> = [];
-  public videoStream: OT.Stream;
-  public audioStream: OT.Stream;
-  public subscribers: Array<any> = [];
-  //public subscriber: OT.Subscriber;
   secretCode: any;
   invitation: boolean = false;
   sessionId:any;
   @ViewChild('publisher') publisher: VideoPublisherComponent;
-  @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
   isSend:boolean=false;
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: TokboxService
@@ -63,22 +58,7 @@ export class VideoViewerComponent implements OnInit {
           this.tokboxService.initSession(info.token).then((session: OT.Session) => {
             this.session = session;
             this.session.on('streamCreated', (event) => {
-              let subscriber;
               this.streams.push(event.stream);
-              if (event.stream.hasVideo) {
-                this.videoStream = event.stream;
-                subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
-                  if (err) {
-                    alert(err.message);
-                  }
-                });
-               // this.publisher.audio();
-              }
-              else {
-                this.audioStream = event.stream;
-                subscriber = this.session.subscribe(event.stream);
-              }
-              this.subscribers.push(subscriber);
               this.publisher.moveRightCorner();
               this.changeDetectorRef.detectChanges();
             });
@@ -114,9 +94,9 @@ export class VideoViewerComponent implements OnInit {
     this.session.off('streamDestroyed');
     this.session.off('streamCreated');
     this.ngZone.run(() => {
-      for (let i = 0; i < this.subscribers.length; i++) {
-        this.session.unsubscribe(this.subscribers[i]);
-      }
+      // for (let i = 0; i < this.subscribers.length; i++) {
+      //   this.session.unsubscribe(this.subscribers[i]);
+      // }
       _this.publisher.unpublish();
       _this.redirect();
     });

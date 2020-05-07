@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef,EventEmitter, Input, Output } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef,EventEmitter, Input, Output, AfterViewInit } from '@angular/core';
 import { TokboxService } from 'src/app/video/tokbox/tokbox-viewer/tokbox.service';
 
 declare var jQuery: any;
@@ -12,7 +12,7 @@ const publish = () => {
   templateUrl: './video-publisher.component.html',
   styleUrls: ['./video-publisher.component.css']
 })
-export class VideoPublisherComponent implements OnInit {
+export class VideoPublisherComponent implements AfterViewInit {
   @ViewChild('publisherDiv') publisherDiv: ElementRef;
   @Input() session: OT.Session;
   @Output() videoClosed = new EventEmitter();
@@ -23,7 +23,7 @@ export class VideoPublisherComponent implements OnInit {
     this.publishing = false;
    }
 
-  ngOnInit() {
+   ngAfterViewInit() {
     const OT = this.opentokService.getOT();
     this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append' });
   }
