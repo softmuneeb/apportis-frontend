@@ -78,8 +78,7 @@ const customNotifierOptions: NotifierOptions = {
   declarations: [
     AppComponent,
     LandingScreenComponent,
-    AddResourcesComponent,
-    ResourcesListComponent,
+ 
   ],
   imports: [
     HomeModule,

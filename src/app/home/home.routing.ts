@@ -1,5 +1,4 @@
 import { Routes, RouterModule } from '@angular/router';
-
 import { HomeComponent } from './home.component';
 import { ModuleWithProviders } from '@angular/core';
 import { AuthGuard } from '../common';
@@ -9,6 +8,7 @@ export const routes: Routes = [
         path: 'app',
         component: HomeComponent,
         children: [
+          
             { path: '', redirectTo: '/app/dashboard', pathMatch: 'full' },
             { path: '', loadChildren: '../dashboard/dashboard.module#DashboardModule', canActivate: [AuthGuard] },
             { path: 'announcement', loadChildren: '../announcement/announcement.module#AnnouncementModule', canActivate: [AuthGuard] },
@@ -21,6 +21,7 @@ export const routes: Routes = [
             { path: 'organization', loadChildren: '../organization/organization.module#OrganizationModule', canActivate: [AuthGuard] },
             { path: 'appointmenttype', loadChildren: '../org-appointment/org-appointment.module#OrgAppointmentModule', canActivate: [AuthGuard] },
             { path: 'video', loadChildren: '../video/video.module#VideoModule' },
+            {path:'resources', loadChildren: '../resources/resources.module#ResourcesModule'}
         ]
     }
 ];

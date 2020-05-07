@@ -1,0 +1,42 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environments/environment';
+@Injectable({
+  providedIn: 'root'
+})
+export class ResourcesService {
+  private baseUrl = environment.apibaseUrl;
+
+  constructor(private http: HttpClient) { }
+
+  getResourceList() {
+    return this.http.get(this.baseUrl + "/resources/list");
+  }
+
+  getCategoryList() {
+    return this.http.get(this.baseUrl + "/resources/categorylist");
+  }
+
+  saveResource(resourceInfo) {
+    debugger;
+    const details = new FormData();
+    details.append('documentTitle', resourceInfo.documentTitle);
+    details.append('description', resourceInfo.description);
+    details.append('resourceFile', resourceInfo.resourceFile);
+    details.append('categoryCd', resourceInfo.categoryCd);
+    resourceInfo.clinicId.forEach(element => {
+      details.append('clinicId', JSON.stringify(element));
+    });
+    return this.http.post(this.baseUrl + "/resources/save", details);
+
+  }
+
+
+
+  deleteresources(id) {
+    return this.http.delete(this.baseUrl + '/resources/delete/?id=' + id);
+
+
+  }
+
+}

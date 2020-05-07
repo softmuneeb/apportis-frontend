@@ -9,7 +9,6 @@ import { AppointmentComponent } from './appointment/appointment.component';
 import { ApportisCalendarComponent } from "../common/calendar/apportis.calendar.component";
 import { MatSelectModule } from "@angular/material";
 import { AppointmentService } from "./appointment.service";
-
 import { PatientAppointmentListComponent } from './patient-appointment-list/patient-appointment-list.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { VideoModule } from "../video/video.module";

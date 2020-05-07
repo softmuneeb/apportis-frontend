@@ -1,0 +1,10 @@
+export class ResourceInfo {
+    documentTitle: string;
+    description:string;
+    clinicalOrgId:number;
+    docUrl:string;
+    categoryCd:number;
+    createTs:Date;
+    clinicId:number[];
+    resourceFile:File;
+}
