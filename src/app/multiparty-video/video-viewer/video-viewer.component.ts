@@ -25,6 +25,7 @@ export class VideoViewerComponent implements OnInit {
   sessionId:any;
   @ViewChild('publisher') publisher: VideoPublisherComponent;
   @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
+  isSend:boolean=false;
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: TokboxService
     , private userService: UserService
@@ -39,6 +40,11 @@ export class VideoViewerComponent implements OnInit {
     this.route.params.subscribe(params => {
       if (params['sessionId']) {
         this.sessionId=params['sessionId'];
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
+            this.isSend=true;
+          }
+        }
         ///get secretcode
         if (this.apportisHubService.isConnected) {
           this.apportisHubService.connection.on('helpNowSecretCode', (code: any) => {
@@ -58,6 +64,9 @@ export class VideoViewerComponent implements OnInit {
             this.session = session;
             this.session.on('streamCreated', (event) => {
               let subscriber;
+              this.streams.push(event.stream);
+              this.publisher.moveRightCorner();
+              this.changeDetectorRef.detectChanges();
               if (event.stream.hasVideo) {
                 this.videoStream = event.stream;
                 subscriber = this.session.subscribe(event.stream, this.subscriberDiv.nativeElement, {}, (err) => {
@@ -72,9 +81,6 @@ export class VideoViewerComponent implements OnInit {
                 subscriber = this.session.subscribe(event.stream);
               }
               this.subscribers.push(subscriber);
-              this.streams.push(event.stream);
-              this.publisher.moveRightCorner();
-              this.changeDetectorRef.detectChanges();
             });
 
             this.session.on('streamDestroyed', (event) => {

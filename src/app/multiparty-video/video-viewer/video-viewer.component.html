@@ -6,8 +6,8 @@
     <a id="lnkClose" class="grid-link" (click)="closeVideo()">
       <i class="fas fa-times video-close" aria-hidden="true"></i>
     </a>
-    <a id="lnkClose" class="grid-link" (click)="invite()">
-      <i class="fas fa-paper-plane video-close" aria-hidden="true"></i>
+    <a *ngIf="isSend" id="lnkClose" class="grid-link"  (click)="invite()">
+      <i class="fas fa-paper-plane video-close" style="top:50px;" aria-hidden="true"></i>
     </a>
   </div>
 
