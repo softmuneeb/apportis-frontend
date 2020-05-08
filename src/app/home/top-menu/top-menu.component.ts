@@ -116,7 +116,7 @@ export class TopMenuComponent implements OnInit {
             _this.patientService.insertSession(session).subscribe((res: any) => {
 
               // _this.router.navigate(['/clinicianvideo/show', info.sessionId,_this.uniqueId,res.sessionId,res.secretCode,_this.patientId, zipcode,county]);
-              _this.router.navigate(['/app/mvideo/show', info.sessionId]);
+              _this.router.navigate(['/app/clientvideo/show', info.sessionId]);
             })
 
                       }
@@ -145,7 +145,7 @@ export class TopMenuComponent implements OnInit {
             _this.patientService.insertSession(session).subscribe((res: any) => {
 
               //_this.router.navigate(['/clinicianvideo/show', info.sessionId,_this.uniqueId,res.sessionId,res.secretCode,_this.patientId, zipcode,county]);
-              _this.router.navigate(['/app/mvideo/show', info.sessionId]);
+              _this.router.navigate(['/app/clientvideo/show', info.sessionId]);
             })
 
                       }
@@ -208,7 +208,7 @@ export class TopMenuComponent implements OnInit {
       this.apportisService.connection.off('ClinicianAvailable');
       this.isHelpNowRequested = false;
       if (data.status) {
-        this.router.navigate(['/app/mvideo/show', data.sessionId]);
+        this.router.navigate(['/app/clientvideo/show', data.sessionId]);
       }
       else
         this.msgbox.alert('No Clinician available this time. Please try again after some time.', '');

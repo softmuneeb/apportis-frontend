@@ -122,7 +122,7 @@ export class SigninComponent implements OnInit {
           this.isHelpNowRequested = false;
           if (data.status) {
             this.userService.isHelpFromSignin = true;
-            this.router.navigate(['/app/mvideo/show', data.sessionId])
+            this.router.navigate(['/app/clientvideo/show', data.sessionId])
           }
           else {
             this.msgbox.alert('No Clinician available this time. Please try again after sometime.', '');
