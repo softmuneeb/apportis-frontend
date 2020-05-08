@@ -367,8 +367,8 @@ app-publisher div{
     width: 100% !important;
 }
 .OT_subscriber{
-    height: 100% !important;
-    width: 100% !important;
+    /* height: 100% !important;
+    width: 100% !important; */
     left:0px!important;
 }
 ::ng-deep .OT_publisher{
