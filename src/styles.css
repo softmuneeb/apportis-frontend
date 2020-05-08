@@ -545,8 +545,13 @@ app-video-publisher div{
     width: 100% !important;
 }
 
- app-subscriber {
+/* app-video-subscriber {
     display: block;
     float: left;
-  }
-
+  } */
+  #layoutContainer {
+    width: 320px!important;
+    height: 240px!important;
+    background-color: #DDD;
+    position:relative;
+}

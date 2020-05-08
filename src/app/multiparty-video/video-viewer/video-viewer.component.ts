@@ -18,9 +18,13 @@ export class VideoViewerComponent implements OnInit {
   public streams: Array<OT.Stream> = [];
   secretCode: any;
   invitation: boolean = false;
-  sessionId:any;
+  sessionId: any;
+  isPatient: boolean = false;
+  isAnonymous: boolean = false;
   @ViewChild('publisher') publisher: VideoPublisherComponent;
-  isSend:boolean=false;
+  isClininician: boolean = false;
+  ///
+
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: TokboxService
     , private userService: UserService
@@ -34,10 +38,27 @@ export class VideoViewerComponent implements OnInit {
   ngOnInit() {
     this.route.params.subscribe(params => {
       if (params['sessionId']) {
-        this.sessionId=params['sessionId'];
-        if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
-            this.isSend=true;
+
+        this.sessionId = params['sessionId'];
+        if (params['invitation'] != undefined && params['invitation']) {
+          this.invitation = true;
+          this.isPatient = false;
+          this.isAnonymous = false;
+          this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'], params['sessionId']).subscribe(data => {
+            console.log(data);
+          })
+        }
+        else {
+          if (this.userService.CurrentUser) {
+            if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
+              this.isClininician = true;
+            }
+            else if (this.userService.CurrentUser.roles.indexOf(Role.Patient) > -1) {
+              this.isPatient = true;
+            }
+          }
+          else {
+            this.isAnonymous = true;
           }
         }
         ///get secretcode
@@ -47,18 +68,13 @@ export class VideoViewerComponent implements OnInit {
             this.secretCode = code;
           });
         }
-        if (params['invitation'] != undefined && params['invitation']) {
-          this.invitation = true;
-          this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'], params['sessionId']).subscribe(data => {
-            console.log(data);
-          })
-        }
         this.tokboxService.getToken(params['sessionId']).subscribe((info: any) => {
-          console.log("token"+info.token);
+          console.log("token" + info.token);
           this.tokboxService.initSession(info.token).then((session: OT.Session) => {
             this.session = session;
             this.session.on('streamCreated', (event) => {
               this.streams.push(event.stream);
+
               this.publisher.moveRightCorner();
               this.changeDetectorRef.detectChanges();
             });
