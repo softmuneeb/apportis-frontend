@@ -72,3 +72,21 @@ width: 50%;
 .nopadding{
     padding:0px!important;
 }
+.feetxt{
+    max-width: 37%;
+}
+
+@media screen and (min-width: 500px) and (max-width: 767px){
+    .feetxt
+    {
+    max-width: 50%;
+}
+
+}
+@media (max-width: 500px){
+    .feetxt
+    {
+    max-width: 35%;
+}
+
+}

@@ -162,7 +162,7 @@ export class OrgAppointmentComponent implements OnInit {
         this.modelbillingcode = slot.billingCode;
         this.fee=slot.fee;
         if(this.fee>0){
-            this.isCharged=true;
+            this.isCharged=true
         }
 
         this.modalService.open(content, { centered: true }).result.then((result) => {
@@ -236,12 +236,8 @@ export class OrgAppointmentComponent implements OnInit {
         this.isCharged=true;
     }
     chargeEntered(fee){
-      
-    
         if(0<fee){
             this.is_paid_appoinment=false;
-
         }
-     
     }
 }
