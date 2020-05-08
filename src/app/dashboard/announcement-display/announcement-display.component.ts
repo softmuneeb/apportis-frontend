@@ -14,6 +14,8 @@ export class AnnouncementDisplayComponent implements OnInit, AfterViewInit {
   announcementTitle: string;
   @Input()
   announcementId: string;
+  @Input()
+  startdate: any;
 
   announcementBodyId: string;
 
