@@ -1,14 +1,6 @@
-<!-- <div class="card mat-elevation-z8" style="width: 18rem; border-radius: 5px;">
-  <div class="pl-2 pt-2 pr-2 pb-2" align="left" style="background-color: #eef4f6;">
-    <b>{{announcementTitle}}</b>
-  </div>
-  <div class="pl-2 pt-2 pr-2 pb-2" align="left" [attr.id]="announcementBodyId">
-
-  </div>
-</div> -->
 
 
-<div class="card" role="tab" [id]="'heading'+announcementId">
+<div class="card" role="tab" >
 	<b class="card-header">
 		<a role="button" data-toggle="collapse" data-parent="#accordion" [href]="'#collapse'+announcementId" aria-expanded="true" [attr.aria-controls]="'collapse'+announcementId">
       {{announcementTitle}} | {{startdate | date: 'MM/dd/yyyy'}}
@@ -16,7 +8,7 @@
     </a>
     
 	</b>
-</div>
+
 <div [id]="'collapse'+announcementId" class="collapse" role="tabpanel" [attr.aria-labelledby]="'heading'+announcementId">
 	<div class="card-body">
     <div class="pl-2 pt-2 pr-2 pb-2" align="left" [attr.id]="announcementBodyId">
@@ -24,5 +16,5 @@
     </div>
 	</div>
 </div>
-
+</div>
 

@@ -1,6 +1,8 @@
 import { Component, OnInit, Input, AfterViewInit } from '@angular/core';
 import { AnnouncementInfo } from 'src/app/announcement/announcementInfo';
 
+declare var $: any;
+
 @Component({
   selector: 'app-announcement-display',
   templateUrl: './announcement-display.component.html',
@@ -19,10 +21,11 @@ export class AnnouncementDisplayComponent implements OnInit, AfterViewInit {
 
   announcementBodyId: string;
 
-  constructor () { }
+  constructor() { }
 
   ngOnInit() {
     this.announcementBodyId = 'A' + this.announcementId;
+    this.expandCollapse();
   }
 
   ngAfterViewInit() {
@@ -36,6 +39,20 @@ export class AnnouncementDisplayComponent implements OnInit, AfterViewInit {
     var childNodes = Array.from(template.content.childNodes);
     for (let node of childNodes) {
       document.getElementById(this.announcementBodyId).appendChild(node);
-    } 
+    }
+  }
+  expandCollapse() {
+    $(document).ready(function () {
+      // Toggle plus minus icon on show hide of collapse element
+      $(".collapse").on('show.bs.collapse', function () {
+        $(this).prev(".card-header").find(".fa").removeClass("fa-plus").addClass("fa-minus");
+      }).on('hide.bs.collapse', function () {
+        $(this).prev(".card-header").find(".fa").removeClass("fa-minus").addClass("fa-plus");
+      });
+      // Add minus icon for collapse element which is open by default
+      $(".collapse.show").each(function () {
+        $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
+      });
+    })
   }
 }

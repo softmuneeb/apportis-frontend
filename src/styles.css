@@ -550,8 +550,8 @@ app-video-publisher div{
     float: left;
   } */
   #layoutContainer {
-    width: 320px!important;
-    height: 240px!important;
+    width: 100%!important;
+    height: 100%!important;
     background-color: #DDD;
     position:relative;
 }
