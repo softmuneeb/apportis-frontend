@@ -39,8 +39,8 @@ export class OrgAppointmentComponent implements OnInit {
     fee:number;
     isSelected:boolean=true;
     isCharged:boolean=false;
-
-
+    is_clinic_admin:boolean=true; //  for view permision of fee row
+    is_paid_appoinment:boolean=false;
 
     apptInfo = new AppointmentInfo();
     role: string;
@@ -62,7 +62,9 @@ export class OrgAppointmentComponent implements OnInit {
                 this.role = info.roles[0];
                 if (this.role == "Clinic Admin") {
                     this.getClinicList();
+                    this.is_clinic_admin=true
                 } else {
+                    this.is_clinic_admin=false
                     this.getData();
                 }
             }
@@ -225,8 +227,21 @@ export class OrgAppointmentComponent implements OnInit {
 
     onfreeclick(){
         this.isCharged=false;
+        this.is_paid_appoinment=false;
     }
     onchargeclick(){
+     
+        this.is_paid_appoinment=true;
+        this.fee=null
         this.isCharged=true;
+    }
+    chargeEntered(fee){
+      
+    
+        if(0<fee){
+            this.is_paid_appoinment=false;
+
+        }
+     
     }
 }

@@ -1,3 +1,4 @@
+
 <div class="row page-header page-heade-no-link page-header-addon ">
     <div class="col-md-9 ">
         <span>Appointment Type</span>
@@ -31,13 +32,13 @@
                 <tr>
                     <th scope="col">Slot Size(Mins)</th>
                     <th scope="col">Billing Code</th>
-                    <th scope="col">Fee</th>
+                    <th scope="col" *ngIf="is_clinic_admin">Fee</th>
                     <th scope="col">
                         <span style="padding-right:2rem;" (click)="open(add)"><i class="fa fa-plus"
                                 aria-hidden="true"></i>
                         </span>
                     </th>
-                    
+
                 </tr>
             </thead>
             <tbody>
@@ -51,11 +52,11 @@
                         <input readonly="true" type="text" class="form-control" placeholder="Billing Code"
                             [(ngModel)]="slot.billingCode">
                     </td>
-                    <td style="padding-right:1rem!important;padding-left:1rem!important;">
-                       
-                            <input readonly="true" type="number" class="form-control txtsize"[(ngModel)]="slot.fee" >
-                           
-                    </td>       
+                    <td style="padding-right:1rem!important;padding-left:1rem!important;"*ngIf="is_clinic_admin" >
+
+                        <input readonly="true" type="number" class="form-control txtsize" [(ngModel)]="slot.fee">
+
+                    </td>
 
                     <td style="margin-right:2rem;">
                         <span style="padding-right:1rem;" (click)="onEdit(edit,slot,i)">
@@ -88,6 +89,8 @@
     </div>
 </div>
 
+
+
 <ng-template #add let-modal>
     <div class="modal-header">
         <h4 class="modal-title" id="modal-basic-title">Add Slot Details</h4>
@@ -95,48 +98,106 @@
             <span aria-hidden="true">&times;</span>
         </button>
     </div>
+
     <div class="modal-body">
         <form>
             <div class="container">
                 <!-- <input class="form-control" type="number" value="0" placeholder="Slot Size" [(ngModel)]="slot.slotSize"> -->
-                <span class="modelinput form-group required">
-                    <input class="form-control " [ngClass]="{'not-valid': !modelSlotsize && (appSlot.touched)}"
-                        type="number" placeholder="Slot Size" [(ngModel)]="modelSlotsize" name="appSlot"
-                        #appSlot="ngModel" required>
+                <div class="row form-group">
 
-                </span>
+                    <div class="col-md-5 form-group">
+                        <label>Slot Size(Minutes)</label>
+                    </div>
 
-                <span class="modelinput">
-                    <input type="text" class="form-control" placeholder="Billing Code" [(ngModel)]="modelbillingcode"
-                        name="appBillingCode" #appBillingCode="ngModel">
-                </span>
+                    <div class="col-md-7 form-group required">
+                        <!-- <span class="modelinput form-group required"> -->
+                        <input class="form-control " [ngClass]="{'not-valid': !modelSlotsize && (appSlot.touched)}"
+                            type="number" placeholder="Slot Size" [(ngModel)]="modelSlotsize" name="appSlot"
+                            #appSlot="ngModel" required>
 
-                <span class="row modelinput" >
-                    <span class=" btn-group btnsize col nopadding" role="group" >
-                        <button type="button" class=" btnleftround btn btn-secondary" [ngClass]="isCharged ? 'unselected' : 'selected'" (click)="onfreeclick()">Free</button>
-                        <button type="button" class=" btnround btn btn-secondary" [ngClass]="isCharged ? 'selected' : 'unselected'" (click)="onchargeclick()" >Charge</button>
-                        <span *ngIf="isCharged" style="margin-left:1rem;padding-top: 0.5rem;" ><i class="fas fa-dollar-sign"></i>
-                    </span>
-                    </span>
-                    
-                <span class="col " align="left">
-                    <input *ngIf="isCharged" type="number" class="col form-control txtsize" [ngClass]="{'not-valid': !fee && (appFee.touched)}" [(ngModel)]="fee" name="appFee"  #appFee="ngModel" required>
-              
-                </span>
-             </span>
+                        <!-- </span> -->
+                    </div>
 
+                </div>
 
+                <div class="row form-group">
+                    <div class="col-md-5 form-group">
+                      <label> Billing Code</label> 
+                    </div>
+                    <div class="col-md-7 form-group ">
+                        <input type="text" class="form-control" placeholder="Billing Code"
+                            [(ngModel)]="modelbillingcode" name="appBillingCode" #appBillingCode="ngModel">
+                    </div>
+                </div>
+                <!-- <span class="modelinput"> -->
+
+                <!-- </span> -->
+                <div class="row form-group" *ngIf="is_clinic_admin">
+                    <div class="col-md-5 form-group">
+                        <label>Fee</label>
+                    </div>
+                    <div class="col-md-4 form-group">
+                        <span class=" btn-group btnsize col nopadding" role="group">
+                            <button type="button" class=" btnleftround btn btn-secondary"
+                                [ngClass]="isCharged ? 'unselected' : 'selected'" (click)="onfreeclick()">Free</button>
+                            <button type="button" class=" btnround btn btn-secondary"
+                                [ngClass]="isCharged ? 'selected' : 'unselected'"
+                                (click)="onchargeclick()">Charge</button>
+                            <span *ngIf="isCharged" style="margin-left:0.5rem;padding-top: 0.5rem;"><i
+                                    class="fas fa-dollar-sign"></i>
+                            </span>
+                        </span>
+
+                    </div>
+
+                    <div class="col-md-3 form-group"> 
+                                <input *ngIf="isCharged" type="number" class="form-control"  style="max-width: 100%;"
+                                [ngClass]="{'not-valid': !fee && (appFee.touched)}" [(ngModel)]="fee" name="appFee"
+                                #appFee="ngModel" required  (change)="chargeEntered(fee)">
+                        <!-- 
+                        <input *ngIf="isCharged" type="number" class=" form-control txtsize"
+                            [ngClass]="{'not-valid': !fee && (appFee.touched)}" [(ngModel)]="fee" name="appFee"
+                            #appFee="ngModel" required  (change)="chargeEntered(fee)"> -->
+                    </div>
+                </div>
             </div>
         </form>
     </div>
+
     <div class="modal-footer">
-        <button type="button" class="btn btn-sm btn-apportis-tertiary" (click)="modal.close()"
-            [disabled]="!modelSlotsize || fee">Save</button>
+        <div>
+            <button (click)="modal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
+              type="submit">Cancel</button>
+      
+              <button type="button" style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="modal.close()"
+              [disabled]="!modelSlotsize  || is_paid_appoinment">Save</button>
+          </div>
+        
     </div>
     <div>
 
     </div>
 </ng-template>
+
+    <!-- <span class="row modelinput" > -->
+    <!-- <span class=" btn-group btnsize col nopadding" role="group" >
+                        <button type="button" class=" btnleftround btn btn-secondary" [ngClass]="isCharged ? 'unselected' : 'selected'" (click)="onfreeclick()">Free</button>
+                        <button type="button" class=" btnround btn btn-secondary" [ngClass]="isCharged ? 'selected' : 'unselected'" (click)="onchargeclick()" >Charge</button>
+                        <span *ngIf="isCharged" style="margin-left:1rem;padding-top: 0.5rem;" >
+                    </span>
+                    </span> -->
+
+    <!-- <span class="col " align="left">
+                    <i class="fas fa-dollar-sign"></i> <input *ngIf="isCharged" type="number" class="col form-control txtsize" [ngClass]="{'not-valid': !fee && (appFee.touched)}" [(ngModel)]="fee" name="appFee"  #appFee="ngModel" required>
+                </span> -->
+
+    <!-- </span> -->
+
+
+
+
+
+
 
 <ng-template #edit let-modal>
     <div class="modal-header">
@@ -149,36 +210,94 @@
         <form>
             <div class="container">
                 <!-- <input class="form-control" type="number" value="0" placeholder="Slot Size" [(ngModel)]="slot.slotSize"> -->
-                <span class="modelinput">
+               <div class="row form-group">
+                   <div class="col-md-5 form-group">
+                    <label>Slot Size(Minutes)</label>
+                   </div>
+                   <div class="col-md-7 form-group">
+                    <input class="form-control " [ngClass]="{'not-valid': !modelSlotsize && (appSlot.touched)}"
+                    type="number" placeholder="Slot Size" [(ngModel)]="modelSlotsize" name="appSlot"
+                    #appSlot="ngModel" required>
+                   </div>
+               </div>
+               <div class="row form-group">
+                <div class="col-md-5 form-group">
+                    <label> Billing Code</label> 
+                </div>
+                <div class="col-md-7 form-group">
+                    <input type="text" class="form-control" placeholder="Billing Code" [(ngModel)]="modelbillingcode"
+                    name="appBillingCode" #appBillingCode="ngModel">
+                </div>
+            </div>
+            <div class="row form-group" *ngIf="is_clinic_admin">
+                <div class="col-md-5 form-group">
+                <label for="fee"> Fee</label>
+                </div>
+                <div class="col-md-4 form-group">
+                    <span class=" btn-group btnsize col nopadding" role="group">
+                        <button type="button" class=" btnleftround btn btn-secondary"
+                            [ngClass]="isCharged ? 'unselected' : 'selected'" (click)="onfreeclick()">Free</button>
+                        <button type="button" class=" btnround btn btn-secondary"
+                            [ngClass]="isCharged ? 'selected' : 'unselected'" (click)="onchargeclick()">Charge</button>
+                        <span *ngIf="isCharged" style="margin-left:0.5rem;padding-top: 0.5rem;"><i
+                                class="fas fa-dollar-sign"></i>
+                        </span>
+                    </span>
+                </div>
+                <div class="col-md-3 form-group">
+                    <input *ngIf="isCharged" type="number" class="col form-control "
+                    [ngClass]="{'not-valid': !fee && (appFee.touched)}" [(ngModel)]="fee" name="appFee"
+                    #appFee="ngModel" required   (change)="chargeEntered(fee)">
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+<div class="modal-footer">
+    <!-- <button type="button" class="btn btn-sm btn-apportis-tertiary" (click)="modal.close()"
+        [disabled]="!modelSlotsize || !fee">Save</button> -->
+   
+            <div>
+                <button (click)="modal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
+                  type="submit">Cancel</button>
+          
+                  <button type="button" style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="modal.close()"
+                  [disabled]="!modelSlotsize || is_paid_appoinment ">Save</button>
+              </div>
+           
+
+            
+      
+</div>    
+</ng-template>             
+                <!-- <span class="modelinput">
                     <input class="form-control " [ngClass]="{'not-valid': !modelSlotsize && (appSlot.touched)}"
                         type="number" placeholder="Slot Size" [(ngModel)]="modelSlotsize" name="appSlot"
                         #appSlot="ngModel" required>
-                </span>
+                </span> -->
 
-                <span class="modelinput">
+                <!-- <span class="modelinput">
                     <input type="text" class="form-control" placeholder="Billing Code" [(ngModel)]="modelbillingcode"
                         name="appBillingCode" #appBillingCode="ngModel">
-                </span>
-                <span class="row modelinput" >
-                    <span class=" btn-group btnsize col nopadding" role="group" >
-                        <button type="button" class=" btnleftround btn btn-secondary" [ngClass]="isCharged ? 'unselected' : 'selected'" (click)="onfreeclick()">Free</button>
-                        <button type="button" class=" btnround btn btn-secondary" [ngClass]="isCharged ? 'selected' : 'unselected'" (click)="onchargeclick()" >Charge</button>
-                        <span *ngIf="isCharged" style="margin-left:1rem;padding-top: 0.5rem;" ><i class="fas fa-dollar-sign"></i>
+                </span> -->
+                <!-- <span class="row modelinput">
+                    <span class=" btn-group btnsize col nopadding" role="group">
+                        <button type="button" class=" btnleftround btn btn-secondary"
+                            [ngClass]="isCharged ? 'unselected' : 'selected'" (click)="onfreeclick()">Free</button>
+                        <button type="button" class=" btnround btn btn-secondary"
+                            [ngClass]="isCharged ? 'selected' : 'unselected'" (click)="onchargeclick()">Charge</button>
+                        <span *ngIf="isCharged" style="margin-left:1rem;padding-top: 0.5rem;"><i
+                                class="fas fa-dollar-sign"></i>
+                        </span>
                     </span>
+
+                    <span class="col " align="left">
+                        <input *ngIf="isCharged" type="number" class="col form-control txtsize"
+                            [ngClass]="{'not-valid': !fee && (appFee.touched)}" [(ngModel)]="fee" name="appFee"
+                            #appFee="ngModel" required>
+
                     </span>
-                    
-                <span class="col " align="left">
-                    <input *ngIf="isCharged" type="number" class="col form-control txtsize" [ngClass]="{'not-valid': !fee && (appFee.touched)}" [(ngModel)]="fee" name="appFee"  #appFee="ngModel" required>
-              
-                </span>
-             </span>
+                </span> -->
 
 
-            </div>
-        </form>
-    </div>
-    <div class="modal-footer">
-        <button type="button" class="btn btn-sm btn-apportis-tertiary" (click)="modal.close()"
-            [disabled]="!modelSlotsize || !fee">Save</button>
-    </div>
-</ng-template>
+      
