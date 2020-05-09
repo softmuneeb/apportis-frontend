@@ -564,3 +564,8 @@ app-video-publisher div{
     background-color: #DDD;
     position:relative;
 }
+.date-icon-cal
+  {
+width: 20px;
+height: 20px;
+  }
