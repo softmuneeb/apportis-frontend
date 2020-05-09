@@ -82,9 +82,9 @@ export class VideoViewerComponent implements OnInit {
           console.log("token" + info.token);
           this.tokboxService.initSession(info.token).then((session: OT.Session) => {
             this.session = session;
-            session.on("sessionDisconnected", function(event) {
-              alert("The session disconnected. " + event.reason);
-          });
+          //   session.on("sessionDisconnected", function(event) {
+          //     alert("The session disconnected. " + event.reason);
+          // });
             this.session.on('streamCreated', (event) => {
               this.streams.push(event.stream);
 
