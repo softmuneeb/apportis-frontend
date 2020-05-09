@@ -41,16 +41,9 @@ export class VideoSubscriberComponent implements OnInit {
   ngOnInit() {
     //set the layout
     var layoutContainer = document.getElementById("layoutContainer");
-debugger;
     // Initialize the layout container and get a reference to the layout method
     var layout = initLayoutContainer(layoutContainer,options).layout;
-  //   const boxes = layout.getLayout([
-  //     {
-  //         width: 640,     // The native width of this element (eg. subscriber.videoWidth())
-  //         height: 480,    // The native height of this element (eg. subscriber.videoHeight())
-  //         big: false      // Whether to treat this element as a bigger element 
-  //     }
-  // ]);
+    
     this.subscriber = this.session.subscribe(this.stream, layoutContainer, {
       insertMode: "append"
     }, (err) => {

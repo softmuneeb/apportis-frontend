@@ -1,15 +1,6 @@
 <div *ngIf="session" class="video-view-cs">
   <app-common-publisher (videoClosed)="closeVideo()" #publisher [session]="session"></app-common-publisher>
- <!-- <div class="row" *ngIf="isFirstVisitor" [ngStyle]="{'height.%': height}">
-   <div class="col-md-12">
-       <div  #subscriberDivFirstVisitor></div>
-   </div>
- </div> -->
- <div class="row" [ngStyle]="{'height.%': height}">
-   <div class="col-md-12">
-        <div #subscriberDiv></div>
-   </div>
- </div>
+  <app-common-subscriber  *ngFor="let stream of streams" [stream]="stream" [session]="session"></app-common-subscriber>
   <a id="lnkClose" class="grid-link" (click)="closeVideo()">
     <img class="video-close-cs" src="../../assets/call-disconnect.png" alt="image" />
   </a>

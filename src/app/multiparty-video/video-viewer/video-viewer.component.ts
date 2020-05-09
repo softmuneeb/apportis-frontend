@@ -38,7 +38,7 @@ export class VideoViewerComponent implements OnInit {
     , private apportisHubService: ApportisHubService) { }
 
   ngOnInit() {
-    debugger;
+    var _this=this;
     this.route.params.subscribe(params => {
       if (params['sessionId'] || this.sessionId) {
 
@@ -74,8 +74,8 @@ export class VideoViewerComponent implements OnInit {
         ///get secretcode
         if (this.apportisHubService.isConnected) {
           this.apportisHubService.connection.on('helpNowSecretCode', (code: any) => {
-            this.apportisHubService.closeConenction();
-            this.secretCode = code;
+            _this.apportisHubService.closeConenction();
+            _this.secretCode = code;
           });
         }
         this.tokboxService.getToken(this.sessionId).subscribe((info: any) => {
