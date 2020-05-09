@@ -13,6 +13,7 @@ import { MatDialog } from '@angular/material';
 import { ClinicianPopupComponent } from '../clinician-popup/clinician-popup.component';
 import { PatientRegistrationComponent } from '../patient-registration/patient-registration.component';
 import { BookAppointmentComponent } from '../book-appointment/book-appointment.component';
+import { NotifierService } from 'angular-notifier';
 
 declare var $: any;
 
@@ -64,7 +65,8 @@ export class ClinicianComponent implements OnInit {
     private router: Router,
     private apportisService: ApportisHubService,
     private countupTimerService: CountupTimerService,
-    public dialog: MatDialog) { }
+    public dialog: MatDialog,
+    private notifier: NotifierService) { }
 
 
   ngOnInit() {
@@ -305,9 +307,15 @@ export class ClinicianComponent implements OnInit {
   }
 
   invite() {
+    if (this.invitation == undefined || this.invitation == null || this.invitation == "") {
+      this.notifier.getConfig().behaviour.autoHide = 5000;
+      this.notifier.notify('error', 'Please enter the valid email!');
+    }
+    else {
       this.patientService.sendInvitation(this.uniqueId, this.sessionId, this.invitation).subscribe(x => {
-      console.log(x);
-    });
+        console.log(x);
+      });
+    }
   }
 
 

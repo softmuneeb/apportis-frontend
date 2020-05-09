@@ -38,7 +38,7 @@ export class VideoViewerComponent implements OnInit {
     , private apportisHubService: ApportisHubService) { }
 
   ngOnInit() {
-    var _this=this;
+    var _this = this;
     this.route.params.subscribe(params => {
       if (params['sessionId'] || this.sessionId) {
 
@@ -123,8 +123,13 @@ export class VideoViewerComponent implements OnInit {
       // for (let i = 0; i < this.subscribers.length; i++) {
       //   this.session.unsubscribe(this.subscribers[i]);
       // }
-      _this.publisher.unpublish();
-      _this.redirect();
+      if (this.invitation) {
+        _this.redirect();
+      } 
+      else{
+        _this.publisher.unpublish();
+        _this.redirect();
+      }
     });
   }
 
