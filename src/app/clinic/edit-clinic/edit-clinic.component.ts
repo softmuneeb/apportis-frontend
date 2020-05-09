@@ -65,35 +65,32 @@ export class EditClinicComponent implements OnInit {
         this.clinicAppointmentList = data;
         if (this.clinicId > 0) {
           this.adminService.getAssosiateAppointmenttypeList(this.clinicId).subscribe(
-            (data: any) => {
-              this.associateAppointmentType = data;
-    
+            (map: any) => {
+              this.associateAppointmentType = map;
+
               if (this.associateAppointmentType.length > 0) {
-    
-                // this.clinicAppointmentList.filter((fl) => this.associateAppointmentType.includes(fl.appointmentTypeId))
-                const myArrayFiltered = this.clinicAppointmentList.filter((el) => {
-                  return this.associateAppointmentType.some((f) => {
-                    return f.appointmentTypeId !== el.appointmentTypeId;
-                  });
-                });
-                this.newclinicAppointmentList = myArrayFiltered;
-                console.log(this.newclinicAppointmentList)
+                const finalarray = []
+                this.clinicAppointmentList.forEach(e1 => {
+                  var res = this.associateAppointmentType.find(a => a.appointmentTypeId == e1.appointmentTypeId);
+                  if (res == undefined)
+                    finalarray.push(e1);
+                })
+                this.newclinicAppointmentList = finalarray;
               }
               else {
                 this.newclinicAppointmentList = this.clinicAppointmentList;
               }
-    
+
             })
         }
-    
+
         else {
           this.newclinicAppointmentList = this.clinicAppointmentList;
-          console.log("new",this.newclinicAppointmentList)
         }
       }
     )
-    
-  
+
+
 
 
   }
