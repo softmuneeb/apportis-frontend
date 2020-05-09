@@ -6,3 +6,21 @@
     /* font-size: 13px; */
     margin-right: 2px;
 }
+.but{
+    width: 90%;
+}
+
+@media screen and (min-width: 500px) and (max-width: 767px){
+
+    .but{
+        width: 20%;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .but{
+        width: 25%;
+    }
+}
