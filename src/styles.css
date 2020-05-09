@@ -357,6 +357,14 @@ a, a:hover {
     background-color: #fff;
     z-index:2001
 }
+.video-view-cs{
+    height:100%;
+    position: relative;;
+    left:0;
+    top:0;
+    width:100%;
+    background-color: #fff;
+}
 app-publisher{
     display: block;
     height: 100%;

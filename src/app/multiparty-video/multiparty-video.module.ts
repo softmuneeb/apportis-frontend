@@ -14,6 +14,11 @@ import { multivideorouting } from './multiparty-video.routing';
     VideoViewerComponent,
     VideoSubscriberComponent,
     VideoPublisherComponent
+  ],
+  exports:[
+    VideoViewerComponent,
+    VideoSubscriberComponent,
+    VideoPublisherComponent
   ]
 })
 export class MultipartyVideoModule { }

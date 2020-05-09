@@ -16,6 +16,7 @@ import { ClinicianPopupComponent } from './clinician-popup/clinician-popup.compo
 import { PatientRegistrationComponent } from './patient-registration/patient-registration.component';
 import { BookAppointmentComponent } from './book-appointment/book-appointment.component';
 import { AppointmentService } from '../appointment/appointment.service';
+import { MultipartyVideoModule } from '../multiparty-video/multiparty-video.module';
 
 
 
@@ -40,8 +41,8 @@ import { AppointmentService } from '../appointment/appointment.service';
     TooltipModule,
     NgbModule,
     MatDialogModule,
-    MatIconModule
-    
+    MatIconModule,
+    MultipartyVideoModule
   ],
   exports: [ 
   ],

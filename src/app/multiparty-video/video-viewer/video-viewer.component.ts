@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef, ChangeDetectorRef, NgZone } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, ChangeDetectorRef, NgZone, Input } from '@angular/core';
 import { VideoPublisherComponent } from '../video-publisher/video-publisher.component';
 import { UserService } from 'src/app/user/user.service';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -18,11 +18,13 @@ export class VideoViewerComponent implements OnInit {
   public streams: Array<OT.Stream> = [];
   secretCode: any;
   invitation: boolean = false;
-  sessionId: any;
+  //sessionId: any;
   isPatient: boolean = false;
   isAnonymous: boolean = false;
   @ViewChild('publisher') publisher: VideoPublisherComponent;
   isClininician: boolean = false;
+  @Input("sessionId") sessionId: string;
+  isParam: boolean = true;
   ///
 
   constructor(private changeDetectorRef: ChangeDetectorRef
@@ -36,15 +38,23 @@ export class VideoViewerComponent implements OnInit {
     , private apportisHubService: ApportisHubService) { }
 
   ngOnInit() {
+    debugger;
     this.route.params.subscribe(params => {
-      if (params['sessionId']) {
+      if (params['sessionId'] || this.sessionId) {
 
-        this.sessionId = params['sessionId'];
+        if (this.sessionId) {
+          this.isParam = false;
+        }
+        else {
+          this.sessionId = params['sessionId'];
+          this.isParam = true;
+        }
+
         if (params['invitation'] != undefined && params['invitation']) {
           this.invitation = true;
           this.isPatient = false;
           this.isAnonymous = false;
-          this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'], params['sessionId']).subscribe(data => {
+          this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'], this.sessionId).subscribe(data => {
             console.log(data);
           })
         }
@@ -68,7 +78,7 @@ export class VideoViewerComponent implements OnInit {
             this.secretCode = code;
           });
         }
-        this.tokboxService.getToken(params['sessionId']).subscribe((info: any) => {
+        this.tokboxService.getToken(this.sessionId).subscribe((info: any) => {
           console.log("token" + info.token);
           this.tokboxService.initSession(info.token).then((session: OT.Session) => {
             this.session = session;
