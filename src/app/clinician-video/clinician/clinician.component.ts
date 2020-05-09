@@ -53,7 +53,7 @@ export class ClinicianComponent implements OnInit {
   secretCode = "";
   enableEdit: boolean = false;
   isReadonly: boolean = false;
-
+  invitation: string;
 
   constructor(private userService: UserService,
     private modalService: NgbModal,
@@ -210,8 +210,8 @@ export class ClinicianComponent implements OnInit {
 
   openModelNotes() {
     const dialogRef = this.modalService.open(ClinicianPopupComponent);
-    dialogRef.componentInstance.patientNote=this.patientNote;
-    
+    dialogRef.componentInstance.patientNote = this.patientNote;
+
   }
 
   saveNotes() {
@@ -264,40 +264,37 @@ export class ClinicianComponent implements OnInit {
 
   onRegister(): void {
     const modalRef = this.modalService.open(PatientRegistrationComponent);
-    modalRef.result.then((result) => 
-    {
-      if (result)
-      {
+    modalRef.result.then((result) => {
+      if (result) {
         this.patientId = result.apportisUserId;
-      this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
-        this.patientTitle = patientinfo.displayName;
-        this.patientdetails = patientinfo;
-        this.appointmentDt = patientinfo.appointmentDt;
-      });
-           //update patientid
-      var details = {
-        secretCode: this.secretCode,
-        patientId: this.patientId
-      }
-      this.patientService.updateNotesAfterRegister(details).subscribe((res: any) => {
-        this.patientService.getPatientNote(this.s_id).subscribe(
-          (note: any) => {
-            this.patientNote = note;
-            this.filternotes = this.patientNote.slice(0, 2);
-          }
-        );
+        this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
+          this.patientTitle = patientinfo.displayName;
+          this.patientdetails = patientinfo;
+          this.appointmentDt = patientinfo.appointmentDt;
+        });
+        //update patientid
+        var details = {
+          secretCode: this.secretCode,
+          patientId: this.patientId
+        }
+        this.patientService.updateNotesAfterRegister(details).subscribe((res: any) => {
+          this.patientService.getPatientNote(this.s_id).subscribe(
+            (note: any) => {
+              this.patientNote = note;
+              this.filternotes = this.patientNote.slice(0, 2);
+            }
+          );
 
-      })
+        })
       }
     })
   }
 
   onBookAppointment() {
 
-    const dialogRef = this.modalService.open(BookAppointmentComponent,{size: 'lg',windowClass : 'modalstyle'});
-    dialogRef.componentInstance.data={patient_id:this.patientId,appointment_id: this.patientdetails.appointmentId};
-    dialogRef.result.then((result) => 
-    { 
+    const dialogRef = this.modalService.open(BookAppointmentComponent, { size: 'lg', windowClass: 'modalstyle' });
+    dialogRef.componentInstance.data = { patient_id: this.patientId, appointment_id: this.patientdetails.appointmentId };
+    dialogRef.result.then((result) => {
       this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
         this.patientTitle = patientinfo.displayName;
         this.patientdetails = patientinfo;
@@ -308,8 +305,7 @@ export class ClinicianComponent implements OnInit {
   }
 
   invite() {
-    var email = "vinuxlnt@gmail.com";//"vinoop.purakkal@expeedsoftware.com";
-    this.patientService.sendInvitation(this.uniqueId, this.sessionId, email).subscribe(x => {
+      this.patientService.sendInvitation(this.uniqueId, this.sessionId, this.invitation).subscribe(x => {
       console.log(x);
     });
   }

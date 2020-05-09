@@ -2,17 +2,17 @@
   <div *ngIf="session"  [ngClass]="{'video-view': isParam==true,'video-view-cs':isParam==false}">
     <app-video-publisher (videoClosed)="closeVideo()" #publisher [session]="session"></app-video-publisher>
     <app-video-subscriber  *ngFor="let stream of streams" [stream]="stream" [session]="session"></app-video-subscriber>
-   <a id="lnkClose" *ngIf="invitation || isPatient" class="grid-link" (click)="closeVideo()">
+   <a id="lnkClose" *ngIf="invitation || isPatient || isAnonymous" class="grid-link" (click)="closeVideo()">
       <i class="fas fa-times video-close" aria-hidden="true"></i>
-      <i class="video-label" aria-hidden="true" *ngIf="secretCode && isAnonymous">Please keep note of the below <br>
+      <i class="video-label" aria-hidden="true" *ngIf="isAnonymous">Please keep note of the below <br>
         request code for your subsequent session <br>
        <span style="color: red;font-weight: bold;">{{ secretCode }}</span> </i>
     </a>
     <a id="lnkClose" *ngIf="isClininician" class="grid-link" (click)="closeVideo()">
       <img class="video-close-cs" src="../../assets/call-disconnect.png" alt="image" />
     </a>
-    <a *ngIf="isClininician" id="lnkClose" class="grid-link"  (click)="invite()">
+    <!-- <a *ngIf="isClininician" id="lnkClose" class="grid-link"  (click)="invite()">
       <i class="fas fa-paper-plane video-close" style="top:50px;" aria-hidden="true"></i>
-    </a>
+    </a> -->
   </div>
 </div>

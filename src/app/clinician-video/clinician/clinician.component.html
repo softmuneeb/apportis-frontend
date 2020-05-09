@@ -48,17 +48,18 @@
 
       <div class="col-md-7 nopadding" style="padding-top: 0.25rem;text-align: right;font-size: 14px;">
 
-        <label *ngIf="patientId==0" style="margin-left: 2rem; font-weight: bold;color: red;float: left; padding-top: 4px!important;">Request
+        <label *ngIf="patientId==0"
+          style="margin-left: 2rem; font-weight: bold;color: red;float: left; padding-top: 4px!important;">Request
           Code : {{secretCode}}</label>
 
         <!-- <a class="btnclass" *ngIf="patientId==0" routerLink="editannouncement">Register</a> -->
         <!-- <a class="btnclass" *ngIf="patientdetails && patientId>0">Book an Appointment</a> -->
-        <span >
+        <span>
           <label class="btnclass" *ngIf="patientId==0" (click)="onRegister()">Register</label>
           <label class="btnclass" *ngIf="appointmentDt == null && patientId>0" (click)="onBookAppointment()">Book an
             Appointment</label>
         </span>
-      
+
         <span class="nextlbl" *ngIf="appointmentDt">Next Appointment
           {{patientdetails.appointmentDt | date:'d MMM yyyy'}} {{patientdetails.startTime}} to
           {{patientdetails.endTime}}</span>&nbsp;
@@ -76,8 +77,8 @@
 
     <div class="row video-info-height">
       <div class="col-md-12">
-        <app-common-tokbox [sessionId]="sessionId" [s_id]="s_id"> </app-common-tokbox> 
-         <!-- <app-video-viewer [sessionId]="sessionId"> </app-video-viewer> -->
+        <app-common-tokbox [sessionId]="sessionId" [s_id]="s_id"> </app-common-tokbox>
+        <!-- <app-video-viewer [sessionId]="sessionId"> </app-video-viewer> -->
       </div>
     </div>
 
@@ -193,7 +194,7 @@
                   <span class="col viewcursor" *ngIf="filternotes.length>0">
                     <a (click)="openModelNotes()" style="float: right;">View More</a>
                   </span>
-                 
+
                 </div>
                 <hr class="dotted">
                 <div *ngFor="let notes of filternotes">
@@ -267,8 +268,38 @@
 
             </div>
           </div>
-          <!-- <br/>
-<button (click)="invite()" >Invite</button> -->
+          <div class="card">
+            <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
+              href="#invitation-collapse">
+              <a class="card-back-color">
+                Invitation
+              </a>
+              <i class="fa fa-plus" style="float: right;" aria-hidden="true" data-toggle="collapse"
+                href="#invitation-collapse"></i>
+            </div>
+            <div id="invitation-collapse" class="collapse" data-parent="#accordion">
+              <div class="card-body" style="height: 120px;text-align: center;padding-top:33px">
+                <div class="row" style="font-size: 14px;padding-top:0.7rem; padding-bottom: 0px!important;position: absolute;                  
+              bottom:0;width: 100%;">
+                  <div class="col">
+                    <div class="row">
+                      <div class="col">
+                        <input type="text" class="form-control" rows="2" [(ngModel)]="invitation">
+                      </div>
+                    </div>
+                    <div class="row" style="font-size: 14px;padding-top: 0.25rem;padding-bottom: 0.7rem">
+                      <div class="col">
+                        <button (click)=invite() class="btn btn-sm btn-apportis-tertiary">Invite
+
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
