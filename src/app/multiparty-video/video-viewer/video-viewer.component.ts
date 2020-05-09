@@ -38,7 +38,7 @@ export class VideoViewerComponent implements OnInit {
     , private apportisHubService: ApportisHubService) { }
 
   ngOnInit() {
-    var _this = this;
+    var _this=this;
     this.route.params.subscribe(params => {
       if (params['sessionId'] || this.sessionId) {
 
@@ -82,6 +82,9 @@ export class VideoViewerComponent implements OnInit {
           console.log("token" + info.token);
           this.tokboxService.initSession(info.token).then((session: OT.Session) => {
             this.session = session;
+            session.on("sessionDisconnected", function(event) {
+              alert("The session disconnected. " + event.reason);
+          });
             this.session.on('streamCreated', (event) => {
               this.streams.push(event.stream);
 
@@ -123,13 +126,8 @@ export class VideoViewerComponent implements OnInit {
       // for (let i = 0; i < this.subscribers.length; i++) {
       //   this.session.unsubscribe(this.subscribers[i]);
       // }
-      if (this.invitation) {
-        _this.redirect();
-      } 
-      else{
-        _this.publisher.unpublish();
-        _this.redirect();
-      }
+      _this.publisher.unpublish();
+      _this.redirect();
     });
   }
 
