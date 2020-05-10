@@ -10,3 +10,32 @@
     height: 300px!important; */
     max-width: 550px!important;
   }
+  .but{
+
+    width: 36%;
+    display: inline-block;
+  }
+  .hourly-div{
+    float: left;
+    margin-right: 3px;
+    margin-top: 15px;
+  }
+  @media screen and (min-width: 500px) and (max-width: 767px){
+  
+.but{
+  width: 25%;
+
+}
+  }
+  @media (max-width: 500px) {
+
+    .but{
+        width: 30%;
+    }
+}
+@media (max-width: 767px) {
+
+  .hourly-div{
+padding-left: 10px;
+  }
+}
