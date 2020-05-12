@@ -76,5 +76,7 @@ export class VideoPublisherComponent implements AfterViewInit {
     this.publisher.publishVideo(true);
     this.isAudioOnly = false;
   }
-
+  invite() {
+    console.log(1);
+  }
 }
