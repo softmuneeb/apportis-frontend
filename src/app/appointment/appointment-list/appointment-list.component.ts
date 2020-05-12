@@ -6,6 +6,7 @@ import { AppointmentService } from '../appointment.service';
 import { ApportisHubService } from '../../apportis.hub.service';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { ok } from 'assert';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-appointment-list',
@@ -13,7 +14,8 @@ import { ok } from 'assert';
   styleUrls: ['./appointment-list.component.css']
 })
 export class AppointmentListComponent implements OnInit {
-
+  deleteConfirm: boolean = false;
+  itemTobeDeleted: any;
   public displayedColumns: string[] = ['appointmentDt', 'patientName', 'startTime', 'endTime', 'isPatientCheckedIn', 'appointmentId', 'appointmentdl'];
   public apptList: any[];
   public noAvailAppointment: boolean;
@@ -26,9 +28,10 @@ export class AppointmentListComponent implements OnInit {
   constructor(private appointmentService: AppointmentService,
     private router: Router
     , private userService: UserService
-    , private apportisHubService: ApportisHubService
-  ) {
-  }
+    , private apportisHubService: ApportisHubService,
+    private notifier: NotifierService) { }
+
+
 
   ngOnInit() {
     this.getAppointmentList();
@@ -69,18 +72,33 @@ export class AppointmentListComponent implements OnInit {
     this.router.navigate(['/app/appointment/info', element.appointmentId]);
   }
 
-  public cancelAppointment(element) {
+  // public cancelAppointment(element) {
 
-    this.msgbox.confirm("Do you want to Cancel this Appointment !!", "Confirm Cancel",
-      () => {
-        this.appointmentService.cancelAppointment(element).subscribe(() => {
-          //this.router.navigate(['/app/dashboard']);
-          this.getAppointmentList();
-          this.getCancelledAppointmentList();
-        })
-      }
-    )
+  //   this.msgbox.confirm("Do you want to Cancel this Appointment !!", "Confirm Cancel",
+  //     () => {
+  //       this.appointmentService.cancelAppointment(element).subscribe(() => {
+  //         //this.router.navigate(['/app/dashboard']);
+  //         this.getAppointmentList();
+  //         this.getCancelledAppointmentList();
+  //       })
+  //     }
+  //   )
 
+  // }
+  delete() {
+    this.appointmentService.cancelAppointment( this.itemTobeDeleted).subscribe(
+      (data: any) => {
+        this.getAppointmentList();
+        this.notifier.notify('success', 'Resource information has been deleted')
+        this.deleteConfirm = false;
+      });
+  }
+  cancelAppointment(element) {
+    this.deleteConfirm = true;
+    this.itemTobeDeleted = element;
+  }
+  cancelDelete() {
+    this.deleteConfirm = false;
   }
 
 }
