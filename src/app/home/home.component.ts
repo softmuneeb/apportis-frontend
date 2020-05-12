@@ -27,7 +27,7 @@ export class HomeComponent implements OnInit {
     { icon: 'fas fa-sitemap', menu: 'My Organization', route: '/app/organization/info', role: Role.OrgAdmin },
     { icon: 'fas fa-map-marker', menu: 'Clinics', route: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fas fa-users', menu: 'Users', route: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
-    { icon: 'fas fa fa-calendar-alt', menu: 'Availability', route: '/app/availability', role: Role.Clinician },
+    { icon: 'fas fa fa-calendar-alt', menu: 'Availability', route: '/app/availability', role: Role.Clinician  },
     { icon: 'fas fa fa-calendar-check', menu: 'Appointments', route: '/app/appointment/list', role: Role.Clinician },
     { icon: 'fas fa fa-calendar', menu: 'Appointments', route: '/app/appointment/patientlist', role: Role.Patient },
     { icon: 'fas fa-users', menu: 'Clients', route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin },

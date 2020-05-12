@@ -48,7 +48,6 @@ export class AppointmentService {
 
   public cancelAppointment(info){
   
-    console.log("service",info)
     return this.http.put(this.baseUrl + '/appointment/cancel' , info)
   }
 

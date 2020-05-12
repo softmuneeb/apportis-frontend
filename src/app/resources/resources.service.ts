@@ -17,6 +17,7 @@ export class ResourcesService {
     return this.http.get(this.baseUrl + "/resources/categorylist");
   }
 
+
   saveResource(resourceInfo) {
 
     //convert Formdata format
@@ -33,10 +34,19 @@ export class ResourcesService {
 
   }
 
+  editResource(r_id){
+
+    return this.http.get(this.baseUrl + "/resources/details/"+ r_id);
+
+  }
+
   deleteresources(resourceId, docUrl) {
     return this.http.delete(this.baseUrl + '/resources/delete?resourceId=' + resourceId + "&docUrl=" + docUrl);
   }
+  updateResource(rid,resourceInfo){
+    return this.http.put(this.baseUrl + "/resources/update/"+rid, resourceInfo);
 
+  }
 
 
 }

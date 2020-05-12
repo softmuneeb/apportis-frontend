@@ -8,6 +8,8 @@ import { MatDialog } from '@angular/material';
 import { AppointmentConfirmationPopupComponent } from '../appointment-confirmation-popup/app-confirmation-popup.component';
 import { AdminService } from 'src/app/user/admin.service';
 import { debug } from 'util';
+import { UserService } from 'src/app/user/user.service';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
   selector: 'app-appointment',
@@ -33,12 +35,15 @@ export class AppointmentComponent implements OnInit {
   clinicList: any[];
   clinicId: number;
   appointmentTypeList: any[];
-
+  role:string;
+  is_client: boolean=false;
   constructor(private appointmentService: AppointmentService
     , private router: Router
     , private route: ActivatedRoute
     , public dialog: MatDialog
-    , private adminService: AdminService) { }
+    , private adminService: AdminService,
+    private userService: UserService
+    ) { }
 
   ngOnInit() {
     this.appointmentId = 0;
@@ -52,6 +57,20 @@ export class AppointmentComponent implements OnInit {
     this.getClinicList();
     this.loadPatients();
     // this.loadAppointmentTypes();
+    this.getUserRole();
+  }
+  getUserRole(){
+    this.userService.getUserInfo().subscribe(
+      (info: any) => {
+          this.role = info.roles[0];
+          if (this.role ==Constants.Patient )  {
+              this.is_client=true
+          } else {
+              this.is_client=false
+            
+          }
+      }
+  );
   }
 
   private loadAppointment() {

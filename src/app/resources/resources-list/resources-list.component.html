@@ -29,27 +29,31 @@
         <thead>
             <tr>
                 <th scope="col">Title</th>
-                <th scope="col">Description</th>
+                <th scope="col" >Description</th>
                 <!-- <th scope="col" >Location</th> -->
                 <th scope="col">Category</th>
                 <th scope="col">Clinic</th>
                 <th scope="col">Date Uploaded</th>
-                <th scope="col">Action</th>
+                <th scope="col" >Action</th>
             </tr>
         </thead>
         <tbody>
             <tr *ngFor="let element of resourceList  | filter:searchText">
-                <td> {{element.documentTitle}} </td>
-                <td> {{element.description}}</td>
-                <td> {{element.category }}</td>
-                <td> {{element.clinicName}} </td>
-                <td>{{element.createTs | date}} </td>
-                <td>
+                <td style="width: 20%;"> {{element.documentTitle}} </td>
+                <td style="width: 25%;" > {{element.description}}</td>
+                <td style="width: 15%;"> {{element.category }}</td>
+                <td style="width: 12%;"> {{element.clinicName}} </td>
+                <td style="width: 12%;" >{{element.createTs | date}} </td>
+                <td style="min-width: 20%; padding-right: 5px;">
                     <a title="Download" class="grid-link mr-2">
                         <span class="grid-icon"><i class="fas fa-download" aria-hidden="true"
                                 (click)=" downloadFile(element.docUrl)"></i></span>
                     </a>
-                    <a title="Delete" class="grid-link" *ngIf="is_Org_or_Cli_admin">
+                  
+                    <a title="Edit" class="grid-link" (click)="editResource(element.resourceId)" *ngIf="is_Org_or_Cli_admin" >
+                        <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
+                    </a>
+                    <a title="Delete" class="grid-link" *ngIf="is_Org_or_Cli_admin" style="padding-left: 8px;">
                         <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                                 (click)="confirmDelete(element)"></i></span>
                     </a>

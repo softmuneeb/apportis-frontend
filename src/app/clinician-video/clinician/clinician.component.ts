@@ -121,7 +121,6 @@ export class ClinicianComponent implements OnInit {
         this.patientService.getPatientNote(this.s_id).subscribe(
           (note: any) => {
             this.patientNote = note;
-            console.log(this.patientNote);
             this.filternotes = this.patientNote.slice(0, 2);
           }
         );

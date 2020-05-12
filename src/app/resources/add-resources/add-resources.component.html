@@ -1,5 +1,5 @@
 <div class="modal-header">
-  <h4 class="modal-title">Add Resource</h4>
+  <h4 class="modal-title">{{Heading}} </h4>
   <a><i class="fas fa-times closebtn" (click)="activeModal.dismiss()"></i></a>
 </div>
 <div class="modal-body">
@@ -48,7 +48,7 @@
         </ejs-dropdownlist>
       </div>
     </div>
-    <div class="row ">
+    <div class="row "  *ngIf="!is_edit">
       <div class="col-md-4 form-group  required">
         <label class="control-label label-page">File</label>
 
@@ -66,7 +66,7 @@
         type="submit">Cancel</button>
 
       <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " [disabled]="!resourceUploadForm.form.valid"
-        type="submit" (click)="saveResources(); ">Save</button>
+        type="submit" (click)="saveResources(resourceDetailsById.resourceId); ">Save</button>
     </div>
 
   </div>

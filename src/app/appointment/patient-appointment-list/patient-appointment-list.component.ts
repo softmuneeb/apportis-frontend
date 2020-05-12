@@ -21,6 +21,7 @@ export class PatientAppointmentListComponent implements OnInit {
   private ipAddress;
 
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
+ 
 
 
   constructor(private userService: UserService
@@ -32,6 +33,8 @@ export class PatientAppointmentListComponent implements OnInit {
   ngOnInit() {
     this.getAppointmentList();
   }
+
+
 
   getAppointmentList() {
 

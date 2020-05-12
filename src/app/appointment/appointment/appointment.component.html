@@ -4,11 +4,13 @@
   </div>
 </div>
 <div class="patient-header row align-top" style="padding-right: 10px;">
-  <div class="col-md-3">
+  <div class="col-md-3  " *ngIf="!is_client">
     <label>Client:</label>
     <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
       [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select client'"></ejs-dropdownlist>
   </div>
+  
+  
 
 
   <div class="col-md-3">
@@ -20,6 +22,11 @@
     <!-- <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
       [valueField]="'clinicId'" [dataSource]="clinicList" [(ngModel)]="clinicList"
       [class.is-invalid]="clinics.invalid && clinics.touched" [showSelectAll]="true"></multi-select-dropdown> -->
+  </div>
+  <div class="col-md-3" *ngIf="is_client">
+    <label>Clinician:</label>
+    <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
+      [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select clinician'"></ejs-dropdownlist>
   </div>
 
   <div class="col-md-3">
