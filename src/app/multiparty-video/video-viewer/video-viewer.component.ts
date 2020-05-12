@@ -121,7 +121,7 @@ export class VideoViewerComponent implements OnInit {
     })
   }
   ngOnDestroy(): void {
-   // this.session = null;
+    // this.session = null;
   }
   public closeVideo() {
     var _this = this;
@@ -131,7 +131,10 @@ export class VideoViewerComponent implements OnInit {
       // for (let i = 0; i < this.subscribers.length; i++) {
       //   this.session.unsubscribe(this.subscribers[i]);
       // }
-      _this.publisher.unpublish();
+      var userType = "Patient";
+      if (this.invitation)
+        userType = "InviteUser";
+      _this.publisher.unpublish(userType);
       _this.redirect();
     });
   }
@@ -152,10 +155,5 @@ export class VideoViewerComponent implements OnInit {
     else
       this.router.navigate(['/signin']);
   }
-  invite() {
-    var email = "vinuxlnt@gmail.com;rajesh.karthikeyan@expeedsoftware.com";//"vinoop.purakkal@expeedsoftware.com";
-    this.patientService.sendInvitation("unique", this.sessionId, email).subscribe(x => {
-      console.log(x);
-    });
-  }
+
 }

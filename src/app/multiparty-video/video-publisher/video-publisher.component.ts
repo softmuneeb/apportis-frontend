@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef,EventEmitter, Input, Output, AfterViewInit } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, EventEmitter, Input, Output, AfterViewInit } from '@angular/core';
 import { TokboxService } from 'src/app/video/tokbox/tokbox-viewer/tokbox.service';
 
 declare var jQuery: any;
@@ -21,9 +21,9 @@ export class VideoPublisherComponent implements AfterViewInit {
   isAudioOnly: boolean = false;
   constructor(private opentokService: TokboxService) {
     this.publishing = false;
-   }
+  }
 
-   ngAfterViewInit() {
+  ngAfterViewInit() {
     const OT = this.opentokService.getOT();
     this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append' });
   }
@@ -41,11 +41,16 @@ export class VideoPublisherComponent implements AfterViewInit {
     });
   }
 
-  unpublish() {
+  unpublish(usertype: string) {
     if (this.session) {
-      this.session.unpublish(this.publisher);
-      this.session.disconnect();
-      this.session = null;
+      if (usertype == "InviteUser") {
+        this.session.unpublish(this.publisher);
+      } else {
+        this.session.unpublish(this.publisher);
+        this.session.disconnect();
+        this.session = null;
+      }
+
     }
   }
 
