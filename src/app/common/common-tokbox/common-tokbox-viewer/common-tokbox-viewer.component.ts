@@ -65,7 +65,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
               //   // }
               // }
            // this.subscribers.push(this.subscriber);
-            this.publisher.moveRightCorner();
+            //this.publisher.moveRightCorner();
             this.changeDetectorRef.detectChanges();
             this.is_Patient = false;
           });

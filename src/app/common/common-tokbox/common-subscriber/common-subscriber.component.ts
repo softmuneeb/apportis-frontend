@@ -54,6 +54,14 @@ export class CommonSubscriberComponent implements OnInit {
       });
     //this.subscriber.subscribeToVideo(false);
     layout();
+    //window resize
+    var resizeTimeout;
+    window.onresize = function () {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(function () {
+        layout();
+      }, 20);
+    };
   }
 
   public closeVideo() {

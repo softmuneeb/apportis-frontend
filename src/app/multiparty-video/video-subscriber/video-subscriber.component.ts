@@ -42,8 +42,8 @@ export class VideoSubscriberComponent implements OnInit {
     //set the layout
     var layoutContainer = document.getElementById("layoutContainer");
     // Initialize the layout container and get a reference to the layout method
-    var layout = initLayoutContainer(layoutContainer,options).layout;
-    
+    var layout = initLayoutContainer(layoutContainer, options).layout;
+
     this.subscriber = this.session.subscribe(this.stream, layoutContainer, {
       insertMode: "append"
     }, (err) => {
@@ -52,7 +52,14 @@ export class VideoSubscriberComponent implements OnInit {
       }
     });
     layout();
-
+    //window resize
+    var resizeTimeout;
+    window.onresize = function () {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(function () {
+        layout();
+      }, 20);
+    };
   }
 
   public closeVideo() {

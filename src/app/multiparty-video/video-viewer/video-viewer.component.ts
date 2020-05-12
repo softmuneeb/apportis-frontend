@@ -88,7 +88,7 @@ export class VideoViewerComponent implements OnInit {
             this.session.on('streamCreated', (event) => {
               this.streams.push(event.stream);
 
-              this.publisher.moveRightCorner();
+             // this.publisher.moveRightCorner();
               this.changeDetectorRef.detectChanges();
             });
 
