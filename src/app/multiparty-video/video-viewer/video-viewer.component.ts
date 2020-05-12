@@ -134,6 +134,7 @@ export class VideoViewerComponent implements OnInit {
       var userType = "Patient";
       if (this.invitation)
         userType = "InviteUser";
+        console.log(userType);
       _this.publisher.unpublish(userType);
       _this.redirect();
     });
