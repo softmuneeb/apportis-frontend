@@ -19,6 +19,7 @@ import { Constants } from 'src/app/app.constants';
 export class AppointmentComponent implements OnInit {
 
   public patients: any[];
+  public clinician: number = 0;
   public patientId: number;
   public selectedDate = new Date();
   public schedules: any[] = [];
@@ -30,20 +31,21 @@ export class AppointmentComponent implements OnInit {
   public dateSaved: CalendarDate;
   public time: string;
   private dialogRef;
-
+  clinicianlist: any = [];
   //Variables for setting appointmentType on a clinic level
   clinicList: any[];
   clinicId: number;
   appointmentTypeList: any[];
-  role:string;
-  is_client: boolean=false;
+  role: string;
+  is_client: boolean = false;
+  appUserId: any;
   constructor(private appointmentService: AppointmentService
     , private router: Router
     , private route: ActivatedRoute
     , public dialog: MatDialog
     , private adminService: AdminService,
     private userService: UserService
-    ) { }
+  ) { }
 
   ngOnInit() {
     this.appointmentId = 0;
@@ -59,18 +61,19 @@ export class AppointmentComponent implements OnInit {
     // this.loadAppointmentTypes();
     this.getUserRole();
   }
-  getUserRole(){
+  getUserRole() {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
-          this.role = info.roles[0];
-          if (this.role ==Constants.Patient )  {
-              this.is_client=true
-          } else {
-              this.is_client=false
-            
-          }
+        this.role = info.roles[0];
+        this.appUserId = info.apportisUserId;
+        if (this.role == Constants.Patient) {
+          this.is_client = true
+        } else {
+          this.is_client = false
+
+        }
       }
-  );
+    );
   }
 
   private loadAppointment() {
@@ -109,7 +112,7 @@ export class AppointmentComponent implements OnInit {
     let _the = this;
     setTimeout(() => {
       //if (_the.typeId && this.appointmentTypes) {
-        if (_the.typeId && this.appointmentTypeList) {
+      if (_the.typeId && this.appointmentTypeList) {
         let types = this.appointmentTypeList.filter(function (item) {
           return item.typeId == _the.typeId;
         });
@@ -136,10 +139,11 @@ export class AppointmentComponent implements OnInit {
   }
 
   private loadSchedules() {
+
     let slotSize = this.getSlotSize();
     if (slotSize > 0 && this.selectedDate) {
       let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
-      this.appointmentService.getAppointmentSlots(sDate, slotSize).subscribe((info: any) => {
+      this.appointmentService.getAppointmentSlots(sDate, slotSize, this.clinician).subscribe((info: any) => {
         this.schedules = info.slots;
       })
     }
@@ -157,7 +161,12 @@ export class AppointmentComponent implements OnInit {
   }
 
   public bookNow(schedule) {
+
     let _the = this;
+
+    if (this.role == Constants.Patient) {
+      _the.patientId = this.appUserId;
+    }
     if (_the.patientId && this.selectedDate) {
       this.appointmentService.AppointmentInfo = <Appointment>{};
       let patients = this.patients.filter(function (item) {
@@ -172,6 +181,10 @@ export class AppointmentComponent implements OnInit {
       this.appointmentService.AppointmentInfo.slotSizeId = _the.slotSizeId;
       this.appointmentService.AppointmentInfo.appointmentId = this.appointmentId;
       this.appointmentService.AppointmentInfo.clinicId = this.clinicId;
+      this.appointmentService.AppointmentInfo.role = this.role;
+      if (this.role == Constants.Patient) {
+        this.appointmentService.AppointmentInfo.clinicianId = this.clinician;
+      }
       //this.router.navigate(['app/appointment/confirm']);
       this.dialogRef = this.dialog.open(AppointmentConfirmationPopupComponent, {
         height: '300px',
@@ -185,13 +198,15 @@ export class AppointmentComponent implements OnInit {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
         this.clinicList = data;
-         this.loadAppointmentTypes();
+        this.loadAppointmentTypes();
       }
     )
   }
 
   getClinicAppointmentType(event: any) {
+
     if (event.e != undefined && event.e != null) {
+      this.clinicianList(event.itemData.clinicId);
       this.appointmentService.getClinicAppointmentType(event.itemData.clinicId).subscribe(
         (data: any) => {
           this.appointmentTypeList = data;
@@ -213,6 +228,15 @@ export class AppointmentComponent implements OnInit {
         }
       )
     }
+  }
+  clinicianList(clinicId) {
+
+    this.appointmentService.getClinicianList(clinicId).subscribe((data: any) => {
+      this.clinicianlist = data;
+    });
+
+
+
   }
 
 }

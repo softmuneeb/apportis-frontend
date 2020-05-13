@@ -115,10 +115,11 @@ export class BookAppointmentComponent implements OnInit {
   }
 
   private loadSchedules() {
+    const clinicianid=0;
     let slotSize = this.getSlotSize();
     if (slotSize > 0 && this.selectedDate) {
       let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
-      this.appointmentService.getAppointmentSlots(sDate, slotSize).subscribe((info: any) => {
+      this.appointmentService.getAppointmentSlots(sDate, slotSize,clinicianid).subscribe((info: any) => {
         this.schedules = info.slots;
         this.schedules.forEach(element => {
           element.isSelect=false;

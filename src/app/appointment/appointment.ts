@@ -7,4 +7,6 @@ export interface Appointment {
     slotSizeId: number;
     appointmentId: number;
     clinicId: number;
+    clinicianId:number;
+    role?:string;
 }

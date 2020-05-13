@@ -25,10 +25,10 @@
   </div>
   <div class="col-md-3" *ngIf="is_client">
     <label>Clinician:</label>
-    <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
-      [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select clinician'"></ejs-dropdownlist>
+    <ejs-dropdownlist [dataSource]='clinicianlist' [(ngModel)]="clinician"
+      [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]="'Select clinician'"></ejs-dropdownlist>
   </div>
-
+  
   <div class="col-md-3">
     <label>Appointment type:</label>
     <ejs-dropdownlist [dataSource]='appointmentTypeList' [(ngModel)]="typeId"
@@ -36,7 +36,7 @@
     </ejs-dropdownlist>
   </div>
 
-  <div class="col-md-3">
+  <div class="col-md-3">  
     <label>Duration (min):</label>
     <ejs-dropdownlist [dataSource]='slots' [(ngModel)]="slotSizeId"
       [fields]="{ text: 'slotSize', value: 'appointmentTypeSlotId' }" [placeholder]="'Duration'"

@@ -2,6 +2,7 @@ import { Component, OnInit, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
 import { AppointmentService } from '../appointment.service';
 import { Router } from '@angular/router';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
     selector: 'app-appt-confirmation-popup',
@@ -38,14 +39,22 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         appt.endTime = this.appointmentService.AppointmentInfo.endTime;
         appt.appointmentId = this.appointmentService.AppointmentInfo.appointmentId;
         appt.clinicId = this.appointmentService.AppointmentInfo.clinicId;
+        appt.clinicianId=this.appointmentService.AppointmentInfo.clinicianId;
         let date =  this.appointmentService.AppointmentInfo.date;
         appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
  
         this.dialogRef.close();
-
+if(this.appointmentService.AppointmentInfo.role== Constants.Clinician){
+    this.appointmentService.createAppointment(appt).subscribe(() => {
+        this.router.navigate(['app/appointment/list']);
+    })  
+}
+      else if(this.appointmentService.AppointmentInfo.role== Constants.Patient){
+    
         this.appointmentService.createAppointment(appt).subscribe(() => {
-            this.router.navigate(['app/appointment/list']);
-        })
+            this.router.navigate(['app/appointment/patientlist']);
+        }) 
+    }
 
     }
 }

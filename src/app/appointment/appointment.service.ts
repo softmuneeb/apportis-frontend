@@ -20,12 +20,11 @@ export class AppointmentService {
 
   public getAppointmentTypes() {
     return this.http.get(this.baseUrl + '/appointment/types');
+  }   
+  public getAppointmentSlots(date, minutes,clinicianId) {
+ 
+    return this.http.get(this.baseUrl + '/appointment/slots?dt=' + date + '&minutes=' + minutes+'&clinicianId='+clinicianId);
   }
-
-  public getAppointmentSlots(date, minutes) {
-    return this.http.get(this.baseUrl + '/appointment/slots?dt=' + date + '&minutes=' + minutes);
-  }
-
   public getPatients() {
     return this.http.get(this.baseUrl + '/patient/list');
   }
@@ -66,5 +65,11 @@ export class AppointmentService {
       Ip:ip,
       BrowserType:browserType
     });
+  }
+
+  public getClinicianList(clinicId){
+
+    return this.http.get(this.baseUrl + '/appointment/clinician/list?clinicId=' + clinicId)
+
   }
 }
