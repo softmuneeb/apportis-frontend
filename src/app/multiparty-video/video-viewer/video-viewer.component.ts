@@ -136,8 +136,17 @@ export class VideoViewerComponent implements OnInit {
       debugger;
       if (_this.invitation) {
         userType = "InviteUser";
-        _this.tokboxService.leave(_this.localStream);
-        _this.changeDetectorRef.detectChanges();
+        _this.session.on('streamDestroyed', (event) => {
+            _this.session.off('streamDestroyed');
+            _this.session.off('streamCreated');
+            //this.publisher.unpublish();
+            const idx = this.streams.indexOf(event.stream);
+            if (idx > -1) {
+              this.streams.splice(idx, 1);
+              this.changeDetectorRef.detectChanges();
+            }
+            this.redirect();
+        });
 
       }else{
       _this.publisher.unpublish(userType);
