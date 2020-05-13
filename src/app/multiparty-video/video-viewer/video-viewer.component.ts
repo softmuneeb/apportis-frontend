@@ -136,17 +136,22 @@ export class VideoViewerComponent implements OnInit {
       debugger;
       if (_this.invitation) {
         userType = "InviteUser";
-        _this.session.on('streamDestroyed', (event) => {
-            _this.session.off('streamDestroyed');
-            _this.session.off('streamCreated');
-            //this.publisher.unpublish();
-            const idx = this.streams.indexOf(event.stream);
+        const idx = _this.streams.indexOf(_this.localStream);
             if (idx > -1) {
-              this.streams.splice(idx, 1);
-              this.changeDetectorRef.detectChanges();
+              _this.streams.splice(idx, 1);
+              _this.changeDetectorRef.detectChanges();
             }
-            this.redirect();
-        });
+        // _this.session.on('streamDestroyed', (event) => {
+        //     _this.session.off('streamDestroyed');
+        //     _this.session.off('streamCreated');
+        //     //this.publisher.unpublish();
+        //     const idx = this.streams.indexOf(event.stream);
+        //     if (idx > -1) {
+        //       this.streams.splice(idx, 1);
+        //       this.changeDetectorRef.detectChanges();
+        //     }
+        //     this.redirect();
+        // });
 
       }else{
       _this.publisher.unpublish(userType);
