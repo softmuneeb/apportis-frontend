@@ -45,10 +45,10 @@ export class TokboxService {
         if (this.session)
             this.session.disconnect();
     }
-    leave(sessionId) {
+    leave(stream) {
         if (this.session) {
             return new Promise((resolve, reject) => {
-                this.session.forceDisconnect(sessionId, (err) => {
+                this.session.forceUnpublish(stream, (err) => {
                     debugger;
                     if (err) {
                         reject(err);

@@ -25,6 +25,7 @@ export class VideoViewerComponent implements OnInit {
   isClininician: boolean = false;
   @Input("sessionId") sessionId: string;
   isParam: boolean = true;
+  localStream: OT.Stream;
   ///
 
   constructor(private changeDetectorRef: ChangeDetectorRef
@@ -87,7 +88,7 @@ export class VideoViewerComponent implements OnInit {
             // });
             this.session.on('streamCreated', (event) => {
               this.streams.push(event.stream);
-
+              this.localStream = event.stream;
               this.publisher.moveRightCorner();
               this.changeDetectorRef.detectChanges();
             });
@@ -133,11 +134,12 @@ export class VideoViewerComponent implements OnInit {
       // }
       var userType = "Patient";
       debugger;
-      if (_this.invitation){
+      if (_this.invitation) {
         userType = "InviteUser";
-        _this.tokboxService.leave(_this.sessionId);
-      }
-      else{
+        _this.tokboxService.leave(_this.localStream);
+        _this.changeDetectorRef.detectChanges();
+
+      }else{
       _this.publisher.unpublish(userType);
       }
       _this.redirect();
