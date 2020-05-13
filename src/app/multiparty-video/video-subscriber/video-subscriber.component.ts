@@ -63,6 +63,7 @@ export class VideoSubscriberComponent implements OnInit {
   }
 
   public closeVideo() {
+    debugger;
     this.videoClosed.emit();
   }
 

@@ -28,6 +28,7 @@ export class VideoPublisherComponent implements AfterViewInit {
     this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append' });
   }
   public closeVideo() {
+    debugger;
     this.videoClosed.emit();
   }
 
@@ -41,18 +42,11 @@ export class VideoPublisherComponent implements AfterViewInit {
     });
   }
 
-  unpublish(usertype: string) {
-    debugger;
+  unpublish() {
     if (this.session) {
-      console.log(usertype);
-      if (usertype == "InviteUser") {
-        this.session.unpublish(this.publisher);
-      } else {
-        this.session.unpublish(this.publisher);
-        this.session.disconnect();
-        this.session = null;
-      }
-
+      this.session.unpublish(this.publisher);
+      this.session.disconnect();
+      this.session = null;
     }
   }
 
@@ -76,8 +70,5 @@ export class VideoPublisherComponent implements AfterViewInit {
   public video() {
     this.publisher.publishVideo(true);
     this.isAudioOnly = false;
-  }
-  invite() {
-    console.log(1);
   }
 }
