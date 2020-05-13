@@ -42,6 +42,7 @@ export class VideoPublisherComponent implements AfterViewInit {
   }
 
   unpublish(usertype: string) {
+    debugger;
     if (this.session) {
       console.log(usertype);
       if (usertype == "InviteUser") {
