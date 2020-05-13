@@ -132,10 +132,14 @@ export class VideoViewerComponent implements OnInit {
       //   this.session.unsubscribe(this.subscribers[i]);
       // }
       var userType = "Patient";
-      if (this.invitation)
+      debugger;
+      if (_this.invitation){
         userType = "InviteUser";
-        console.log(userType);
+        _this.tokboxService.leave(_this.sessionId);
+      }
+      else{
       _this.publisher.unpublish(userType);
+      }
       _this.redirect();
     });
   }

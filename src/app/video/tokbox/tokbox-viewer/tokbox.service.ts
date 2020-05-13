@@ -8,7 +8,7 @@ import { environment } from 'src/environments/environment';
 export class TokboxService {
     session: OT.Session;
     token: string;
-    SESSION_ID: string ;//= '2_MX40NjI1NTE0Mn5-MTU0OTk3NjY5NTY2NX51Q3RwUUZzd3NtUmF1WnRidW5KTmpxOWR-UH4';
+    SESSION_ID: string;//= '2_MX40NjI1NTE0Mn5-MTU0OTk3NjY5NTY2NX51Q3RwUUZzd3NtUmF1WnRidW5KTmpxOWR-UH4';
     private videoApiUrl = environment.apibaseUrl + "/video/";
 
     constructor(private http: HttpClient) { }
@@ -44,5 +44,19 @@ export class TokboxService {
     disconnect() {
         if (this.session)
             this.session.disconnect();
+    }
+    leave(sessionId) {
+        if (this.session) {
+            return new Promise((resolve, reject) => {
+                this.session.forceDisconnect(sessionId, (err) => {
+                    debugger;
+                    if (err) {
+                        reject(err);
+                    } else {
+                        resolve(this.session);
+                    }
+                })
+            });
+        }
     }
 }
