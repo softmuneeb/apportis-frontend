@@ -127,8 +127,8 @@ export class VideoViewerComponent implements OnInit {
   }
   public closeVideo() {
    debugger;
-   this.publisher.unPublish();
-   this.subscriberDiv.unsubscribe()
+    this.subscriberDiv.unsubscribe();
+    this.publisher.unPublish();
   }
 
   private redirect() {
