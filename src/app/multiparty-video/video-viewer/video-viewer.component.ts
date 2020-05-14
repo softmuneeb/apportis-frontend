@@ -132,7 +132,7 @@ export class VideoViewerComponent implements OnInit {
     var _this = this;
       debugger;
       _this.subscriberDiv.unsubscribe();
-      _this.publisher.unPublish();
+      //_this.publisher.unPublish();
       _this.changeDetectorRef.detectChanges();
       _this.redirect();
   }
