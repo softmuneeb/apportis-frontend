@@ -126,28 +126,24 @@ export class VideoViewerComponent implements OnInit {
   }
   public closeVideo() {
     var _this = this;
-    this.session.off('streamDestroyed');
-    this.session.off('streamCreated');
+    _this.session.off('streamDestroyed');
+    _this.session.off('streamCreated');
     //this.ngZone.run(() => {
-      // for (let i = 0; i < this.subscribers.length; i++) {
-      //   this.session.unsubscribe(this.subscribers[i]);
-      // }
-      debugger;
-        _this.session.on('streamDestroyed', (event) => {
-            _this.session.off('streamDestroyed');
-            _this.session.off('streamCreated');
-            //this.publisher.unpublish();
-            const idx = _this.streams.indexOf(event.stream);
-            if (idx > -1) {
-              _this.streams.splice(idx, 1);
-              _this.changeDetectorRef.detectChanges();
-            }
-            this.redirect();
-        });
+    // for (let i = 0; i < this.subscribers.length; i++) {
+    //   this.session.unsubscribe(this.subscribers[i]);
+    // }
+    debugger;
+    //this.publisher.unpublish();
+    const idx = _this.streams.indexOf(_this.localStream);
+    if (idx > -1) {
+      _this.streams.splice(idx, 1);
+      _this.changeDetectorRef.detectChanges();
+    }
+    //this.redirect();
 
     //  _this.publisher.unpublish();
-      //_this.redirect();
-   // });
+    //_this.redirect();
+    // });
   }
 
   private redirect() {
