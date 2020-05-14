@@ -1,7 +1,7 @@
 <div [ngClass]="{'publishing': publishing}" class="publisher" #publisherDiv></div>
-<a id="lnkClose" class="grid-link" (click)="closeVideo()">
+<!-- <a id="lnkClose" class="grid-link" (click)="closeVideo()">
     <i class="fas fa-times video-close" aria-hidden="true"></i>
-</a>
+</a> -->
 <a *ngIf="!isAudioOnly" id="audio-common" class="grid-link" (click)="audio()">
     <img class="audio-icon" src="../../assets/headphones.png" alt="image" />
 </a>

@@ -35,6 +35,7 @@ export class VideoSubscriberComponent implements OnInit {
   @Output() videoClosed = new EventEmitter();
   @Input() session: OT.Session;
   @Input() stream: OT.Stream;
+  @Input() leavecall = new EventEmitter();
   subscriber: OT.Subscriber
   constructor() { }
 
@@ -66,5 +67,8 @@ export class VideoSubscriberComponent implements OnInit {
     debugger;
     this.videoClosed.emit();
   }
-
+  unsubscribe() {
+    debugger;
+    this.session.unsubscribe(this.subscriber);
+  }
 }

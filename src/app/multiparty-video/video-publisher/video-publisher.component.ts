@@ -42,12 +42,16 @@ export class VideoPublisherComponent implements AfterViewInit {
     });
   }
 
-  unpublish() {
+  disconnect() {
     if (this.session) {
       this.session.unpublish(this.publisher);
       this.session.disconnect();
       this.session = null;
     }
+  }
+  unPublish(){
+    debugger;
+    this.session.unpublish(this.publisher);
   }
 
   moveRightCorner() {

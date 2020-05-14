@@ -22,6 +22,7 @@ export class VideoViewerComponent implements OnInit {
   isPatient: boolean = false;
   isAnonymous: boolean = false;
   @ViewChild('publisher') publisher: VideoPublisherComponent;
+  @ViewChild('subscriberDiv') subscriberDiv;
   isClininician: boolean = false;
   @Input("sessionId") sessionId: string;
   isParam: boolean = true;
@@ -125,25 +126,9 @@ export class VideoViewerComponent implements OnInit {
     // this.session = null;
   }
   public closeVideo() {
-    var _this = this;
-    _this.session.off('streamDestroyed');
-    _this.session.off('streamCreated');
-    //this.ngZone.run(() => {
-    // for (let i = 0; i < this.subscribers.length; i++) {
-    //   this.session.unsubscribe(this.subscribers[i]);
-    // }
-    debugger;
-    //this.publisher.unpublish();
-    const idx = _this.streams.indexOf(_this.localStream);
-    if (idx > -1) {
-      _this.streams.splice(idx, 1);
-      _this.changeDetectorRef.detectChanges();
-    }
-    //this.redirect();
-
-    //  _this.publisher.unpublish();
-    //_this.redirect();
-    // });
+   debugger;
+   this.publisher.unPublish();
+   this.subscriberDiv.unsubscribe()
   }
 
   private redirect() {
