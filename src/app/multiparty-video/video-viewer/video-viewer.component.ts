@@ -107,7 +107,9 @@ export class VideoViewerComponent implements OnInit {
                   this.streams.splice(idx, 1);
                   this.changeDetectorRef.detectChanges();
                 }
-                this.redirect();
+                setTimeout(() => {
+                  this.redirect();
+                }, 2000);
               });
             });
           })
