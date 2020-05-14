@@ -96,6 +96,7 @@ export class VideoViewerComponent implements OnInit {
 
             this.session.on('streamDestroyed', (event) => {
               debugger;
+              event.preventDefault();
               this.ngZone.run(() => {
                 debugger;
                 this.session.off('streamDestroyed');
