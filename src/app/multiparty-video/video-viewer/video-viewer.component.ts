@@ -145,8 +145,8 @@ export class VideoViewerComponent implements OnInit {
             this.redirect();
         });
 
-      _this.publisher.unpublish();
-      _this.redirect();
+    //  _this.publisher.unpublish();
+      //_this.redirect();
    // });
   }
 
