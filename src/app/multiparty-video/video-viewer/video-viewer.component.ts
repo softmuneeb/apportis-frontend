@@ -136,7 +136,7 @@ export class VideoViewerComponent implements OnInit {
       debugger;
       this.session.off('streamDestroyed');
       this.session.off('streamCreated');
-     _this.subscriberDiv.unsubscribe(this.localStream);
+     _this.unsubscribe();
       _this.publisher.unPublish();
       _this.changeDetectorRef.detectChanges();
       setTimeout(() => {
@@ -144,7 +144,19 @@ export class VideoViewerComponent implements OnInit {
       }, 2000);
       
   }
-
+  unsubscribe() {
+    debugger;
+    var subscribers=[];
+    this.streams.forEach(element => {
+      var subscriber = this.session.getSubscribersForStream(element);
+      subscribers.push(subscriber);
+    });
+    for (let i = 0; i < subscribers.length; i++) {
+      if (subscribers[i] != null) {
+        this.session.unsubscribe(subscribers[i]);
+      }
+    }
+  }
   private redirect() {
     if (this.userService.CurrentUser) {
       if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
