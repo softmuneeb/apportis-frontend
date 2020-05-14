@@ -50,15 +50,14 @@ export class VideoPublisherComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     //set the layout
-    //var layoutContainer = document.getElementById("layoutContainer");
+    var layoutContainer = document.getElementById("layoutContainer");
     // Initialize the layout container and get a reference to the layout method
-    //var layout = initLayoutContainer(layoutContainer, options).layout;
-   // const OT = this.opentokService.getOT();
+   //var layout = initLayoutContainer(layoutContainer, options).layout;
+    const OT = this.opentokService.getOT();
     this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append' });
     //layout();
   }
   public closeVideo() {
-    debugger;
     this.videoClosed.emit();
   }
 // layOut(){
@@ -89,7 +88,6 @@ export class VideoPublisherComponent implements AfterViewInit {
     }
   }
   unPublish() {
-    debugger;
     if (this.publisher) {
       this.session.unpublish(this.publisher);
       this.publisher.destroy();

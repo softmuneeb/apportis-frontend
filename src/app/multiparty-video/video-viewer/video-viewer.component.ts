@@ -138,10 +138,10 @@ export class VideoViewerComponent implements OnInit {
       this.session.off('streamCreated');
      _this.unsubscribe();
       _this.publisher.unPublish();
-      _this.changeDetectorRef.detectChanges();
+     // _this.changeDetectorRef.detectChanges();
       setTimeout(() => {
         _this.redirect();
-      }, 2000);
+      }, 5000);
       
   }
   unsubscribe() {
