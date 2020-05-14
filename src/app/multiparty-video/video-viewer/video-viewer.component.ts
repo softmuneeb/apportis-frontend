@@ -95,6 +95,7 @@ export class VideoViewerComponent implements OnInit {
             });
 
             this.session.on('streamDestroyed', (event) => {
+              debugger;
               this.ngZone.run(() => {
                 this.session.off('streamDestroyed');
                 this.session.off('streamCreated');
@@ -126,9 +127,16 @@ export class VideoViewerComponent implements OnInit {
     // this.session = null;
   }
   public closeVideo() {
-   debugger;
-    this.subscriberDiv.unsubscribe();
-    this.publisher.unPublish();
+    debugger;
+    var _this = this;
+    _this.session.off('streamDestroyed');
+    _this.session.off('streamCreated');
+    _this.ngZone.run(() => {
+      debugger;
+      _this.subscriberDiv.unsubscribe();
+      _this.publisher.unPublish();
+      _this.redirect();
+    });
   }
 
   private redirect() {
