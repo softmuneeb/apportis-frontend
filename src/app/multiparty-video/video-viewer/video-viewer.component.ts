@@ -97,9 +97,10 @@ export class VideoViewerComponent implements OnInit {
             this.session.on('streamDestroyed', (event) => {
               debugger;
               this.ngZone.run(() => {
+                debugger;
                 this.session.off('streamDestroyed');
                 this.session.off('streamCreated');
-                //this.publisher.unpublish();
+                this.publisher.unPublish();
                 const idx = this.streams.indexOf(event.stream);
                 if (idx > -1) {
                   this.streams.splice(idx, 1);
@@ -135,6 +136,7 @@ export class VideoViewerComponent implements OnInit {
       debugger;
       _this.subscriberDiv.unsubscribe();
       _this.publisher.unPublish();
+      _this.changeDetectorRef.detectChanges();
       _this.redirect();
     });
   }

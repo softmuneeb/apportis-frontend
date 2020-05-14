@@ -39,6 +39,17 @@ export class VideoPublisherComponent implements AfterViewInit {
       } else {
         this.publishing = true;
       }
+    })
+    this.session.on("streamCreated", function(event) {
+      console.log("Publisher started streaming.");
+    });
+    this.session.on("streamDestroyed", function(event) {
+      event.preventDefault();
+      console.log("Publisher stopped streaming.");
+    });
+    this.session.on("streamDestroyed", function(event) {
+      event.preventDefault();
+      console.log("Publisher stopped streaming.");
     });
   }
 
