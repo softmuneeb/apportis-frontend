@@ -4,8 +4,8 @@
     <div *ngIf="session" class="video-view">
         <!-- <app-publisher (videoClosed)="closeVideo()" #publisher [session]="session"></app-publisher> -->
         <div id="layoutContainer" #subscriberDiv>
-            <div  class="publisher" id="publisherDiv"></div>
-        </div>
+            
+        </div><div  class="publisher" id="publisherDiv"></div>
         <a id="lnkClose" class="grid-link" (click)="closeVideo()">
             <i class="fas fa-times video-close" aria-hidden="true"></i>
             <i class="video-label" aria-hidden="true" *ngIf="secretCode">Please keep note of the below <br>

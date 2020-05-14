@@ -136,7 +136,7 @@ export class VideoViewerComponent implements OnInit {
       debugger;
       this.session.off('streamDestroyed');
       this.session.off('streamCreated');
-    //  _this.subscriberDiv.unsubscribe();
+     _this.subscriberDiv.unsubscribe();
       _this.publisher.unPublish();
       _this.changeDetectorRef.detectChanges();
       setTimeout(() => {

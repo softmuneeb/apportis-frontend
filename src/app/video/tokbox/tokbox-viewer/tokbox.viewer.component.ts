@@ -63,6 +63,17 @@ export class TokboxComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit() {
+
+        //set the layout
+        var layoutContainer = document.getElementById("layoutContainer");
+        // Initialize the layout container and get a reference to the layout method
+        var layout = initLayoutContainer(layoutContainer, options).layout;
+        //set the layout
+        var publishertContainer = document.getElementById("publisherDiv");
+        const OT = this.tokboxService.getOT();
+        this.publisher = OT.initPublisher(publishertContainer, { insertMode: 'append' });
+
+
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
                 ///get secretcode
@@ -78,15 +89,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         console.log(data);
                     })
                 }
-                //set the layout
-                var layoutContainer = document.getElementById("layoutContainer");
-                // Initialize the layout container and get a reference to the layout method
-                var layout = initLayoutContainer(layoutContainer, options).layout;
-                //set the layout
-                var publishertContainer = document.getElementById("publisherDiv");
-                const OT = this.tokboxService.getOT();
-                this.publisher = OT.initPublisher(publishertContainer, { insertMode: 'append' });
-                
+
+
                 this.tokboxService.getToken(params['sessionId']).subscribe((info: any) => {
                     this.tokboxService.initSession(info.token).then((session: OT.Session) => {
                         this.session = session;
@@ -128,9 +132,11 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         .then(() => this.tokboxService.connect().then(() => {
                             this.session.publish(this.publisher, (err) => {
                                 if (err) {
-                                  alert(err.message);
+                                    alert(err.message);
+                                }else{
+                                    layout();
                                 }
-                              });
+                            });
                         }))
                         .catch((err) => {
                             this.notifier.getConfig().behaviour.autoHide = false;
@@ -142,6 +148,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 this.router.navigate(['/app/dashboard']);
             }
         })
+        layout();
     }
 
     ngOnDestroy(): void {
