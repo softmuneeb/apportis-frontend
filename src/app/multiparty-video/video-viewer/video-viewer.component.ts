@@ -90,7 +90,7 @@ export class VideoViewerComponent implements OnInit {
             this.session.on('streamCreated', (event) => {
               this.streams.push(event.stream);
               this.localStream = event.stream;
-              this.publisher.moveRightCorner();
+             // this.publisher.moveRightCorner();
               this.changeDetectorRef.detectChanges();
             });
 
@@ -131,17 +131,15 @@ export class VideoViewerComponent implements OnInit {
     // this.session = null;
   }
   public closeVideo() {
-    debugger;
     var _this = this;
-      debugger;
-      this.session.off('streamDestroyed');
+        this.session.off('streamDestroyed');
       this.session.off('streamCreated');
      _this.unsubscribe();
       _this.publisher.unPublish();
      // _this.changeDetectorRef.detectChanges();
       setTimeout(() => {
         _this.redirect();
-      }, 5000);
+      }, 2000);
       
   }
   unsubscribe() {
