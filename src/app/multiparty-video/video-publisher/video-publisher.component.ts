@@ -59,6 +59,7 @@ export class VideoPublisherComponent implements AfterViewInit {
   unPublish(){
     debugger;
     this.session.unpublish(this.publisher);
+    //this.publisher.destroy();
   }
 
   moveRightCorner() {
