@@ -1,6 +1,6 @@
 <div>
   <div *ngIf="session"  [ngClass]="{'video-view': isParam==true,'video-view-cs':isParam==false}">
-    <app-video-subscriber #subscriberDiv *ngFor="let stream of streams" [stream]="stream" [session]="session"></app-video-subscriber>
+    <app-video-subscriber #subscriberDiv  [stream]="stream" [session]="session"></app-video-subscriber>
     <app-video-publisher (videoClosed)="closeVideo()" #publisher [session]="session"></app-video-publisher>
    <a id="lnkClose" *ngIf="invitation || isPatient || isAnonymous" class="grid-link" (click)="closeVideo()">
       <i class="fas fa-times video-close" aria-hidden="true"></i>
