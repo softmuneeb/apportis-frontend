@@ -37,6 +37,7 @@ export class VideoSubscriberComponent implements OnInit {
   @Input() stream: OT.Stream;
   @Input() leavecall = new EventEmitter();
   subscriber: OT.Subscriber
+  public subscribers:Array<any> = [];
   constructor() { }
 
   ngOnInit() {
@@ -50,6 +51,9 @@ export class VideoSubscriberComponent implements OnInit {
     }, (err) => {
       if (err) {
         alert(err.message);
+      }else{
+        debugger;
+        this.subscribers.push(this.subscriber);
       }
     });
     layout();

@@ -130,15 +130,11 @@ export class VideoViewerComponent implements OnInit {
   public closeVideo() {
     debugger;
     var _this = this;
-    _this.session.off('streamDestroyed');
-    _this.session.off('streamCreated');
-    _this.ngZone.run(() => {
       debugger;
       _this.subscriberDiv.unsubscribe();
       _this.publisher.unPublish();
       _this.changeDetectorRef.detectChanges();
       _this.redirect();
-    });
   }
 
   private redirect() {
