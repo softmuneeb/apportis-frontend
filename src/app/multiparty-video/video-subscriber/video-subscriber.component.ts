@@ -75,4 +75,7 @@ export class VideoSubscriberComponent implements OnInit {
     debugger;
     this.session.unsubscribe(this.subscriber);
   }
+  invit(){
+    debugger;
+  }
 }
