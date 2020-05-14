@@ -42,6 +42,8 @@ export class TopMenuComponent implements OnInit {
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
+  userOrganizationType: number;
+  is_hospital_organisation: boolean=false;
 
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
@@ -274,6 +276,10 @@ export class TopMenuComponent implements OnInit {
   getOrganizationLogo() {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
+        this.userOrganizationType= data.organizationTypeId;
+        if(this.userOrganizationType==7){  //organisation type (7==hospital)//
+this.is_hospital_organisation=true;
+        }
         if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
           this.themeService.orgLogoImageUrl.next(data.orgLogoUrl);
           this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;

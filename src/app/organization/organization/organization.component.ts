@@ -25,6 +25,8 @@ export class OrganizationComponent implements OnInit {
     clinicOrgName: string;
     isPageLoad: boolean = true;
     orgId: number;
+    organizationTypeId:number;
+    waitingRoomlevelId:number;
     orgAppointmentList: any[] = [];
     showAppointmentTypes: boolean = false;
     showDetails: boolean = false;
@@ -36,6 +38,8 @@ export class OrganizationComponent implements OnInit {
     imageUrl: string = "assets/logo.png";
     isImageSet: boolean = false;
     public _profileImageUrl: string;
+    organisationTypeList: any=[];
+    waitingRoomleveltype: any=[];
 
     get profileImageUrl(): any {
         return this._profileImageUrl;
@@ -129,14 +133,20 @@ export class OrganizationComponent implements OnInit {
                 this.getDetails();
             }
         )
+        this.getOrganizationType();
+        this.getWaitingRoomLevelType();
+
     }
     getDetails() {
         if (this.route.snapshot.queryParams[""] != null || this.role == "Organization Admin") {
             this.orgService.getOrganizationDetails(this.route.snapshot.queryParams[""]).subscribe(
                 (data: any) => {
+                    console.log("datass",data);
                     this.orgId = data.clinicalOrgId;
                     this.showAppointmentTypes = false;
                     this.clinicOrgName = data.clinicalOrgName;
+                    this.waitingRoomlevelId=data.waitingRoomlevelId;
+                    this.organizationTypeId=data.organizationTypeId;
                     this.showDetails = true;
                     if (data.themeId == null) {
                         if (this.themeList.length > 0) {
@@ -181,7 +191,7 @@ export class OrganizationComponent implements OnInit {
     onOrgSave() {
         this.isPageLoad = false;
         if (this.clinicOrgName) {
-            this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList, this.themId.toString()).subscribe((data: HttpResponse<any>) => {
+            this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList, this.themId.toString(),this.organizationTypeId,this.waitingRoomlevelId).subscribe((data: HttpResponse<any>) => {
                 this.orgService.orgListLoad = true;
                 //only navigate to organization list if user role is System admin.
                 //Otherwise, stay in the current routes
@@ -223,4 +233,16 @@ export class OrganizationComponent implements OnInit {
     showRoleSelect() {
 
     }
+
+    getOrganizationType(){
+        this.orgService.getOrganizationType().subscribe((list: any) => {
+            this.organisationTypeList = list;
+          });
+    }
+    getWaitingRoomLevelType(){
+        this.orgService.getWaitingRoomLevelType().subscribe((list: any) => {
+            this.waitingRoomleveltype = list;
+          });
+    }
+   
 }

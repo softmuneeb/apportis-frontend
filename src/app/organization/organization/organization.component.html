@@ -39,6 +39,28 @@
         </div>
     </div>
     <div class="row">
+        <div class="col-md-3 form-group required " *ngIf="showDetails">
+            <label class="control-label label-page" for="organizationType">Organization Type</label>
+        </div>
+        <div class="col-md-6 form-group" *ngIf="showDetails">
+            <ejs-dropdownlist required #organizationType="ngModel" name="organizationType" [dataSource]='organisationTypeList'
+                [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="organizationTypeId"  placeholder="Select" >
+            </ejs-dropdownlist>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-3 form-group required " *ngIf="showDetails">
+            <label class="control-label label-page" for="waitingRoomlevel">Waiting Room Level</label>
+        </div>
+        <div class="col-md-6 form-group" *ngIf="showDetails">
+
+        <ejs-dropdownlist required name="waitingRoomlevel" [dataSource]='waitingRoomleveltype'
+        [fields]="{text: 'value', value: 'codeId'}" placeholder="Select" #waitingRoomlevel="ngModel"  
+        [(ngModel)]="waitingRoomlevelId">
+      </ejs-dropdownlist>
+        </div>
+    </div>
+    <div class="row">
         <div class="col-md-3" *ngIf="showDetails">
             <label class="control-label label-page" for="ClinicOrgImage">Organization Logo Image</label>
         </div>

@@ -15,7 +15,7 @@
 
   <div id="topMenuContent" class="navbar-collapse collapse">
     <div class="ml-auto">
-      <button [disabled]="isHelpNowRequested" *ngIf="role == 'Patient'" class="btn btn-apportis-primary-theme btn-block help-now-btn" 
+      <button [disabled]="isHelpNowRequested" *ngIf="role == 'Patient' && !is_hospital_organisation" class="btn btn-apportis-primary-theme btn-block help-now-btn" 
         (click)="helpNow()">
         <span>Help Now</span>
         <span *ngIf="isHelpNowRequested" style="padding-left:2px;">
@@ -27,6 +27,8 @@
         <span *ngIf="!isReadyForEmergency" style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Not Available</span>
         <span *ngIf="isReadyForEmergency" style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Available</span>
       </mat-slide-toggle>
+
+ 
 
       <ul class="navbar-nav ml-auto"  style="display: inline-block;">
         <li class="nav-item dropdown ml-auto">
