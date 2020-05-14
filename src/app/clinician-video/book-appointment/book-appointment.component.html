@@ -10,7 +10,7 @@
   </div>
   
   <div class="row">
-    <div class="col-md-5">
+    <div class="col-md-6" style="padding-left:8px;">
       <div *ngIf="patientDetails">
         <label for="name"><b>{{patientDetails.displayName}}</b></label><br />
         <label for="address">{{patientDetails.address1}},</label><br />
@@ -19,39 +19,39 @@
         <label for="phone">{{patientDetails.phone}}</label>
       </div>
     </div>
-    <div class="col-md-7">
-      <div style="text-align: right!important;">
+    <div class="col-md-6">
+      <div >
         <div class="row">
-          <div class="col-md-5" style="text-align: right!important;">
-            <label for="clinic">Clinic</label>
+          <div class="col-md-12" style="text-align: left;">
+            <label for="clinic">Clinic :</label>
           </div>
-          <div>
+          <div class="col-md-12">
             <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
               [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select clinic'"
               (select)="getClinicAppointmentType($event)"></ejs-dropdownlist>
           </div>
         </div>
   
-        <br>
   
         <div class="row">
-          <div class="col-md-5" style="text-align: right!important;">
-            <label for="type">Type</label>
+          <div class="col-md-12" style="text-align: left;">
+            <label for="type">Type :</label>
           </div>
-          <div>
+          <div class="col-md-12">
+
             <ejs-dropdownlist [dataSource]='appointmentTypeList' [(ngModel)]="typeId"
               [fields]="{ text: 'typeName', value: 'typeId' }" [placeholder]="'Select type'" (change)="typeChanged()">
             </ejs-dropdownlist>
           </div>
         </div>
   
-        <br>
   
         <div class="row">
-          <div class="col-md-5" style="text-align: right!important;">
-            <label for="duration">Duration(min)</label>
+          <div class="col-md-12" style="text-align: left;">
+            <label for="duration">Duration (minutes) :</label>
           </div>
-          <div>
+          <div class="col-md-12">
+
             <ejs-dropdownlist [dataSource]='slots' [(ngModel)]="slotSizeId"
               [fields]="{ text: 'slotSize', value: 'appointmentTypeSlotId' }" [placeholder]="'Duration'"
               (change)="slotChanged()"></ejs-dropdownlist>

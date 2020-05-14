@@ -61,7 +61,7 @@
         </span>
 
         <span class="nextlbl" *ngIf="appointmentDt">Next Appointment
-          {{patientdetails.appointmentDt | date:'d MMM yyyy'}} {{patientdetails.startTime}} to
+          {{patientdetails.appointmentDt | date:'d MMM yyyy'}} {{patientdetails.startTime}} to  
           {{patientdetails.endTime}}</span>&nbsp;
         <a class="grid-link mr-2" *ngIf="appointmentDt">
           <span class="grid-icon"><i class="fas fa-edit" aria-hidden="true" (click)="onBookAppointment()"></i></span>

@@ -292,7 +292,7 @@ export class ClinicianComponent implements OnInit {
   }
 
   onBookAppointment() {
-
+debugger;
     const dialogRef = this.modalService.open(BookAppointmentComponent, { size: 'lg', windowClass: 'modalstyle' });
     dialogRef.componentInstance.data = { patient_id: this.patientId, appointment_id: this.patientdetails.appointmentId };
     dialogRef.result.then((result) => {

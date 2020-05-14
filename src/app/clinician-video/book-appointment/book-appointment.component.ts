@@ -188,6 +188,7 @@ export class BookAppointmentComponent implements OnInit {
   }
 
   onConfirm() {
+    debugger;
     let _the = this;
     let appt: any = {};
 
@@ -197,6 +198,7 @@ export class BookAppointmentComponent implements OnInit {
     appt.startTime = this.savedata.startTime;
     appt.endTime = this.savedata.endTime;
     appt.appointmentId = this.appointmentId;
+    appt.clinicId=this.clinicId;
     let date = this.selectedDate;
     appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
 
