@@ -34,7 +34,7 @@
                     <th scope="col">Billing Code</th>
                     <th scope="col" *ngIf="is_clinic_admin">Fee</th>
                     <th scope="col">
-                        <span style="padding-right:2rem;" (click)="open(add)"><i class="fa fa-plus"
+                        <span style="padding-right:2rem;" (click)="open(add)"><i class="fa fa-plus cursor"
                                 aria-hidden="true"></i>
                         </span>
                     </th>
@@ -60,12 +60,12 @@
 
                     <td style="margin-right:2rem;">
                         <span style="padding-right:1rem;" (click)="onEdit(edit,slot,i)">
-                            <i class="fas fa-edit topalign" aria-hidden="true"></i>
+                            <i class="fas fa-edit topalign cursor" aria-hidden="true"></i>
                         </span>
                         <span (click)="onDelete(i)">
-                            <i class="fas fa-times topalign" aria-hidden="true"></i>
+                            <i class="fas fa-times topalign cursor" aria-hidden="true"></i>
                         </span>
-                    </td>
+                   </td>
 
                 </tr>
             </tbody>

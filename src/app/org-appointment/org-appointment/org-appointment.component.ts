@@ -37,6 +37,7 @@ export class OrgAppointmentComponent implements OnInit {
     dataSource: TableDataSource<any>;
     appSlotSizes: AppointmentSlot[] = [];
     fee:number;
+    isEdit:boolean=false;
     isSelected:boolean=true;
     isCharged:boolean=false;
     is_clinic_admin:boolean=true; //  for view permision of fee row
@@ -78,14 +79,18 @@ export class OrgAppointmentComponent implements OnInit {
         this.apptId = 0;
         this.route.params.subscribe(params => {
             if (params['apptId']) {
+                this.isEdit=true;
                 this.apptId = params['apptId'];
-                if (this.role == "Clinic Admin") {
-                    //is check appointmentTypeId is associate with appointment.
-                    this.checkTypeAssociateWithAppointment(this.apptId);
-                }
-                else if (this.role == "System Admin" || this.role == "Organization Admin") {
-                    this.checkTypeAssociateWithOrganizationClinic(this.apptId);
-                }
+
+                //commented to disable the validation checking at edit.
+                // if (this.role == "Clinic Admin") {
+                //     //is check appointmentTypeId is associate with appointment.
+                //     this.checkTypeAssociateWithAppointment(this.apptId);
+                // }
+                // else if (this.role == "System Admin" || this.role == "Organization Admin") {
+                //     this.checkTypeAssociateWithOrganizationClinic(this.apptId);
+                // }
+
                 this.apptService.getOrgAppointmentDetails(this.apptId).subscribe(
                     (data: any) => {
                         this.apptTypeName = data.appointmentTypeName;
@@ -100,6 +105,7 @@ export class OrgAppointmentComponent implements OnInit {
                 );
             }
             else {
+                this.isEdit=false;
                 this.dataSource = new TableDataSource<any>(this.appSlotSizes, AppointmentSlot, this.apptValidator);
                 this.dataSource.datasourceSubject.subscribe(appSlotSize => {
                     this.appSlotSizes = appSlotSize;
@@ -159,8 +165,29 @@ export class OrgAppointmentComponent implements OnInit {
 
     // This method associate to Delete Button.
     onDelete(index: number) {
-        // Delete the corresponding registration entry from the list.
-        this.slotDetails.splice(index, 1);
+        // Delete the corresponding entry from the list.
+        if(this.isEdit)
+        {
+            if (this.role == "Clinic Admin") {
+                //is check appointmentTypeId is associate with appointment.
+                this.checkTypeAssociateWithAppointment(this.apptId);
+                if(this.is_map_with_Appointment==false){
+                    this.slotDetails.splice(index, 1);
+                }
+            }
+            else if (this.role == "System Admin" || this.role == "Organization Admin") {
+                this.checkTypeAssociateWithOrganizationClinic(this.apptId);
+                if(this.is_map_with_Appointment==false){
+                    this.slotDetails.splice(index, 1);
+                }
+            }
+        }
+        else
+        {
+            this.slotDetails.splice(index, 1);
+        }
+
+        
     }
     onEdit(content, slot: any, index: number) {
         this.modelSlotsize = slot.slotSize;
