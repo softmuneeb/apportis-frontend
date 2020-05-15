@@ -71,7 +71,7 @@ layOut(){
         this.publishing = true;
       }
     })
-    this.layout();
+   // this.layout();
     this.publisher.on("streamCreated", function (event) {
       console.log("Publisher started streaming.");
     });
