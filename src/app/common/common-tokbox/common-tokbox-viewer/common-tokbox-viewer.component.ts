@@ -114,7 +114,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       window.onresize = function () {
         clearTimeout(resizeTimeout);
         resizeTimeout = setTimeout(function () {
-          if (_this.layout() != undefined)
+          if (_this.layout != undefined)
             _this.layout();
         }, 20);
       };
@@ -126,6 +126,14 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.session = null;
+  }
+  flexlayout(){
+    debugger;
+    var _this=this;
+    setTimeout(function () {
+      if (_this.layout != undefined)
+        _this.layout();
+    }, 20);
   }
   public closeVideo() {
     this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {

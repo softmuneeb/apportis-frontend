@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation, ViewChild } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { UserService } from 'src/app/user/user.service';
@@ -14,6 +14,7 @@ import { ClinicianPopupComponent } from '../clinician-popup/clinician-popup.comp
 import { PatientRegistrationComponent } from '../patient-registration/patient-registration.component';
 import { BookAppointmentComponent } from '../book-appointment/book-appointment.component';
 import { NotifierService } from 'angular-notifier';
+import { CommonTokboxViewerComponent } from 'src/app/common/common-tokbox/common-tokbox-viewer/common-tokbox-viewer.component';
 
 declare var $: any;
 
@@ -55,7 +56,7 @@ export class ClinicianComponent implements OnInit {
   enableEdit: boolean = false;
   isReadonly: boolean = false;
   invitation: string;
-
+  @ViewChild('videocall') videocall:CommonTokboxViewerComponent;
   constructor(private userService: UserService,
     private modalService: NgbModal,
     private orgService: OrgService,
@@ -292,7 +293,6 @@ export class ClinicianComponent implements OnInit {
   }
 
   onBookAppointment() {
-debugger;
     const dialogRef = this.modalService.open(BookAppointmentComponent, { size: 'lg', windowClass: 'modalstyle' });
     dialogRef.componentInstance.data = { patient_id: this.patientId, appointment_id: this.patientdetails.appointmentId };
     dialogRef.result.then((result) => {
@@ -317,5 +317,9 @@ debugger;
     }
   }
 
+  infoclick(){
+    debugger;
+   this.videocall.flexlayout();
+  }
 
 }

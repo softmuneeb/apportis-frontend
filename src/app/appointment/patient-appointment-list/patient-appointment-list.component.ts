@@ -73,7 +73,7 @@ export class PatientAppointmentListComponent implements OnInit {
     }
     this.appointmentService.checkIn(this.userService.appointmentId, latitude, longitude, this.ipAddress, this.browserType).subscribe((info: any) => {
       if (info) {
-        this.router.navigate(['/app/video/show', info.sessionId]);
+        this.router.navigate(['/app/clientvideo/show', info.sessionId]);
       }
       else {
         this.notifier.getConfig().behaviour.autoHide = false;
