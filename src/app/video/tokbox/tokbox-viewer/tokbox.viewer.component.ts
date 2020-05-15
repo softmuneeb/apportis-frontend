@@ -50,7 +50,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     //publisher: OT.Publisher;
     @ViewChild('publisher') publisher: PublisherComponent;
     // @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
-
+    layout;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -93,14 +93,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                              //set the layout
                              var layoutContainer = document.getElementById("layoutContainer");
                              // Initialize the layout container and get a reference to the layout method
-                             var layout = initLayoutContainer(layoutContainer, options).layout;
+                             this.layout = initLayoutContainer(layoutContainer, options).layout;
                              //////
                              this.subscriber = this.session.subscribe(event.stream, layoutContainer, { insertMode: "append" }, (err) => {
                                  if (err) {
                                      alert(err.message);
                                  }
                              });
-                             layout();
+                             this.layout();
                             //this.publisher.moveRightCorner();
                             this.changeDetectorRef.detectChanges();
                         });

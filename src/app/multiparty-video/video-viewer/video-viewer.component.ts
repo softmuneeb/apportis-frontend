@@ -132,7 +132,7 @@ export class VideoViewerComponent implements OnInit {
                   layout();
                 }, 20);
               };
-              this.publisher.moveRightCorner();
+              ///this.publisher.moveRightCorner();
               this.changeDetectorRef.detectChanges();
             });
 
