@@ -51,6 +51,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     @ViewChild('publisher') publisher: PublisherComponent;
     // @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
     layout;
+    localStream: OT.Stream;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -64,7 +65,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
     ngOnInit() {
 
-
+        var _this = this;
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
                 ///get secretcode
@@ -87,21 +88,16 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         this.session = session;
                         this.session.on('streamCreated', (event) => {
                             this.streams.push(event.stream);
-                            //this.subscribers.push(this.subscriber);
-                            ////////
-                            debugger;
                             //set the layout
                             var layoutContainer = document.getElementById("layoutContainer");
                             // Initialize the layout container and get a reference to the layout method
                             this.layout = initLayoutContainer(layoutContainer, options).layout;
-                            //////
                             this.subscriber = this.session.subscribe(event.stream, layoutContainer, { insertMode: "append" }, (err) => {
                                 if (err) {
                                     alert(err.message);
                                 }
                             });
                             this.layout();
-                            //this.publisher.moveRightCorner();
                             this.changeDetectorRef.detectChanges();
                         });
 
@@ -132,8 +128,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
         window.onresize = function () {
             clearTimeout(resizeTimeout);
             resizeTimeout = setTimeout(function () {
-                if (this.layout() != undefined)
-                    this.layout();
+                if (_this.layout() != undefined)
+                    _this.layout();
             }, 20);
         };
     }
