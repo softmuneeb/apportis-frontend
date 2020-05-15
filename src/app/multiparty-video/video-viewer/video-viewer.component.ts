@@ -8,6 +8,31 @@ import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { Role } from 'src/app/common';
 import { TokboxService } from 'src/app/video/tokbox/tokbox-viewer/tokbox.service';
 
+const initLayoutContainer = require('opentok-layout-js');
+const options = {
+  maxRatio: 3 / 2,             // The narrowest ratio that will be used (default 2x3)
+  minRatio: 9 / 16,            // The widest ratio that will be used (default 16x9)
+  fixedRatio: false,         // If this is true then the aspect ratio of the video is maintained and minRatio and maxRatio are ignored (default false)
+  alignItems: 'center',      // Can be 'start', 'center' or 'end'. Determines where to place items when on a row or column that is not full
+  bigClass: "OT_big",        // The class to add to elements that should be sized bigger
+  bigPercentage: 0.8,       // The maximum percentage of space the big ones should take up
+  bigFixedRatio: false,      // fixedRatio for the big ones
+  bigAlignItems: 'center',   // How to align the big items
+  smallAlignItems: 'center', // How to align the small row or column of items if there is a big one
+  maxWidth: Infinity,        // The maximum width of the elements 
+  maxHeight: Infinity,       // The maximum height of the elements
+  smallMaxWidth: Infinity,   // The maximum width of the small elements 
+  smallMaxHeight: Infinity,  // The maximum height of the small elements
+  bigMaxWidth: Infinity,     // The maximum width of the big elements
+  bigMaxHeight: Infinity,    // The maximum height of the big elements
+  bigMaxRatio: 3 / 2,          // The narrowest ratio to use for the big elements (default 2x3)
+  bigMinRatio: 9 / 16,         // The widest ratio to use for the big elements (default 16x9)
+  bigFirst: true,            // Whether to place the big one in the top left (true) or bottom right (false). 
+  // You can also pass 'column' or 'row' to change whether big is first when you are in a row (bottom) or a column (right) layout
+  animate: true,              // Whether you want to animate the transitions
+  window: window,            // Lets you pass in your own window object which should be the same window that the element is in
+  ignoreClass: 'OT_ignore',  // Elements with this class will be ignored and not positioned. This lets you do things like picture-in-picture
+};
 @Component({
   selector: 'app-video-viewer',
   templateUrl: './video-viewer.component.html',
@@ -27,6 +52,7 @@ export class VideoViewerComponent implements OnInit {
   @Input("sessionId") sessionId: string;
   isParam: boolean = true;
   localStream: OT.Stream;
+  public subscriber: OT.Subscriber;
   ///
 
   constructor(private changeDetectorRef: ChangeDetectorRef
@@ -84,21 +110,35 @@ export class VideoViewerComponent implements OnInit {
           console.log("token" + info.token);
           this.tokboxService.initSession(info.token).then((session: OT.Session) => {
             this.session = session;
-            //   session.on("sessionDisconnected", function(event) {
-            //     alert("The session disconnected. " + event.reason);
-            // });
             this.session.on('streamCreated', (event) => {
               this.streams.push(event.stream);
               this.localStream = event.stream;
-             // this.publisher.moveRightCorner();
+              //set the layout
+              var layoutContainer = document.getElementById("layoutContainer");
+              // Initialize the layout container and get a reference to the layout method
+              var layout = initLayoutContainer(layoutContainer, options).layout;
+              //////
+              this.subscriber = this.session.subscribe(event.stream, layoutContainer, { insertMode: "append" }, (err) => {
+                if (err) {
+                  alert(err.message);
+                }
+              });
+              layout();
+              //window resize
+              var resizeTimeout;
+              window.onresize = function () {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(function () {
+                  layout();
+                }, 20);
+              };
+              this.publisher.moveRightCorner();
               this.changeDetectorRef.detectChanges();
             });
 
             this.session.on('streamDestroyed', (event) => {
-              debugger;
               event.preventDefault();
               this.ngZone.run(() => {
-                debugger;
                 this.session.off('streamDestroyed');
                 this.session.off('streamCreated');
                 this.publisher.unPublish();
@@ -132,19 +172,19 @@ export class VideoViewerComponent implements OnInit {
   }
   public closeVideo() {
     var _this = this;
-        this.session.off('streamDestroyed');
-      this.session.off('streamCreated');
-     _this.unsubscribe();
-      _this.publisher.unPublish();
-     // _this.changeDetectorRef.detectChanges();
-      setTimeout(() => {
-        _this.redirect();
-      }, 2000);
-      
+    this.session.off('streamDestroyed');
+    this.session.off('streamCreated');
+    _this.unsubscribe();
+    _this.publisher.unPublish();
+    // _this.changeDetectorRef.detectChanges();
+    setTimeout(() => {
+      _this.redirect();
+    }, 2000);
+
   }
   unsubscribe() {
     debugger;
-    var subscribers=[];
+    var subscribers = [];
     this.streams.forEach(element => {
       var subscriber = this.session.getSubscribersForStream(element);
       subscribers.push(subscriber);

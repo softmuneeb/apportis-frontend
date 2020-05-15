@@ -65,11 +65,9 @@ export class VideoSubscriberComponent implements OnInit {
   }
 
   public closeVideo() {
-    debugger;
     this.videoClosed.emit();
   }
   unsubscribe(localstream) {
-    debugger;
     var subscribers = this.session.getSubscribersForStream(localstream);
     for (let i = 0; i < subscribers.length; i++) {
       if (subscribers[i] != null) {

@@ -117,8 +117,8 @@ export class TopMenuComponent implements OnInit {
             //call the method for insert session
             _this.patientService.insertSession(session).subscribe((res: any) => {
 
-              //_this.router.navigate(['/clinicianvideo/show', info.sessionId,_this.uniqueId,res.sessionId,res.secretCode,_this.patientId, zipcode,county]);
-               _this.router.navigate(['/app/clientvideo/show', info.sessionId]);
+              _this.router.navigate(['/clinicianvideo/show', info.sessionId,_this.uniqueId,res.sessionId,res.secretCode,_this.patientId, zipcode,county]);
+              // _this.router.navigate(['/app/clientvideo/show', info.sessionId]);
             })
 
                       }
@@ -146,8 +146,8 @@ export class TopMenuComponent implements OnInit {
             //call the method for insert session
             _this.patientService.insertSession(session).subscribe((res: any) => {
 
-            // _this.router.navigate(['/clinicianvideo/show', info.sessionId,_this.uniqueId,res.sessionId,res.secretCode,_this.patientId, zipcode,county]);
-              _this.router.navigate(['/app/clientvideo/show', info.sessionId]);
+             _this.router.navigate(['/clinicianvideo/show', info.sessionId,_this.uniqueId,res.sessionId,res.secretCode,_this.patientId, zipcode,county]);
+            //  _this.router.navigate(['/app/clientvideo/show', info.sessionId]);
             })
 
                       }
