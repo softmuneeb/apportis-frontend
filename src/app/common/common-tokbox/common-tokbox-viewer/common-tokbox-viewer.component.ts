@@ -51,6 +51,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   @Input("s_id") s_id: number;
   public height = 100;
   subscriber: OT.Subscriber;
+  layout;
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: CommonTokboxService
     , private userService: UserService
@@ -74,7 +75,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             //set the layout
             var layoutContainer = document.getElementById("layoutContainer");
             // Initialize the layout container and get a reference to the layout method
-            var layout = initLayoutContainer(layoutContainer, options).layout;
+            this.layout = initLayoutContainer(layoutContainer, options).layout;
             this.subscriber = this.session.subscribe(event.stream, layoutContainer,
               {
                 insertMode: "append"
@@ -84,15 +85,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                 }
               });
             //this.subscriber.subscribeToVideo(false);
-            layout();
-            //window resize
-            // var resizeTimeout;
-            // window.onresize = function () {
-            //   clearTimeout(resizeTimeout);
-            //   resizeTimeout = setTimeout(function () {
-            //     layout();
-            //   }, 20);
-            // };
+            this.layout();
             //this.publisher.moveRightCorner();
             this.changeDetectorRef.detectChanges();
             this.is_Patient = false;
@@ -115,6 +108,16 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
           });
       })
+      ///////
+      //window resize
+      var resizeTimeout;
+      window.onresize = function () {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(function () {
+          if (this.layout() != undefined)
+            this.layout();
+        }, 20);
+      };
     }
     else {
       this.router.navigate(['/app/dashboard']);

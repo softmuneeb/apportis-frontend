@@ -86,21 +86,21 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.tokboxService.initSession(info.token).then((session: OT.Session) => {
                         this.session = session;
                         this.session.on('streamCreated', (event) => {
-                           this.streams.push(event.stream);
+                            this.streams.push(event.stream);
                             //this.subscribers.push(this.subscriber);
-                             ////////
-                             debugger;
-                             //set the layout
-                             var layoutContainer = document.getElementById("layoutContainer");
-                             // Initialize the layout container and get a reference to the layout method
-                             this.layout = initLayoutContainer(layoutContainer, options).layout;
-                             //////
-                             this.subscriber = this.session.subscribe(event.stream, layoutContainer, { insertMode: "append" }, (err) => {
-                                 if (err) {
-                                     alert(err.message);
-                                 }
-                             });
-                             this.layout();
+                            ////////
+                            debugger;
+                            //set the layout
+                            var layoutContainer = document.getElementById("layoutContainer");
+                            // Initialize the layout container and get a reference to the layout method
+                            this.layout = initLayoutContainer(layoutContainer, options).layout;
+                            //////
+                            this.subscriber = this.session.subscribe(event.stream, layoutContainer, { insertMode: "append" }, (err) => {
+                                if (err) {
+                                    alert(err.message);
+                                }
+                            });
+                            this.layout();
                             //this.publisher.moveRightCorner();
                             this.changeDetectorRef.detectChanges();
                         });
@@ -109,7 +109,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.ngZone.run(() => {
                                 this.session.off('streamDestroyed');
                                 this.session.off('streamCreated');
-                                 this.publisher.unPublish();
+                                this.publisher.unPublish();
                                 this.redirect();
                             });
                         });
@@ -127,14 +127,15 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 this.router.navigate(['/app/dashboard']);
             }
         })
-       //window resize
-       var resizeTimeout;
-       window.onresize = function () {
-         clearTimeout(resizeTimeout);
-         resizeTimeout = setTimeout(function () {
-           this.layout();
-         }, 20);
-       };
+        //window resize
+        var resizeTimeout;
+        window.onresize = function () {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(function () {
+                if (this.layout() != undefined)
+                    this.layout();
+            }, 20);
+        };
     }
 
     ngOnDestroy(): void {
