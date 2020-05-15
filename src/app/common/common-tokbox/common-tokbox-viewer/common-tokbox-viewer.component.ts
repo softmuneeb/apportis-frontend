@@ -118,9 +118,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
         resizeTimeout = setTimeout(function () {
           if (_this.layout != undefined){
             _this.layout();
-            this.changeDetectorRef.detectChanges();
+            _this.changeDetectorRef.detectChanges();
           }
-        }, 20);
+        }, 100);
       };
     }
     else {
