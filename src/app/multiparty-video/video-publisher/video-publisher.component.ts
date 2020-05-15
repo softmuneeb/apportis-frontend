@@ -50,12 +50,12 @@ export class VideoPublisherComponent implements AfterViewInit {
 
   ngAfterViewInit() {
     //set the layout
-    var layoutContainer = document.getElementById("layoutContainer");
-    // Initialize the layout container and get a reference to the layout method
-    this.layout = initLayoutContainer(layoutContainer, options).layout;
+    // var layoutContainer = document.getElementById("layoutContainer");
+    // // Initialize the layout container and get a reference to the layout method
+    // this.layout = initLayoutContainer(layoutContainer, options).layout;
     const OT = this.opentokService.getOT();
-    this.publisher = OT.initPublisher(layoutContainer, { insertMode: 'append' });
-    this.layout();
+    this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append' });
+   // this.layout();
   }
   public closeVideo() {
     this.videoClosed.emit();
