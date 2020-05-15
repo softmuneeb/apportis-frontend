@@ -1,5 +1,5 @@
 <div>
-  <div *ngIf="session"  [ngClass]="{'video-view': isParam==true,'video-view-cs':isParam==false}">
+  <div *ngIf="session" class="video-view">
     <!-- <app-video-subscriber #subscriberDiv *ngFor="let stream of streams" [stream]="stream" [session]="session"></app-video-subscriber> -->
     <div id="layoutContainer" #subscriberDiv>
       <app-video-publisher (videoClosed)="closeVideo()" #publisher [session]="session"></app-video-publisher>

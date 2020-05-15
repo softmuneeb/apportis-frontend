@@ -154,15 +154,15 @@ export class VideoViewerComponent implements OnInit {
             });
         })
 
-        //window resize
-        var resizeTimeout;
-        window.onresize = function () {
-          clearTimeout(resizeTimeout);
-          resizeTimeout = setTimeout(function () {
-            if (_this.layout() != undefined)
-              _this.layout();
-          }, 20);
-        };
+        // //window resize
+        // var resizeTimeout;
+        // window.onresize = function () {
+        //   clearTimeout(resizeTimeout);
+        //   resizeTimeout = setTimeout(function () {
+        //     if (_this.layout() != undefined)
+        //       _this.layout();
+        //   }, 20);
+        // };
 
       }
       else {
