@@ -175,8 +175,8 @@ export class VideoViewerComponent implements OnInit {
   }
   public closeVideo() {
     var _this = this;
-    this.session.off('streamDestroyed');
-    this.session.off('streamCreated');
+   // this.session.off('streamDestroyed');
+   // this.session.off('streamCreated');
     _this.unsubscribe();
     _this.publisher.unPublish();
     _this.changeDetectorRef.detectChanges();
