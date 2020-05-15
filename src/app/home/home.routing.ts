@@ -21,7 +21,7 @@ export const routes: Routes = [
             { path: 'patient', loadChildren: '../patient/patient.module#PatientModule', canActivate: [AuthGuard] },
             { path: 'organization', loadChildren: '../organization/organization.module#OrganizationModule', canActivate: [AuthGuard] },
             { path: 'appointmenttype', loadChildren: '../org-appointment/org-appointment.module#OrgAppointmentModule', canActivate: [AuthGuard] },
-            { path: 'clientvideo', loadChildren: '../multiparty-video/multiparty-video.module#MultipartyVideoModule' },
+            { path: 'clientvideo', loadChildren: '../video/video.module#VideoModule' },
             {path:'resources', loadChildren: '../resources/resources.module#ResourcesModule'}
         ]
     }

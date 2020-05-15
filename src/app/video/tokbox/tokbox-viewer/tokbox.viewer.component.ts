@@ -47,8 +47,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
     public subscriber: OT.Subscriber;
     secretCode: any;
     invitation: boolean = false;
-    publisher: OT.Publisher;
-    //@ViewChild('publisherDiv') publisher: PublisherComponent;
+    //publisher: OT.Publisher;
+    @ViewChild('publisher') publisher: PublisherComponent;
     // @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
 
     constructor(private changeDetectorRef: ChangeDetectorRef
@@ -63,15 +63,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit() {
-
-        //set the layout
-        var layoutContainer = document.getElementById("layoutContainer");
-        // Initialize the layout container and get a reference to the layout method
-        var layout = initLayoutContainer(layoutContainer, options).layout;
-        //set the layout
-        var publishertContainer = document.getElementById("publisherDiv");
-        const OT = this.tokboxService.getOT();
-        this.publisher = OT.initPublisher(publishertContainer, { insertMode: 'append' });
 
 
         this.route.params.subscribe(params => {
@@ -95,28 +86,22 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.tokboxService.initSession(info.token).then((session: OT.Session) => {
                         this.session = session;
                         this.session.on('streamCreated', (event) => {
-                            // let subscriber;
-                            // if (event.stream.hasVideo) {
-                            //     this.videoStream = event.stream;
-                            //     this.subscriber = this.session.subscribe(event.stream, layoutContainer, {insertMode: "append"}, (err) => {
-                            //         if (err) {
-                            //             alert(err.message);
-                            //         }
-                            //     });
-                            //     this.publisher.audio();
-                            // }
-                            // else {
-                            //     this.audioStream = event.stream;
-                            //     this.subscriber = this.session.subscribe(event.stream,layoutContainer);
-                            // }
-                            this.subscriber = this.session.subscribe(event.stream, layoutContainer, { insertMode: "append" }, (err) => {
-                                if (err) {
-                                    alert(err.message);
-                                }
-                            });
-                            this.subscribers.push(this.subscriber);
-                            this.streams.push(event.stream);
-                            //this.publisher.moveRightCorner();
+                           this.streams.push(event.stream);
+                            //this.subscribers.push(this.subscriber);
+                             ////////
+                             debugger;
+                             //set the layout
+                             var layoutContainer = document.getElementById("layoutContainer");
+                             // Initialize the layout container and get a reference to the layout method
+                             var layout = initLayoutContainer(layoutContainer, options).layout;
+                             //////
+                             this.subscriber = this.session.subscribe(event.stream, layoutContainer, { insertMode: "append" }, (err) => {
+                                 if (err) {
+                                     alert(err.message);
+                                 }
+                             });
+                             layout();
+                            this.publisher.moveRightCorner();
                             this.changeDetectorRef.detectChanges();
                         });
 
@@ -130,15 +115,10 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         });
                     })
                         .then(() => this.tokboxService.connect().then(() => {
-                            this.session.publish(this.publisher, (err) => {
-                                if (err) {
-                                    alert(err.message);
-                                }else{
-                                    layout();
-                                }
-                            });
+                            this.publisher.publish();
                         }))
                         .catch((err) => {
+                            debugger;
                             this.notifier.getConfig().behaviour.autoHide = false;
                             this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
                         });
@@ -148,7 +128,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 this.router.navigate(['/app/dashboard']);
             }
         })
-        layout();
+
     }
 
     ngOnDestroy(): void {
@@ -162,7 +142,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
             for (let i = 0; i < this.subscribers.length; i++) {
                 this.session.unsubscribe(this.subscribers[i]);
             }
-            _this.session.unpublish(this.publisher);
             _this.redirect();
         });
     }
