@@ -52,6 +52,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
     // @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
     layout;
     localStream: OT.Stream;
+    isPatient: boolean = false;
+    isAnonymous: boolean = false;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -68,6 +70,29 @@ export class TokboxComponent implements OnInit, OnDestroy {
         var _this = this;
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
+
+                if (params['invitation'] != undefined && params['invitation']) {
+                    this.invitation = true;
+                    this.isPatient = false;
+                    this.isAnonymous = false;
+                    this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'],params['sessionId']).subscribe(data => {
+                      console.log(data);
+                    })
+                  }
+                  else {
+                    if (this.userService.CurrentUser) {
+                      if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
+                        //this.isClininician = true;
+                      }
+                      else if (this.userService.CurrentUser.roles.indexOf(Role.Patient) > -1) {
+                        this.isPatient = true;
+                      }
+                    }
+                    else {
+                      this.isAnonymous = true;
+                    }
+                  }
+
                 ///get secretcode
                 if (this.apportisHubService.isConnected) {
                     this.apportisHubService.connection.on('helpNowSecretCode', (code: any) => {
@@ -75,19 +100,13 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         this.secretCode = code;
                     });
                 }
-                if (params['invitation'] != undefined && params['invitation']) {
-                    this.invitation = true;
-                    this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'], params['sessionId']).subscribe(data => {
-                        console.log(data);
-                    })
-                }
-
-
+           
                 this.tokboxService.getToken(params['sessionId']).subscribe((info: any) => {
                     this.tokboxService.initSession(info.token).then((session: OT.Session) => {
                         this.session = session;
                         this.session.on('streamCreated', (event) => {
                             this.streams.push(event.stream);
+                            this.localStream = event.stream;
                             //set the layout
                             var layoutContainer = document.getElementById("layoutContainer");
                             // Initialize the layout container and get a reference to the layout method
@@ -135,20 +154,32 @@ export class TokboxComponent implements OnInit, OnDestroy {
     }
 
     ngOnDestroy(): void {
-        this.session = null;
+        //  this.session = null;
     }
     public closeVideo() {
         var _this = this;
         this.session.off('streamDestroyed');
         this.session.off('streamCreated');
-        this.ngZone.run(() => {
-            for (let i = 0; i < this.subscribers.length; i++) {
-                this.session.unsubscribe(this.subscribers[i]);
-            }
+        _this.unsubscribe();
+        _this.publisher.unPublish();
+        _this.changeDetectorRef.detectChanges();
+        setTimeout(() => {
             _this.redirect();
-        });
-    }
+        }, 2000);
 
+    }
+    unsubscribe() {
+        var subscribers = [];
+        this.streams.forEach(element => {
+            var subscriber = this.session.getSubscribersForStream(element);
+            subscribers.push(subscriber);
+        });
+        for (let i = 0; i < subscribers.length; i++) {
+            if (subscribers[i] != null) {
+                this.session.unsubscribe(subscribers[i]);
+            }
+        }
+    }
     private redirect() {
         if (this.userService.CurrentUser) {
             if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {

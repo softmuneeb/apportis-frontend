@@ -7,7 +7,7 @@
         </div>
         <a id="lnkClose" class="grid-link" (click)="closeVideo()">
             <i class="fas fa-times video-close" aria-hidden="true"></i>
-            <i class="video-label" aria-hidden="true" *ngIf="secretCode">Please keep note of the below <br>
+            <i class="video-label" aria-hidden="true" *ngIf="isAnonymous">Please keep note of the below <br>
                 request code for your subsequent session <br>
                <span style="color: red;font-weight: bold;">{{ secretCode }}</span> </i>
         </a>
