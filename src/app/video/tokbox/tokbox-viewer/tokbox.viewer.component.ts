@@ -118,7 +118,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.publisher.publish();
                         }))
                         .catch((err) => {
-                            debugger;
                             this.notifier.getConfig().behaviour.autoHide = false;
                             this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
                         });
@@ -128,7 +127,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 this.router.navigate(['/app/dashboard']);
             }
         })
-
+       //window resize
+       var resizeTimeout;
+       window.onresize = function () {
+         clearTimeout(resizeTimeout);
+         resizeTimeout = setTimeout(function () {
+           this.layout();
+         }, 20);
+       };
     }
 
     ngOnDestroy(): void {
