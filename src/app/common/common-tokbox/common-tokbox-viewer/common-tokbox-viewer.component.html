@@ -1,4 +1,5 @@
-<div *ngIf="session" class="video-view-cs">
+<!-- <div *ngIf="session" class="video-view-cs"> -->
+  <!-- <div *ngIf="session" class="video-view-cs"> -->
   <!-- <app-common-subscriber  *ngFor="let stream of streams" [stream]="stream" [session]="session"></app-common-subscriber> -->
   <div id="layoutContainer" #subscriberDiv>
     <app-common-publisher (videoClosed)="closeVideo()" #publisher [session]="session"></app-common-publisher>
@@ -6,4 +7,4 @@
   <a id="lnkClose" class="grid-link" (click)="closeVideo()">
     <img class="video-close-cs" src="../../assets/call-disconnect.png" alt="image" />
   </a>
-</div>
+<!-- </div> -->
