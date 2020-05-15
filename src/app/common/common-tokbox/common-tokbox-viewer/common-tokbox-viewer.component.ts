@@ -53,6 +53,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   public height = 100;
   subscriber: OT.Subscriber;
   layout;
+  clTimeout;
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: CommonTokboxService
     , private userService: UserService
@@ -120,7 +121,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             _this.layout();
             _this.changeDetectorRef.detectChanges();
           }
-        }, 100);
+        }, 20);
       };
     }
     else {
@@ -132,8 +133,16 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     this.session = null;
   }
   flexlayout() {
-    debugger;
-    window.dispatchEvent(new Event('resize'));
+   var _this=this;
+    ///window.dispatchEvent(new Event('resize'));
+    clearTimeout(_this.clTimeout);
+        debugger;
+        _this.clTimeout = setTimeout(function () {
+          if (_this.layout != undefined){
+            _this.layout();
+            _this.changeDetectorRef.detectChanges();
+          }
+        }, 1000);
   }
   public closeVideo() {
     this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
