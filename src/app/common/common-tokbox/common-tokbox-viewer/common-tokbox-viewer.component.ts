@@ -34,6 +34,7 @@ const options = {
   window: window,            // Lets you pass in your own window object which should be the same window that the element is in
   ignoreClass: 'OT_ignore',  // Elements with this class will be ignored and not positioned. This lets you do things like picture-in-picture
 };
+declare var $: any;
 @Component({
   selector: 'app-common-tokbox',
   templateUrl: './common-tokbox-viewer.component.html',
@@ -65,7 +66,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
 
 
   ngOnInit() {
-   var _this=this;
+    var _this = this;
     if (this.sessionId) {
       this.tokboxService.getToken(this.sessionId).subscribe((info: any) => {
         this.tokboxService.initSession(info.token).then((session: OT.Session) => {
@@ -113,6 +114,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       var resizeTimeout;
       window.onresize = function () {
         clearTimeout(resizeTimeout);
+        debugger;
         resizeTimeout = setTimeout(function () {
           if (_this.layout != undefined)
             _this.layout();
@@ -127,25 +129,16 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.session = null;
   }
-  flexlayout(){
+  flexlayout() {
     debugger;
-    var _this=this;
-    setTimeout(function () {
-      if (_this.layout != undefined)
-        _this.layout();
-    }, 20);
+    window.dispatchEvent(new Event('resize'));
   }
   public closeVideo() {
     this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
     })
-
-
     this.session.off('streamDestroyed');
     this.session.off('streamCreated');
     this.ngZone.run(() => {
-      // for (let i = 0; i < this.subscribers.length; i++) {
-      //   this.session.unsubscribe(this.subscribers[i]);
-      // }
       this.publisher.unpublish();
       this.redirect();
     });

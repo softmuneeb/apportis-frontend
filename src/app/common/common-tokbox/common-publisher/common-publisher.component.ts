@@ -63,7 +63,7 @@ export class CommonPublisherComponent implements OnInit {
     element.parent().css('bottom', '0px');
     element.parent().css('right', '0px');
 
-    jQuery('#lnkClose').css('display', 'none');
+    //jQuery('#lnkClose').css('display', 'none');
   }
   public audio(){
     this.publisher.publishVideo(false);
