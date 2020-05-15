@@ -53,6 +53,7 @@ export class VideoViewerComponent implements OnInit {
   isParam: boolean = true;
   localStream: OT.Stream;
   public subscriber: OT.Subscriber;
+  layout;
   ///
 
   constructor(private changeDetectorRef: ChangeDetectorRef
@@ -116,23 +117,14 @@ export class VideoViewerComponent implements OnInit {
               //set the layout
               var layoutContainer = document.getElementById("layoutContainer");
               // Initialize the layout container and get a reference to the layout method
-              var layout = initLayoutContainer(layoutContainer, options).layout;
+              this.layout = initLayoutContainer(layoutContainer, options).layout;
               //////
               this.subscriber = this.session.subscribe(event.stream, layoutContainer, { insertMode: "append" }, (err) => {
                 if (err) {
                   alert(err.message);
                 }
               });
-              layout();
-              //window resize
-              var resizeTimeout;
-              window.onresize = function () {
-                clearTimeout(resizeTimeout);
-                resizeTimeout = setTimeout(function () {
-                  layout();
-                }, 20);
-              };
-              ///this.publisher.moveRightCorner();
+              this.layout();
               this.changeDetectorRef.detectChanges();
             });
 
@@ -161,6 +153,17 @@ export class VideoViewerComponent implements OnInit {
               this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
             });
         })
+
+        //window resize
+        var resizeTimeout;
+        window.onresize = function () {
+          clearTimeout(resizeTimeout);
+          resizeTimeout = setTimeout(function () {
+            if (_this.layout() != undefined)
+              _this.layout();
+          }, 20);
+        };
+
       }
       else {
         this.router.navigate(['/app/dashboard']);
@@ -176,14 +179,13 @@ export class VideoViewerComponent implements OnInit {
     this.session.off('streamCreated');
     _this.unsubscribe();
     _this.publisher.unPublish();
-    // _this.changeDetectorRef.detectChanges();
+    _this.changeDetectorRef.detectChanges();
     setTimeout(() => {
       _this.redirect();
     }, 2000);
 
   }
   unsubscribe() {
-    debugger;
     var subscribers = [];
     this.streams.forEach(element => {
       var subscriber = this.session.getSubscribersForStream(element);
