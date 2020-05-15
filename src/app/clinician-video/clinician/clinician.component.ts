@@ -318,7 +318,6 @@ export class ClinicianComponent implements OnInit {
   }
 
   infoclick(){
-    debugger;
    this.videocall.flexlayout();
   }
 

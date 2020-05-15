@@ -115,7 +115,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       var resizeTimeout;
       window.onresize = function () {
         clearTimeout(resizeTimeout);
-        debugger;
         resizeTimeout = setTimeout(function () {
           if (_this.layout != undefined){
             _this.layout();
@@ -136,7 +135,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
    var _this=this;
     ///window.dispatchEvent(new Event('resize'));
     clearTimeout(_this.clTimeout);
-        debugger;
         _this.clTimeout = setTimeout(function () {
           if (_this.layout != undefined){
             _this.layout();
