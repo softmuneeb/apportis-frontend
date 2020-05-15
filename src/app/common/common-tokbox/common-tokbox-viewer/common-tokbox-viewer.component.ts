@@ -86,14 +86,14 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             //this.subscriber.subscribeToVideo(false);
             layout();
             //window resize
-            var resizeTimeout;
-            window.onresize = function () {
-              clearTimeout(resizeTimeout);
-              resizeTimeout = setTimeout(function () {
-                layout();
-              }, 20);
-            };
-            this.publisher.moveRightCorner();
+            // var resizeTimeout;
+            // window.onresize = function () {
+            //   clearTimeout(resizeTimeout);
+            //   resizeTimeout = setTimeout(function () {
+            //     layout();
+            //   }, 20);
+            // };
+            //this.publisher.moveRightCorner();
             this.changeDetectorRef.detectChanges();
             this.is_Patient = false;
           });

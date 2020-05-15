@@ -101,7 +101,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                  }
                              });
                              layout();
-                            this.publisher.moveRightCorner();
+                            //this.publisher.moveRightCorner();
                             this.changeDetectorRef.detectChanges();
                         });
 
