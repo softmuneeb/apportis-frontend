@@ -47,11 +47,19 @@ export class PublisherComponent implements OnInit {
     });
   }
 
-  unpublish() {
+  
+  disconnect() {
     if (this.session) {
       this.session.unpublish(this.publisher);
       this.session.disconnect();
       this.session = null;
+    }
+  }
+  unPublish() {
+    if (this.publisher) {
+      this.session.unpublish(this.publisher);
+      this.publisher.destroy();
+      this.publisher = null;
     }
   }
 
