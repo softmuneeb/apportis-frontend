@@ -1,30 +1,76 @@
 <div class="row page-header">
   <div class="col-md-9">
-      <span>Check-In</span>
+    <span>Check-In</span>
   </div>
 </div>
 <div class="container-fluid" style="padding-top: 10px;">
   <div class="row">
-    <div class="col-md-3 form-group" *ngIf="!is_clinic_level_waiting_room">
+    <div class="col-md-3 form-group" >
       <label class="control-label" for="role">Clinics:</label>
       <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="patientCheckinData.clinicId"
-        [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select clinic'" (select)="getClinicianList($event)"
-        ></ejs-dropdownlist>
+        [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select clinic'"
+        (select)="getClinicianList($event)"></ejs-dropdownlist>
+    </div>
+    <div class="col-md-3" *ngIf="!is_clinician_level_waiting_room">
+      <label>Clinician:</label>
+      <ejs-dropdownlist [dataSource]='clinicianlist' [(ngModel)]="patientCheckinData.clinicianId"
+        [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]="'Select clinician'">
+      </ejs-dropdownlist>
+    </div>
+    <div class="col-md-3">
+      <div style="padding-top: 35px;">
+        <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="checkIn();" type="reset">Check-In</button>
+      </div>
+
+    </div>
+
   </div>
-  <div class="col-md-3" >
-    <label>Clinician:</label>
-    <ejs-dropdownlist [dataSource]='clinicianlist' [(ngModel)]="patientCheckinData.clinicianId"
-      [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]="'Select clinician'"></ejs-dropdownlist>
+
+
+  <div class="container" style="padding-top: 50px; padding-left: 20px;">
+
+    <div class="col-md-4" style="text-align: center;"><label>Check-In Info</label></div>
+    <div class="row">
+
+      <div class="col-md-5" style="border: solid 0.8px;">
+        <div class="row">
+          <div class="col-md-6">
+            Clinic Name:
+          </div>
+          <div class="col-md-6">
+            abc
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            Clinician Name:
+          </div>
+          <div class="col-md-6">
+            test
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            Check-In Date:
+          </div>
+          <div class="col-md-6">
+            12/10/2020
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6">
+            Status:
+          </div>
+          <div class="col-md-6">
+            Progress
+          </div>
+        </div>
+
+
+      </div>
+    </div>
   </div>
-<div class="col-md-3">
-<div style="padding-top: 35px;">
-  <button class="btn btn-apportis-tertiary btn-sm  grid-btn"
-  (click)="checkIn();" type="reset">Check-In</button>
-</div>
- 
-</div>
- 
-  </div>
- 
 
 </div>

@@ -13,8 +13,20 @@ export class CheckinService {
 
 
   addWaitingRoomCheckin(checkinData){
+debugger;
+    return this.http.post(this.baseUrl +'/waitingroom/test',checkinData);
 
-    return this.http.post(this.baseUrl + '/waitingroom/checkin',checkinData);
+  }
+
+  public getClinicianList(clinicId){
+
+    return this.http.get(this.baseUrl + '/patient/Available-Clinician?clinicId=' + clinicId)
+
+  }
+
+  getCheckInInfo(patientId){
+    return this.http.get(this.baseUrl + '/waitingroom/info?patientId='+patientId);
+
 
   }
 }

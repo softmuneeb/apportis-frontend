@@ -138,16 +138,21 @@ export class OrganizationComponent implements OnInit {
 
     }
     getDetails() {
+        debugger;
         if (this.route.snapshot.queryParams[""] != null || this.role == "Organization Admin") {
             this.orgService.getOrganizationDetails(this.route.snapshot.queryParams[""]).subscribe(
                 (data: any) => {
-                  
+                    console.log("data",data)
+                  if(data){
+                      debugger;
                     this.orgId = data.clinicalOrgId;
                     this.showAppointmentTypes = false;
                     this.clinicOrgName = data.clinicalOrgName;
                     this.waitingRoomlevelId=data.waitingRoomlevelId;
                     this.organizationTypeId=data.organizationTypeId;
                     this.showDetails = true;
+                  }
+                 
                     if (data.themeId == null) {
                         if (this.themeList.length > 0) {
                             this.themId = this.themeList[0].id;
@@ -177,10 +182,14 @@ export class OrganizationComponent implements OnInit {
         else if (this.route.snapshot.queryParams[""] == null) {
             this.orgService.getCurrentOrganizationDetails().subscribe(
                 (data: any) => {
+                    console.log("data",data)
+
                     this.orgId = data.clinicalOrgId;
                     this.showAppointmentTypes = true;
                     this.clinicOrgName = data.clinicalOrgName;
                     this.showDetails = true;
+                    this.waitingRoomlevelId=data.waitingRoomlevelId;
+                    this.organizationTypeId=data.organizationTypeId;
                 }
             )
         }

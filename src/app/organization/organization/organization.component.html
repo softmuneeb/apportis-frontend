@@ -88,7 +88,7 @@
                 <button  (click)="onCancel()"
                 class="btn btn-sm btn-apportis-tertiary btn-cancel">Cancel</button>
           
-            <button [disabled]="!clinicOrgName" (click)="onOrgSave()" style="width:100px;"
+            <button [disabled]="!clinicOrgName || !waitingRoomlevelId || !organizationTypeId" (click)="onOrgSave()" style="width:100px;"
                 class="btn btn-sm btn-apportis-tertiary">Save</button>
             
         </div>
