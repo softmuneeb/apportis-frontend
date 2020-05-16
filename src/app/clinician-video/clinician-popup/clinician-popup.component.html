@@ -9,18 +9,21 @@
     <div class="row " style="padding-bottom: 0.5rem!important;">
       <div class="col">
         <div class="row ">
-          <div class="col" style="font-size: 14px;line-height:1rem!important;">
+          <div class="col" style="font-size: 16px;line-height:1rem!important;">
             {{ notes.note }}
           </div>
+          <div class="col" style="font-size: 14px;text-align: right;">
+            {{ notes.appointmentDate | date:'short' }}
+          </div>
         </div>
-        <div class="row" style="padding-top: 0.25rem!important;">
+        <!-- <div class="row" style="padding-top: 0.25rem!important;">
           <div class="col" style="font-size: 12px;">
             {{ notes.clinicianName }}
           </div>
           <div class="col" style="font-size: 12px;text-align: right;">
             {{ notes.appointmentDate | date:'short' }}
           </div>
-        </div>
+        </div> -->
       </div>
     </div>
     <hr class="dotted">

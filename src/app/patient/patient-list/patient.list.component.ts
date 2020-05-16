@@ -11,7 +11,8 @@ import { ClinicianPopupComponent } from 'src/app/clinician-video/clinician-popup
 
 @Component({
     selector: 'app-patient.list',
-    templateUrl: './patient.list.component.html'
+    templateUrl: './patient.list.component.html',
+    styleUrls: ['./patient.list.component.css']
 })
 export class PatientListComponent implements OnInit {
     public clinicList: any[] = null;
@@ -67,7 +68,7 @@ export class PatientListComponent implements OnInit {
         this.patientService.getPatientNoteByPatientId(element.patientId).subscribe(
             (note: any) => {
               this.patientNote = note;
-              const dialogRef = this.modalService.open(ClinicianPopupComponent);
+              const dialogRef = this.modalService.open(ClinicianPopupComponent, { size: 'lg', windowClass: 'modalstyle' });
               dialogRef.componentInstance.patientNote = this.patientNote;
             });        
       //  this.router.navigate(['/app/patient/note', element.patientId]);
