@@ -5,8 +5,8 @@ import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { UserService } from 'src/app/user/user.service';
 import { OrgService } from 'src/app/organization/org.service';
 import { Constants } from 'src/app/app.constants';
-import { checkinInfo } from '../checkininfo';
 import { CheckinService } from '../checkin.service';
+import { checkininfo } from '../checkin-info';
 
 
 @Component({
@@ -20,7 +20,7 @@ export class PatientCheckinComponent implements OnInit {
   clinicianid: number;
   clinicId: number;
   is_clinic_level_waiting_room: boolean = false;
-  public  patientCheckinData= new checkinInfo;
+  public  patientCheckinData= new checkininfo;
   appUserdata: any=[];
   orgDetails: any;
   constructor(private router: Router,

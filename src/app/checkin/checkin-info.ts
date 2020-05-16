@@ -1,4 +1,4 @@
-export class checkinInfo {
+export class checkininfo {
     waitingRoomId?:number;
     patientId:number;
     clinicId?:number;
