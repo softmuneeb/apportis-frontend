@@ -4,7 +4,7 @@
     </div>
 </div>
 <div style="margin:20px;">
-    <div class="row" style="margin:20px;">
+    <div class="row" style="margin:20px;" *ngIf="!is_client_appoinment">
         <span class="col-md-5">
             Client name:
         </span>
@@ -12,10 +12,26 @@
             {{patientName}}
         </span>
     </div>
+    <div class="row" style="margin:20px;" *ngIf="is_client_appoinment">
+        <span class="col-md-5">
+            Clinic Name:
+        </span>
+        <span class="col-md-5" style="padding-left:10px;">
+            {{clinicName}}
+        </span>
+    </div>
+    <div class="row" style="margin:20px;" *ngIf="is_client_appoinment">
+        <span class="col-md-5">
+            Clinician Name:
+        </span>
+        <span class="col-md-5" style="padding-left:10px;">
+            {{clinicianName}}
+        </span>
+    </div>
 
     <div class="row" style="margin:20px;">
         <span class="col-md-5">
-            Appointment time:
+            Appointment Time:
         </span>
         <span class="col-md-5" style="padding-left:10px;">
             {{appointmentDate | date:'mediumDate'}}

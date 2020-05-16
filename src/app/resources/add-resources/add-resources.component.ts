@@ -112,7 +112,7 @@ export class AddResourcesComponent implements OnInit {
 
     this.resourceService.editResource(r_id).subscribe((details: any) => {
       this.resourceDetailsById = details;
-      console.log("details",details)
+    
 if(details){
   this.resourceInfo.documentTitle=details.documentTitle;
   this.resourceInfo.categoryCd=details.categoryCd;

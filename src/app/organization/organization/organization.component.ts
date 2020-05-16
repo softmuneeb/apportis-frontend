@@ -141,7 +141,7 @@ export class OrganizationComponent implements OnInit {
         if (this.route.snapshot.queryParams[""] != null || this.role == "Organization Admin") {
             this.orgService.getOrganizationDetails(this.route.snapshot.queryParams[""]).subscribe(
                 (data: any) => {
-                    console.log("datass",data);
+                  
                     this.orgId = data.clinicalOrgId;
                     this.showAppointmentTypes = false;
                     this.clinicOrgName = data.clinicalOrgName;

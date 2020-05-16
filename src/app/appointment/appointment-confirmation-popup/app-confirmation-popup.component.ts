@@ -13,12 +13,18 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
     public patientName: string;
     public appointmentDate: Date;
     public description: string;
+    public is_client_appoinment:boolean=false;
+    public clinicName:string;
+    public clinicianName:string;
 
     constructor(private appointmentService: AppointmentService, private router: Router,
         @Inject(MAT_DIALOG_DATA) public data: any
         , public dialogRef: MatDialogRef<AppointmentConfirmationPopupComponent>
     ) { }
     ngOnInit() {
+        this.is_client_appoinment=this.data.source;
+        this.clinicName=this.data.clinicName;
+        this.clinicianName=this.data.clinicianName;
         if (!this.appointmentService.AppointmentInfo)
             this.router.navigate(['app/appointment']);
         else {

@@ -39,6 +39,8 @@ export class AppointmentComponent implements OnInit {
   role: string;
   is_client: boolean = false;
   appUserId: any;
+  clinicianName: any;
+  clinicname: any[];
   constructor(private appointmentService: AppointmentService
     , private router: Router
     , private route: ActivatedRoute
@@ -182,13 +184,22 @@ export class AppointmentComponent implements OnInit {
       this.appointmentService.AppointmentInfo.appointmentId = this.appointmentId;
       this.appointmentService.AppointmentInfo.clinicId = this.clinicId;
       this.appointmentService.AppointmentInfo.role = this.role;
+      this.clinicname =this.clinicList.filter(obj => obj.clinicId == this.clinicId);
+
       if (this.role == Constants.Patient) {
         this.appointmentService.AppointmentInfo.clinicianId = this.clinician;
+         const clinicianArray = this.clinicianlist.filter(obj => obj.clinicianId == this.clinician);
+         this.clinicianName =clinicianArray[0].clinicianName
+      }
+      else{
+        this.clinicianName="";
       }
       //this.router.navigate(['app/appointment/confirm']);
       this.dialogRef = this.dialog.open(AppointmentConfirmationPopupComponent, {
         height: '300px',
         width: '600px',
+   
+        data: { source: this.is_client,clinicName: this.clinicname[0].clinicName,clinicianName:this.clinicianName},
         disableClose: true
       });
     }

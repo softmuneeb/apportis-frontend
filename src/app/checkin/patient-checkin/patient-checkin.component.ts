@@ -37,7 +37,7 @@ export class PatientCheckinComponent implements OnInit {
   }
   getUserdetails() {
     this.userService.getUserInfo().subscribe((info: any) => {
-      console.log("info", info)
+   
 
   this.appUserdata=info;
     });
@@ -75,7 +75,6 @@ export class PatientCheckinComponent implements OnInit {
         this.patientCheckinData.clinicianId=undefined;
 
       }
-
     });
   }
 }

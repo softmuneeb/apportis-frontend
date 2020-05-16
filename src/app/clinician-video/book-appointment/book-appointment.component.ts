@@ -124,7 +124,7 @@ export class BookAppointmentComponent implements OnInit {
         this.schedules.forEach(element => {
           element.isSelect=false;
         });
-        console.log(this.schedules);
+   
       })
     }
   }
@@ -188,7 +188,7 @@ export class BookAppointmentComponent implements OnInit {
   }
 
   onConfirm() {
-    debugger;
+
     let _the = this;
     let appt: any = {};
 

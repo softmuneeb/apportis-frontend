@@ -31,6 +31,8 @@
                     <th scope="col">Start Time</th>
                     <th scope="col">End Time</th>
                     <th scope="col">Client Ready?</th>
+                    <th scope="col">Source</th>
+
                     <th scope="col">
                         <span></span></th>
                 </tr>
@@ -44,6 +46,14 @@
                     <td>{{ appt.startTime}}</td>
                     <td>{{ appt.endTime}}</td>
                     <td>{{ appt.isPatientCheckedIn ? 'Yes':'No'}}</td>
+                    <td> 
+                        <div *ngIf="appt.source =='patient' ">
+                            <img src="assets/user.png" class="source-img-user" alt="user-appoinment" title="user" >                        </div>
+                        <div *ngIf="appt.source=='clinician' ">
+                 <img src="assets/docter.png" class="source-img" alt="Clinician" title="Clinician" >
+
+                        </div>
+                    </td>
                     <td >
                         <span  class="padright">
                             <button *ngIf="!appt.isPatientCheckedIn" class="btn btn-apportis-tertiary btn-sm  grid-btn"
@@ -78,6 +88,8 @@
                         <th scope="col">Client Name</th>
                         <th scope="col">Start Time</th>
                         <th scope="col">End Time</th>
+                        <th scope="col">Source</th>
+
                       
                     </tr>
                 </thead>
@@ -89,6 +101,15 @@
                         <td>{{ appt.patientName}}</td>
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
+                        <td> 
+                            <div *ngIf="appt.source =='patient' ">
+                                <img src="assets/user.png" class="source-img-user" alt="user-appoinment" title="user" >                        </div>
+                            <div *ngIf="appt.source=='clinician' ">
+                     <img src="assets/docter.png" class="source-img" alt="Clinician" title="Clinician" >
+    
+                            </div>
+                        </td>
+
 
                     </tr>
                 </tbody>
