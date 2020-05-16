@@ -1,0 +1,81 @@
+import { Component, OnInit } from '@angular/core';
+import { Routes, RouterModule, Router } from '@angular/router';
+import { AdminService } from 'src/app/user/admin.service';
+import { AppointmentService } from 'src/app/appointment/appointment.service';
+import { UserService } from 'src/app/user/user.service';
+import { OrgService } from 'src/app/organization/org.service';
+import { Constants } from 'src/app/app.constants';
+import { checkinInfo } from '../checkininfo';
+import { CheckinService } from '../checkin.service';
+
+
+@Component({
+  selector: 'app-patient-checkin',
+  templateUrl: './patient-checkin.component.html',
+  styleUrls: ['./patient-checkin.component.css']
+})
+export class PatientCheckinComponent implements OnInit {
+  clinicList: any = [];
+  clinicianlist: any;
+  clinicianid: number;
+  clinicId: number;
+  is_clinic_level_waiting_room: boolean = false;
+  public  patientCheckinData: checkinInfo= new checkinInfo;
+  appUserdata: any=[];
+  orgDetails: any;
+  constructor(private router: Router,
+    private adminService: AdminService,
+    private appointmentService: AppointmentService,
+    private userService: UserService,
+    private orgService: OrgService,
+    private checkinService: CheckinService) { }
+
+  ngOnInit() {
+    this.getClinicList();
+    this.getUserdetails();
+    this.getOrganisationDetails();
+  }
+  getUserdetails() {
+    this.userService.getUserInfo().subscribe((info: any) => {
+      console.log("info", info)
+
+  this.appUserdata=info;
+    });
+  }
+  getOrganisationDetails() {
+    this.orgService.getCurrentOrganizationDetails().subscribe(
+      (data: any) => {
+        this.orgDetails=data;
+        if (data.waitingRoomlevelId == Constants.ClinicWaitingRoomLevel) {
+          this.is_clinic_level_waiting_room = true;
+        }
+      });
+  }
+
+
+  getClinicList() {
+    this.adminService.getClinicList().subscribe(
+      (data: any) => {
+        this.clinicList = data;
+      });
+  }
+  getClinicianList(event: any) {
+    const clinicid = event.itemData.clinicId;
+    this.appointmentService.getClinicianList(clinicid).subscribe((data: any) => {
+      this.clinicianlist = data;
+    });
+  }
+
+  checkIn() {
+    this.patientCheckinData.patientId=this.appUserdata.apportisUserId;
+    this.patientCheckinData.waitingRoomLevel= this.orgDetails.waitingRoomlevelId
+    this.checkinService.addWaitingRoomCheckin(this.patientCheckinData).subscribe((data: any) => {
+      if(data){
+        this.patientCheckinData.clinicId=undefined;
+        this.patientCheckinData.clinicianId=undefined;
+
+      }
+
+    });
+  }
+}

@@ -7,9 +7,7 @@ import { routing } from '../resources/resources.routing';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
-
 @NgModule({
-
   imports: [
     CommonModule,
     NgbModule,
@@ -18,7 +16,6 @@ import { Ng2SearchPipeModule } from 'ng2-search-filter';
     FormsModule,
     ReactiveFormsModule,
     Ng2SearchPipeModule
-    
   ],
   declarations: [
     AddResourcesComponent,

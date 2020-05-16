@@ -192,7 +192,7 @@ export class TopMenuComponent implements OnInit {
       });
     }
   }
-
+ 
   helpNow() {
     if (this.apportisService.isConnected) {
       this.isHelpNowRequested = true;

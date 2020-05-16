@@ -34,9 +34,10 @@ export class HomeComponent implements OnInit {
     { icon: 'fas fa fa-bullhorn', menu: 'Announcements', route: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fas fa-map-marker', menu: 'Appointment Types', route: '/app/appointmenttype/list' ,role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fas fa-file-export', menu: 'Resources', route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin+Role.Clinician+Role.Patient },
+    { icon: 'fas fa-user-friends', menu: 'Waiting Room', route: '/app/waitingroom', role: Role.Clinician },
+    { icon: 'fas fa-user-check', menu: 'Check-In', route:'/app/checkin', role: Role.Patient },
+
   ];
-
-
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
     , private patientService: PatientService

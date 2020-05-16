@@ -1,5 +1,4 @@
 import { Routes, RouterModule } from '@angular/router';
-
 import { HomeComponent } from './home.component';
 import { ModuleWithProviders } from '@angular/core';
 import { AuthGuard } from '../common';
@@ -22,8 +21,11 @@ export const routes: Routes = [
             { path: 'organization', loadChildren: '../organization/organization.module#OrganizationModule', canActivate: [AuthGuard] },
             { path: 'appointmenttype', loadChildren: '../org-appointment/org-appointment.module#OrgAppointmentModule', canActivate: [AuthGuard] },
             { path: 'clientvideo', loadChildren: '../video/video.module#VideoModule' },
-            {path:'resources', loadChildren: '../resources/resources.module#ResourcesModule'}
+            {path:'resources', loadChildren: '../resources/resources.module#ResourcesModule'},
+            {path:'waitingroom', loadChildren: '../waiting-room/waiting-room.module#WaitingRoomModule'},
+            {path:'checkin', loadChildren: '../checkin/checkin.module#CheckinModule'},
         ]
+        
     }
 ];
 export const homeRouting: ModuleWithProviders = RouterModule.forChild(routes);

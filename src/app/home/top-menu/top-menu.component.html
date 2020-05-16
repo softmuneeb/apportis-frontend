@@ -23,9 +23,11 @@
         </span> </button>
 
       <mat-slide-toggle class="topMenuToggle" (change)="emergencyChanged()" *ngIf="role == 'Clinician'" [(ngModel)]="isReadyForEmergency"
-        style="margin-left:20px;" [checked]="false">
-        <span *ngIf="!isReadyForEmergency" style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Not Available</span>
-        <span *ngIf="isReadyForEmergency" style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Available</span>
+        style="margin-left:0px;" [checked]="false">
+        <span *ngIf="!isReadyForEmergency && !is_hospital_organisation" style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Not Available</span>
+        <span *ngIf="isReadyForEmergency && !is_hospital_organisation" style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Available</span>
+        <span *ngIf="!isReadyForEmergency && is_hospital_organisation" style="font-size:13px;  width: 80px; text-align: center;">Not Available Telemedicine</span>
+        <span *ngIf="isReadyForEmergency && is_hospital_organisation" style="font-size:13px;  width: 80px; text-align: center;">Is Available Telemedicine</span>
       </mat-slide-toggle>
 
  
