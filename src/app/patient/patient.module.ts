@@ -9,6 +9,7 @@ import { PatientService } from './patient.service';
 import { MatTableModule } from '@angular/material';
 import { ApportisCommonModule } from "../common";
 import { PatientNoteComponent } from './patient-note/patient-note.component';
+import { ClinicianVideoModule } from '../clinician-video/clinician-video.module';
 
 @NgModule({
     declarations: [
@@ -23,6 +24,7 @@ import { PatientNoteComponent } from './patient-note/patient-note.component';
         ReactiveFormsModule,
         MatTableModule,
         ApportisCommonModule,
+        ClinicianVideoModule
     ],
     exports: [],
     providers: [

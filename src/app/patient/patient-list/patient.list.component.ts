@@ -5,6 +5,8 @@ import { AdminService } from 'src/app/user/admin.service';
 import { UserService } from 'src/app/user/user.service';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { NotifierService } from 'angular-notifier';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { ClinicianPopupComponent } from 'src/app/clinician-video/clinician-popup/clinician-popup.component';
 
 
 @Component({
@@ -16,6 +18,7 @@ export class PatientListComponent implements OnInit {
     public patients: any[];
     public patientName: string = '';
     public clinicId: number = 0;
+    public patientNote: any = [];
 
     //Check and item for delete
     deleteConfirm: boolean = false;
@@ -25,7 +28,8 @@ export class PatientListComponent implements OnInit {
         private adminService: AdminService
         , private patientService: PatientService
         , private router: Router
-        , private notifier: NotifierService) { }
+        , private notifier: NotifierService
+        ,  private modalService: NgbModal,) { }
 
     ngOnInit(): void {
         this.loadClinics();
@@ -60,7 +64,13 @@ export class PatientListComponent implements OnInit {
     }
 
     openNote(element) {
-        this.router.navigate(['/app/patient/note', element.patientId]);
+        this.patientService.getPatientNoteByPatientId(element.patientId).subscribe(
+            (note: any) => {
+              this.patientNote = note;
+              const dialogRef = this.modalService.open(ClinicianPopupComponent);
+              dialogRef.componentInstance.patientNote = this.patientNote;
+            });        
+      //  this.router.navigate(['/app/patient/note', element.patientId]);
     }
 
     delete() {
