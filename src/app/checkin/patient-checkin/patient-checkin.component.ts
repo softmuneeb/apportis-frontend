@@ -20,7 +20,7 @@ export class PatientCheckinComponent implements OnInit {
   clinicianid: number;
   clinicId: number;
   is_clinic_level_waiting_room: boolean = false;
-  public  patientCheckinData: checkinInfo= new checkinInfo;
+  public  patientCheckinData= new checkinInfo;
   appUserdata: any=[];
   orgDetails: any;
   constructor(private router: Router,

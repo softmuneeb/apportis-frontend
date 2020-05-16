@@ -12,6 +12,7 @@ import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { Session } from '@opentok/client';
 import { ThemeService } from 'src/app/theme/theme.service';
 import { HttpClient } from '@angular/common/http';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
   selector: 'app-top-menu',
@@ -43,7 +44,7 @@ export class TopMenuComponent implements OnInit {
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   userOrganizationType: number;
-  is_hospital_organisation: boolean=false;
+  is_hospital_organisation: boolean = false;
 
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
@@ -88,21 +89,21 @@ export class TopMenuComponent implements OnInit {
     var _this = this;
     var geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
-      var zipcode="";
-      var county="";
+      var zipcode = "";
+      var county = "";
       if (results[1]) {
         for (var i = 0; i < results.length; i++) {
           if (results[i].types[0] === "postal_code") {
-             zipcode = results[i].address_components[0].long_name;
+            zipcode = results[i].address_components[0].long_name;
           }
           if (results[i].types[0] === "administrative_area_level_2") {
-             county = results[i].address_components[0].long_name;
+            county = results[i].address_components[0].long_name;
           }
         }
         _this.patientService.handleEmergency(_this.uniqueId).subscribe((info: any) => {
 
           if (info.status) {
-           var session = {
+            var session = {
               appointmentId: 0,
               patientId: _this.patientId,
               clinicianId: 0,
@@ -111,27 +112,27 @@ export class TopMenuComponent implements OnInit {
               longitude: _this.patientLng,
               ipAddress: _this.ipAddress,
               browserType: _this.browserType,
-              secretCode:_this.secretCode,
-              uniqueId:_this.uniqueId
+              secretCode: _this.secretCode,
+              uniqueId: _this.uniqueId
             }
             //call the method for insert session
             _this.patientService.insertSession(session).subscribe((res: any) => {
 
-              _this.router.navigate(['/clinicianvideo/show', info.sessionId,_this.uniqueId,res.sessionId,res.secretCode,_this.patientId, zipcode,county]);
+              _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county]);
               // _this.router.navigate(['/app/clientvideo/show', info.sessionId]);
             })
 
-                      }
+          }
           else {
             _this.msgbox.alert('Request has already been attended by another clincian.');
           }
         })
       }
-      else{
+      else {
         _this.patientService.handleEmergency(_this.uniqueId).subscribe((info: any) => {
 
           if (info.status) {
-           var session = {
+            var session = {
               appointmentId: 0,
               patientId: _this.patientId,
               clinicianId: 0,
@@ -140,17 +141,17 @@ export class TopMenuComponent implements OnInit {
               longitude: _this.patientLng,
               ipAddress: _this.ipAddress,
               browserType: _this.browserType,
-              secretCode:_this.secretCode,
-              uniqueId:_this.uniqueId
+              secretCode: _this.secretCode,
+              uniqueId: _this.uniqueId
             }
             //call the method for insert session
             _this.patientService.insertSession(session).subscribe((res: any) => {
 
-             _this.router.navigate(['/clinicianvideo/show', info.sessionId,_this.uniqueId,res.sessionId,res.secretCode,_this.patientId, zipcode,county]);
-            //  _this.router.navigate(['/app/clientvideo/show', info.sessionId]);
+              _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county]);
+              //  _this.router.navigate(['/app/clientvideo/show', info.sessionId]);
             })
 
-                      }
+          }
           else {
             _this.msgbox.alert('Request has already been attended by another clincian.');
           }
@@ -160,30 +161,51 @@ export class TopMenuComponent implements OnInit {
   }
 
   public emergencyChanged() {
+    debugger;
     if (this.apportisService.isConnected) {
-      if (this.isReadyForEmergency) {
-        this.userService.enableEmergency(true).subscribe();
-        this.apportisService.connection.on('helpNowRequested', (id: any, patientid: any, patientLat: any, patientLng: any, browserType: any, ipAddress: any,secretCode:any) => {
-          if (!this.showHelp) {
-            this.uniqueId = id;
-            this.patientId = patientid;
-            this.patientLat = patientLat;
-            this.patientLng = patientLng;
-            this.browserType = browserType;
-            this.ipAddress = ipAddress;
-            this.secretCode=secretCode;
-            this.showHelp = true;
-            this.apportisService.connection.on('helpNowCancelled', () => {
-              this.showHelp = false;
-              this.apportisService.connection.off('helpNowCancelled');
-            })
-          }
-        });
+      if (this.userOrganizationType == Constants.Opi_org) { // check organisation type  like hospital or opi
+
+        if (this.isReadyForEmergency) {  // EnableEmergency toggle enable or not
+          this.userService.enableEmergency(true).subscribe();
+
+          this.apportisService.connection.on('helpNowRequested', (id: any, patientid: any, patientLat: any, patientLng: any, browserType: any, ipAddress: any, secretCode: any) => {
+            if (!this.showHelp) {
+              this.uniqueId = id;
+              this.patientId = patientid;
+              this.patientLat = patientLat;
+              this.patientLng = patientLng;
+              this.browserType = browserType;
+              this.ipAddress = ipAddress;
+              this.secretCode = secretCode;
+              this.showHelp = true;
+              this.apportisService.connection.on('helpNowCancelled', () => {
+                this.showHelp = false;
+                this.apportisService.connection.off('helpNowCancelled');
+              });
+            }
+          });
+        }
+        
+        else {
+          this.apportisService.connection.off('helpNowRequested');
+          this.userService.enableEmergency(false).subscribe();
+        }
+
       }
-      else {
-        this.apportisService.connection.off('helpNowRequested');
-        this.userService.enableEmergency(false).subscribe();
+      else if (this.userOrganizationType == Constants.Hospital_org) { // check organisation type  like hospital or opi
+       
+        //check  telemedicine enable or not
+        if (this.isReadyForEmergency) {  
+          this.userService.teleMedicine(true).subscribe();
+        }
+        else{
+          
+          this.userService.teleMedicine(false).subscribe();
+
+        } 
+
       }
+
     }
     else {
       this.msgbox.alert('Connection to the server is not established. Please try again after some time.', '');
@@ -192,7 +214,7 @@ export class TopMenuComponent implements OnInit {
       });
     }
   }
- 
+
   helpNow() {
     if (this.apportisService.isConnected) {
       this.isHelpNowRequested = true;
@@ -225,7 +247,7 @@ export class TopMenuComponent implements OnInit {
     //getting browser type and ipaddress
     info.browserType = this.getBrowserType();
     info.ip = this.userService.getIpaddress();
-    info.secretCode="";
+    info.secretCode = "";
 
     this.patientService.helpNow(info).subscribe(status => {
       if (!status) {
@@ -276,9 +298,10 @@ export class TopMenuComponent implements OnInit {
   getOrganizationLogo() {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
-        this.userOrganizationType= data.organizationTypeId;
-        if(this.userOrganizationType==7){  //organisation type (7==hospital)//
-this.is_hospital_organisation=true;
+        this.userOrganizationType = data.organizationTypeId;
+        console.log("dddf", this.userOrganizationType)
+        if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (7==hospital)//
+          this.is_hospital_organisation = true;
         }
         if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
           this.themeService.orgLogoImageUrl.next(data.orgLogoUrl);
