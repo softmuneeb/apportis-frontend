@@ -43,10 +43,12 @@ export class PatientCheckinComponent implements OnInit {
     });
   }
   getOrganisationDetails() {
+    debugger;
+    
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
         this.orgDetails=data;
-        if (data.waitingRoomlevelId == Constants.ClinicWaitingRoomLevel) {
+        if (data.waitingRoomlevel == Constants.ClinicWaitingRoomLevel) {
           this.is_clinic_level_waiting_room = true;
         }
       });

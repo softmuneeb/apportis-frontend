@@ -43,7 +43,7 @@ export class TopMenuComponent implements OnInit {
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
-  userOrganizationType: number;
+  userOrganizationType: string;
   is_hospital_organisation: boolean = false;
 
   constructor(private userService: UserService
@@ -185,7 +185,7 @@ export class TopMenuComponent implements OnInit {
             }
           });
         }
-        
+
         else {
           this.apportisService.connection.off('helpNowRequested');
           this.userService.enableEmergency(false).subscribe();
@@ -299,8 +299,7 @@ export class TopMenuComponent implements OnInit {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
         this.userOrganizationType = data.organizationTypeId;
-        console.log("dddf", this.userOrganizationType)
-        if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (7==hospital)//
+        if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (hospital)//
           this.is_hospital_organisation = true;
         }
         if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
