@@ -26,12 +26,12 @@ debugger;
 
 
 
-  getCheckInInfo(patientId) {
-    return this.http.get(this.baseUrl + '/waitingroom/info?patientId='+patientId);
+  getCheckInInfo(patientId,waitingroomlevel) {
+    return this.http.get(this.baseUrl + '/waitingroom/info?patientId='+patientId +"&wrlt="+waitingroomlevel);
   }
 
+
   getwaitingroomlimit(checkinData){
-debugger;
     return this.http.post(this.baseUrl + "/waitingroom/Limit",checkinData);
 
   }

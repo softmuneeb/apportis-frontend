@@ -21,22 +21,24 @@ export class PatientCheckinComponent implements OnInit {
   clinicianid: number;
   clinicId: number;
   is_clinician_level_waiting_room: boolean = false;
-  patientCheckinData =new  checkininfo();
+  patientCheckinData = new checkininfo();
   appUserdata: any = [];
   orgDetails: any;
   usercheckininfo: any[];
+  is_availabel_checkininfo: boolean;
+  is_error: boolean = false;
   constructor(private router: Router,
     private adminService: AdminService,
     private appointmentService: AppointmentService,
     private userService: UserService,
     private orgService: OrgService,
     private checkinService: CheckinService,
-    private notifier : NotifierService) { }
+    private notifier: NotifierService) { }
 
   ngOnInit() {
+    this.getOrganisationDetails();
     this.getClinicList();
     this.getUserdetails();
-    this.getOrganisationDetails();
 
   }
   getUserdetails() {
@@ -45,17 +47,10 @@ export class PatientCheckinComponent implements OnInit {
         this.appUserdata = info;
         this.checkInInfo();
       }
-      // console.log("sdsd", this.appUserdata.apportisUserId)
     });
   }
 
-  checkInInfo() {
-    const patientId = this.appUserdata.apportisUserId;
-    this.checkinService.getCheckInInfo(patientId).subscribe((info: any) => {
-      this.usercheckininfo = info;
-    });
 
-  }
 
   getOrganisationDetails() {
 
@@ -68,6 +63,19 @@ export class PatientCheckinComponent implements OnInit {
       });
   }
 
+  checkInInfo() {
+    const waitingroomlevel = this.orgDetails.waitingRoomlevel
+    const patientId = this.appUserdata.apportisUserId;
+    this.checkinService.getCheckInInfo(patientId,waitingroomlevel).subscribe((info: any) => {
+      this.usercheckininfo = info;
+      if (info.clinicianId != null ) {
+        
+        this.is_availabel_checkininfo = true;
+      }
+    });
+
+  }
+
 
   getClinicList() {
     this.adminService.getClinicList().subscribe(
@@ -76,6 +84,7 @@ export class PatientCheckinComponent implements OnInit {
       });
   }
   getClinicianList(event: any) {
+
     const clinicid = event.itemData.clinicId;
 
 
@@ -87,27 +96,64 @@ export class PatientCheckinComponent implements OnInit {
 
 
   checkIn() {
-   
+    debugger;
     this.patientCheckinData.patientId = this.appUserdata.apportisUserId;
     this.patientCheckinData.waitingRoomType = this.orgDetails.waitingRoomlevel
+    if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
+      if ((this.patientCheckinData.clinicId != null && this.patientCheckinData.clinicId != undefined) && (this.patientCheckinData.clinicianId != null && this.patientCheckinData.clinicianId != undefined)) {
+        this.saveCheckin();
+      }
+      else {
+        this.is_error = true;
+      }
+
+
+    }
+    else if (this.orgDetails.waitingRoomlevel == Constants.ClinicWaitingRoomLevel && (this.patientCheckinData.clinicId != null || this.patientCheckinData.clinicId != undefined)) {
+      this.saveCheckin();
+
+    }
+
+    else {
+      this.is_error = true;
+    }
+  }
+
+
+
+
+  saveCheckin() {
 
     this.checkinService.getwaitingroomlimit(this.patientCheckinData).subscribe((data: any) => {
-      if (data) {
-        if(data.limit < 10){
-          this.checkinService.addWaitingRoomCheckin(this.patientCheckinData).subscribe((data: any) => {
-            if (data) {
-              this.notifier.getConfig().behaviour.autoHide = 5000;
-              this.notifier.notify('success', 'Your checkin has been saved!')
-            }
-          });
-        }
-        else {
+      const limit = data;
+
+
+
+      if (limit < 10) {
+        debugger;
+        this.checkinService.addWaitingRoomCheckin(this.patientCheckinData).subscribe((data: any) => {
+          const checkin = data;
+          if (checkin == true) {
+            this.notifier.getConfig().behaviour.autoHide = 5000;
+            this.notifier.notify('success', 'Your checkin has been saved!')
+          }
+        });
+      }
+      else {
+        if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
           this.notifier.getConfig().behaviour.autoHide = 5000;
-          this.notifier.notify('success', 'Your checkin has been saved!')
+          this.notifier.notify('fail', 'waiting room is full please select another clinic/clinician')
+        }
+        else if(this.orgDetails.waitingRoomlevel == Constants.ClinicWaitingRoomLevel) {
+          this.notifier.getConfig().behaviour.autoHide = 5000;
+          this.notifier.notify('fail', 'waiting room is full please select another clinic')
         }
       }
-     
+
+this.checkInInfo();
 
     });
   }
+
+
 }

@@ -4,24 +4,26 @@
   </div>
 </div>
 <div class="container-fluid" style="padding-top: 10px;">
-  <div class="row">
+  <div class="row" >
     <div class="col-md-3 form-group" >
-      <label class="control-label" for="role">Clinics:</label>
+      <label class="control-label" for="role">Clinics:</label> 
       <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="patientCheckinData.clinicId"
-        [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select clinic'"
+        [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select clinic'"  [disabled]="is_availabel_checkininfo"
         (select)="getClinicianList($event)"></ejs-dropdownlist>
+        <label class="error-label" *ngIf="is_error && !patientCheckinData.clinicId" >* Please Choose clinic </label>
     </div>
     <div class="col-md-3" *ngIf="is_clinician_level_waiting_room">
       <label>Clinician:</label>
       <ejs-dropdownlist [dataSource]='clinicianlist' [(ngModel)]="patientCheckinData.clinicianId"
-        [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]="'Select clinician'">
+        [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]="'Select clinician'"  [disabled]="is_availabel_checkininfo"  >
       </ejs-dropdownlist>
+      <label class="error-label" *ngIf="is_error && ! patientCheckinData.clinicianId" >* Please Choose clinician </label>
     </div>
     <div class="col-md-3">
       <div style="padding-top: 35px;">
-        <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="checkIn();" type="reset">Check-In</button>
+        <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="checkIn();" type="reset"  [disabled]="is_availabel_checkininfo">Check-In</button>
       </div>
-
+    
     </div>
 
   </div>
@@ -29,47 +31,49 @@
 
   <div class="container" style="padding-top: 50px; padding-left: 20px;">
 
-    <div class="col-md-4" style="text-align: center;"><label>Check-In Info</label></div>
-    <div class="row">
+    <div class="col-md-6" style="text-align: center;" *ngIf="is_availabel_checkininfo"><label>Check-In Info</label></div>
+    <div class="row" *ngIf="is_availabel_checkininfo">
 
-      <div class="col-md-5" style="border: solid 0.8px;">
-        <div class="row">
-          <div class="col-md-6">
-            Clinic Name:
+      <div class="col-md-6" style="border: solid 1px; min-height: 20px;">
+        <div class="container" style="margin-top: 15px; margin-bottom: 15px;">
+          <div class="row">
+            <div class="col-md-6">
+              Clinic name: 
+            </div>
+            <div class="col-md-6">
+              {{usercheckininfo.clinicName}}
+            </div>
           </div>
-          <div class="col-md-6">
-            abc
+          <div class="row"  *ngIf="is_clinician_level_waiting_room">
+            <div class="col-md-6">
+              Clinician name:
+            </div>
+            <div class="col-md-6">
+              {{usercheckininfo.clinicianName}}
+  
+            </div>
           </div>
-        </div>
-        <div class="row">
-          <div class="col-md-6">
-            Clinician Name:
-          </div>
-          <div class="col-md-6">
-            test
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col-md-6">
-            Check-In Date:
-          </div>
-          <div class="col-md-6">
-            12/10/2020
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="col-md-6">
-            Status:
-          </div>
-          <div class="col-md-6">
-            Progress
+  
+    
+  
+          <div class="row">
+            <div class="col-md-6">
+              Status:
+            </div>
+            <div class="col-md-6">
+              {{usercheckininfo.status}}
+  
+              
+            </div>
           </div>
         </div>
+        
 
 
       </div>
+    </div>
+    <div class="row" *ngIf="!is_availabel_checkininfo">
+<label> You dont have any check-In informations</label>
     </div>
   </div>
 
