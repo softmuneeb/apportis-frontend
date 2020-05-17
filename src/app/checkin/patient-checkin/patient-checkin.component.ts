@@ -7,6 +7,7 @@ import { OrgService } from 'src/app/organization/org.service';
 import { Constants } from 'src/app/app.constants';
 import { CheckinService } from '../checkin.service';
 import { checkininfo } from '../checkin-info';
+import { NotifierService } from 'angular-notifier';
 
 
 @Component({
@@ -20,43 +21,47 @@ export class PatientCheckinComponent implements OnInit {
   clinicianid: number;
   clinicId: number;
   is_clinician_level_waiting_room: boolean = false;
-  public  patientCheckinData= new checkininfo;
-  appUserdata: any=[];
+  patientCheckinData =new  checkininfo();
+  appUserdata: any = [];
   orgDetails: any;
-  usercheckininfo: any;
+  usercheckininfo: any[];
   constructor(private router: Router,
     private adminService: AdminService,
     private appointmentService: AppointmentService,
     private userService: UserService,
     private orgService: OrgService,
-    private checkinService: CheckinService) { }
+    private checkinService: CheckinService,
+    private notifier : NotifierService) { }
 
   ngOnInit() {
     this.getClinicList();
     this.getUserdetails();
     this.getOrganisationDetails();
-   
+
   }
   getUserdetails() {
     this.userService.getUserInfo().subscribe((info: any) => {
-      if(info){
-        this.appUserdata=info;
+      if (info) {
+        this.appUserdata = info;
         this.checkInInfo();
       }
-  console.log("sdsd",this.appUserdata.apportisUserId)
+      // console.log("sdsd", this.appUserdata.apportisUserId)
     });
   }
-  checkInInfo(){
-    this.checkinService.getCheckInInfo(this.appUserdata.apportisUserId).subscribe((info: any) => {
-      this.usercheckininfo=info;
+
+  checkInInfo() {
+    const patientId = this.appUserdata.apportisUserId;
+    this.checkinService.getCheckInInfo(patientId).subscribe((info: any) => {
+      this.usercheckininfo = info;
     });
+
   }
+
   getOrganisationDetails() {
-    debugger;
-    
+
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
-        this.orgDetails=data;
+        this.orgDetails = data;
         if (data.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
           this.is_clinician_level_waiting_room = true;
         }
@@ -72,22 +77,37 @@ export class PatientCheckinComponent implements OnInit {
   }
   getClinicianList(event: any) {
     const clinicid = event.itemData.clinicId;
-  
 
-    this.checkinService.getClinicianList(clinicid).subscribe((data:any)=> {
-      
+
+    this.checkinService.getClinicianList(clinicid).subscribe((data: any) => {
+
       this.clinicianlist = data;
     });
   }
 
-  checkIn() {
-    // this.patientCheckinData.patientId=this.appUserdata.apportisUserId;
-    // this.patientCheckinData.waitingRoomLevel= this.orgDetails.waitingRoomlevelId
-    this.checkinService.addWaitingRoomCheckin(this.patientCheckinData).subscribe((data: any) => {
-      if(data){
-      console.log("data",data)
 
+  checkIn() {
+   
+    this.patientCheckinData.patientId = this.appUserdata.apportisUserId;
+    this.patientCheckinData.waitingRoomType = this.orgDetails.waitingRoomlevel
+
+    this.checkinService.getwaitingroomlimit(this.patientCheckinData).subscribe((data: any) => {
+      if (data) {
+        if(data.limit < 10){
+          this.checkinService.addWaitingRoomCheckin(this.patientCheckinData).subscribe((data: any) => {
+            if (data) {
+              this.notifier.getConfig().behaviour.autoHide = 5000;
+              this.notifier.notify('success', 'Your checkin has been saved!')
+            }
+          });
+        }
+        else {
+          this.notifier.getConfig().behaviour.autoHide = 5000;
+          this.notifier.notify('success', 'Your checkin has been saved!')
+        }
       }
+     
+
     });
   }
 }

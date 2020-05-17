@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
+import { HttpClient } from '@angular/common/http';
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root' 
 })
 export class CheckinService {
 
@@ -14,7 +14,7 @@ export class CheckinService {
 
   addWaitingRoomCheckin(checkinData){
 debugger;
-    return this.http.post(this.baseUrl +'/waitingroom/test',checkinData);
+    return this.http.post(this.baseUrl +'/waitingroom/checkin',checkinData);
 
   }
 
@@ -24,9 +24,17 @@ debugger;
 
   }
 
-  getCheckInInfo(patientId){
-    return this.http.get(this.baseUrl + '/waitingroom/info?patientId='+patientId);
 
+
+  getCheckInInfo(patientId) {
+    return this.http.get(this.baseUrl + '/waitingroom/info?patientId='+patientId);
+  }
+
+  getwaitingroomlimit(checkinData){
+debugger;
+    return this.http.post(this.baseUrl + "/waitingroom/Limit",checkinData);
 
   }
+
+
 }

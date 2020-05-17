@@ -11,7 +11,7 @@
         [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select clinic'"
         (select)="getClinicianList($event)"></ejs-dropdownlist>
     </div>
-    <div class="col-md-3" *ngIf="!is_clinician_level_waiting_room">
+    <div class="col-md-3" *ngIf="is_clinician_level_waiting_room">
       <label>Clinician:</label>
       <ejs-dropdownlist [dataSource]='clinicianlist' [(ngModel)]="patientCheckinData.clinicianId"
         [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]="'Select clinician'">
