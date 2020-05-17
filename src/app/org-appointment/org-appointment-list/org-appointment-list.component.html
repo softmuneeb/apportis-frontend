@@ -19,7 +19,7 @@
     </div>
 
     <div class="accordion" id="accordionExample" style="color: rgba(0,0,0,.87);">
-        <div *ngFor="let type of orgAppointmentDetailList; let index=index; let odd=odd; let even=even;">
+        <div *ngFor="let type of orgAppointmentList; let index=index; let odd=odd; let even=even;">
             <div class="row tb-row" [ngClass]="{odd: odd, even: even}">
                 <div class="tb-row-content col-6" data-toggle="collapse" [attr.data-target]="'#' + generateElementId(type.appointmentTypeId)"
                     aria-expanded="true" aria-controls="collapseOne">

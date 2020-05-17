@@ -18,6 +18,10 @@ export class OrgAppointmentService {
     return this.http.get(this.orgAppApiUrl + "/appointmenttypelist");
   }
 
+  getOrgAppointmentListWithSlots(){
+    return this.http.get(this.orgAppApiUrl + "/appointmenttypes_withslots");
+  }
+
   getOrgAppointmentDetails(apptId) {
     return this.http.get(this.orgAppApiUrl + "/appointmenttypeinfo/?orgAppointmentTypeId=" + apptId);
   }

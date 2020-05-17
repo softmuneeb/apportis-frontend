@@ -38,24 +38,24 @@ export class OrgAppointmentListComponent implements OnInit {
     }
     getOrgAppointmentList() {
         this.orgAppointmentList=[];
-        this.apptService.getOrgAppointmentList().subscribe(
+        this.apptService.getOrgAppointmentListWithSlots().subscribe(
             (data: any) => {
                 this.orgAppointmentList = data;
-                this.getAppointmentDetails();
+             //   this.getAppointmentDetails();
             }
         )
     }
 
-    getAppointmentDetails() {
-        this.orgAppointmentDetailList=[];
-        for (let appointmentType of this.orgAppointmentList) {
-            this.apptService.getOrgAppointmentDetails(appointmentType.appointmentTypeId).subscribe(
-                (data: any) => {
-                    this.orgAppointmentDetailList.push(data);
-                }
-            );
-        }
-    }
+    // getAppointmentDetails() {
+    //     this.orgAppointmentDetailList=[];
+    //     for (let appointmentType of this.orgAppointmentList) {
+    //         this.apptService.getOrgAppointmentDetails(appointmentType.appointmentTypeId).subscribe(
+    //             (data: any) => {
+    //                 this.orgAppointmentDetailList.push(data);
+    //             }
+    //         );
+    //     }
+    // }
 
     editOrgAppointment(element: any) {
         this.router.navigate(['/app/appointmenttype/info', element.appointmentTypeId]);
