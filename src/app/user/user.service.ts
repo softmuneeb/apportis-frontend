@@ -143,9 +143,8 @@ export class UserService {
   }
 
   public enableEmergency(enable: boolean) {
-    debugger;
     this.isReadyForEmergency = enable;
-    return this.http.post(this.userApiUrl + '/TeleMedicineEnable?enable=' + enable, null);
+    return this.http.post(this.userApiUrl + '/EmergencyEnable?enable=' + enable, null);
   }
   public teleMedicine(enable: boolean) {
     this.isReadyForEmergency = enable;

@@ -161,7 +161,6 @@ export class TopMenuComponent implements OnInit {
   }
 
   public emergencyChanged() {
-    debugger;
     if (this.apportisService.isConnected) {
       if (this.userOrganizationType == Constants.Opi_org) { // check organisation type  like hospital or opi
 
