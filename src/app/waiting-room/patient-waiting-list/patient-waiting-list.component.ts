@@ -33,19 +33,22 @@ export class PatientWaitingListComponent implements OnInit {
   ngOnInit() {
     this.getOrganisationDetails();
     this.getUserdetails();
-    debugger;
-    // let connected = this.apportisHubservice.connected.subscribe((status) => {
+    let connected = this.apportisHubservice.connected.subscribe((status) => {
+      if (status && this.apportisHubservice.connection){
+        if (this.apportisHubservice.connection) {
 
-    if (this.apportisHubservice.connection) {
-
-      this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any) => {
-       if (objAppt) {
-          this.getpatientList();
-
+          this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any) => {
+           if (objAppt) {
+              this.getpatientList();
+    
+            }
+          });
         }
-      });
-    }
-  // });
+        if (connected)
+          connected.unsubscribe();
+      }
+    });
+    
 
   }
 

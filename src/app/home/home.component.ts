@@ -56,14 +56,12 @@ export class HomeComponent implements OnInit {
             this.showCheckIn = true;
           }
         });
-// added
         this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any,name:any) => {
           if (objAppt) {
             this.patientname=name;
             this.waiting_room_CheckIn = true;
           }
         });
-        //added
         if (connected)
           connected.unsubscribe();
       }
