@@ -166,7 +166,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
         _this.publisher.unPublish();
         _this.changeDetectorRef.detectChanges();
         setTimeout(() => {
-            _this.redirect();
+           // _this.redirect();
         }, 2000);
 
     }
