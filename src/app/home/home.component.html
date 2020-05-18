@@ -35,3 +35,18 @@
         </div>
     </div>
 </div>
+<div class="info-popup" style="width:315px;" *ngIf="waiting_room_CheckIn">
+    <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true" ></audio>
+ 
+    <div style="margin:12px;">
+        <div style="margin-left:10px;">
+            <div>The client ( {{patientname}} ) has checked in waiting room. Checkin now?</div>
+        </div>
+        <div style="margin-top: 10px;margin-left: 10px;">
+            <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block" 
+                (click)="confirmWaitingRoomCheckIn()">Confirm</button>
+        
+        </div>
+    </div>
+</div>
+

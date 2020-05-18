@@ -14,6 +14,8 @@ import { PatientService } from '../patient/patient.service';
 export class HomeComponent implements OnInit {
 
   public showCheckIn: boolean = false;
+  public waiting_room_CheckIn: boolean = false;
+
   public objAppt: any = {};
   private browserType;
   private ipAddress;
@@ -38,6 +40,7 @@ export class HomeComponent implements OnInit {
     { icon: 'fas fa-user-check', menu: 'Check-In', route:'/app/checkin', role: Role.Patient },
 
   ];
+  patientname: any;
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
     , private patientService: PatientService
@@ -53,6 +56,14 @@ export class HomeComponent implements OnInit {
             this.showCheckIn = true;
           }
         });
+// added
+        this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any,name:any) => {
+          if (objAppt) {
+            this.patientname=name;
+            this.waiting_room_CheckIn = true;
+          }
+        });
+        //added
         if (connected)
           connected.unsubscribe();
       }
@@ -63,7 +74,10 @@ export class HomeComponent implements OnInit {
     this.showCheckIn = false;
 
   }
+  confirmWaitingRoomCheckIn(){
+    this.waiting_room_CheckIn = false;
 
+  }
   public confirmCheckIn() {
     this.showCheckIn = false;
     var _this = this;

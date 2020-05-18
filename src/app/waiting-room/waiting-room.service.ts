@@ -11,7 +11,8 @@ export class WaitingRoomService {
 
 
   
-  getpatientList() {
-    return this.http.get(this.baseUrl + "/waitingRoom/list");
+  getpatientList(WaitingRoomLevelType) {
+    return this.http.get(this.baseUrl + "/waitingRoom/waitingroom-info?waitingRoomType="+WaitingRoomLevelType);
+
   }
 }

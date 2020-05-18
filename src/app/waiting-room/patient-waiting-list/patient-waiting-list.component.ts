@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Routes, RouterModule, Router } from '@angular/router';
 import { WaitingRoomService } from '../waiting-room.service';
+import { UserService } from 'src/app/user/user.service';
+import { OrgService } from 'src/app/organization/org.service';
+import { ApportisHubService } from 'src/app/apportis.hub.service';
 @Component({
   selector: 'app-patient-waiting-list',
   templateUrl: './patient-waiting-list.component.html',
@@ -8,38 +11,78 @@ import { WaitingRoomService } from '../waiting-room.service';
 })
 export class PatientWaitingListComponent implements OnInit {
 
-  patientList:any[] = [
-    {pid: 1, appoinmentdate: '15/05/2020', name: 'patient1 ', Status: 'In-Queue' ,Address:'Ohio'},
-    {pid: 4, appoinmentdate: '15/05/2020', name: 'patient2 ', Status: 'Completed',Address:'Texas' },
-    {pid: 5, appoinmentdate: '15/05/2020', name: 'patient3 ', Status: 'In-Progress',Address:'abd' },
-    {pid: 2, appoinmentdate: '15/05/2020', name: 'patient4 ', Status: 'In-Queue' ,Address:'Texas'},
-    {pid: 3, appoinmentdate: '15/05/2020', name: 'patient5 ', Status: 'In-Queue' ,Address:'Newyork'},
-  ];
-pattients_in_queue:number
-pattients_in_completed: number;
-pattients_in_progress: number;
-  In_queue_patients: any[];
- 
+
+  pattients_in_queue: number
+  pattients_in_completed: number;
+  pattients_in_progress: number;
+  appUserdata: any = [];
+  orgDetails: any = [];
+  clinicianId: any;
+  patientList: any = [];
+  is_patient_availabel: boolean = false;
+  waitingroomlevel: any;
+
 
   constructor(private router: Router,
-    private waitingroomservice: WaitingRoomService ) { }
+    private waitingroomservice: WaitingRoomService,
+    private userService: UserService,
+    private orgservice: OrgService,
+    private apportisHubservice: ApportisHubService
+  ) { }
 
   ngOnInit() {
-  this.In_queue_patients= this.patientList.filter(obj => obj.Status == 'In-Queue');
-    this.pattients_in_queue = this.patientList.filter(obj => obj.Status == 'In-Queue').length;
-    this.pattients_in_completed = this.patientList.filter(obj => obj.Status == 'Completed').length;
-    this.pattients_in_progress = this.patientList.filter(obj => obj.Status == 'In-Progress').length;
+    this.getOrganisationDetails();
+    this.getUserdetails();
+    debugger;
+    // let connected = this.apportisHubservice.connected.subscribe((status) => {
 
-    this.getpatientList();
+    if (this.apportisHubservice.connection) {
+
+      this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any) => {
+       if (objAppt) {
+          this.getpatientList();
+
+        }
+      });
+    }
+  // });
+
   }
-  getpatientList(){
-    this.waitingroomservice.getpatientList().subscribe((list: any) => {
-      // if (list) {
-      //   this.patientList = list;
-      // }
+
+  getUserdetails() {
+    this.userService.getUserInfo().subscribe((info: any) => {
+      if (info) {
+        this.appUserdata = info;
+        this.clinicianId = this.appUserdata.apportisUserId;
+
+
+      }
     });
   }
-  connect(pList){
+
+  getOrganisationDetails() {
+
+    this.orgservice.getCurrentOrganizationDetails().subscribe(
+      (data: any) => {
+        this.orgDetails = data;
+        this.waitingroomlevel=this.orgDetails.waitingRoomlevel;
+        this.getpatientList();
+
+      });
+  }
+
+  getpatientList() {
+
+    this.waitingroomservice.getpatientList(this.waitingroomlevel).subscribe((list: any) => {
+      if (list) {
+        this.patientList = list;
+        if (this.patientList.length > 0) {
+          this.is_patient_availabel = true;
+        }
+      }
+    });
+  }
+  connect(pList) {
 
   }
 

@@ -136,6 +136,8 @@ export class PatientCheckinComponent implements OnInit {
           if (checkin == true) {
             this.notifier.getConfig().behaviour.autoHide = 5000;
             this.notifier.notify('success', 'Your checkin has been saved!')
+            this.checkInInfo();
+
           }
         });
       }
@@ -143,10 +145,14 @@ export class PatientCheckinComponent implements OnInit {
         if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
           this.notifier.getConfig().behaviour.autoHide = 5000;
           this.notifier.notify('fail', 'waiting room is full please select another clinic/clinician')
+          this.checkInInfo();
+
         }
         else if(this.orgDetails.waitingRoomlevel == Constants.ClinicWaitingRoomLevel) {
           this.notifier.getConfig().behaviour.autoHide = 5000;
           this.notifier.notify('fail', 'waiting room is full please select another clinic')
+          this.checkInInfo();
+
         }
       }
 

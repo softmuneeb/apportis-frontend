@@ -9,20 +9,24 @@
         <div class="col-md-12 div-border">
 
             <div class="container" style="padding-top: 15px;">
-                <table class="table table-striped table-sm  ">
+                <table class="table table-striped table-sm" *ngIf="is_patient_availabel">
                     <thead>
                         <tr>
                             <th>Sl.No</th>
-                            <th scope="col">Patient Name</th>
+                            <th scope="col">Client</th>
                             <th scope="col"> Address </th>
+                            <th  scope="col">Clinic Name </th>
+                            <th scope="col">Check-In Time   </th>
                             <th scope="col">Action</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let pList of In_queue_patients; let i = index" >
+                        <tr *ngFor="let pList of patientList; let i = index" >
                             <td> {{i+1}} </td>
-                            <td> {{pList.name}}</td>
-                            <td>{{pList.Address}}</td>
+                            <td> {{pList.patientName}}</td>
+                            <td>{{pList.address}}</td>
+                            <td>{{pList.clinicName}}</td>
+                            <td>{{pList.checkinTime | date}}</td>
                             <td>
                                 <span class="padright">
 
@@ -35,6 +39,9 @@
                         </tr>
                     </tbody>
                 </table>
+                <div style="text-align: center;"  *ngIf="!is_patient_availabel">
+                    <label> Waiting room is empty!</label>
+                </div>
             </div>
         </div>
         <!-- <div class="col-md-3 div-border" style="margin-left: 50px; max-height: 150px;">
