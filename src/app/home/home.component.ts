@@ -5,6 +5,9 @@ import { ApportisHubService } from '../apportis.hub.service';
 import { StringUtil } from '../common/utils/string.util';
 import { Router } from '@angular/router';
 import { PatientService } from '../patient/patient.service';
+import { constants } from 'os';
+import { Constants } from '../app.constants';
+import { empty } from 'rxjs';
 
 @Component({
   selector: 'app-home',
@@ -15,7 +18,8 @@ export class HomeComponent implements OnInit {
 
   public showCheckIn: boolean = false;
   public waiting_room_CheckIn: boolean = false;
-
+ public orgType : any;
+public waitingRoomType;
   public objAppt: any = {};
   private browserType;
   private ipAddress;
@@ -32,12 +36,12 @@ export class HomeComponent implements OnInit {
     { icon: 'fas fa fa-calendar-alt', menu: 'Availability', route: '/app/availability', role: Role.Clinician  },
     { icon: 'fas fa fa-calendar-check', menu: 'Appointments', route: '/app/appointment/list', role: Role.Clinician },
     { icon: 'fas fa fa-calendar', menu: 'Appointments', route: '/app/appointment/patientlist', role: Role.Patient },
+    { icon: 'fas fa-user-friends', menu: 'Waiting Room', route: '/app/waitingroom', role: Role.Clinician },
     { icon: 'fas fa-users', menu: 'Clients', route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fas fa fa-bullhorn', menu: 'Announcements', route: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fas fa-map-marker', menu: 'Appointment Types', route: '/app/appointmenttype/list' ,role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
-    { icon: 'fas fa-file-export', menu: 'Resources', route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin+Role.Clinician+Role.Patient },
-    { icon: 'fas fa-user-friends', menu: 'Waiting Room', route: '/app/waitingroom', role: Role.Clinician },
     { icon: 'fas fa-user-check', menu: 'Check-In', route:'/app/checkin', role: Role.Patient },
+    { icon: 'fas fa-file-export', menu: 'Resources', route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin+Role.Clinician+Role.Patient },
 
   ];
   patientname: any;
@@ -128,8 +132,21 @@ export class HomeComponent implements OnInit {
       if (item.role == '')
         return item;
       for (let i = 0; i < userInfo.roles.length; i++) {
-        if (item.role.indexOf(userInfo.roles[i]) > -1)
-          return item;
+        if (item.role.indexOf(userInfo.roles[i]) > -1){
+          if(item.menu == "Waiting Room" || item.menu=="Check-In"){
+            if(userInfo.orgType==Constants.Hospital_org){
+           
+              return item;
+            }
+           
+          }
+          
+          else{
+            return item;
+           }
+
+        }
+        
       }
     });
   }
