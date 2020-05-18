@@ -125,8 +125,9 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                 this.session.off('streamDestroyed');
                                 this.session.off('streamCreated');
                                 //this.publisher.unPublish();
+                                console.log("check");
                                 setTimeout(() => {
-                                    _this.redirect();
+                                   // _this.redirect();
                                 }, 1000);
                             });
                         });
@@ -165,6 +166,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
         _this.unsubscribe();
         _this.publisher.unPublish();
         _this.changeDetectorRef.detectChanges();
+        console.log("check_close");
         setTimeout(() => {
            // _this.redirect();
         }, 2000);

@@ -98,6 +98,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
               this.session.off('streamDestroyed');
               this.session.off('streamCreated');
               this.publisher.unpublish();
+              console.log("check_clinician");
               this.redirect();
             });
           });
