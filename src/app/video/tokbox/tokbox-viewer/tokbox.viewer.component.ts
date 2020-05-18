@@ -54,6 +54,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     localStream: OT.Stream;
     isPatient: boolean = false;
     isAnonymous: boolean = false;
+    clTimeout;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -124,8 +125,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.ngZone.run(() => {
                                 this.session.off('streamDestroyed');
                                 this.session.off('streamCreated');
-                                _this.layout();
-                                _this.changeDetectorRef.detectChanges();
+                                debugger;
+                                _this.flexlayout();
                             });
                         });
                     })
@@ -196,5 +197,17 @@ export class TokboxComponent implements OnInit, OnDestroy {
         else
             this.router.navigate(['/signin']);
     }
+
+    flexlayout() {
+        var _this=this;
+         ///window.dispatchEvent(new Event('resize'));
+         clearTimeout(_this.clTimeout);
+             _this.clTimeout = setTimeout(function () {
+               if (_this.layout != undefined){
+                 _this.layout();
+                 _this.changeDetectorRef.detectChanges();
+               }
+             }, 1000);
+       }
 }
 
