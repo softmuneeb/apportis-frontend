@@ -69,4 +69,18 @@
     </div>
   </div>
 </div>
+<div *ngIf="isclinicianCheckIn" class="info-popup" style="width:315px;">
+  <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true" ></audio>
+  <div style="margin:12px;">
+    <div style="margin-left:10px;">
+      A Clinician is wating in emergency room. Do you want to attend?
+    </div>
+    <div style="margin-top: 10px;margin-left: 10px;">
+      <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block" 
+        (click)="ClinicainCheckInConfirm()">Confirm</button>
+      <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px" class="btn btn-apportis-primary-theme btn-block" 
+        (click)="isclinicianCheckIn = false">Cancel</button>
+    </div>
+  </div>
+</div>
 <app-msg-box #msgbox></app-msg-box>

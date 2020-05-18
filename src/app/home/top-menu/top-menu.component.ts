@@ -28,6 +28,7 @@ export class TopMenuComponent implements OnInit {
   public isOrgSwitched: boolean = false;
   public isReadyForEmergency: boolean = false;
   public showHelp: boolean = false;
+  public isclinicianCheckIn: boolean = false;
   private patientId;
   private uniqueId;
   private patientLat;
@@ -36,6 +37,8 @@ export class TopMenuComponent implements OnInit {
   private ipAddress;
   private ip;
   private secretCode;
+  private clinicianId;
+  private sessionId;
   profileImageUrl: any;
   orgLogoImageUrl: string;
   public isHelpNowRequested: boolean = false;
@@ -68,7 +71,8 @@ export class TopMenuComponent implements OnInit {
         this.userInfoLoaded.emit(info);
 
         if (this.role == Role.Patient || this.role == Role.Clinician) {
-          this.apportisService.iniitializeHub();
+          this.apportisService.iniitializeHub();  
+          this.clinicianCheckIn();
         }
 
       });
@@ -77,6 +81,7 @@ export class TopMenuComponent implements OnInit {
         this.orgLogoImageUrl = logo;
       });
     }
+   
   }
 
   onToggleSidebar() {
@@ -160,6 +165,54 @@ export class TopMenuComponent implements OnInit {
     });
   }
 
+  public ClinicainCheckInConfirm() {
+    
+    this.isclinicianCheckIn = false;
+    //get county and zip
+    var _this = this;
+    console.log(this.patientLng,this.patientLat)
+    var geocoder = new google.maps.Geocoder();
+    geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
+      var zipcode = "";
+      var county = "";
+      if (results[1]) {
+        for (var i = 0; i < results.length; i++) {
+          if (results[i].types[0] === "postal_code") {
+            zipcode = results[i].address_components[0].long_name;
+          }
+          if (results[i].types[0] === "administrative_area_level_2") {
+            county = results[i].address_components[0].long_name;
+          }
+        }
+        
+         var session = {
+              appointmentId: 0,
+              patientId: _this.patientId,
+              clinicianId: _this.clinicianId,
+              anonymousUserId: 0,
+              latitude: _this.patientLat,
+              longitude: _this.patientLng,
+              ipAddress: _this.userService.getIpaddress(),
+              browserType: _this.getBrowserType(),
+              secretCode: null,
+              uniqueId: _this.uniqueId
+            }
+        _this.patientService.insertSession(session).subscribe((res: any) => {
+        _this.patientService.patientConnected(session).subscribe((info: any) => {
+
+           // _this.router.navigate(['/clinicianvideo/show', _this.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county]);
+            _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
+
+            
+          });
+
+          
+        })
+      }
+    
+    });
+  }
+
   public emergencyChanged() {
     if (this.apportisService.isConnected) {
       if (this.userOrganizationType == Constants.Opi_org) { // check organisation type  like hospital or opi
@@ -226,7 +279,42 @@ export class TopMenuComponent implements OnInit {
     }
   }
 
-  private sendHelpNow(position) {
+  clinicianCheckIn() {
+        //if (this.apportisService.isConnected) {
+    this.apportisService.connection.on('clinicianCheckedIn', (data: any) => {
+      this.apportisService.connection.off('clinicianCheckedIn');
+      this.isclinicianCheckIn = true;
+      if (data) {
+        this.sessionId=data.sessionId
+        this.clinicianId=data.clinician
+        this.patientId=data.patientId
+
+        if (this.apportisService.isConnected) {
+          this.isclinicianCheckIn = true;
+          navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
+            this.getposition(null);
+          }, { timeout: 3000 });
+        }
+        else {
+          this.msgbox.alert('Connection to the server is not established. Please try again after some time.', '');
+        }
+      }
+      else
+        this.msgbox.alert('Patient not available this time. Please try again after some time.', '');
+    });
+  //}
+  }
+
+  getposition(position){
+    let info: any = {};
+    if (position) {
+      this.patientLat = position.coords.latitude;
+      this.patientLng = position.coords.longitude;
+      // console.log("latlom",this.patientLng)
+    }
+  }
+
+  private sendHelpNow(position)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   {
     this.apportisService.connection.on('ClinicianAvailable', (data: any) => {
       this.apportisService.connection.off('ClinicianAvailable');
       this.isHelpNowRequested = false;

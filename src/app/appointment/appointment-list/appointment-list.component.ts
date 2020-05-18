@@ -7,6 +7,7 @@ import { ApportisHubService } from '../../apportis.hub.service';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { ok } from 'assert';
 import { NotifierService } from 'angular-notifier';
+import { PatientService } from 'src/app/patient/patient.service';
 
 @Component({
   selector: 'app-appointment-list',
@@ -29,6 +30,7 @@ export class AppointmentListComponent implements OnInit {
     private router: Router
     , private userService: UserService
     , private apportisHubService: ApportisHubService,
+    private patientService:PatientService,
     private notifier: NotifierService) { }
 
 
@@ -56,12 +58,19 @@ export class AppointmentListComponent implements OnInit {
   }
   public connect(element) {
     this.userService.appointmentId = element.appointmentId;
-    this.userService.getSessionId().subscribe((info: any) => {
-      if (info) {
-        this.router.navigate(['/clinicianvideo/show', info.sessionId]);
-      }
-    });
-    //this.apportisHubService.sendMessage('Checkin', element.appointmentId);
+
+    this.patientService.connectPatient(element).subscribe((info: any) => {
+
+      this.apportisHubService.connection.on('clinicianCheckedIn', (data: any) => {
+        this.apportisHubService.connection.off('clinicianCheckedIn');
+        this.router.navigate(['/clinicianvideo/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0]);
+    
+      });
+        
+       });
+  }
+
+  getLocation(position){
 
   }
   public formatAppointmentDate(dt: string) {
