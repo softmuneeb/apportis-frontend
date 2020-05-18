@@ -97,9 +97,10 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.ngZone.run(() => {
               this.session.off('streamDestroyed');
               this.session.off('streamCreated');
-              this.publisher.unpublish();
-              console.log("check_clinician");
-              this.redirect();
+              this.publisher.unPublish();
+              setTimeout(() => {
+                _this.redirect();
+            }, 1000);
             });
           });
         })
@@ -144,13 +145,16 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
         }, 1000);
   }
   public closeVideo() {
+    var _this=this;
     this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
     })
     this.session.off('streamDestroyed');
     this.session.off('streamCreated');
     this.ngZone.run(() => {
-      this.publisher.unpublish();
-      this.redirect();
+      this.publisher.disconnect();
+      setTimeout(() => {
+        _this.redirect();
+    }, 1000);
     });
   }
 
