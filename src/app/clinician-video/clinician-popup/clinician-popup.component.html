@@ -1,10 +1,10 @@
-<div  class="container paddingtop" >
+<div  class="container paddingtop " >
   <div style="padding-bottom: 0.75rem!important;">
     <span class="popupHeading"><b>Notes</b></span>
     <a (click)="close()"><i class="fas fa-times closebtn"></i></a>
   </div>
 
-<div >
+<div class="popup" *ngIf="patientNote.length">
   <div *ngFor="let notes of patientNote" class="container">
     <div class="row " style="padding-bottom: 0.5rem!important;">
       <div class="col">
@@ -30,7 +30,7 @@
   </div>
 </div>
 
-<div *ngIf="patientNote.length == 0">
+<div *ngIf="patientNote.length == 0" style="height: 350px;">
   <label>No notes available</label>
 </div>
 </div>
