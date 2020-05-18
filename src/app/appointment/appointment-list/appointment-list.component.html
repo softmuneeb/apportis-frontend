@@ -103,12 +103,12 @@
                         <td>{{ appt.endTime}}</td>
                         <td> 
                             <div *ngIf="appt.source =='patient' ">
-                                <img src="assets/user.png" class="source-img-user" alt="user-appoinment" title="user" >                        </div>
+                                <i class="fas fa-user" title="Client" style="color: blue;"></i>
+                            </div> 
                             <div *ngIf="appt.source=='clinician' ">
-                     <img src="assets/docter.png" class="source-img" alt="Clinician" title="Clinician" >
-    
+                                <i class="fas fa-user-md" title="Clinician" style="color: green;"></i>
                             </div>
-                        </td>
+                            </td>
 
 
                     </tr>

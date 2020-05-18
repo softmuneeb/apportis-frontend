@@ -89,6 +89,7 @@ export class AppointmentListComponent implements OnInit {
     this.appointmentService.cancelAppointment( this.itemTobeDeleted).subscribe(
       (data: any) => {
         this.getAppointmentList();
+        this.getCancelledAppointmentList();
         this.notifier.notify('success', 'Resource information has been deleted')
         this.deleteConfirm = false;
       });
