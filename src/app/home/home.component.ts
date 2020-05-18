@@ -18,8 +18,8 @@ export class HomeComponent implements OnInit {
 
   public showCheckIn: boolean = false;
   public waiting_room_CheckIn: boolean = false;
- public orgType : any;
-public waitingRoomType;
+  public orgType: any;
+  public waitingRoomType;
   public objAppt: any = {};
   private browserType;
   private ipAddress;
@@ -33,15 +33,15 @@ public waitingRoomType;
     { icon: 'fas fa-sitemap', menu: 'My Organization', route: '/app/organization/info', role: Role.OrgAdmin },
     { icon: 'fas fa-map-marker', menu: 'Clinics', route: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fas fa-users', menu: 'Users', route: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
-    { icon: 'fas fa fa-calendar-alt', menu: 'Availability', route: '/app/availability', role: Role.Clinician  },
+    { icon: 'fas fa fa-calendar-alt', menu: 'Availability', route: '/app/availability', role: Role.Clinician },
     { icon: 'fas fa fa-calendar-check', menu: 'Appointments', route: '/app/appointment/list', role: Role.Clinician },
     { icon: 'fas fa fa-calendar', menu: 'Appointments', route: '/app/appointment/patientlist', role: Role.Patient },
     { icon: 'fas fa-user-friends', menu: 'Waiting Room', route: '/app/waitingroom', role: Role.Clinician },
     { icon: 'fas fa-users', menu: 'Clients', route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fas fa fa-bullhorn', menu: 'Announcements', route: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
-    { icon: 'fas fa-map-marker', menu: 'Appointment Types', route: '/app/appointmenttype/list' ,role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
-    { icon: 'fas fa-user-check', menu: 'Check-In', route:'/app/checkin', role: Role.Patient },
-    { icon: 'fas fa-file-export', menu: 'Resources', route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin+Role.Clinician+Role.Patient },
+    { icon: 'fas fa-map-marker', menu: 'Appointment Types', route: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
+    { icon: 'fas fa-user-check', menu: 'Check-In', route: '/app/checkin', role: Role.Patient },
+    { icon: 'fas fa-file-export', menu: 'Resources', route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient },
 
   ];
   patientname: any;
@@ -60,9 +60,9 @@ public waitingRoomType;
             this.showCheckIn = true;
           }
         });
-        this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any,name:any) => {
+        this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any) => {
           if (objAppt) {
-            this.patientname=name;
+            this.patientname = name;
             this.waiting_room_CheckIn = true;
           }
         });
@@ -76,7 +76,7 @@ public waitingRoomType;
     this.showCheckIn = false;
 
   }
-  confirmWaitingRoomCheckIn(){
+  confirmWaitingRoomCheckIn() {
     this.waiting_room_CheckIn = false;
 
   }
@@ -86,21 +86,21 @@ public waitingRoomType;
     _this.userService.appointmentId = _this.objAppt.appointmentId
     var geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: _this.objAppt.latitude, lng: _this.objAppt.longitude } }, function (results, status) {
-      var zipcode="";
-      var county="";
+      var zipcode = "";
+      var county = "";
       if (results[1]) {
         for (var i = 0; i < results.length; i++) {
           if (results[i].types[0] === "postal_code") {
-             zipcode = results[i].address_components[0].long_name;
+            zipcode = results[i].address_components[0].long_name;
           }
           if (results[i].types[0] === "administrative_area_level_2") {
-             county = results[i].address_components[0].long_name;
+            county = results[i].address_components[0].long_name;
           }
         }
       }
       else {
-        zipcode="";
-        county="";
+        zipcode = "";
+        county = "";
       }
 
       //call the method for insert session
@@ -132,21 +132,21 @@ public waitingRoomType;
       if (item.role == '')
         return item;
       for (let i = 0; i < userInfo.roles.length; i++) {
-        if (item.role.indexOf(userInfo.roles[i]) > -1){
-          if(item.menu == "Waiting Room" || item.menu=="Check-In"){
-            if(userInfo.orgType==Constants.Hospital_org){
-           
+        if (item.role.indexOf(userInfo.roles[i]) > -1) {
+          if (item.menu == "Waiting Room" || item.menu == "Check-In") {
+            if (userInfo.orgType == Constants.Hospital_org) {
+
               return item;
             }
-           
+
           }
-          
-          else{
+
+          else {
             return item;
-           }
+          }
 
         }
-        
+
       }
     });
   }

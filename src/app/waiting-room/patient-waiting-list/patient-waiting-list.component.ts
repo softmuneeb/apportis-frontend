@@ -12,9 +12,6 @@ import { ApportisHubService } from 'src/app/apportis.hub.service';
 export class PatientWaitingListComponent implements OnInit {
 
 
-  pattients_in_queue: number
-  pattients_in_completed: number;
-  pattients_in_progress: number;
   appUserdata: any = [];
   orgDetails: any = [];
   clinicianId: any;
@@ -27,20 +24,19 @@ export class PatientWaitingListComponent implements OnInit {
     private waitingroomservice: WaitingRoomService,
     private userService: UserService,
     private orgservice: OrgService,
-    private apportisHubservice: ApportisHubService
-  ) { }
+    private apportisHubservice: ApportisHubService) { }
 
   ngOnInit() {
     this.getOrganisationDetails();
     this.getUserdetails();
     let connected = this.apportisHubservice.connected.subscribe((status) => {
-      if (status && this.apportisHubservice.connection){
+      if (status && this.apportisHubservice.connection) {
         if (this.apportisHubservice.connection) {
 
           this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any) => {
-           if (objAppt) {
+            if (objAppt) {
               this.getpatientList();
-    
+
             }
           });
         }
@@ -48,7 +44,7 @@ export class PatientWaitingListComponent implements OnInit {
           connected.unsubscribe();
       }
     });
-    
+
 
   }
 
@@ -68,7 +64,7 @@ export class PatientWaitingListComponent implements OnInit {
     this.orgservice.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
         this.orgDetails = data;
-        this.waitingroomlevel=this.orgDetails.waitingRoomlevel;
+        this.waitingroomlevel = this.orgDetails.waitingRoomlevel;
         this.getpatientList();
 
       });

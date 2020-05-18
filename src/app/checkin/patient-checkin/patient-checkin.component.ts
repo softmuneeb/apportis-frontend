@@ -96,7 +96,7 @@ export class PatientCheckinComponent implements OnInit {
 
 
   checkIn() {
-    debugger;
+
     this.patientCheckinData.patientId = this.appUserdata.apportisUserId;
     this.patientCheckinData.waitingRoomType = this.orgDetails.waitingRoomlevel
     if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
@@ -130,7 +130,6 @@ export class PatientCheckinComponent implements OnInit {
 
 
       if (limit < 10) {
-        debugger;
         this.checkinService.addWaitingRoomCheckin(this.patientCheckinData).subscribe((data: any) => {
           const checkin = data;
           if (checkin == true) {

@@ -21,7 +21,7 @@
         <span *ngIf="isHelpNowRequested" style="padding-left:2px;">
           <i class="fas fa-spinner fa-spin"></i>
         </span> </button>
-
+<label *ngIf="role == 'Clinician'" style="padding-right: 30px;">Waiting Room Queue :  10</label>
       <mat-slide-toggle class="topMenuToggle" (change)="emergencyChanged()" *ngIf="role == 'Clinician'" [(ngModel)]="isReadyForEmergency"
         style="margin-left:0px;" [checked]="false">
         <span *ngIf="!isReadyForEmergency " style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Not Available</span>

@@ -156,7 +156,7 @@ export class EditUserComponent implements OnInit {
 
 
   // setPosition(position) {
-  //   debugger;
+ 
   //   let addressInfo = new AddressInfo();
   //   addressInfo.latitude = position.coords.latitude;
   //   addressInfo.longitude = position.coords.longitude;

@@ -13,7 +13,7 @@ export class CheckinService {
 
 
   addWaitingRoomCheckin(checkinData){
-debugger;
+
     return this.http.post(this.baseUrl +'/waitingroom/checkin',checkinData);
 
   }
