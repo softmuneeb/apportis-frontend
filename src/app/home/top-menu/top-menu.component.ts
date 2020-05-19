@@ -13,6 +13,7 @@ import { Session } from '@opentok/client';
 import { ThemeService } from 'src/app/theme/theme.service';
 import { HttpClient } from '@angular/common/http';
 import { Constants } from 'src/app/app.constants';
+import { WaitingRoomService } from 'src/app/waiting-room/waiting-room.service';
 
 @Component({
   selector: 'app-top-menu',
@@ -48,7 +49,9 @@ export class TopMenuComponent implements OnInit {
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   userOrganizationType: string;
   is_hospital_organisation: boolean = false;
-
+  count: any;
+  is_count_available: boolean = false;
+  waitingRoomlevel: string;
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
     , private router: Router
@@ -56,7 +59,10 @@ export class TopMenuComponent implements OnInit {
     , private patientService: PatientService
     , private notifier: NotifierService
     , private themeService: ThemeService
-    , private http: HttpClient) { }
+    , private http: HttpClient,
+    private apportisHubservice: ApportisHubService,
+
+    private waitingroomService: WaitingRoomService) { }
 
   ngOnInit() {
     if (!this.userService.isHelpFromSignin) {
@@ -81,7 +87,21 @@ export class TopMenuComponent implements OnInit {
         this.orgLogoImageUrl = logo;
       });
     }
-   
+    let connected = this.apportisHubservice.connected.subscribe((status) => {
+      if (status && this.apportisHubservice.connection) {
+        if (this.apportisHubservice.connection) {
+
+          this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any) => {
+            debugger;
+            if (objAppt) {
+              this.getPatientCount();
+            }
+          });
+        }
+        if (connected)
+          connected.unsubscribe();
+      }
+    });
   }
 
   onToggleSidebar() {
@@ -384,7 +404,9 @@ export class TopMenuComponent implements OnInit {
   getOrganizationLogo() {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
-        this.userOrganizationType = data.organizationType;;
+        this.waitingRoomlevel = data.waitingRoomlevel;
+        this.getPatientCount();
+        this.userOrganizationType = data.organizationType;
         if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (hospital)//
           this.is_hospital_organisation = true;
         }
@@ -397,9 +419,11 @@ export class TopMenuComponent implements OnInit {
           this.themeService.orgLogoImageUrl.next('../../assets/logo.png')
           this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;
         }
+
       }
     )
   }
+
 
   public getBrowserType() {
     const agent = window.navigator.userAgent.toLowerCase()
@@ -419,6 +443,21 @@ export class TopMenuComponent implements OnInit {
       default:
         return 'other';
     }
+  }
+   //get waiting room queue size
+   getPatientCount() {
+
+    this.waitingroomService.getPatientCount(this.waitingRoomlevel).subscribe((count: any) => {
+      if (count) {
+
+        console.log("count", count)
+        if (count > 0 && this.userOrganizationType == Constants.Hospital_org) {
+          this.count = count;
+          this.is_count_available = true;
+        }
+      }
+    });
+
   }
 
 }

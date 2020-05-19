@@ -15,4 +15,8 @@ export class WaitingRoomService {
     return this.http.get(this.baseUrl + "/waitingRoom/waitingroom-info?waitingRoomType="+WaitingRoomLevelType);
 
   }
+  getPatientCount(waitingRoomType){
+    return this.http.get(this.baseUrl + "/waitingRoom/queue-size?waitingRoomType="+waitingRoomType);
+
+  }
 }
