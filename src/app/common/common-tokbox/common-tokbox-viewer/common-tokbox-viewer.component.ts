@@ -91,6 +91,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.is_Patient = false;
           });
           this.session.on("sessionDisconnected", function (event) {
+            debugger;
             // The event is defined by the SessionDisconnectEvent class
             if (event.reason == "networkDisconnected") {
               alert("Your network connection terminated.")
