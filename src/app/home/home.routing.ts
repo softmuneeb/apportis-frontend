@@ -24,6 +24,7 @@ export const routes: Routes = [
             {path:'resources', loadChildren: '../resources/resources.module#ResourcesModule'},
             {path:'waitingroom', loadChildren: '../waiting-room/waiting-room.module#WaitingRoomModule'},
             {path:'checkin', loadChildren: '../checkin/checkin.module#CheckinModule'},
+            {path:'report', loadChildren: '../report/report.module#ReportModule'},
         ]
         
     }
