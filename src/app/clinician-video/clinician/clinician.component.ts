@@ -149,6 +149,12 @@ export class ClinicianComponent implements OnInit {
                 this.county = "";
               }
               this.s_id=sessionId;
+              this.patientService.getPatientNote(this.s_id).subscribe(
+                (note: any) => {
+                  this.patientNote = note;
+                  this.filternotes = this.patientNote.slice(0, 2);
+                }
+              );
               ///getlocation
               if (zipcode != 'undefined' && zipcode != undefined && zipcode != null) {
                 this.zipcode = zipcode
