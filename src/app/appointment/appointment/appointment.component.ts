@@ -152,7 +152,6 @@ export class AppointmentComponent implements OnInit {
     if (slotSize > 0 && this.selectedDate) {
 
       let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
-      debugger
       this.appointmentService.getAppointmentSlots(sDate, slotSize, this.clinician).subscribe((info: any) => {
         this.schedules = info.slots;
       })

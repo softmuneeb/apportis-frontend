@@ -42,6 +42,9 @@ export class PatientService {
     public patientConnected(helpInfo,zipcode,county) {
         return this.http.post(this.baseUrl + '/patient/PatientConnected?zipcode='+zipcode+'&county='+county, helpInfo);
     }
+    public patientDeclinedAppointment(patientId, clinicianId) {
+        return this.http.get(this.baseUrl + '/patient/PatientDeclined-Appointment?patientId=' + patientId + '&clinicianId=' + clinicianId);
+    }
     public handleEmergency(id: string) {
         return this.http.post(this.baseUrl + '/patient/HandleEmergency?id=' + id, null);
     }

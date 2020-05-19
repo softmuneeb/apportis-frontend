@@ -257,7 +257,13 @@ export class TopMenuComponent implements OnInit {
 
     });
   }
+  ClinicainCheckInCancel(){
+    this.isclinicianCheckIn=false;
+    this.patientService.patientDeclinedAppointment(this.patientId,this.clinicianId).subscribe((info: any) => {
+      console.log(info);
 
+     });
+  }
   public emergencyChanged() {
     if (this.apportisService.isConnected) {
       if (this.userOrganizationType == Constants.Opi_org) { // check organisation type  like hospital or opi

@@ -130,21 +130,32 @@ export class ClinicianComponent implements OnInit {
         let connected = this.apportisHubservice.connected.subscribe((status) => {
           if (status && this.apportisHubservice.connection) {
             this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any) => {
-             debugger;
               if (county != 'undefined' && county != null) {
                 this.county = county;
               } else {
                 this.county = "";
               }
               ///getlocation
-              if (zipcode != 'undefined' && zipcode!=null) {
-                this.zipcode=zipcode
+              if (zipcode != 'undefined' && zipcode != null) {
+                this.zipcode = zipcode
                 this.patientService.getUserContactInfo(this.zipcode, this.county).subscribe((info: any) => {
                   this.locationdetails = info;
                 })
               }
 
             });
+
+            this.apportisHubservice.connection.on('patientDeclinedAppointment', (obj: any) => {
+              if (obj) {
+                this.notifier.getConfig().behaviour.autoHide = 5000;
+                this.notifier.notify('error', 'Client has been decline the call!');
+                setTimeout(() => {
+                  this.router.navigate(['/app/dashboard']);
+                }, 1000);
+              }
+
+            });
+
           }
         });
 
