@@ -119,6 +119,7 @@ export class ClinicianComponent implements OnInit {
             this.patientTitle = "Anonymous Patient"
           }
           else {
+            this.patientId=params['patientId'];
             this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
               this.patientTitle = patientinfo.displayName;
               this.patientdetails = patientinfo;

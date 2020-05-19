@@ -84,6 +84,8 @@ export class HomeComponent implements OnInit {
             }
           }
         });
+        //
+        this.clinicianCheckedInWaitingRoom()
         if (connected)
           connected.unsubscribe();
       }
@@ -172,6 +174,7 @@ export class HomeComponent implements OnInit {
     this.isclinicianCheckInWaitingRoom = false;
     //get county and zip
     var _this = this;
+    debugger;
     var geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
       var zipcode = "";
@@ -221,7 +224,6 @@ export class HomeComponent implements OnInit {
       this.waitingRoomId = waitingRoomId;
       this.patientId = patientId;
       if (this.apportisHubservice.isConnected) {
-        this.isclinicianCheckInWaitingRoom = true;
         navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
           this.getposition(null);
         }, { timeout: 3000 });
@@ -234,9 +236,14 @@ export class HomeComponent implements OnInit {
 
   getposition(position) {
     let info: any = {};
+    this.isclinicianCheckInWaitingRoom = true;
     if (position) {
       this.patientLat = position.coords.latitude;
       this.patientLng = position.coords.longitude;
+    }
+    else{
+      this.patientLat=0;
+      this.patientLng=0;
     }
   }
 

@@ -342,7 +342,7 @@ export class TopMenuComponent implements OnInit {
         this.clinicianName = data.clinicianName;
         this.appt_date = data.appointmentDt + ' ' + data.startTime
         if (this.apportisService.isConnected) {
-          this.isclinicianCheckIn = true;
+        //  this.isclinicianCheckIn = true;
           navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
             this.getposition(null);
           }, { timeout: 3000 });
@@ -358,10 +358,14 @@ export class TopMenuComponent implements OnInit {
   }
 
   getposition(position) {
+    this.isclinicianCheckIn = true;
     let info: any = {};
     if (position) {
       this.patientLat = position.coords.latitude;
       this.patientLng = position.coords.longitude;
+    }else{
+      this.patientLat=0;
+      this.patientLng=0;
     }
   }
 
