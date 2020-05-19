@@ -4,6 +4,7 @@ import { WaitingRoomService } from '../waiting-room.service';
 import { UserService } from 'src/app/user/user.service';
 import { OrgService } from 'src/app/organization/org.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
+import { PatientService } from 'src/app/patient/patient.service';
 @Component({
   selector: 'app-patient-waiting-list',
   templateUrl: './patient-waiting-list.component.html',
@@ -24,7 +25,8 @@ export class PatientWaitingListComponent implements OnInit {
     private waitingroomservice: WaitingRoomService,
     private userService: UserService,
     private orgservice: OrgService,
-    private apportisHubservice: ApportisHubService) { }
+    private apportisHubservice: ApportisHubService,
+    private patientService:PatientService) { }
 
   ngOnInit() {
     this.getOrganisationDetails();
@@ -81,9 +83,9 @@ export class PatientWaitingListComponent implements OnInit {
       }
     });
   }
-  connect(pList) {
-
+  connect(element) {
+    this.patientService.connectPatientWaitingRoom(element.patientId,this.clinicianId,element.waitingRoomId).subscribe((info: any) => {
+      this.router.navigate(['/clinicianvideo/show', info.sessionId,element.patientId,element.waitingRoomId,true]);
+      });
   }
-
-
 }

@@ -39,6 +39,9 @@ export class PatientService {
     public connectPatient(helpInfo) {
         return this.http.post(this.baseUrl + '/patient/ConnectPatient?appointmentId=' + helpInfo.appointmentId, helpInfo);
     }
+    public connectPatientWaitingRoom(patientId,clinicianId,waitingRoomId) {
+        return this.http.get(this.baseUrl + '/patient/ConnectPatientWaitingRoom?patientId=' + patientId+'&clinicianId='+clinicianId+'&waitingRoomId='+waitingRoomId);
+    }
     public patientConnected(helpInfo,zipcode,county) {
         return this.http.post(this.baseUrl + '/patient/PatientConnected?zipcode='+zipcode+'&county='+county, helpInfo);
     }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { UserService } from '../user/user.service';
 import { Role } from '../common';
 import { ApportisHubService } from '../apportis.hub.service';
@@ -8,6 +8,7 @@ import { PatientService } from '../patient/patient.service';
 import { constants } from 'os';
 import { Constants } from '../app.constants';
 import { empty } from 'rxjs';
+import { MsgBoxComponent } from '../common/msg-box/msg.box.component';
 
 @Component({
   selector: 'app-home',
@@ -21,9 +22,9 @@ export class HomeComponent implements OnInit {
   public orgType: any;
   public waitingRoomType;
   public objAppt: any = {};
-  private browserType;
-  private ipAddress;
-
+  private patientLat;
+  private patientLng;
+  @ViewChild('msgbox') msgbox: MsgBoxComponent;
   isSidenavActive: boolean = false;
   public roleMenuitems;
 
@@ -46,6 +47,12 @@ export class HomeComponent implements OnInit {
 
   ];
   patientname: any;
+  isclinicianCheckInWaitingRoom: boolean = false;
+  clinicianName: any;
+  sessionId: any;
+  waitingRoomId: any;
+  clinicianId: any;
+  patientId:any;
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
     , private patientService: PatientService
@@ -67,6 +74,7 @@ export class HomeComponent implements OnInit {
             this.waiting_room_CheckIn = true;
           }
         });
+this.clinicianCheckedInWaitingRoom();
         if (connected)
           connected.unsubscribe();
       }
@@ -151,4 +159,78 @@ export class HomeComponent implements OnInit {
       }
     });
   }
+  ClinicainCheckInWaitingRoomConfirm(){
+    this.isclinicianCheckInWaitingRoom = false;
+    //get county and zip
+    var _this = this;
+    var geocoder = new google.maps.Geocoder();
+    geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
+      var zipcode = "";
+      var county = "";
+      if (results[1]) 
+      {
+        for (var i = 0; i < results.length; i++) {
+          if (results[i].types[0] === "postal_code") {
+            zipcode = results[i].address_components[0].long_name;
+          }
+          if (results[i].types[0] === "administrative_area_level_2") {
+            county = results[i].address_components[0].long_name;
+          }
+        }
+      }
+      else{
+        zipcode = "";
+        county = "";
+      }
+        var session = {
+          appointmentId: 0,
+          patientId: _this.patientId,
+          clinician: _this.clinicianId,
+          anonymousUserId: 0,
+          latitude: _this.patientLat,
+          longitude: _this.patientLng,
+          ipAddress: _this.userService.getIpaddress(),
+          browserType: _this.userService.getBrowserType(),
+          secretCode: null,
+          uniqueId: 0
+        }
+
+        _this.patientService.insertSession(session).subscribe((res: any) => {
+          _this.patientService.patientConnected(session,zipcode,county).subscribe((info: any) => {
+           _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
+
+          });
+
+
+        })
+      
+    });
+  }
+  clinicianCheckedInWaitingRoom() {
+    this.apportisHubservice.connection.on('clinicianCheckedInWaitingRoom', (sessionId: any,patientId:any, clinicianId: any, clinicianName: any, waitingRoomId: any) => {
+      this.sessionId = sessionId;
+      this.clinicianId = clinicianId;
+      this.clinicianName = clinicianName;
+      this.waitingRoomId = waitingRoomId;
+      this.patientId=patientId;
+      if (this.apportisHubservice.isConnected) {
+        this.waiting_room_CheckIn = true;
+        navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
+          this.getposition(null);
+        }, { timeout: 3000 });
+      }
+      else {
+        this.msgbox.alert('Connection to the server is not established. Please try again after some time.', '');
+      }
+    });
+  }
+
+  getposition(position) {
+    let info: any = {};
+    if (position) {
+      this.patientLat = position.coords.latitude;
+      this.patientLng = position.coords.longitude;
+    }
+  }
+
 }
