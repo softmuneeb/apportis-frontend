@@ -45,6 +45,8 @@ export class PatientWaitingListComponent implements OnInit {
         if (connected)
           connected.unsubscribe();
       }
+      this.getpatientList();
+
     });
 
 

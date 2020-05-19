@@ -9,6 +9,7 @@ import { Constants } from 'src/app/app.constants';
 import { CheckinService } from '../checkin.service';
 import { checkininfo } from '../checkin-info';
 import { NotifierService } from 'angular-notifier';
+import { ApportisHubService } from 'src/app/apportis.hub.service';
 
 
 @Component({
@@ -39,12 +40,30 @@ export class PatientCheckinComponent implements OnInit {
     private userService: UserService,
     private orgService: OrgService,
     private checkinService: CheckinService,
-    private notifier: NotifierService) { }
+    private notifier: NotifierService,
+    private apportisHubservice: ApportisHubService,
+    ) { }
 
   ngOnInit() {
     this.getOrganisationDetails();
     this.getClinicList();
     this.getUserdetails();
+    let connected = this.apportisHubservice.connected.subscribe((status) => {
+      if (status && this.apportisHubservice.connection) {
+        if (this.apportisHubservice.connection) {
+
+          this.apportisHubservice.connection.on('patientnotify', (objAppt: any) => {
+            if (objAppt) {
+              this.checkInInfo();
+
+            }
+          });
+        }
+        if (connected)
+          connected.unsubscribe();
+      }
+    });
+
 
   }
   getUserdetails() {
