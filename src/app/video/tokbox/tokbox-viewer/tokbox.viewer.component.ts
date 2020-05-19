@@ -123,7 +123,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                            _this.publisher.disconnect();
                            setTimeout(() => {
                             _this.redirect();
-                        }, 2000);
+                        }, 3000);
                           });
                         this.session.on('streamDestroyed', (event) => {
                             this.ngZone.run(() => {
@@ -165,7 +165,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
         _this.changeDetectorRef.detectChanges();
         setTimeout(() => {
             _this.redirect();
-        }, 2000);
+        }, 3000);
 
     }
     unsubscribe() {

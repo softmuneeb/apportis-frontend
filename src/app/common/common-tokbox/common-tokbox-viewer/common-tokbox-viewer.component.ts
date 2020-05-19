@@ -91,7 +91,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.is_Patient = false;
           });
           this.session.on("sessionDisconnected", function (event) {
-            debugger;
             _this.session.unpublish(this.publisher);
           });
           this.session.on('streamDestroyed', (event) => {
@@ -150,7 +149,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       _this.session=null;
       setTimeout(() => {
         _this.redirect();
-    }, 1000);
+    }, 3000);
     });
   }
 
