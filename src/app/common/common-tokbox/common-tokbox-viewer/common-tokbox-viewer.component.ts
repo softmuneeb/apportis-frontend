@@ -92,10 +92,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           });
           this.session.on("sessionDisconnected", function (event) {
             debugger;
-            // The event is defined by the SessionDisconnectEvent class
-            if (event.reason == "networkDisconnected") {
-              alert("Your network connection terminated.")
-            }
+            _this.session.unpublish(this.publisher);
           });
           this.session.on('streamDestroyed', (event) => {
             this.ngZone.run(() => {
