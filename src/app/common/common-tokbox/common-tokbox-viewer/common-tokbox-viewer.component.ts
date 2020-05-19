@@ -86,18 +86,16 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                   alert(err.message);
                 }
               });
-            //this.subscriber.subscribeToVideo(false);
             this.layout();
-            //this.publisher.moveRightCorner();
             this.changeDetectorRef.detectChanges();
             this.is_Patient = false;
           });
 
           this.session.on('streamDestroyed', (event) => {
+            debugger;
             this.ngZone.run(() => {
               this.session.off('streamDestroyed');
               this.session.off('streamCreated');
-     
               _this.flexlayout();
             });
           });

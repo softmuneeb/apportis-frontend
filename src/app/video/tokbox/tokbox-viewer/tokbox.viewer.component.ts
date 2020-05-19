@@ -71,7 +71,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
         var _this = this;
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
-debugger;
                 if (params['invitation'] != undefined && params['invitation']) {
                     this.invitation = true;
                     this.isPatient = false;
@@ -123,6 +122,7 @@ debugger;
                         });
 
                         this.session.on('streamDestroyed', (event) => {
+                            debugger;
                             this.ngZone.run(() => {
                                 this.session.off('streamDestroyed');
                                 this.session.off('streamCreated');
@@ -149,7 +149,6 @@ debugger;
         window.onresize = function () {
             clearTimeout(resizeTimeout);
             resizeTimeout = setTimeout(function () {
-                debugger;
                 if (_this.layout != undefined)
                     _this.layout();
             }, 20);
