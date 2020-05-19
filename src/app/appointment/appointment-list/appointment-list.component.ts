@@ -60,17 +60,11 @@ export class AppointmentListComponent implements OnInit {
     this.userService.appointmentId = element.appointmentId;
 
     this.patientService.connectPatient(element).subscribe((info: any) => {
-
-      this.apportisHubService.connection.on('clinicianCheckedIn', (data: any) => {
-        this.apportisHubService.connection.off('clinicianCheckedIn');
-        this.router.navigate(['/clinicianvideo/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0]);
-    
+      this.router.navigate(['/clinicianvideo/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0]);
+  
       });
-        
-       });
-  }
 
-  getLocation(position){
+    //this.apportisHubService.sendMessage('Checkin', element.appointmentId);
 
   }
   public formatAppointmentDate(dt: string) {
@@ -98,7 +92,6 @@ export class AppointmentListComponent implements OnInit {
     this.appointmentService.cancelAppointment( this.itemTobeDeleted).subscribe(
       (data: any) => {
         this.getAppointmentList();
-        this.getCancelledAppointmentList();
         this.notifier.notify('success', 'Resource information has been deleted')
         this.deleteConfirm = false;
       });

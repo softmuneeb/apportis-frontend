@@ -166,11 +166,10 @@ export class TopMenuComponent implements OnInit {
   }
 
   public ClinicainCheckInConfirm() {
-    
+ 
     this.isclinicianCheckIn = false;
     //get county and zip
     var _this = this;
-    console.log(this.patientLng,this.patientLat)
     var geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
       var zipcode = "";
@@ -184,7 +183,6 @@ export class TopMenuComponent implements OnInit {
             county = results[i].address_components[0].long_name;
           }
         }
-        
          var session = {
               appointmentId: 0,
               patientId: _this.patientId,
@@ -197,12 +195,13 @@ export class TopMenuComponent implements OnInit {
               secretCode: null,
               uniqueId: _this.uniqueId
             }
+            
         _this.patientService.insertSession(session).subscribe((res: any) => {
-        _this.patientService.patientConnected(session).subscribe((info: any) => {
+        
+          _this.patientService.patientConnected(session).subscribe((info: any) => {
 
            // _this.router.navigate(['/clinicianvideo/show', _this.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county]);
             _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
-
             
           });
 
@@ -214,6 +213,7 @@ export class TopMenuComponent implements OnInit {
   }
 
   public emergencyChanged() {
+
     if (this.apportisService.isConnected) {
       if (this.userOrganizationType == Constants.Opi_org) { // check organisation type  like hospital or opi
 
@@ -385,8 +385,7 @@ export class TopMenuComponent implements OnInit {
   getOrganizationLogo() {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
-        // console.log("sddsorg",data)
-        this.userOrganizationType = data.organizationType;
+        this.userOrganizationType = data.organizationTypeId;
         if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (hospital)//
           this.is_hospital_organisation = true;
         }

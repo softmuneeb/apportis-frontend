@@ -40,7 +40,6 @@ export class PatientService {
         return this.http.post(this.baseUrl + '/patient/ConnectPatient', helpInfo);
     }
     public patientConnected(helpInfo) {
-        console.log("test",helpInfo)
         return this.http.post(this.baseUrl + '/patient/PatientConnected', helpInfo);
     }
     public handleEmergency(id: string) {
