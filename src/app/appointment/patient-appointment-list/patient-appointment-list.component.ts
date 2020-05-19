@@ -19,6 +19,8 @@ export class PatientAppointmentListComponent implements OnInit {
   public noAvailAppointment: boolean;
   private browserType;
   private ipAddress;
+  deleteConfirm: boolean = false;
+  itemTobeDeleted: any;
 
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
  
@@ -118,4 +120,25 @@ export class PatientAppointmentListComponent implements OnInit {
   public getDateValue(dt, time) {
     return StringUtil.replaceAll(dt, '-', '/') + ' ' + time;
   }
+
+  public editAppointment(element) {
+    this.router.navigate(['/app/appointment/info', element.appointmentId]);
+  }
+
+  delete() {
+    this.appointmentService.cancelAppointment( this.itemTobeDeleted).subscribe(
+      (data: any) => {
+        this.getAppointmentList();
+        this.notifier.notify('success', 'Appointment information has been cancelled')
+        this.deleteConfirm = false;
+      });
+  }
+  cancelAppointment(element) {
+    this.deleteConfirm = true;
+    this.itemTobeDeleted = element;
+  }
+  cancelDelete() {
+    this.deleteConfirm = false;
+  }
+
 }

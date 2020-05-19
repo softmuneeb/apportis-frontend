@@ -55,6 +55,7 @@ export class AppointmentComponent implements OnInit {
     this.route.params.subscribe(params => {
       if (params['id']) {
         this.appointmentId = params['id'];
+
       }
     });
 
@@ -63,6 +64,7 @@ export class AppointmentComponent implements OnInit {
     // this.loadAppointmentTypes();
     this.getUserRole();
   }
+
   getUserRole() {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
@@ -91,6 +93,10 @@ export class AppointmentComponent implements OnInit {
       this.typeChanged();
       this.slotSizeId = info.slotId;
       this.loadSchedules();
+      if (this.clinicId > 0) {
+        this.clinicianList(this.clinicId);
+        this.clinician = info.clinicianId;
+      }
     });
   }
 
@@ -144,7 +150,9 @@ export class AppointmentComponent implements OnInit {
 
     let slotSize = this.getSlotSize();
     if (slotSize > 0 && this.selectedDate) {
+
       let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
+      debugger
       this.appointmentService.getAppointmentSlots(sDate, slotSize, this.clinician).subscribe((info: any) => {
         this.schedules = info.slots;
       })
@@ -184,22 +192,22 @@ export class AppointmentComponent implements OnInit {
       this.appointmentService.AppointmentInfo.appointmentId = this.appointmentId;
       this.appointmentService.AppointmentInfo.clinicId = this.clinicId;
       this.appointmentService.AppointmentInfo.role = this.role;
-      this.clinicname =this.clinicList.filter(obj => obj.clinicId == this.clinicId);
+      this.clinicname = this.clinicList.filter(obj => obj.clinicId == this.clinicId);
 
       if (this.role == Constants.Patient) {
         this.appointmentService.AppointmentInfo.clinicianId = this.clinician;
-         const clinicianArray = this.clinicianlist.filter(obj => obj.clinicianId == this.clinician);
-         this.clinicianName =clinicianArray[0].clinicianName
+        const clinicianArray = this.clinicianlist.filter(obj => obj.clinicianId == this.clinician);
+        this.clinicianName = clinicianArray[0].clinicianName
       }
-      else{
-        this.clinicianName="";
+      else {
+        this.clinicianName = "";
       }
       //this.router.navigate(['app/appointment/confirm']);
       this.dialogRef = this.dialog.open(AppointmentConfirmationPopupComponent, {
         height: '300px',
         width: '600px',
-   
-        data: { source: this.is_client,clinicName: this.clinicname[0].clinicName,clinicianName:this.clinicianName},
+
+        data: { source: this.is_client, clinicName: this.clinicname[0].clinicName, clinicianName: this.clinicianName },
         disableClose: true
       });
     }
@@ -240,6 +248,7 @@ export class AppointmentComponent implements OnInit {
       )
     }
   }
+
   clinicianList(clinicId) {
 
     this.appointmentService.getClinicianList(clinicId).subscribe((data: any) => {

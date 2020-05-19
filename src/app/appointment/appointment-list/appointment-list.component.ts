@@ -75,24 +75,12 @@ export class AppointmentListComponent implements OnInit {
     this.router.navigate(['/app/appointment/info', element.appointmentId]);
   }
 
-  // public cancelAppointment(element) {
-
-  //   this.msgbox.confirm("Do you want to Cancel this Appointment !!", "Confirm Cancel",
-  //     () => {
-  //       this.appointmentService.cancelAppointment(element).subscribe(() => {
-  //         //this.router.navigate(['/app/dashboard']);
-  //         this.getAppointmentList();
-  //         this.getCancelledAppointmentList();
-  //       })
-  //     }
-  //   )
-
-  // }
+ 
   delete() {
     this.appointmentService.cancelAppointment( this.itemTobeDeleted).subscribe(
       (data: any) => {
         this.getAppointmentList();
-        this.notifier.notify('success', 'Resource information has been deleted')
+        this.notifier.notify('success', 'Appointment information has been cancelled')
         this.deleteConfirm = false;
       });
   }

@@ -34,5 +34,19 @@
 
     .search-txt-box{
     height: 30px;
+    width: 70%!important;
+    }
+}
+
+@media screen and (max-width: 565px) and (min-width: 300px) {
+    .col5{
+        display:none;
+    }
+    .col4{
+        display:none;
+    }
+    
+    .col2{
+        display:none;
     }
 }

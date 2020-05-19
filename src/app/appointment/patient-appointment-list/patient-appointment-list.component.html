@@ -1,8 +1,8 @@
 <div class="row page-header">
-    <div class="col-md-9">
+    <div class="col">
         <span>Appointments</span>
     </div>
-    <div class="col-md-3 text-center">
+    <div class="col text-center">
         <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/appointment">
             <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> Appointment</button>
     </div>
@@ -29,8 +29,24 @@
                 <td> {{appt.clinicianName}} </td>
                 <td>
 
-                    <button *ngIf="checkAppointmentTime(appt)" class="btn btn-apportis-primary-theme btn-block grid-btn"
-                        (click)="connect(appt);">Connect</button>
+                    <!-- <button *ngIf="checkAppointmentTime(appt)" class="btn btn-apportis-primary-theme btn-block grid-btn"
+                        (click)="connect(appt);">Connect</button> -->
+                    <span>
+                        <span  *ngIf="checkAppointmentTime(appt)" class="padright">
+                            <button class="btn btn-apportis-tertiary btn-sm  grid-btn "
+                            (click)="connect(appt);">Connect</button>
+                        </span>
+                        <span *ngIf="!checkAppointmentTime(appt) && appt.source=='patient'" class="padright">
+                            <button class="btn btn-apportis-tertiary btn-sm  grid-btn "
+                            (click)="editAppointment(appt);">Edit</button>
+                        </span>
+                      
+                    </span>
+                    <span *ngIf="appt.source=='patient'">
+
+                        <button class="btn btn-apportis-tertiary btn-sm  grid-btn margintop"
+                            (click)="cancelAppointment(appt);">Cancel</button>
+                    </span>
                 </td>
 
             </tr>
@@ -41,4 +57,17 @@
 <div align="center" *ngIf="noAvailAppointment">
     You don't have any available appointment.
 </div>
-<app-msg-box #msgbox></app-msg-box>
+<!-- <app-msg-box #msgbox></app-msg-box> -->
+<div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
+    <div style="margin:12px;">
+        <div style="margin-left:10px;">
+            <div>Are you sure that you want to Cancel this appointment?"</div>
+        </div>
+        <div style="margin-top: 10px;margin-left: 10px;">
+            <button style="width:100px;display: inline-block;margin-top:0px;"
+                class="btn btn-apportis-primary-theme btn-block" (click)="delete()">Confirm</button>
+            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">Cancel</button>
+        </div>
+    </div>
+</div>
