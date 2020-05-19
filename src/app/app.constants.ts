@@ -7,7 +7,7 @@ export class Constants {
     public static  ClinicWaitingRoomLevel="Clinic";
     public static  ClinicianWaitingRoomLevel="Clinician";
     public static  Hospital_org="Hospital";
-    public static  Opi_org="Opi";
+    public static  Opi_org="Critcal Response";
 
     
 

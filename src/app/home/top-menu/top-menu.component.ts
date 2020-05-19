@@ -213,7 +213,6 @@ export class TopMenuComponent implements OnInit {
   }
 
   public emergencyChanged() {
-
     if (this.apportisService.isConnected) {
       if (this.userOrganizationType == Constants.Opi_org) { // check organisation type  like hospital or opi
 
@@ -385,7 +384,7 @@ export class TopMenuComponent implements OnInit {
   getOrganizationLogo() {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
-        this.userOrganizationType = data.organizationTypeId;
+        this.userOrganizationType = data.organizationType;;
         if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (hospital)//
           this.is_hospital_organisation = true;
         }
