@@ -194,7 +194,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 this.router.navigate(['/app/dashboard']);
         }
         else
-            this.router.navigate(['/signin']);
+           // this.router.navigate(['/signin']);
+           window.close();
     }
 
     flexlayout() {

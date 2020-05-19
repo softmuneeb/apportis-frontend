@@ -72,7 +72,8 @@
   <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true" ></audio>
   <div style="margin:12px;">
     <div style="margin-left:10px;">
-      A Clinician is wating in emergency room. Do you want to attend?
+      <div>You have an appointment scheduled at {{ appt_date }}.</div>
+      <div>The clinician ( {{clinicianName}} ) has checked in. Checkin now?</div>
     </div>
     <div style="margin-top: 10px;margin-left: 10px;">
       <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block" 

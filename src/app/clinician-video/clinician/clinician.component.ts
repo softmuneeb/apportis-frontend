@@ -56,7 +56,7 @@ export class ClinicianComponent implements OnInit {
   enableEdit: boolean = false;
   isReadonly: boolean = false;
   invitation: string;
-  @ViewChild('videocall') videocall:CommonTokboxViewerComponent;
+  @ViewChild('videocall') videocall: CommonTokboxViewerComponent;
   constructor(private userService: UserService,
     private modalService: NgbModal,
     private orgService: OrgService,
@@ -67,7 +67,8 @@ export class ClinicianComponent implements OnInit {
     private apportisService: ApportisHubService,
     private countupTimerService: CountupTimerService,
     public dialog: MatDialog,
-    private notifier: NotifierService) { }
+    private notifier: NotifierService,
+    private apportisHubservice: ApportisHubService) { }
 
 
   ngOnInit() {
@@ -125,6 +126,28 @@ export class ClinicianComponent implements OnInit {
             this.filternotes = this.patientNote.slice(0, 2);
           }
         );
+
+        let connected = this.apportisHubservice.connected.subscribe((status) => {
+          if (status && this.apportisHubservice.connection) {
+            this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any) => {
+             debugger;
+              if (county != 'undefined' && county != null) {
+                this.county = county;
+              } else {
+                this.county = "";
+              }
+              ///getlocation
+              if (zipcode != 'undefined' && zipcode!=null) {
+                this.zipcode=zipcode
+                this.patientService.getUserContactInfo(this.zipcode, this.county).subscribe((info: any) => {
+                  this.locationdetails = info;
+                })
+              }
+
+            });
+          }
+        });
+
       }
       else {
         this.router.navigate(['/app/dashboard']);
@@ -317,8 +340,8 @@ export class ClinicianComponent implements OnInit {
     }
   }
 
-  infoclick(){
-   this.videocall.flexlayout();
+  infoclick() {
+    this.videocall.flexlayout();
   }
 
 }

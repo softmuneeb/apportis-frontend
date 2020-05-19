@@ -37,10 +37,10 @@ export class PatientService {
     }
 
     public connectPatient(helpInfo) {
-        return this.http.post(this.baseUrl + '/patient/ConnectPatient', helpInfo);
+        return this.http.post(this.baseUrl + '/patient/ConnectPatient?appointmentId=' + helpInfo.appointmentId, helpInfo);
     }
-    public patientConnected(helpInfo) {
-        return this.http.post(this.baseUrl + '/patient/PatientConnected', helpInfo);
+    public patientConnected(helpInfo,zipcode,county) {
+        return this.http.post(this.baseUrl + '/patient/PatientConnected?zipcode='+zipcode+'&county='+county, helpInfo);
     }
     public handleEmergency(id: string) {
         return this.http.post(this.baseUrl + '/patient/HandleEmergency?id=' + id, null);

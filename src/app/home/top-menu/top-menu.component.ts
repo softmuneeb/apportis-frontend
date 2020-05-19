@@ -52,6 +52,8 @@ export class TopMenuComponent implements OnInit {
   count: any;
   is_count_available: boolean = false;
   waitingRoomlevel: string;
+  clinicianName: string;
+  appt_date:any;
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
     , private router: Router
@@ -77,7 +79,7 @@ export class TopMenuComponent implements OnInit {
         this.userInfoLoaded.emit(info);
 
         if (this.role == Role.Patient || this.role == Role.Clinician) {
-          this.apportisService.iniitializeHub();  
+          this.apportisService.iniitializeHub();
           this.clinicianCheckIn();
         }
 
@@ -92,7 +94,6 @@ export class TopMenuComponent implements OnInit {
         if (this.apportisHubservice.connection) {
 
           this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any) => {
-            debugger;
             if (objAppt) {
               this.getPatientCount();
             }
@@ -186,7 +187,6 @@ export class TopMenuComponent implements OnInit {
   }
 
   public ClinicainCheckInConfirm() {
- 
     this.isclinicianCheckIn = false;
     //get county and zip
     var _this = this;
@@ -194,7 +194,8 @@ export class TopMenuComponent implements OnInit {
     geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
       var zipcode = "";
       var county = "";
-      if (results[1]) {
+      if (results[1]) 
+      {
         for (var i = 0; i < results.length; i++) {
           if (results[i].types[0] === "postal_code") {
             zipcode = results[i].address_components[0].long_name;
@@ -203,32 +204,57 @@ export class TopMenuComponent implements OnInit {
             county = results[i].address_components[0].long_name;
           }
         }
-         var session = {
-              appointmentId: 0,
-              patientId: _this.patientId,
-              clinicianId: _this.clinicianId,
-              anonymousUserId: 0,
-              latitude: _this.patientLat,
-              longitude: _this.patientLng,
-              ipAddress: _this.userService.getIpaddress(),
-              browserType: _this.getBrowserType(),
-              secretCode: null,
-              uniqueId: _this.uniqueId
-            }
-            
-        _this.patientService.insertSession(session).subscribe((res: any) => {
-        
-          _this.patientService.patientConnected(session).subscribe((info: any) => {
+        var session = {
+          appointmentId: 0,
+          patientId: _this.patientId,
+          clinician: _this.clinicianId,
+          anonymousUserId: 0,
+          latitude: _this.patientLat,
+          longitude: _this.patientLng,
+          ipAddress: _this.userService.getIpaddress(),
+          browserType: _this.getBrowserType(),
+          secretCode: null,
+          uniqueId: _this.uniqueId
+        }
 
-           // _this.router.navigate(['/clinicianvideo/show', _this.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county]);
-            _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
-            
+        _this.patientService.insertSession(session).subscribe((res: any) => {
+
+          _this.patientService.patientConnected(session,zipcode,county).subscribe((info: any) => {
+           _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
+
           });
 
-          
+
         })
       }
-    
+      else{
+        var session = {
+          appointmentId: 0,
+          patientId: _this.patientId,
+          clinician: _this.clinicianId,
+          anonymousUserId: 0,
+          latitude: _this.patientLat,
+          longitude: _this.patientLng,
+          ipAddress: _this.userService.getIpaddress(),
+          browserType: _this.getBrowserType(),
+          secretCode: null,
+          uniqueId: _this.uniqueId
+        }
+
+        _this.patientService.insertSession(session).subscribe((res: any) => {
+
+          _this.patientService.patientConnected(session,zipcode,county).subscribe((info: any) => {
+
+            // _this.router.navigate(['/clinicianvideo/show', _this.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county]);
+            _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
+
+          });
+
+
+        })
+
+      }
+
     });
   }
 
@@ -264,16 +290,16 @@ export class TopMenuComponent implements OnInit {
 
       }
       else if (this.userOrganizationType == Constants.Hospital_org) { // check organisation type  like hospital or opi
-       
+
         //check  telemedicine enable or not
-        if (this.isReadyForEmergency) {  
+        if (this.isReadyForEmergency) {
           this.userService.teleMedicine(true).subscribe();
         }
-        else{
-          
+        else {
+
           this.userService.teleMedicine(false).subscribe();
 
-        } 
+        }
 
       }
 
@@ -299,15 +325,14 @@ export class TopMenuComponent implements OnInit {
   }
 
   clinicianCheckIn() {
-        //if (this.apportisService.isConnected) {
     this.apportisService.connection.on('clinicianCheckedIn', (data: any) => {
       this.apportisService.connection.off('clinicianCheckedIn');
-      this.isclinicianCheckIn = true;
       if (data) {
-        this.sessionId=data.sessionId
-        this.clinicianId=data.clinician
-        this.patientId=data.patientId
-
+        this.sessionId = data.sessionId;
+        this.clinicianId = data.clinicianId;
+        this.patientId = data.patientId;
+        this.clinicianName = data.clinicianName;
+        this.appt_date = data.appointmentDt + ' ' + data.startTime
         if (this.apportisService.isConnected) {
           this.isclinicianCheckIn = true;
           navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
@@ -321,19 +346,18 @@ export class TopMenuComponent implements OnInit {
       else
         this.msgbox.alert('Patient not available this time. Please try again after some time.', '');
     });
-  //}
+    //}
   }
 
-  getposition(position){
+  getposition(position) {
     let info: any = {};
     if (position) {
       this.patientLat = position.coords.latitude;
       this.patientLng = position.coords.longitude;
-      // console.log("latlom",this.patientLng)
     }
   }
 
-  private sendHelpNow(position)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   {
+  private sendHelpNow(position) {
     this.apportisService.connection.on('ClinicianAvailable', (data: any) => {
       this.apportisService.connection.off('ClinicianAvailable');
       this.isHelpNowRequested = false;
@@ -444,8 +468,8 @@ export class TopMenuComponent implements OnInit {
         return 'other';
     }
   }
-   //get waiting room queue size
-   getPatientCount() {
+  //get waiting room queue size
+  getPatientCount() {
 
     this.waitingroomService.getPatientCount(this.waitingRoomlevel).subscribe((count: any) => {
       if (count) {
