@@ -96,8 +96,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           });
           this.session.on('streamDestroyed', (event) => {
             this.ngZone.run(() => {
-              this.session.off('streamDestroyed');
-              this.session.off('streamCreated');
               _this.flexlayout();
             });
           });
@@ -146,8 +144,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     var _this=this;
     this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
     })
-    this.session.off('streamDestroyed');
-    this.session.off('streamCreated');
     this.ngZone.run(() => {
       _this.publisher.disconnect();
       _this.session.disconnect();
