@@ -71,7 +71,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
         var _this = this;
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
-
+debugger;
                 if (params['invitation'] != undefined && params['invitation']) {
                     this.invitation = true;
                     this.isPatient = false;
@@ -117,6 +117,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                     alert(err.message);
                                 }
                             });
+                            debugger;
                             this.layout();
                             this.changeDetectorRef.detectChanges();
                         });
@@ -148,7 +149,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
         window.onresize = function () {
             clearTimeout(resizeTimeout);
             resizeTimeout = setTimeout(function () {
-                if (_this.layout() != undefined)
+                debugger;
+                if (_this.layout != undefined)
                     _this.layout();
             }, 20);
         };
