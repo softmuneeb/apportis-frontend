@@ -30,4 +30,6 @@ export class WaitingRoomService {
       waitingRoomId:waitingRoomId
     });
   }
+
+
 }

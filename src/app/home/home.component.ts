@@ -42,7 +42,7 @@ export class HomeComponent implements OnInit {
     { icon: 'fas fa-users', menu: 'Clients', route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fas fa fa-bullhorn', menu: 'Announcements', route: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fas fa-map-marker', menu: 'Appointment Types', route: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
-    { icon: 'fas fa-user-check', menu: 'Check-In', route: '/app/checkin', role: Role.Patient },
+    { icon: 'fas fa-user-check', menu: 'Waiting Room', route: '/app/checkin', role: Role.Patient },
     { icon: 'fas fa-file-export', menu: 'Resources', route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient },
     { icon: 'fas fa-chart-bar', menu: 'Report', route: '/app/report/list', role: Role.OrgAdmin + Role.ClinicAdmin },
 
@@ -70,13 +70,20 @@ export class HomeComponent implements OnInit {
             this.showCheckIn = true;
           }
         });
-        this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any) => {
+        this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any,is_update:any) => {
           if (objAppt) {
             this.patientname = name;
-            this.waiting_room_CheckIn = true;
+
+            if(!is_update){
+              this.waiting_room_CheckIn = true;
+
+            }
+            else{
+              this.waiting_room_CheckIn = false;
+
+            }
           }
         });
-        this.clinicianCheckedInWaitingRoom();
         if (connected)
           connected.unsubscribe();
       }
@@ -144,7 +151,7 @@ export class HomeComponent implements OnInit {
         return item;
       for (let i = 0; i < userInfo.roles.length; i++) {
         if (item.role.indexOf(userInfo.roles[i]) > -1) {
-          if (item.menu == "Waiting Room" || item.menu == "Check-In") {
+          if (item.menu == "Waiting Room" ) {
             if (userInfo.orgType == Constants.Hospital_org) {
 
               return item;

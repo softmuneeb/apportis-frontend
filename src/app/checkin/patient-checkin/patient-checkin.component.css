@@ -2,3 +2,6 @@
     font-size: 12px;
     color: red;
 }
+th,td{
+    padding-left: 5px !important;
+}

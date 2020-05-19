@@ -92,8 +92,8 @@ export class TopMenuComponent implements OnInit {
     let connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         if (this.apportisHubservice.connection) {
+          this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any,is_updation:any) => {
 
-          this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any) => {
             if (objAppt) {
               this.getPatientCount();
             }
@@ -103,6 +103,8 @@ export class TopMenuComponent implements OnInit {
           connected.unsubscribe();
       }
     });
+    this.getPatientCount();
+
   }
 
   onToggleSidebar() {

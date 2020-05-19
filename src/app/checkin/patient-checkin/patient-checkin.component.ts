@@ -1,3 +1,4 @@
+
 import { Component, OnInit } from '@angular/core';
 import { Routes, RouterModule, Router } from '@angular/router';
 import { AdminService } from 'src/app/user/admin.service';
@@ -16,6 +17,8 @@ import { NotifierService } from 'angular-notifier';
   styleUrls: ['./patient-checkin.component.css']
 })
 export class PatientCheckinComponent implements OnInit {
+  timeLeft: number = 60;
+  interval;
   clinicList: any = [];
   clinicianlist: any;
   clinicianid: number;
@@ -27,6 +30,9 @@ export class PatientCheckinComponent implements OnInit {
   usercheckininfo: any[];
   is_availabel_checkininfo: boolean;
   is_error: boolean = false;
+  itemTobeUpdated: any;
+  deleteConfirm: boolean = false;
+
   constructor(private router: Router,
     private adminService: AdminService,
     private appointmentService: AppointmentService,
@@ -66,10 +72,15 @@ export class PatientCheckinComponent implements OnInit {
   checkInInfo() {
     const waitingroomlevel = this.orgDetails.waitingRoomlevel
     const patientId = this.appUserdata.apportisUserId;
-    this.checkinService.getCheckInInfo(patientId,waitingroomlevel).subscribe((info: any) => {
+   
+    this.checkinService.getCheckInInfo(patientId, waitingroomlevel).subscribe((info: any) => {
       this.usercheckininfo = info;
-      if (info.clinicianId != null ) {
-        
+      this.clinicianid=info.clinicianId;
+      this.clinicId=info.clinicId;
+    
+      if (info.clinicianId != null) {
+     
+
         this.is_availabel_checkininfo = true;
       }
     });
@@ -126,9 +137,6 @@ export class PatientCheckinComponent implements OnInit {
 
     this.checkinService.getwaitingroomlimit(this.patientCheckinData).subscribe((data: any) => {
       const limit = data;
-
-
-
       if (limit < 10) {
         this.checkinService.addWaitingRoomCheckin(this.patientCheckinData).subscribe((data: any) => {
           const checkin = data;
@@ -139,7 +147,7 @@ export class PatientCheckinComponent implements OnInit {
 
           }
         });
-      }
+      } 
       else {
         if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
           this.notifier.getConfig().behaviour.autoHide = 5000;
@@ -147,18 +155,41 @@ export class PatientCheckinComponent implements OnInit {
           this.checkInInfo();
 
         }
-        else if(this.orgDetails.waitingRoomlevel == Constants.ClinicWaitingRoomLevel) {
+        else if (this.orgDetails.waitingRoomlevel == Constants.ClinicWaitingRoomLevel) {
           this.notifier.getConfig().behaviour.autoHide = 5000;
           this.notifier.notify('fail', 'waiting room is full please select another clinic')
           this.checkInInfo();
-
         }
       }
+    });
+  }
 
-this.checkInInfo();
+  // Leave waiting room
+  leaveConfirm() {
+ const w_room_type=this.orgDetails.waitingRoomlevel;
+    this.checkinService.leave_from_waiting_room(this.itemTobeUpdated).subscribe((data: any) => {
+      if (data) {
+        this.deleteConfirm = false;
+        this.is_availabel_checkininfo = false;
+        this.checkInInfo();
+
+      }
 
     });
   }
+
+
+  leaveroom(id) {
+    this.deleteConfirm = true;
+    this.itemTobeUpdated = id;
+  }
+  cancelLeave() {
+    this.deleteConfirm = false;
+  }
+
+ 
+
+
 
 
 }
