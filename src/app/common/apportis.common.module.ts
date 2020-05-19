@@ -15,6 +15,7 @@ import { CommonTokboxViewerComponent } from './common-tokbox/common-tokbox-viewe
 import { CommonPublisherComponent } from './common-tokbox/common-publisher/common-publisher.component';
 import { CommonSubscriberComponent } from './common-tokbox/common-subscriber/common-subscriber.component';
 import { ApportisCalendarComponent } from './calendar/apportis.calendar.component';
+import { ClinicianPopupComponent } from './clinician-popup/clinician-popup.component';
 
 @NgModule({
     declarations: [
@@ -27,7 +28,8 @@ import { ApportisCalendarComponent } from './calendar/apportis.calendar.componen
         CommonTokboxViewerComponent,
         CommonPublisherComponent,
         CommonSubscriberComponent,
-        ApportisCalendarComponent
+        ApportisCalendarComponent,
+        ClinicianPopupComponent
     ],
     imports: [
         CommonModule,
@@ -39,7 +41,7 @@ import { ApportisCalendarComponent } from './calendar/apportis.calendar.componen
         NumericTextBoxModule,
         DropDownListModule
     ],
-    entryComponents: [MsgBoxPopupComponent],
+    entryComponents: [MsgBoxPopupComponent,ClinicianPopupComponent],
     exports: [
         GetHelpComponent,
         MsgBoxComponent,

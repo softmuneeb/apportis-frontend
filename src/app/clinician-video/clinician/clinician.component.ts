@@ -10,7 +10,7 @@ import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { countUpTimerConfigModel, CountupTimerService, timerTexts } from 'ngx-timer';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { MatDialog } from '@angular/material';
-import { ClinicianPopupComponent } from '../clinician-popup/clinician-popup.component';
+import { ClinicianPopupComponent } from '../../common/clinician-popup/clinician-popup.component';
 import { PatientRegistrationComponent } from '../patient-registration/patient-registration.component';
 import { BookAppointmentComponent } from '../book-appointment/book-appointment.component';
 import { NotifierService } from 'angular-notifier';

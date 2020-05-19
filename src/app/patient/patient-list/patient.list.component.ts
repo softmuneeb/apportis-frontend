@@ -6,7 +6,7 @@ import { UserService } from 'src/app/user/user.service';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { NotifierService } from 'angular-notifier';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { ClinicianPopupComponent } from 'src/app/clinician-video/clinician-popup/clinician-popup.component';
+import { ClinicianPopupComponent } from 'src/app/common/clinician-popup/clinician-popup.component';
 
 
 @Component({

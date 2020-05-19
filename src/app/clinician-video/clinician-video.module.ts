@@ -12,7 +12,6 @@ import { AvatarModule } from 'ngx-avatar';
 import { NgxTimerModule } from 'ngx-timer';
 import {TooltipModule} from "ngx-tooltip";
 import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
-import { ClinicianPopupComponent } from './clinician-popup/clinician-popup.component';
 import { PatientRegistrationComponent } from './patient-registration/patient-registration.component';
 import { BookAppointmentComponent } from './book-appointment/book-appointment.component';
 import { AppointmentService } from '../appointment/appointment.service';
@@ -23,7 +22,7 @@ import { MultipartyVideoModule } from '../multiparty-video/multiparty-video.modu
 
 
 @NgModule({
-  declarations: [ClinicianComponent, PatientRegistrationComponent, BookAppointmentComponent,ClinicianPopupComponent
+  declarations: [ClinicianComponent, PatientRegistrationComponent, BookAppointmentComponent
   ],
   imports: [
     CommonModule,
@@ -53,7 +52,6 @@ import { MultipartyVideoModule } from '../multiparty-video/multiparty-video.modu
   entryComponents: [
     PatientRegistrationComponent,
     BookAppointmentComponent,
-    ClinicianPopupComponent
   ],
 })
 export class ClinicianVideoModule { }
