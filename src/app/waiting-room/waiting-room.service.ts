@@ -19,4 +19,15 @@ export class WaitingRoomService {
     return this.http.get(this.baseUrl + "/waitingRoom/queue-size?waitingRoomType="+waitingRoomType);
 
   }
+
+  UpdateStartTime(waitingRoomId){
+    return this.http.post(this.baseUrl + '/waitingRoom/start-time-update', {
+      waitingRoomId:waitingRoomId
+    });
+  }
+  UpdateEndTime(waitingRoomId){
+    return this.http.post(this.baseUrl + '/waitingRoom/end-time-update', {
+      waitingRoomId:waitingRoomId
+    });
+  }
 }

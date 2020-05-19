@@ -9,6 +9,7 @@ import { constants } from 'os';
 import { Constants } from '../app.constants';
 import { empty } from 'rxjs';
 import { MsgBoxComponent } from '../common/msg-box/msg.box.component';
+import { WaitingRoomService } from '../waiting-room/waiting-room.service';
 
 @Component({
   selector: 'app-home',
@@ -52,11 +53,12 @@ export class HomeComponent implements OnInit {
   sessionId: any;
   waitingRoomId: any;
   clinicianId: any;
-  patientId:any;
+  patientId: any;
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
     , private patientService: PatientService
-    , private router: Router) { }
+    , private router: Router
+    , private waitingRoomService: WaitingRoomService) { }
 
   ngOnInit() {
     let connected = this.apportisHubservice.connected.subscribe((status) => {
@@ -74,7 +76,7 @@ export class HomeComponent implements OnInit {
             this.waiting_room_CheckIn = true;
           }
         });
-this.clinicianCheckedInWaitingRoom();
+        this.clinicianCheckedInWaitingRoom();
         if (connected)
           connected.unsubscribe();
       }
@@ -159,7 +161,7 @@ this.clinicianCheckedInWaitingRoom();
       }
     });
   }
-  ClinicainCheckInWaitingRoomConfirm(){
+  ClinicainCheckInWaitingRoomConfirm() {
     this.isclinicianCheckInWaitingRoom = false;
     //get county and zip
     var _this = this;
@@ -167,8 +169,7 @@ this.clinicianCheckedInWaitingRoom();
     geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
       var zipcode = "";
       var county = "";
-      if (results[1]) 
-      {
+      if (results[1]) {
         for (var i = 0; i < results.length; i++) {
           if (results[i].types[0] === "postal_code") {
             zipcode = results[i].address_components[0].long_name;
@@ -178,41 +179,40 @@ this.clinicianCheckedInWaitingRoom();
           }
         }
       }
-      else{
+      else {
         zipcode = "";
         county = "";
       }
-        var session = {
-          appointmentId: 0,
-          patientId: _this.patientId,
-          clinician: _this.clinicianId,
-          anonymousUserId: 0,
-          latitude: _this.patientLat,
-          longitude: _this.patientLng,
-          ipAddress: _this.userService.getIpaddress(),
-          browserType: _this.userService.getBrowserType(),
-          secretCode: null,
-          uniqueId: 0
-        }
+      var session = {
+        appointmentId: 0,
+        patientId: _this.patientId,
+        clinician: _this.clinicianId,
+        anonymousUserId: 0,
+        latitude: _this.patientLat,
+        longitude: _this.patientLng,
+        ipAddress: _this.userService.getIpaddress(),
+        browserType: _this.userService.getBrowserType(),
+        secretCode: null,
+        uniqueId: 0
+      }
 
-        _this.patientService.insertSession(session).subscribe((res: any) => {
-          _this.patientService.patientConnected(session,zipcode,county).subscribe((info: any) => {
-           _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
-
+      _this.patientService.insertSession(session).subscribe((resp: any) => {
+        _this.waitingRoomService.UpdateStartTime(_this.waitingRoomId).subscribe(res => {
+          _this.patientService.patientConnected(session, zipcode, county,resp.sessionId).subscribe((info: any) => {
+            _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
           });
-
-
         })
-      
+      })
+
     });
   }
   clinicianCheckedInWaitingRoom() {
-    this.apportisHubservice.connection.on('clinicianCheckedInWaitingRoom', (sessionId: any,patientId:any, clinicianId: any, clinicianName: any, waitingRoomId: any) => {
+    this.apportisHubservice.connection.on('clinicianCheckedInWaitingRoom', (sessionId: any, patientId: any, clinicianId: any, clinicianName: any, waitingRoomId: any) => {
       this.sessionId = sessionId;
       this.clinicianId = clinicianId;
       this.clinicianName = clinicianName;
       this.waitingRoomId = waitingRoomId;
-      this.patientId=patientId;
+      this.patientId = patientId;
       if (this.apportisHubservice.isConnected) {
         this.waiting_room_CheckIn = true;
         navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
@@ -231,6 +231,10 @@ this.clinicianCheckedInWaitingRoom();
       this.patientLat = position.coords.latitude;
       this.patientLng = position.coords.longitude;
     }
+  }
+
+  ClinicainCheckInCancel(){
+    
   }
 
 }

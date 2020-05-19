@@ -40,6 +40,7 @@ export class ClinicianComponent implements OnInit {
   patientId: number;
   sessionId: string;
   s_id: number;
+  waitingRoomId:number;
   patientTitle: string;
   locationdetails: any;
   patientdetails: any;
@@ -85,12 +86,23 @@ export class ClinicianComponent implements OnInit {
     this.route.params.subscribe(params => {
       if (params['sessionId']) {
 
-        this.s_id = params['s_id'];
-        this.secretCode = params['secretCode'];
+        if(params['s_id'] != 'undefined'){
+          this.s_id=params['s_id']
+        }else{
+          this.s_id=0;
+        }
 
+        if(params['secretCode'] != 'undefined'){
+          this.secretCode=params['secretCode']
+        }
         this.sessionId = params['sessionId'];
         if (params['uniqueId'] != 'undefined' && params['uniqueId'] != 'undefined') {
           this.uniqueId = params['uniqueId']
+        }
+        if(params['waiting_room_id'] != 'undefined'){
+          this.waitingRoomId=params['waiting_room_id']
+        }else{
+          this.waitingRoomId=0;
         }
         if (params['zipcode'] != 'undefined' && params['patientId'] != 'undefined') {
 
@@ -129,12 +141,13 @@ export class ClinicianComponent implements OnInit {
 
         let connected = this.apportisHubservice.connected.subscribe((status) => {
           if (status && this.apportisHubservice.connection) {
-            this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any) => {
+            this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any,sessionId:any) => {
               if (county != 'undefined' && county != null) {
                 this.county = county;
               } else {
                 this.county = "";
               }
+              this.s_id=sessionId;
               ///getlocation
               if (zipcode != 'undefined' && zipcode != null) {
                 this.zipcode = zipcode

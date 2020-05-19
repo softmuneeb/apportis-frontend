@@ -85,7 +85,7 @@ export class PatientWaitingListComponent implements OnInit {
   }
   connect(element) {
     this.patientService.connectPatientWaitingRoom(element.patientId,this.clinicianId,element.waitingRoomId).subscribe((info: any) => {
-      this.router.navigate(['/clinicianvideo/show', info.sessionId,element.patientId,element.waitingRoomId,true]);
+      this.router.navigate(['/clinicianvideo/show', info.sessionId,element.patientId,element.waitingRoomId]);
       });
   }
 }

@@ -219,7 +219,7 @@ export class TopMenuComponent implements OnInit {
 
         _this.patientService.insertSession(session).subscribe((res: any) => {
 
-          _this.patientService.patientConnected(session,zipcode,county).subscribe((info: any) => {
+          _this.patientService.patientConnected(session,zipcode,county,res.sessionId).subscribe((info: any) => {
            _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
 
           });
@@ -243,7 +243,7 @@ export class TopMenuComponent implements OnInit {
 
         _this.patientService.insertSession(session).subscribe((res: any) => {
 
-          _this.patientService.patientConnected(session,zipcode,county).subscribe((info: any) => {
+          _this.patientService.patientConnected(session,zipcode,county,res.sessionId).subscribe((info: any) => {
 
             // _this.router.navigate(['/clinicianvideo/show', _this.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county]);
             _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);

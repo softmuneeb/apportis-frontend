@@ -9,6 +9,7 @@ import { CommonTokboxService } from './common-tokbox.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { PatientService } from 'src/app/patient/patient.service';
 import { count } from 'rxjs/operators';
+import { WaitingRoomService } from 'src/app/waiting-room/waiting-room.service';
 const initLayoutContainer = require('opentok-layout-js');
 const options = {
   maxRatio: 3 / 2,             // The narrowest ratio that will be used (default 2x3)
@@ -50,6 +51,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   @ViewChild('publisher') publisher: CommonPublisherComponent;
   @Input("sessionId") sessionId: string;
   @Input("s_id") s_id: number;
+  @Input("waitingRoomId") waitingRoomId: number;
   public height = 100;
   subscriber: OT.Subscriber;
   layout;
@@ -62,7 +64,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     , private ngZone: NgZone
     , private route: ActivatedRoute
     , private apportisService: ApportisHubService
-    , private patientservice: PatientService) {
+    , private patientservice: PatientService,
+    private waitingRoomService:WaitingRoomService) {
   }
 
 
@@ -143,6 +146,10 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     var _this=this;
     this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
     })
+    if(this.waitingRoomId>0){
+      this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
+      })
+    }
     this.ngZone.run(() => {
       _this.publisher.disconnect();
       _this.session.disconnect();
