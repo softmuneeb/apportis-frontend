@@ -214,7 +214,7 @@ export class HomeComponent implements OnInit {
       this.waitingRoomId = waitingRoomId;
       this.patientId = patientId;
       if (this.apportisHubservice.isConnected) {
-        this.waiting_room_CheckIn = true;
+        this.isclinicianCheckInWaitingRoom = true;
         navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
           this.getposition(null);
         }, { timeout: 3000 });
@@ -234,7 +234,7 @@ export class HomeComponent implements OnInit {
   }
 
   ClinicainCheckInCancel(){
-    
+
   }
 
 }
