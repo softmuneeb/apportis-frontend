@@ -130,19 +130,17 @@ export class OrganizationComponent implements OnInit {
         this.userService.getUserInfo().subscribe(
             (data: any) => {
                 this.role = data.roles[0];
-                this.getDetails();
+                this.getOrganizationType();
             }
         )
-        this.getOrganizationType();
-        this.getWaitingRoomLevelType();
+        // this.getOrganizationType();
+        // this.getWaitingRoomLevelType();
 
     }
     getDetails() {
- 
         if (this.route.snapshot.queryParams[""] != null || this.role == "Organization Admin") {
             this.orgService.getOrganizationDetails(this.route.snapshot.queryParams[""]).subscribe(
                 (data: any) => {
-                
                   if(data){
                      
                     this.orgId = data.clinicalOrgId;
@@ -182,7 +180,6 @@ export class OrganizationComponent implements OnInit {
         else if (this.route.snapshot.queryParams[""] == null) {
             this.orgService.getCurrentOrganizationDetails().subscribe(
                 (data: any) => {
-                   
 
                     this.orgId = data.clinicalOrgId;
                     this.showAppointmentTypes = true;
@@ -246,11 +243,13 @@ export class OrganizationComponent implements OnInit {
     getOrganizationType(){
         this.orgService.getOrganizationType().subscribe((list: any) => {
             this.organisationTypeList = list;
+            this.getWaitingRoomLevelType();
           });
     }
     getWaitingRoomLevelType(){
         this.orgService.getWaitingRoomLevelType().subscribe((list: any) => {
             this.waitingRoomleveltype = list;
+            this.getDetails();
           });
     }
    
