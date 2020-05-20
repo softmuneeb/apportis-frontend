@@ -26,7 +26,7 @@ export class PatientWaitingListComponent implements OnInit {
     private userService: UserService,
     private orgservice: OrgService,
     private apportisHubservice: ApportisHubService,
-    private patientService:PatientService) { }
+    private patientService: PatientService) { }
 
   ngOnInit() {
     this.getOrganisationDetails();
@@ -35,10 +35,9 @@ export class PatientWaitingListComponent implements OnInit {
       if (status && this.apportisHubservice.connection) {
         if (this.apportisHubservice.connection) {
 
-          this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any,is_updation:any) => {
+          this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any, is_updation: any) => {
             if (objAppt) {
               this.getpatientList();
-
             }
           });
         }
@@ -75,19 +74,23 @@ export class PatientWaitingListComponent implements OnInit {
   }
 
   getpatientList() {
-
     this.waitingroomservice.getpatientList(this.waitingroomlevel).subscribe((list: any) => {
       if (list) {
         this.patientList = list;
         if (this.patientList.length > 0) {
           this.is_patient_availabel = true;
         }
+        else {
+          this.is_patient_availabel = false;
+        }
+      } else {
+        this.is_patient_availabel = false;
       }
     });
   }
   connect(element) {
-    this.patientService.connectPatientWaitingRoom(element.patientId,this.clinicianId,element.waitingRoomId).subscribe((info: any) => {
-      this.router.navigate(['/clinicianvideo/show', info.sessionId,element.patientId,element.waitingRoomId]);
-      });
+    this.patientService.connectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId).subscribe((info: any) => {
+      this.router.navigate(['/clinicianvideo/show', info.sessionId, element.patientId, element.waitingRoomId]);
+    });
   }
 }

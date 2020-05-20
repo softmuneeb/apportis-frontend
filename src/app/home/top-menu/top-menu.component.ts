@@ -53,7 +53,7 @@ export class TopMenuComponent implements OnInit {
   is_count_available: boolean = false;
   waitingRoomlevel: string;
   clinicianName: string;
-  appt_date:any;
+  appt_date: any;
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
     , private router: Router
@@ -92,8 +92,7 @@ export class TopMenuComponent implements OnInit {
     let connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         if (this.apportisHubservice.connection) {
-          this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any,is_updation:any) => {
-
+          this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any, is_updation: any) => {
             if (objAppt) {
               this.getPatientCount();
             }
@@ -196,8 +195,7 @@ export class TopMenuComponent implements OnInit {
     geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
       var zipcode = "";
       var county = "";
-      if (results[1]) 
-      {
+      if (results[1]) {
         for (var i = 0; i < results.length; i++) {
           if (results[i].types[0] === "postal_code") {
             zipcode = results[i].address_components[0].long_name;
@@ -221,15 +219,15 @@ export class TopMenuComponent implements OnInit {
 
         _this.patientService.insertSession(session).subscribe((res: any) => {
 
-          _this.patientService.patientConnected(session,zipcode,county,res.sessionId).subscribe((info: any) => {
-           _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
+          _this.patientService.patientConnected(session, zipcode, county, res.sessionId).subscribe((info: any) => {
+            _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
 
           });
 
 
         })
       }
-      else{
+      else {
         var session = {
           appointmentId: 0,
           patientId: _this.patientId,
@@ -245,7 +243,7 @@ export class TopMenuComponent implements OnInit {
 
         _this.patientService.insertSession(session).subscribe((res: any) => {
 
-          _this.patientService.patientConnected(session,zipcode,county,res.sessionId).subscribe((info: any) => {
+          _this.patientService.patientConnected(session, zipcode, county, res.sessionId).subscribe((info: any) => {
 
             // _this.router.navigate(['/clinicianvideo/show', _this.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county]);
             _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
@@ -259,12 +257,12 @@ export class TopMenuComponent implements OnInit {
 
     });
   }
-  ClinicainCheckInCancel(){
-    this.isclinicianCheckIn=false;
-    this.patientService.patientDeclinedAppointment(this.patientId,this.clinicianId).subscribe((info: any) => {
+  ClinicainCheckInCancel() {
+    this.isclinicianCheckIn = false;
+    this.patientService.patientDeclinedAppointment(this.patientId, this.clinicianId).subscribe((info: any) => {
       console.log(info);
 
-     });
+    });
   }
   public emergencyChanged() {
     if (this.apportisService.isConnected) {
@@ -342,7 +340,7 @@ export class TopMenuComponent implements OnInit {
         this.clinicianName = data.clinicianName;
         this.appt_date = data.appointmentDt + ' ' + data.startTime
         if (this.apportisService.isConnected) {
-        //  this.isclinicianCheckIn = true;
+          //  this.isclinicianCheckIn = true;
           navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
             this.getposition(null);
           }, { timeout: 3000 });
@@ -363,9 +361,9 @@ export class TopMenuComponent implements OnInit {
     if (position) {
       this.patientLat = position.coords.latitude;
       this.patientLng = position.coords.longitude;
-    }else{
-      this.patientLat=0;
-      this.patientLng=0;
+    } else {
+      this.patientLat = 0;
+      this.patientLng = 0;
     }
   }
 
@@ -485,12 +483,17 @@ export class TopMenuComponent implements OnInit {
 
     this.waitingroomService.getPatientCount(this.waitingRoomlevel).subscribe((count: any) => {
       if (count) {
-
-        console.log("count", count)
         if (count > 0 && this.userOrganizationType == Constants.Hospital_org) {
           this.count = count;
           this.is_count_available = true;
         }
+        else {
+          this.count = count;
+          this.is_count_available = false;
+        }
+      } else {
+        this.count = count;
+        this.is_count_available = false;
       }
     });
 
