@@ -10,6 +10,7 @@ import { Constants } from '../app.constants';
 import { empty } from 'rxjs';
 import { MsgBoxComponent } from '../common/msg-box/msg.box.component';
 import { WaitingRoomService } from '../waiting-room/waiting-room.service';
+import { CheckinService } from '../checkin/checkin.service';
 
 @Component({
   selector: 'app-home',
@@ -58,7 +59,8 @@ export class HomeComponent implements OnInit {
     , private apportisHubservice: ApportisHubService
     , private patientService: PatientService
     , private router: Router
-    , private waitingRoomService: WaitingRoomService) { }
+    , private waitingRoomService: WaitingRoomService
+    ,private checkinService: CheckinService) { }
 
   ngOnInit() {
     let connected = this.apportisHubservice.connected.subscribe((status) => {
@@ -248,7 +250,15 @@ export class HomeComponent implements OnInit {
   }
 
   ClinicainCheckInCancel(){
+    this.checkinService.leave_from_waiting_room(this.waitingRoomId,true).subscribe((data: any) => {
+      if (data) {
+        this.isclinicianCheckInWaitingRoom = false;
+        this.patientService.patientDeclinedAppointment(this.patientId,this.clinicianId).subscribe((info: any) => {
+    
+         });
+      }
 
+    });
   }
 
 }

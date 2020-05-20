@@ -35,8 +35,11 @@ export class CheckinService {
     return this.http.post(this.baseUrl + "/waitingroom/Limit",checkinData);
 
   }
-  leave_from_waiting_room(w_room_id){
-    return this.http.post(this.baseUrl + "/waitingroom/leave",{waitingRoomId:w_room_id} );
+  leave_from_waiting_room(w_room_id,isCancel=false){
+    return this.http.post(this.baseUrl + "/waitingroom/leave",{
+      waitingRoomId:w_room_id,
+      isCancel:isCancel
+    } );
     
   }
 
