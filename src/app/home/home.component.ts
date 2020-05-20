@@ -78,7 +78,9 @@ export class HomeComponent implements OnInit {
 
             if(!is_update){
               this.waiting_room_CheckIn = true;
-
+              setTimeout(() => {
+                this.waiting_room_CheckIn = false;;
+              }, 10000);
             }
             else{
               this.waiting_room_CheckIn = false;
