@@ -20,4 +20,5 @@ export class UserInfo {
     clinics: number[];
     profileImageUrl:string;
     timeZone: string;
+    license: any;
 }

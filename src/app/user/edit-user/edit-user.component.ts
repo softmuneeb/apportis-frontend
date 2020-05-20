@@ -34,6 +34,7 @@ export class EditUserComponent implements OnInit {
   title: string = "New User";
 
   timeZoneList: any = [];
+  showLicenceField: boolean = false;
 
   constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute, private notifier: NotifierService) { }
 
@@ -61,6 +62,7 @@ export class EditUserComponent implements OnInit {
         this.userInfo.apportisUserId = data['user']['apportisUserId'];
         this.userInfo.clinics = data['user']['clinics'];
         this.userInfo.timeZone = data['user']['timeZone'];
+        this.userInfo.license = data['user']['license'];
         this.showRoleSelect();
       }
     )
@@ -78,6 +80,7 @@ export class EditUserComponent implements OnInit {
     if (this.userInfo.roleId === undefined || this.userInfo.roleId === null) {
       this.showClinicField = false;
       this.showTimeZoneField = false;
+      this.showLicenceField = false;
       return;
     }
     let strRoleName: string = "";
@@ -93,6 +96,7 @@ export class EditUserComponent implements OnInit {
           this.clinicList = data;
           this.showClinicField = true;
           this.showTimeZoneField = false;
+          this.showLicenceField = false;
         }
       );
     }
@@ -102,12 +106,14 @@ export class EditUserComponent implements OnInit {
           this.clinicList = data;
           this.showClinicField = true;
           this.showTimeZoneField = true;
+          this.showLicenceField = true;
         }
       );
     }
     else {
       this.showClinicField = false;
       this.showTimeZoneField = false;
+      this.showLicenceField = false;
     }
   }
 
