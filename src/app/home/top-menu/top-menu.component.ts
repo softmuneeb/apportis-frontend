@@ -81,6 +81,7 @@ export class TopMenuComponent implements OnInit {
         if (this.role == Role.Patient || this.role == Role.Clinician) {
           this.apportisService.iniitializeHub();
           this.clinicianCheckIn();
+          this.getPatientCount();
         }
 
       });
@@ -102,8 +103,6 @@ export class TopMenuComponent implements OnInit {
           connected.unsubscribe();
       }
     });
-    this.getPatientCount();
-
   }
 
   onToggleSidebar() {
@@ -439,7 +438,8 @@ export class TopMenuComponent implements OnInit {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
         this.waitingRoomlevel = data.waitingRoomlevel;
-        this.getPatientCount();
+        if( this.role == Role.Clinician)
+           this.getPatientCount();
         this.userOrganizationType = data.organizationType;
         if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (hospital)//
           this.is_hospital_organisation = true;
