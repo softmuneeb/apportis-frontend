@@ -46,14 +46,7 @@
                     <td>{{ appt.startTime}}</td>
                     <td>{{ appt.endTime}}</td>
                     <td>{{ appt.isPatientCheckedIn ? 'Yes':'No'}}</td>
-                    <td> 
-                        <div *ngIf="appt.source =='patient' ">
-                            <i class="fas fa-user" title="Client" style="color: blue;"></i>
-                        </div>
-                        <div *ngIf="appt.source=='clinician' ">
-                            <i class="fas fa-user-md" title="Clinician" style="color: green;"></i>
-                        </div>
-                    </td>
+                    <td> {{appt.source}}</td>
                     <td >
                         <span  class="padright">
                             <button *ngIf="!appt.isPatientCheckedIn" class="btn btn-apportis-tertiary btn-sm  grid-btn"
@@ -101,14 +94,7 @@
                         <td>{{ appt.patientName}}</td>
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
-                        <td> 
-                            <div *ngIf="appt.source =='patient' ">
-                                <i class="fas fa-user" title="Client" style="color: blue;"></i>
-                            </div> 
-                            <div *ngIf="appt.source=='clinician' ">
-                                <i class="fas fa-user-md" title="Clinician" style="color: green;"></i>
-                            </div>
-                            </td>
+                        <td> {{appt.source}}</td>
 
 
                     </tr>

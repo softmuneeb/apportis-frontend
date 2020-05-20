@@ -25,14 +25,19 @@ export class PatientListComponent implements OnInit {
     deleteConfirm: boolean = false;
     itemTobeDeleted: any;
 
+    appUserdata: any = [];
+    role: string;
+
     constructor(
         private adminService: AdminService
         , private patientService: PatientService
         , private router: Router
         , private notifier: NotifierService
-        ,  private modalService: NgbModal,) { }
+        , private modalService: NgbModal
+        , private userService: UserService) { }
 
     ngOnInit(): void {
+        this.getUserdetails();
         this.loadClinics();
         this.loadPatients();
     }
@@ -92,4 +97,13 @@ export class PatientListComponent implements OnInit {
     cancelDelete() {
         this.deleteConfirm = false;
     }
+
+    getUserdetails() {
+        this.userService.getUserInfo().subscribe((info: any) => {
+          if (info) {
+            this.appUserdata = info;
+            this.role = info.roles[0];
+          }
+        });
+      }
 }

@@ -28,7 +28,7 @@
                 <th scope="col">Last name </th>
                 <th scope="col">Email</th>
                 <th scope="col">Action</th>
-                <th scope="col">Notes</th>
+                <th scope="col" *ngIf="role == 'Clinician'">Notes</th>
 
             </tr>
         </thead>
@@ -47,7 +47,7 @@
                                 (click)="confirmDelete(pl)"></i></span>
                     </a>
                 </td>
-                <td>
+                <td *ngIf="role == 'Clinician'">
                     <a title="View" class="grid-link" (click)="openNote(pl)">
                         <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true"></i></span>
                     </a>
