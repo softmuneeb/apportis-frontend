@@ -361,7 +361,7 @@ export class ClinicianComponent implements OnInit {
   }
 
   invitepopup() {
-    const dialogRef = this.modalService.open(InvitePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
+    const dialogRef = this.modalService.open(InvitePopupComponent, { size: 'lg', windowClass: 'invitepopup' });
     dialogRef.componentInstance.data = { sessionId: this.sessionId ,s_id:this.s_id,uniqueId: this.uniqueId};
     dialogRef.result.then((result) => {
 
@@ -369,17 +369,7 @@ export class ClinicianComponent implements OnInit {
 
   }
 
-  // invite() {
-  //   if (this.invitation == undefined || this.invitation == null || this.invitation == "") {
-  //     this.notifier.getConfig().behaviour.autoHide = 5000;
-  //     this.notifier.notify('error', 'Please enter the valid email!');
-  //   }
-  //   else {
-  //     this.patientService.sendInvitation(this.uniqueId, this.sessionId, this.invitation).subscribe(x => {
-  //       console.log(x);
-  //     });
-  //   }
-  // }
+
 
   infoclick() {
     this.videocall.flexlayout();

@@ -211,3 +211,6 @@ textarea:focus {
      max-width: 80%;
      width: 80%;
 } */
+.invitepopup .modal-lg{
+max-height: 80px;
+}

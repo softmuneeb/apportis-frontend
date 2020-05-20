@@ -56,6 +56,12 @@ export class InvitePopupComponent implements OnInit {
       this.notifier.getConfig().behaviour.autoHide = 5000;
       this.notifier.notify('error', 'Please enter the valid email!');
     }
+    else if (this.name == undefined || this.name == null || this.name == "") {
+      this.notifier.getConfig().behaviour.autoHide = 5000;
+      this.notifier.notify('error', 'Please enter Name');
+    
+    }
+
     else {
       let appt: any = {};
       appt.Name = this.name;
