@@ -189,8 +189,9 @@ export class PatientCheckinComponent implements OnInit {
     this.checkinService.leave_from_waiting_room(this.itemTobeUpdated).subscribe((data: any) => {
       if (data) {
         this.deleteConfirm = false;
+        this.getOrganisationDetails();
         this.is_availabel_checkininfo = false;
-        this.checkInInfo();
+
 
       }
 
@@ -199,6 +200,8 @@ export class PatientCheckinComponent implements OnInit {
 
 
   leaveroom(id) {
+this.patientCheckinData.clinicId=undefined;
+this.patientCheckinData.clinicianId=undefined;
     this.deleteConfirm = true;
     this.itemTobeUpdated = id;
   }
