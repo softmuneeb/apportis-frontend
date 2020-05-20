@@ -80,7 +80,7 @@ export class HomeComponent implements OnInit {
               this.waiting_room_CheckIn = true;
               setTimeout(() => {
                 this.waiting_room_CheckIn = false;;
-              }, 10000);
+              }, 5000);
             }
             else{
               this.waiting_room_CheckIn = false;
