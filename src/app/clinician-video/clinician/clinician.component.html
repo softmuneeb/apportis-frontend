@@ -7,11 +7,17 @@
       alt="logo-dark" style="width:180px;height:50px">
   </a>
   <div id="topMenuContent" class="navbar-collapse collapse">
+
     <div class="ml-auto">
+      <label class="btnclass"  (click)="invitepopup()" style="padding-right: 230px;">Invite</label>
+
       <ul class="navbar-nav ml-auto" style="display: inline-block;">
+
         <li class="nav-item dropdown ml-auto">
+
           <a class="nav-link dropdown-toggle ml-auto" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown"
             aria-haspopup="true" aria-expanded="false" style="padding-right: 0px !important">
+
             <img *ngIf="profileImageUrl" style="height:35px;border-radius: 16px;width: 35px;vertical-align: top;"
               class="img-circle" [src]="profileImageUrl">
             <i *ngIf="!profileImageUrl" class="fas fa-user-circle img-circle"
@@ -58,6 +64,8 @@
           <label class="btnclass" *ngIf="patientId==0" (click)="onRegister()">Register</label>
           <label class="btnclass" *ngIf="appointmentDt == null && patientId>0" (click)="onBookAppointment()">Book an
             Appointment</label>
+           
+
         </span>
 
         <span class="nextlbl" *ngIf="appointmentDt">Next Appointment

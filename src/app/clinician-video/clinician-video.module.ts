@@ -16,13 +16,14 @@ import { PatientRegistrationComponent } from './patient-registration/patient-reg
 import { BookAppointmentComponent } from './book-appointment/book-appointment.component';
 import { AppointmentService } from '../appointment/appointment.service';
 import { MultipartyVideoModule } from '../multiparty-video/multiparty-video.module';
+import { InvitePopupComponent } from './invite-popup/invite-popup.component';
 
 
 
 
 
 @NgModule({
-  declarations: [ClinicianComponent, PatientRegistrationComponent, BookAppointmentComponent
+  declarations: [ClinicianComponent, PatientRegistrationComponent, BookAppointmentComponent, InvitePopupComponent
   ],
   imports: [
     CommonModule,
@@ -52,6 +53,7 @@ import { MultipartyVideoModule } from '../multiparty-video/multiparty-video.modu
   entryComponents: [
     PatientRegistrationComponent,
     BookAppointmentComponent,
+    InvitePopupComponent
   ],
 })
 export class ClinicianVideoModule { }

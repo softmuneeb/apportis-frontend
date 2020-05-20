@@ -178,7 +178,6 @@ export class HomeComponent implements OnInit {
     this.isclinicianCheckInWaitingRoom = false;
     //get county and zip
     var _this = this;
-    debugger;
     var geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
       var zipcode = "";

@@ -15,6 +15,7 @@ import { PatientRegistrationComponent } from '../patient-registration/patient-re
 import { BookAppointmentComponent } from '../book-appointment/book-appointment.component';
 import { NotifierService } from 'angular-notifier';
 import { CommonTokboxViewerComponent } from 'src/app/common/common-tokbox/common-tokbox-viewer/common-tokbox-viewer.component';
+import { InvitePopupComponent } from '../invite-popup/invite-popup.component';
 
 declare var $: any;
 
@@ -359,17 +360,26 @@ export class ClinicianComponent implements OnInit {
 
   }
 
-  invite() {
-    if (this.invitation == undefined || this.invitation == null || this.invitation == "") {
-      this.notifier.getConfig().behaviour.autoHide = 5000;
-      this.notifier.notify('error', 'Please enter the valid email!');
-    }
-    else {
-      this.patientService.sendInvitation(this.uniqueId, this.sessionId, this.invitation).subscribe(x => {
-        console.log(x);
-      });
-    }
+  invitepopup() {
+    const dialogRef = this.modalService.open(InvitePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
+    dialogRef.componentInstance.data = { sessionId: this.sessionId ,s_id:this.s_id,uniqueId: this.uniqueId};
+    dialogRef.result.then((result) => {
+
+    });
+
   }
+
+  // invite() {
+  //   if (this.invitation == undefined || this.invitation == null || this.invitation == "") {
+  //     this.notifier.getConfig().behaviour.autoHide = 5000;
+  //     this.notifier.notify('error', 'Please enter the valid email!');
+  //   }
+  //   else {
+  //     this.patientService.sendInvitation(this.uniqueId, this.sessionId, this.invitation).subscribe(x => {
+  //       console.log(x);
+  //     });
+  //   }
+  // }
 
   infoclick() {
     this.videocall.flexlayout();

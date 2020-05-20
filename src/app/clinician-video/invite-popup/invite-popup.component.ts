@@ -1,0 +1,82 @@
+import { Component, OnInit, Input } from '@angular/core';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { PatientService } from 'src/app/patient/patient.service';
+import { NotifierService } from 'angular-notifier';
+
+@Component({
+  selector: 'app-invite-popup',
+  templateUrl: './invite-popup.component.html',
+  styleUrls: ['./invite-popup.component.css']
+})
+export class InvitePopupComponent implements OnInit {
+  @Input() public data;
+  sessionId: any;
+  name: any;
+  email: any;
+  s_id: any;
+  uniqueId: any;
+  invitedclientslist: any = [];
+  valueAvailaabel: boolean = false;
+
+  constructor(public activeModal: NgbActiveModal,
+    public patientService: PatientService,
+    private notifier: NotifierService,
+
+  ) { }
+
+  ngOnInit() {
+    this.sessionId = this.data.sessionId;
+    this.s_id = this.data.s_id;
+    this.uniqueId = this.data.uniqueId
+
+    this.getInvitedPatientsList();
+  }
+
+
+
+
+  getInvitedPatientsList() {
+
+    this.patientService.listOfInvitedClients(this.s_id).subscribe((data: any) => {
+
+      if (data) {
+        this.invitedclientslist = data
+        if (this.invitedclientslist.length > 0) {
+          this.valueAvailaabel = true;
+        }
+        console.log("invitedclientslist", this.invitedclientslist);
+      }
+    });
+
+  }
+
+  invite(email) {
+
+    if (email == undefined || email == null || email == "") {
+      this.notifier.getConfig().behaviour.autoHide = 5000;
+      this.notifier.notify('error', 'Please enter the valid email!');
+    }
+    else {
+      let appt: any = {};
+      appt.Name = this.name;
+      appt.Email = this.email;
+      appt.SessionId = this.sessionId;
+      appt.UniqueId = this.uniqueId;
+      appt.s_id = this.s_id
+      this.patientService.sendInvitation(appt).subscribe((data: any) => {
+        if (data) {
+          this.getInvitedPatientsList();
+          this.name = undefined;
+          this.email = undefined;
+        }
+      });
+
+    }
+
+
+  }
+
+  onClose() {
+    this.activeModal.close();
+  }
+}

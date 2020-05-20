@@ -107,18 +107,31 @@ export class PatientService {
         return this.http.post(this.baseUrl + '/patient/invitation', info);
     }
 
-    public sendInvitation(uniqueId: string, sessionId, email: string) {
-        let info: any = {
-            UniqueId: uniqueId,
-            SessionId: sessionId,
-            Email: email
-        };
-        return this.http.post(this.baseUrl + '/patient/send-invitation', info);
-    }
+ 
 
 
     public getanonymousId(code: string) {
         return this.http.get(this.baseUrl + '/patient/anonymousid/?code=' + code);
     }
 
+
+    sendInvitation(info){
+
+        return this.http.post(this.baseUrl + '/patient/send-invitation', info);
+
+    }
+   // public sendInvitation(uniqueId: string, sessionId, email: string) {
+    //     let info: any = {
+    //         UniqueId: uniqueId,
+    //         SessionId: sessionId,
+    //         Email: email
+    //     };
+    //     return this.http.post(this.baseUrl + '/patient/send-invitation', info);
+    // }
+
+    listOfInvitedClients(s_id){
+
+        return this.http.get(this.baseUrl + '/patient/invitationList/?s_id='+ s_id);
+    }
+    
 }
