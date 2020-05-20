@@ -6,6 +6,7 @@ import { AddressInfo } from 'src/app/user/AddressInfo';
 import { UserInfo } from '../UserInfo';
 import { UserService } from '../user.service';
 import { NotifierService } from "angular-notifier";
+import { Constants } from 'src/app/app.constants';
 //import { userInfo } from 'os';
 
 @Component({
@@ -20,6 +21,7 @@ export class ProfileComponent implements OnInit {
   userInfo: UserInfo;
   addressInfo: AddressInfo = new AddressInfo();
   submitted = false;
+  isClinician: boolean = false;
 
   constructor(
     private userService: UserService, 
@@ -33,6 +35,7 @@ export class ProfileComponent implements OnInit {
     this.initDefaultForm();
     this.userService.getUserProfileInfo().subscribe((result: any) => {
       this.userInfo = result.userInfo;
+        this.isClinician = this.userInfo.roleName == Constants.Clinician ? true : false;
       this.addressInfo = result.addressInfo;
       if (!this.addressInfo) {
         this.addressInfo = <AddressInfo>{};
@@ -53,6 +56,7 @@ export class ProfileComponent implements OnInit {
     this.userInfo.telemedicineUsername = this.userform.value.telemedicinename;
     this.userInfo.email = this.userform.value.email;
     this.userInfo.phone = this.userform.value.phone;
+    this.userInfo.license = this.userform.value.license;
 
     this.addressInfo.addressId = this.userInfo.addressId == null ? 0 : this.userInfo.addressId;
     this.addressInfo.address1 = this.userform.value.address1;
@@ -63,7 +67,6 @@ export class ProfileComponent implements OnInit {
     this.addressInfo.zip = this.userform.value.zip;
 
     this.submitted = true;
-
     this.userService.updateUserProfile(this.userInfo, this.addressInfo).subscribe((data: HttpResponse<any>) => {
       this.notifier.notify('success', 'Your information has been saved!');
     },
@@ -86,6 +89,7 @@ export class ProfileComponent implements OnInit {
       'city': new FormControl(this.addressInfo.city),
       'state': new FormControl(this.addressInfo.state),
       'zip': new FormControl(this.addressInfo.zip),
+      'license': new FormControl(this.userInfo.license)
     });
   }
 
@@ -102,6 +106,7 @@ export class ProfileComponent implements OnInit {
       'city': new FormControl(''),
       'state': new FormControl(''),
       'zip': new FormControl(''),
+      'license': new FormControl('')
     });
   }
 

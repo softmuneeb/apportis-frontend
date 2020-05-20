@@ -46,6 +46,19 @@
           <input type="number" formControlName="phone" class="form-control-theme "  id="phone">
                </div>
       </div>
+
+
+      <div class="row" *ngIf="isClinician">
+        <div class="col-md-3 form-group">
+          <label class="control-label label-page">License No.</label>
+        </div>
+        <div class="col-md-6 form-group">
+          <input type="text" class="form-control-theme" formControlName="license">
+        </div>
+      </div>
+
+
+
       <div class="row">
         <div class="col-md-3 form-group">
           <label class="control-label label-page" for="telemedicinename">Telemedicine name</label>
