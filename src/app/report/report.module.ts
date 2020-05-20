@@ -3,11 +3,17 @@ import { CommonModule } from '@angular/common';
 
 import { ReportComponent } from './report/report.component';
 import { reportRouting } from './report-routing.module';
+import { ApportisCommonModule } from '../common';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   imports: [
     CommonModule,
-    reportRouting
+    reportRouting,
+    FormsModule,
+    NgbModule,
+    ApportisCommonModule
   ],
   declarations: [ReportComponent]
 })

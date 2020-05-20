@@ -1,3 +1,49 @@
-<p>
-  report works!
-</p>
+<div class="row page-header">
+  <div class="col-md-3">
+    <span>Report</span>
+  </div>
+</div>
+
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-md-3">
+      <label class="control-label label-page">Clinic</label>
+      <ejs-dropdownlist required #clinic="ngModel" name="clinic" [dataSource]='clinicList'
+        [fields]="{text: 'clinicName', value: 'clinicId'}" [(ngModel)]="clinicId"
+        [class.is-invalid]="clinic.invalid && clinic.touched"></ejs-dropdownlist>
+    </div>
+    <div class="col-md-3">
+      <label class="control-label label-page">From</label>
+      <div class="input-group">
+        <input class="form-control" placeholder="yyyy-mm-dd" name="dp" [(ngModel)]="startDate" ngbDatepicker
+          #d="ngbDatepicker" (click)="d.toggle()">
+
+        <div class="input-group-append cal-icon">
+          <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()" type="button">
+        </div>
+      </div>
+
+    </div>
+    <div class="col-md-3">
+      <label class="control-label label-page">To</label>
+      <div class="input-group">
+        <input class="form-control" placeholder="yyyy-mm-dd" name="to" [(ngModel)]="endDate" ngbDatepicker
+          #dt="ngbDatepicker" (click)="dt.toggle()">
+
+        <div class="input-group-append cal-icon">
+          <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="dt.toggle()" type="button">
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <label class="control-label label-page">Report</label>
+      <ejs-dropdownlist required #report="ngModel" name="report" [dataSource]='reportTypeList'
+        [fields]="{text: 'codeValue', value: 'codeId'}" [(ngModel)]="reportTypeId"
+        [class.is-invalid]="report.invalid && report.touched"></ejs-dropdownlist>
+    </div>
+  </div>
+
+  <div class="pt-3 pb-3" align="right">
+    <button class="btn btn-sm btn-apportis-tertiary" type="submit">Submit</button>
+  </div>
+</div>
