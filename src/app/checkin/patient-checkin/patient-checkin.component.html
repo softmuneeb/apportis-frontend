@@ -6,7 +6,7 @@
 <div class="container-fluid" style="padding-top: 10px;">
   <div class="row" *ngIf="!is_availabel_checkininfo">
     <div class="col-md-3 form-group">
-      <label class="control-label" for="role">Clinics:</label>
+      <label class="control-label" for="role">Clinic:</label>
       <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="patientCheckinData.clinicId"
         [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select clinic'"
         (select)="getClinicianList($event)"></ejs-dropdownlist>
