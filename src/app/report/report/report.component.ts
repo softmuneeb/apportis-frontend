@@ -99,15 +99,15 @@ export class ReportComponent implements OnInit {
     this.data.toDate = endDate;
     this.data.clinicIds = this.clinicIds;
     //console.log("rt",this.reportTypeId)
-    if (this.reportType == 'Appointment') {
+    if (this.reportType == 'Appointments') {
 
       this.getAppointmentReport(this.data);
     }
-    else if (this.reportType == 'AppointmentType') {
+    else if (this.reportType == 'Appointment Types') {
       this.data.clinicId = this.clinicId;
       this.getAppointmentTypeReport(this.data)
     }
-    else if (this.reportType == 'Client') {
+    else if (this.reportType == 'Clients') {
       this.getClientReport(this.data);
     }
   }
