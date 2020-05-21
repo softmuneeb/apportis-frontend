@@ -9,17 +9,17 @@
     <div class="col-md-3">
       <label class="control-label label-page">Report</label>
       <ejs-dropdownlist required #report="ngModel" name="report" [dataSource]='reportTypeList'
-        [fields]="{text: 'codeValue', value: 'codeId'}" [(ngModel)]="reportType"
+        [fields]="{text: 'codeValue', value: 'codeId'}" [(ngModel)]="reportType" 
         [class.is-invalid]="report.invalid && report.touched"></ejs-dropdownlist>
     </div>
 
     <div class="col-md-3">
       <label class="control-label label-page">Clinic</label>
-      <!-- <ejs-dropdownlist required #clinic="ngModel" name="clinic" [dataSource]='clinicList'
+      <ejs-dropdownlist *ngIf="reportType=='AppointmentType'" required #clinic="ngModel" name="clinic" [dataSource]='clinicList'
         [fields]="{text: 'clinicName', value: 'clinicId'}" [(ngModel)]="clinicId"
-        [class.is-invalid]="clinic.invalid && clinic.touched"></ejs-dropdownlist> -->
+        [class.is-invalid]="clinic.invalid && clinic.touched"></ejs-dropdownlist>
         
-        <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
+        <multi-select-dropdown *ngIf="!reportType || reportType !='AppointmentType'" MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
                 [dataSource]="clinicList" [showSelectAll]="true" [(ngModel)]="clinicIds" [valueField]="'clinicId'"
                 [class.is-invalid]="clinics.invalid && clinics.touched"
                 ></multi-select-dropdown>
@@ -52,7 +52,8 @@
   </div>
 
   <div class="pt-3 pb-3" align="right" >
-    <button class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicIds || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">Submit</button>
+    <button *ngIf="reportType=='AppointmentType'" class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicId || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">Submit</button>
+     <button *ngIf="!reportType || reportType !='AppointmentType'" class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicIds || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">Submit</button>
   </div>
 </div>
 

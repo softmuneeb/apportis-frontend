@@ -22,4 +22,10 @@ export class ReportService {
   getAppoinmentTypeReport(info){
     return this.http.post(this.reportApiUrl + '/appointmenttypereport',info);
   }
+
+  getClientReport(info){
+    return this.http.post(this.reportApiUrl + '/clientsreport',info);
+  }
+
+  
 }

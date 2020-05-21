@@ -81,7 +81,14 @@ export class ReportComponent implements OnInit {
         this.barChartLabels = this.reportData.chartLabels;
       })
   }
-
+  getClientReport(data) {
+    this.reportService.getClientReport(data).subscribe(
+      (data: any) => {
+        this.reportData = data;
+        this.barChartData = this.reportData.data;
+        this.barChartLabels = this.reportData.chartLabels;
+      })
+  }
   onSubmit() {
     this.data = new ReportparameterDto();
     var startDate;
@@ -97,7 +104,11 @@ export class ReportComponent implements OnInit {
       this.getAppointmentReport(this.data);
     }
     else if (this.reportType == 'AppointmentType') {
+      this.data.clinicId = this.clinicId;
       this.getAppointmentTypeReport(this.data)
+    }
+    else if (this.reportType == 'Client') {
+      this.getClientReport(this.data);
     }
   }
 }
