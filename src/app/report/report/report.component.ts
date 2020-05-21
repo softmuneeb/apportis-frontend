@@ -16,6 +16,12 @@ export class ReportComponent implements OnInit {
 
   public barChartOptions: ChartOptions = {
     responsive: true,
+    legend: {
+      display: true
+    },                                                                                             
+    scales: {
+      yAxes: [{id: 'y-axis-1', type: 'linear', position: 'left', ticks: {min: 0 }}]
+    }
   };
   public barChartLabels: Label[] = [];
   public barChartType: ChartType = 'bar';
@@ -33,12 +39,6 @@ export class ReportComponent implements OnInit {
   reportTypeList: any[] = [];
   reportData: any;
   data: ReportparameterDto;
-  // data:ReportparameterDto={
-  //   fromdate:'2020-05-12',
-  //   toDate:'2020-05-20',
-  //   clinicIds:[35,36]
-  // };
-
   constructor(private adminService: AdminService,
     private reportService: ReportService) { }
 
