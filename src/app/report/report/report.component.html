@@ -52,8 +52,8 @@
   </div>
 
   <div class="pt-3 pb-3" align="right" >
-    <button *ngIf="reportType=='AppointmentType'" class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicId || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">Submit</button>
-     <button *ngIf="!reportType || reportType !='AppointmentType'" class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicIds || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">Submit</button>
+    <button *ngIf="reportType=='Appointment Types'" class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicId || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">Submit</button>
+     <button *ngIf="!reportType || reportType !='Appointment Types'" class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicIds || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">Submit</button>
   </div>
 </div>
 
