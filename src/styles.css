@@ -192,6 +192,11 @@ a, a:hover {
     font-size: 14px;
 
 }
+.e-delim-total{
+    display: initial!important;
+ }
+
+
 .label-page{
     padding-top: 6%;
     font-size: 14px;
