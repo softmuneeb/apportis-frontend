@@ -361,7 +361,7 @@ export class ClinicianComponent implements OnInit {
   }
 
   invitepopup() {
-    const dialogRef = this.modalService.open(InvitePopupComponent, { size: 'lg', windowClass: 'invitepopup' });
+    const dialogRef = this.modalService.open(InvitePopupComponent);
     dialogRef.componentInstance.data = { sessionId: this.sessionId ,s_id:this.s_id,uniqueId: this.uniqueId};
     dialogRef.result.then((result) => {
 

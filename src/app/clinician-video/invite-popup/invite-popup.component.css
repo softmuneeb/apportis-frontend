@@ -1,0 +1,40 @@
+/* .notespopup{
+    padding-right: 0.5rem!important;
+      padding-left: 0.5rem!important;
+      /* padding-top: 0.25rem!important; */
+      /* padding-bottom: 0.75rem!important;   
+  } */ 
+  .popupHeading{
+    font-size: 18px;
+    color: var(--background-primary);
+}
+
+.closebtn{
+    color: var(--btn-close-color);
+    cursor: pointer;
+    float:right;
+}
+  .title-color{
+    color: var(--background-primary);   
+  }
+  .paddingtop{
+    padding-top: 1rem!important;
+  }
+  .nopadding{
+    padding-right: 0px!important;
+    padding-left: 0px!important;
+    padding-top: 0px!important;
+    padding-bottom: 0px!important;
+}
+  /* ::ng-deep.mat-dialog-container{
+    padding-right: 0.5rem!important;
+    padding-left: 0.5rem!important;
+    padding-top: 0.5rem!important;
+    padding-bottom: 0.5rem!important;   
+  } */
+
+  .popup{
+    height: 250px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+  }
