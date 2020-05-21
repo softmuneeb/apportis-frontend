@@ -214,3 +214,8 @@ textarea:focus {
 .invitepopup .modal-lg{
 max-height: 80px;
 }
+
+::ng-deep .invitestyle .modal-lg{
+  /* max-width: calc(100vw - 500px); */
+  width: 580px!important;
+}
