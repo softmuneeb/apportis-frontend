@@ -7,12 +7,19 @@ import { HttpClient } from '@angular/common/http';
 })
 export class ReportService {
 
-  public reportApiUrl = environment.apibaseUrl + "/report";
+  public reportApiUrl = environment.apibaseUrl + '/report';
 
   constructor(private http: HttpClient) { }
 
   getReportTypeList() {
-    return this.http.get(this.reportApiUrl + "/reportType");
+    return this.http.get(this.reportApiUrl + '/reportType');
   }
 
+  getAppoinmentDetailReport(info){
+    return this.http.post(this.reportApiUrl + '/appointmentreport',info);
+  }
+
+  getAppoinmentTypeReport(info){
+    return this.http.post(this.reportApiUrl + '/appointmenttypereport',info);
+  }
 }

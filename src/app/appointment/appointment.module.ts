@@ -14,7 +14,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { VideoModule } from "../video/video.module";
 import { AppointmentCompletionComponent } from "./appointment-completion/appointment.comple.component";
 import { AppointmentConfirmationPopupComponent } from './appointment-confirmation-popup/app-confirmation-popup.component';
-// import { ChartsModule } from 'ng2-charts';
+
 
 @NgModule({
     declarations: [
@@ -35,8 +35,7 @@ import { AppointmentConfirmationPopupComponent } from './appointment-confirmatio
         MatTableModule,
         MatSelectModule,
         MatTooltipModule,
-        VideoModule,
-    //    ChartsModule
+        VideoModule
     ],
     exports: [],
     providers: [

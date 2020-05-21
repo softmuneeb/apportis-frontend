@@ -7,10 +7,23 @@
 <div class="container mt-4">
   <div class="row">
     <div class="col-md-3">
+      <label class="control-label label-page">Report</label>
+      <ejs-dropdownlist required #report="ngModel" name="report" [dataSource]='reportTypeList'
+        [fields]="{text: 'codeValue', value: 'codeId'}" [(ngModel)]="reportType"
+        [class.is-invalid]="report.invalid && report.touched"></ejs-dropdownlist>
+    </div>
+
+    <div class="col-md-3">
       <label class="control-label label-page">Clinic</label>
-      <ejs-dropdownlist required #clinic="ngModel" name="clinic" [dataSource]='clinicList'
+      <!-- <ejs-dropdownlist required #clinic="ngModel" name="clinic" [dataSource]='clinicList'
         [fields]="{text: 'clinicName', value: 'clinicId'}" [(ngModel)]="clinicId"
-        [class.is-invalid]="clinic.invalid && clinic.touched"></ejs-dropdownlist>
+        [class.is-invalid]="clinic.invalid && clinic.touched"></ejs-dropdownlist> -->
+        
+        <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
+                [dataSource]="clinicList" [showSelectAll]="true" [(ngModel)]="clinicIds" [valueField]="'clinicId'"
+                [class.is-invalid]="clinics.invalid && clinics.touched"
+                ></multi-select-dropdown>
+
     </div>
     <div class="col-md-3">
       <label class="control-label label-page">From</label>
@@ -35,15 +48,21 @@
         </div>
       </div>
     </div>
-    <div class="col-md-3">
-      <label class="control-label label-page">Report</label>
-      <ejs-dropdownlist required #report="ngModel" name="report" [dataSource]='reportTypeList'
-        [fields]="{text: 'codeValue', value: 'codeId'}" [(ngModel)]="reportTypeId"
-        [class.is-invalid]="report.invalid && report.touched"></ejs-dropdownlist>
-    </div>
+
   </div>
 
-  <div class="pt-3 pb-3" align="right">
-    <button class="btn btn-sm btn-apportis-tertiary" type="submit">Submit</button>
+  <div class="pt-3 pb-3" align="right" >
+    <button class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicIds || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">Submit</button>
   </div>
 </div>
+
+<div style="display: block;" *ngIf="reportData ">
+    <canvas baseChart 
+      [datasets]="barChartData"
+      [labels]="barChartLabels"
+      [options]="barChartOptions"
+      [plugins]="barChartPlugins"
+      [legend]="barChartLegend"
+      [chartType]="barChartType">
+    </canvas>
+  </div>

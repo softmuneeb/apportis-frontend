@@ -6,6 +6,7 @@ import { reportRouting } from './report-routing.module';
 import { ApportisCommonModule } from '../common';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule } from '@angular/forms';
+import { ChartsModule } from 'ng2-charts';
 
 @NgModule({
   imports: [
@@ -13,7 +14,8 @@ import { FormsModule } from '@angular/forms';
     reportRouting,
     FormsModule,
     NgbModule,
-    ApportisCommonModule
+    ApportisCommonModule,
+    ChartsModule
   ],
   declarations: [ReportComponent]
 })
