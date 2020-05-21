@@ -8,7 +8,7 @@
   <div class="row">
     <div class="col-md-3 form-group required">
       <label class="control-label label-page">Report</label>
-      <ejs-dropdownlist required #report="ngModel" name="report" [dataSource]='reportTypeList'
+      <ejs-dropdownlist (change)="onTextChange()" required #report="ngModel" name="report" [dataSource]='reportTypeList'
         [fields]="{text: 'codeValue', value: 'codeId'}" [(ngModel)]="reportType" 
         [class.is-invalid]="report.invalid && report.touched"></ejs-dropdownlist>
     </div>
@@ -52,8 +52,8 @@
   </div>
 
   <div class="pt-3 pb-3" align="right" >
-    <button *ngIf="reportType=='Appointment Types'" class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicId || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">Submit</button>
-     <button *ngIf="!reportType || reportType !='Appointment Types'" class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicIds || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">Submit</button>
+    <button *ngIf="reportType==reporttypes.type_appointmenttype" class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicId || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">Submit</button>
+     <button *ngIf="!reportType || reportType !=reporttypes.type_appointmenttype" class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicIds || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">Submit</button>
   </div>
 </div>
 

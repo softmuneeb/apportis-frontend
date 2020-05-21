@@ -6,6 +6,7 @@ import { ReportService } from '../report.service';
 import { ReportparameterDto } from '../reportparameterDto';
 import { ChartOptions, ChartType, ChartDataSets } from 'chart.js';
 import { Label } from 'ng2-charts';
+import { ReportTypeConstants } from './reportTypeConstants';
 
 @Component({
   selector: 'app-report',
@@ -39,11 +40,15 @@ export class ReportComponent implements OnInit {
   reportTypeList: any[] = [];
   reportData: any;
   data: ReportparameterDto;
+  apptTypeReport:string;
+  reporttypes:ReportTypeConstants;
   constructor(private adminService: AdminService,
     private reportService: ReportService) { }
 
   ngOnInit() {
 
+    this.reporttypes=new ReportTypeConstants();
+    this.apptTypeReport=this.reporttypes.type_appointmenttype;
     this.getClinicList();
     this.getReportTypeList();
 
@@ -90,6 +95,7 @@ export class ReportComponent implements OnInit {
       })
   }
   onSubmit() {
+    debugger
     this.data = new ReportparameterDto();
     var startDate;
     var endDate;
@@ -99,16 +105,22 @@ export class ReportComponent implements OnInit {
     this.data.toDate = endDate;
     this.data.clinicIds = this.clinicIds;
     //console.log("rt",this.reportTypeId)
-    if (this.reportType == 'Appointments') {
+    if (this.reportType == this.reporttypes.type_appointment) {
 
       this.getAppointmentReport(this.data);
     }
-    else if (this.reportType == 'Appointment Types') {
+    else if (this.reportType == this.reporttypes.type_appointmenttype) {
       this.data.clinicId = this.clinicId;
       this.getAppointmentTypeReport(this.data)
     }
-    else if (this.reportType == 'Clients') {
+    else if (this.reportType == this.reporttypes.type_client) {
       this.getClientReport(this.data);
     }
+  }
+
+  onTextChange(){
+    this.clinicIds=null;
+    this.clinicId=null;
+    this.reportData=null;
   }
 }
