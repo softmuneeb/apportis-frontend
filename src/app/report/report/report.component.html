@@ -15,11 +15,11 @@
 
     <div class="col-md-3 form-group required">
       <label class="control-label label-page">Clinic</label>
-      <ejs-dropdownlist *ngIf="reportType=='AppointmentType'" required #clinic="ngModel" name="clinic" [dataSource]='clinicList'
+      <ejs-dropdownlist *ngIf="reportType=='Appointment Types'" required #clinic="ngModel" name="clinic" [dataSource]='clinicList'
         [fields]="{text: 'clinicName', value: 'clinicId'}" [(ngModel)]="clinicId"
         [class.is-invalid]="clinic.invalid && clinic.touched"></ejs-dropdownlist>
         
-        <multi-select-dropdown *ngIf="!reportType || reportType !='AppointmentType'" MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
+        <multi-select-dropdown *ngIf="!reportType || reportType !='Appointment Types'" MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
                 [dataSource]="clinicList" [showSelectAll]="true" [(ngModel)]="clinicIds" [valueField]="'clinicId'"
                 [class.is-invalid]="clinics.invalid && clinics.touched"
                 ></multi-select-dropdown>
