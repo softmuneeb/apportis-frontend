@@ -1,0 +1,47 @@
+.padright{
+    padding-right: 10px!important;
+    }
+    
+    .margintop{
+        margin-top: 0px!important;
+        } 
+    
+        .heading{
+            font-weight: bold;
+            font-size: 14px;
+        }
+    
+    @media (max-width: 1200 px ) {
+        .margintop{
+            margin-top: 0px!important;
+            }
+        }
+        @media (max-width: 1024px) {
+            .margintop{
+                margin-top: 5px!important;
+                }
+        }
+        @media (max-width: 768px) {
+            .margintop{
+                margin-top: 5px!important;
+                }
+        }
+        /* @media (min-width: 992px) {
+            .margintop{
+                margin-top: 0px!important;
+                }
+        }
+    
+        @media (min-width: 576px) {
+            .margintop{
+                margin-top: 5px!important;
+                }
+        } */
+    .source-img{
+        height: 1.4vw;
+    width: 1.4vw;
+    }
+    .source-img-user{
+        height: 1.2vw;
+    width: 1.2vw;
+    }

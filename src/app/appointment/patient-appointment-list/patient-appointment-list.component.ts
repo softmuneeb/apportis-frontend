@@ -16,12 +16,14 @@ import { MsgBoxComponent } from 'src/app/common/msg-box';
 })
 export class PatientAppointmentListComponent implements OnInit {
 
-  public apptList;
+  public apptList:any[];
   public noAvailAppointment: boolean;
   private browserType;
   private ipAddress;
   deleteConfirm: boolean = false;
   itemTobeDeleted: any;
+  public cancelledapptList: any[];
+  public noCancelAppointment: boolean;
 
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
  
@@ -36,6 +38,8 @@ export class PatientAppointmentListComponent implements OnInit {
 
   ngOnInit() {
     this.getAppointmentList();
+    
+    this.getCancelledAppointmentList();
   }
 
 
@@ -132,7 +136,8 @@ export class PatientAppointmentListComponent implements OnInit {
       (data: any) => {
         this.getAppointmentList();
         this.notifier.notify('success', 'Appointment information has been cancelled')
-        this.deleteConfirm = false;
+        this.deleteConfirm = false;    
+        this.getCancelledAppointmentList();
       });
   }
   cancelAppointment(element) {
@@ -141,6 +146,15 @@ export class PatientAppointmentListComponent implements OnInit {
   }
   cancelDelete() {
     this.deleteConfirm = false;
+  }
+
+  getCancelledAppointmentList() {
+    this.appointmentService.getCancelledAppointments().subscribe(
+      (data: any) => {
+        this.cancelledapptList = data;
+        this.cancelledapptList.length == 0 ? this.noCancelAppointment = true : this.noCancelAppointment = false;
+      }
+    )
   }
 
 }

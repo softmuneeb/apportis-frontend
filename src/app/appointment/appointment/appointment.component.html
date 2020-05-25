@@ -1,75 +1,159 @@
-<div class="row page-header page-heade-no-link">
-  <div class="col-md-9">
-    <span>Appointment</span>
+<div *ngIf="!is_admin ">
+  <div class="row page-header page-heade-no-link">
+    <div class="col-md-9">
+      <span>Appointment</span>
+    </div>
   </div>
-</div>
-<div class="patient-header row align-top" style="padding-right: 10px;">
-  <div class="col-md-3  " *ngIf="!is_client">
-    <label>Client:</label>
-    <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
-      [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select client'"></ejs-dropdownlist>
-  </div>
+  <div class="patient-header row align-top" style="padding-right: 10px;">
+    <div class="col-md-3  " *ngIf="!is_client">
+      <label>Client:</label>
+      <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
+        [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select client'"></ejs-dropdownlist>
+    </div>
+    
+    
   
   
-
-
-  <div class="col-md-3">
-    <label class="control-label" for="role">Clinics:</label>
-    <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
-      [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select clinic'" (select)="getClinicAppointmentType($event)"
-      ></ejs-dropdownlist>
-
-    <!-- <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
-      [valueField]="'clinicId'" [dataSource]="clinicList" [(ngModel)]="clinicList"
-      [class.is-invalid]="clinics.invalid && clinics.touched" [showSelectAll]="true"></multi-select-dropdown> -->
-  </div>
-  <div class="col-md-3" *ngIf="is_client">
-    <label>Clinician:</label>
-    <ejs-dropdownlist [dataSource]='clinicianlist' [(ngModel)]="clinician"
-      [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]="'Select clinician'"></ejs-dropdownlist>
+    <div class="col-md-3">
+      <label class="control-label" for="role">Clinics:</label>
+      <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
+        [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select clinic'" (select)="getClinicAppointmentType($event)"
+        ></ejs-dropdownlist>
+  
+      <!-- <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
+        [valueField]="'clinicId'" [dataSource]="clinicList" [(ngModel)]="clinicList"
+        [class.is-invalid]="clinics.invalid && clinics.touched" [showSelectAll]="true"></multi-select-dropdown> -->
+    </div>
+    <div class="col-md-3" *ngIf="is_client">
+      <label>Clinician:</label>
+      <ejs-dropdownlist [dataSource]='clinicianlist' [(ngModel)]="clinician"
+        [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]="'Select clinician'"></ejs-dropdownlist>
+    </div>
+    
+    <div class="col-md-3">
+      <label>Appointment type:</label>
+      <ejs-dropdownlist [dataSource]='appointmentTypeList' [(ngModel)]="typeId"
+        [fields]="{ text: 'typeName', value: 'typeId' }" [placeholder]="'Select type'" (change)="typeChanged()">
+      </ejs-dropdownlist>
+    </div>
+  
+    <div class="col-md-3">  
+      <label>Duration (minutes):</label>
+      <ejs-dropdownlist [dataSource]='slots' [(ngModel)]="slotSizeId"
+        [fields]="{ text: 'slotSize', value: 'appointmentTypeSlotId' }" [placeholder]="'Duration'"
+        (change)="slotChanged()"></ejs-dropdownlist>
+    </div>
   </div>
   
-  <div class="col-md-3">
-    <label>Appointment type:</label>
-    <ejs-dropdownlist [dataSource]='appointmentTypeList' [(ngModel)]="typeId"
-      [fields]="{ text: 'typeName', value: 'typeId' }" [placeholder]="'Select type'" (change)="typeChanged()">
-    </ejs-dropdownlist>
-  </div>
-
-  <div class="col-md-3">  
-    <label>Duration (minutes):</label>
-    <ejs-dropdownlist [dataSource]='slots' [(ngModel)]="slotSizeId"
-      [fields]="{ text: 'slotSize', value: 'appointmentTypeSlotId' }" [placeholder]="'Duration'"
-      (change)="slotChanged()"></ejs-dropdownlist>
-  </div>
-</div>
-
-<div class="row" style="margin:auto;margin-top:20px;">
-  <div class="col-md-6">
-    <app-apportis-calendar [dateSelected]="dateSaved" (onSelectDate)="dateSelected($event)">
-    </app-apportis-calendar>
-  </div>
-  <div class="col-md-6">
-    <div style="width:280px;">
-      <div class="page-header page-heade-no-link" style="border-top-left-radius: 4px;border-top-right-radius: 4px;">
-        <div>
-          <span> {{selectedDate | date:'fullDate'}} </span>
-          <div style="font-size:12px;" *ngIf="time">{{ time }}</div>
+  <div class="row" style="margin:auto;margin-top:20px;">
+    <div class="col-md-6">
+      <app-apportis-calendar [dateSelected]="dateSaved" (onSelectDate)="dateSelected($event)">
+      </app-apportis-calendar>
+    </div>
+    <div class="col-md-6">
+      <div style="width:280px;">
+        <div class="page-header page-heade-no-link" style="border-top-left-radius: 4px;border-top-right-radius: 4px;">
+          <div>
+            <span> {{selectedDate | date:'fullDate'}} </span>
+            <div style="font-size:12px;" *ngIf="time">{{ time }}</div>
+          </div>
+        </div>
+        <div *ngIf="schedules.length>0" style="max-height: 280px;overflow-y:auto;">
+          <div class="schedule" *ngFor="let schedule of schedules">
+            <span> {{schedule.startTime + ' - ' + schedule.endTime}}</span>
+            <a (click)="bookNow(schedule)" title="Book Now" *ngIf="!schedule.isBooked" class="grid-link"
+              style="float:right;margin-right:10px;">
+              <span class="grid-icon">
+                <i class="fas fa-hand-pointer" aria-hidden="true"></i>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div *ngIf="schedules.length==0" class="schedule">
+          <span>No schedules available</span>
         </div>
       </div>
-      <div *ngIf="schedules.length>0" style="max-height: 280px;overflow-y:auto;">
-        <div class="schedule" *ngFor="let schedule of schedules">
-          <span> {{schedule.startTime + ' - ' + schedule.endTime}}</span>
-          <a (click)="bookNow(schedule)" title="Book Now" *ngIf="!schedule.isBooked" class="grid-link"
-            style="float:right;margin-right:10px;">
-            <span class="grid-icon">
-              <i class="fas fa-hand-pointer" aria-hidden="true"></i>
-            </span>
-          </a>
-        </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="is_admin ">
+  <div class="row page-header page-heade-no-link">
+    <div class="col-md-9">
+      <span>Appointment</span>
+    </div>
+  </div>
+  <div class="patient-header align-top" style="padding-right: 10px;">
+    <div class="row">
+      <div class="col-md-4  " >
+        <label>Client:</label>
+        <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
+          [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select client'"></ejs-dropdownlist>
       </div>
-      <div *ngIf="schedules.length==0" class="schedule">
-        <span>No schedules available</span>
+      <div class="col-md-4">
+        <label class="control-label" for="role">Clinics:</label>
+        <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
+          [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select clinic'" (select)="getClinicAppointmentType($event)"
+          ></ejs-dropdownlist>
+    
+        <!-- <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
+          [valueField]="'clinicId'" [dataSource]="clinicList" [(ngModel)]="clinicList"
+          [class.is-invalid]="clinics.invalid && clinics.touched" [showSelectAll]="true"></multi-select-dropdown> -->
+      </div>
+      <div class="col-md-4" >
+        <label>Clinician:</label>
+        <ejs-dropdownlist [dataSource]='clinicianlist' [(ngModel)]="clinician"
+          [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]="'Select clinician'"></ejs-dropdownlist>
+      </div>
+    </div>
+    
+     <div class="row ">
+
+    <div class="col-md-4">
+      <label>Appointment type:</label>
+      <ejs-dropdownlist [dataSource]='appointmentTypeList' [(ngModel)]="typeId"
+        [fields]="{ text: 'typeName', value: 'typeId' }" [placeholder]="'Select type'" (change)="typeChanged()">
+      </ejs-dropdownlist>
+    </div>
+  
+    <div class="col-md-4">  
+      <label>Duration (minutes):</label>
+      <ejs-dropdownlist [dataSource]='slots' [(ngModel)]="slotSizeId"
+        [fields]="{ text: 'slotSize', value: 'appointmentTypeSlotId' }" [placeholder]="'Duration'"
+        (change)="slotChanged()"></ejs-dropdownlist>
+    </div>
+ 
+</div> 
+  </div> 
+
+  
+  <div class="row" style="margin:auto;margin-top:20px;">
+    <div class="col-md-6">
+      <app-apportis-calendar [dateSelected]="dateSaved" (onSelectDate)="dateSelected($event)">
+      </app-apportis-calendar>
+    </div>
+    <div class="col-md-6">
+      <div style="width:280px;">
+        <div class="page-header page-heade-no-link" style="border-top-left-radius: 4px;border-top-right-radius: 4px;">
+          <div>
+            <span> {{selectedDate | date:'fullDate'}} </span>
+            <div style="font-size:12px;" *ngIf="time">{{ time }}</div>
+          </div>
+        </div>
+        <div *ngIf="schedules.length>0" style="max-height: 280px;overflow-y:auto;">
+          <div class="schedule" *ngFor="let schedule of schedules">
+            <span> {{schedule.startTime + ' - ' + schedule.endTime}}</span>
+            <a (click)="bookNow(schedule)" title="Book Now" *ngIf="!schedule.isBooked" class="grid-link"
+              style="float:right;margin-right:10px;">
+              <span class="grid-icon">
+                <i class="fas fa-hand-pointer" aria-hidden="true"></i>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div *ngIf="schedules.length==0" class="schedule">
+          <span>No schedules available</span>
+        </div>
       </div>
     </div>
   </div>

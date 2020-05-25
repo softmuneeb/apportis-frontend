@@ -28,6 +28,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         if (!this.appointmentService.AppointmentInfo)
             this.router.navigate(['app/appointment']);
         else {
+            
             this.patientName = this.appointmentService.AppointmentInfo.patientName;
             let date = new Date(this.appointmentService.AppointmentInfo.date);
             this.appointmentDate = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.appointmentService.AppointmentInfo.startTime)
@@ -37,6 +38,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         this.dialogRef.close();
     }
     public confirm() {
+        debugger
         let appt: any = {};
         appt.description = this.description;
         appt.slotId = this.appointmentService.AppointmentInfo.slotSizeId;
@@ -59,6 +61,13 @@ if(this.appointmentService.AppointmentInfo.role== Constants.Clinician){
     
         this.appointmentService.createAppointment(appt).subscribe(() => {
             this.router.navigate(['app/appointment/patientlist']);
+        }) 
+    }
+
+    else if(this.appointmentService.AppointmentInfo.role==Constants.Cliadmin){
+     
+        this.appointmentService.createAppointment(appt).subscribe(() => {
+            this.router.navigate(['app/appointment/clinicadminlist']);
         }) 
     }
 

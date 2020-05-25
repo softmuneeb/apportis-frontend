@@ -38,6 +38,7 @@ export class AppointmentComponent implements OnInit {
   appointmentTypeList: any[];
   role: string;
   is_client: boolean = false;
+  is_admin: boolean = false;
   appUserId: any;
   clinicianName: any;
   clinicname: any[];
@@ -50,6 +51,7 @@ export class AppointmentComponent implements OnInit {
   ) { }
 
   ngOnInit() {
+    this.getUserRole();
     this.appointmentId = 0;
     this.time = null;
     this.route.params.subscribe(params => {
@@ -62,7 +64,7 @@ export class AppointmentComponent implements OnInit {
     this.getClinicList();
     this.loadPatients();
     // this.loadAppointmentTypes();
-    this.getUserRole();
+    
   }
 
   getUserRole() {
@@ -72,7 +74,11 @@ export class AppointmentComponent implements OnInit {
         this.appUserId = info.apportisUserId;
         if (this.role == Constants.Patient) {
           this.is_client = true
-        } else {
+        } 
+        else if(this.role == Constants.Cliadmin){
+          this.is_admin = true
+        }
+        else {
           this.is_client = false
 
         }
@@ -164,18 +170,20 @@ export class AppointmentComponent implements OnInit {
   }
 
   public slotChanged() {
+    debugger
     setTimeout(() => {
       this.loadSchedules();
     });
   }
 
   public bookNow(schedule) {
-
+debugger
     let _the = this;
 
     if (this.role == Constants.Patient) {
       _the.patientId = this.appUserId;
     }
+
     if (_the.patientId && this.selectedDate) {
       this.appointmentService.AppointmentInfo = <Appointment>{};
       let patients = this.patients.filter(function (item) {
@@ -193,7 +201,7 @@ export class AppointmentComponent implements OnInit {
       this.appointmentService.AppointmentInfo.role = this.role;
       this.clinicname = this.clinicList.filter(obj => obj.clinicId == this.clinicId);
 
-      if (this.role == Constants.Patient) {
+      if (this.role == Constants.Patient||this.role==Constants.Cliadmin) {
         this.appointmentService.AppointmentInfo.clinicianId = this.clinician;
         const clinicianArray = this.clinicianlist.filter(obj => obj.clinicianId == this.clinician);
         this.clinicianName = clinicianArray[0].clinicianName
