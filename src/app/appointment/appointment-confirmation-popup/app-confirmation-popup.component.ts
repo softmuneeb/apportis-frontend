@@ -38,7 +38,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         this.dialogRef.close();
     }
     public confirm() {
-        debugger
+     
         let appt: any = {};
         appt.description = this.description;
         appt.slotId = this.appointmentService.AppointmentInfo.slotSizeId;
