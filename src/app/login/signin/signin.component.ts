@@ -205,7 +205,7 @@ export class SigninComponent implements OnInit {
       )
     }
     else {
-      this.notifier.getConfig().behaviour.autoHide = false;
+      
       this.notifier.notify('error', 'Invalid username/password');
       // alert('invalid username/password');
     }
@@ -229,7 +229,7 @@ export class SigninComponent implements OnInit {
   }
 
   onSignInFail() {
-    this.notifier.getConfig().behaviour.autoHide = false;
+    
     this.notifier.notify('error', 'Wrong username or password. Please try again!');
     // window.alert("Wrong username or passwordt. Please try again!");
   }

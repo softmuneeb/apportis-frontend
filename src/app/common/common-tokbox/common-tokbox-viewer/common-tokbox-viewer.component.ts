@@ -106,7 +106,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.publisher.publish();
           }))
           .catch((err) => {
-            this.notifier.getConfig().behaviour.autoHide = false;
+            
             this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
           });
       })

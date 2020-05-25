@@ -109,7 +109,7 @@ export class SpecialDayComponent implements OnInit {
     public isInValid(startdate) {
         this.validDate = true;
         this.validName = true;
-        this.notifier.getConfig().behaviour.autoHide = false;
+        
         for (let i = 0; i < this.specialDays.length; i++) {
             if (this.specialDays[i].specialDayId != this.oldSpecialDayId) {
                 this.overlappedDates(this.specialDays[i].specialDt, startdate);

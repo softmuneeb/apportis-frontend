@@ -134,7 +134,7 @@ export class EditUserComponent implements OnInit {
           this.router.navigate(["/app/user"])
         }
         if (data == "exists") {
-          this.notifier.getConfig().behaviour.autoHide = false;
+          
           this.notifier.notify('error', 'Email address already exists, please use a different email.');
         }
       }
@@ -176,7 +176,7 @@ export class EditUserComponent implements OnInit {
   //         this.router.navigate(["/app/user"])
   //       }
   //       if (data == "exists") {
-  //         this.notifier.getConfig().behaviour.autoHide = false;
+  //         
   //         this.notifier.notify('error', 'Please provide a unique email id!');
   //       }
   //     }

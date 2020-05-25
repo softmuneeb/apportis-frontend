@@ -425,7 +425,7 @@ export class TopMenuComponent implements OnInit {
         window.location.replace('/app');
       },
       (err: any) => {
-        this.notifier.getConfig().behaviour.autoHide = false;
+        
         this.notifier.notify('error', 'Failed to exit Organization!');
       }
     );

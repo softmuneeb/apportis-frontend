@@ -46,7 +46,7 @@ const customNotifierOptions: NotifierOptions = {
     },
   theme: 'material',
   behaviour: {
-    autoHide: 5000,
+    autoHide: 6000,
     onClick: 'hide',
     onMouseover: 'pauseAutoHide',
     showDismissButton: true,

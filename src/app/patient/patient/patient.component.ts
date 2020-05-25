@@ -111,7 +111,7 @@ export class PatientComponent implements OnInit {
                 this.router.navigate(['app/patient/list']);
             }
             if (data == "exists") {
-                this.notifier.getConfig().behaviour.autoHide = false;
+                
                 this.notifier.notify('error', 'Email address already exists, please use a different email.');
             }
         })

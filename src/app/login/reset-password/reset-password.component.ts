@@ -32,7 +32,7 @@ export class ResetPasswordComponent implements OnInit {
         this.router.navigate(["/redirect"]);
       },
       (err: HttpErrorResponse) => {
-        this.notifier.getConfig().behaviour.autoHide = false;
+        
         if (err.status === 500) {
           this.notifier.notify('error', 'Invitation Expired or Already Used.');
         } else {

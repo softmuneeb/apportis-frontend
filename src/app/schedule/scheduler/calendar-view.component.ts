@@ -134,7 +134,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     }
   }
   public isInValid(startdate, endDate) {
-    this.notifier.getConfig().behaviour.autoHide = false;
+    
     this.validDate = true;
     this.validName = true;
     this.scheduleDates = [];

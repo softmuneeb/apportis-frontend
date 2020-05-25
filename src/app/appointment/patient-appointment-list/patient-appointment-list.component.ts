@@ -84,7 +84,7 @@ export class PatientAppointmentListComponent implements OnInit {
         this.router.navigate(['/app/clientvideo/show', info.sessionId]);
       }
       else {
-        this.notifier.getConfig().behaviour.autoHide = false;
+        
         this.notifier.notify("error", "Clinician is not ready yet. Please try again after sometime.")
       }
     })

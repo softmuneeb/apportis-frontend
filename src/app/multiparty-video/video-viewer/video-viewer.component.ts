@@ -149,7 +149,7 @@ export class VideoViewerComponent implements OnInit {
               this.publisher.publish();
             }))
             .catch((err) => {
-              this.notifier.getConfig().behaviour.autoHide = false;
+              
               this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
             });
         })
