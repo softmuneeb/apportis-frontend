@@ -41,7 +41,6 @@ export class ClinicAdminAppointmentComponent implements OnInit {
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
         this.apptList = data;
-        console.log(this.apptList)
         this.apptList.length == 0 ? this.noAvailAppointment = true : this.noAvailAppointment = false;
       }
     )

@@ -75,23 +75,23 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.invitation = true;
                     this.isPatient = false;
                     this.isAnonymous = false;
-                    this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'],params['sessionId']).subscribe(data => {
-                      console.log(data);
+                    this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'], params['sessionId']).subscribe(data => {
+
                     })
-                  }
-                  else {
+                }
+                else {
                     if (this.userService.CurrentUser) {
-                      if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
-                        //this.isClininician = true;
-                      }
-                      else if (this.userService.CurrentUser.roles.indexOf(Role.Patient) > -1) {
-                        this.isPatient = true;
-                      }
+                        if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
+                            //this.isClininician = true;
+                        }
+                        else if (this.userService.CurrentUser.roles.indexOf(Role.Patient) > -1) {
+                            this.isPatient = true;
+                        }
                     }
                     else {
-                      this.isAnonymous = true;
+                        this.isAnonymous = true;
                     }
-                  }
+                }
 
                 ///get secretcode
                 if (this.apportisHubService.isConnected) {
@@ -100,7 +100,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         this.secretCode = code;
                     });
                 }
-           
+
                 this.tokboxService.getToken(params['sessionId']).subscribe((info: any) => {
                     this.tokboxService.initSession(info.token).then((session: OT.Session) => {
                         this.session = session;
@@ -120,11 +120,11 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.changeDetectorRef.detectChanges();
                         });
                         this.session.on("sessionDisconnected", function (event) {
-                           _this.publisher.disconnect();
-                           setTimeout(() => {
-                            _this.redirect();
-                        }, 3000);
-                          });
+                            _this.publisher.disconnect();
+                            setTimeout(() => {
+                                _this.redirect();
+                            }, 3000);
+                        });
                         this.session.on('streamDestroyed', (event) => {
                             this.ngZone.run(() => {
                                 _this.flexlayout();
@@ -135,7 +135,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.publisher.publish();
                         }))
                         .catch((err) => {
-                            
+
                             this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
                         });
                 })
@@ -193,22 +193,22 @@ export class TokboxComponent implements OnInit, OnDestroy {
             else
                 this.router.navigate(['/app/dashboard']);
         }
-        else{
-           // this.router.navigate(['/signin']);
-          window. open('/signin', '_self').close();
+        else {
+            // this.router.navigate(['/signin']);
+            window.open('/signin', '_self').close();
         }
     }
 
     flexlayout() {
-        var _this=this;
-         ///window.dispatchEvent(new Event('resize'));
-         clearTimeout(_this.clTimeout);
-             _this.clTimeout = setTimeout(function () {
-               if (_this.layout != undefined){
-                 _this.layout();
-                 _this.changeDetectorRef.detectChanges();
-               }
-             }, 1000);
-       }
+        var _this = this;
+        ///window.dispatchEvent(new Event('resize'));
+        clearTimeout(_this.clTimeout);
+        _this.clTimeout = setTimeout(function () {
+            if (_this.layout != undefined) {
+                _this.layout();
+                _this.changeDetectorRef.detectChanges();
+            }
+        }, 1000);
+    }
 }
 

@@ -43,7 +43,7 @@ export class VideoPublisherComponent implements AfterViewInit {
   publisher: OT.Publisher;
   publishing: Boolean;
   isAudioOnly: boolean = false;
-   layout;
+  layout;
   constructor(private opentokService: TokboxService) {
     this.publishing = false;
   }
@@ -55,14 +55,14 @@ export class VideoPublisherComponent implements AfterViewInit {
     // this.layout = initLayoutContainer(layoutContainer, options).layout;
     const OT = this.opentokService.getOT();
     this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append' });
-   // this.layout();
+    // this.layout();
   }
   public closeVideo() {
     this.videoClosed.emit();
   }
-layOut(){
-  this.layout
-}
+  layOut() {
+    this.layout
+  }
   publish() {
     this.session.publish(this.publisher, (err) => {
       if (err) {
@@ -71,13 +71,11 @@ layOut(){
         this.publishing = true;
       }
     })
-   // this.layout();
+    // this.layout();
     this.publisher.on("streamCreated", function (event) {
-      console.log("Publisher started streaming.");
     });
     this.publisher.on("streamDestroyed", function (event) {
       event.preventDefault();
-      console.log("Publisher stopped streaming.");
     });
   }
 

@@ -19,7 +19,8 @@ export class PatientWaitingListComponent implements OnInit {
   patientList: any = [];
   is_patient_availabel: boolean = false;
   waitingroomlevel: any;
-
+  licencenumber: any;
+  name: string;
 
   constructor(private router: Router,
     private waitingroomservice: WaitingRoomService,
@@ -89,8 +90,21 @@ export class PatientWaitingListComponent implements OnInit {
     });
   }
   connect(element) {
-    this.patientService.connectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId).subscribe((info: any) => {
-      this.router.navigate(['/clinicianvideo/show', info.sessionId, element.patientId, element.waitingRoomId]);
+    
+      
+        this.patientService.connectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId).subscribe((info: any) => {
+          this.userService.getUserLicenceNumberandName(this.clinicianId).subscribe((data) => {
+            if (data) {
+              this.licencenumber = data.license;
+      
+              this.name = data.firstName + " " + data.lastName
+
+        this.router.navigate(['/clinicianvideo/show', info.sessionId, element.patientId, element.waitingRoomId,this.name,this.licencenumber]);
+            }  
+      });
+      
+
+
     });
   }
 }

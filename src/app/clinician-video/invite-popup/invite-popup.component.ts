@@ -44,7 +44,6 @@ export class InvitePopupComponent implements OnInit {
         if (this.invitedclientslist.length > 0) {
           this.valueAvailaabel = true;
         }
-        console.log("invitedclientslist", this.invitedclientslist);
       }
     });
 

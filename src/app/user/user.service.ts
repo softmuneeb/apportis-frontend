@@ -184,4 +184,9 @@ export class UserService {
     return this.http.get("http://api.ipify.org/?format=json");  
   } 
 
+
+  public getUserLicenceNumberandName(clinicianId): any {
+    return this.http.get(this.userApiUrl + "/LicencenumberandName?clinicianId="+ clinicianId);
+  }
+
 }

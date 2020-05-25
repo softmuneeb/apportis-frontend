@@ -52,6 +52,10 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   @Input("sessionId") sessionId: string;
   @Input("s_id") s_id: number;
   @Input("waitingRoomId") waitingRoomId: number;
+  @Input("licencenumber") licencenumber: string;
+  @Input("name") name: string;
+
+
   public height = 100;
   subscriber: OT.Subscriber;
   layout;
@@ -65,11 +69,12 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     , private route: ActivatedRoute
     , private apportisService: ApportisHubService
     , private patientservice: PatientService,
-    private waitingRoomService:WaitingRoomService) {
+    private waitingRoomService: WaitingRoomService) {
   }
 
 
   ngOnInit() {
+
     var _this = this;
     if (this.sessionId) {
       this.tokboxService.getToken(this.sessionId).subscribe((info: any) => {
@@ -106,7 +111,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.publisher.publish();
           }))
           .catch((err) => {
-            
+
             this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
           });
       })
@@ -116,7 +121,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       window.onresize = function () {
         clearTimeout(resizeTimeout);
         resizeTimeout = setTimeout(function () {
-          if (_this.layout != undefined){
+          if (_this.layout != undefined) {
             _this.layout();
             _this.changeDetectorRef.detectChanges();
           }
@@ -129,34 +134,34 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-  //  this.session = null;
+    //  this.session = null;
   }
   flexlayout() {
-   var _this=this;
+    var _this = this;
     ///window.dispatchEvent(new Event('resize'));
     clearTimeout(_this.clTimeout);
-        _this.clTimeout = setTimeout(function () {
-          if (_this.layout != undefined){
-            _this.layout();
-            _this.changeDetectorRef.detectChanges();
-          }
-        }, 1000);
+    _this.clTimeout = setTimeout(function () {
+      if (_this.layout != undefined) {
+        _this.layout();
+        _this.changeDetectorRef.detectChanges();
+      }
+    }, 1000);
   }
   public closeVideo() {
-    var _this=this;
+    var _this = this;
     this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
     })
-    if(this.waitingRoomId>0){
+    if (this.waitingRoomId > 0) {
       this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
       })
     }
     this.ngZone.run(() => {
       _this.publisher.disconnect();
       _this.session.disconnect();
-      _this.session=null;
+      _this.session = null;
       setTimeout(() => {
         _this.redirect();
-    }, 3000);
+      }, 3000);
     });
   }
 

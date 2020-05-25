@@ -108,7 +108,6 @@ export class VideoViewerComponent implements OnInit {
           });
         }
         this.tokboxService.getToken(this.sessionId).subscribe((info: any) => {
-          console.log("token" + info.token);
           this.tokboxService.initSession(info.token).then((session: OT.Session) => {
             this.session = session;
             this.session.on('streamCreated', (event) => {
@@ -149,7 +148,7 @@ export class VideoViewerComponent implements OnInit {
               this.publisher.publish();
             }))
             .catch((err) => {
-              
+
               this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
             });
         })
@@ -175,8 +174,8 @@ export class VideoViewerComponent implements OnInit {
   }
   public closeVideo() {
     var _this = this;
-   // this.session.off('streamDestroyed');
-   // this.session.off('streamCreated');
+    // this.session.off('streamDestroyed');
+    // this.session.off('streamCreated');
     _this.unsubscribe();
     _this.publisher.unPublish();
     _this.changeDetectorRef.detectChanges();

@@ -19,9 +19,9 @@ export class ReportComponent implements OnInit {
     responsive: true,
     legend: {
       display: true
-    },                                                                                             
+    },
     scales: {
-      yAxes: [{id: 'y-axis-1', type: 'linear', position: 'left', ticks: {min: 0 }}]
+      yAxes: [{ id: 'y-axis-1', type: 'linear', position: 'left', ticks: { min: 0 } }]
     }
   };
   public barChartLabels: Label[] = [];
@@ -40,15 +40,15 @@ export class ReportComponent implements OnInit {
   reportTypeList: any[] = [];
   reportData: any;
   data: ReportparameterDto;
-  apptTypeReport:string;
-  reporttypes:ReportTypeConstants;
+  apptTypeReport: string;
+  reporttypes: ReportTypeConstants;
   constructor(private adminService: AdminService,
     private reportService: ReportService) { }
 
   ngOnInit() {
 
-    this.reporttypes=new ReportTypeConstants();
-    this.apptTypeReport=this.reporttypes.type_appointmenttype;
+    this.reporttypes = new ReportTypeConstants();
+    this.apptTypeReport = this.reporttypes.type_appointmenttype;
     this.getClinicList();
     this.getReportTypeList();
 
@@ -104,7 +104,6 @@ export class ReportComponent implements OnInit {
     this.data.fromdate = startDate;
     this.data.toDate = endDate;
     this.data.clinicIds = this.clinicIds;
-    //console.log("rt",this.reportTypeId)
     if (this.reportType == this.reporttypes.type_appointment) {
 
       this.getAppointmentReport(this.data);
@@ -118,9 +117,9 @@ export class ReportComponent implements OnInit {
     }
   }
 
-  onTextChange(){
-    this.clinicIds=null;
-    this.clinicId=null;
-    this.reportData=null;
+  onTextChange() {
+    this.clinicIds = null;
+    this.clinicId = null;
+    this.reportData = null;
   }
 }

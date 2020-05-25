@@ -43,6 +43,8 @@ export class ClinicianComponent implements OnInit {
   s_id: number;
   waitingRoomId:number;
   patientTitle: string;
+  name:string;
+  licencenumber:string;
   locationdetails: any;
   patientdetails: any;
   timerConfig: countUpTimerConfigModel;
@@ -87,6 +89,22 @@ export class ClinicianComponent implements OnInit {
     });
     this.route.params.subscribe(params => {
       if (params['sessionId']) {
+        if (params['name'] != 'undefined' && params['name'] != undefined) {
+          this.name= params['name'];
+
+        }
+        else{
+          this.name="";
+        }
+        if (params['licencenumber'] != 'undefined' && params['licencenumber'] != undefined) {
+          this.licencenumber = params['licencenumber'];
+
+        }
+        else{
+          this.licencenumber = "";
+
+        }
+        
 
         if(params['s_id'] != 'undefined' && params['s_id'] != undefined){
           this.s_id=params['s_id']
@@ -116,6 +134,9 @@ export class ClinicianComponent implements OnInit {
         } else {
           this.county = "";
         }
+        // new added for licence number
+       
+        //
         if (params['patientId'] != 'undefined' && params['patientId'] != undefined) {
           if (this.patientId == 0) {
             this.patientTitle = "Anonymous Patient"
