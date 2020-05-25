@@ -141,7 +141,7 @@ export class HomeComponent implements OnInit {
         secretCode: 0
       }
       _this.patientService.insertSession(session).subscribe((res: any) => {
-        this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
+        _this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
           if (data) {
             const licencenumber = data.license;
             const name = data.firstName + " " + data.lastName;
