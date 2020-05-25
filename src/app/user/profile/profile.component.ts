@@ -69,6 +69,8 @@ export class ProfileComponent implements OnInit {
     this.submitted = true;
     this.userService.updateUserProfile(this.userInfo, this.addressInfo).subscribe((data: HttpResponse<any>) => {
       this.notifier.notify('success', 'Your information has been saved!');
+      // this.router.navigate(['/app/dashboard']);
+
     },
       ((err: HttpErrorResponse) => {
 

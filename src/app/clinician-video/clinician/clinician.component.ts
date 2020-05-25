@@ -76,6 +76,7 @@ export class ClinicianComponent implements OnInit {
   ngOnInit() {
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
+
       this.role = info.roles[0];
       this.profileImageUrl = info.profileImageUrl;
       this.userService.CurrentUser = info;
