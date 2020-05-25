@@ -29,9 +29,7 @@ export class CommonPublisherComponent implements OnInit {
   }
 
   ngOnInit() {
-    debugger;
-    
-    if(this.licencenumber==""){
+       if(this.licencenumber==""){
       this.pub_name=this.name;
     }
     else{
@@ -57,7 +55,6 @@ export class CommonPublisherComponent implements OnInit {
   }
 
   disconnect() {
-    debugger;
     if (this.session) {
       this.session.unpublish(this.publisher);
       this.session.disconnect();

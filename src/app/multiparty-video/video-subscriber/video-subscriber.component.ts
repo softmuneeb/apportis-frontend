@@ -48,7 +48,6 @@ export class VideoSubscriberComponent implements OnInit {
     this.subscriber = this.session.subscribe(this.stream, layoutContainer, {
       insertMode: "append"
     }, (err) => {
-      debugger;
       if (err) {
         alert(err.message);
       }

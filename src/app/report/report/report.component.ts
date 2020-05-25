@@ -95,7 +95,6 @@ export class ReportComponent implements OnInit {
       })
   }
   onSubmit() {
-    debugger
     this.data = new ReportparameterDto();
     var startDate;
     var endDate;
