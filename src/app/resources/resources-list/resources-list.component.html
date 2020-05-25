@@ -33,19 +33,22 @@
                 <th scope="col" class="col2" >Description</th>
                 <!-- <th scope="col" >Location</th> -->
                 <th scope="col" class="col3">Category</th>
-                <th scope="col" class="col4">Clinic</th>
+                <th scope="col" class="col4" *ngIf="is_Org_or_Cli_admin">Clinic</th>
                 <th scope="col" class="col5">Date Uploaded</th>
+                <th scope="col"  class="col7">Uploaded By</th>
                 <th scope="col"  class="col6">Action</th>
             </tr>
         </thead>
         <tbody>
             <tr *ngFor="let element of resourceList  | filter:searchText">
-                <td style="width: 20%;" class="col1"> {{element.documentTitle}} </td>
-                <td style="width: 25%;" class=" col2" > {{element.description}}</td>
-                <td style="width: 15%;" class="col3"> {{element.category }}</td>
-                <td style="width: 12%;" class="col4"> {{element.clinicName}} </td>
-                <td style="width: 12%;" class="col5">{{element.createTs | date}} </td>
-                <td style="min-width: 20%; padding-right: 5px;" class="col6">
+                <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
+                <td style="max-width: 10%;" class=" col2" > {{element.description}}</td>
+                <td style="max-width: 10%;" class="col3"> {{element.category }}</td>
+                <td style="max-width: 10%;" class="col4" *ngIf="is_Org_or_Cli_admin"> {{element.clinicName}} </td>
+                <td style="max-width: 10%;" class="col5">{{element.createTs | date}} </td>
+                <td style="max-width: 10%;" class="col7">{{element.uploadedBy}}</td>
+
+                <td style="min-width: 25%; padding-right: 5px;" class="col6">
                     <a title="Download" class="grid-link mr-2">
                         <span class="grid-icon"><i class="fas fa-download" aria-hidden="true"
                                 (click)=" downloadFile(element.docUrl)"></i></span>
