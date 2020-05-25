@@ -29,6 +29,7 @@ export class CommonPublisherComponent implements OnInit {
   }
 
   ngOnInit() {
+
        if(this.licencenumber==""){
       this.pub_name=this.name;
     }
