@@ -4,6 +4,7 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AdminService } from 'src/app/user/admin.service';
 import { ResourcesService } from '../resources.service';
 import { docinfo } from '../docinfo';
+import { ResourceCategoryListService } from 'src/app/resource-category-list/resource-category-list.service';
 
 @Component({
   selector: 'app-add-resources',
@@ -24,6 +25,7 @@ export class AddResourcesComponent implements OnInit {
     public activeModal: NgbActiveModal,
     public adminService: AdminService,
     private resourceService: ResourcesService,
+    private resourceCategory:ResourceCategoryListService
   ) { }
 
   // below code for file upload  
@@ -65,7 +67,7 @@ export class AddResourcesComponent implements OnInit {
   }
   //to get list of category 
   getCategoryList() {
-    this.resourceService.getCategoryList().subscribe((list: any) => {
+    this.resourceCategory.getResourcecategoryList().subscribe((list: any) => {
       this.categoryList = list;
     });
 

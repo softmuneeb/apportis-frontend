@@ -31,7 +31,6 @@ import { TokboxService } from './video/tokbox/tokbox-viewer/tokbox.service';
 import { PatientCheckinComponent } from './checkin/patient-checkin/patient-checkin.component';
 
 
-
 const customNotifierOptions: NotifierOptions = {
   position: {
         horizontal: {

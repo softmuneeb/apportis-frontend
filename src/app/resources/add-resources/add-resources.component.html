@@ -43,7 +43,7 @@
       </div>
       <div class="col-md-8 form-group">
         <ejs-dropdownlist required name="timeZone" [dataSource]='categoryList'
-          [fields]="{text: 'value', value: 'codeId'}" placeholder="Select" #category="ngModel" name="category" required
+          [fields]="{text: 'categoryName', value: 'resourceCategoryId'}" placeholder="Select" #category="ngModel" name="category" required
           [(ngModel)]="resourceInfo.categoryCd">
         </ejs-dropdownlist>
       </div>

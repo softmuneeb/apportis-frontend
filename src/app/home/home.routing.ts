@@ -22,6 +22,7 @@ export const routes: Routes = [
             { path: 'appointmenttype', loadChildren: '../org-appointment/org-appointment.module#OrgAppointmentModule', canActivate: [AuthGuard] },
             { path: 'clientvideo', loadChildren: '../video/video.module#VideoModule' },
             {path:'resources', loadChildren: '../resources/resources.module#ResourcesModule'},
+            {path:'resourcescategory', loadChildren: '../resource-category-list/resource-category-list.module#ResourceCategoryListModule'},
             {path:'waitingroom', loadChildren: '../waiting-room/waiting-room.module#WaitingRoomModule'},
             {path:'checkin', loadChildren: '../checkin/checkin.module#CheckinModule'},
             {path:'report', loadChildren: '../report/report.module#ReportModule'},

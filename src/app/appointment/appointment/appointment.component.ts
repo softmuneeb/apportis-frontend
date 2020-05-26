@@ -170,14 +170,12 @@ export class AppointmentComponent implements OnInit {
   }
 
   public slotChanged() {
-    debugger
     setTimeout(() => {
       this.loadSchedules();
     });
   }
 
   public bookNow(schedule) {
-debugger
     let _the = this;
 
     if (this.role == Constants.Patient) {
