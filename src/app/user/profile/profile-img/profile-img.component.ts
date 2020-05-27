@@ -32,7 +32,11 @@ export class ProfileImgComponent implements OnInit {
 
   onUpload() {
     this.userService.setProfileImg(this.selectedFile).subscribe((data: any) => {
-      this.onUploadSucess(data["imageUrl"]);
+      this.userService.getProfileImage().subscribe((res: any) => {
+        if (res["imageUrl"] != null) {
+          this.onUploadSucess(res["imageUrl"]);
+        }
+      });
     },
       ((err: HttpErrorResponse) => {
       })
@@ -42,17 +46,6 @@ export class ProfileImgComponent implements OnInit {
   onUploadSucess(imageUrl: string) {
     this.profileImageUrl = imageUrl;
   }
-
-  // getUserImage() {
-  //   this.userService.getProfileImage(this.userService.CurrentUser.apportis_user_id).subscribe((data: any) => {
-  //     if (data["imageUrl"] != null) {
-  //       this.imageUrl = data["imageUrl"];
-  //       this.isImageSet = true;
-  //     } else {
-  //       this.imageUrl = "https://via.placeholder.com/150";
-  //     }
-  //   });
-  // }
 
   imageClicked() {
     var elem = document.getElementById('profileFile');

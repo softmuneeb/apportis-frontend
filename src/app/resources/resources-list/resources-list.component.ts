@@ -88,7 +88,9 @@ export class ResourcesListComponent implements OnInit {
 
   // To download uploaded file from cloud, Access clinic admin ,org admin, clinician and patient  
   downloadFile(fileUrl) {
-    window.open(fileUrl, "_blank");
+    this.resourceService.getUrl(fileUrl).subscribe(data=>{
+      window.open(data["fileUrl"], "_blank");
+    });
   }
 
   editResource(id){

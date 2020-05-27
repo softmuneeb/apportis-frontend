@@ -100,8 +100,8 @@ export class UserService {
     return this.http.post(this.userApiUrl + "/image", formdata);
   }
 
-  getProfileImage(id: number) {
-    return this.http.get(this.userApiUrl + "/image/" + id);
+  getProfileImage() {
+    return this.http.get(this.userApiUrl + "/profile-image");
   }
 
   setAuthToken(token: string) {
@@ -192,5 +192,7 @@ export class UserService {
     return this.http.get(this.userApiUrl + "/clientName?clientId="+ clientId);
   }
   
+
+ 
 
 }
