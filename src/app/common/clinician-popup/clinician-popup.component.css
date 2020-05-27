@@ -19,6 +19,7 @@
   }
   .paddingtop{
     padding-top: 1rem!important;
+    margin-bottom: 10px;
   }
   .nopadding{
     padding-right: 0px!important;
@@ -35,5 +36,11 @@
 
   .popup{
     height: 400px;
-    overflow-y: scroll;
+    overflow-y: auto;
+  }
+
+  .noteContent{
+    margin-bottom: 10px;
+    margin-top: 10px;
+    margin-left: 15px;
   }
