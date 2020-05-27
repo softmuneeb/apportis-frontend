@@ -188,5 +188,9 @@ export class UserService {
   public getUserLicenceNumberandName(clinicianId): any {
     return this.http.get(this.userApiUrl + "/LicencenumberandName?clinicianId="+ clinicianId);
   }
+  public getUsername(clientId): any {
+    return this.http.get(this.userApiUrl + "/clientName?clientId="+ clientId);
+  }
+  
 
 }

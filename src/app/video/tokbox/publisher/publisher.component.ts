@@ -15,6 +15,7 @@ const publish = () => {
 export class PublisherComponent implements OnInit {
   @ViewChild('publisherDiv') publisherDiv: ElementRef;
   @Input() session: OT.Session;
+  @Input("name") name: string;
   @Output() videoClosed = new EventEmitter();
   publisher: OT.Publisher;
   publishing: Boolean;
@@ -25,7 +26,7 @@ export class PublisherComponent implements OnInit {
 
   ngOnInit() {
     const OT = this.opentokService.getOT();
-    this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append' });
+    this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append',name:this.name });
     // //Default audio
     // if(this.publisher!=undefined){
     // this.publisher.publishVideo(false);

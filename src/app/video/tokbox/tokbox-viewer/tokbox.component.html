@@ -3,7 +3,7 @@
   
     <div *ngIf="session" class="video-view">
         <div id="layoutContainer" #subscriberDiv>
-            <app-publisher (videoClosed)="closeVideo()" #publisher [session]="session"></app-publisher> 
+            <app-publisher (videoClosed)="closeVideo()" #publisher [session]="session" [name]="name"></app-publisher> 
         </div>
         <a id="lnkClose" class="grid-link" (click)="closeVideo()">
             <i class="fas fa-times video-close" aria-hidden="true"></i>

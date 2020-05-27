@@ -47,6 +47,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     public subscriber: OT.Subscriber;
     secretCode: any;
     invitation: boolean = false;
+    public name:string;
     //publisher: OT.Publisher;
     @ViewChild('publisher') publisher: PublisherComponent;
     // @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
@@ -71,6 +72,12 @@ export class TokboxComponent implements OnInit, OnDestroy {
         var _this = this;
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
+                if (params['name'] != 'undefined' && params['name'] != undefined) {
+                    this.name= params['name'];
+                  }
+                  else{
+                    this.name="";
+                  }
                 if (params['invitation'] != undefined && params['invitation']) {
                     this.invitation = true;
                     this.isPatient = false;

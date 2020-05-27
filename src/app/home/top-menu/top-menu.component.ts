@@ -236,7 +236,14 @@ export class TopMenuComponent implements OnInit {
         _this.patientService.insertSession(session).subscribe((res: any) => {
 
           _this.patientService.patientConnected(session, zipcode, county, res.sessionId).subscribe((info: any) => {
-            _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
+
+            _this.userService.getUsername(_this.patientId).subscribe((data) => {
+              if(data){
+                const name=data.name;
+              _this.router.navigate(['/app/clientvideo/show', _this.sessionId,name]);
+
+            }
+             });
 
           });
 
@@ -262,7 +269,19 @@ export class TopMenuComponent implements OnInit {
           _this.patientService.patientConnected(session, zipcode, county, res.sessionId).subscribe((info: any) => {
 
             // _this.router.navigate(['/clinicianvideo/show', _this.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county]);
-            _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
+          
+            _this.userService.getUsername(_this.patientId).subscribe((data) => {
+              if(data){
+                const name=data.name;
+              _this.router.navigate(['/app/clientvideo/show', _this.sessionId,name]);
+
+            }
+             });
+
+          
+          
+          
+            // _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
 
           });
 
@@ -387,7 +406,14 @@ export class TopMenuComponent implements OnInit {
       this.apportisService.connection.off('ClinicianAvailable');
       this.isHelpNowRequested = false;
       if (data.status) {
-        this.router.navigate(['/app/clientvideo/show', data.sessionId]);
+        this.userService.getUsername(this.patientId).subscribe((info) => {
+          if(info){
+            const name=info.name;
+          this.router.navigate(['/app/clientvideo/show', this.sessionId,name]);
+
+        }
+         });
+
       }
       else
         this.msgbox.alert('No Clinician available this time. Please try again after some time.', '');

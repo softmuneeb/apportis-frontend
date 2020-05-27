@@ -221,7 +221,17 @@ export class HomeComponent implements OnInit {
       _this.patientService.insertSession(session).subscribe((resp: any) => {
         _this.waitingRoomService.UpdateStartTime(_this.waitingRoomId).subscribe(res => {
           _this.patientService.patientConnected(session, zipcode, county,resp.sessionId).subscribe((info: any) => {
-            _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
+
+
+            _this.userService.getUsername(0).subscribe((data) => {
+              if(data){
+                const name=data.name;
+              _this.router.navigate(['/app/clientvideo/show', _this.sessionId,name]);
+
+            }
+             });
+
+
           });
         })
       })

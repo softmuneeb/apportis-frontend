@@ -110,6 +110,7 @@ export class SigninComponent implements OnInit {
   }
 
   private helpNowProcess(position) {
+
     if (this.apportisHubService.connection && this.apportisHubService.isConnected) {
       this.apportisHubService.sendMessage('GetConnectionId');
       this.apportisHubService.connection.on('ConnectionId', (id) => {
@@ -122,7 +123,7 @@ export class SigninComponent implements OnInit {
           this.isHelpNowRequested = false;
           if (data.status) {
             this.userService.isHelpFromSignin = true;
-            this.router.navigate(['/app/clientvideo/show', data.sessionId])
+              this.router.navigate(['/app/clientvideo/show', data.sessionId,"Anonymous"])
           }
           else {
             this.msgbox.alert('No Clinician available this time. Please try again after sometime.', '');

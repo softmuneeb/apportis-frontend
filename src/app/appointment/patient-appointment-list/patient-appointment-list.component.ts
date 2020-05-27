@@ -81,7 +81,16 @@ export class PatientAppointmentListComponent implements OnInit {
     }
     this.appointmentService.checkIn(this.userService.appointmentId, latitude, longitude, this.ipAddress, this.browserType).subscribe((info: any) => {
       if (info) {
-        this.router.navigate(['/app/clientvideo/show', info.sessionId]);
+     
+      this.userService.getUsername(0).subscribe((data) => {
+      if(data){
+        const name=data.name;
+      this.router.navigate(['/app/clientvideo/show', info.sessionId,name]);
+
+    }
+     });
+     
+     
       }
       else {
         
