@@ -1,0 +1,26 @@
+image: node:12.15
+pipelines:
+  branches:
+    dev:
+      - step:
+              name: Build app
+              script: # The script below will build the application.
+                - npm install
+                - npm install -g @angular/cli
+                - ng build --prod --progress=false
+              artifacts:
+                 - dist/**
+      - step:
+          name: Deploy app
+          deployment: test
+          script: 
+            - pipe: atlassian/aws-s3-deploy:0.2.4
+              variables:
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                S3_BUCKET: $S3_BUCKET
+                LOCAL_PATH: 'dist/apportis-app'
+                ACL: 'public-read'
+                DELETE_FLAG: 'true'
+                EXTRA_ARGS: '--quiet'
