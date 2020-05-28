@@ -16,6 +16,8 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
 import { SecretcodePopupComponent } from './secretcode-popup/secretcode-popup.component';
 import { MatDialog } from '@angular/material';
+import { Location } from '@angular/common';
+import { OrgService } from 'src/app/organization/org.service';
 
 @Component({
   selector: 'app-signin',
@@ -35,7 +37,9 @@ export class SigninComponent implements OnInit {
   public alert: Alert;
   submitted = false;
   ipAddress: any;
-  secretCode:string;
+  secretCode: string;
+  url: any;
+  enableHelpnow: boolean = false;
 
   constructor(private userService: UserService
     , private fb: FormBuilder
@@ -45,43 +49,57 @@ export class SigninComponent implements OnInit {
     , private patientService: PatientService
     , private themService: ThemeService,
     public dialog: MatDialog,
-    private http: HttpClient) {
-      this.getIpAddress(); 
+    private http: HttpClient,
+    private orgservice: OrgService) {
+    this.getIpAddress();
+    this.url = window.location.hostname;
+    console.log("testurl-", this.url)
   }
 
   ngOnInit() {
+
+    var cname={"cname":this.url}
+    this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
+      if (res == true) {
+        this.enableHelpnow = true;
+      }
+      else {
+        this.enableHelpnow = false
+      }
+    });
+
     this.signinForm = this.fb.group({
       'email': new FormControl(this.signinInfo.email, [Validators.required, Validators.email]),
       'password': new FormControl(this.signinInfo.password, [Validators.required])
     })
   }
 
-  public openPopup(){ 
-      const dialogRef = this.dialog.open(SecretcodePopupComponent, {
-          width: '25%',
-        data:""
-      });
-      
-      dialogRef.componentInstance.messageEvent.subscribe(($event:any)=>{
-        let event = $event;
-        if(event=="anonymous"){
-          this.helpNow();
-        }
-        else{
-          this.secretCode = event;
-          this.patientService.getanonymousId(this.secretCode).subscribe((id: any) => {
-            if(id>0){
-              this.helpNow();
-            }
-            else{
-              this.msgbox.alert('Invalid Request Code', '');
-            }
-          });
-        }
-        
-      })
-    
-      
+  public openPopup() {
+    const dialogRef = this.dialog.open(SecretcodePopupComponent, {
+      width: '25%',
+      data: ""
+    });
+
+    dialogRef.componentInstance.messageEvent.subscribe(($event: any) => {
+      let event = $event;
+      if (event == "anonymous") {
+        this.helpNow();
+      }
+      else {
+        this.secretCode = event;
+        this.patientService.getanonymousId(this.secretCode).subscribe((id: any) => {
+          if (id > 0) {
+            this.helpNow();
+          }
+          else {
+            this.msgbox.alert('Invalid Request Code', '');
+          }
+        });
+      }
+
+    })
+
+
   }
   public helpNow() {
     this.isHelpNowRequested = true;
@@ -119,7 +137,7 @@ export class SigninComponent implements OnInit {
         this.apportisHubService.connection.on('ClinicianAvailable', (data: any) => {
           this.apportisHubService.connection.off('ClinicianAvailable');
 
-         // this.apportisHubService.closeConenction();
+          // this.apportisHubService.closeConenction();
           this.isHelpNowRequested = false;
           if (data.status) {
             this.userService.isHelpFromSignin = true;
@@ -139,8 +157,8 @@ export class SigninComponent implements OnInit {
         //getting browser type and ipaddress
         info.browserType = this.getBrowserType();
         info.ip = this.ipAddress;
-        if(this.secretCode!=undefined){
-          info.secretCode=this.secretCode;
+        if (this.secretCode != undefined) {
+          info.secretCode = this.secretCode;
         }
         //-------
         this.patientService.helpNow(info).subscribe(status => {
@@ -182,14 +200,14 @@ export class SigninComponent implements OnInit {
   }
 
   public getIpAddress() {
- 
+
     this.http.get<{ ip: string }>(environment.ipaddress)
       .subscribe(data => {
         this.ipAddress = data.ip;
         this.userService.setIpaddress(this.ipAddress);
-       })
-     
-   
+      })
+
+
 
   }
 
@@ -206,7 +224,7 @@ export class SigninComponent implements OnInit {
       )
     }
     else {
-      
+
       this.notifier.notify('error', 'Invalid username/password');
       // alert('invalid username/password');
     }
@@ -230,7 +248,7 @@ export class SigninComponent implements OnInit {
   }
 
   onSignInFail() {
-    
+
     this.notifier.notify('error', 'Wrong username or password. Please try again!');
     // window.alert("Wrong username or passwordt. Please try again!");
   }

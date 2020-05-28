@@ -55,4 +55,9 @@ export class OrgService {
 
 
   }
+
+  public checkorgansiationtype(cname){
+    return this.http.post(this.orgApiUrl + "/checkorgansiationtype",cname);
+  }
+
 }
