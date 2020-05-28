@@ -409,7 +409,7 @@ export class TopMenuComponent implements OnInit {
         this.userService.getUsername(this.patientId).subscribe((info) => {
           if(info){
             const name=info.name;
-          this.router.navigate(['/app/clientvideo/show', this.sessionId,name]);
+          this.router.navigate(['/app/clientvideo/show', data.sessionId,name]);
 
         }
          });
