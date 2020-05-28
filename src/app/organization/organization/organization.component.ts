@@ -40,7 +40,7 @@ export class OrganizationComponent implements OnInit {
     public _profileImageUrl: string;
     organisationTypeList: any=[];
     waitingRoomleveltype: any=[];
-    critical_hospital_id: void;
+    critical_hospital_id: number;
 
     get profileImageUrl(): any {
         return this._profileImageUrl;
