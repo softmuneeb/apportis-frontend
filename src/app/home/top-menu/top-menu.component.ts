@@ -48,7 +48,7 @@ export class TopMenuComponent implements OnInit {
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   userOrganizationType: string;
-  is_hospital_organisation: boolean = false;
+  is_hospital_organisation: boolean ;
   count: any;
   is_count_available: boolean = false;
   waitingRoomlevel: string;

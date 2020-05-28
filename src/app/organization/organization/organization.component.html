@@ -38,7 +38,7 @@
             </ejs-dropdownlist>
         </div>
     </div>
-    <div class="row">
+    <div class="row" >
         <div class="col-md-3 form-group required " *ngIf="showDetails">
             <label class="control-label label-page" for="organizationType">Organization Type</label>
         </div>
@@ -48,7 +48,7 @@
             </ejs-dropdownlist>
         </div>
     </div>
-    <div class="row">
+    <div class="row"     *ngIf="critical_hospital_id != organizationTypeId" >
         <div class="col-md-3 form-group required " *ngIf="showDetails">
             <label class="control-label label-page" for="waitingRoomlevel">Waiting Room Level</label>
         </div>
@@ -60,6 +60,7 @@
       </ejs-dropdownlist>
         </div>
     </div>
+    
     <div class="row">
         <div class="col-md-3" *ngIf="showDetails">
             <label class="control-label label-page" for="ClinicOrgImage">Organization Logo Image</label>
@@ -88,7 +89,7 @@
                 <button  (click)="onCancel()"
                 class="btn btn-sm btn-apportis-tertiary btn-cancel">Cancel</button>
           
-            <button [disabled]="!clinicOrgName || !waitingRoomlevelId || !organizationTypeId" (click)="onOrgSave()" style="width:100px;"
+            <button [disabled]="!clinicOrgName || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId )|| !organizationTypeId" (click)="onOrgSave()" style="width:100px;"
                 class="btn btn-sm btn-apportis-tertiary">Save</button>
             
         </div>

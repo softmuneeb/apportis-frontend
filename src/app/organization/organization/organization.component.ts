@@ -40,6 +40,7 @@ export class OrganizationComponent implements OnInit {
     public _profileImageUrl: string;
     organisationTypeList: any=[];
     waitingRoomleveltype: any=[];
+    critical_hospital_id: void;
 
     get profileImageUrl(): any {
         return this._profileImageUrl;
@@ -239,16 +240,20 @@ export class OrganizationComponent implements OnInit {
     showRoleSelect() {
 
     }
-
     getOrganizationType(){
         this.orgService.getOrganizationType().subscribe((list: any) => {
             this.organisationTypeList = list;
+            const filterdata = this.organisationTypeList.filter(obj => (obj.value ==Constants.Opi_org ));
+            this.critical_hospital_id=filterdata[0].codeId;
+
             this.getWaitingRoomLevelType();
           });
     }
     getWaitingRoomLevelType(){
         this.orgService.getWaitingRoomLevelType().subscribe((list: any) => {
             this.waitingRoomleveltype = list;
+
+
             this.getDetails();
           });
     }

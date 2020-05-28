@@ -46,7 +46,6 @@ export class HomeComponent implements OnInit {
     { icon: 'fas fa-map-marker', menu: 'Appointment Types', route: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fas fa-user-check', menu: 'Waiting Room', route: '/app/checkin', role: Role.Patient },
     { icon: 'fas fa-file-export', menu: 'Resources', route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient },
-    { icon: 'fas fa-file-export', menu: 'Resource Category', route: '/app/resourcescategory', role: Role.OrgAdmin },
     { icon: 'fas fa-chart-bar', menu: 'Reports', route: '/app/report/list', role: Role.OrgAdmin + Role.ClinicAdmin },
 
   ];
@@ -167,7 +166,7 @@ export class HomeComponent implements OnInit {
       for (let i = 0; i < userInfo.roles.length; i++) {
         if (item.role.indexOf(userInfo.roles[i]) > -1) {
           if (item.menu == "Waiting Room" ) {
-            if (userInfo.orgType == Constants.Hospital_org) {
+            if (userInfo.orgType == Constants.Hospital_org && userInfo.waitingRoomType != Constants.None) {
 
               return item;
             }
@@ -223,7 +222,7 @@ export class HomeComponent implements OnInit {
           _this.patientService.patientConnected(session, zipcode, county,resp.sessionId).subscribe((info: any) => {
 
 
-            _this.userService.getUsername(0).subscribe((data) => {
+            _this.userService.getUsername(_this.patientId).subscribe((data) => {
               if(data){
                 const name=data.name;
               _this.router.navigate(['/app/clientvideo/show', _this.sessionId,name]);
