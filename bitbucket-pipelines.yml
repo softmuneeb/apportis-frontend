@@ -7,7 +7,7 @@ pipelines:
               script: # The script below will build the application.
                 - npm install
                 - npm install -g @angular/cli
-                - ng build-dev 
+                - run build-dev 
               artifacts:
                  - dist/**
       - step:
