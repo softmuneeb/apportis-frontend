@@ -44,14 +44,15 @@ export class AddResourcesComponent implements OnInit {
   //
 
   ngOnInit() {
+    this.getCategoryList();
+    this.getClinicList();
+   
     if(this.id != null){
       this.Heading="Edit Resources";
       this.is_edit = true;
       this.getDetails(this.id);
     }
 
-    this.getClinicList();
-    this.getCategoryList();
   }
   //closePopup
   closeModal() {
@@ -117,9 +118,9 @@ export class AddResourcesComponent implements OnInit {
     
 if(details){
   this.resourceInfo.documentTitle=details.documentTitle;
-  this.resourceInfo.categoryCd=details.categoryCd;
   this.resourceInfo.description=details.description;
   this.resourceInfo.clinicId=details.clinicId;
+  this.resourceInfo.categoryCd=details.categoryCd;
 }
 
 

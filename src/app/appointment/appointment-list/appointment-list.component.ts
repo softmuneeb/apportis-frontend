@@ -88,6 +88,7 @@ export class AppointmentListComponent implements OnInit {
         this.getAppointmentList();
         this.notifier.notify('success', 'Appointment information has been cancelled')
         this.deleteConfirm = false;
+        this.getCancelledAppointmentList();
       });
   }
   cancelAppointment(element) {
