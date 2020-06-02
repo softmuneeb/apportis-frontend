@@ -17,28 +17,21 @@ const publish = () => {
 export class CommonPublisherComponent implements OnInit {
   @ViewChild('publisherDiv') publisherDiv: ElementRef;
   @Input() session: OT.Session;
-  @Input("licencenumber") licencenumber: string;
   @Input("name") name: string;
   @Output() videoClosed = new EventEmitter();
   publisher: OT.Publisher;
   publishing: Boolean;
   isAudioOnly:boolean=false;
-  pub_name:string;
   constructor(private opentokService: CommonTokboxService) {
     this.publishing = false;
   }
 
   ngOnInit() {
 
-       if(this.licencenumber==""){
-      this.pub_name=this.name;
-    }
-    else{
-      this.pub_name =this.name +" ("+ this.licencenumber+" )"
-    }
+
     const OT = this.opentokService.getOT();
     this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append'
-    ,name: this.pub_name});
+    ,name: this.name});
 
   }
   public closeVideo() {

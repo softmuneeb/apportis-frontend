@@ -94,12 +94,9 @@ export class PatientWaitingListComponent implements OnInit {
       
         this.patientService.connectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId).subscribe((info: any) => {
           this.userService.getUserLicenceNumberandName(this.clinicianId).subscribe((data) => {
-            if (data) {
-              this.licencenumber = data.license;
-      
+            if (data) {     
               this.name = data.firstName + " " + data.lastName
-
-        this.router.navigate(['/clinicianvideo/show', info.sessionId, element.patientId, element.waitingRoomId,this.name,this.licencenumber]);
+              this.router.navigate(['/clinicianvideo/show', info.sessionId, element.patientId, element.waitingRoomId,this.name]);
             }  
       });
       

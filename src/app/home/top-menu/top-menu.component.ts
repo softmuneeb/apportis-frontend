@@ -145,9 +145,8 @@ export class TopMenuComponent implements OnInit {
             _this.patientService.insertSession(session).subscribe((res: any) => {
               _this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
                 if (data) {
-                  const licencenumber = data.license;
                   const name = data.firstName + " " + data.lastName;
-                  _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county,name,licencenumber]);
+                  _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county,name]);
 
       
                 }  
@@ -182,9 +181,8 @@ export class TopMenuComponent implements OnInit {
 
               _this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
                 if (data) {
-                  const licencenumber = data.license;
                   const name = data.firstName + " " + data.lastName;
-                  _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county,name,licencenumber]);
+                  _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county,name]);
 
       
                 }  

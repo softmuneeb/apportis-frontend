@@ -52,7 +52,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   @Input("sessionId") sessionId: string;
   @Input("s_id") s_id: number;
   @Input("waitingRoomId") waitingRoomId: number;
-  @Input("licencenumber") licencenumber: string;
   @Input("name") name: string;
 
 

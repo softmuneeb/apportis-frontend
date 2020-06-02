@@ -30,7 +30,7 @@ export class AppointmentListComponent implements OnInit {
     private router: Router
     , private userService: UserService
     , private apportisHubService: ApportisHubService,
-    private patientService:PatientService,
+    private patientService: PatientService,
     private notifier: NotifierService) { }
 
 
@@ -62,13 +62,12 @@ export class AppointmentListComponent implements OnInit {
     this.patientService.connectPatient(element).subscribe((info: any) => {
       this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
         if (data) {
-          const licencenumber = data.license;
           const name = data.firstName + " " + data.lastName;
-          this.router.navigate(['/clinicianvideo/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0,name,licencenumber]);
-        }  
-  });
-  
+          this.router.navigate(['/clinicianvideo/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
+        }
       });
+
+    });
 
     //this.apportisHubService.sendMessage('Checkin', element.appointmentId);
 
@@ -81,9 +80,9 @@ export class AppointmentListComponent implements OnInit {
     this.router.navigate(['/app/appointment/info', element.appointmentId]);
   }
 
- 
+
   delete() {
-    this.appointmentService.cancelAppointment( this.itemTobeDeleted).subscribe(
+    this.appointmentService.cancelAppointment(this.itemTobeDeleted).subscribe(
       (data: any) => {
         this.getAppointmentList();
         this.notifier.notify('success', 'Appointment information has been cancelled')

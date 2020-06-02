@@ -194,11 +194,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.router.navigate(['/app/appointment/complete', this.userService.appointmentId]);
                 }
                 else {
-                    this.router.navigate(['/app/dashboard']);
+                    //this.router.navigate(['/app/dashboard']);
+                    window.location.replace('/app');
                 }
             }
-            else
-                this.router.navigate(['/app/dashboard']);
+            else{
+               // this.router.navigate(['/app/dashboard']);
+               window.location.replace('/app');
+            }
         }
         else {
             // this.router.navigate(['/signin']);
