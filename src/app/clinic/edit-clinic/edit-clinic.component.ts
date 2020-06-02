@@ -105,6 +105,7 @@ export class EditClinicComponent implements OnInit {
     });
 
     autocomplete.addListener("place_changed", () => {
+      
 
       let place: google.maps.places.PlaceResult = autocomplete.getPlace();
       // Place object has all the required fields of the address
@@ -113,10 +114,11 @@ export class EditClinicComponent implements OnInit {
       let latitude = place.geometry.location.lat();
       let longitude = place.geometry.location.lng();
       let addressInfo = new AddressInfo();
-      for (var i = 0; i < place.address_components.length; i++) {
+            for (var i = 0; i < place.address_components.length; i++) {
         for (var j = 0; j < place.address_components[i].types.length; j++) {
           if (place.address_components[i].types[j] == "street_number") {
             let streetNumber = place.address_components[i].long_name;
+   
             addressInfo.address1 = streetNumber + " ";
           }
           if (place.address_components[i].types[j] == "route") {
@@ -139,6 +141,10 @@ export class EditClinicComponent implements OnInit {
             addressInfo.zip = zip;
           }
         }
+      }
+      if(addressInfo.city == null || addressInfo.city == undefined){
+        let city = place.address_components[0].long_name; 
+        addressInfo.city = city;
       }
       addressInfo.latitude = latitude;
       addressInfo.longitude = longitude;
@@ -171,15 +177,19 @@ export class EditClinicComponent implements OnInit {
 
     this.adminService.getClinicInfo(id).subscribe(
       (data: any) => {
-
         this.clinicInfo.clinicName = data.clinic.clinicName;
         this.clinicInfo.clinicId = data.clinic.clinicId;
         this.clinicInfo.address_id = data.clinic.addressId;
-        this.currentAddress = data.clinic.address.address1;
+        if(data.clinic.address.address1 != ""){
+          this.currentAddress = data.clinic.address.address1;
+          this.addressInfo.address1 = data.clinic.address.address1;
+          this.currentAddress = this.currentAddress + ', ';
 
-        this.addressInfo.address1 = data.clinic.address.address1;
+        }
+        else{
+          this.currentAddress="";
+        }
 
-        this.currentAddress = this.currentAddress + ', ';
         if (data.clinic.address.address2 != "") {
           this.currentAddress = this.currentAddress + ', ' + data.clinic.address.address2 + ', ';
           this.addressInfo.address2 = data.clinic.address.address2;
