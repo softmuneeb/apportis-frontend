@@ -172,7 +172,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
         _this.changeDetectorRef.detectChanges();
         setTimeout(() => {
             _this.redirect();
-        }, 3000);
+        }, 2000);
 
     }
     unsubscribe() {
@@ -202,7 +202,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
         }
         else {
             // this.router.navigate(['/signin']);
-            window.open('/signin', '_self').close();
+            window.location.replace('/signin');
+           // window.open('/signin', '_self').close();
         }
     }
 
