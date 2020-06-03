@@ -36,7 +36,7 @@ export class EditAnnoucementComponent implements OnInit {
   announcementInfo: AnnouncementInfo = new AnnouncementInfo();
   announcementTarget = [
     { 'name': ("Clinician"), 'targetId': "1" },
-    { 'name': ("Patient"), 'targetId': "2" },
+    { 'name': ("Client"), 'targetId': "2" },
     { 'name': ("Both"), 'targetId': "3" },
   ];
   constructor(private announcementService: AnnouncementService,

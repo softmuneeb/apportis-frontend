@@ -63,9 +63,9 @@ export class SchedulePopupComponent implements OnInit {
 
     private loadTimes() {
         if (this.data.isHourly == false) {
-            this.times.push({ 'name': ("08:00 AM"), 'value': "08:00 AM" });
-            this.times.push({ 'name': ("08:30 AM"), 'value': "08:30 AM" });
-            for (let i = 9; i < 12; i++) {
+            this.times.push({ 'name': ("12:00 AM"), 'value': "12:00 AM" });
+            this.times.push({ 'name': ("12:30 AM"), 'value': "12:30 AM" });
+            for (let i = 1; i < 12; i++) {
                 this.times.push({ 'name': ("0" + i).slice(-2) + ':00 AM', 'value': ("0" + i).slice(-2) + ':00 AM' });
                 this.times.push({ 'name': ("0" + i).slice(-2) + ':30 AM', 'value': ("0" + i).slice(-2) + ':30 AM' });
             }
@@ -76,12 +76,12 @@ export class SchedulePopupComponent implements OnInit {
                 this.times.push({ 'name': ("0" + i).slice(-2) + ':30 PM', 'value': ("0" + i).slice(-2) + ':30 PM' });
             }
             this.endTimes = JSON.parse(JSON.stringify(this.times));
-            this.endTimes.push({ 'name': '12:00 AM', 'value': '12:00 AM' })
+          //  this.endTimes.push({ 'name': '12:00 AM', 'value': '12:00 AM' })
             this.startTime = this.formatAMPM(this.data.date);
         }
         else if (this.data.isHourly == true) {
-            this.times.push({ 'name': ("08:00 AM"), 'value': "08:00 AM" });
-            for (let i = 9; i < 12; i++) {
+            this.times.push({ 'name': ("12:00 AM"), 'value': "12:00 AM" });
+            for (let i = 1; i < 12; i++) {
                 this.times.push({ 'name': ("0" + i).slice(-2) + ':00 AM', 'value': ("0" + i).slice(-2) + ':00 AM' });
             }
             this.times.push({ 'name': ("12:00 PM"), 'value': "12:00 PM" });
@@ -89,7 +89,7 @@ export class SchedulePopupComponent implements OnInit {
                 this.times.push({ 'name': ("0" + i).slice(-2) + ':00 PM', 'value': ("0" + i).slice(-2) + ':00 PM' });
             }
             this.endTimes = JSON.parse(JSON.stringify(this.times));
-            this.endTimes.push({ 'name': '12:00 AM', 'value': '12:00 AM' })
+          //  this.endTimes.push({ 'name': '12:00 AM', 'value': '12:00 AM' })
             this.startTime = this.formatAMPM(this.data.date);
         }
     }
