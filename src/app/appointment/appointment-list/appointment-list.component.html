@@ -66,10 +66,10 @@
                                     (click)="editAppointment(appt);"></i></span>
                           </a>
                           <a *ngIf="appt.isPatientCheckedIn" title="Connect" class="grid-link mr-2">
-                            <span class="grid-icon"><i class="fas fa-external-link-alt" aria-hidden="true"
+                            <span class="grid-icon"><i class="fas fa-network-wired 7x" aria-hidden="true"
                                     (click)="connect(appt);"></i></span>
                           </a>
-                        <a title="Cancel" class="grid-link mr-2">
+                        <a *ngIf="!appt.isPatientCheckedIn" title="Cancel" class="grid-link mr-2">
                             <span class="grid-icon"><i class="fas fa-ban"  aria-hidden="true"
                                     (click)="cancelAppointment(appt)"></i></span>
                                     
