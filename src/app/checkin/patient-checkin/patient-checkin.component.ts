@@ -170,13 +170,13 @@ export class PatientCheckinComponent implements OnInit {
       else {
         if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
           this.notifier.getConfig().behaviour.autoHide = 5000;
-          this.notifier.notify('fail', 'waiting room is full please select another clinic/clinician')
+          this.notifier.notify('error', 'waiting room is full please select another clinic/clinician')
           this.checkInInfo();
 
         }
         else if (this.orgDetails.waitingRoomlevel == Constants.ClinicWaitingRoomLevel) {
           this.notifier.getConfig().behaviour.autoHide = 5000;
-          this.notifier.notify('fail', 'waiting room is full please select another clinic')
+          this.notifier.notify('error', 'waiting room is full please select another clinic')
           this.checkInInfo();
         }
       }
