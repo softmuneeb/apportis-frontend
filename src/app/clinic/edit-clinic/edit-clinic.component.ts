@@ -23,7 +23,7 @@ export class EditClinicComponent implements OnInit {
   userInfo: UserInfo = new UserInfo();
   name: string;
   address: string;
-
+heading:string=" New Clinic";
   firstname: string;
   lastname: string;
   role: string;
@@ -55,6 +55,7 @@ export class EditClinicComponent implements OnInit {
     if (this.route.snapshot.queryParams[''] != null) {
       this.clinicId = this.route.snapshot.queryParams[''];
       this.getClinicInfo(this.route.snapshot.queryParams['']);
+      this.heading="Edit Clinic";
     }
 
     this.initDone = true;
