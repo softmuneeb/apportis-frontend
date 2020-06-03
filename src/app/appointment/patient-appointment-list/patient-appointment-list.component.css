@@ -5,7 +5,12 @@
     
 .margintop{
         margin-top: 0px!important;
-        } 
+        }  
+
+        .heading{
+            font-weight: bold;
+            font-size: 14px; 
+        }
 
 @media (max-width: 1200 px ) {
     .margintop{
@@ -22,3 +27,4 @@
             margin-top: 5px!important;
             }
     }
+    
