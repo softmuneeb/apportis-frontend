@@ -27,8 +27,10 @@ export class InvitePopupComponent implements OnInit {
   ngOnInit() {
     this.sessionId = this.data.sessionId;
     this.s_id = this.data.s_id;
-    this.uniqueId = this.data.uniqueId
-
+    if (this.data.uniqueId != undefined)
+      this.uniqueId = this.data.uniqueId
+    else
+      this.uniqueId = 0;
     this.getInvitedPatientsList();
   }
 
@@ -58,7 +60,7 @@ export class InvitePopupComponent implements OnInit {
     else if (this.name == undefined || this.name == null || this.name == "") {
       this.notifier.getConfig().behaviour.autoHide = 5000;
       this.notifier.notify('error', 'Please enter Name');
-    
+
     }
 
     else {
