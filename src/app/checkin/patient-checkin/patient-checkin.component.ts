@@ -47,7 +47,6 @@ export class PatientCheckinComponent implements OnInit {
   ngOnInit() {
     this.getOrganisationDetails();
     this.getClinicList();
-    this.getUserdetails();
     let connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         if (this.apportisHubservice.connection) {
@@ -85,6 +84,7 @@ export class PatientCheckinComponent implements OnInit {
         if (data.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
           this.is_clinician_level_waiting_room = true;
         }
+        this.getUserdetails();
       });
   }
 
