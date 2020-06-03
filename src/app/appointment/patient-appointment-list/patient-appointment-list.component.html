@@ -62,7 +62,7 @@
                                 (click)="cancelAppointment(appt);">Cancel</button>
                         </span> -->
                         <a *ngIf="!checkAppointmentTime(appt)" title="Edit" class="grid-link mr-2">
-                            <span class="grid-icon"><i class="fas fa-edit" aria-hidden="true"
+                            <span class="grid-icon"><i class="fas fa-calendar-check 7x" aria-hidden="true"
                                     (click)="editAppointment(appt);"></i></span>
                           </a>
                           <a *ngIf="checkAppointmentTime(appt)" title="Connect" class="grid-link mr-2">
@@ -70,7 +70,7 @@
                                     (click)="connect(appt);"></i></span>
                           </a>
                         <a *ngIf="!checkAppointmentTime(appt)" title="Cancel" class="grid-link mr-2">
-                            <span class="grid-icon"><i class="fas fa-ban"  aria-hidden="true"
+                            <span class="grid-icon"><i class="fas fa-calendar-times 7x"  aria-hidden="true"
                                     (click)="cancelAppointment(appt)"></i></span>
                                     
                         </a>
