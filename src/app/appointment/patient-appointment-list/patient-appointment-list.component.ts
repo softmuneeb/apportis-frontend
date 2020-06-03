@@ -89,8 +89,6 @@ export class PatientAppointmentListComponent implements OnInit {
 
     }
      });
-     
-     
       }
       else {
         

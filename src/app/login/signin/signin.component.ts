@@ -53,7 +53,6 @@ export class SigninComponent implements OnInit {
     private orgservice: OrgService) {
     this.getIpAddress();
     this.url = window.location.hostname;
-    console.log("testurl-", this.url)
   }
 
   ngOnInit() {

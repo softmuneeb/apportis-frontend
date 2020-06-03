@@ -5,6 +5,7 @@ import { UserService } from 'src/app/user/user.service';
 import { OrgService } from 'src/app/organization/org.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { PatientService } from 'src/app/patient/patient.service';
+import { NotifierService } from 'angular-notifier';
 @Component({
   selector: 'app-patient-waiting-list',
   templateUrl: './patient-waiting-list.component.html',
@@ -27,7 +28,8 @@ export class PatientWaitingListComponent implements OnInit {
     private userService: UserService,
     private orgservice: OrgService,
     private apportisHubservice: ApportisHubService,
-    private patientService: PatientService) { }
+    private patientService: PatientService,
+    private notifier: NotifierService) { }
 
   ngOnInit() {
     this.getOrganisationDetails();
@@ -93,15 +95,17 @@ export class PatientWaitingListComponent implements OnInit {
     
       
         this.patientService.connectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId).subscribe((info: any) => {
+          if(info){
           this.userService.getUserLicenceNumberandName(this.clinicianId).subscribe((data) => {
             if (data) {     
               this.name = data.firstName + " " + data.lastName
               this.router.navigate(['/clinicianvideo/show', info.sessionId, element.patientId, element.waitingRoomId,this.name]);
             }  
       });
-      
-
-
+    }
+    else{
+      this.notifier.notify("error", "Client is not ready yet. Please try again after sometime.")
+    }
     });
   }
 }

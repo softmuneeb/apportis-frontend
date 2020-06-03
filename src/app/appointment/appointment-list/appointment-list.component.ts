@@ -60,13 +60,17 @@ export class AppointmentListComponent implements OnInit {
     this.userService.appointmentId = element.appointmentId;
 
     this.patientService.connectPatient(element).subscribe((info: any) => {
+      if(info){
       this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
         if (data) {
           const name = data.firstName + " " + data.lastName;
           this.router.navigate(['/clinicianvideo/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
         }
       });
-
+    }
+    else{
+      this.notifier.notify("error", "Client is not ready yet. Please try again after sometime.")
+    }
     });
 
     //this.apportisHubService.sendMessage('Checkin', element.appointmentId);
