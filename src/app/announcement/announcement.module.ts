@@ -12,7 +12,6 @@ import { MatFormFieldModule, MatInputModule } from '@angular/material';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 //import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
-import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 
 @NgModule({
     declarations: [
@@ -30,9 +29,7 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
         MatInputModule,
         MatDatepickerModule,
         RichTextEditorAllModule,
-        NgbModule,
-    BsDatepickerModule.forRoot(),
-
+        NgbModule
     ],
 
     exports: [

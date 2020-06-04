@@ -21,7 +21,6 @@ export class EditAnnoucementComponent implements OnInit {
   endDate: NgbDate | null;
   sdate: Date;
   edate: Date;
-  sta:any=new Date();
   public tools: object = {
     items: ['Bold', 'Italic', 'Underline',
       'FontName', 'FontSize', 'FontColor', 'BackgroundColor',

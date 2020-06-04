@@ -86,25 +86,6 @@ body {
     background-color: var(--btn-apportis-color);
     color: #ffffff;
 }
-/* added */
-.theme-green .bs-datepicker-head{
-    background-color: var(--btn-apportis-color) !important;
-    color: #ffffff !important;
-    font-weight: bold !important;
-}
-.bs-datepicker-body table td{
-    color: black !important;
-}
-
-.theme-green .bs-datepicker-body table td.week span {
-    color:  white;
-}
-.theme-green .bs-datepicker-body table td span.selected{
-    background-color: var(--btn-apportis-color) !important;
-   
-}
-
-/* added */
 
 .btn-apportis-outline-primary-theme{
     border-color: var(--background-primary);

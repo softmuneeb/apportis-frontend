@@ -28,6 +28,8 @@ import { AvatarModule } from 'ngx-avatar';
 import { NgxTimerModule } from 'ngx-timer';
 import { PatientService } from './patient/patient.service';
 import { TokboxService } from './video/tokbox/tokbox-viewer/tokbox.service';
+import { PatientCheckinComponent } from './checkin/patient-checkin/patient-checkin.component';
+
 
 const customNotifierOptions: NotifierOptions = {
   position: {
