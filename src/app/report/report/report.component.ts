@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { AdminService } from 'src/app/user/admin.service';
 import { ReportService } from '../report.service';
@@ -31,8 +30,8 @@ export class ReportComponent implements OnInit {
 
   public barChartData: ChartDataSets[] = [];
 
-  startDate: NgbDate | null;
-  endDate: NgbDate | null;
+  startDate: Date = new Date();
+  endDate: Date = new Date();
   clinicId: number = null;
   clinicIds: number[];
   clinicList: ClinicInfo[];
@@ -96,12 +95,9 @@ export class ReportComponent implements OnInit {
   }
   onSubmit() {
     this.data = new ReportparameterDto();
-    var startDate;
-    var endDate;
-    startDate = this.startDate.year + '-' + this.startDate.month + '-' + this.startDate.day;
-    endDate = this.endDate.year + '-' + this.endDate.month + '-' + this.endDate.day;
-    this.data.fromdate = startDate;
-    this.data.toDate = endDate;
+
+    this.data.fromdate = this.startDate;
+    this.data.toDate = this.endDate;
     this.data.clinicIds = this.clinicIds;
     if (this.reportType == this.reporttypes.type_appointment) {
 

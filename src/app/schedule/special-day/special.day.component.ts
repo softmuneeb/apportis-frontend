@@ -20,7 +20,8 @@ export class SpecialDayComponent implements OnInit {
     public specialDays = [];
     public isHoliday: boolean = false;
     public name: string;
-    public specialDt;
+    public specialDt: Date;
+
     public sdate: Date;
     public events: CalendarEvent[];
     private color: any = 'blue'
@@ -41,7 +42,7 @@ export class SpecialDayComponent implements OnInit {
     constructor(public dialog: MatDialog,
         private scheduleService: ScheduleService,
         private notifier: NotifierService,
-        private modalService: NgbModal,) { }
+        private modalService: NgbModal, ) { }
 
     ngOnInit(): void {
         this.events = [];
@@ -57,9 +58,9 @@ export class SpecialDayComponent implements OnInit {
         //     data: { 'date': e.date, hideWeekDays: true, isHourly:this.isHourly },
         // });
 
-        this.dialogRef = this.modalService.open(SchedulePopupComponent, {size: 'lg',windowClass : 'modalstyle'});
-        this.dialogRef.componentInstance.data={date: e.date,hideWeekDays: true,isHourly: this.isHourly};
-        
+        this.dialogRef = this.modalService.open(SchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
+        this.dialogRef.componentInstance.data = { date: e.date, hideWeekDays: true, isHourly: this.isHourly };
+
 
         this.editEvent(e.date);
     }
@@ -81,16 +82,15 @@ export class SpecialDayComponent implements OnInit {
 
     public saveSpecialDay() {
         let startdate: Date;
-        startdate = new Date(this.specialDt.year, this.specialDt.month - 1, this.specialDt.day);
-       
+
         this.isInValid(startdate);
         if (this.validDate && this.validName) {
             this.specialDay = {};
-            this.specialDay.specialDt = startdate;
+            this.specialDay.specialDt = this.specialDt;
             this.specialDay.name = this.name;
             this.specialDay.isHoliday = this.isHoliday;
             this.specialDay.specialDayId = this.specialDayId;
-            let schedules = []; 
+            let schedules = [];
             let schedule;
             for (let i = 0; i < this.events.length; i++) {
                 schedule = {};
@@ -109,7 +109,7 @@ export class SpecialDayComponent implements OnInit {
     public isInValid(startdate) {
         this.validDate = true;
         this.validName = true;
-        
+
         for (let i = 0; i < this.specialDays.length; i++) {
             if (this.specialDays[i].specialDayId != this.oldSpecialDayId) {
                 this.overlappedDates(this.specialDays[i].specialDt, startdate);
@@ -154,9 +154,7 @@ export class SpecialDayComponent implements OnInit {
             this.oldName = info.name;
             this.oldSpecialDayId = specialday.specialDayId;
             this.sdate = new Date(info.specialDt);
-            this.specialDt = new NgbDate(this.sdate.getFullYear(), this.sdate.getMonth() + 1, this.sdate.getDate());
-        
-           // this.specialDt = new Date(info.specialDt);
+            this.specialDt = new Date(info.specialDt);
             this.isHoliday = info.isHoliday;
             this.events = [];
             for (let i = 0; i < info.events.length; i++) {
@@ -205,9 +203,9 @@ export class SpecialDayComponent implements OnInit {
                             //     disableClose: true,
                             //     data: { 'date': date, hideWeekDays: true, 'event': event }
                             // });
-                            this.dialogRef = this.modalService.open(SchedulePopupComponent, {size: 'lg',windowClass : 'modalstyle'});
-                            this.dialogRef.componentInstance.data={date: date,hideWeekDays: true, event: event, isHourly: this.isHourly};
-                            
+                            this.dialogRef = this.modalService.open(SchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
+                            this.dialogRef.componentInstance.data = { date: date, hideWeekDays: true, event: event, isHourly: this.isHourly };
+
 
                             this.editEvent(date);
                         }

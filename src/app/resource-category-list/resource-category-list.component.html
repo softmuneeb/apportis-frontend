@@ -47,9 +47,11 @@
 <ng-template #add let-modal>
   <div class="modal-header">
       <h4 class="modal-title" id="modal-basic-title">Add Category</h4>
-      <button type="button" class="close" aria-label="Close" (click)="modal.dismiss()">
+      <!-- <button type="button" class="close" aria-label="Close" (click)="modal.dismiss()">
           <span aria-hidden="true">&times;</span>
-      </button>
+      </button> -->
+      <a><i class="fas fa-times closebtn" (click)="modal.dismiss()"></i></a>
+
   </div>
 
   <div class="modal-body">
@@ -95,9 +97,11 @@
 <ng-template #edit let-modal>
   <div class="modal-header">
       <h4 class="modal-title" id="modal-basic-title">Edit Category</h4>
-      <button type="button" class="close" aria-label="Close" (click)="modal.dismiss()">
+      <!-- <button type="button" class="close" aria-label="Close" (click)="modal.dismiss()">
           <span aria-hidden="true">&times;</span>
-      </button>
+      </button> -->
+      <a><i class="fas fa-times closebtn" (click)="modal.dismiss()"></i></a>
+
   </div>
 
   <div class="modal-body">

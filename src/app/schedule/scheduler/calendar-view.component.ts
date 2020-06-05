@@ -20,8 +20,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   // public startDt;
   // public endDt;
-  public startDt: NgbDate | null;
-  public endDt: NgbDate | null;
+  public startDt: Date = new Date();
+  public endDt: Date = new Date();
   sdate: Date;
   edate: Date;
   public schedules: any = [];
@@ -55,8 +55,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   ) { }
 
   ngOnInit() {
-    this.startDt = this.calendar.getToday() ; // intilisation
-    this.endDt = this.calendar.getNext(this.startDt, 'd', 1);
+    this.endDt.setDate(this.endDt.getDate() + 1);
     this.loadSchedules();
     this.events = [];
   }
@@ -101,8 +100,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
     let startdate: Date;
     let endDate: Date;
-    startdate = new Date(this.startDt.year, this.startDt.month - 1, this.startDt.day);
-    endDate = new Date(this.endDt.year, this.endDt.month - 1, this.endDt.day);
+    startdate = this.startDt;
+    endDate = this.endDt;
 
     this.schedule = {};
     // this.schedule.startDt = this.startDt.toLocaleDateString();;
@@ -110,7 +109,6 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
     this.schedule.startDt = startdate;
     this.schedule.endDt = endDate;
-
     this.isInValid(startdate, endDate);
 
     if (this.validDate && this.validName) {
@@ -134,7 +132,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     }
   }
   public isInValid(startdate, endDate) {
-    
+
     this.validDate = true;
     this.validName = true;
     this.scheduleDates = [];
@@ -165,7 +163,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     if ((start.getTime() <= schStart.getTime()) && (end.getTime() >= schStart.getTime()))
       this.validDate = false;
 
-  } 
+  }
   isInvalidName(schName: string) {
     if (this.name == schName)
       this.validName = false;
@@ -175,14 +173,9 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     this.scheduleId = schedule.scheduleId;
     this.scheduleService.getSchedule(schedule.scheduleId).subscribe((info: any) => {
       this.scheduleInfo = info;
-      this.sdate = new Date(info.startDt);
-      this.startDt = new NgbDate(this.sdate.getFullYear(), this.sdate.getMonth() + 1, this.sdate.getDate());
-      this.edate = new Date(info.endDt);
-      this.endDt = new NgbDate(this.edate.getFullYear(), this.edate.getMonth() + 1, this.edate.getDate());
-      // this.startDt = new Date(info.startDt);
-      // this.endDt = new Date(info.endDt);
+      this.startDt = new Date(info.startDt);
+      this.endDt = new Date(info.endDt);
       this.name = info.name;
-
       this.oldName = info.name;
       this.oldScheduleId = schedule.scheduleId;
       this.events = [];
@@ -208,9 +201,9 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       // });
 
 
-      this.dialogRef = this.modalService.open(SchedulePopupComponent, {size: 'lg',windowClass : 'modalstyle'});
-      this.dialogRef.componentInstance.data={date: e.date,scheduleHours: this.scheduleInfo.scheduleHours,isHourly: this.isHourly};
-      
+      this.dialogRef = this.modalService.open(SchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
+      this.dialogRef.componentInstance.data = { date: e.date, scheduleHours: this.scheduleInfo.scheduleHours, isHourly: this.isHourly };
+
 
 
     }
@@ -279,9 +272,9 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
               //   data: { 'date': date, 'event': event, 'isHourly': this.isHourly }
               // });
 
-              this.dialogRef = this.modalService.open(SchedulePopupComponent, {size: 'lg',windowClass : 'modalstyle'});
-              this.dialogRef.componentInstance.data={date: date,event: event, isHourly: this.isHourly};
-              
+              this.dialogRef = this.modalService.open(SchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
+              this.dialogRef.componentInstance.data = { date: date, event: event, isHourly: this.isHourly };
+
 
               this.editEvent(date);
             }

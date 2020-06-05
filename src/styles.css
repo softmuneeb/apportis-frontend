@@ -207,7 +207,8 @@ a, a:hover {
 }
 
 .mat-slide-toggle-bar {
-    background-color: var(--btn-apportis-color);
+    /* background-color: var(--btn-apportis-color); */
+    background-color: red;
 }
 
 .mat-checkbox-checked.mat-accent .mat-checkbox-background, .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background{
@@ -220,7 +221,7 @@ a, a:hover {
     background-color: #e1e1e1;
 }
 .mat-slide-toggle.mat-checked .mat-slide-toggle-bar{
-    background-color: red;
+    background-color: green;
 }
 
 .cal-week-view .cal-event-actions{
@@ -574,3 +575,27 @@ app-video-publisher div{
 width: 20px;
 height: 20px;
   }
+
+  /* added  Date picker*/
+.theme-green .bs-datepicker-head{
+    background-color: var(--btn-apportis-color) !important;
+    color: #ffffff !important;
+    font-weight: bold !important;
+}
+.bs-datepicker-body table td{
+    color: black !important;
+}
+
+.theme-green .bs-datepicker-body table td.week span {
+    color:  white;
+}
+.theme-green .bs-datepicker-body table td span.selected{
+    background-color: var(--btn-apportis-color) !important;
+   
+}
+
+
+/* .bs-datepicker-body table.days span {
+    width: 30px !important;
+} */
+/* added */

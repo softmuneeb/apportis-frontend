@@ -179,7 +179,7 @@ export class ClinicianComponent implements OnInit {
             this.apportisHubservice.connection.on('patientDeclinedAppointment', (obj: any) => {
               if (obj) {
                 this.notifier.getConfig().behaviour.autoHide = 5000;
-                this.notifier.notify('error', 'Client has been decline the call!');
+                this.notifier.notify('error', 'Client has declined the call!');
                 setTimeout(() => {
                   this.router.navigate(['/app/dashboard']);
                 }, 1000);

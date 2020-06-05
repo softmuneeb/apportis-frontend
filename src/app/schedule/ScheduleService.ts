@@ -12,6 +12,7 @@ export class ScheduleService {
     }
 
     public saveSchedule(objSchedule) {
+        debugger;
         return this.http.post(this.baseUrl + '/schedule', objSchedule);
     }
 

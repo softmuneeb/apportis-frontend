@@ -14,14 +14,14 @@
           <label class="control-label" for="title" style="padding-bottom: 5px;">Title</label>
           <input name="title" type="text" class="form-control textbox-add-css" id="title"
             [(ngModel)]="announcementInfo.title" required #title="ngModel"
-            [class.is-invalid]="title.invalid && title.touched">
+            [class.is-invalid]="title.invalid && title.touched" tabindex="1">
         </div>
 
         <div class="col-md-6" style="padding-bottom: 10px;">
           <label class="control-label" for="role" style="padding-bottom: 5px;">Target</label>
           <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='announcementTarget'
-            [fields]="{text: 'name', value: 'targetId'}" [(ngModel)]="announcementInfo.targetType"
-            [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist>
+            [fields]="{text: 'name', value: 'targetId'}" [(ngModel)]="announcementInfo.targetType" 
+            [class.is-invalid]="role.invalid && role.touched" tabindex="2"></ejs-dropdownlist>
         </div>
       </div>
     </div>
@@ -34,14 +34,15 @@
 
             <div class="input-group">
 
-              <input class="form-control" placeholder="yyyy-mm-dd" name="dp" [(ngModel)]="startDate" ngbDatepicker
-                #d="ngbDatepicker" (click)="d.toggle()">
+
+              <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
+                [(ngModel)]="startDate" [ngModelOptions]="{standalone: true}" tabindex="3">
 
               <div class="input-group-append cal-icon">
-                <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()" type="button">
+                <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()"
+                  type="button">
 
               </div>
-
             </div>
 
           </div>
@@ -49,12 +50,12 @@
           <div class="col-md-6 form-group">
             <label class="control-label " style="margin-bottom: 14px;">End date</label>
             <div class="input-group ">
-
-              <input class="form-control" placeholder="yyyy-mm-dd" name="dpEd" [(ngModel)]="endDate" ngbDatepicker
-                #dEd="ngbDatepicker" (click)="dEd.toggle()" >
+              <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ded="bsDatepicker"
+                [(ngModel)]="endDate" [ngModelOptions]="{standalone: true}" tabindex="4">
 
               <div class="input-group-append cal-icon">
-                <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="dEd.toggle()" type="button">
+                <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="ded.toggle()"
+                  type="button">
 
               </div>
             </div>
@@ -66,7 +67,7 @@
         <label class="control-label" for="role" style="margin-bottom: 14px;">Clinics</label>
         <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
           [valueField]="'clinicId'" [dataSource]="clinicList" [showSelectAll]="true"
-          [(ngModel)]="announcementInfo.clinics" [class.is-invalid]="clinics.invalid && clinics.touched">
+          [(ngModel)]="announcementInfo.clinics" [class.is-invalid]="clinics.invalid && clinics.touched" tabindex="5">
         </multi-select-dropdown>
 
       </div>
@@ -85,7 +86,7 @@
         </ng-template>
       </ejs-richtexteditor> -->
       <ejs-richtexteditor [toolbarSettings]='tools' [(ngModel)]="announcementInfo.announcementText"
-        name="announcementText" required></ejs-richtexteditor>
+        name="announcementText" required tabindex="6"></ejs-richtexteditor>
     </div>
   </form>
   <div class="row justify-content-end" style="padding:10px;" align='right'>

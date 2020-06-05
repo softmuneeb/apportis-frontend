@@ -20,6 +20,7 @@ import { ApportisCalendarViewComponent } from './scheduler';
 import { SchedulePopupComponent } from './schedule-popup';
 import { ApportisCommonModule } from '../common';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 
 
 @NgModule({
@@ -49,7 +50,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
         MatButtonModule,
         MatSelectModule,
         MatSlideToggleModule,
-        NgbModule
+        NgbModule,
+        BsDatepickerModule.forRoot(),
     ],
     exports: [],
     providers: [ScheduleService],

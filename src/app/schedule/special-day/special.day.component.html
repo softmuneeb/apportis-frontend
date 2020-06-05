@@ -29,26 +29,26 @@
 
         <div class="row">
             <div class="col-md-3">
-                <input class="form-control" [(ngModel)]="name" placeholder="Name" required>
+                <input class="form-control" [(ngModel)]="name" placeholder="Name" required tabindex="1">
             </div>
 
             <div class="col-md-3">
                 <div class="input-group">
-                    <input class="form-control" placeholder="yyyy-mm-dd" name="dp" [(ngModel)]="specialDt" ngbDatepicker
-                      #d="ngbDatepicker" (click)="d.toggle()">
+                    <input type="text" class="form-control" placeholder="mm/dd/yyyy" name="dp" [(ngModel)]="specialDt" bsDatepicker
+                      #d="bsDatepicker" tabindex="2" >
                     <div class="input-group-append cal-icon">
                       <img src="../../assets/calendar-normal.png" class="date-icon-cal" (click)="d.toggle()" type="button">
                     </div>
                   </div>
             </div>
 
-            <div class="col-md-4" style="padding-top: 1rem; padding-left: 3%; padding-right: 3%;" >
+            <div class="col-md-4" style="padding-top: 1rem; padding-left: 3%; padding-right: 3%;"  >
                 <div style="float: left; padding-right: 1.5rem;">
-                    <input type="checkbox" name="hour" [(ngModel)]="isHoliday"  class="chk-box">Holiday
+                    <input type="checkbox" name="hour" [(ngModel)]="isHoliday"  class="chk-box" tabindex="3">Holiday
 
                 </div>
                 <div>
-                    <input type="checkbox" name="hour" (change)="hourlyChange()" [(ngModel)]="isHourly" class="chk-box">Hourly
+                    <input type="checkbox" name="hour" (change)="hourlyChange()" [(ngModel)]="isHourly" class="chk-box" tabindex="4">Hourly
 
                 </div>
 

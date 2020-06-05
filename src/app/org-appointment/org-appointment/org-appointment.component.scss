@@ -96,3 +96,9 @@ width: 50%;
 .cursor{
     cursor: pointer;
 }
+
+.closebtn{
+    color: var(--btn-close-color);
+    cursor: pointer;
+    float:right;
+}

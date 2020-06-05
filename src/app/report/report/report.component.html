@@ -10,41 +10,47 @@
       <label class="control-label label-page">Report</label>
       <ejs-dropdownlist (change)="onTextChange()" required #report="ngModel" name="report" [dataSource]='reportTypeList'
         [fields]="{text: 'codeValue', value: 'codeId'}" [(ngModel)]="reportType" 
-        [class.is-invalid]="report.invalid && report.touched"></ejs-dropdownlist>
+        [class.is-invalid]="report.invalid && report.touched" tabindex="1"></ejs-dropdownlist>
     </div>
 
     <div class="col-md-3 form-group required">
       <label class="control-label label-page">Clinic</label>
       <ejs-dropdownlist *ngIf="reportType=='Appointment Types'" required #clinic="ngModel" name="clinic" [dataSource]='clinicList'
         [fields]="{text: 'clinicName', value: 'clinicId'}" [(ngModel)]="clinicId"
-        [class.is-invalid]="clinic.invalid && clinic.touched"></ejs-dropdownlist>
+        [class.is-invalid]="clinic.invalid && clinic.touched" tabindex="2"></ejs-dropdownlist>
         
         <multi-select-dropdown *ngIf="!reportType || reportType !='Appointment Types'" MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
                 [dataSource]="clinicList" [showSelectAll]="true" [(ngModel)]="clinicIds" [valueField]="'clinicId'"
-                [class.is-invalid]="clinics.invalid && clinics.touched"
+                [class.is-invalid]="clinics.invalid && clinics.touched" tabindex="2"
                 ></multi-select-dropdown>
 
     </div>
     <div class="col-md-3 form-group required">
       <label class="control-label label-page">From</label>
       <div class="input-group">
-        <input class="form-control" placeholder="yyyy-mm-dd" name="dp" [(ngModel)]="startDate" ngbDatepicker
-          #d="ngbDatepicker" (click)="d.toggle()">
+
+
+        <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
+          [(ngModel)]="startDate" [ngModelOptions]="{standalone: true}" tabindex="3">
 
         <div class="input-group-append cal-icon">
-          <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()" type="button">
+          <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()"
+            type="button">
+
         </div>
       </div>
 
     </div>
     <div class="col-md-3 form-group required">
       <label class="control-label label-page">To</label>
-      <div class="input-group">
-        <input class="form-control" placeholder="yyyy-mm-dd" name="to" [(ngModel)]="endDate" ngbDatepicker
-          #dt="ngbDatepicker" (click)="dt.toggle()">
+      <div class="input-group ">
+        <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ded="bsDatepicker"
+          [(ngModel)]="endDate" [ngModelOptions]="{standalone: true}" tabindex="4">
 
         <div class="input-group-append cal-icon">
-          <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="dt.toggle()" type="button">
+          <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="ded.toggle()"
+            type="button">
+
         </div>
       </div>
     </div>
