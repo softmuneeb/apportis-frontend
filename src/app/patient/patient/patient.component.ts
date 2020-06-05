@@ -92,7 +92,7 @@ export class PatientComponent implements OnInit {
 
         this.userInfo.address = new AddressInfo();
         this.userInfo.clinics = f.clinics;
-        this.userInfo.phone = f.phone;
+        this.userInfo.phone = f.phone ? f.phone : null;
         this.userInfo.email = f.email;
         this.userInfo.address.address1 = this.userform.value.address1;
         this.userInfo.address.address2 = this.userform.value.address2;
