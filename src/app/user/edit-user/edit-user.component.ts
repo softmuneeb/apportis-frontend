@@ -24,6 +24,7 @@ export class EditUserComponent implements OnInit {
   userList: UserInfo[] = [];
   roleList: RoleInfo[] = [];
   clinicList: ClinicInfo[] = [];
+  isEdit: boolean = false;
 
   //@Input() 
   userInfo: UserInfo = new UserInfo();
@@ -48,8 +49,10 @@ export class EditUserComponent implements OnInit {
 
 
   getUser(id: number) {
-    if (id > 0)
+    if (id > 0){
       this.title = "Edit User";
+      this.isEdit = true;
+    }
     else
       this.title = "New User";
     this.userService.getAnyUserInfo(id).subscribe(

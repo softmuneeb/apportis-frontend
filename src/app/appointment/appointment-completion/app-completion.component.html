@@ -25,8 +25,8 @@
         </div>
     </div>
     <div class="row" style="margin-top:10px;">
-        <div class="col-md-2">
-            <span>Notes:</span>
+        <div class="col-md-2 form-group required ">
+            <span class="control-label label-page">Notes: </span>
         </div>
         <div class="col-md-9" *ngIf="appt.apptTime">
             <textarea [(ngModel)]="notes" class="form-control-theme" ></textarea>

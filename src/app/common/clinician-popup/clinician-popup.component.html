@@ -20,6 +20,10 @@
               {{ list.note }}
             </div>
 
+            <div class="noteContent" *ngIf="list.appointmentNote">
+             Appointment Note: {{list.appointmentNote}} 
+            </div>
+
           </div>
         </div>
       </div>

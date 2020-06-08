@@ -30,7 +30,7 @@
             </div>
             <div class="col-md-4 form-group required">
                 <input type="email" formControlName="email" style="width: 100%;" class="form-control-theme textbox-height-class" id="email"
-                    required [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
+                    required [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }" [attr.disabled]="userId?'':null">
             </div>
         </div>
         <div class="row">

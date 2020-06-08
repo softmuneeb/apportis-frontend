@@ -36,7 +36,7 @@
         </div>
         <div class="col-md-5 form-group">
           <input name="email" type="email" required #email="ngModel" class="form-control-theme textbox-height-class" id="email"
-            [(ngModel)]="userInfo.email" [pattern]="emailPattern" [class.is-invalid]="email.invalid && email.touched"
+            [(ngModel)]="userInfo.email" [pattern]="emailPattern" [class.is-invalid]="email.invalid && email.touched" [disabled]="isEdit"
             style="width: 100%;">
         </div>
       </div>
