@@ -17,9 +17,6 @@ declare var jQuery;
   styleUrls: ['./calendar-view.component.css', '../schedule.component.css']
 })
 export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
-
-  // public startDt;
-  // public endDt;
   public startDt: Date = new Date();
   public endDt: Date = new Date();
   sdate: Date;
@@ -94,7 +91,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     this.scheduleId = null;
     this.eventId = 0;
     this.scheduleInfo = [];
-    this.isHourly=false;
+    this.isHourly = false;
   }
 
   public saveSchedule() {
@@ -105,9 +102,6 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     endDate = this.endDt;
 
     this.schedule = {};
-    // this.schedule.startDt = this.startDt.toLocaleDateString();;
-    // this.schedule.endDt = this.endDt.toLocaleDateString();;
-
     this.schedule.startDt = startdate;
     this.schedule.endDt = endDate;
     this.isInValid(startdate, endDate);
