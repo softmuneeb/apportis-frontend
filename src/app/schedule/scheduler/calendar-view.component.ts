@@ -98,12 +98,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   }
 
   public saveSchedule() {
-    let sdate = new Date(this.startDt).toLocaleDateString();
-    let edate = new Date(this.endDt).toLocaleDateString();
-    
-    let startdate = new Date(sdate);
-    let endDate= new Date(edate);
- 
+    let startdate = new Date(this.startDt).toLocaleDateString();
+    let endDate= new Date(this.endDt).toLocaleDateString();
     this.schedule = {};
     this.schedule.startDt = this.startDt;
     this.schedule.endDt = this.endDt;
@@ -158,9 +154,10 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.notifier.notify('error', 'Date Overlapped. Please select another date range!');
     }
   }
-  overlappedDates(scheduleDates: any[], start: Date, end: Date) {
-  
-
+  overlappedDates(scheduleDates: any[], start, end) {
+ 
+     start = new Date(start);
+     end= new Date(end);
     let schStart = new Date(scheduleDates[0]);
     let schEnd = new Date(scheduleDates[1]);
     if ((start.getTime() >= schStart.getTime() && start.getTime() <= schEnd.getTime()) || (end.getTime() >= schStart.getTime() && end.getTime() <= schEnd.getTime()))
