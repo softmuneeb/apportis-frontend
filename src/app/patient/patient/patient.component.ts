@@ -21,8 +21,8 @@ export class PatientComponent implements OnInit {
     public isOrgAdmin: boolean = true;
     public userform: FormGroup;
     public userInfo: UserInfo = new UserInfo();
-    private addressInfo: AddressInfo = new AddressInfo();
-    private userId: number;
+    public addressInfo: AddressInfo = new AddressInfo();
+    public userId: number;
     public clinicList: ClinicInfo[];
     public userClinics: number[];
     //public clinicianId: number;
