@@ -103,8 +103,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 ///get secretcode
                 if (this.apportisHubService.isConnected) {
                     this.apportisHubService.connection.on('helpNowSecretCode', (code: any) => {
-                        this.apportisHubService.closeConenction();
                         this.secretCode = code;
+                        this.apportisHubService.closeConenction();
                     });
                 }
 
