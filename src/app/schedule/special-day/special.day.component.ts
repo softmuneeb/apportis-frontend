@@ -7,6 +7,7 @@ import { ScheduleService } from '../ScheduleService';
 import { areRangesOverlapping } from 'date-fns';
 import { NotifierService } from "angular-notifier";
 import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { DatePipe } from '@angular/common';
 
 @Component({
     selector: 'app-special-day',
@@ -42,7 +43,9 @@ export class SpecialDayComponent implements OnInit {
     constructor(public dialog: MatDialog,
         private scheduleService: ScheduleService,
         private notifier: NotifierService,
-        private modalService: NgbModal, ) { }
+        private modalService: NgbModal,
+        public datepipe: DatePipe,
+        ) { }
 
     ngOnInit(): void {
         this.events = [];
@@ -82,13 +85,15 @@ export class SpecialDayComponent implements OnInit {
     }
 
     public saveSpecialDay() {
-        let startdate: Date;
-
+        debugger
+        let startdate = new Date(this.specialDt).toLocaleDateString();
+       
         this.isInValid(startdate);
         if (this.validDate && this.validName) {
             this.specialDay = {};
             this.specialDay.specialDt = this.specialDt;
             this.specialDay.name = this.name;
+            this.specialDay.specialDt = this.datepipe.transform(new Date(this.specialDt), 'yyyy-MM-dd');
             this.specialDay.isHoliday = this.isHoliday;
             this.specialDay.specialDayId = this.specialDayId;
             let schedules = [];
@@ -101,6 +106,8 @@ export class SpecialDayComponent implements OnInit {
                 schedules.push(schedule);
             }
             this.specialDay.events = schedules;
+           
+
             this.scheduleService.saveSpecialDay(this.specialDay).subscribe(() => {
                 this.clearSpecialDay();
                 this.loadSpecialDays();
@@ -125,6 +132,7 @@ export class SpecialDayComponent implements OnInit {
         }
     }
     overlappedDates(scheduleDate, spDate) {
+
         let schDate = new Date(scheduleDate);
         let sDate = new Date(spDate);
 
