@@ -3,6 +3,7 @@
         <span>Appointment Completion</span>
     </div>
 </div>
+<form #completeForm="ngForm">
 <div style="margin:50px;">
     <div class="row" style="margin-top:10px;">
         <div class="col-md-2">
@@ -29,16 +30,17 @@
             <span class="control-label label-page">Notes: </span>
         </div>
         <div class="col-md-9" *ngIf="appt.apptTime">
-            <textarea [(ngModel)]="notes" class="form-control-theme" ></textarea>
+            <textarea #note="ngModel" id="note" name="note" [(ngModel)]="notes" class="form-control-theme" required [class.is-invalid]="note.invalid && note.touched"></textarea>
         </div>
     </div>
     <div class="row" style="margin-top:20px;">
         <div class="col-md-2">
         </div>
         <div class="col-md-9">
-            <button *ngIf="appt.apptTime" style="width:80px;display: inline-block;" class="btn btn-apportis-primary-theme btn-block" (click)="complete()">Complete</button>
+            <button *ngIf="appt.apptTime" style="width:80px;display: inline-block;" class="btn btn-apportis-primary-theme btn-block" (click)="complete()" [disabled]="!completeForm.form.valid">Complete</button>
             <button style="margin-left:10px;width:80px;display: inline-block;margin-top: 0px;" class="btn btn-apportis-primary-theme btn-block" (click)="cancel()">Cancel</button>
         </div>
     </div>
 
 </div>
+</form>
