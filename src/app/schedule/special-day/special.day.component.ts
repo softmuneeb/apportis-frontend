@@ -78,6 +78,7 @@ export class SpecialDayComponent implements OnInit {
         this.events = [];
         this.specialDayId = null;
         this.eventId = 0;
+        this.isHourly=false;
     }
 
     public saveSpecialDay() {

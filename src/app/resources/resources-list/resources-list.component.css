@@ -5,6 +5,8 @@
   
 .input-icons { 
     width: 100%; 
+    padding-left: 16px;
+
 } 
   
 .icon { 
@@ -15,8 +17,6 @@
 .search-txt-box{
     border: 1px solid #CCCCCC; 
     border-radius: 25px; 
-    /* width: 25vw;  */
-    width: 30%; 
     background-repeat: no-repeat;
      background-position: 10px;
      padding-left: 35px;
@@ -29,12 +29,19 @@
         padding-right: 1.8rem;
         text-align: right;
         }
+        .form-control{
+            display: inline-grid;
+            height: calc(1.0em + .75rem + 2px);
+        }
 
 @media screen and (max-width: 550px){
 
     .search-txt-box{
-    height: 30px;
-    width: 70%!important;
+    /* height: 30px;
+    width: 70%!important; */
+    font-size: 2.3vw !important;
+
+
     }
 }
 
