@@ -146,8 +146,7 @@ export class ClinicianComponent implements OnInit {
         }
         this.patientService.getPatientNote(this.s_id).subscribe(
           (note: any) => {
-            this.patientNote = note;
-            this.filternotes = this.patientNote.slice(0, 2);
+            this.getNotes(note);
           }
         );
 
@@ -162,8 +161,7 @@ export class ClinicianComponent implements OnInit {
               this.s_id=sessionId;
               this.patientService.getPatientNote(this.s_id).subscribe(
                 (note: any) => {
-                  this.patientNote = note;
-                  this.filternotes = this.patientNote.slice(0, 2);
+                 this.getNotes(note);
                 }
               );
               ///getlocation
@@ -300,8 +298,7 @@ export class ClinicianComponent implements OnInit {
         this.notes = "";
         this.patientService.getPatientNote(this.s_id).subscribe(
           (note: any) => {
-            this.patientNote = note;
-            this.filternotes = this.patientNote.slice(0, 2);
+          this.getNotes(note);
           }
         );
 
@@ -314,8 +311,7 @@ export class ClinicianComponent implements OnInit {
         this.notes = "";
         this.patientService.getPatientNote(this.s_id).subscribe(
           (note: any) => {
-            this.patientNote = note;
-            this.filternotes = this.patientNote.slice(0, 2);
+            this.getNotes(note);
           }
         );
 
@@ -347,8 +343,7 @@ export class ClinicianComponent implements OnInit {
         this.patientService.updateNotesAfterRegister(details).subscribe((res: any) => {
           this.patientService.getPatientNote(this.s_id).subscribe(
             (note: any) => {
-              this.patientNote = note;
-              this.filternotes = this.patientNote.slice(0, 2);
+              this.getNotes(note);
             }
           );
 
@@ -383,6 +378,17 @@ export class ClinicianComponent implements OnInit {
 
   infoclick() {
     this.videocall.flexlayout();
+  }
+
+  getNotes(notes){
+    this.patientNote = notes;
+    if(this.patientNote.length>0){
+      this.patientNote.forEach(element => {
+        var temp=new Date(element.appointmentDate).toLocaleString("en-US")
+        element.appointmentDate=new Date(temp+ ' UTC');
+      });
+    }
+    this.filternotes = this.patientNote.slice(0, 2);
   }
 
 }
