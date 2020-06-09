@@ -98,12 +98,13 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   }
 
   public saveSchedule() {
-    let startdate = new Date(this.startDt).toLocaleDateString();
-    let endDate = new Date(this.endDt).toLocaleDateString();
+    debugger;
+    let startdate = new Date(this.startDt).toLocaleDateString('en-US');
+    let endDate = new Date(this.endDt).toLocaleDateString('en-US');
     this.schedule = {};
     this.schedule.startDt = this.startDt;
     this.schedule.endDt = this.endDt;
-    this.isInValid(startdate, endDate);
+    this.isInValid(this.startDt, this.endDt);
 
     if (this.validDate && this.validName) {
       this.schedule.name = this.name;
