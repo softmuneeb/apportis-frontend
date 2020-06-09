@@ -124,9 +124,10 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.schedule.scheduleHours = schedules;
 
       this.scheduleService.saveSchedule(this.schedule).subscribe(() => {
+         this.oldScheduleId = 0; //  for reset sheduleId
         this.clearSchedule();
         this.loadSchedules();
-        this.oldScheduleId = 0; //  new added
+       
       });
     }
   }
