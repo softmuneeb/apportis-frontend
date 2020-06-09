@@ -61,7 +61,7 @@ export class AppointmentComponent implements OnInit {
       }
     });
 
-    this.getClinicList();
+    // this.getClinicList();
     this.loadPatients();
     // this.loadAppointmentTypes();
     
@@ -82,6 +82,7 @@ export class AppointmentComponent implements OnInit {
           this.is_client = false
 
         }
+        this.getClinicList();
       }
     );
   }
@@ -221,7 +222,12 @@ export class AppointmentComponent implements OnInit {
   getClinicList() {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
-        this.clinicList = data;
+        if(this.role == Constants.Patient){
+          this.clinicList = data.filter(obj => (obj.isClientAppointmentBook == true ))
+        }
+        else{
+          this.clinicList = data;
+        }  
         this.loadAppointmentTypes();
       }
     )

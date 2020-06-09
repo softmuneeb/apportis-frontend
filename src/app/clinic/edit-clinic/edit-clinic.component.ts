@@ -23,13 +23,13 @@ export class EditClinicComponent implements OnInit {
   userInfo: UserInfo = new UserInfo();
   name: string;
   address: string;
-heading:string=" New Clinic";
+  heading:string=" New Clinic";
   firstname: string;
   lastname: string;
   role: string;
   email: string;
   initDone: boolean = false;
-
+  isClientAppointmentBook: boolean = true;
   currentAddress: string = '';
 
   roleList: string[] = [];
@@ -159,6 +159,7 @@ heading:string=" New Clinic";
 
     this.clinicInfo.address = this.addressInfo;
     this.clinicInfo.AppointmentTypes = this.appointmentTypesList;
+    this.clinicInfo.isClientAppointmentBook = this.isClientAppointmentBook;
     this.adminService.saveClinic(this.clinicInfo).subscribe(
       (data: any) => {
         this.router.navigate(["/app/clinics"]);
@@ -181,6 +182,7 @@ heading:string=" New Clinic";
         this.clinicInfo.clinicName = data.clinic.clinicName;
         this.clinicInfo.clinicId = data.clinic.clinicId;
         this.clinicInfo.address_id = data.clinic.addressId;
+        this.isClientAppointmentBook = data.clinic.isClientAppointmentBook;
         if(data.clinic.address.address1 != ""){
           this.currentAddress = data.clinic.address.address1;
           this.addressInfo.address1 = data.clinic.address.address1;

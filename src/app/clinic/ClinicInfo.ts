@@ -8,4 +8,5 @@ export class ClinicInfo {
     clinicImgId: string;
     address: AddressInfo;
     AppointmentTypes: number [];
+    isClientAppointmentBook: boolean;
 }

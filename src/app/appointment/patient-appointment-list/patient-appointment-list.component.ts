@@ -7,6 +7,8 @@ import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { StringUtil } from 'src/app/common/utils/string.util';
 import { NotifierService } from 'angular-notifier';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
+import { AdminService } from 'src/app/user/admin.service';
+import { Constants } from 'src/app/app.constants';
 
 
 @Component({
@@ -24,9 +26,9 @@ export class PatientAppointmentListComponent implements OnInit {
   itemTobeDeleted: any;
   public cancelledapptList: any[];
   public noCancelAppointment: boolean;
-
+  role: string;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
- 
+  showAppointmentBtn: boolean = false;
 
 
 
@@ -34,14 +36,33 @@ export class PatientAppointmentListComponent implements OnInit {
     , private appointmentService: AppointmentService
     , private router: Router
     , private notifier: NotifierService
-    , private apportisService: ApportisHubService) { }
+    , private apportisService: ApportisHubService
+    , private adminService: AdminService) { }
 
   ngOnInit() {
+    this.getUserRole();
     this.getAppointmentList();
     
     this.getCancelledAppointmentList();
   }
 
+  getUserRole() {
+    this.userService.getUserInfo().subscribe(
+      (info: any) => {
+        this.role = info.roles[0];
+        if (this.role == Constants.Patient) {
+          this.adminService.getClinicList().subscribe(
+            (data: any) => {
+              let d = data.filter(obj => (obj.isClientAppointmentBook == true))
+              if (d.length) {
+                this.showAppointmentBtn = true;
+              }
+            }
+          )
+        }
+      }
+    );
+  }
 
 
   getAppointmentList() {
