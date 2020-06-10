@@ -21,4 +21,6 @@ export class UserInfo {
     profileImageUrl:string;
     timeZone: string;
     license: any;
+    emergencyContact: string;
+    emergencyPhone: string;
 }

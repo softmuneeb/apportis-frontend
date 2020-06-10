@@ -22,6 +22,7 @@ export class ProfileComponent implements OnInit {
   addressInfo: AddressInfo = new AddressInfo();
   submitted = false;
   isClinician: boolean = false;
+  isPatient: boolean = false;
 
   constructor(
     private userService: UserService, 
@@ -36,6 +37,7 @@ export class ProfileComponent implements OnInit {
     this.userService.getUserProfileInfo().subscribe((result: any) => {
       this.userInfo = result.userInfo;
         this.isClinician = this.userInfo.roleName == Constants.Clinician ? true : false;
+        this.isPatient = this.userInfo.roleName == Constants.Patient ? true : false;
       this.addressInfo = result.addressInfo;
       if (!this.addressInfo) {
         this.addressInfo = <AddressInfo>{};
@@ -57,6 +59,8 @@ export class ProfileComponent implements OnInit {
     this.userInfo.email = this.userform.value.email;
     this.userInfo.phone = this.userform.value.phone;
     this.userInfo.license = this.userform.value.license;
+    this.userInfo.emergencyContact = this.userform.value.emergencyContact;
+    this.userInfo.emergencyPhone = this.userform.value.emergencyPhone
 
     this.addressInfo.addressId = this.userInfo.addressId == null ? 0 : this.userInfo.addressId;
     this.addressInfo.address1 = this.userform.value.address1;
@@ -91,7 +95,9 @@ export class ProfileComponent implements OnInit {
       'city': new FormControl(this.addressInfo.city),
       'state': new FormControl(this.addressInfo.state),
       'zip': new FormControl(this.addressInfo.zip),
-      'license': new FormControl(this.userInfo.license)
+      'license': new FormControl(this.userInfo.license),
+      'emergencyContact' : new FormControl(this.userInfo.emergencyContact),
+      'emergencyPhone' : new FormControl(this.userInfo.emergencyPhone)
     });
   }
 
@@ -108,7 +114,9 @@ export class ProfileComponent implements OnInit {
       'city': new FormControl(''),
       'state': new FormControl(''),
       'zip': new FormControl(''),
-      'license': new FormControl('')
+      'license': new FormControl(''),
+      'emergencyContact' : new FormControl(),
+      'emergencyPhone' : new FormControl()
     });
   }
 

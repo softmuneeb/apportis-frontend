@@ -132,7 +132,7 @@
             <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
               href="#collapseTwo">
               <a class="card-back-color">
-                Emergency Contact
+                Emergency Info
                 <i class="fa fa-plus" style="float: right;" aria-hidden="true" data-toggle="collapse"
                   href="#collapseTwo"></i>
               </a>
@@ -164,9 +164,40 @@
                   No Records Found !
                 </div>
               </div>
+              </div>
 
             </div>
           </div>
+
+          <div class="card">
+            <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
+              href="#collapseFive">
+              <a class="card-back-color">
+                Emergency Contact
+                <i class="fa fa-plus" style="float: right;" aria-hidden="true" data-toggle="collapse"
+                  href="#collapseFive"></i>
+              </a>
+            </div>
+            <div id="collapseFive" class="collapse" data-parent="#accordion">
+              <div class="card-body">
+                <div *ngIf="patientdetails">
+                <div>
+                  <span *ngIf="patientdetails.emergencyContact">
+                    {{patientdetails.emergencyContact}}
+                  </span>
+                 <span *ngIf="patientdetails.emergencyPhone">              
+                   {{patientdetails.emergencyPhone}}                
+                 </span>
+                </div>
+                <div class="card-body" *ngIf="!patientdetails.emergencyPhone && !patientdetails.emergencyContact">
+                  No Records Found !
+                </div>
+              </div>
+              </div>
+
+            </div>
+          </div>
+          
           <div class="card" *ngIf="patientdetails && patientId>0">
             <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
               href="#collapseThree">
