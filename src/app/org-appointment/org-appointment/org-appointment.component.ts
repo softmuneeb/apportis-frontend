@@ -36,7 +36,7 @@ export class OrgAppointmentComponent implements OnInit {
     displayedColumns = ['slotSize', 'billingcode', 'appointmentTypeId'];
     dataSource: TableDataSource<any>;
     appSlotSizes: AppointmentSlot[] = [];
-    fee:number;
+    fee:number= 0;
     isEdit:boolean=false;
     isSelected:boolean=true;
     isCharged:boolean=false;
@@ -164,22 +164,39 @@ export class OrgAppointmentComponent implements OnInit {
     }
 
     // This method associate to Delete Button.
-    onDelete(index: number) {
+    onDelete(index: number,slot: any) {
         // Delete the corresponding entry from the list.
         if(this.isEdit)
         {
             if (this.role == "Clinic Admin") {
                 //is check appointmentTypeId is associate with appointment.
-                this.checkTypeAssociateWithAppointment(this.apptId);
-                if(this.is_map_with_Appointment==false){
-                    this.slotDetails.splice(index, 1);
-                }
+                this.apptService.getTypeAssociateWithAppointmentslot(slot.appointmentTypeSlotId).subscribe((data: boolean) => {
+                    this.is_map_with_Appointment = data;
+                    if(this.is_map_with_Appointment==false){
+                        this.slotDetails.splice(index, 1);
+                    }
+                    if (data) {
+                        this.notifier.getConfig().behaviour.autoHide = 7000;
+                        this.notifier.notify('error', "You can not delete this appointment slot, since it is already associated with existing appointment(s)!");
+                    }
+                });
+       
             }
             else if (this.role == "System Admin" || this.role == "Organization Admin") {
-                this.checkTypeAssociateWithOrganizationClinic(this.apptId);
-                if(this.is_map_with_Appointment==false){
-                    this.slotDetails.splice(index, 1);
-                }
+                this.apptService.getTypeAssociateWithOrganizationClinic(this.apptId).subscribe((data: boolean) => {
+                    this.is_map_with_Appointment = data;
+                    if(this.is_map_with_Appointment==false){
+                        this.slotDetails.splice(index, 1);
+                    }
+                    if (data) {
+                        this.notifier.getConfig().behaviour.autoHide = 7000;
+                        if (this.role == "System Admin")
+                            this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing organization(s)!");
+                        else
+                            this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing clinic(s)!");
+                    }
+                });
+      
             }
         }
         else
@@ -190,31 +207,107 @@ export class OrgAppointmentComponent implements OnInit {
         
     }
     onEdit(content, slot: any, index: number) {
+        
         this.modelSlotsize = slot.slotSize;
         this.modelbillingcode = slot.billingCode;
         this.fee=slot.fee;
+  
         if(this.fee>0){
             this.isCharged=true
         }
 
-        this.modalService.open(content, { centered: true }).result.then((result) => {
-            this.slotDetails[index].slotSize = this.modelSlotsize;
-            this.slotDetails[index].billingCode = this.modelbillingcode;
-           
-            if(this.isCharged){
-                this.slotDetails[index].fee=this.fee
+        if(this.isEdit)
+        {
+            if (this.role == "Clinic Admin") {
+                //is check appointmentTypeId is associate with appointment.
+                this.apptService.getTypeAssociateWithAppointmentslot(slot.appointmentTypeSlotId).subscribe((data: boolean) => {
+                    this.is_map_with_Appointment = data;
+                    if(this.is_map_with_Appointment==false){
+                        this.modalService.open(content, { centered: true }).result.then((result) => {
+                            this.slotDetails[index].slotSize = this.modelSlotsize;
+                            this.slotDetails[index].billingCode = this.modelbillingcode;
+                           
+                            if(this.isCharged){
+                                this.slotDetails[index].fee=this.fee
+                            }
+                            else{
+                                this.slotDetails[index].fee=0;
+                            }
+                
+                            this.fee=0;
+                            this.modelSlotsize = null;
+                            this.modelbillingcode = "";
+                        }
+                            , (reason) => {
+                                this.modalService.dismissAll();
+                            });
+                    }
+                    if (data) {
+                        this.notifier.getConfig().behaviour.autoHide = 7000;
+                        this.notifier.notify('error', "You can not edit this appointment slot, since it is already associated with existing appointment(s)!");
+                    }
+                });
+       
             }
-            else{
-                this.slotDetails[index].fee="";
+            else if (this.role == "System Admin" || this.role == "Organization Admin") {
+                this.apptService.getTypeAssociateWithOrganizationClinic(this.apptId).subscribe((data: boolean) => {
+                    this.is_map_with_Appointment = data;
+                    if(this.is_map_with_Appointment==false){
+                        this.modalService.open(content, { centered: true }).result.then((result) => {
+                            this.slotDetails[index].slotSize = this.modelSlotsize;
+                            this.slotDetails[index].billingCode = this.modelbillingcode;
+                           
+                            if(this.isCharged){
+                                this.slotDetails[index].fee=this.fee
+                            }
+                            else{
+                                this.slotDetails[index].fee=0;
+                            }
+                
+                            this.fee=0;
+                            this.modelSlotsize = null;
+                            this.modelbillingcode = "";
+                        }
+                            , (reason) => {
+                                this.modalService.dismissAll();
+                            });
+                    }
+                    if (data) {
+                        this.notifier.getConfig().behaviour.autoHide = 7000;
+                        if (this.role == "System Admin")
+                            this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing organization(s)!");
+                        else
+                            this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing clinic(s)!");
+                    }
+                });
+      
             }
 
-            this.fee=0;
-            this.modelSlotsize = null;
-            this.modelbillingcode = "";
+
         }
-            , (reason) => {
-                this.modalService.dismissAll();
-            });
+
+        else{
+
+            this.modalService.open(content, { centered: true }).result.then((result) => {
+                this.slotDetails[index].slotSize = this.modelSlotsize;
+                this.slotDetails[index].billingCode = this.modelbillingcode;
+               
+                if(this.isCharged){
+                    this.slotDetails[index].fee=this.fee
+                }
+                else{
+                    this.slotDetails[index].fee="";
+                }
+    
+                this.fee=0;
+                this.modelSlotsize = null;
+                this.modelbillingcode = "";
+            }
+                , (reason) => {
+                    this.modalService.dismissAll();
+                });
+        }
+
     }
 
 

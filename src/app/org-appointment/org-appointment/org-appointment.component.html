@@ -62,7 +62,7 @@
                         <span style="padding-right:1rem;" (click)="onEdit(edit,slot,i)">
                             <i class="fas fa-edit topalign cursor" aria-hidden="true"></i>
                         </span>
-                        <span (click)="onDelete(i)">
+                        <span (click)="onDelete(i,slot)">
                             <i class="fas fa-times topalign cursor" aria-hidden="true"></i>
                         </span>
                    </td>
@@ -83,7 +83,7 @@
             <button style="width: 100px; " (click)="onCancel()"
                 class="btn btn-sm btn-apportis-tertiary btn-cancel">Cancel</button>
 
-            <button *ngIf="!is_map_with_Appointment" (click)="saveOrgAppointment()" [disabled]="!apptTypeName"
+            <button  (click)="saveOrgAppointment()" [disabled]="!apptTypeName"
                 style="width:100px;" class="btn btn-sm btn-apportis-tertiary">Save</button>
         </div>
     </div>
