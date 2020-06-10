@@ -6,6 +6,7 @@ import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { AnnouncementService } from '../announcement.service';
 import { AnnouncementInfo } from '../announcementInfo';
 import { NotifierService } from 'angular-notifier';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-edit-annoucement',
@@ -38,7 +39,9 @@ export class EditAnnoucementComponent implements OnInit {
   ];
   constructor(private announcementService: AnnouncementService,
     private adminService: AdminService, private router: Router,
-     private route: ActivatedRoute, private notifier: NotifierService) { }
+     private route: ActivatedRoute, private notifier: NotifierService,
+     public datepipe: DatePipe,
+     ) { }
 
   ngOnInit() {
     // add a day for end date 
@@ -53,13 +56,12 @@ export class EditAnnoucementComponent implements OnInit {
   }
 
   saveAnnoucement() {
-
-    this.announcementInfo.startDate = this.startDate;
-    this.announcementInfo.endDate = this.endDate;
-    if (this.announcementInfo.startDate > this.announcementInfo.endDate) {
+    if (this.startDate > this.endDate) {
       this.notifier.notify('error', 'End Date should be greater than start date');
     }
     else {
+      this.announcementInfo.startDate =  this.datepipe.transform(new Date(this.startDate), 'yyyy-MM-dd');
+      this.announcementInfo.endDate = this.datepipe.transform(new Date(this.endDate), 'yyyy-MM-dd');
       this.announcementService.createAnnouncement(this.announcementInfo).subscribe(
         (data: any) => {
           this.router.navigate(["/app/announcement"]);

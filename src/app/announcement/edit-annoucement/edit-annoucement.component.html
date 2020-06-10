@@ -18,10 +18,10 @@
         </div>
 
         <div class="col-md-6" style="padding-bottom: 10px;">
-          <label class="control-label" for="role" style="padding-bottom: 5px;">Target</label>
+          <label class="control-label" for="role" style="padding-bottom: 5px;" >Target</label>
           <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='announcementTarget'
             [fields]="{text: 'name', value: 'targetId'}" [(ngModel)]="announcementInfo.targetType" 
-            [class.is-invalid]="role.invalid && role.touched" tabindex="2"></ejs-dropdownlist>
+            [class.is-invalid]="role.invalid && role.touched" tabindex="2" placeholder="Select"></ejs-dropdownlist>
         </div>
       </div>
     </div>

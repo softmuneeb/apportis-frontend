@@ -4,6 +4,6 @@ export class AnnouncementInfo {
     announcementText: string;
     targetType: number;
     clinics: number[];
-    startDate: Date;
-    endDate: Date;
+    startDate: string;
+    endDate: string;
 }

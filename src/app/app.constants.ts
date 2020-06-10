@@ -11,6 +11,8 @@ export class Constants {
     public static  Opi_org="Critcal Response";
     public static Exists="exists";
     public static Available="Available"
+    public static sysadmin="System Admin";
+
     
 
 }

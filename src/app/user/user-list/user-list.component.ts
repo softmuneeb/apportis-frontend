@@ -5,6 +5,7 @@ import { Router, NavigationExtras } from '@angular/router';
 import { UserService } from '../user.service';
 import { RoleInfo } from '../RoleInfo';
 import { NotifierService } from 'angular-notifier';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
   selector: 'app-user-list',
@@ -23,6 +24,7 @@ export class UserListComponent implements OnInit {
 
   disColumn: boolean;
 
+  app_user_role : string ;
   //Check and item for delete
   deleteConfirm: boolean = false;
   itemTobeDeleted: UserInfo;
@@ -34,9 +36,19 @@ export class UserListComponent implements OnInit {
     , private notifier: NotifierService) { }
 
   ngOnInit() {
+    this.userinfo();
     this.getUserList();
-    this.getApplicationRole();
+
   }
+    //  To get Appuser Role
+    userinfo() {
+      this.userService.getUserInfo().subscribe(
+        (info: any) => {
+          this.app_user_role = info.roles[0];
+          this.getApplicationRole();  
+        });
+    }
+  
 
   getUserList() {
     if (this.role == null || this.role == undefined){
@@ -52,12 +64,16 @@ export class UserListComponent implements OnInit {
 
   getApplicationRole() {
     var emptyRole: RoleInfo = new RoleInfo();
-    emptyRole.application_role_id = "";
     emptyRole.role_name = "All";
+    emptyRole.application_role_id = "";
     this.adminService.getApplicationRole().subscribe(
       (data: any) => {
         this.roleList = data;
-        this.roleList.push(emptyRole);
+        if(this.app_user_role != Constants.sysadmin){
+          this.roleList.push(emptyRole);
+        }
+     
+
       }
     )
   }
