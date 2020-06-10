@@ -495,8 +495,6 @@ export class TopMenuComponent implements OnInit {
       (data: any) => {
         this.waitingRoomlevel = data.waitingRoomlevel;
         this.userOrganizationType = data.organizationType;
-        console.log("details");
-        console.log(this.userOrganizationType);
         if (this.role == Role.Clinician)
           this.getPatientCount();
         if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (hospital)//
