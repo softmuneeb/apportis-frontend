@@ -138,25 +138,28 @@
               </a>
             </div>
             <div id="collapseTwo" class="collapse" data-parent="#accordion">
-              <div class="card-body" *ngIf="locationdetails">
-                <div *ngIf=" locationdetails.emergencyInfo.length>0">
-                  <div class="container" *ngFor="let contact of locationdetails.emergencyInfo">
-                    <div class="row avatarpadding">
-                      <div class="col-xs">
-                        <ngx-avatar name={{contact.name}}></ngx-avatar>
-                      </div>
-                      <div class="col">
-                        <div class="row marginleft">
-                          {{contact.name}}
+              <div class="card-body" >
+                <div *ngIf="locationdetails">
+                  <div *ngIf=" locationdetails.emergencyInfo.length>0">
+                    <div class="container" *ngFor="let contact of locationdetails.emergencyInfo">
+                      <div class="row avatarpadding">
+                        <div class="col-xs">
+                          <ngx-avatar name={{contact.name}}></ngx-avatar>
                         </div>
-                        <div class="row marginleft">
-                          {{contact.value}}
+                        <div class="col">
+                          <div class="row marginleft">
+                            {{contact.name}}
+                          </div>
+                          <div class="row marginleft">
+                            {{contact.value}}
+                          </div>
                         </div>
+  
                       </div>
-
                     </div>
                   </div>
                 </div>
+           
                 <div class="card-body" *ngIf="!locationdetails || locationdetails.emergencyInfo.length==0">
                   No Records Found !
                 </div>

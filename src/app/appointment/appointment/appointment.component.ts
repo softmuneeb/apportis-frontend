@@ -234,16 +234,17 @@ export class AppointmentComponent implements OnInit {
   }
 
   getClinicAppointmentType(event: any) {
-
+debugger
     if (event.e != undefined && event.e != null) {
+      this.clinicId=event.itemData.clinicId;
       this.clinicianList(event.itemData.clinicId);
       this.appointmentService.getClinicAppointmentType(event.itemData.clinicId).subscribe(
         (data: any) => {
           this.appointmentTypeList = data;
           this.typeChanged();
-          if (this.appointmentId > 0) {
-            this.loadAppointment();
-          }
+          // if (this.appointmentId > 0) {
+          //   this.loadAppointment();
+          // }
         }
       )
     }
