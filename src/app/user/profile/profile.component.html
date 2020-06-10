@@ -43,7 +43,7 @@
           <label for="phone" class="control-label label-page" >Phone number</label>
         </div>
           <div class="col-md-6 form-group">
-          <input type="number" formControlName="phone" class="form-control-theme "  id="phone">
+          <input type="text" formControlName="phone" maxlength="12" class="form-control-theme "  id="phone">
                </div>
       </div>
 
@@ -58,30 +58,12 @@
       </div>
 
 
-
-      <!-- <div class="row">
-        <div class="col-md-3 form-group">
-          <label class="control-label label-page" for="telemedicinename">Telemedicine name</label>
-        </div>
-          <div class="col-md-6 form-group">
-          <input type="text" formControlName="telemedicinename" class="form-control-theme "  id="telemedicinename">
-        </div>
-      </div>
-        <div class="row">
-        <div class="col-md-3 form-group">
-          <label  for="nickname" class="control-label label-page">Nick name</label>
-        </div>
-          <div class="col-md-6 form-group">
-          <input type="text" formControlName="nickname" class="form-control-theme "  id="nickname" >
-        </div>
-      </div> -->
-
       <div class="row" *ngIf="isPatient">
         <div class="col-md-3 form-group">
           <label class="control-label label-page" for="emergencyContact">Emergency Contact</label>
         </div>
           <div class="col-md-6 form-group">
-          <input type="text" formControlName="emergencyContact" class="form-control-theme "  id="contact">
+          <input type="text" formControlName="emergencyContact" maxlength="200" class="form-control-theme "  id="contact">
         </div>
       </div>
         <div class="row" *ngIf="isPatient">
@@ -89,7 +71,7 @@
           <label  for="emergencyPh" class="control-label label-page">Emergency Phone</label>
         </div>
           <div class="col-md-6 form-group">
-          <input type="text" formControlName="emergencyPhone" class="form-control-theme "  id="phn" >
+          <input type="text" formControlName="emergencyPhone" maxlength="12" class="form-control-theme "  id="phn" >
         </div>
       </div>
 
