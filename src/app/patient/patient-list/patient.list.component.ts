@@ -7,6 +7,7 @@ import { UserInfo } from 'src/app/user/UserInfo';
 import { NotifierService } from 'angular-notifier';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClinicianPopupComponent } from 'src/app/common/clinician-popup/clinician-popup.component';
+import { Constants } from 'src/app/app.constants';
 
 
 @Component({
@@ -82,9 +83,17 @@ export class PatientListComponent implements OnInit {
     delete() {
         this.patientService.deletePatient(this.itemTobeDeleted.patientId).subscribe(
             (data: any) => {
-                this.loadPatients();
-                this.notifier.notify('success', 'Client information has been deleted')
+                if(data.status != Constants.Exists){
+                    console.log("data",data)
+                    this.loadPatients();
+                    this.notifier.notify('success', 'Client information has been deleted')
+                }
+                else{
+                    this.notifier.notify('error', 'You can not delete this user , since it is already associated with existing appointment(s)!')
+  
+                }
                 this.deleteConfirm = false;
+
             }
         )
     }

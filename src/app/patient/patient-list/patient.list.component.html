@@ -43,7 +43,7 @@
                         <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true"></i></span>
                     </a>
                     <a title="Delete" class="grid-link">
-                        <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
+                        <span *ngIf="pl.isDelete" class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                                 (click)="confirmDelete(pl)"></i></span>
                     </a>
                 </td>
