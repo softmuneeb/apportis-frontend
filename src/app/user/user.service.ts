@@ -141,7 +141,12 @@ export class UserService {
         return 'other';
     }
   }
-  
+  setSessionItem(item:string,key:string){
+    sessionStorage.setItem(key, item);
+  }
+  getSessionItem(key:string){
+    return sessionStorage.getItem(key);
+  }
   getUserToken(token: string) {
     return this.http.get(this.userApiUrl + "/validation/" + token);
   }

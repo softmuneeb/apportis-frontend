@@ -10,7 +10,7 @@ export class Constants {
     public static  Hospital_org="Hospital";
     public static  Opi_org="Critcal Response";
     public static Exists="exists";
-
+    public static Available="Available"
     
 
 }
