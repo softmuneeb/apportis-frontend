@@ -38,7 +38,6 @@ export class UserListComponent implements OnInit {
   ngOnInit() {
     this.userinfo();
     this.getUserList();
-
   }
     //  To get Appuser Role
     userinfo() {
@@ -71,6 +70,9 @@ export class UserListComponent implements OnInit {
         this.roleList = data;
         if(this.app_user_role != Constants.sysadmin){
           this.roleList.push(emptyRole);
+        }
+        else{
+          this.role=this.roleList[0].application_role_id;
         }
      
 
