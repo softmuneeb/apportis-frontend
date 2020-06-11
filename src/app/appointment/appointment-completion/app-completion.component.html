@@ -1,23 +1,23 @@
 <div class="row page-header page-heade-no-link">
-    <div class="col-md-9">
+    <div class="col-md-8">
         <span>Appointment Completion</span>
     </div>
 </div>
 <form #completeForm="ngForm">
 <div style="margin:50px;">
     <div class="row" style="margin-top:10px;">
-        <div class="col-md-2">
+        <div class="col-md-3">
             <span>Client:</span>
         </div>
-        <div class="col-md-9">
+        <div class="col-md-8">
             <span>{{appt.patientName}}</span>
         </div>
     </div>
     <div class="row" style="margin-top:10px;">
-        <div class="col-md-2">
+        <div class="col-md-3">
             <span>Appointment Time:</span>
         </div>
-        <div class="col-md-9" *ngIf="appt.apptTime">
+        <div class="col-md-8" *ngIf="appt.apptTime">
             <span>
                 {{appt.apptTime | date : 'mediumDate'}} 
                 &nbsp;
@@ -26,17 +26,62 @@
         </div>
     </div>
     <div class="row" style="margin-top:10px;">
-        <div class="col-md-2 form-group required ">
+        <div class="col-md-3">
+            <span>Appointment Start Time</span>
+        </div>
+        <div class="col-md-8" *ngIf="appt.apptTime">
+            <span>
+                {{sessionDetails.startTime | date : 'mediumTime'}}
+            </span>
+        </div>
+    </div>    
+    <div class="row" style="margin-top:10px;">
+        <div class="col-md-3">
+            <span>Appointment End Time</span>
+        </div>
+        <div class="col-md-8" *ngIf="appt.apptTime">
+            <span>
+                {{sessionDetails.endTime | date: 'mediumTime'}}
+            </span>
+        </div>
+    </div>
+    <div class="row" style="margin-top:10px;">
+        <div class="col-md-3">
+            <span>Duration Of Call</span>
+        </div>
+        <div class="col-md-8" *ngIf="appt.apptTime">
+            <span>
+                {{sessionDetails.duration}}
+            </span>
+        </div>
+    </div>
+    <div class="row" style="margin-top:10px;">
+        <div class="col-md-3">
+            <span>Next Appoinment On</span>
+        </div>
+        <div class="col-md-8" *ngIf="sessionDetails.nextApptAvailabel">
+            <span>
+                {{sessionDetails.nextApptDate | date:'d MMM yyyy'}} {{sessionDetails.nextApptStartTime}} to
+                {{sessionDetails.nextApptEndTime}}
+            </span>
+        </div>
+        <div class="col-md-8" *ngIf="!sessionDetails.nextApptAvailabel">
+           <label> No other appoinments </label>
+        </div>
+    </div>
+
+    <div class="row" style="margin-top:10px;">
+        <div class="col-md-3 form-group required ">
             <span class="control-label label-page">Notes: </span>
         </div>
-        <div class="col-md-9" *ngIf="appt.apptTime">
-            <textarea #note="ngModel" id="note" name="note" [(ngModel)]="notes" class="form-control-theme" required [class.is-invalid]="note.invalid && note.touched"></textarea>
+        <div class="col-md-8" *ngIf="appt.apptTime">
+            <textarea #note="ngModel" id="note" name="note" [(ngModel)]="notes" class="form-control-theme" style="resize: both;" rows="5" cols="32" required [class.is-invalid]="note.invalid && note.touched"></textarea>
         </div>
     </div>
     <div class="row" style="margin-top:20px;">
-        <div class="col-md-2">
+        <div class="col-md-3">
         </div>
-        <div class="col-md-9">
+        <div class="col-md-8">
             <button *ngIf="appt.apptTime" style="width:80px;display: inline-block;" class="btn btn-apportis-primary-theme btn-block" (click)="complete()" [disabled]="!completeForm.form.valid">Complete</button>
             <button style="margin-left:10px;width:80px;display: inline-block;margin-top: 0px;" class="btn btn-apportis-primary-theme btn-block" (click)="cancel()">Cancel</button>
         </div>

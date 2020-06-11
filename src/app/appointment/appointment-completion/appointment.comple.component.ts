@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AppointmentService } from '../appointment.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { StringUtil } from 'src/app/common/utils/string.util';
+import { PatientService } from 'src/app/patient/patient.service';
 
 @Component({
     selector: 'app-appt-completion',
@@ -9,16 +10,23 @@ import { StringUtil } from 'src/app/common/utils/string.util';
 })
 export class AppointmentCompletionComponent implements OnInit {
     private appointmentId: number = 0;
+    private s_id: number = 0;
     public notes: string;
     public appt: any = {};
+    public sessionDetails: any = [];
     constructor(private appointmentServie: AppointmentService
         , private route: ActivatedRoute
-        , private router: Router) { }
+        , private router: Router, private patientservice: PatientService) { }
 
     ngOnInit(): void {
         this.route.params.subscribe(params => {
+
             if (params['id']) {
                 this.appointmentId = params['id'];
+                if (params['s_id'] != 'undefined' && params['s_id'] != 0) {
+                    this.s_id = params['s_id'];
+                    this.sessionDuration();
+                }
                 this.appointmentServie.getAppointment(this.appointmentId).subscribe((appt: any) => {
                     if (appt) {
                         this.appt = appt;
@@ -26,6 +34,16 @@ export class AppointmentCompletionComponent implements OnInit {
                     }
                 })
             }
+        });
+    }
+    sessionDuration() {
+
+        this.patientservice.getSessionDurationDetails(this.s_id).subscribe((info: any) => {
+            var tempstarttime = new Date(info.startTime).toLocaleString("en-US")
+            info.startTime = new Date(tempstarttime + ' UTC');
+            var tempendtime = new Date(info.endTime).toLocaleString("en-US")
+            info.endTime = new Date(tempendtime + ' UTC');
+            this.sessionDetails = info;
         });
     }
 

@@ -191,7 +191,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
         if (this.userService.CurrentUser) {
             if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
                 if (this.userService.appointmentId) {
-                    this.router.navigate(['/app/appointment/complete', this.userService.appointmentId]);
+                    this.router.navigate(['/app/appointment/complete', this.userService.appointmentId,0]);
                 }
                 else {
                     //this.router.navigate(['/app/dashboard']);
