@@ -74,6 +74,12 @@ export class PatientListComponent implements OnInit {
         this.patientService.getPatientNoteByPatientId(element.patientId).subscribe(
             (note: any) => {
               this.patientNote = note;
+              if(this.patientNote.length>0){
+                this.patientNote.forEach(element => {
+                  var temp=new Date(element.appointmentDate).toLocaleString("en-US")
+                  element.appointmentDate=new Date(temp+ ' UTC');
+                });
+              }
               const dialogRef = this.modalService.open(ClinicianPopupComponent, { size: 'lg', windowClass: 'modalstyle' });
               dialogRef.componentInstance.patientNote = this.patientNote;
             });        
