@@ -20,7 +20,7 @@ export class NewPasswordComponent implements OnInit {
   submitted: boolean = false;
 
   userToken: UserToken = new UserToken();
-  tokenIsValid: boolean;
+  tokenIsValid: boolean=true;
 
   constructor(private userService: UserService, 
     private router: Router, 

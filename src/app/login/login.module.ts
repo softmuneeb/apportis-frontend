@@ -10,6 +10,7 @@ import { RedirectComponent } from './redirect/redirect.component';
 import { SecretcodePopupComponent } from './signin/secretcode-popup/secretcode-popup.component';
 import {MatButtonModule} from '@angular/material/button'; 
 import { MatDividerModule } from '@angular/material';
+import { ErrorPageComponent } from './error-page/error-page.component';
 
 @NgModule({
     declarations: [
@@ -17,7 +18,8 @@ import { MatDividerModule } from '@angular/material';
         NewPasswordComponent,
         ResetPasswordComponent,
         RedirectComponent,
-        SecretcodePopupComponent
+        SecretcodePopupComponent,
+        ErrorPageComponent
     ],
     imports: [
         CommonModule, 

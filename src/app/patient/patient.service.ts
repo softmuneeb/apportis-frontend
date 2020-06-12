@@ -137,5 +137,9 @@ export class PatientService {
 
         return this.http.get(this.baseUrl + '/patient/invitationList/?s_id='+ s_id);
     }
+
+    public validatetoken(token){
+        return this.http.get(this.baseUrl + '/patient/validation/?token='+ token);
+    }
     
 }

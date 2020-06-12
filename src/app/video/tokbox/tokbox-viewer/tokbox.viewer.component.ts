@@ -8,6 +8,7 @@ import { Role } from 'src/app/common';
 import { NotifierService } from "angular-notifier";
 import { PatientService } from 'src/app/patient/patient.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
+import { HttpErrorResponse } from '@angular/common/http';
 const initLayoutContainer = require('opentok-layout-js');
 const options = {
     maxRatio: 3 / 2,             // The narrowest ratio that will be used (default 2x3)
@@ -47,7 +48,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     public subscriber: OT.Subscriber;
     secretCode: any;
     invitation: boolean = false;
-    public name:string;
+    public name: string;
     //publisher: OT.Publisher;
     @ViewChild('publisher') publisher: PublisherComponent;
     // @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
@@ -73,18 +74,30 @@ export class TokboxComponent implements OnInit, OnDestroy {
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
                 if (params['name'] != 'undefined' && params['name'] != undefined) {
-                    this.name= params['name'];
-                  }
-                  else{
-                    this.name="";
-                  }
+                    this.name = params['name'];
+                }
+                else {
+                    this.name = "";
+                }
                 if (params['invitation'] != undefined && params['invitation']) {
-                    this.invitation = true;
-                    this.isPatient = false;
-                    this.isAnonymous = false;
-                    this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'], params['sessionId']).subscribe(data => {
+                    debugger;
+                    if (params['token'] != undefined && params['token']) {
+                        this.patientService.validatetoken(params['token']).subscribe(data => {
+                            this.invitation = true;
+                            this.isPatient = false;
+                            this.isAnonymous = false;
+                            this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'], params['sessionId']).subscribe(data => {
 
-                    })
+                            })
+                        },
+                        (err: HttpErrorResponse) => {
+                            this.router.navigate(['/error']);
+                          }
+                        )
+
+                    } else {
+                        this.router.navigate(['/error']);
+                    }
                 }
                 else {
                     if (this.userService.CurrentUser) {
@@ -146,6 +159,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
                         });
                 })
+                ///////
             }
             else {
                 this.router.navigate(['/app/dashboard']);
@@ -191,22 +205,22 @@ export class TokboxComponent implements OnInit, OnDestroy {
         if (this.userService.CurrentUser) {
             if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
                 if (this.userService.appointmentId) {
-                    this.router.navigate(['/app/appointment/complete', this.userService.appointmentId,0]);
+                    this.router.navigate(['/app/appointment/complete', this.userService.appointmentId, 0]);
                 }
                 else {
                     //this.router.navigate(['/app/dashboard']);
                     window.location.replace('/app');
                 }
             }
-            else{
-               // this.router.navigate(['/app/dashboard']);
-               window.location.replace('/app');
+            else {
+                // this.router.navigate(['/app/dashboard']);
+                window.location.replace('/app');
             }
         }
         else {
             // this.router.navigate(['/signin']);
             window.location.replace('/signin');
-           // window.open('/signin', '_self').close();
+            // window.open('/signin', '_self').close();
         }
     }
 

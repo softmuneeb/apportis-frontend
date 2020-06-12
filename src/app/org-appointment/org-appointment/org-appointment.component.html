@@ -45,7 +45,7 @@
                 <tr *ngFor="let slot of slotDetails; let i = index">
 
                     <td>
-                        <input readonly="true" class="form-control" type="number" value="0" placeholder="Slot Size"
+                        <input readonly="true" class="form-control" type="text" value="0" placeholder="Slot Size"
                             [(ngModel)]="slot.slotSize">
                     </td>
                     <td>
@@ -54,7 +54,7 @@
                     </td>
                     <td style="padding-right:1rem!important;padding-left:1rem!important;" *ngIf="is_clinic_admin">
 
-                        <input readonly="true" type="number" class="form-control txtsize" [(ngModel)]="slot.fee">
+                        <input readonly="true" type="text" class="form-control txtsize" [(ngModel)]="slot.fee">
 
                     </td>
 
