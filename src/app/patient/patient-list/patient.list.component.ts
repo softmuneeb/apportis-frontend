@@ -83,17 +83,20 @@ export class PatientListComponent implements OnInit {
     delete() {
         this.patientService.deletePatient(this.itemTobeDeleted.patientId).subscribe(
             (data: any) => {
-                if(data.status != Constants.Exists){
+                if(data.status == Constants.Success){
                    
                     this.loadPatients();
                     this.notifier.notify('success', 'Client information has been deleted')
                 }
-                else{
-                    this.notifier.notify('error', 'You can not delete this user , since it is already associated with existing appointment(s)!')
+                else if (data.status == Constants.Exists) {
+                    this.notifier.notify('error', 'You can not delete this user , since the user is associated with existing appointment(s)!')
+  
+                }
+                else if (data.status == Constants.CheckedIn) {
+                    this.notifier.notify('error', 'You can not delete this user , since the user is already checked in waiting room!')
   
                 }
                 this.deleteConfirm = false;
-
             }
         )
     }

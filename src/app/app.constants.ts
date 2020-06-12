@@ -12,6 +12,9 @@ export class Constants {
     public static Exists="exists";
     public static Available="Available"
     public static sysadmin="System Admin";
+    public static CheckedIn="checkedIn";
+    public static Success="success";
+
 
     
 
