@@ -7,6 +7,7 @@ import { UserInfo } from '../UserInfo';
 import { UserService } from '../user.service';
 import { NotifierService } from "angular-notifier";
 import { Constants } from 'src/app/app.constants';
+import { AdminService } from '../admin.service';
 //import { userInfo } from 'os';
 
 @Component({
@@ -24,16 +25,20 @@ export class ProfileComponent implements OnInit {
   isClinician: boolean = false;
   isPatient: boolean = false;
   relationList: any = [];
+  isClientAppointmentBook: boolean = false;
+  showIsClientBook: boolean = false;
 
   constructor(
     private userService: UserService, 
     private fb: FormBuilder, 
     private router: Router, 
     private zone: NgZone,
-    private notifier: NotifierService) {
+    private notifier: NotifierService,
+    private adminService: AdminService) {
   }
 
   ngOnInit() {
+    this.getClientAppointmentBook();
 this.getEmergencyContactRelationsCategoryList();
     this.initDefaultForm();
     this.userService.getUserProfileInfo().subscribe((result: any) => {
@@ -65,6 +70,26 @@ this.getEmergencyContactRelationsCategoryList();
 
   }
 
+  getClientAppointmentBook(){
+    this.adminService.getClientAppointmentBook().subscribe(
+      (data: any) => {
+        if(data && data.isClientAppointmentBook == true){
+          this.isClientAppointmentBook = true;   
+            this.adminService.getClinicList().subscribe(
+              (data: any) => {
+                let filter = data.filter(obj => (obj.isClientAppointmentBook == true ));
+                if(filter.length){
+                  this.showIsClientBook = true;
+                }
+              }
+            );
+            
+        }
+      }
+    )
+   
+  }
+
   onSave() {
     this.userInfo.userId = 0;
     this.userInfo.firstName = this.userform.value.firstname;
@@ -75,8 +100,9 @@ this.getEmergencyContactRelationsCategoryList();
     this.userInfo.phone = this.userform.value.phone;
     this.userInfo.license = this.userform.value.license;
     this.userInfo.emergencyContact = this.userform.value.emergencyContact;
-    this.userInfo.emergencyPhone = this.userform.value.emergencyPhone
+    this.userInfo.emergencyPhone = this.userform.value.emergencyPhone;
     this.userInfo.emergencyContactRelation=this.userform.value.emergencyContactRelation;
+    this.userInfo.isClientAppointmentBook = this.userform.value.isClientAppointmentBook;
     this.addressInfo.addressId = this.userInfo.addressId == null ? 0 : this.userInfo.addressId;
     this.addressInfo.address1 = this.userform.value.address1;
     this.addressInfo.address2 = this.userform.value.address2;
@@ -114,6 +140,7 @@ this.getEmergencyContactRelationsCategoryList();
       'emergencyContact' : new FormControl(this.userInfo.emergencyContact),
       'emergencyPhone' : new FormControl(this.userInfo.emergencyPhone),
      'emergencyContactRelation': new FormControl(this.userInfo.emergencyContactRelation),
+     'isClientAppointmentBook' : new FormControl(this.userInfo.isClientAppointmentBook)
     });
   }
 
@@ -134,6 +161,7 @@ this.getEmergencyContactRelationsCategoryList();
       'emergencyContact' : new FormControl(),
       'emergencyPhone' : new FormControl(),
       'emergencyContactRelation' : new FormControl(),
+      'isClientAppointmentBook' : new FormControl(),
     });
   }
 

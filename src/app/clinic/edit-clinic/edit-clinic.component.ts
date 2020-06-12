@@ -29,9 +29,9 @@ export class EditClinicComponent implements OnInit {
   role: string;
   email: string;
   initDone: boolean = false;
-  isClientAppointmentBook: boolean = true;
+  isClientAppointmentBook: boolean = false;
   currentAddress: string = '';
-
+  showClientBook: boolean = false;
   roleList: string[] = [];
   isPageLoad: boolean = true;
 
@@ -52,6 +52,7 @@ export class EditClinicComponent implements OnInit {
 
   ngOnInit() {
     this.getApplicationRole();
+    this.getClientAppointmentBook();
     if (this.route.snapshot.queryParams[''] != null) {
       this.clinicId = this.route.snapshot.queryParams[''];
       this.getClinicInfo(this.route.snapshot.queryParams['']);
@@ -96,6 +97,16 @@ export class EditClinicComponent implements OnInit {
 
   }
 
+  getClientAppointmentBook(){
+    this.adminService.getClientAppointmentBook().subscribe(
+      (data: any) => {
+        if(data && data.isClientAppointmentBook == true){
+          this.isClientAppointmentBook = true;
+        this.showClientBook = true;
+        }
+      }
+    )
+  }
 
   initializeGooglePlacesAutoComplete() {
     let autocomplete = new google.maps.places.Autocomplete(this.addressElementRef.nativeElement, {

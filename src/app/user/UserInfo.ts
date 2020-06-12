@@ -24,4 +24,5 @@ export class UserInfo {
     emergencyContact: string;
     emergencyPhone: string;
     emergencyContactRelation : number;
+    isClientAppointmentBook: boolean;
 }

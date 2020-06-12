@@ -266,7 +266,12 @@ export class AppointmentComponent implements OnInit {
   clinicianList(clinicId) {
 
     this.appointmentService.getClinicianList(clinicId).subscribe((data: any) => {
+      if(this.is_client){
+        this.clinicianlist = data.filter(obj => obj.isClientAppointmentBook == true)
+      }
+      else{
       this.clinicianlist = data;
+      }
     });
 
 

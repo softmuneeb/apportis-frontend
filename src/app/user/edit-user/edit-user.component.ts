@@ -36,6 +36,11 @@ export class EditUserComponent implements OnInit {
 
   timeZoneList: any = [];
   showLicenceField: boolean = false;
+  isClinician: boolean = false;
+  showIsClientBook: boolean = false;
+  isClientAppointmentBook: boolean = false;
+  showClientBook_org: boolean = false;
+
 
   constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute, private notifier: NotifierService) { }
 
@@ -45,6 +50,18 @@ export class EditUserComponent implements OnInit {
     }
     this.getApplicationRole();
     this.getUserTimezone();
+    this.getClientAppointmentBook();
+  }
+
+  getClientAppointmentBook(){
+    this.adminService.getClientAppointmentBook().subscribe(
+      (data: any) => {
+        if(data && data.isClientAppointmentBook == true){
+          this.isClientAppointmentBook = true;
+        this.showClientBook_org = true;
+        }
+      }
+    )
   }
 
 
@@ -66,6 +83,7 @@ export class EditUserComponent implements OnInit {
         this.userInfo.clinics = data['user']['clinics'];
         this.userInfo.timeZone = data['user']['timeZone'];
         this.userInfo.license = data['user']['license'];
+        this.isClientAppointmentBook = data['user']['isClientAppointmentBook'];
         this.showRoleSelect();
       }
     )
@@ -93,10 +111,16 @@ export class EditUserComponent implements OnInit {
         break;
       }
     }
+    this.isClinician = strRoleName == Role.Clinician ? true : false;
     if (strRoleName == Role.ClinicAdmin ) {
+      this.isClientAppointmentBook = false;
       this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;
+          let filter = this.clinicList.filter(obj => (obj.isClientAppointmentBook == true ));
+          if(filter.length){
+            this.showIsClientBook = true;
+          }
           this.showClinicField = true;
           this.showTimeZoneField = false;
           this.showLicenceField = false;
@@ -107,6 +131,10 @@ export class EditUserComponent implements OnInit {
       this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;
+          let filter = this.clinicList.filter(obj => (obj.isClientAppointmentBook == true ));
+          if(filter.length){
+            this.showIsClientBook = true;
+          }
           this.showClinicField = true;
           this.showTimeZoneField = true;
           this.showLicenceField = true;
@@ -129,6 +157,10 @@ export class EditUserComponent implements OnInit {
   }
 
   saveUser() {
+    if(this.isClinician == true){
+      this.userInfo.isClientAppointmentBook = this.isClientAppointmentBook;
+    }
+    
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
         if (data == "success") {

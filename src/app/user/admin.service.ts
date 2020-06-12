@@ -48,4 +48,10 @@ export class AdminService {
   getApplicationRole() {
     return this.http.get(this.roleApiUrl);
   } 
+
+  
+  getClientAppointmentBook(){
+    return this.http.get(this.orgApiUrl + "/clientAppointmentBooking");
+  }
+  
 }

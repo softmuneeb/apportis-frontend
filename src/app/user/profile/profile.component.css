@@ -11,3 +11,10 @@ input[type=text],input[type=number],input[type=email]{
     width: 100%;
     font-size: medium;
 }
+
+.chk-box{
+    width: 20px; 
+    height: 20px; 
+    margin-top: 5px;
+  }
+  
