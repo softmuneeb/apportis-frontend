@@ -23,6 +23,7 @@ export class ProfileComponent implements OnInit {
   submitted = false;
   isClinician: boolean = false;
   isPatient: boolean = false;
+  relationList: any = [];
 
   constructor(
     private userService: UserService, 
@@ -33,9 +34,12 @@ export class ProfileComponent implements OnInit {
   }
 
   ngOnInit() {
+this.getEmergencyContactRelationsCategoryList();
     this.initDefaultForm();
     this.userService.getUserProfileInfo().subscribe((result: any) => {
+
       this.userInfo = result.userInfo;
+    
         this.isClinician = this.userInfo.roleName == Constants.Clinician ? true : false;
         this.isPatient = this.userInfo.roleName == Constants.Patient ? true : false;
       this.addressInfo = result.addressInfo;
@@ -50,6 +54,17 @@ export class ProfileComponent implements OnInit {
 
   }
 
+
+
+  getEmergencyContactRelationsCategoryList() {
+      this.userService.getRelationList().subscribe((list: any) => {
+          this.relationList = list;
+
+
+        });
+
+  }
+
   onSave() {
     this.userInfo.userId = 0;
     this.userInfo.firstName = this.userform.value.firstname;
@@ -61,7 +76,7 @@ export class ProfileComponent implements OnInit {
     this.userInfo.license = this.userform.value.license;
     this.userInfo.emergencyContact = this.userform.value.emergencyContact;
     this.userInfo.emergencyPhone = this.userform.value.emergencyPhone
-
+    this.userInfo.emergencyContactRelation=this.userform.value.emergencyContactRelation;
     this.addressInfo.addressId = this.userInfo.addressId == null ? 0 : this.userInfo.addressId;
     this.addressInfo.address1 = this.userform.value.address1;
     this.addressInfo.address2 = this.userform.value.address2;
@@ -97,7 +112,8 @@ export class ProfileComponent implements OnInit {
       'zip': new FormControl(this.addressInfo.zip),
       'license': new FormControl(this.userInfo.license),
       'emergencyContact' : new FormControl(this.userInfo.emergencyContact),
-      'emergencyPhone' : new FormControl(this.userInfo.emergencyPhone)
+      'emergencyPhone' : new FormControl(this.userInfo.emergencyPhone),
+     'emergencyContactRelation': new FormControl(this.userInfo.emergencyContactRelation),
     });
   }
 
@@ -116,7 +132,8 @@ export class ProfileComponent implements OnInit {
       'zip': new FormControl(''),
       'license': new FormControl(''),
       'emergencyContact' : new FormControl(),
-      'emergencyPhone' : new FormControl()
+      'emergencyPhone' : new FormControl(),
+      'emergencyContactRelation' : new FormControl(),
     });
   }
 

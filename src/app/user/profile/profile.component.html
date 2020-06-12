@@ -31,7 +31,7 @@
 
         </div>
         <div class="col-md-6 form-group " >
-          <input type="email" formControlName="email" class="form-control-theme "  id="email" required
+          <input type="email" formControlName="email" class="form-control-theme "  id="email" required disabled
           [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
         </div>
       </div>
@@ -66,6 +66,16 @@
           <input type="text" formControlName="emergencyContact" maxlength="200" class="form-control-theme "  id="contact">
         </div>
       </div>
+      <div class="row" *ngIf="isPatient">
+        <div class="col-md-3 form-group">
+          <label  for="emergencyPh" class="control-label label-page">Relation</label>
+        </div>
+          <div class="col-md-6 form-group">
+          <ejs-dropdownlist   [dataSource]='relationList'
+        [fields]="{text: 'value', value: 'codeId'}" placeholder="Select"  formControlName="emergencyContactRelation" >
+      </ejs-dropdownlist>
+        </div>
+      </div>
         <div class="row" *ngIf="isPatient">
         <div class="col-md-3 form-group">
           <label  for="emergencyPh" class="control-label label-page">Emergency Phone</label>
@@ -74,6 +84,7 @@
           <input type="text" formControlName="emergencyPhone" maxlength="12" class="form-control-theme "  id="phn" >
         </div>
       </div>
+   
 
 
       <div class="row">

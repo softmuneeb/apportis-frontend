@@ -84,7 +84,7 @@ export class VideoViewerComponent implements OnInit {
           this.isPatient = false;
           this.isAnonymous = false;
           this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'], this.sessionId).subscribe(data => {
-            console.log(data);
+            
           })
         }
         else {

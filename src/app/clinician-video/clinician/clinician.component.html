@@ -181,12 +181,21 @@
               <div class="card-body">
                 <div *ngIf="patientdetails">
                 <div>
-                  <span *ngIf="patientdetails.emergencyContact">
-                    {{patientdetails.emergencyContact}}
+                  <div>
+                    <span *ngIf="patientdetails.emergencyContact">
+                      {{patientdetails.emergencyContact}}
+                    </span>
+                  </div>
+                 <div>
+                  <span *ngIf="patientdetails.emergencyPhone">              
+                    {{patientdetails.emergencyPhone}}                
                   </span>
-                 <span *ngIf="patientdetails.emergencyPhone">              
-                   {{patientdetails.emergencyPhone}}                
-                 </span>
+                 </div>
+               <div *ngIf="patientdetails.emergencyRelation ">
+                 <label>Relation: </label>  {{patientdetails.emergencyRelation}}
+               
+               </div>
+               
                 </div>
                 <div class="card-body" *ngIf="!patientdetails.emergencyPhone && !patientdetails.emergencyContact">
                   No Records Found !

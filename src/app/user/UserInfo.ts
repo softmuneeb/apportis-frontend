@@ -23,4 +23,5 @@ export class UserInfo {
     license: any;
     emergencyContact: string;
     emergencyPhone: string;
+    emergencyContactRelation : number;
 }

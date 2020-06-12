@@ -196,8 +196,10 @@ export class UserService {
   public getUsername(clientId): any {
     return this.http.get(this.userApiUrl + "/clientName?clientId="+ clientId);
   }
-  
-
  
+  public getRelationList(): any {
+    return this.http.get(this.userApiUrl + "/relations");
+  }
+   
 
 }

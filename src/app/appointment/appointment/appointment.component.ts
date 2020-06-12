@@ -88,7 +88,9 @@ export class AppointmentComponent implements OnInit {
   }
 
   private loadAppointment() {
+
     this.appointmentService.getAppointment(this.appointmentId).subscribe((info: any) => {
+
       let d = <CalendarDate>{};
       d.mDate = moment(new Date(info.appointmentDt));
       this.dateSaved = d;
