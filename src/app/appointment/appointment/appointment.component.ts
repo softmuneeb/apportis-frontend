@@ -234,7 +234,7 @@ export class AppointmentComponent implements OnInit {
   }
 
   getClinicAppointmentType(event: any) {
-debugger
+
     if (event.e != undefined && event.e != null) {
       this.clinicId=event.itemData.clinicId;
       this.clinicianList(event.itemData.clinicId);

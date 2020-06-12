@@ -85,7 +85,7 @@ export class SpecialDayComponent implements OnInit {
     }
 
     public saveSpecialDay() {
-        debugger
+
         let startdate = new Date(this.specialDt).toLocaleDateString();
        
         this.isInValid(startdate);
