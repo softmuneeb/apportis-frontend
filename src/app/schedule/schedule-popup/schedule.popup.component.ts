@@ -10,6 +10,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 })
 export class SchedulePopupComponent implements OnInit {
     @Input() public data;
+    public isExist:boolean;
     public sun: boolean = false;
     public mon: boolean = false;
     public tue: boolean = false;
@@ -35,6 +36,7 @@ export class SchedulePopupComponent implements OnInit {
         public activeModal: NgbActiveModal) { }
 
     ngOnInit(): void {
+       this.isExist= this.data.isExist;
         this.setDay(this.data.date.getDay());
         this.loadTimes();
         this.setEndTime();

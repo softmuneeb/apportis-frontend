@@ -16,13 +16,13 @@
     <div style="width:25%;display:inline-block;">
         <label>From:</label>
         <ejs-dropdownlist [dataSource]='times' [(ngModel)]="startTime" [fields]="{ text: 'name', value: 'value' }"
-            [placeholder]="'Time'"></ejs-dropdownlist>
+            [placeholder]="'Time'" [disabled]="isExist"></ejs-dropdownlist>
     </div>
     <div style="width:25%;display:inline-block;"></div>
     <div style="width:25%;display:inline-block;">
         <label>To:</label>
         <ejs-dropdownlist [dataSource]='endTimes' [(ngModel)]="endTime" [fields]="{ text: 'name', value: 'value' }"
-            [placeholder]="'Time'" name="eTime" #eTime="ngModel" [ngClass]="{'not-valid': !endTime&&isSubmitted}"></ejs-dropdownlist>
+            [placeholder]="'Time'" name="eTime" #eTime="ngModel" [ngClass]="{'not-valid': !endTime&&isSubmitted}" [disabled]="isExist"></ejs-dropdownlist>
     </div>
 </div>
 <div *ngIf="showMessage">

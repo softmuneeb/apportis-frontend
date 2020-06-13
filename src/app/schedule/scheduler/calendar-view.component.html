@@ -34,7 +34,7 @@
       <div class="col-md-3" style="padding-bottom: 5px;">
         <div class="input-group">
           <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
-            [(ngModel)]="startDt" [ngModelOptions]="{standalone: true}" tabindex="2">
+            [(ngModel)]="startDt" [ngModelOptions]="{standalone: true}" tabindex="2" [disabled]="isExist">
           <div class="input-group-append cal-icon">
             <img src="../../assets/calendar-normal.png" class="date-icon-cal" (click)="d.toggle()" type="button">
           </div>
@@ -45,7 +45,7 @@
       <div class="col-md-3" style="padding-bottom: 5px;">
         <div class="input-group">
           <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ed="bsDatepicker"
-            [(ngModel)]="endDt" [ngModelOptions]="{standalone: true}" tabindex="3">
+            [(ngModel)]="endDt" [ngModelOptions]="{standalone: true}" tabindex="3" [disabled]="isExist">
           <div class="input-group-append cal-icon">
             <img src="../../assets/calendar-normal.png" class="date-icon-cal" (click)="ed.toggle()" type="button">
           </div>
@@ -60,7 +60,7 @@
         </div>
         <div style="text-align: right; padding-top: 5px;">
           <button class="btn btn-apportis-primary-theme btn-block but" (click)="saveSchedule();"
-            [disabled]="(!name||!startDt||!endDt)">Save</button>
+            [disabled]="(!name||!startDt||!endDt) ">Save</button>
         </div>
 
       </div>
@@ -87,4 +87,19 @@
   </div>
 </div>
 
-<app-msg-box #ctlMsgBox></app-msg-box>
+<!-- <app-msg-box #ctlMsgBox></app-msg-box> -->
+
+
+<div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
+  <div style="margin:12px;">
+      <div style="margin-left:10px;">
+          <div>Are you sure that you want to delete this schedule?</div>
+      </div>
+      <div style="margin-top: 10px;margin-left: 10px;">
+          <button style="width:100px;display: inline-block;margin-top:0px;"
+              class="btn btn-apportis-primary-theme btn-block" (click)="delete()">Confirm</button>
+          <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+              class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">Cancel</button>
+      </div>
+  </div>
+</div>

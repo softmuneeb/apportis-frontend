@@ -8,6 +8,7 @@ import { areRangesOverlapping } from 'date-fns';
 import { NotifierService } from "angular-notifier";
 import { NgbDate, NgbCalendar, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { DatePipe } from '@angular/common';
+import { Constants } from 'src/app/app.constants';
 
 
 declare var jQuery;
@@ -33,7 +34,6 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   private scheduleId;
   private eventId: number = 0;
   private dialogRef;
-
   public validDate: boolean = true;
   public validName: boolean = true;
   public scheduleDates: any = [];
@@ -42,6 +42,9 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public oldScheduleId: number = 0;;
 
   public scheduleInfo: any = [];
+  public isExist: boolean = false;
+  public deleteConfirm: boolean = false;
+  public itemTobeDeleted: any;
 
   @ViewChild('ctlMsgBox') ctlMsgBox;
 
@@ -74,19 +77,37 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     });
   }
 
+
+
+  delete() {
+    this.scheduleService.deleteSchedule(this.itemTobeDeleted).subscribe((data: any) => {
+      if (data.status != Constants.Exists) {
+        this.notifier.notify('success', 'Appoinment schedule has been deleted');
+        this.loadSchedules();
+      }
+      else {
+        this.notifier.notify('error', 'You can not delete this  schedule , since it is already associated with existing appointment(s)!');
+
+      }
+      this.deleteConfirm = false;
+      this.clearSchedule();
+
+    });
+
+  }
+
   public deleteSchedule(schedule, e) {
     e.stopPropagation();
+    this.deleteConfirm = true;
+    this.itemTobeDeleted = schedule.scheduleId;
+  }
 
-    this.ctlMsgBox.confirm('Are you sure you want to delete this schedule( ' + schedule.name + ' )?', 'Delete Schedule',
-      () => {
-        this.scheduleService.deleteSchedule(schedule.scheduleId).subscribe(() => {
-          this.loadSchedules();
-          this.clearSchedule();
-        });
-      });
+  cancelDelete() {
+    this.deleteConfirm = false;
   }
 
   public clearSchedule() {
+    this.isExist = false;
     this.events = [];
     this.startDt = null;
     this.endDt = null;
@@ -124,10 +145,11 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.schedule.scheduleHours = schedules;
 
       this.scheduleService.saveSchedule(this.schedule).subscribe(() => {
-         this.oldScheduleId = 0; //  for reset sheduleId
+
         this.clearSchedule();
         this.loadSchedules();
-       
+        this.oldScheduleId = 0; //  for reset sheduleId
+
       });
     }
   }
@@ -156,6 +178,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.notifier.notify('error', 'Date Overlapped. Please select another date range!');
     }
   }
+
   overlappedDates(scheduleDates: any[], start, end) {
     start = new Date(start);
     end = new Date(end);
@@ -175,6 +198,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public editSchedule(schedule) {
     this.scheduleId = schedule.scheduleId;
     this.scheduleService.getSchedule(schedule.scheduleId).subscribe((info: any) => {
+      this.isExist = info.isexist;
       this.scheduleInfo = info;
       this.startDt = new Date(info.startDt);
       this.endDt = new Date(info.endDt);
@@ -187,10 +211,16 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
           info.scheduleHours[i].endTime, this.getDate(info.scheduleHours[i].dayofWeek, '00:00'), null);
       }
       this.refresh.next();
+      if (this.isExist) {
+        this.notifier.notify('warning', 'You can not edit   schedule  , since it is already associated with existing appointment(s)!');
+
+      }
+
     });
   }
 
   onDayClick(e) {
+
     if (this.scheduleInfo) {
       // this.dialogRef = this.dialog.open(SchedulePopupComponent, {
       //   height: '300px',
@@ -202,15 +232,16 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       //     'isHourly': this.isHourly
       //   }
       // });
+
       this.dialogRef = this.modalService.open(SchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
-      this.dialogRef.componentInstance.data = { date: e.date, scheduleHours: this.scheduleInfo.scheduleHours, isHourly: this.isHourly };
+
+      this.dialogRef.componentInstance.data = { date: e.date, scheduleHours: this.scheduleInfo.scheduleHours, isHourly: this.isHourly, isExist: this.isExist };
 
     }
     this.editEvent(e.date);
   }
 
   private editEvent(date) {
-
     this.dialogRef.result.then((data) => {
       if (data) {
         for (let i = 0; i < data.weekdays.length; i++) {
@@ -220,14 +251,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.refresh.next();
     });
 
-    // this.dialogRef.afterClosed().subscribe(data => {
-    //   if (data) {
-    //     for (let i = 0; i < data.weekdays.length; i++) {
-    //       this.addEvent(data.weekdays[i], data.startTime, data.endTime, date, data.id);
-    //     }
-    //   }
-    //   this.refresh.next();
-    // })
+
   }
 
   private isTimeExists(start: Date, end: Date) {
@@ -272,7 +296,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
               // });
 
               this.dialogRef = this.modalService.open(SchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
-              this.dialogRef.componentInstance.data = { date: date, event: event, isHourly: this.isHourly };
+              this.dialogRef.componentInstance.data = { date: date, event: event, isHourly: this.isHourly, isExist: this.isExist };
 
 
               this.editEvent(date);
@@ -281,7 +305,14 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
           {
             label: '<i class="fas fa-fw fa-times"></i>',
             onClick: ({ event }: { event: CalendarEvent }): void => {
-              this.events = this.events.filter(iEvent => iEvent !== event);
+              if (this.isExist) {
+                this.notifier.notify('warning', 'You can not edit   schedule  , since it is already associated with existing appointment(s)!');
+
+              }
+              else {
+                this.events = this.events.filter(iEvent => iEvent !== event);
+
+              }
             }
           }
         ]

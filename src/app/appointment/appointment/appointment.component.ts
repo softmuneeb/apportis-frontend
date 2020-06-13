@@ -179,6 +179,7 @@ export class AppointmentComponent implements OnInit {
   }
 
   public bookNow(schedule) {
+
     let _the = this;
 
     if (this.role == Constants.Patient) {
