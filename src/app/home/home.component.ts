@@ -206,7 +206,7 @@ export class HomeComponent implements OnInit {
       var session = {
         appointmentId: 0,
         patientId: _this.patientId,
-        clinician: _this.clinicianId,
+        clinicianId: _this.clinicianId,
         anonymousUserId: 0,
         latitude: _this.patientLat,
         longitude: _this.patientLng,
@@ -215,6 +215,7 @@ export class HomeComponent implements OnInit {
         secretCode: null,
         uniqueId: 0
       }
+
 
       _this.patientService.insertSession(session).subscribe((resp: any) => {
         _this.waitingRoomService.UpdateStartTime(_this.waitingRoomId).subscribe(res => {

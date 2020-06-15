@@ -235,7 +235,7 @@ export class TopMenuComponent implements OnInit {
         var session = {
           appointmentId: _this.appointmentId,
           patientId: _this.patientId,
-          clinician: _this.clinicianId,
+          clinicianId: _this.clinicianId,
           anonymousUserId: 0,
           latitude: _this.patientLat,
           longitude: _this.patientLng,
@@ -266,7 +266,7 @@ export class TopMenuComponent implements OnInit {
         var session = {
           appointmentId: _this.appointmentId,
           patientId: _this.patientId,
-          clinician: _this.clinicianId,
+          clinicianId: _this.clinicianId,
           anonymousUserId: 0,
           latitude: _this.patientLat,
           longitude: _this.patientLng,
