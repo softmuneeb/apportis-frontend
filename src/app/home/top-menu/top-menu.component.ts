@@ -40,6 +40,7 @@ export class TopMenuComponent implements OnInit {
   private secretCode;
   private clinicianId;
   private sessionId;
+  private appointmentId;
   profileImageUrl: any;
   orgLogoImageUrl: string;
   public isHelpNowRequested: boolean = false;
@@ -232,7 +233,7 @@ export class TopMenuComponent implements OnInit {
           }
         }
         var session = {
-          appointmentId: 0,
+          appointmentId: _this.appointmentId,
           patientId: _this.patientId,
           clinician: _this.clinicianId,
           anonymousUserId: 0,
@@ -263,7 +264,7 @@ export class TopMenuComponent implements OnInit {
       }
       else {
         var session = {
-          appointmentId: 0,
+          appointmentId: _this.appointmentId,
           patientId: _this.patientId,
           clinician: _this.clinicianId,
           anonymousUserId: 0,
@@ -386,7 +387,8 @@ export class TopMenuComponent implements OnInit {
         this.clinicianId = data.clinicianId;
         this.patientId = data.patientId;
         this.clinicianName = data.clinicianName;
-        this.appt_date = data.appointmentDt + ' ' + data.startTime
+        this.appt_date = data.appointmentDt + ' ' + data.startTime;
+        this.appointmentId=data.appointmentId;
         if (this.apportisService.isConnected) {
           //  this.isclinicianCheckIn = true;
           navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
