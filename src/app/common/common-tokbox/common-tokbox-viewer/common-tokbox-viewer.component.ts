@@ -68,7 +68,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     , private route: ActivatedRoute
     , private apportisService: ApportisHubService
     , private patientservice: PatientService,
-    private waitingRoomService: WaitingRoomService) {
+    private waitingRoomService: WaitingRoomService,
+    private apportisHubservice: ApportisHubService) {
   }
 
 
@@ -114,6 +115,18 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
           });
       })
+      ///
+    //get session Id
+    let connected = this.apportisHubservice.connected.subscribe((status) => {
+      if (status && this.apportisHubservice.connection) {
+        this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any,sessionId:any) => {
+         console.log(sessionId);
+          if(this.s_id==0 || this.s_id==undefined)
+          this.s_id=sessionId;
+        });
+      }
+    });
+
       ///////
       //window resize
       var resizeTimeout;

@@ -158,6 +158,7 @@ export class ClinicianComponent implements OnInit {
               } else {
                 this.county = "";
               }
+              console.log(sessionId);
               this.s_id=sessionId;
               this.patientService.getPatientNote(this.s_id).subscribe(
                 (note: any) => {
