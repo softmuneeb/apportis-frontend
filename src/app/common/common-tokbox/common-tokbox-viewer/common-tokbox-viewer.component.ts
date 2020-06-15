@@ -120,7 +120,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     let connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any,sessionId:any) => {
-         console.log(sessionId);
           if(this.s_id==0 || this.s_id==undefined)
           this.s_id=sessionId;
         });
