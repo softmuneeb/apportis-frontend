@@ -30,8 +30,6 @@ export class SchedulePopupComponent implements OnInit {
     public isSubmitted: boolean = false;
 
     constructor(
-        // @Inject(MAT_DIALOG_DATA) public data: any
-        // , public dialogRef: MatDialogRef<SchedulePopupComponent>,
         private notifier: NotifierService,
         public activeModal: NgbActiveModal) { }
 
@@ -196,21 +194,34 @@ export class SchedulePopupComponent implements OnInit {
                 break;
             case 1:
                 this.mon = true;
+                this.sun = false;
+
                 break;
             case 2:
                 this.tue = true;
+                this.sun = false;
+
                 break;
             case 3:
                 this.wed = true;
+                this.sun = false;
+               
+
                 break;
             case 4:
                 this.thu = true;
+                this.sun = false;
+
                 break;
             case 5:
                 this.fri = true;
+                this.sun = false;
+
                 break;
             case 6:
                 this.sat = true;
+                this.sun = false;
+
                 break;
         }
     }
