@@ -29,9 +29,9 @@ export class ProfileComponent implements OnInit {
   showIsClientBook: boolean = false;
 
   constructor(
-    private userService: UserService, 
-    private fb: FormBuilder, 
-    private router: Router, 
+    private userService: UserService,
+    private fb: FormBuilder,
+    private router: Router,
     private zone: NgZone,
     private notifier: NotifierService,
     private adminService: AdminService) {
@@ -39,14 +39,13 @@ export class ProfileComponent implements OnInit {
 
   ngOnInit() {
     this.getClientAppointmentBook();
-this.getEmergencyContactRelationsCategoryList();
+    this.getEmergencyContactRelationsCategoryList();
     this.initDefaultForm();
     this.userService.getUserProfileInfo().subscribe((result: any) => {
 
       this.userInfo = result.userInfo;
-    
-        this.isClinician = this.userInfo.roleName == Constants.Clinician ? true : false;
-        this.isPatient = this.userInfo.roleName == Constants.Patient ? true : false;
+      this.isClinician = this.userInfo.roleName == Constants.Clinician ? true : false;
+      this.isPatient = this.userInfo.roleName == Constants.Patient ? true : false;
       this.addressInfo = result.addressInfo;
       if (!this.addressInfo) {
         this.addressInfo = <AddressInfo>{};
@@ -62,32 +61,37 @@ this.getEmergencyContactRelationsCategoryList();
 
 
   getEmergencyContactRelationsCategoryList() {
-      this.userService.getRelationList().subscribe((list: any) => {
-          this.relationList = list;
-
-
-        });
+    this.userService.getRelationList().subscribe((list: any) => {
+      debugger;
+      this.relationList = list;
+      if (this.userInfo != undefined && this.userInfo.emergencyContactRelation != undefined &&
+        this.userInfo.emergencyContactRelation != null && this.userInfo.emergencyContactRelation != 0) {
+        var result = list.filter(obj => obj.codeId == this.userInfo.emergencyContactRelation);
+        if (result.length > 0)
+          this.userInfo.emergencyContactRelation = result[0].codeId;
+      }
+    });
 
   }
 
-  getClientAppointmentBook(){
+  getClientAppointmentBook() {
     this.adminService.getClientAppointmentBook().subscribe(
       (data: any) => {
-        if(data && data.isClientAppointmentBook == true){
-          this.isClientAppointmentBook = true;   
-            this.adminService.getClinicList().subscribe(
-              (data: any) => {
-                let filter = data.filter(obj => (obj.isClientAppointmentBook == true ));
-                if(filter.length){
-                  this.showIsClientBook = true;
-                }
+        if (data && data.isClientAppointmentBook == true) {
+          this.isClientAppointmentBook = true;
+          this.adminService.getClinicList().subscribe(
+            (data: any) => {
+              let filter = data.filter(obj => (obj.isClientAppointmentBook == true));
+              if (filter.length) {
+                this.showIsClientBook = true;
               }
-            );
-            
+            }
+          );
+
         }
       }
     )
-   
+
   }
 
   onSave() {
@@ -101,7 +105,7 @@ this.getEmergencyContactRelationsCategoryList();
     this.userInfo.license = this.userform.value.license;
     this.userInfo.emergencyContact = this.userform.value.emergencyContact;
     this.userInfo.emergencyPhone = this.userform.value.emergencyPhone;
-    this.userInfo.emergencyContactRelation=this.userform.value.emergencyContactRelation;
+    this.userInfo.emergencyContactRelation = this.userform.value.emergencyContactRelation;
     this.userInfo.isClientAppointmentBook = this.userform.value.isClientAppointmentBook;
     this.addressInfo.addressId = this.userInfo.addressId == null ? 0 : this.userInfo.addressId;
     this.addressInfo.address1 = this.userform.value.address1;
@@ -137,10 +141,10 @@ this.getEmergencyContactRelationsCategoryList();
       'state': new FormControl(this.addressInfo.state),
       'zip': new FormControl(this.addressInfo.zip),
       'license': new FormControl(this.userInfo.license),
-      'emergencyContact' : new FormControl(this.userInfo.emergencyContact),
-      'emergencyPhone' : new FormControl(this.userInfo.emergencyPhone),
-     'emergencyContactRelation': new FormControl(this.userInfo.emergencyContactRelation),
-     'isClientAppointmentBook' : new FormControl(this.userInfo.isClientAppointmentBook)
+      'emergencyContact': new FormControl(this.userInfo.emergencyContact),
+      'emergencyPhone': new FormControl(this.userInfo.emergencyPhone),
+      'emergencyContactRelation': new FormControl(this.userInfo.emergencyContactRelation),
+      'isClientAppointmentBook': new FormControl(this.userInfo.isClientAppointmentBook)
     });
   }
 
@@ -158,10 +162,10 @@ this.getEmergencyContactRelationsCategoryList();
       'state': new FormControl(''),
       'zip': new FormControl(''),
       'license': new FormControl(''),
-      'emergencyContact' : new FormControl(),
-      'emergencyPhone' : new FormControl(),
-      'emergencyContactRelation' : new FormControl(),
-      'isClientAppointmentBook' : new FormControl(),
+      'emergencyContact': new FormControl(),
+      'emergencyPhone': new FormControl(),
+      'emergencyContactRelation': new FormControl(),
+      'isClientAppointmentBook': new FormControl(),
     });
   }
 
