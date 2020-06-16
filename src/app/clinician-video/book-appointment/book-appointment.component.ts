@@ -8,7 +8,7 @@ import { AdminService } from 'src/app/user/admin.service';
 import { Appointment } from 'src/app/appointment/appointment';
 import { NotifierService } from 'angular-notifier';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-
+import { DatePipe } from '@angular/common';
 @Component({
   selector: 'app-book-appointment',
   templateUrl: './book-appointment.component.html',
@@ -42,7 +42,8 @@ export class BookAppointmentComponent implements OnInit {
     private adminService: AdminService,
     // public dialogRef: MatDialogRef<BookAppointmentComponent>,
     private notifier: NotifierService,
-    public activeModal: NgbActiveModal
+    public activeModal: NgbActiveModal,
+    private datepipe:DatePipe
   ) { }
 
   ngOnInit() {
@@ -53,7 +54,8 @@ export class BookAppointmentComponent implements OnInit {
   }
 
   getPatientDetails() {
-    this.patientService.getPatientInfo(this.data.patient_id).subscribe((patientinfo: any) => {
+    var date=this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+    this.patientService.getPatientInfo(this.data.patient_id,date).subscribe((patientinfo: any) => {
       this.patientDetails = patientinfo;
     });
   }

@@ -16,7 +16,7 @@ import { BookAppointmentComponent } from '../book-appointment/book-appointment.c
 import { NotifierService } from 'angular-notifier';
 import { CommonTokboxViewerComponent } from 'src/app/common/common-tokbox/common-tokbox-viewer/common-tokbox-viewer.component';
 import { InvitePopupComponent } from '../invite-popup/invite-popup.component';
-
+import { DatePipe } from '@angular/common';
 declare var $: any;
 
 @Component({
@@ -71,7 +71,8 @@ export class ClinicianComponent implements OnInit {
     private countupTimerService: CountupTimerService,
     public dialog: MatDialog,
     private notifier: NotifierService,
-    private apportisHubservice: ApportisHubService) { }
+    private apportisHubservice: ApportisHubService,
+    private datepipe:DatePipe) { }
 
 
   ngOnInit() {
@@ -131,7 +132,8 @@ export class ClinicianComponent implements OnInit {
           }
           else {
             this.patientId=params['patientId'];
-            this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
+            var date=this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+            this.patientService.getPatientInfo(this.patientId,date).subscribe((patientinfo: any) => {
               this.patientTitle = patientinfo.displayName;
               this.patientdetails = patientinfo;
               this.appointmentDt = patientinfo.appointmentDt;
@@ -330,7 +332,8 @@ export class ClinicianComponent implements OnInit {
     modalRef.result.then((result) => {
       if (result) {
         this.patientId = result.apportisUserId;
-        this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
+        var date=this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+        this.patientService.getPatientInfo(this.patientId,date).subscribe((patientinfo: any) => {
           this.patientTitle = patientinfo.displayName;
           this.patientdetails = patientinfo;
           this.appointmentDt = patientinfo.appointmentDt;
@@ -356,7 +359,8 @@ export class ClinicianComponent implements OnInit {
     const dialogRef = this.modalService.open(BookAppointmentComponent, { size: 'lg', windowClass: 'modalstyle' });
     dialogRef.componentInstance.data = { patient_id: this.patientId, appointment_id: this.patientdetails.appointmentId };
     dialogRef.result.then((result) => {
-      this.patientService.getPatientInfo(this.patientId).subscribe((patientinfo: any) => {
+      var date=this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+      this.patientService.getPatientInfo(this.patientId,date).subscribe((patientinfo: any) => {
         this.patientTitle = patientinfo.displayName;
         this.patientdetails = patientinfo;
         this.appointmentDt = patientinfo.appointmentDt;
