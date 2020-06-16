@@ -62,7 +62,6 @@ export class ProfileComponent implements OnInit {
 
   getEmergencyContactRelationsCategoryList() {
     this.userService.getRelationList().subscribe((list: any) => {
-      debugger;
       this.relationList = list;
       if (this.userInfo != undefined && this.userInfo.emergencyContactRelation != undefined &&
         this.userInfo.emergencyContactRelation != null && this.userInfo.emergencyContactRelation != 0) {
