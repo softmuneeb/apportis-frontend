@@ -3,7 +3,7 @@ import { AppointmentService } from '../appointment.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { StringUtil } from 'src/app/common/utils/string.util';
 import { PatientService } from 'src/app/patient/patient.service';
-
+import { DatePipe } from '@angular/common';
 @Component({
     selector: 'app-appt-completion',
     templateUrl: './app-completion.component.html'
@@ -16,7 +16,8 @@ export class AppointmentCompletionComponent implements OnInit {
     public sessionDetails: any = [];
     constructor(private appointmentServie: AppointmentService
         , private route: ActivatedRoute
-        , private router: Router, private patientservice: PatientService) { }
+        , private router: Router, private patientservice: PatientService,
+          private datepipe:DatePipe) { }
 
     ngOnInit(): void {
         this.route.params.subscribe(params => {
@@ -37,8 +38,8 @@ export class AppointmentCompletionComponent implements OnInit {
         });
     }
     sessionDuration() {
-
-        this.patientservice.getSessionDurationDetails(this.s_id).subscribe((info: any) => {
+        var date=this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+        this.patientservice.getSessionDurationDetails(this.s_id,date).subscribe((info: any) => {
             var tempstarttime = new Date(info.startTime).toLocaleString("en-US")
             info.startTime = new Date(tempstarttime + ' UTC');
             var tempendtime = new Date(info.endTime).toLocaleString("en-US")

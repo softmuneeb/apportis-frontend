@@ -85,8 +85,8 @@ export class PatientService {
             SessionId: sessionId
         });
     }
-    public getSessionDurationDetails(s_id: number) {
-        return this.http.get(this.baseUrl + '/patient/sessionDuration/?s_id=' + s_id);
+    public getSessionDurationDetails(s_id: number,date:any) {
+        return this.http.get(this.baseUrl + '/patient/sessionDuration/?s_id=' + s_id+'&datetime='+date);
     }
     
 
