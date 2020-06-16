@@ -108,6 +108,22 @@ export class TopMenuComponent implements OnInit {
           this.isReadyForEmergency = true;
           if (this.userOrganizationType == Constants.Opi_org) {
             this.userService.enableEmergency(true).subscribe();
+            this.apportisService.connection.on('helpNowRequested', (id: any, patientid: any, patientLat: any, patientLng: any, browserType: any, ipAddress: any, secretCode: any) => {
+              if (!this.showHelp) {
+                this.uniqueId = id;
+                this.patientId = patientid;
+                this.patientLat = patientLat;
+                this.patientLng = patientLng;
+                this.browserType = browserType;
+                this.ipAddress = ipAddress;
+                this.secretCode = secretCode;
+                this.showHelp = true;
+                this.apportisService.connection.on('helpNowCancelled', () => {
+                  this.showHelp = false;
+                  this.apportisService.connection.off('helpNowCancelled');
+                });
+              }
+            });
           }
           else {
             this.userService.teleMedicine(true).subscribe();
