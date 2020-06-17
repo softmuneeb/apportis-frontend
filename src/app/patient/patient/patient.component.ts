@@ -44,16 +44,27 @@ export class PatientComponent implements OnInit {
         this.route.params.subscribe(param => {
             if (param['id']) {
                 this.userId = param['id'];
-                this.patientService.getPatient(this.userId).subscribe((info: any) => {
-                    this.userInfo = info;
-                    this.addressInfo = info.address;
-                    this.initForm();
-                });
+                this.userService.getUserTimezone().subscribe(
+                    (data: any) => {
+                        data = Object.entries(data);
+                        for (let timezone of data) {
+                            this.timeZoneList.push({ "fullName": timezone[0], "abbreviation": timezone[1][0] });
+                        }
+                         ///get patient info
+                        this.patientService.getPatient(this.userId).subscribe((info: any) => {
+                            this.userInfo = info;
+                            this.addressInfo = info.address;
+                            this.initForm();
+                        });
+                    }
+                )
+            }
+            else{
+                this.getUserTimezone();
             }
         })
         this.getClinicList();
         this.showClinics();
-        this.getUserTimezone();
     }
 
     getClinicList() {
