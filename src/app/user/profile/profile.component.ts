@@ -39,8 +39,8 @@ export class ProfileComponent implements OnInit {
 
   ngOnInit() {
     this.getClientAppointmentBook();
-    this.getEmergencyContactRelationsCategoryList();
     this.initDefaultForm();
+    this.getClientAppointmentBook();
     this.userService.getUserProfileInfo().subscribe((result: any) => {
 
       this.userInfo = result.userInfo;
@@ -53,7 +53,8 @@ export class ProfileComponent implements OnInit {
       if (this.userInfo.profileImageUrl) {
         this.profileImg.profileImageUrl = this.userInfo.profileImageUrl;
       }
-      this.initForm();
+      this.getEmergencyContactRelationsCategoryList();
+
     });
 
   }

@@ -37,6 +37,7 @@ export class MultiSelectDropdownComponent implements OnInit {
     public showSelectAll: boolean = false;
     @Input()
     public valueField: string;
+    @Output() public CheckChange=new EventEmitter<any>();
     @Input()
     public textField: string;
 
@@ -116,9 +117,11 @@ export class MultiSelectDropdownComponent implements OnInit {
 
    public onChange(event:any)
    {
+    this.CheckChange.emit(event);
         let newValue = event.value;
         if (newValue !== undefined && newValue != null && newValue.length == 0)
             newValue = undefined;
+
         this.onChangeCallback(newValue);
    }
 

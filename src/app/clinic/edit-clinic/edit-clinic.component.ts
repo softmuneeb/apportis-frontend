@@ -23,7 +23,7 @@ export class EditClinicComponent implements OnInit {
   userInfo: UserInfo = new UserInfo();
   name: string;
   address: string;
-  heading:string=" New Clinic";
+  heading: string = " New Clinic";
   firstname: string;
   lastname: string;
   role: string;
@@ -40,6 +40,7 @@ export class EditClinicComponent implements OnInit {
   associateAppointmentType: any[];
   appointmentTypesList: number[];
   clinicId: number;
+  is_edit: boolean = false;
   @ViewChild("addressEl") addressElementRef: ElementRef;
 
   constructor(private userService: UserService
@@ -56,7 +57,8 @@ export class EditClinicComponent implements OnInit {
     if (this.route.snapshot.queryParams[''] != null) {
       this.clinicId = this.route.snapshot.queryParams[''];
       this.getClinicInfo(this.route.snapshot.queryParams['']);
-      this.heading="Edit Clinic";
+      this.heading = "Edit Clinic";
+      this.is_edit = true;
     }
 
     this.initDone = true;
@@ -64,12 +66,12 @@ export class EditClinicComponent implements OnInit {
 
     this.apptService.getOrgAppointmentList().subscribe(
       (data: any) => {
+
         this.clinicAppointmentList = data;
         if (this.clinicId > 0) {
           this.adminService.getAssosiateAppointmenttypeList(this.clinicId).subscribe(
             (map: any) => {
               this.associateAppointmentType = map;
-
               if (this.associateAppointmentType.length > 0) {
                 const finalarray = []
                 this.clinicAppointmentList.forEach(e1 => {
@@ -97,12 +99,12 @@ export class EditClinicComponent implements OnInit {
 
   }
 
-  getClientAppointmentBook(){
+  getClientAppointmentBook() {
     this.adminService.getClientAppointmentBook().subscribe(
       (data: any) => {
-        if(data && data.isClientAppointmentBook == true){
+        if (data && data.isClientAppointmentBook == true) {
           this.isClientAppointmentBook = true;
-        this.showClientBook = true;
+          this.showClientBook = true;
         }
       }
     )
@@ -117,7 +119,7 @@ export class EditClinicComponent implements OnInit {
     });
 
     autocomplete.addListener("place_changed", () => {
-      
+
 
       let place: google.maps.places.PlaceResult = autocomplete.getPlace();
       // Place object has all the required fields of the address
@@ -126,11 +128,11 @@ export class EditClinicComponent implements OnInit {
       let latitude = place.geometry.location.lat();
       let longitude = place.geometry.location.lng();
       let addressInfo = new AddressInfo();
-            for (var i = 0; i < place.address_components.length; i++) {
+      for (var i = 0; i < place.address_components.length; i++) {
         for (var j = 0; j < place.address_components[i].types.length; j++) {
           if (place.address_components[i].types[j] == "street_number") {
             let streetNumber = place.address_components[i].long_name;
-   
+
             addressInfo.address1 = streetNumber + " ";
           }
           if (place.address_components[i].types[j] == "route") {
@@ -154,8 +156,8 @@ export class EditClinicComponent implements OnInit {
           }
         }
       }
-      if(addressInfo.city == null || addressInfo.city == undefined){
-        let city = place.address_components[0].long_name; 
+      if (addressInfo.city == null || addressInfo.city == undefined) {
+        let city = place.address_components[0].long_name;
         addressInfo.city = city;
       }
       addressInfo.latitude = latitude;
@@ -194,14 +196,14 @@ export class EditClinicComponent implements OnInit {
         this.clinicInfo.clinicId = data.clinic.clinicId;
         this.clinicInfo.address_id = data.clinic.addressId;
         this.isClientAppointmentBook = data.clinic.isClientAppointmentBook;
-        if(data.clinic.address.address1 != ""){
+        if (data.clinic.address.address1 != "") {
           this.currentAddress = data.clinic.address.address1;
           this.addressInfo.address1 = data.clinic.address.address1;
           this.currentAddress = this.currentAddress + ', ';
 
         }
-        else{
-          this.currentAddress="";
+        else {
+          this.currentAddress = "";
         }
 
         if (data.clinic.address.address2 != "") {
@@ -226,6 +228,34 @@ export class EditClinicComponent implements OnInit {
         this.currentAddress = this.currentAddress.replace(/,\s*$/, "");
       }
     )
+  }
+
+  onChange(param) {
+
+   // appointments bind to the  list by edit a new clinic
+    if (this.is_edit) { 
+      
+      // Remove unchecked appointments in the list 
+      if (param.oldValue != null) {
+        this.associateAppointmentType = this.associateAppointmentType.filter((o) => !param.oldValue.includes(+o.appointmentTypeId));
+      }
+
+      // Add  appointments to the list 
+      if ((param.value.length) > 0) {
+
+        for (let i = 0; i < param.value.length; i++) {
+          var res = this.clinicAppointmentList.find(e => e.appointmentTypeId == param.value[i])
+          this.associateAppointmentType.push(res);
+        }
+      }
+    }
+
+    // appointments bind to the  list by creating a new clinic
+    else {
+      this.associateAppointmentType = this.clinicAppointmentList.filter((o) => param.value.includes(+o.appointmentTypeId));
+    }
+
+
   }
 
 }
