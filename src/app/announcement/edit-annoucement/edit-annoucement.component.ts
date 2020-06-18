@@ -39,9 +39,9 @@ export class EditAnnoucementComponent implements OnInit {
   ];
   constructor(private announcementService: AnnouncementService,
     private adminService: AdminService, private router: Router,
-     private route: ActivatedRoute, private notifier: NotifierService,
-     public datepipe: DatePipe,
-     ) { }
+    private route: ActivatedRoute, private notifier: NotifierService,
+    public datepipe: DatePipe,
+  ) { }
 
   ngOnInit() {
     // add a day for end date 
@@ -60,7 +60,7 @@ export class EditAnnoucementComponent implements OnInit {
       this.notifier.notify('error', 'End Date should be greater than start date');
     }
     else {
-      this.announcementInfo.startDate =  this.datepipe.transform(new Date(this.startDate), 'yyyy-MM-dd');
+      this.announcementInfo.startDate = this.datepipe.transform(new Date(this.startDate), 'yyyy-MM-dd');
       this.announcementInfo.endDate = this.datepipe.transform(new Date(this.endDate), 'yyyy-MM-dd');
       this.announcementService.createAnnouncement(this.announcementInfo).subscribe(
         (data: any) => {
