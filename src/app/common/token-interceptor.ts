@@ -4,6 +4,8 @@ import { UserService } from '../user/user.service';
 import { Observable, throwError } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { Ng4LoadingSpinnerService } from 'ng4-loading-spinner';
+import { Router } from '@angular/router';
+import { ApportisHubService } from '../apportis.hub.service';
 
 @Injectable({
   providedIn: 'root'
@@ -16,7 +18,8 @@ export class TokenInterceptor implements HttpInterceptor {
     "maps.googleapis.com"
   ]
 
-  constructor(private userService: UserService, private spinnerService: Ng4LoadingSpinnerService) {}
+  constructor(private userService: UserService, private spinnerService: Ng4LoadingSpinnerService
+              , private router: Router,private apportisHubservice: ApportisHubService) {}
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     this.spinnerCount += 1;
@@ -48,6 +51,11 @@ export class TokenInterceptor implements HttpInterceptor {
               this.spinnerService.hide();
             }
           }
+          if (err.status == 401) {
+             this.signOut();
+            //session expired
+            this.router.navigate(["/signin"]);
+        }
         }),
       );
   }
@@ -61,5 +69,11 @@ export class TokenInterceptor implements HttpInterceptor {
     else {
         return null;
     }
+  }
+
+  public signOut() {
+    this.apportisHubservice.closeConenction();
+    this.userService.CurrentUser = null;
+    sessionStorage.clear();
   }
 }
