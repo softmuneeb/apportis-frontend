@@ -72,7 +72,8 @@ export class TokenInterceptor implements HttpInterceptor {
   }
 
   public signOut() {
-    this.apportisHubservice.closeConenction();
+    if(this.apportisHubservice!=undefined)
+      this.apportisHubservice.closeConenction();
     this.userService.CurrentUser = null;
     sessionStorage.clear();
   }
