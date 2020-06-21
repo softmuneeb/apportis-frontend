@@ -96,6 +96,17 @@
                 </multi-select-dropdown>
             </div>
         </div>
+        <div class="row" *ngIf="isEnableClientMap && role != 'Clinician'">
+            <div class="col-md-2 form-group required">
+                <label class="control-label label-page" for="clinicians">Clinician</label>
+            </div>
+            <div class="col-md-4 form-group required">
+                <multi-select-dropdown formControlName="clinicians"  [valueField]="'clinicianId'"
+                    [textField]="'clinicianName'" [dataSource]="clinicianList" [showSelectAll]="true"
+                    [(ngModel)]="userInfo.clinicianId" >
+                </multi-select-dropdown>        
+            </div>
+        </div>
         <div class="row" *ngIf="isOrgAdmin">
             <div class="col-md-2 form-group required">
                 <label class="control-label label-page" for="timeZone">Time zone</label>
@@ -108,6 +119,7 @@
             </div>
         </div>
 
+
         <div class="row" >
 
             <div class="col-md-6 " align='right'>
@@ -116,7 +128,7 @@
                 routerLink="/app/patient/list">Cancel</button>
             
               <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="savePatient(); "
-              [disabled]="userform.invalid || (isOrgAdmin && !userform.controls['clinics'].value)">Save</button>
+              [disabled]="userform.invalid || (isEnableClientMap && role != 'Clinician' && ! userInfo.clinicianId ) || (isOrgAdmin && !userform.controls['clinics'].value)">Save</button>
             </div>
           </div>
         

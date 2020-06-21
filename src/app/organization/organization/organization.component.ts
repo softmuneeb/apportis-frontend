@@ -42,7 +42,7 @@ export class OrganizationComponent implements OnInit {
     waitingRoomleveltype: any=[];
     critical_hospital_id: number;
     isClientAppointmentBook: boolean = true;
-
+    isEnableClientMap:boolean=false;
     get profileImageUrl(): any {
         return this._profileImageUrl;
     }
@@ -146,11 +146,13 @@ export class OrganizationComponent implements OnInit {
                   if(data){
                      
                     this.orgId = data.clinicalOrgId;
+                    console.log("orgid",this.orgId);
                     this.showAppointmentTypes = false;
                     this.clinicOrgName = data.clinicalOrgName;
                     this.waitingRoomlevelId=data.waitingRoomlevelId;
                     this.organizationTypeId=data.organizationTypeId;
                     this.isClientAppointmentBook = data.isClientAppointmentBook;
+                     this.isEnableClientMap=data.isEnableClientMap
                     this.showDetails = true;
                   }
                  
@@ -191,6 +193,8 @@ export class OrganizationComponent implements OnInit {
                     this.waitingRoomlevelId=data.waitingRoomlevelId;
                     this.organizationTypeId=data.organizationTypeId;
                     this.isClientAppointmentBook = data.isClientAppointmentBook;
+                  this.isEnableClientMap=data.isEnableClientMap
+
                 }
             )
         }
@@ -201,7 +205,7 @@ export class OrganizationComponent implements OnInit {
     onOrgSave() {
         this.isPageLoad = false;
         if (this.clinicOrgName) {
-            this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList, this.themId.toString(),this.organizationTypeId,this.waitingRoomlevelId, this.isClientAppointmentBook).subscribe((data: HttpResponse<any>) => {
+            this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList, this.themId.toString(),this.organizationTypeId,this.waitingRoomlevelId, this.isClientAppointmentBook,this.isEnableClientMap).subscribe((data: HttpResponse<any>) => {
                 this.orgService.orgListLoad = true;
                 //only navigate to organization list if user role is System admin.
                 //Otherwise, stay in the current routes

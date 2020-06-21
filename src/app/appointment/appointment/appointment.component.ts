@@ -64,7 +64,7 @@ export class AppointmentComponent implements OnInit {
     // this.getClinicList();
     this.loadPatients();
     // this.loadAppointmentTypes();
-    
+
   }
 
   getUserRole() {
@@ -74,8 +74,8 @@ export class AppointmentComponent implements OnInit {
         this.appUserId = info.apportisUserId;
         if (this.role == Constants.Patient) {
           this.is_client = true
-        } 
-        else if(this.role == Constants.Cliadmin){
+        }
+        else if (this.role == Constants.Cliadmin) {
           this.is_admin = true
         }
         else {
@@ -90,7 +90,7 @@ export class AppointmentComponent implements OnInit {
   private loadAppointment() {
 
     this.appointmentService.getAppointment(this.appointmentId).subscribe((info: any) => {
-
+debugger;
       let d = <CalendarDate>{};
       d.mDate = moment(new Date(info.appointmentDt));
       this.dateSaved = d;
@@ -101,11 +101,12 @@ export class AppointmentComponent implements OnInit {
       this.patientId = info.patientId;
       this.typeChanged();
       this.slotSizeId = info.slotId;
-      this.loadSchedules();
       if (this.clinicId > 0) {
         this.clinicianList(this.clinicId);
         this.clinician = info.clinicianId;
       }
+      this.loadSchedules();
+
     });
   }
 
@@ -203,7 +204,7 @@ export class AppointmentComponent implements OnInit {
       this.appointmentService.AppointmentInfo.role = this.role;
       this.clinicname = this.clinicList.filter(obj => obj.clinicId == this.clinicId);
 
-      if (this.role == Constants.Patient||this.role==Constants.Cliadmin) {
+      if (this.role == Constants.Patient || this.role == Constants.Cliadmin) {
         this.appointmentService.AppointmentInfo.clinicianId = this.clinician;
         const clinicianArray = this.clinicianlist.filter(obj => obj.clinicianId == this.clinician);
         this.clinicianName = clinicianArray[0].clinicianName
@@ -225,12 +226,12 @@ export class AppointmentComponent implements OnInit {
   getClinicList() {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
-        if(this.role == Constants.Patient){
-          this.clinicList = data.filter(obj => (obj.isClientAppointmentBook == true ))
+        if (this.role == Constants.Patient) {
+          this.clinicList = data.filter(obj => (obj.isClientAppointmentBook == true))
         }
-        else{
+        else {
           this.clinicList = data;
-        }  
+        }
         this.loadAppointmentTypes();
       }
     )
@@ -239,7 +240,7 @@ export class AppointmentComponent implements OnInit {
   getClinicAppointmentType(event: any) {
 
     if (event.e != undefined && event.e != null) {
-      this.clinicId=event.itemData.clinicId;
+      this.clinicId = event.itemData.clinicId;
       this.clinicianList(event.itemData.clinicId);
       this.appointmentService.getClinicAppointmentType(event.itemData.clinicId).subscribe(
         (data: any) => {
@@ -265,18 +266,27 @@ export class AppointmentComponent implements OnInit {
   }
 
   clinicianList(clinicId) {
+ 
+    this.clinicId;
+    if (this.role == Constants.Patient) {
+      this.patientId = 0;
+    }
+    if ((clinicId != null && clinicId != undefined) && (this.patientId != null && this.patientId != undefined)) {
 
-    this.appointmentService.getClinicianList(clinicId).subscribe((data: any) => {
-      if(this.is_client){
-        this.clinicianlist = data.filter(obj => obj.isClientAppointmentBook == true)
-      }
-      else{
-      this.clinicianlist = data;
-      }
-    });
+      this.appointmentService.getClinicianList(clinicId, this.patientId).subscribe((data: any) => {
+        if (this.is_client) {
+          this.clinicianlist = data.filter(obj => obj.isClientAppointmentBook == true)
+        }
+        else {
+          this.clinicianlist = data;
+        }
+      });
+    }
+
 
 
 
   }
+
 
 }

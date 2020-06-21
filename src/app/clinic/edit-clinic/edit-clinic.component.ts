@@ -232,15 +232,15 @@ export class EditClinicComponent implements OnInit {
 
   onChange(param) {
 
-   // appointments bind to the  list by edit a new clinic
+   // appointmentType bind to the  list by edit a new clinic
     if (this.is_edit) { 
       
-      // Remove unchecked appointments in the list 
+      // Remove unchecked appointmentType in the list 
       if (param.oldValue != null) {
         this.associateAppointmentType = this.associateAppointmentType.filter((o) => !param.oldValue.includes(+o.appointmentTypeId));
       }
 
-      // Add  appointments to the list 
+      // Add  appointmentType to the list 
       if ((param.value.length) > 0) {
 
         for (let i = 0; i < param.value.length; i++) {
@@ -250,7 +250,7 @@ export class EditClinicComponent implements OnInit {
       }
     }
 
-    // appointments bind to the  list by creating a new clinic
+    // appointmentType bind to the  list by creating a new clinic
     else {
       this.associateAppointmentType = this.clinicAppointmentList.filter((o) => param.value.includes(+o.appointmentTypeId));
     }

@@ -29,4 +29,8 @@ export class UserInfo {
     officeHours: string;
     officeLocation: string;
     teleHealthHours: string;
+    clinicians: number[];
+    clinicianId: number[];
+
+
 }

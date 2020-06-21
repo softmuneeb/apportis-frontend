@@ -8,9 +8,8 @@ import { AddressInfo } from 'src/app/user/AddressInfo';
 import { PatientService } from '../patient.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
-import { VALID } from '@angular/forms/src/model';
-import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { NotifierService } from "angular-notifier";
+import { OrgService } from 'src/app/organization/org.service';
 
 @Component({
     selector: 'app-patient',
@@ -27,20 +26,33 @@ export class PatientComponent implements OnInit {
     public userClinics: number[];
     //public clinicianId: number;
     submitted = false;
+    public clinicianList: any = [];
 
     timeZoneList: any = [];
-
+    // for app user details
+    appUserdata: any = [];
+    role: string;
+    isEnableClientMap: boolean = true;
     constructor(private userService: UserService
         , private adminService: AdminService
         , private fb: FormBuilder
         , private patientService: PatientService
         , private router: Router
-        , private route: ActivatedRoute,
+        , private route: ActivatedRoute
+        , private orgService: OrgService,
+
         private notifier: NotifierService) { }
 
     ngOnInit(): void {
         this.userId = 0;
         this.initDefaultForm();
+        this.userService.getUserInfo().subscribe((info: any) => {
+            if (info) {
+                this.isEnableClientMap = info.isEnableClientMap
+                this.role = info.roles[0];
+            }
+            
+        });
         this.route.params.subscribe(param => {
             if (param['id']) {
                 this.userId = param['id'];
@@ -50,21 +62,22 @@ export class PatientComponent implements OnInit {
                         for (let timezone of data) {
                             this.timeZoneList.push({ "fullName": timezone[0], "abbreviation": timezone[1][0] });
                         }
-                         ///get patient info
-                        this.patientService.getPatient(this.userId).subscribe((info: any) => {
-                            this.userInfo = info;
-                            this.addressInfo = info.address;
-                            this.initForm();
-                        });
+                        
+                        this.mapingClinicianList();
+
+
                     }
                 )
             }
-            else{
+            else {
+                this.mapingClinicianList();
+
                 this.getUserTimezone();
             }
         })
         this.getClinicList();
         this.showClinics();
+
     }
 
     getClinicList() {
@@ -76,6 +89,23 @@ export class PatientComponent implements OnInit {
 
     }
 
+    mapingClinicianList() {
+        this.orgService.getMappingClinicianList().subscribe((info: any) => {
+            if (info) {
+
+
+                this.clinicianList = info;
+                ///get patient info
+                if(this.userId > 0){
+                this.patientService.getPatient(this.userId).subscribe((info: any) => {
+                    this.userInfo = info;
+                    this.addressInfo = info.address;
+                    this.initForm();
+                });
+            }
+            }
+        });
+    }
     public showClinics() {
         if (this.userService.CurrentUser) {
             if (this.userService.CurrentUser.roles.indexOf(Role.OrgAdmin) == -1) {
@@ -87,12 +117,15 @@ export class PatientComponent implements OnInit {
                 if (this.userService.CurrentUser) {
                     if (this.userService.CurrentUser.roles.indexOf(Role.OrgAdmin) == -1) {
                         this.isOrgAdmin = false;
+
                     }
                     userLoaded.unsubscribe();
+
                 }
             })
         }
     }
+
 
     public savePatient() {
         let f: any = this.userform.value;
@@ -112,7 +145,7 @@ export class PatientComponent implements OnInit {
         this.userInfo.address.zip = this.userform.value.zip;
         this.userInfo.email = f.email;
         this.userInfo.timeZone = this.userform.value.timeZone
-
+        this.userInfo.clinicians = f.clinicians;
         this.submitted = true;
 
         this.patientService.savePatient(this.userInfo).subscribe((data: any) => {
@@ -122,7 +155,7 @@ export class PatientComponent implements OnInit {
                 this.router.navigate(['app/patient/list']);
             }
             if (data == "exists") {
-                
+
                 this.notifier.notify('error', 'Email address already exists, please use a different email.');
             }
         })
@@ -140,7 +173,8 @@ export class PatientComponent implements OnInit {
             'state': new FormControl(this.addressInfo.state),
             'zip': new FormControl(this.addressInfo.zip),
             'clinics': new FormControl(this.userInfo.clinics),
-            'timeZone': new FormControl(this.userInfo.timeZone)
+            'timeZone': new FormControl(this.userInfo.timeZone),
+            'clinicians': new FormControl(this.userInfo.clinicians),
         });
     }
 
@@ -156,7 +190,9 @@ export class PatientComponent implements OnInit {
             'state': new FormControl(''),
             'zip': new FormControl(''),
             'clinics': new FormControl(''),
-            'timeZone': new FormControl('')
+            'timeZone': new FormControl(''),
+            'clinicians': new FormControl(''),
+
         });
     }
     get f() { return this.userform.controls; }

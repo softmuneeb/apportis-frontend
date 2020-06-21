@@ -69,8 +69,15 @@
           <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box">
         </div>
       </div>
+      <div class="row" *ngIf="showDetails">
+        <div class="col-md-3 form-group " >
+          <label class="control-label label-page" for="is_enable_client_map"> Enable client mapping: </label>
+        </div>
+        <div class="col-md-6 form-group" >
+          <input type="checkbox" name="clientNote" [(ngModel)]="isEnableClientMap" class="chk-box">
+        </div>
+      </div>
     
-
     <div class="row">
         <div class="col-md-3" *ngIf="showDetails">
             <label class="control-label label-page" for="ClinicOrgImage">Organization Logo Image</label>
