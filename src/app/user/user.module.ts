@@ -8,13 +8,18 @@ import { EditUserComponent } from './edit-user/edit-user.component';
 import { MatTableModule } from '@angular/material/table';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { ApportisCommonModule } from "../common";
+import { ClinicianProfileComponent } from './profile/clinician-profile/clinician-profile.component';
+import { LicenseComponent } from './profile/license/license.component';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
     declarations: [
         ProfileComponent
         , ProfileImgComponent,
         UserListComponent,
-        EditUserComponent
+        EditUserComponent,
+        ClinicianProfileComponent,
+        LicenseComponent
     ],
     imports: [
         CommonModule,
@@ -23,9 +28,13 @@ import { ApportisCommonModule } from "../common";
         ReactiveFormsModule,
         MatTableModule,
         MatCheckboxModule,
-        ApportisCommonModule
+        ApportisCommonModule,
+        NgbModule
     ],
     exports: [],
     providers: [],
+    entryComponents: [
+        LicenseComponent
+    ],
 })
 export class UserModule { }

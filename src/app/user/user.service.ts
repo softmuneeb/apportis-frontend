@@ -15,6 +15,8 @@ import { UserData } from './user.data';
 })
 export class UserService {
 
+  public imageUrl = new BehaviorSubject<any>(null);
+
   private _appointmentId: number;
   public get appointmentId(): number {
     return this._appointmentId;
@@ -199,6 +201,30 @@ export class UserService {
  
   public getRelationList(): any {
     return this.http.get(this.userApiUrl + "/relations");
+  }
+
+  public getStateList(){
+    return this.http.get(this.userApiUrl + "/stateList");
+  }
+
+  saveLicense(licenseInfo){
+      return this.http.post(this.userApiUrl + "/licenseInfo", licenseInfo);
+  }
+
+  getLicenseList(){
+    return this.http.get(this.userApiUrl + "/licenseList");
+  }
+
+  deleteLicense(id: number){
+    return this.http.delete(this.userApiUrl + "/deleteLicense?licenseInfoId=" + id);
+  }
+
+  getLicenseInfoById(id: number){console.log(id,'id')
+    return this.http.get(this.userApiUrl + "/licenseInfo?licenseInfoId=" + id);
+  }
+
+  updateLicense(licenseInfo){
+    return this.http.put(this.userApiUrl + "/updateLicense", licenseInfo );
   }
    
 

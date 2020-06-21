@@ -1,0 +1,54 @@
+<div class="container paddingtop">
+  <div style="margin-bottom: 20px;">
+    <div>
+      <span class="popupHeading"><b>License</b></span>
+      <a (click)="onClose()"><i class="fas fa-times closebtn"></i></a>
+    </div>
+  </div>
+  <form #licenseForm="ngForm">
+    <div class="popup container">
+      <div>
+        <div class="row form-group">
+          <div class="col-md-3 form-group required"> State</div>
+          <div class="col-md-7 form-group">
+            <ejs-dropdownlist name="state_Id" [dataSource]='stateList' required #state_Id="ngModel" id="state_Id"
+              [fields]="{text: 'name', value: 'stateId'}" placeholder="Select" [(ngModel)]="stateId"
+              (select)="onStateChange($event)" [class.is-invalid]="state_Id.invalid && state_Id.touched">
+            </ejs-dropdownlist>
+            <span class="error-label" *ngIf="isExist">License number already added for this state</span>
+          </div>
+
+        </div>
+        <div class="row form-group required">
+
+          <div class="col-md-3 form-group"> License no</div>
+          <div class="col-md-7 form-group">
+            <input type="text" name="licenseNo" class="form-control" required #licenseNo="ngModel" id="licenseNo"
+              [(ngModel)]="license">
+          </div>
+
+        </div>
+        <div class="row" style="margin-bottom: 20px;">
+          <div class="col-md-4"> </div>
+          <div class="col-md-2">
+            <button class="btn btn-sm float-right btn-apportis-tertiary" (click)=onClose()>
+              cancel</button>
+          </div>
+          <div class="col-md-2">
+            <button class="btn btn-sm float-right btn-apportis-tertiary" (click)=saveLicense()
+              [disabled]="!licenseForm.form.valid">
+              {{btnLabel}}</button>
+          </div>
+
+
+        </div>
+
+      </div>
+
+
+
+    </div>
+
+  </form>
+
+</div>

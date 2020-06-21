@@ -31,7 +31,9 @@
 
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <a routerLink="/app/dashboard" class="dropdown-item" target="_blank">My Dashboard</a>
-            <a routerLink="/app/user/profile" class="dropdown-item" target="_blank">My Profile</a>
+            <!-- <a routerLink="/app/user/profile" class="dropdown-item" target="_blank">My Profile</a> -->
+            <a *ngIf="role != 'Clinician'"routerLink="/app/user/profile" class="dropdown-item" target="_blank">My Profile</a>
+            <a *ngIf="role == 'Clinician'" routerLink="/app/user/clinician-profile" class="dropdown-item" target="_blank">My Profile</a>
             <!-- <a routerLink="/signin" class="dropdown-item" (click)="signOut()">Sign out</a> -->
           </div>
         </li>

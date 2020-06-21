@@ -25,4 +25,8 @@ export class UserInfo {
     emergencyPhone: string;
     emergencyContactRelation : number;
     isClientAppointmentBook: boolean;
+    abbreviation: string;
+    officeHours: string;
+    officeLocation: string;
+    teleHealthHours: string;
 }

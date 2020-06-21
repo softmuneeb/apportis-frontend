@@ -1,4 +1,4 @@
-import { Component, OnInit, NgZone } from '@angular/core';
+import { Component, OnInit, NgZone, Output, EventEmitter } from '@angular/core';
 import { UserService } from 'src/app/user/user.service';
 import { HttpResponse, HttpErrorResponse, HttpHeaders, HttpClient } from '@angular/common/http';
 import { UserInfo } from 'src/app/user/UserInfo';
@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
   styleUrls: ['./profile-img.component.css']
 })
 export class ProfileImgComponent implements OnInit {
-
+  @Output() onUploadChange = new EventEmitter<any>();
   selectedFile: File = null;
   imageUrl: string = "assets/images/profile-icon.png";
   isImageSet: boolean = false;
@@ -45,6 +45,8 @@ export class ProfileImgComponent implements OnInit {
 
   onUploadSucess(imageUrl: string) {
     this.profileImageUrl = imageUrl;
+    this.onUploadChange.emit(imageUrl);
+    this.userService.imageUrl.next(imageUrl);
   }
 
   imageClicked() {

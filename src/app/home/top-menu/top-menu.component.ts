@@ -55,6 +55,8 @@ export class TopMenuComponent implements OnInit {
   waitingRoomlevel: string;
   clinicianName: string;
   appt_date: any;
+  isClinician: boolean = false;
+
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
     , private router: Router
@@ -73,6 +75,7 @@ export class TopMenuComponent implements OnInit {
         this.username = info.firstName + ' ' + info.lastName;
 
         this.role = info.roles[0];
+        this.isClinician = this.role == Role.Clinician ? true : false;
         this.profileImageUrl = info.profileImageUrl;
         this.userService.CurrentUser = info;
 
@@ -98,6 +101,11 @@ export class TopMenuComponent implements OnInit {
           connected.unsubscribe();
       }
     });
+
+    this.userService.imageUrl.subscribe(url => {
+      if (url != "" && url != undefined)
+        this.profileImageUrl = url;
+    })
   }
 
   initializeHub() {

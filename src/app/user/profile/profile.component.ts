@@ -17,6 +17,7 @@ import { AdminService } from '../admin.service';
 })
 export class ProfileComponent implements OnInit {
   @ViewChild('profileImg') profileImg;
+  @ViewChild('profileImgResize') profileImgResize; //Profile image set for small resolution
 
   userform: FormGroup;
   userInfo: UserInfo;
@@ -38,7 +39,7 @@ export class ProfileComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.getClientAppointmentBook();
+    
     this.initDefaultForm();
     this.getEmergencyContactRelationsCategoryList();
     this.userService.getUserProfileInfo().subscribe((result: any) => {
@@ -52,12 +53,20 @@ export class ProfileComponent implements OnInit {
       }
       if (this.userInfo.profileImageUrl) {
         this.profileImg.profileImageUrl = this.userInfo.profileImageUrl;
+        this.profileImgResize.profileImageUrl = this.userInfo.profileImageUrl;
       }
       this.initForm();
     });
 
   }
 
+  onUploadChange(imageurl){
+    if (this.userInfo!=undefined) {
+      this.userInfo.profileImageUrl=imageurl;
+      this.profileImg.profileImageUrl = this.userInfo.profileImageUrl;
+      this.profileImgResize.profileImageUrl=this.userInfo.profileImageUrl;
+    }
+   }
 
 
   getEmergencyContactRelationsCategoryList() {
@@ -73,25 +82,7 @@ export class ProfileComponent implements OnInit {
 
   }
 
-  getClientAppointmentBook() {
-    this.adminService.getClientAppointmentBook().subscribe(
-      (data: any) => {
-        if (data && data.isClientAppointmentBook == true) {
-          this.isClientAppointmentBook = true;
-          this.adminService.getClinicList().subscribe(
-            (data: any) => {
-              let filter = data.filter(obj => (obj.isClientAppointmentBook == true));
-              if (filter.length) {
-                this.showIsClientBook = true;
-              }
-            }
-          );
-
-        }
-      }
-    )
-
-  }
+ 
 
   onSave() {
     this.userInfo.userId = 0;

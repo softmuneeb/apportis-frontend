@@ -3,6 +3,13 @@
     
 
     <form [formGroup]="userform" class="col-md-8">
+      
+      <div class="row">
+        <div class="col-md-3 form-group showProfileImage">
+          <app-profile-img #profileImgResize (onUploadChange)="onUploadChange($event)"></app-profile-img>
+        </div>
+      </div>
+
       <div class="row namerow">
         <div class="col-md-3 form-group required " >
           <label class="control-label label-page" for="firstname">First name</label>
@@ -154,8 +161,14 @@
         </div>
       </div>
     </form>
-  <div class="col-md-4" >
-    <app-profile-img #profileImg ></app-profile-img>
+ 
+  <div class="col-md-4 showImage">
+    <div class="row">
+      <div class="col-md-5" style="padding-right: 0px!important;padding-left: 0px!important;">
+        <app-profile-img #profileImg (onUploadChange)="onUploadChange($event)"></app-profile-img>
+      </div>
+    </div>
+    <!-- <app-profile-img #profileImg (onUploadChange)="onUploadChange($event)"></app-profile-img> -->
   </div> 
   </div>
 

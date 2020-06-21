@@ -1,0 +1,34 @@
+.popupHeading{
+    font-size: 18px;
+    color: var(--background-primary);
+}
+
+.closebtn{
+    color: var(--btn-close-color);
+    cursor: pointer;
+    float:right;
+}
+  .title-color{
+    color: var(--background-primary);   
+  }
+  .paddingtop{
+    padding-top: 1rem!important;
+  }
+  .nopadding{
+    padding-right: 0px!important;
+    padding-left: 0px!important;
+    padding-top: 0px!important;
+    padding-bottom: 0px!important;
+}
+  
+
+  .popup{
+    height: 260px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .error-label{
+    font-size: 12px;
+    color: red;
+}
