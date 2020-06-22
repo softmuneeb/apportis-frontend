@@ -90,7 +90,6 @@ export class AppointmentComponent implements OnInit {
   private loadAppointment() {
 
     this.appointmentService.getAppointment(this.appointmentId).subscribe((info: any) => {
-debugger;
       let d = <CalendarDate>{};
       d.mDate = moment(new Date(info.appointmentDt));
       this.dateSaved = d;
@@ -105,6 +104,7 @@ debugger;
         this.clinicianList(this.clinicId);
         this.clinician = info.clinicianId;
       }
+      this.clinician = info.clinicianId;
       this.loadSchedules();
 
     });
@@ -267,7 +267,6 @@ debugger;
 
   clinicianList(clinicId) {
  
-    this.clinicId;
     if (this.role == Constants.Patient) {
       this.patientId = 0;
     }
@@ -285,6 +284,11 @@ debugger;
 
 
 
+
+  }
+  patientChange(clinicId){
+    this.clinician=null;
+    this.clinicianList(clinicId);
 
   }
 

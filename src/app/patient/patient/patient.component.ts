@@ -10,6 +10,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { NotifierService } from "angular-notifier";
 import { OrgService } from 'src/app/organization/org.service';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
     selector: 'app-patient',
@@ -27,7 +28,7 @@ export class PatientComponent implements OnInit {
     //public clinicianId: number;
     submitted = false;
     public clinicianList: any = [];
-
+public appuserId:number;
     timeZoneList: any = [];
     // for app user details
     appUserdata: any = [];
@@ -50,6 +51,8 @@ export class PatientComponent implements OnInit {
             if (info) {
                 this.isEnableClientMap = info.isEnableClientMap
                 this.role = info.roles[0];
+                this.appuserId=info.apportisUserId;
+
             }
             
         });
@@ -145,7 +148,17 @@ export class PatientComponent implements OnInit {
         this.userInfo.address.zip = this.userform.value.zip;
         this.userInfo.email = f.email;
         this.userInfo.timeZone = this.userform.value.timeZone
+    if(this.role == Constants.Clinician){
+        this.userInfo.clinicians = [this.appuserId];
+
+    }
+    else{
         this.userInfo.clinicians = f.clinicians;
+
+    }       
+
+        
+
         this.submitted = true;
 
         this.patientService.savePatient(this.userInfo).subscribe((data: any) => {

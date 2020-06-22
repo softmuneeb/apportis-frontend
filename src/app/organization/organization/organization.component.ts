@@ -62,6 +62,11 @@ export class OrganizationComponent implements OnInit {
 
     fileChanged(files, e) {
         var _the = this;
+        var mimeType = files[0].type;
+        if (mimeType.match(/image\/*/) == null) {
+          this.notifier.notify('error', 'The type of the uploaded file should be an image !');
+        }
+        else {
         if (files && files[0]) {
             //2MB checking
             if (files[0].size < 2097152) {
@@ -81,8 +86,11 @@ export class OrganizationComponent implements OnInit {
             }
             else {
                 console.log("Image size error");
+                this.notifier.notify('error', 'Failed to upload an image. The image maximum size is 2MB !');
+
             }
         }
+    }
     }
 
     constructor(private route: ActivatedRoute
@@ -146,7 +154,6 @@ export class OrganizationComponent implements OnInit {
                   if(data){
                      
                     this.orgId = data.clinicalOrgId;
-                    console.log("orgid",this.orgId);
                     this.showAppointmentTypes = false;
                     this.clinicOrgName = data.clinicalOrgName;
                     this.waitingRoomlevelId=data.waitingRoomlevelId;

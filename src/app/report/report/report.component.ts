@@ -69,7 +69,7 @@ export class ReportComponent implements OnInit {
   }
 
   getAppointmentReport(data) {
-    this.reportService.getAppoinmentDetailReport(data).subscribe(
+       this.reportService.getAppoinmentDetailReport(data).subscribe(
       (data: any) => {
         this.reportData = data;
         this.barChartData = this.reportData.data;
@@ -81,8 +81,10 @@ export class ReportComponent implements OnInit {
     this.reportService.getAppoinmentTypeReport(data).subscribe(
       (data: any) => {
         this.reportData = data;
-        this.barChartData = this.reportData.data;
-        this.barChartLabels = this.reportData.chartLabels;
+          this.barChartData = this.reportData.data;
+          this.barChartLabels = this.reportData.chartLabels;
+   
+       
       })
   }
   getClientReport(data) {

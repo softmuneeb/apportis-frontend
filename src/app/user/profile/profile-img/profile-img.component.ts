@@ -3,6 +3,7 @@ import { UserService } from 'src/app/user/user.service';
 import { HttpResponse, HttpErrorResponse, HttpHeaders, HttpClient } from '@angular/common/http';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { Router } from '@angular/router';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-profile-img',
@@ -24,7 +25,9 @@ export class ProfileImgComponent implements OnInit {
     this.isImageSet = true;
   }
 
-  constructor(private userService: UserService, private router: Router, private zone: NgZone) {
+  constructor(private userService: UserService, private router: Router, private zone: NgZone,
+    private notifier: NotifierService
+  ) {
   }
 
   ngOnInit() {
@@ -60,21 +63,30 @@ export class ProfileImgComponent implements OnInit {
 
   fileChanged(files, e) {
     var _the = this;
-    if (files && files[0]) {
-      //2MB checking
-      if (files[0].size < 2097152) {
-        var reader = new FileReader();
-        reader.onload = function (e: any) {
-          _the.isImageSet = true;
-          _the.imageUrl = e.target.result;
+    var mimeType = files[0].type;
+    if (mimeType.match(/image\/*/) == null) {
+      this.notifier.notify('error', 'The type of the uploaded file should be an image !');
+    }
+    else {
+
+      if (files && files[0]) {
+        //2MB checking
+        if (files[0].size < 2097152) {
+          var reader = new FileReader();
+          reader.onload = function (e: any) {
+            _the.isImageSet = true;
+            _the.imageUrl = e.target.result;
+          }
+          reader.readAsDataURL(files[0]);
+          this.selectedFile = files[0];
+          this.isImageSet = true;
+          this.onUpload();
         }
-        reader.readAsDataURL(files[0]);
-        this.selectedFile = files[0];
-        this.isImageSet = true;
-        this.onUpload();
-      }
-      else {
-        console.log("Image size error");
+        else {
+          console.log("Image size error");
+          this.notifier.notify('error', 'Failed to upload an image. The image maximum size is 2MB !');
+
+        }
       }
     }
   }

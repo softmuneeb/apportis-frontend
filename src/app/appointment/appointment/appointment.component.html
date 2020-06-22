@@ -58,7 +58,9 @@
             <div style="font-size:12px;" *ngIf="time">{{ time }}</div>
           </div>
         </div>
-        <div *ngIf="schedules.length>0" style="max-height: 280px;overflow-y:auto;">
+        <!-- <div *ngIf="schedules.length>0" style="max-height: 280px;overflow-y:auto;"> -->
+          <div *ngIf="schedules.length>0 && (typeId >0 && slotSizeId > 0)" style="max-height: 280px;overflow-y:auto;">
+
           <div class="schedule" *ngFor="let schedule of schedules">
             <span> {{schedule.startTime + ' - ' + schedule.endTime}}</span>
             <a (click)="bookNow(schedule)" title="Book Now" *ngIf="!schedule.isBooked" class="grid-link"
@@ -69,7 +71,7 @@
             </a>
           </div>
         </div>
-        <div *ngIf="schedules.length==0" class="schedule">
+          <div *ngIf="schedules.length==0 || ( typeId ==0  || slotSizeId == null || typeId == null )" class="schedule">
           <span>No schedules available</span>
         </div>
       </div>
@@ -88,7 +90,7 @@
       <div class="col-md-4  " >
         <label>Client:</label>
         <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
-          [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select client'" (select)="clinicianList(clinicId)"></ejs-dropdownlist>
+          [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select client'" (select)="patientChange(clinicId)"></ejs-dropdownlist>
       </div>
       <div class="col-md-4">
         <label class="control-label" for="role">Clinics:</label>
@@ -122,7 +124,6 @@
         [fields]="{ text: 'slotSize', value: 'appointmentTypeSlotId' }" [placeholder]="'Duration'"
         (change)="slotChanged()"></ejs-dropdownlist>
     </div>
- 
 </div> 
   </div> 
 
@@ -140,7 +141,7 @@
             <div style="font-size:12px;" *ngIf="time">{{ time }}</div>
           </div>
         </div>
-        <div *ngIf="schedules.length>0" style="max-height: 280px;overflow-y:auto;">
+        <div *ngIf="schedules.length>0 && (typeId >0 && slotSizeId > 0)" style="max-height: 280px;overflow-y:auto;">
           <div class="schedule" *ngFor="let schedule of schedules">
             <span> {{schedule.startTime + ' - ' + schedule.endTime}}</span>
             <a (click)="bookNow(schedule)" title="Book Now" *ngIf="!schedule.isBooked" class="grid-link"
@@ -151,7 +152,7 @@
             </a>
           </div>
         </div>
-        <div *ngIf="schedules.length==0" class="schedule">
+        <div *ngIf="schedules.length==0 || ( typeId ==0  || slotSizeId == null || typeId == null )" class="schedule">
           <span>No schedules available</span>
         </div>
       </div>
