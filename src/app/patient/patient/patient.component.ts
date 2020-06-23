@@ -148,17 +148,14 @@ public appuserId:number;
         this.userInfo.address.zip = this.userform.value.zip;
         this.userInfo.email = f.email;
         this.userInfo.timeZone = this.userform.value.timeZone
-    if(this.role == Constants.Clinician){
+           if(this.role == Constants.Clinician ){
         this.userInfo.clinicians = [this.appuserId];
 
     }
     else{
         this.userInfo.clinicians = f.clinicians;
 
-    }       
-
-        
-
+    } 
         this.submitted = true;
 
         this.patientService.savePatient(this.userInfo).subscribe((data: any) => {

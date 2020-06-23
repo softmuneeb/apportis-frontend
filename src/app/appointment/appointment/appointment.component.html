@@ -7,7 +7,7 @@
   <div class="patient-header row align-top" style="padding-right: 10px;">
     <div class="col-md-3  " *ngIf="!is_client">
       <label>Client:</label>
-      <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
+      <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId" (select)="patientChange(clinicId)"
         [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select client'" 
          ></ejs-dropdownlist>
     </div>

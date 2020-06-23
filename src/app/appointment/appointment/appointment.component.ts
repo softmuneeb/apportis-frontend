@@ -95,17 +95,17 @@ export class AppointmentComponent implements OnInit {
       this.dateSaved = d;
       this.selectedDate = new Date(info.appointmentDt);
       this.time = info.startTime + ' - ' + info.endTime;
+      this.patientId = info.patientId;
       this.clinicId = info.clinicId;
       this.typeId = info.typeId;
-      this.patientId = info.patientId;
       this.typeChanged();
       this.slotSizeId = info.slotId;
       if (this.clinicId > 0) {
-        this.clinicianList(this.clinicId);
+        this.clinicianList(info.clinicId);
         this.clinician = info.clinicianId;
+        this.loadSchedules();
+
       }
-      this.clinician = info.clinicianId;
-      this.loadSchedules();
 
     });
   }
@@ -162,6 +162,9 @@ export class AppointmentComponent implements OnInit {
     if (slotSize > 0 && this.selectedDate) {
 
       let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
+      if(this.role == Constants.Clinician){
+        this.clinician=this.appUserId
+      }
       this.appointmentService.getAppointmentSlots(sDate, slotSize, this.clinician).subscribe((info: any) => {
         this.schedules = info.slots;
       })
@@ -238,6 +241,9 @@ export class AppointmentComponent implements OnInit {
   }
 
   getClinicAppointmentType(event: any) {
+    this.clinician=null;
+    this.slotSizeId=null;
+    this.typeId=null;
 
     if (event.e != undefined && event.e != null) {
       this.clinicId = event.itemData.clinicId;
@@ -266,7 +272,7 @@ export class AppointmentComponent implements OnInit {
   }
 
   clinicianList(clinicId) {
- 
+
     if (this.role == Constants.Patient) {
       this.patientId = 0;
     }
@@ -289,6 +295,8 @@ export class AppointmentComponent implements OnInit {
   patientChange(clinicId){
     this.clinician=null;
     this.clinicianList(clinicId);
+    this.slotSizeId=null;
+    this.typeId=null;
 
   }
 
