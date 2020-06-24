@@ -9,7 +9,9 @@
     <div class="popup container">
       <div>
         <div class="row form-group">
-          <div class="col-md-3 form-group required"> State</div>
+          <div class="col-md-3 form-group required">
+            <label class="control-label label-page">State</label>
+          </div>
           <div class="col-md-7 form-group">
             <ejs-dropdownlist name="state_Id" [dataSource]='stateList' required #state_Id="ngModel" id="state_Id"
               [fields]="{text: 'name', value: 'stateId'}" placeholder="Select" [(ngModel)]="stateId"
@@ -21,7 +23,9 @@
         </div>
         <div class="row form-group required">
 
-          <div class="col-md-3 form-group"> License no</div>
+          <div class="col-md-3 form-group">
+            <label class="control-label label-page">License number</label>
+          </div>
           <div class="col-md-7 form-group">
             <input type="text" name="licenseNo" class="form-control" required #licenseNo="ngModel" id="licenseNo"
               [(ngModel)]="license">
@@ -29,7 +33,7 @@
 
         </div>
         <div class="row" style="margin-bottom: 20px;">
-          <div class="col-md-4"> </div>
+          <div class="col-md-6"> </div>
           <div class="col-md-2">
             <button class="btn btn-sm float-right btn-apportis-tertiary" (click)=onClose()>
               Cancel</button>

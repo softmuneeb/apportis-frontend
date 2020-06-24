@@ -35,7 +35,7 @@ export class LicenseComponent implements OnInit {
     if (this.data.action == 'edit') {
       this.isEdit = true;
       this.isExist = false;
-      this.btnLabel = "update";
+      this.btnLabel = "Update";
       this.userService.getStateList().subscribe((result: any) => {
         this.stateList = result;
         this.stateId = this.data.stateId;

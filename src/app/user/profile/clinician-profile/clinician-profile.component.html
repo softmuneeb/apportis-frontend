@@ -161,7 +161,7 @@
 
 
       <div class="row mt-3">
-        <div class="col-md-9  " style="text-align: right;">
+        <div class="col-md-11" style="text-align: right;">
           <button style="width:100px;" type="submit" class="btn btn-apportis-tertiary btn-sm mb-3"
             [disabled]="clinicianProfileform.invalid" (click)="onSave(); ">Save</button>
         </div>
@@ -174,11 +174,11 @@
         </div>
         <div class="col-md-8" style="border: 1px solid #e0dbdb;">
           <div *ngIf="licenseList.length" style="margin-bottom: 60px;">
-            <small style="padding-left: 10px;">{{stateName}}</small><br>
+            <label style="padding-left: 10px;">{{stateName}}</label><br>
             <label class="license">{{licenseNumber}}</label>
           </div>
-          <div *ngIf="licenseList.length == 0" style="margin-bottom: 85px;">
-            <label>No license found</label>
+          <div *ngIf="licenseList.length == 0" style="margin-bottom: 80px;">
+            <label class="control-label label-page">No license found</label>
           </div>
           <div class="row" style="border-top: 1px solid #e0dbdb;">
             <div class="col-md-7" style="padding-left: 26px;margin-top: 5px;">
@@ -258,7 +258,7 @@
 
         <div style="margin-top: 20px;" *ngIf="userInfo">
           <div *ngIf="userInfo.slotTime && userInfo.slotTime.length">
-            <label>Available Hours :</label>
+            <label>Available Hours </label>
             <div *ngFor="let l of userInfo.slotTime; index as i">
               {{l.startTime}} - {{l.endTime }}
             </div>
