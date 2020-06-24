@@ -185,10 +185,11 @@ export class OrganizationComponent implements OnInit {
         this.clinicOrgName = this.clinicOrgName.trim();
     }
     onchangeLevel() {
-        if (this.waitingRoomlevelId != undefined) {
+        if (this.waitingRoomlevelId != undefined && this.isEnableClientMap) {
             const filterdata = this.waitingRoomleveltype.filter(obj => (obj.codeId == this.waitingRoomlevelId));
             if (filterdata[0].value == Constants.ClinicWaitingRoomLevel) {
                 this.isEnableClientMap = false;
+                this.notifier.notify("warning","Invalid configuration, you can set client mapping only at clinician level.");
             }
         }
     }
@@ -200,6 +201,7 @@ export class OrganizationComponent implements OnInit {
                     if (filterdata[0].value == Constants.ClinicWaitingRoomLevel) {
                         filterdata = this.waitingRoomleveltype.filter(obj => (obj.value == Constants.ClinicianWaitingRoomLevel))
                         this.waitingRoomlevelId = filterdata[0].codeId;
+                        this.notifier.notify("warning","Invalid configuration, you can set client mapping only at clinician level.");
                     }
                 }
             }

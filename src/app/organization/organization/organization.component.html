@@ -13,7 +13,8 @@
         <div class="col-md-6 form-group" *ngIf="showDetails">
             <input name="orgName" #orgName="ngModel" style="width: 100%; "
                 [ngClass]="{'not-valid': !clinicOrgName && (!isPageLoad||orgName.touched)}" type="text"
-                [(ngModel)]="clinicOrgName" class="form-control-theme textbox-height-class " (change)="onChange()" required>
+                [(ngModel)]="clinicOrgName" class="form-control-theme textbox-height-class " (change)="onChange()"
+                required>
         </div>
     </div>
     <div class="row">
@@ -24,7 +25,7 @@
         <div class="col-md-6 form-group" *ngIf="showAppointmentTypes">
             <multi-select-dropdown MultiSelectRequired name="appointmentTypes" [textField]="'appointmentTypeName'"
                 [(ngModel)]="appointmentTypesList" [valueField]="'appointmentTypeId'" [dataSource]="orgAppointmentList"
-                [showSelectAll]="true" >
+                [showSelectAll]="true">
             </multi-select-dropdown>
         </div>
     </div>
@@ -38,53 +39,54 @@
             </ejs-dropdownlist>
         </div>
     </div>
-    <div class="row" >
+    <div class="row">
         <div class="col-md-3 form-group required " *ngIf="showDetails">
             <label class="control-label label-page" for="organizationType">Organization Type</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
-            <ejs-dropdownlist required #organizationType="ngModel" name="organizationType" [dataSource]='organisationTypeList'
-                [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="organizationTypeId"  placeholder="Select" >
+            <ejs-dropdownlist required #organizationType="ngModel" name="organizationType"
+                [dataSource]='organisationTypeList' [fields]="{text: 'value', value: 'codeId'}"
+                [(ngModel)]="organizationTypeId" placeholder="Select">
             </ejs-dropdownlist>
         </div>
     </div>
-    <div class="row"     *ngIf="critical_hospital_id != organizationTypeId" >
+    <div class="row" *ngIf="showDetails">
+        <div class="col-md-3 form-group ">
+            <label class="control-label label-page" for="is_enable_client_map"> Enable Client Mapping </label>
+        </div>
+        <div class="col-md-6 form-group">
+            <input type="checkbox" name="clientNote" [(ngModel)]="isEnableClientMap" (change)="checkboxChange()"
+                class="chk-box">
+        </div>
+    </div>
+    <div class="row" *ngIf="critical_hospital_id != organizationTypeId">
         <div class="col-md-3 form-group required " *ngIf="showDetails">
             <label class="control-label label-page" for="waitingRoomlevel">Waiting Room Level</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
 
-        <ejs-dropdownlist required name="waitingRoomlevel" [dataSource]='waitingRoomleveltype'
-        [fields]="{text: 'value', value: 'codeId'}" placeholder="Select" #waitingRoomlevel="ngModel"  
-        [(ngModel)]="waitingRoomlevelId" (ngModelChange)="onchangeLevel()">
-      </ejs-dropdownlist>
+            <ejs-dropdownlist required name="waitingRoomlevel" [dataSource]='waitingRoomleveltype'
+                [fields]="{text: 'value', value: 'codeId'}" placeholder="Select" #waitingRoomlevel="ngModel"
+                [(ngModel)]="waitingRoomlevelId" (ngModelChange)="onchangeLevel()">
+            </ejs-dropdownlist>
         </div>
     </div>
-    
+
     <div class="row" *ngIf="showDetails">
-        <div class="col-md-3 form-group " >
-          <label class="control-label label-page" for="isClientAppointmentBook">Client Appointment</label>
+        <div class="col-md-3 form-group ">
+            <label class="control-label label-page" for="isClientAppointmentBook">Client Appointment</label>
         </div>
-        <div class="col-md-6 form-group" >
-          <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box">
+        <div class="col-md-6 form-group">
+            <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box">
         </div>
-      </div>
-      <div class="row" *ngIf="showDetails">
-        <div class="col-md-3 form-group " >
-          <label class="control-label label-page" for="is_enable_client_map"> Enable client mapping </label>
-        </div>
-        <div class="col-md-6 form-group" >
-          <input type="checkbox" name="clientNote" [(ngModel)]="isEnableClientMap" (change)="checkboxChange()" class="chk-box">
-        </div>
-      </div>
-    
+    </div>
     <div class="row">
         <div class="col-md-3" *ngIf="showDetails">
             <label class="control-label label-page" for="ClinicOrgImage">Organization Logo Image</label>
         </div>
         <div class="col-md-6" *ngIf="showDetails">
             <a (click)="imageClicked()">
-                <span id="noImg" class="logospan"  *ngIf="!isImageSet">Click here to upload logo (Recommended 180px
+                <span id="noImg" class="logospan" *ngIf="!isImageSet">Click here to upload logo (Recommended 180px
                     by
                     50px for best image quality)</span>
                 <img id="img2" src={{profileImageUrl}} class="img-fluid"
@@ -94,23 +96,23 @@
                     style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;">
             </a>
             <input style="display:none; " accept="image/*" type="file" id="profileFile" #file
-                (change)="fileChanged(file.files,$event)" >
-                
+                (change)="fileChanged(file.files,$event)">
+
         </div>
     </div>
     <br><br>
     <div class="row" *ngIf="role == 'System Admin' && showDetails">
-      
-        <div class="col-md-9" align='right' >
-            <div >
-                <button  (click)="onCancel()"
-                class="btn btn-sm btn-apportis-tertiary btn-cancel">Cancel</button>
-          
-            <button [disabled]="!clinicOrgName || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId )|| !organizationTypeId" (click)="onOrgSave()" style="width:100px;"
-                class="btn btn-sm btn-apportis-tertiary">Save</button>
-            
+
+        <div class="col-md-9" align='right'>
+            <div>
+                <button (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary btn-cancel">Cancel</button>
+
+                <button
+                    [disabled]="!clinicOrgName || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId )|| !organizationTypeId"
+                    (click)="onOrgSave()" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">Save</button>
+
+            </div>
         </div>
-    </div>
     </div>
 
 
