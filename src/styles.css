@@ -598,4 +598,14 @@ height: 20px;
 /* .bs-datepicker-body table.days span {
     width: 30px !important;
 } */
-/* added */
+
+
+/*  for report page multi dropdown over lapping issue  */
+@media screen and (min-width: 767px) and (max-width: 1024px){
+
+    .e-multiselect .e-down-icon .e-chips-close.e-close-hooker {
+        right: 30px !important;
+    }
+    
+    }
+

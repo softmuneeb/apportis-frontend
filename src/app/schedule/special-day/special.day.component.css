@@ -18,6 +18,14 @@
 
 }
 
+    
+    @media (max-width: 1024px) {
+
+        .form-control{
+            font-size: 12px !important;
+          }
+    
+    }
 @media (max-width: 500px) {
 
     .but{

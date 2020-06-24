@@ -44,7 +44,9 @@
 
     }
 }
-
+.col6{
+    padding-right: 5px;
+}
 @media screen and (max-width: 565px) and (min-width: 300px) {
     .col5{
         display:none;
@@ -56,4 +58,26 @@
     .col2{
         display:none;
     }
+}
+
+@media screen and (max-width: 1024px) and (min-width: 767px) {
+
+    .col2{
+        display:none;
+    } 
+}
+
+@media screen and (max-width: 1024px) and (min-width: 767px) {
+    table.table tr th {
+
+        padding: 5px 5px !important;
+
+}
+th,td{
+    padding-left:5px !important;
+}
+.col6{
+    padding-right: 0px !important;
+}
+
 }
