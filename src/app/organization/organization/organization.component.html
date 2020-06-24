@@ -56,7 +56,7 @@
 
         <ejs-dropdownlist required name="waitingRoomlevel" [dataSource]='waitingRoomleveltype'
         [fields]="{text: 'value', value: 'codeId'}" placeholder="Select" #waitingRoomlevel="ngModel"  
-        [(ngModel)]="waitingRoomlevelId">
+        [(ngModel)]="waitingRoomlevelId" (ngModelChange)="onchangeLevel()">
       </ejs-dropdownlist>
         </div>
     </div>
@@ -74,7 +74,7 @@
           <label class="control-label label-page" for="is_enable_client_map"> Enable client mapping </label>
         </div>
         <div class="col-md-6 form-group" >
-          <input type="checkbox" name="clientNote" [(ngModel)]="isEnableClientMap" class="chk-box">
+          <input type="checkbox" name="clientNote" [(ngModel)]="isEnableClientMap" (change)="checkboxChange()" class="chk-box">
         </div>
       </div>
     

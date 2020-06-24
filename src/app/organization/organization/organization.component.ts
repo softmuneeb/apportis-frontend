@@ -25,8 +25,8 @@ export class OrganizationComponent implements OnInit {
     clinicOrgName: string;
     isPageLoad: boolean = true;
     orgId: number;
-    organizationTypeId:number;
-    waitingRoomlevelId:number;
+    organizationTypeId: number;
+    waitingRoomlevelId: number;
     orgAppointmentList: any[] = [];
     showAppointmentTypes: boolean = false;
     showDetails: boolean = false;
@@ -38,11 +38,11 @@ export class OrganizationComponent implements OnInit {
     imageUrl: string = "assets/logo.png";
     isImageSet: boolean = false;
     public _profileImageUrl: string;
-    organisationTypeList: any=[];
-    waitingRoomleveltype: any=[];
+    organisationTypeList: any = [];
+    waitingRoomleveltype: any = [];
     critical_hospital_id: number;
     isClientAppointmentBook: boolean = true;
-    isEnableClientMap:boolean=false;
+    isEnableClientMap: boolean = false;
     get profileImageUrl(): any {
         return this._profileImageUrl;
     }
@@ -64,33 +64,33 @@ export class OrganizationComponent implements OnInit {
         var _the = this;
         var mimeType = files[0].type;
         if (mimeType.match(/image\/*/) == null) {
-          this.notifier.notify('error', 'The type of the uploaded file should be an image !');
+            this.notifier.notify('error', 'The type of the uploaded file should be an image !');
         }
         else {
-        if (files && files[0]) {
-            //2MB checking
-            if (files[0].size < 2097152) {
-                var reader = new FileReader();
-                reader.onload = function (e: any) {
-                    _the.isImageSet = true;
-                    _the.imageUrl = e.target.result;
+            if (files && files[0]) {
+                //2MB checking
+                if (files[0].size < 2097152) {
+                    var reader = new FileReader();
+                    reader.onload = function (e: any) {
+                        _the.isImageSet = true;
+                        _the.imageUrl = e.target.result;
+                    }
+
+                    reader.readAsDataURL(files[0]);
+                    this.selectedFile = files[0];
+                    this.isImageSet = true;
+                    reader.onload = (_event) => {
+                        this.profileImageUrl = reader.result;
+                    }
+
                 }
+                else {
+                    console.log("Image size error");
+                    this.notifier.notify('error', 'Failed to upload an image. The image maximum size is 2MB !');
 
-                reader.readAsDataURL(files[0]);
-                this.selectedFile = files[0];
-                this.isImageSet = true;
-                reader.onload = (_event) => {
-                    this.profileImageUrl = reader.result;
                 }
-
-            }
-            else {
-                console.log("Image size error");
-                this.notifier.notify('error', 'Failed to upload an image. The image maximum size is 2MB !');
-
             }
         }
-    }
     }
 
     constructor(private route: ActivatedRoute
@@ -103,31 +103,6 @@ export class OrganizationComponent implements OnInit {
     }
 
     ngOnInit() {
-        // this.orgId = 0;
-        // this.route.params.subscribe(params => {
-        //     if (params['orgId'] == ':orgId') {
-        //         this.orgService.getCurrentOrganizationDetails().subscribe(
-        //             (data: any) => {
-        //                 this.orgId = data.clinicalOrgId;
-        //                 this.showAppointmentTypes = false;
-        //                 this.clinicOrgName = data.clinicalOrgName;
-        //                 if (data["orgLogoUrl"] != "")
-        //                     this.profileImageUrl = data["orgLogoUrl"];
-        //             }
-        //         )
-        //     }
-        //     else {
-        //         this.orgId = params['orgId'];
-        //         this.orgService.getOrganizationDetails(this.orgId).subscribe(
-        //             (data: any) => {
-        //                 this.showAppointmentTypes = false;
-        //                 this.clinicOrgName = data.clinicalOrgName;
-        //                 if (data["orgLogoUrl"] != "")
-        //                     this.profileImageUrl = data["orgLogoUrl"];
-        //             }
-        //         );
-        //     }
-        // })
         if (this.themService.currentTheme.value != null && this.themService.currentTheme.value != "")
             this.themService.setActiveThem(this.themService.currentTheme.value);
         this.getAllThemes();
@@ -151,18 +126,18 @@ export class OrganizationComponent implements OnInit {
         if (this.route.snapshot.queryParams[""] != null || this.role == "Organization Admin") {
             this.orgService.getOrganizationDetails(this.route.snapshot.queryParams[""]).subscribe(
                 (data: any) => {
-                  if(data){
-                     
-                    this.orgId = data.clinicalOrgId;
-                    this.showAppointmentTypes = false;
-                    this.clinicOrgName = data.clinicalOrgName;
-                    this.waitingRoomlevelId=data.waitingRoomlevelId;
-                    this.organizationTypeId=data.organizationTypeId;
-                    this.isClientAppointmentBook = data.isClientAppointmentBook;
-                     this.isEnableClientMap=data.isEnableClientMap
-                    this.showDetails = true;
-                  }
-                 
+                    if (data) {
+
+                        this.orgId = data.clinicalOrgId;
+                        this.showAppointmentTypes = false;
+                        this.clinicOrgName = data.clinicalOrgName;
+                        this.waitingRoomlevelId = data.waitingRoomlevelId;
+                        this.organizationTypeId = data.organizationTypeId;
+                        this.isClientAppointmentBook = data.isClientAppointmentBook;
+                        this.isEnableClientMap = data.isEnableClientMap
+                        this.showDetails = true;
+                    }
+
                     if (data.themeId == null) {
                         if (this.themeList.length > 0) {
                             this.themId = this.themeList[0].id;
@@ -197,10 +172,10 @@ export class OrganizationComponent implements OnInit {
                     this.showAppointmentTypes = true;
                     this.clinicOrgName = data.clinicalOrgName;
                     this.showDetails = true;
-                    this.waitingRoomlevelId=data.waitingRoomlevelId;
-                    this.organizationTypeId=data.organizationTypeId;
+                    this.waitingRoomlevelId = data.waitingRoomlevelId;
+                    this.organizationTypeId = data.organizationTypeId;
                     this.isClientAppointmentBook = data.isClientAppointmentBook;
-                  this.isEnableClientMap=data.isEnableClientMap
+                    this.isEnableClientMap = data.isEnableClientMap
 
                 }
             )
@@ -209,10 +184,31 @@ export class OrganizationComponent implements OnInit {
     onChange() {
         this.clinicOrgName = this.clinicOrgName.trim();
     }
+    onchangeLevel() {
+        if (this.waitingRoomlevelId != undefined) {
+            const filterdata = this.waitingRoomleveltype.filter(obj => (obj.codeId == this.waitingRoomlevelId));
+            if (filterdata[0].value == Constants.ClinicWaitingRoomLevel) {
+                this.isEnableClientMap = false;
+            }
+        }
+    }
+    checkboxChange() {
+        if (this.isEnableClientMap) {
+            if (this.critical_hospital_id != this.organizationTypeId) {
+                if (this.waitingRoomlevelId != undefined) {
+                    var filterdata = this.waitingRoomleveltype.filter(obj => (obj.codeId == this.waitingRoomlevelId));
+                    if (filterdata[0].value == Constants.ClinicWaitingRoomLevel) {
+                        filterdata = this.waitingRoomleveltype.filter(obj => (obj.value == Constants.ClinicianWaitingRoomLevel))
+                        this.waitingRoomlevelId = filterdata[0].codeId;
+                    }
+                }
+            }
+        }
+    }
     onOrgSave() {
         this.isPageLoad = false;
         if (this.clinicOrgName) {
-            this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList, this.themId.toString(),this.organizationTypeId,this.waitingRoomlevelId, this.isClientAppointmentBook,this.isEnableClientMap).subscribe((data: HttpResponse<any>) => {
+            this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList, this.themId.toString(), this.organizationTypeId, this.waitingRoomlevelId, this.isClientAppointmentBook, this.isEnableClientMap).subscribe((data: HttpResponse<any>) => {
                 this.orgService.orgListLoad = true;
                 //only navigate to organization list if user role is System admin.
                 //Otherwise, stay in the current routes
@@ -254,22 +250,22 @@ export class OrganizationComponent implements OnInit {
     showRoleSelect() {
 
     }
-    getOrganizationType(){
+    getOrganizationType() {
         this.orgService.getOrganizationType().subscribe((list: any) => {
             this.organisationTypeList = list;
-            const filterdata = this.organisationTypeList.filter(obj => (obj.value ==Constants.Opi_org ));
-            this.critical_hospital_id=filterdata[0].codeId;
+            const filterdata = this.organisationTypeList.filter(obj => (obj.value == Constants.Opi_org));
+            this.critical_hospital_id = filterdata[0].codeId;
 
             this.getWaitingRoomLevelType();
-          });
+        });
     }
-    getWaitingRoomLevelType(){
+    getWaitingRoomLevelType() {
         this.orgService.getWaitingRoomLevelType().subscribe((list: any) => {
             this.waitingRoomleveltype = list;
 
 
             this.getDetails();
-          });
+        });
     }
-   
+
 }
