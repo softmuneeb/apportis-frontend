@@ -29,6 +29,10 @@ export class AppointmentService {
     return this.http.get(this.baseUrl + '/patient/list');
   }
 
+  public getPatientslookup(){
+    return this.http.get(this.baseUrl + '/patient/lookuplist');
+  }
+
   public createAppointment(appt) {
     return this.http.post(this.baseUrl + '/appointment', appt);
   }

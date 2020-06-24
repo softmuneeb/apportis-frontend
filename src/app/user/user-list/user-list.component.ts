@@ -97,7 +97,13 @@ export class UserListComponent implements OnInit {
     this.userService.deleteUser(this.itemTobeDeleted.apportisUserId).subscribe(
       (data: any) => {
         this.getUserList();
-        this.notifier.notify('success', 'User has been deleted')
+        if (data.status == Constants.Success) {
+          this.notifier.notify('success', 'User has been deleted')
+        }
+        else if (data.status == Constants.Exists) {
+          this.notifier.notify('error', 'You can not delete this user , since the user is associated with existing appointment(s)!')
+
+      }
         this.deleteConfirm = false;
       }
     )
