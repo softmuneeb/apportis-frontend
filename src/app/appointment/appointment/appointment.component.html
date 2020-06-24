@@ -7,7 +7,7 @@
   <div class="patient-header row align-top" style="padding-right: 10px;">
     <div class="col-md-3  " *ngIf="!is_client">
       <label>Client:</label>
-      <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId" (select)="patientChange(clinicId)"
+      <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId" (select)="patientChange($event,clinicId)"
         [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select client'" 
          ></ejs-dropdownlist>
     </div>
@@ -46,11 +46,11 @@
   </div>
   
   <div class="row" style="margin:auto;margin-top:20px;">
-    <div class="col-md-6">
+    <div class="col-md-6 marginbottom">
       <app-apportis-calendar [dateSelected]="dateSaved" (onSelectDate)="dateSelected($event)">
       </app-apportis-calendar>
     </div>
-    <div class="col-md-6">
+    <div class="col-md-6 schedulesview">
       <div style="width:280px;">
         <div class="page-header page-heade-no-link" style="border-top-left-radius: 4px;border-top-right-radius: 4px;">
           <div>
@@ -90,8 +90,9 @@
       <div class="col-md-4  " >
         <label>Client:</label>
         <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
-          [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select client'" (select)="patientChange(clinicId)"></ejs-dropdownlist>
+          [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select client'" (select)="patientChange($event,clinicId)"></ejs-dropdownlist>
       </div>
+     
       <div class="col-md-4">
         <label class="control-label" for="role">Clinics:</label>
         <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"

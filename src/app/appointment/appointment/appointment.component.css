@@ -22,3 +22,11 @@
     width: 18px;
 }
 
+@media (max-width: 767px ) {
+    /* below media querry for schedules padding fix (iphone view)  */
+    .marginbottom{
+        margin-bottom:15px !important ;
+    }
+
+
+}

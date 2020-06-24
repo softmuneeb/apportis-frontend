@@ -4,49 +4,49 @@
     </div>
 </div>
 <div style="margin:20px;">
-    <div class="row" style="margin:20px;" *ngIf="!is_client_appoinment">
+    <div class="row labels" *ngIf="!is_client_appoinment">
         <span class="col-md-5">
             Client name:
         </span>
-        <span class="col-md-5" style="padding-left:10px;">
+        <span class="col-md-5" >
             {{patientName}}
         </span>
     </div>
-    <div class="row" style="margin:20px;" *ngIf="is_client_appoinment">
+    <div class="row labels"  *ngIf="is_client_appoinment">
         <span class="col-md-5">
             Clinic Name:
         </span>
-        <span class="col-md-5" style="padding-left:10px;">
+        <span class="col-md-5" >
             {{clinicName}}
         </span>
     </div>
-    <div class="row" style="margin:20px;" *ngIf="is_client_appoinment">
+    <div class="row labels" *ngIf="is_client_appoinment">
         <span class="col-md-5">
             Clinician Name:
         </span>
-        <span class="col-md-5" style="padding-left:10px;">
+        <span class="col-md-5" >
             {{clinicianName}}
         </span>
     </div>
 
-    <div class="row" style="margin:20px;">
+    <div class="row labels">
         <span class="col-md-5">
             Appointment Time:
         </span>
-        <span class="col-md-5" style="padding-left:10px;">
+        <span class="col-md-5" >
             {{appointmentDate | date:'mediumDate'}}
             &nbsp;
             {{appointmentDate | date:'shortTime'}}
         </span>
     </div>
 
-    <div class="row" style="margin:20px;">
+    <div class="row labels">
         <div class="col-md-5">
         </div>
         <div class="col-md-7">
             <button style="width: 80px;display: inline-block;vertical-align: bottom;" class="btn btn-apportis-tertiary btn-sm btn-block"
                 (click)="closePopup()">Close</button>
-            <button style="width: 80px;display: inline-block;vertical-align: top;margin-left: 7px;" class="btn btn-apportis-tertiary btn-sm btn-block"
+            <button  class="btn btn-apportis-tertiary btn-sm btn-block confirmButton"
                 (click)="confirm()">Confirm</button>
         </div>
     </div>

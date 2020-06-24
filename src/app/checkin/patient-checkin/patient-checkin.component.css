@@ -5,3 +5,19 @@
 th,td{
     padding-left:10px !important;
 }
+
+
+@media (max-width: 520px ) {
+    /* below media querry for schedules padding fix (iphone view)  */
+    table.table tr th {
+
+        padding: 10px 5px !important;
+}
+th,td{
+    padding-left:5px !important;
+}
+
+.grid-btn{
+    width : 60px !important;
+}
+}

@@ -252,9 +252,7 @@ export class AppointmentComponent implements OnInit {
         (data: any) => {
           this.appointmentTypeList = data;
           this.typeChanged();
-          // if (this.appointmentId > 0) {
-          //   this.loadAppointment();
-          // }
+         
         }
       )
     }
@@ -272,11 +270,13 @@ export class AppointmentComponent implements OnInit {
   }
 
   clinicianList(clinicId) {
+    
+    if (this.role == Constants.Patient) {     // set patient id for client create appoinments)
 
-    if (this.role == Constants.Patient) {
       this.patientId = 0;
     }
-    if ((clinicId != null && clinicId != undefined) && (this.patientId != null && this.patientId != undefined)) {
+   
+    if ((clinicId != null && clinicId != undefined) && (this.patientId != null && this.patientId != undefined)) { 
 
       this.appointmentService.getClinicianList(clinicId, this.patientId).subscribe((data: any) => {
         if (this.is_client) {
@@ -288,16 +288,14 @@ export class AppointmentComponent implements OnInit {
       });
     }
 
-
-
-
   }
-  patientChange(clinicId){
+  // client change event
+  patientChange(event,clinicId){
     this.clinician=null;
-    this.clinicianList(clinicId);
     this.slotSizeId=null;
     this.typeId=null;
-
+    this.patientId=event.itemData.patientId;
+     this.clinicianList(clinicId);
   }
 
 

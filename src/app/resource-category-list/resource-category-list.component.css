@@ -2,24 +2,11 @@
     padding-right: 10px!important;
     }
 
-    .margintop{
-        margin-top: 0px!important;
-        } 
-
-@media (max-width: 1200 px ) {
-    .margintop{
-        margin-top: 0px!important;
+    @media (max-width: 512px ) {
+        .marginbottom{
+            margin-bottom:10px !important ;
         }
-    }
-    @media (max-width: 1024px) {
-        .margintop{
-            margin-top: 5px!important;
-            }
-    }
-    @media (max-width: 768px) {
-        .margintop{
-            margin-top: 5px!important;
-            }
+   
     }
 
 .red{

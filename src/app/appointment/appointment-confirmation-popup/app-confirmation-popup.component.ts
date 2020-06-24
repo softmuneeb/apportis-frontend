@@ -6,7 +6,9 @@ import { Constants } from 'src/app/app.constants';
 
 @Component({
     selector: 'app-appt-confirmation-popup',
-    templateUrl: './app-confirmation-popup.component.html'
+    templateUrl: './app-confirmation-popup.component.html',
+    styleUrls: ['app-confirmation-popup.component.css']
+
 })
 export class AppointmentConfirmationPopupComponent implements OnInit {
 
