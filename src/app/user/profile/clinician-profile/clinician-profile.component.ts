@@ -165,7 +165,8 @@ export class ClinicianProfileComponent implements OnInit {
     const dialogRef = this.modalService.open(LicenseComponent, { size: 'lg', windowClass: 'invitestyle' });
     dialogRef.componentInstance.data = { action: action, clinicianLicenseInfoId: this.clinicianLicenseInfoId, stateId: this.stateId, licenseNumber: this.licenseNumber };
     dialogRef.result.then((result) => {
-    this.getLicenseList();
+      this.i = action == 'add' ? 0 : this.i;
+      this.getLicenseList();
     });
 
   }
