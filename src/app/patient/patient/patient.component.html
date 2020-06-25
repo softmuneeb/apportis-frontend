@@ -84,7 +84,7 @@
                 <input type="text" formControlName="zip" style="width: 100%;" class="form-control-theme textbox-height-class" id="zip">
             </div>
         </div>
-        <div class="row" *ngIf="isOrgAdmin">
+        <div class="row" >
             <div class="col-md-2 form-group required">
                 <label class="control-label label-page" for="clinics">Clinics</label>
             </div>
@@ -128,7 +128,7 @@
                 routerLink="/app/patient/list">Cancel</button>
             
               <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="savePatient(); "
-              [disabled]="userform.invalid || (isEnableClientMap && role != 'Clinician' && ! userInfo.clinicianId ) || (isOrgAdmin && !userform.controls['clinics'].value)">Save</button>
+              [disabled]="userform.invalid || (isEnableClientMap && role != 'Clinician' && ! userInfo.clinicianId ) || ( !userform.controls['clinics'].value)">Save</button>
             </div>
           </div>
         
