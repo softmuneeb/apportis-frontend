@@ -32,25 +32,19 @@
           </div>
 
         </div>
-        <div class="row" style="margin-bottom: 20px;">
-          <div class="col-md-6"> </div>
-          <div class="col-md-2">
-            <button class="btn btn-sm float-right btn-apportis-tertiary" (click)=onClose()>
-              Cancel</button>
+      
+        <div class="row" >
+          <div class="col-md-10" align='right'>
+            <div>
+              <button class="btn btn-sm btn-apportis-tertiary btn-cancel" (click)=onClose()>Cancel</button>    
+              <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " (click)=saveLicense()
+              [disabled]="!licenseForm.form.valid">{{btnLabel}}</button>
           </div>
-          <div class="col-md-2">
-            <button class="btn btn-sm float-right btn-apportis-tertiary" (click)=saveLicense()
-              [disabled]="!licenseForm.form.valid">
-              {{btnLabel}}</button>
-          </div>
-
-
         </div>
-
+      
       </div>
 
-
-
+      </div>
     </div>
 
   </form>
