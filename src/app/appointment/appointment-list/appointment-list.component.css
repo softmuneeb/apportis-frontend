@@ -23,7 +23,12 @@ padding-right: 10px!important;
     }
     @media (max-width: 768px) {
         .margintop{
-            margin-top: 5px!important;
+            margin-top: 6px!important;
+            }
+            .text-center{
+                padding-left: 0px !important;
+                padding-right: 5px !important;
+
             }
     }
     /* @media (min-width: 992px) {

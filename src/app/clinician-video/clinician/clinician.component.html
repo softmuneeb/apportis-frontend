@@ -208,8 +208,8 @@
             </div>
           </div>
           
-          <div class="card" *ngIf="patientdetails && patientId>0">
-            <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
+          <div class="card" *ngIf="patientdetails && patientId>0">    
+            <div class="card-link card-header card-back-color" style="cursor: pointer; " data-toggle="collapse"
               href="#collapseThree">
               <a class="card-back-color">
                 Patient Info
@@ -218,7 +218,7 @@
                 href="#collapseThree"></i>
             </div>
 
-            <div id="collapseThree" class="collapse" data-parent="#accordion">
+            <div id="collapseThree" class="collapse" data-parent="#accordion" style="overflow-y: scroll; overflow-x: hidden;">
               <div class="card-body" style="height: 140px;padding-top:10px!important;padding-bottom:10px!important;">
                 <span>
                   {{patientdetails.displayName}}<br>
