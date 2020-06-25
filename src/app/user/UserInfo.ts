@@ -31,6 +31,6 @@ export class UserInfo {
     teleHealthHours: string;
     clinicians: number[];
     clinicianId: number[];
-
+    clinicId:number[];
 
 }
