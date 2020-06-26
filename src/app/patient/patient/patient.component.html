@@ -43,6 +43,29 @@
         </div>
         <div class="row">
             <div class="col-md-2 form-group">
+                <label for="phone" class="control-label label-page">Date of Birth</label>
+            </div>
+            <div class="col-md-4">
+              <div class="input-group">
+                <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker" (bsValueChange)="onValueChange($event)"
+                formControlName="dob">
+                <div class="input-group-append cal-icon">
+                  <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()"
+                    type="button">
+                </div>            
+              </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2 form-group">
+                <label for="age" class="control-label label-page">Age</label>
+            </div>
+            <div class="col-md-4 form-group">
+                <input type="text" formControlName="age" style="width: 100%;" class="form-control-theme textbox-height-class" disabled>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-2 form-group">
                 <label for="address1" class="control-label label-page">Address 1</label>
             </div>
             <div class="col-md-4 form-group">

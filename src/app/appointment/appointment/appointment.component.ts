@@ -10,6 +10,7 @@ import { AdminService } from 'src/app/user/admin.service';
 import { debug } from 'util';
 import { UserService } from 'src/app/user/user.service';
 import { Constants } from 'src/app/app.constants';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-appointment',
@@ -48,6 +49,7 @@ export class AppointmentComponent implements OnInit {
     , public dialog: MatDialog
     , private adminService: AdminService,
     private userService: UserService
+    , public datepipe: DatePipe,
   ) { }
 
   ngOnInit() {
@@ -166,7 +168,19 @@ export class AppointmentComponent implements OnInit {
         this.clinician = this.appUserId
       }
       this.appointmentService.getAppointmentSlots(sDate, slotSize, this.clinician).subscribe((info: any) => {
-        this.schedules = info.slots;
+       // this.schedules = info.slots;
+       let selectedDt = this.datepipe.transform(this.selectedDate, 'yyyy-MM-dd');
+       let currentDt = this.datepipe.transform(new Date(), 'yyyy-MM-dd');
+         let slots = [];
+         let today = new Date();
+         today.setMinutes(today.getMinutes() + 15);
+         for (let i = 0; i < info.slots.length; i++) {
+           var dateObj = new Date(selectedDt + ' ' + info.slots[i].startTime);
+           if (dateObj >= today) {
+             slots.push(info.slots[i])
+           }
+         }
+         this.schedules = slots;
       })
     }
   }

@@ -11,6 +11,7 @@ import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { NotifierService } from "angular-notifier";
 import { OrgService } from 'src/app/organization/org.service';
 import { Constants } from 'src/app/app.constants';
+import { DatePipe } from '@angular/common';
 
 @Component({
     selector: 'app-patient',
@@ -29,7 +30,7 @@ export class PatientComponent implements OnInit {
     submitted = false;
     public allClinicianList: any = [];
     public clinicianList: any = [];
-
+    age: number = 0;
     
 public appuserId:number;
     timeZoneList: any = [];
@@ -43,8 +44,8 @@ public appuserId:number;
         , private patientService: PatientService
         , private router: Router
         , private route: ActivatedRoute
-        , private orgService: OrgService,
-
+        , private orgService: OrgService
+        , public datepipe: DatePipe,
         private notifier: NotifierService) { }
 
     ngOnInit(): void {
@@ -145,6 +146,7 @@ console.log("info",info);
         this.userInfo.address = new AddressInfo();
         this.userInfo.clinics = f.clinics;
         this.userInfo.phone = f.phone ? f.phone : null;
+        this.userInfo.dob = f.dob ? this.datepipe.transform(new Date(f.dob), 'yyyy-MM-dd') : null;
         this.userInfo.email = f.email;
         this.userInfo.address.address1 = this.userform.value.address1;
         this.userInfo.address.address2 = this.userform.value.address2;
@@ -182,6 +184,8 @@ console.log("info",info);
             'lastName': new FormControl(this.userInfo.lastName, Validators.required),
             'email': new FormControl(this.userInfo.email, [Validators.required, Validators.email]),
             'phone': new FormControl(this.userInfo.phone),
+            'dob' : new FormControl(this.userInfo.dob),
+            'age' : new FormControl(this.age),
             'address1': new FormControl(this.addressInfo.address1),
             'address2': new FormControl(this.addressInfo.address2),
             'city': new FormControl(this.addressInfo.city),
@@ -199,6 +203,8 @@ console.log("info",info);
             'lastName': new FormControl('', Validators.required),
             'email': new FormControl('', [Validators.required, Validators.email]),
             'phone': new FormControl(''),
+            'dob' : new FormControl(),
+            'age' : new FormControl(''),
             'address1': new FormControl(''),
             'address2': new FormControl(''),
             'city': new FormControl(''),
@@ -224,10 +230,24 @@ console.log("info",info);
     }
 
     onChange(param) {
-        debugger;
-        this.clinicianList = this.allClinicianList.filter((o) => param.value.includes(+o.clinicID));
-
-        
+        this.clinicianList = this.allClinicianList.filter((o) => param.value.includes(+o.clinicID));    
     }
+
+    onValueChange(event) {
+        this.age = 0;
+        if (event) {
+            const today = new Date();
+            const birthDate = new Date(event);
+            this.age = today.getFullYear() - birthDate.getFullYear();
+            const Month = today.getMonth() - birthDate.getMonth();
+            if (Month < 0 || (Month === 0 && today.getDate() < birthDate.getDate())) {
+                this.age--;
+            }
+        }
+        this.userform.patchValue({
+            'age': this.age
+        });
+    }
+
 
 }

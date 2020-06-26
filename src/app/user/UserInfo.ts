@@ -32,5 +32,5 @@ export class UserInfo {
     clinicians: number[];
     clinicianId: number[];
     clinicId:number[];
-
+    dob: any;
 }

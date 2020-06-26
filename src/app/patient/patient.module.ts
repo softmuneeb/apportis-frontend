@@ -9,6 +9,7 @@ import { PatientService } from './patient.service';
 import { MatTableModule } from '@angular/material';
 import { ApportisCommonModule } from "../common";
 import { PatientNoteComponent } from './patient-note/patient-note.component';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 //import { ClinicianVideoModule } from '../clinician-video/clinician-video.module';
 
 @NgModule({
@@ -25,6 +26,7 @@ import { PatientNoteComponent } from './patient-note/patient-note.component';
         MatTableModule,
         ApportisCommonModule,
      //   ClinicianVideoModule
+        BsDatepickerModule.forRoot()
     ],
     exports: [],
     providers: [
