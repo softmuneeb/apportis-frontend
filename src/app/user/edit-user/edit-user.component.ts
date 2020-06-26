@@ -10,6 +10,7 @@ import { MultiSelectDropdownComponent } from 'src/app/common/multi-select-dropdo
 import { AddressInfo } from 'src/app/user/AddressInfo';
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { NotifierService } from "angular-notifier";
+import { PatientService } from 'src/app/patient/patient.service';
 
 @Component({
   selector: 'edit-user',
@@ -40,25 +41,28 @@ export class EditUserComponent implements OnInit {
   showIsClientBook: boolean = false;
   isClientAppointmentBook: boolean = false;
   showClientBook_org: boolean = false;
+  userId: any;
 
 
-  constructor(private adminService: AdminService, private router: Router, private userService: UserService, private route: ActivatedRoute, private notifier: NotifierService) { }
+  constructor(private adminService: AdminService, private router: Router,
+    private patientService: PatientService, private userService: UserService, private route: ActivatedRoute, private notifier: NotifierService) { }
 
   ngOnInit() {
     if (this.route.snapshot.queryParams[""] != null) {
       this.getUser(this.route.snapshot.queryParams[""]);
+      this.userId = this.route.snapshot.queryParams[""];
     }
     this.getApplicationRole();
     this.getUserTimezone();
     this.getClientAppointmentBook();
   }
 
-  getClientAppointmentBook(){
+  getClientAppointmentBook() {
     this.adminService.getClientAppointmentBook().subscribe(
       (data: any) => {
-        if(data && data.isClientAppointmentBook == true){
+        if (data && data.isClientAppointmentBook == true) {
           this.isClientAppointmentBook = true;
-        this.showClientBook_org = true;
+          this.showClientBook_org = true;
         }
       }
     )
@@ -66,7 +70,7 @@ export class EditUserComponent implements OnInit {
 
 
   getUser(id: number) {
-    if (id > 0){
+    if (id > 0) {
       this.title = "Edit User";
       this.isEdit = true;
     }
@@ -112,13 +116,13 @@ export class EditUserComponent implements OnInit {
       }
     }
     this.isClinician = strRoleName == Role.Clinician ? true : false;
-    if (strRoleName == Role.ClinicAdmin ) {
+    if (strRoleName == Role.ClinicAdmin) {
       this.isClientAppointmentBook = false;
       this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;
-          let filter = this.clinicList.filter(obj => (obj.isClientAppointmentBook == true ));
-          if(filter.length){
+          let filter = this.clinicList.filter(obj => (obj.isClientAppointmentBook == true));
+          if (filter.length) {
             this.showIsClientBook = true;
           }
           this.showClinicField = true;
@@ -131,8 +135,8 @@ export class EditUserComponent implements OnInit {
       this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;
-          let filter = this.clinicList.filter(obj => (obj.isClientAppointmentBook == true ));
-          if(filter.length){
+          let filter = this.clinicList.filter(obj => (obj.isClientAppointmentBook == true));
+          if (filter.length) {
             this.showIsClientBook = true;
           }
           this.showClinicField = true;
@@ -157,47 +161,70 @@ export class EditUserComponent implements OnInit {
   }
 
   saveUser() {
-    if(this.isClinician == true){
+    if (this.isClinician == true) {
       this.userInfo.isClientAppointmentBook = this.isClientAppointmentBook;
     }
-    
+
+    if (this.userId > 0) {
+      if (this.isClinician) {
+        this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {
+          if (clinicsdata == "") {
+            this.saveUserConfirm();
+
+          }
+          else {
+
+            this.notifier.notify('error', 'You can not unmap the clinics since there are appointment schduled for ' + clinicsdata + '.');
+
+          }
+
+        });
+      }
+      else {
+        this.saveUserConfirm();
+      }
+    }
+
+    else {
+      this.saveUserConfirm();
+
+    }
+
+  }
+  saveUserConfirm() {
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
         if (data == "success") {
-          this.notifier.getConfig().behaviour.autoHide = 5000;
           this.notifier.notify('success', 'User Information has been saved!')
           this.router.navigate(["/app/user"])
         }
-        if (data == "exists") {
-          
+        else {
           this.notifier.notify('error', 'Email address already exists, please use a different email.');
         }
-      }
-    )
+      });
   }
-
   getUserTimezone() {
     this.userService.getUserTimezone().subscribe(
       (data: any) => {
         data = Object.entries(data);
         for (let timezone of data) {
-          this.timeZoneList.push({"fullName": timezone[0], "abbreviation": timezone[1][0]});
+          this.timeZoneList.push({ "fullName": timezone[0], "abbreviation": timezone[1][0] });
         }
       }
     )
   }
 
-  getUserClinic(id: number)  {
+  getUserClinic(id: number) {
     this.adminService.getClinicInfo(id).subscribe(
       (data: any) => {
-        
+
       }
     )
   }
 
 
   // setPosition(position) {
- 
+
   //   let addressInfo = new AddressInfo();
   //   addressInfo.latitude = position.coords.latitude;
   //   addressInfo.longitude = position.coords.longitude;

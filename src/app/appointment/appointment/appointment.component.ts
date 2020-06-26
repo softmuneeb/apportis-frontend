@@ -114,7 +114,7 @@ export class AppointmentComponent implements OnInit {
   private loadPatients() {
     this.appointmentService.getPatientslookup().subscribe((patients: any) => {
       this.patients = patients;
-
+      this.loadAppointmentTypes();
     })
   }
 

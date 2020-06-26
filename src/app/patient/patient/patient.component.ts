@@ -31,8 +31,8 @@ export class PatientComponent implements OnInit {
     public allClinicianList: any = [];
     public clinicianList: any = [];
     age: number = 0;
-    
-public appuserId:number;
+
+    public appuserId: number;
     timeZoneList: any = [];
     // for app user details
     appUserdata: any = [];
@@ -55,10 +55,10 @@ public appuserId:number;
             if (info) {
                 this.isEnableClientMap = info.isEnableClientMap
                 this.role = info.roles[0];
-                this.appuserId=info.apportisUserId;
+                this.appuserId = info.apportisUserId;
 
             }
-            
+
         });
         this.route.params.subscribe(param => {
             if (param['id']) {
@@ -69,7 +69,7 @@ public appuserId:number;
                         for (let timezone of data) {
                             this.timeZoneList.push({ "fullName": timezone[0], "abbreviation": timezone[1][0] });
                         }
-                        
+
                         this.mapingClinicianList();
 
 
@@ -100,18 +100,18 @@ public appuserId:number;
         this.orgService.getMappingClinicianList().subscribe((info: any) => {
             if (info) {
 
-console.log("info",info);
+                console.log("info", info);
 
-               this. allClinicianList=  info;
-        
+                this.allClinicianList = info;
+
                 ///get patient info
-                if(this.userId > 0){
-                this.patientService.getPatient(this.userId).subscribe((info: any) => {
-                    this.userInfo = info;
-                    this.addressInfo = info.address;
-                    this.initForm();
-                });
-            }
+                if (this.userId > 0) {
+                    this.patientService.getPatient(this.userId).subscribe((info: any) => {
+                        this.userInfo = info;
+                        this.addressInfo = info.address;
+                        this.initForm();
+                    });
+                }
             }
         });
     }
@@ -137,6 +137,7 @@ console.log("info",info);
 
 
     public savePatient() {
+        debugger;
         let f: any = this.userform.value;
         if (this.userInfo == null)
             this.userInfo = new UserInfo();
@@ -155,28 +156,61 @@ console.log("info",info);
         this.userInfo.address.zip = this.userform.value.zip;
         this.userInfo.email = f.email;
         this.userInfo.timeZone = this.userform.value.timeZone
-           if(this.role == Constants.Clinician ){
-        this.userInfo.clinicians = [this.appuserId];
+        if (this.role == Constants.Clinician) {
+            this.userInfo.clinicians = [this.appuserId];
+
+        }
+        else {
+            this.userInfo.clinicians = f.clinicians;
+
+        }
+        this.submitted = true;
+        if (this.userId > 0) {
+            this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {
+                if (clinicsdata == "") {
+
+                    this.patientService.CheckUnmappedClinicianwithAppointments(this.userId, this.userInfo.clinicians).subscribe((cliniciandata: any) => {
+
+                        if (cliniciandata == "") {
+
+                            this.savePatients(this.userInfo)
+                        }
+                        else {
+                            this.notifier.notify('error', 'You can not unmap the clinicians since there are appointment scheduled for  ' + cliniciandata);
+                        }
+                    });
+                }
+                else {
+                    this.notifier.notify('error', 'You can not unmap the clinics since there are appointment schduled for ' + clinicsdata);
+                }
+            });
+        }
+        else {
+            this.savePatients(this.userInfo)
+
+        }
 
     }
-    else{
-        this.userInfo.clinicians = f.clinicians;
 
-    } 
-        this.submitted = true;
+    savePatients(userInfo) {
 
-        this.patientService.savePatient(this.userInfo).subscribe((data: any) => {
+
+        this.patientService.savePatient(userInfo).subscribe((data: any) => {
             if (data == "success") {
                 this.notifier.getConfig().behaviour.autoHide = 5000;
                 this.notifier.notify('success', 'Client information has been saved!')
                 this.router.navigate(['app/patient/list']);
             }
-            if (data == "exists") {
+            else if (data == "exists") {
 
                 this.notifier.notify('error', 'Email address already exists, please use a different email.');
             }
-        })
+
+
+        });
     }
+
+
 
     initForm() {
         this.userform = this.fb.group({

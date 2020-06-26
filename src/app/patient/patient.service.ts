@@ -9,7 +9,7 @@ export class PatientService {
 
 
     constructor(private http: HttpClient) { }
-  
+
 
     public getPatients(patient: string, clinic: number) {
         return this.http.get(this.baseUrl + '/patient/list?patient=' + patient + '&clinic=' + clinic);
@@ -39,11 +39,11 @@ export class PatientService {
     public connectPatient(helpInfo) {
         return this.http.post(this.baseUrl + '/patient/ConnectPatient?appointmentId=' + helpInfo.appointmentId, helpInfo);
     }
-    public connectPatientWaitingRoom(patientId,clinicianId,waitingRoomId) {
-        return this.http.get(this.baseUrl + '/patient/ConnectPatientWaitingRoom?patientId=' + patientId+'&clinicianId='+clinicianId+'&waitingRoomId='+waitingRoomId);
+    public connectPatientWaitingRoom(patientId, clinicianId, waitingRoomId) {
+        return this.http.get(this.baseUrl + '/patient/ConnectPatientWaitingRoom?patientId=' + patientId + '&clinicianId=' + clinicianId + '&waitingRoomId=' + waitingRoomId);
     }
-    public patientConnected(helpInfo,zipcode,county,sessionId) {
-        return this.http.post(this.baseUrl + '/patient/PatientConnected?zipcode='+zipcode+'&county='+county+'&sessionId='+sessionId, helpInfo);
+    public patientConnected(helpInfo, zipcode, county, sessionId) {
+        return this.http.post(this.baseUrl + '/patient/PatientConnected?zipcode=' + zipcode + '&county=' + county + '&sessionId=' + sessionId, helpInfo);
     }
     public patientDeclinedAppointment(patientId, clinicianId) {
         return this.http.get(this.baseUrl + '/patient/PatientDeclined-Appointment?patientId=' + patientId + '&clinicianId=' + clinicianId);
@@ -72,8 +72,8 @@ export class PatientService {
         return this.http.post(this.baseUrl + '/patient/ContactInfo', info);
     }
 
-    public getPatientInfo(id: number,date:any) {
-        return this.http.get(this.baseUrl + '/patient/PatientInfo/?id=' + id+'&datetime='+date);
+    public getPatientInfo(id: number, date: any) {
+        return this.http.get(this.baseUrl + '/patient/PatientInfo/?id=' + id + '&datetime=' + date);
     }
 
     public insertSession(session: any) {
@@ -85,10 +85,10 @@ export class PatientService {
             SessionId: sessionId
         });
     }
-    public getSessionDurationDetails(s_id: number,date:any) {
-        return this.http.get(this.baseUrl + '/patient/sessionDuration/?s_id=' + s_id+'&datetime='+date);
+    public getSessionDurationDetails(s_id: number, date: any) {
+        return this.http.get(this.baseUrl + '/patient/sessionDuration/?s_id=' + s_id + '&datetime=' + date);
     }
-    
+
 
     public insertNotes(notes: any) {
         return this.http.post(this.baseUrl + '/patient/insertnotes', notes);
@@ -111,7 +111,7 @@ export class PatientService {
         return this.http.post(this.baseUrl + '/patient/invitation', info);
     }
 
- 
+
 
 
     public getanonymousId(code: string) {
@@ -119,12 +119,12 @@ export class PatientService {
     }
 
 
-    sendInvitation(info){
+    sendInvitation(info) {
 
         return this.http.post(this.baseUrl + '/patient/send-invitation', info);
 
     }
-   // public sendInvitation(uniqueId: string, sessionId, email: string) {
+    // public sendInvitation(uniqueId: string, sessionId, email: string) {
     //     let info: any = {
     //         UniqueId: uniqueId,
     //         SessionId: sessionId,
@@ -133,13 +133,34 @@ export class PatientService {
     //     return this.http.post(this.baseUrl + '/patient/send-invitation', info);
     // }
 
-    listOfInvitedClients(s_id){
+    listOfInvitedClients(s_id) {
 
-        return this.http.get(this.baseUrl + '/patient/invitationList/?s_id='+ s_id);
+        return this.http.get(this.baseUrl + '/patient/invitationList/?s_id=' + s_id);
     }
 
-    public validatetoken(token){
-        return this.http.get(this.baseUrl + '/patient/validation/?token='+ token);
+    public validatetoken(token) {
+        return this.http.get(this.baseUrl + '/patient/validation/?token=' + token);
     }
-    
+
+    //checking
+
+    public CheckUnmappedClinicswithAppointments(userId, clinics) {
+        let info: any = {
+            ApportisUserId: userId,
+            Clinics: clinics,
+             };
+       return this.http.post(this.baseUrl + '/user/CheckUnmappedClinicswithAppointments', info);
+
+    }
+    public CheckUnmappedClinicianwithAppointments(userId, clinicianIds) {
+        let info: any = {
+            ApportisUserId: userId,
+            Clinicians: clinicianIds,
+             };
+       return this.http.post(this.baseUrl + '/user/CheckUnmappedClinicianwithAppointments', info);
+
+    }
+
+
+
 }
