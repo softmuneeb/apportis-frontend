@@ -99,9 +99,6 @@ export class PatientComponent implements OnInit {
     mapingClinicianList() {
         this.orgService.getMappingClinicianList().subscribe((info: any) => {
             if (info) {
-
-                console.log("info", info);
-
                 this.allClinicianList = info;
 
                 ///get patient info
@@ -218,8 +215,8 @@ export class PatientComponent implements OnInit {
             'lastName': new FormControl(this.userInfo.lastName, Validators.required),
             'email': new FormControl(this.userInfo.email, [Validators.required, Validators.email]),
             'phone': new FormControl(this.userInfo.phone),
-            'dob' : new FormControl(this.userInfo.dob),
-            'age' : new FormControl(this.age),
+            'dob': new FormControl(this.userInfo.dob),
+            'age': new FormControl(this.age),
             'address1': new FormControl(this.addressInfo.address1),
             'address2': new FormControl(this.addressInfo.address2),
             'city': new FormControl(this.addressInfo.city),
@@ -237,8 +234,8 @@ export class PatientComponent implements OnInit {
             'lastName': new FormControl('', Validators.required),
             'email': new FormControl('', [Validators.required, Validators.email]),
             'phone': new FormControl(''),
-            'dob' : new FormControl(),
-            'age' : new FormControl(''),
+            'dob': new FormControl(),
+            'age': new FormControl(''),
             'address1': new FormControl(''),
             'address2': new FormControl(''),
             'city': new FormControl(''),
@@ -264,7 +261,14 @@ export class PatientComponent implements OnInit {
     }
 
     onChange(param) {
-        this.clinicianList = this.allClinicianList.filter((o) => param.value.includes(+o.clinicID));    
+        if (param.oldValue != null) {
+            this.userInfo.clinicianId = null;
+        }
+        this.clinicianList = this.allClinicianList.filter((o) => param.value.includes(+o.clinicID));
+
+
+
+
     }
 
     onValueChange(event) {
