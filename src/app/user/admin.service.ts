@@ -33,6 +33,13 @@ export class AdminService {
     return this.http.get(this.orgApiUrl + "/clinic");
   }
 
+  getClinicListByUserId(clientId){
+    return this.http.get(this.orgApiUrl + "/clinicList/?clientId=" + clientId);
+
+  }
+
+
+
   getClinicInfo(id: number) {
     return this.http.get(this.orgApiUrl + "/clinic/" + id);
   }

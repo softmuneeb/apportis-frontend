@@ -7,7 +7,7 @@
   <div class="patient-header row align-top" style="padding-right: 10px;">
     <div class="col-md-3  " *ngIf="!is_client">
       <label>Client:</label>
-      <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId" (select)="patientChange($event,clinicId)"
+      <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId" (select)="patientChange($event.itemData.patientId)"
         [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select client'" 
          ></ejs-dropdownlist>
     </div>
@@ -90,7 +90,7 @@
       <div class="col-md-4  " >
         <label>Client:</label>
         <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
-          [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select client'" (select)="patientChange($event,clinicId)"></ejs-dropdownlist>
+          [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select client'" (select)="patientChange($event.itemData.patientId)"></ejs-dropdownlist>
       </div>
      
       <div class="col-md-4">

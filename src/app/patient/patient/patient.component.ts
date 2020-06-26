@@ -27,7 +27,10 @@ export class PatientComponent implements OnInit {
     public userClinics: number[];
     //public clinicianId: number;
     submitted = false;
+    public allClinicianList: any = [];
     public clinicianList: any = [];
+
+    
 public appuserId:number;
     timeZoneList: any = [];
     // for app user details
@@ -96,8 +99,10 @@ public appuserId:number;
         this.orgService.getMappingClinicianList().subscribe((info: any) => {
             if (info) {
 
+console.log("info",info);
 
-                this.clinicianList = info;
+               this. allClinicianList=  info;
+        
                 ///get patient info
                 if(this.userId > 0){
                 this.patientService.getPatient(this.userId).subscribe((info: any) => {
@@ -217,4 +222,12 @@ public appuserId:number;
             }
         )
     }
+
+    onChange(param) {
+        debugger;
+        this.clinicianList = this.allClinicianList.filter((o) => param.value.includes(+o.clinicID));
+
+        
+    }
+
 }

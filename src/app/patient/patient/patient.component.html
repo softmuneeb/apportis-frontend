@@ -91,7 +91,7 @@
             <div class="col-md-4 form-group required">
                 <multi-select-dropdown formControlName="clinics" [textField]="'clinicName'" [valueField]="'clinicId'"
                     [textField]="'clinicName'" [dataSource]="clinicList" [showSelectAll]="true"
-                    [(ngModel)]="userInfo.clinicId"
+                    [(ngModel)]="userInfo.clinicId" (CheckChange)="onChange($event)"
                     [ngClass]="{ 'is-invalid': (f.clinics.touched||submitted)  && f.clinics.errors }">
                 </multi-select-dropdown>
             </div>
