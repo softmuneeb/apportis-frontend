@@ -57,6 +57,13 @@
           <a title="Delete" class="grid-link">
             <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                 (click)="confirmDelete(ulObj)"></i></span>
+          </a>&nbsp;
+          <a title="Resend" class="grid-link" *ngIf="!ulObj.isActive">
+            <span class="grid-icon">
+              <!-- <i class="fa fa-paper-plane" aria-hidden="true"></i> -->
+              <i class="fa fa-paper-plane"
+              aria-hidden="true" (click)="resendInvitation(ulObj)"></i>
+            </span> 
           </a>
         </td>
       </tr>
@@ -76,6 +83,20 @@
         (click)="delete()">Confirm</button>
       <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
         class="btn btn-apportis-primary-theme btn-block" (click)="cancelDelete()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="info-popup" style="width:315px;" *ngIf="resendInvitationConfirm">
+  <div style="margin:12px;">
+    <div style="margin-left:10px;">
+      <div>Are you sure that you want to resend invitation?</div>
+    </div>
+    <div style="margin-top: 10px;margin-left: 10px;">
+      <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
+        (click)="resend()">Resend</button>
+      <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+        class="btn btn-apportis-primary-theme btn-block" (click)="cancelResend()">Cancel</button>
     </div>
   </div>
 </div>

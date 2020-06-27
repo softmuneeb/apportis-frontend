@@ -28,6 +28,8 @@ export class UserListComponent implements OnInit {
   //Check and item for delete
   deleteConfirm: boolean = false;
   itemTobeDeleted: UserInfo;
+  resendInvitationConfirm: boolean = false;
+  userData: any = null;
   
   constructor(
     private userService: UserService
@@ -116,5 +118,27 @@ export class UserListComponent implements OnInit {
 
   cancelDelete(){
     this.deleteConfirm = false;
+  }
+
+  resendInvitation(data) {
+    this.resendInvitationConfirm = true;
+    this.userData = data;
+  }
+
+  cancelResend(){
+    this.resendInvitationConfirm = false;
+  }
+
+  resend() {
+    
+    this.userService.resendInvitation(this.userData).subscribe(
+      (data: any) => {
+        this.getUserList();
+        if (data.status) {
+          this.notifier.notify('success', 'Invitation has been resend')
+        }
+        this.resendInvitationConfirm = false;
+      }
+    )
   }
 }
