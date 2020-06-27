@@ -28,6 +28,9 @@ export class PatientListComponent implements OnInit {
 
     appUserdata: any = [];
     role: string;
+    resendInvitationConfirm: boolean = false;
+    patientData: any = null;
+    userData: UserInfo = new UserInfo();
 
     constructor(
         private adminService: AdminService
@@ -123,5 +126,29 @@ export class PatientListComponent implements OnInit {
             this.role = info.roles[0];
           }
         });
+      }
+
+      resendInvitation(data) {
+        this.resendInvitationConfirm = true;
+        this.patientData = data;
+      }
+    
+      cancelResend(){
+        this.resendInvitationConfirm = false;
+      }
+    
+      resend() {
+        this.userData.apportisUserId = this.patientData.patientId;
+        this.userData.firstName = this.patientData.firstName;
+        this.userData.email = this.patientData.email;
+        this.userService.resendInvitation(this.userData).subscribe(
+          (data: any) => {
+            this.loadPatients();
+            if (data.status) {
+              this.notifier.notify('success', 'Invitation has been resend')
+            }
+            this.resendInvitationConfirm = false;
+          }
+        )
       }
 }

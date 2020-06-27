@@ -45,7 +45,13 @@
                     <a title="Delete" class="grid-link">
                         <span *ngIf="pl.isDelete" class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                                 (click)="confirmDelete(pl)"></i></span>
-                    </a>
+                    </a>&nbsp;
+                    <a title="Resend" class="grid-link" *ngIf="!pl.isActive">
+                        <span class="grid-icon">
+                          <i class="fa fa-paper-plane"
+                          aria-hidden="true" (click)="resendInvitation(pl)"></i>
+                        </span> 
+                      </a>
                 </td>
                 <td *ngIf="role == 'Clinician'">
                     <a title="View" class="grid-link" (click)="openNote(pl)">
@@ -70,3 +76,17 @@
         </div>
     </div>
 </div>
+
+<div class="info-popup" style="width:315px;" *ngIf="resendInvitationConfirm">
+    <div style="margin:12px;">
+      <div style="margin-left:10px;">
+        <div>Are you sure that you want to resend invitation?</div>
+      </div>
+      <div style="margin-top: 10px;margin-left: 10px;">
+        <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
+          (click)="resend()">Resend</button>
+        <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+          class="btn btn-apportis-primary-theme btn-block" (click)="cancelResend()">Cancel</button>
+      </div>
+    </div>
+  </div>
