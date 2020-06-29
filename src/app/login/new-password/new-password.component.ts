@@ -6,6 +6,7 @@ import { UserToken } from '../UserToken';
 import { HttpErrorResponse } from '@angular/common/http';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { NotifierService } from "angular-notifier";
+import { OrgService } from 'src/app/organization/org.service';
 
 @Component({
   selector: 'app-new-password',
@@ -21,13 +22,22 @@ export class NewPasswordComponent implements OnInit {
 
   userToken: UserToken = new UserToken();
   tokenIsValid: boolean=true;
+  orgUrl: string = null;
+  url: any;
 
   constructor(private userService: UserService, 
     private router: Router, 
     private route: ActivatedRoute,
-    private notifier: NotifierService) { }
+    private notifier: NotifierService,
+    private orgservice: OrgService) {
+      this.url = window.location.hostname;
+     }
 
   ngOnInit() {
+    var cname={"cname":this.url}
+    this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
+      this.orgUrl = res.orgLogoUrl;
+    });
     this.route.queryParams.subscribe(params => {
       this.userToken.UserTokenId = params["token"];
     });

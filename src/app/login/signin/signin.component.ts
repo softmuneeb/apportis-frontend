@@ -40,6 +40,7 @@ export class SigninComponent implements OnInit {
   secretCode: string;
   url: any;
   enableHelpnow: boolean = false;
+  orgUrl: string = null;
 
   constructor(private userService: UserService
     , private fb: FormBuilder
@@ -59,8 +60,9 @@ export class SigninComponent implements OnInit {
 
     var cname={"cname":this.url}
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
-      if (res == true) {
-        this.enableHelpnow = true;
+      this.orgUrl = res.orgLogoUrl;
+      if (res.isShowHelpNow == true) {
+        this.enableHelpnow = true; 
       }
       else {
         this.enableHelpnow = false

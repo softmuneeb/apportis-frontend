@@ -5,6 +5,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { UserToken } from '../UserToken';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NotifierService } from "angular-notifier";
+import { OrgService } from 'src/app/organization/org.service';
 
 @Component({
   selector: 'app-reset-password',
@@ -16,13 +17,20 @@ export class ResetPasswordComponent implements OnInit {
   userEmail: string;
   confirmEmail: string;
   tokenIsValid: boolean = false;
-
+  orgUrl: string = null;
+  url: any;
   userInfo: UserInfo = new UserInfo();
 
   constructor(private userService: UserService, private router: Router, private route: ActivatedRoute,
-    private notifier: NotifierService) { }
+    private notifier: NotifierService, private orgservice: OrgService) { 
+      this.url = window.location.hostname;
+    }
 
   ngOnInit() {
+    var cname={"cname":this.url}
+    this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
+      this.orgUrl = res.orgLogoUrl;
+    });
   }
 
   onSubmit() {
