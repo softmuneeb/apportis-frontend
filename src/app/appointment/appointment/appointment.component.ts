@@ -168,19 +168,19 @@ export class AppointmentComponent implements OnInit {
         this.clinician = this.appUserId
       }
       this.appointmentService.getAppointmentSlots(sDate, slotSize, this.clinician).subscribe((info: any) => {
-       // this.schedules = info.slots;
-       let selectedDt = this.datepipe.transform(this.selectedDate, 'yyyy-MM-dd');
-       let currentDt = this.datepipe.transform(new Date(), 'yyyy-MM-dd');
-         let slots = [];
-         let today = new Date();
-         today.setMinutes(today.getMinutes() + 15);
-         for (let i = 0; i < info.slots.length; i++) {
-           var dateObj = new Date(selectedDt + ' ' + info.slots[i].startTime);
-           if (dateObj >= today) {
-             slots.push(info.slots[i])
-           }
-         }
-         this.schedules = slots;
+        // this.schedules = info.slots;
+        let selectedDt = this.datepipe.transform(this.selectedDate, 'yyyy-MM-dd');
+        let currentDt = this.datepipe.transform(new Date(), 'yyyy-MM-dd');
+        let slots = [];
+        let today = new Date();
+        today.setMinutes(today.getMinutes() + 15);
+        for (let i = 0; i < info.slots.length; i++) {
+          var dateObj = new Date(selectedDt + ' ' + info.slots[i].startTime);
+          if (dateObj >= today) {
+            slots.push(info.slots[i])
+          }
+        }
+        this.schedules = slots;
       })
     }
   }
@@ -313,7 +313,7 @@ export class AppointmentComponent implements OnInit {
     this.slotSizeId = null;
     this.typeId = null;
     this.patientId = pid;
-    this.clinicId=null;
+    this.clinicId = null;
 
     this.adminService.getClinicListByUserId(pid).subscribe(
       (data: any) => {

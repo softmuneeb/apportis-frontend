@@ -10,7 +10,8 @@
                 <label class="control-label label-page" for="firstName">First Name</label>
             </div>
             <div class="col-md-4 form-group required">
-                <input type="text" required formControlName="firstName" style="width: 100%;" class="form-control-theme textbox-height-class"
+                <input type="text" required formControlName="firstName" style="width: 100%;"
+                    class="form-control-theme textbox-height-class"
                     [ngClass]="{ 'is-invalid': (f.firstName.touched||submitted)  && f.firstName.errors }" />
             </div>
         </div>
@@ -19,8 +20,8 @@
                 <label class="control-label label-page" for="lastName">Last name</label>
             </div>
             <div class="col-md-4 form-group required">
-                <input type="text" formControlName="lastName" style="width: 100%;" class="form-control-theme textbox-height-class"
-                    id="lastname" required
+                <input type="text" formControlName="lastName" style="width: 100%;"
+                    class="form-control-theme textbox-height-class" id="lastname" required
                     [ngClass]="{ 'is-invalid': (f.lastName.touched||submitted)  && f.lastName.errors }">
             </div>
         </div>
@@ -29,8 +30,10 @@
                 <label class="control-label label-page" for="email">Email</label>
             </div>
             <div class="col-md-4 form-group required">
-                <input type="email" formControlName="email" style="width: 100%;" class="form-control-theme textbox-height-class" id="email"
-                    required [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }" [attr.disabled]="userId?'':null">
+                <input type="email" formControlName="email" style="width: 100%;"
+                    class="form-control-theme textbox-height-class" id="email" required
+                    [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }"
+                    [attr.disabled]="userId?'':null">
             </div>
         </div>
         <div class="row">
@@ -38,7 +41,8 @@
                 <label for="phone" class="control-label label-page">Phone number</label>
             </div>
             <div class="col-md-4 form-group">
-                <input type="text" formControlName="phone" style="width: 100%;" class="form-control-theme textbox-height-class" id="phone">
+                <input type="text" formControlName="phone" style="width: 100%;"
+                    class="form-control-theme textbox-height-class" id="phone">
             </div>
         </div>
         <div class="row">
@@ -46,14 +50,14 @@
                 <label for="phone" class="control-label label-page">Date of Birth</label>
             </div>
             <div class="col-md-4">
-              <div class="input-group">
-                <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker" (bsValueChange)="onValueChange($event)"
-                formControlName="dob">
-                <div class="input-group-append cal-icon">
-                  <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()"
-                    type="button">
-                </div>            
-              </div>
+                <div class="input-group">
+                    <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
+                        (bsValueChange)="onValueChange($event)" formControlName="dob">
+                    <div class="input-group-append cal-icon">
+                        <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()"
+                            type="button">
+                    </div>
+                </div>
             </div>
         </div>
         <div class="row">
@@ -61,7 +65,8 @@
                 <label for="age" class="control-label label-page">Age</label>
             </div>
             <div class="col-md-4 form-group">
-                <input type="text" formControlName="age" style="width: 100%;" class="form-control-theme textbox-height-class" disabled>
+                <input type="text" formControlName="age" style="width: 100%;"
+                    class="form-control-theme textbox-height-class" disabled>
             </div>
         </div>
         <div class="row">
@@ -69,8 +74,8 @@
                 <label for="address1" class="control-label label-page">Address 1</label>
             </div>
             <div class="col-md-4 form-group">
-                <input type="text" formControlName="address1" style="width: 100%;" class="form-control-theme textbox-height-class"
-                    id="address1">
+                <input type="text" formControlName="address1" style="width: 100%;"
+                    class="form-control-theme textbox-height-class" id="address1">
             </div>
         </div>
         <div class="row">
@@ -78,8 +83,8 @@
                 <label for="address2" class="control-label label-page">Address 2</label>
             </div>
             <div class="col-md-4 form-group">
-                <input type="text" formControlName="address2" style="width: 100%;" class="form-control-theme textbox-height-class"
-                    id="address2">
+                <input type="text" formControlName="address2" style="width: 100%;"
+                    class="form-control-theme textbox-height-class" id="address2">
             </div>
         </div>
         <div class="row">
@@ -87,7 +92,8 @@
                 <label for="city" class="control-label label-page">City</label>
             </div>
             <div class="col-md-4 form-group">
-                <input type="text" formControlName="city" style="width: 100%;" class="form-control-theme textbox-height-class" id="city">
+                <input type="text" formControlName="city" style="width: 100%;"
+                    class="form-control-theme textbox-height-class" id="city">
             </div>
         </div>
         <div class="row">
@@ -96,7 +102,8 @@
             </div>
             <div class="col-md-4 form-group">
 
-                <input type="text" formControlName="state" style="width: 100%;" class="form-control-theme textbox-height-class" id="state">
+                <input type="text" formControlName="state" style="width: 100%;"
+                    class="form-control-theme textbox-height-class" id="state">
             </div>
         </div>
         <div class="row">
@@ -104,10 +111,11 @@
                 <label for="zip" class="control-label label-page">Zipcode</label>
             </div>
             <div class="col-md-4 form-group">
-                <input type="text" formControlName="zip" style="width: 100%;" class="form-control-theme textbox-height-class" id="zip">
+                <input type="text" formControlName="zip" style="width: 100%;"
+                    class="form-control-theme textbox-height-class" id="zip">
             </div>
         </div>
-        <div class="row" >
+        <div class="row">
             <div class="col-md-2 form-group required">
                 <label class="control-label label-page" for="clinics">Clinics</label>
             </div>
@@ -124,10 +132,10 @@
                 <label class="control-label label-page" for="clinicians">Clinician</label>
             </div>
             <div class="col-md-4 form-group required">
-                <multi-select-dropdown formControlName="clinicians"  [valueField]="'clinicianId'"
+                <multi-select-dropdown formControlName="clinicians" [valueField]="'clinicianId'"
                     [textField]="'clinicianName'" [dataSource]="clinicianList" [showSelectAll]="true"
-                    [(ngModel)]="userInfo.clinicianId" >
-                </multi-select-dropdown>        
+                    [(ngModel)]="userInfo.clinicianId">
+                </multi-select-dropdown>
             </div>
         </div>
         <div class="row" *ngIf="isOrgAdmin">
@@ -143,18 +151,19 @@
         </div>
 
 
-        <div class="row" >
+        <div class="row">
 
             <div class="col-md-6 " align='right'>
-              <div >
-                <button  class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
-                routerLink="/app/patient/list">Cancel</button>
-            
-              <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="savePatient(); "
-              [disabled]="userform.invalid || (isEnableClientMap && role != 'Clinician' && ! userInfo.clinicianId ) || ( !userform.controls['clinics'].value)">Save</button>
+                <div>
+                    <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
+                        routerLink="/app/patient/list">Cancel</button>
+
+                    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
+                        (click)="savePatient(); "
+                        [disabled]="userform.invalid || (isEnableClientMap && role != 'Clinician' && ! userInfo.clinicianId ) || ( !userform.controls['clinics'].value)">Save</button>
+                </div>
             </div>
-          </div>
-        
+
         </div>
 
     </form>

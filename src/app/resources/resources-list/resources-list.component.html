@@ -12,42 +12,42 @@
 </div>
 <div class="row">
 
-<div class="col-md-7"></div>
-<div class="col-md-5" >
+    <div class="col-md-7"></div>
+    <div class="col-md-5">
 
-    <div class=" search-box-align">
-        <div class="input-icons">
-            <i class="fas fa-search" style="padding:7px;"></i>
-            <input class="search-txt-box form-control  " type="text" [(ngModel)]="searchText" autocomplete="true">
+        <div class=" search-box-align">
+            <div class="input-icons">
+                <i class="fas fa-search" style="padding:7px;"></i>
+                <input class="search-txt-box form-control  " type="text" [(ngModel)]="searchText" autocomplete="true">
+            </div>
+
+
         </div>
 
-
     </div>
-
-</div>
 </div>
 
-<div class="table-responsive"  style="padding:15px;">
+<div class="table-responsive" style="padding:15px;">
     <!-- <div class="table-responsive" style="padding:15px;"></div> -->
     <table class="table table-striped table-sm ">
         <thead>
             <tr>
                 <th scope="col" class="col1">Title</th>
-                <th scope="col" class="col2" >Description</th>
+                <th scope="col" class="col2">Description</th>
                 <!-- <th scope="col" >Location</th> -->
                 <th scope="col" class="col3">Category</th>
                 <th scope="col" class="col4" *ngIf="is_Org_or_Cli_admin">Clinic</th>
                 <th scope="col" class="col5">Date Uploaded</th>
-                <th scope="col"  class="col7">Uploaded By</th>
-                <th scope="col"  class="col6">Action</th>
+                <th scope="col" class="col7">Uploaded By</th>
+                <th scope="col" class="col6">Action</th>
             </tr>
         </thead>
         <tbody>
             <tr *ngFor="let element of resourceList  | filter:searchText">
                 <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
-                <td style="max-width: 10%;" class=" col2" > {{element.description}}</td>
+                <td style="max-width: 10%;" class=" col2"> {{element.description}}</td>
                 <td style="max-width: 10%;" class="col3"> {{element.category }}</td>
-                <td style="max-width: 10%;" class="col4" *ngIf="is_Org_or_Cli_admin"> {{element.clinicName}} </td>
+                <td style="max-width: 8%;" class="col4" *ngIf="is_Org_or_Cli_admin"> {{element.clinicName}} </td>
                 <td style="max-width: 10%;" class="col5">{{element.createTs | date}} </td>
                 <td style="max-width: 10%;" class="col7">{{element.uploadedBy}}</td>
 
@@ -56,8 +56,9 @@
                         <span class="grid-icon"><i class="fas fa-download" aria-hidden="true"
                                 (click)=" downloadFile(element.docUrl)"></i></span>
                     </a>
-                  
-                    <a title="Edit" class="grid-link" (click)="editResource(element.resourceId)" *ngIf="is_Org_or_Cli_admin" >
+
+                    <a title="Edit" class="grid-link" (click)="editResource(element.resourceId)"
+                        *ngIf="is_Org_or_Cli_admin">
                         <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
                     </a>
                     <a title="Delete" class="grid-link" *ngIf="is_Org_or_Cli_admin" style="padding-left: 8px;">

@@ -70,14 +70,14 @@ export class PatientComponent implements OnInit {
                             this.timeZoneList.push({ "fullName": timezone[0], "abbreviation": timezone[1][0] });
                         }
 
-                        this.mapingClinicianList();
+                        this.getPatientInfo();
+
 
 
                     }
                 )
             }
             else {
-                this.mapingClinicianList();
 
                 this.getUserTimezone();
             }
@@ -91,26 +91,21 @@ export class PatientComponent implements OnInit {
         this.adminService.getClinicList().subscribe(
             (data: any) => {
                 this.clinicList = data;
+
             }
         )
 
     }
 
-    mapingClinicianList() {
-        this.orgService.getMappingClinicianList().subscribe((info: any) => {
-            if (info) {
-                this.allClinicianList = info;
+    getPatientInfo() {
 
-                ///get patient info
-                if (this.userId > 0) {
-                    this.patientService.getPatient(this.userId).subscribe((info: any) => {
-                        this.userInfo = info;
-                        this.addressInfo = info.address;
-                        this.initForm();
-                    });
-                }
-            }
+        //              
+        this.patientService.getPatient(this.userId).subscribe((info: any) => {
+            this.userInfo = info;
+            this.addressInfo = info.address;
+            this.initForm();
         });
+
     }
     public showClinics() {
         if (this.userService.CurrentUser) {
@@ -134,7 +129,6 @@ export class PatientComponent implements OnInit {
 
 
     public savePatient() {
-        debugger;
         let f: any = this.userform.value;
         if (this.userInfo == null)
             this.userInfo = new UserInfo();
@@ -261,12 +255,21 @@ export class PatientComponent implements OnInit {
     }
 
     onChange(param) {
+
         if (param.oldValue != null) {
             this.userInfo.clinicianId = null;
         }
-        this.clinicianList = this.allClinicianList.filter((o) => param.value.includes(+o.clinicID));
+
+        if (param.value.length > 0) {
 
 
+            this.orgService.getMappingClinicianList(param.value).subscribe((info: any) => {
+                if (info) { this.clinicianList = info; }
+            });
+        }
+        else {
+            this.clinicianList = [];
+        }
 
 
     }

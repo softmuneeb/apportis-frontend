@@ -71,6 +71,7 @@
     table.table tr th {
 
         padding: 5px 5px !important;
+        font-size: 12px;
 
 }
 th,td{
@@ -81,3 +82,18 @@ th,td{
 }
 
 }
+
+/* @media screen and (min-width: 1024px){
+    table.table tr th {
+
+        font-size: 12px;
+
+}
+th,td{
+    padding-left:5px !important;
+    font-size:12px;
+}
+
+} */
+
+

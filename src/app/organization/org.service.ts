@@ -9,7 +9,7 @@ import { HttpClient, HttpParams, HttpHeaders, HttpRequest } from '@angular/commo
 export class OrgService {
   public orgApiUrl = environment.apibaseUrl + "/organization";
   orgListLoad: boolean = false;
-  orgImageURL: string ='';
+  orgImageURL: string = '';
 
   constructor(private http: HttpClient) {
   }
@@ -19,25 +19,25 @@ export class OrgService {
   getOrganizationDetails(orgId) {
     return this.http.get(this.orgApiUrl + "/organizationdetails/?organizationId=" + orgId);
   }
-  saveOrganization(orgName: string, orgId, logoImage: any, appointmentTypesList: number[],themeId:string,organizationTypeId,waitingRoomlevelId, isClientAppointmentBook,isEnableClientMap) {
+  saveOrganization(orgName: string, orgId, logoImage: any, appointmentTypesList: number[], themeId: string, organizationTypeId, waitingRoomlevelId, isClientAppointmentBook, isEnableClientMap) {
     const details = new FormData();
     details.append('ClinicalOrgId', orgId);
     details.append('ClinicalOrgName', orgName);
     details.append('LogoImage', logoImage);
     details.append('ThemeId', themeId);
-    details.append('OrganizationTypeId',organizationTypeId);
-    details.append('WaitingRoomlevelId',waitingRoomlevelId);
+    details.append('OrganizationTypeId', organizationTypeId);
+    details.append('WaitingRoomlevelId', waitingRoomlevelId);
     details.append('IsClientAppointmentBook', isClientAppointmentBook);
     details.append('IsEnableClientMap', isEnableClientMap);
 
-    
+
     appointmentTypesList.forEach(element => {
       details.append('AppointmentTypes', JSON.stringify(element));
     });
 
     return this.http.post(this.orgApiUrl + "/SaveClinicalOrganisation", details);
   }
-  
+
   //Get organization based on the user org id
   getCurrentOrganizationDetails() {
     return this.http.get(this.orgApiUrl + "/organizationdetails");
@@ -49,24 +49,30 @@ export class OrgService {
     return this.http.get(this.orgApiUrl + "/orgtheme");
   }
 
-  getOrganizationType(){
+  getOrganizationType() {
     return this.http.get(this.orgApiUrl + "/organizationType");
 
 
   }
-  getWaitingRoomLevelType(){
+  getWaitingRoomLevelType() {
     return this.http.get(this.orgApiUrl + "/waitingRoomLeveltype");
 
 
   }
 
-  public checkorgansiationtype(cname){
-    return this.http.post(this.orgApiUrl + "/checkorgansiationtype",cname);
+  public checkorgansiationtype(cname) {
+    return this.http.post(this.orgApiUrl + "/checkorgansiationtype", cname);
   }
-  getMappingClinicianList(){
-    return this.http.get(this.orgApiUrl + "/mappingClinicianList");
+
+
+
+
+
+
+  getMappingClinicianList(clinicIds) {
+    return this.http.post(this.orgApiUrl + "/mappingClinicianList", clinicIds);
 
 
   }
-  
+
 }
