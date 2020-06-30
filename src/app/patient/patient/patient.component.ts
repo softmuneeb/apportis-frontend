@@ -146,7 +146,14 @@ export class PatientComponent implements OnInit {
         this.userInfo.address.state = this.userform.value.state;
         this.userInfo.address.zip = this.userform.value.zip;
         this.userInfo.email = f.email;
-        this.userInfo.timeZone = this.userform.value.timeZone
+        this.userInfo.timeZone = this.userform.value.timeZone;
+        // push to clinics array (Clinics added by admins)
+        if (this.userInfo.clinicsNotinAppuser != undefined && this.userInfo.clinicsNotinAppuser.length > 0) {
+            this.userInfo.clinicsNotinAppuser.forEach(element => {
+                this.userInfo.clinics.push(element)
+            });
+        }
+
         if (this.role == Constants.Clinician) {
             this.userInfo.clinicians = [this.appuserId];
 
@@ -184,8 +191,6 @@ export class PatientComponent implements OnInit {
     }
 
     savePatients(userInfo) {
-
-
         this.patientService.savePatient(userInfo).subscribe((data: any) => {
             if (data == "success") {
                 this.notifier.getConfig().behaviour.autoHide = 5000;

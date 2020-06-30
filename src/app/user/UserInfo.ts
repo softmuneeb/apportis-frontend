@@ -18,6 +18,7 @@ export class UserInfo {
     roleId: number;
     roleName: string;
     clinics: number[];
+    clinicsNotinAppuser?: number[]; 
     profileImageUrl:string;
     timeZone: string;
     license: any;
