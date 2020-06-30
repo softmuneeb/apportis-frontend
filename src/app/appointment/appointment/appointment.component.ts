@@ -43,6 +43,8 @@ export class AppointmentComponent implements OnInit {
   appUserId: any;
   clinicianName: any;
   clinicname: any[];
+  is_edit: boolean = true;
+  
   constructor(private appointmentService: AppointmentService
     , private router: Router
     , private route: ActivatedRoute
@@ -61,6 +63,10 @@ export class AppointmentComponent implements OnInit {
       if (params['id']) {
         this.appointmentId = params['id'];
 
+      }
+      else
+      {
+        this.is_edit=false;
       }
     });
 
@@ -323,7 +329,11 @@ export class AppointmentComponent implements OnInit {
         else {
           this.clinicList = data;
         }
+       // this.loadAppointmentTypes();
+       if(this.is_edit){
         this.loadAppointmentTypes();
+        this.is_edit=false;
+       }
       });
 
   }
