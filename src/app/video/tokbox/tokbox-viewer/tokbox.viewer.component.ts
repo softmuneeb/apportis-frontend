@@ -80,7 +80,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.name = "";
                 }
                 if (params['invitation'] != undefined && params['invitation']) {
-                    debugger;
                     if (params['token'] != undefined && params['token']) {
                         this.patientService.validatetoken(params['token']).subscribe(data => {
                             this.invitation = true;
