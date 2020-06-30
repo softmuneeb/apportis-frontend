@@ -44,6 +44,9 @@ export class NewPasswordComponent implements OnInit {
     this.userService.getUserToken(this.userToken.UserTokenId).subscribe(
       (data: any) => {
         this.tokenIsValid = true;
+      },
+      (err: HttpErrorResponse) => {
+        this.tokenIsValid = false;
       }
     )
   }
