@@ -36,7 +36,7 @@ export class NewPasswordComponent implements OnInit {
   ngOnInit() {
     var cname={"cname":this.url}
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
-      this.orgUrl = res.orgLogoUrl;
+     this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
     });
     this.route.queryParams.subscribe(params => {
       this.userToken.UserTokenId = params["token"];

@@ -29,7 +29,7 @@ export class ResetPasswordComponent implements OnInit {
   ngOnInit() {
     var cname={"cname":this.url}
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
-      this.orgUrl = res.orgLogoUrl;
+      this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
     });
   }
 
