@@ -7,5 +7,4 @@ export class docinfo {
     createTs:Date;
     clinicId:number[];
     resourceFile:File;
-    targetTypeId: number;
 }
