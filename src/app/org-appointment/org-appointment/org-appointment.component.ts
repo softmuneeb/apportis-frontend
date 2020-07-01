@@ -11,6 +11,7 @@ import { NotifierService } from "angular-notifier";
 import { UserService } from "src/app/user/user.service";
 import { AdminService } from "src/app/user/admin.service";
 import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
+import { Constants } from "src/app/app.constants";
 
 declare var $: any;
 
@@ -36,12 +37,12 @@ export class OrgAppointmentComponent implements OnInit {
     displayedColumns = ['slotSize', 'billingcode', 'appointmentTypeId'];
     dataSource: TableDataSource<any>;
     appSlotSizes: AppointmentSlot[] = [];
-    fee:number= 0;
-    isEdit:boolean=false;
-    isSelected:boolean=true;
-    isCharged:boolean=false;
-    is_clinic_admin:boolean=true; //  for view permision of fee row
-    is_paid_appoinment:boolean=false;
+    fee: number = 0;
+    isEdit: boolean = false;
+    isSelected: boolean = true;
+    isCharged: boolean = false;
+    is_clinic_admin: boolean = true; //  for view permision of fee row
+    is_paid_appoinment: boolean = false;
 
     apptInfo = new AppointmentInfo();
     role: string;
@@ -63,9 +64,9 @@ export class OrgAppointmentComponent implements OnInit {
                 this.role = info.roles[0];
                 if (this.role == "Clinic Admin") {
                     this.getClinicList();
-                    this.is_clinic_admin=true
+                    this.is_clinic_admin = true
                 } else {
-                    this.is_clinic_admin=false
+                    this.is_clinic_admin = false
                     this.getData();
                 }
             }
@@ -79,7 +80,7 @@ export class OrgAppointmentComponent implements OnInit {
         this.apptId = 0;
         this.route.params.subscribe(params => {
             if (params['apptId']) {
-                this.isEdit=true;
+                this.isEdit = true;
                 this.apptId = params['apptId'];
 
                 //commented to disable the validation checking at edit.
@@ -105,7 +106,7 @@ export class OrgAppointmentComponent implements OnInit {
                 );
             }
             else {
-                this.isEdit=false;
+                this.isEdit = false;
                 this.dataSource = new TableDataSource<any>(this.appSlotSizes, AppointmentSlot, this.apptValidator);
                 this.dataSource.datasourceSubject.subscribe(appSlotSize => {
                     this.appSlotSizes = appSlotSize;
@@ -121,8 +122,8 @@ export class OrgAppointmentComponent implements OnInit {
         this.apptInfo.AppointmentTypeName = this.apptTypeName;
         this.apptInfo.SlotSizes = this.appSlotSizes;
         this.apptInfo.ClinicIds = this.clinicIds;
-        
-        if(this.role == "Clinic Admin" && (this.clinicIds==undefined || this.clinicIds.length==0) ){
+
+        if (this.role == "Clinic Admin" && (this.clinicIds == undefined || this.clinicIds.length == 0)) {
             this.notifier.getConfig().behaviour.autoHide = 5000;
             this.notifier.notify('error', 'You should associate atleast one clinic to  an appointment type!');
         }
@@ -132,18 +133,46 @@ export class OrgAppointmentComponent implements OnInit {
         }
         else {
             this.isPageLoad = false;
-            this.apptService.saveOrgAppointment(this.apptInfo).subscribe(
-                (data: HttpResponse<any>) => {
-                    this.apptService.orgApptLoad = true;
-                    setTimeout(() => {
-                        this.notifier.getConfig().behaviour.autoHide = 5000;
-                        this.notifier.notify('success', 'Your information has been saved!');
+            if (this.role == Constants.Cliadmin && this.apptId > 0) {
+
+                this.apptService.existAnyAppoinmentsRelatedtoAppoinmentType(this.apptInfo).subscribe(
+                    (data: any) => {
+                        if (data.status != '') {
+                            this.notifier.notify('error', 'You can not edit appoinment type, since it is already associated with     ' + data.status + ' existing appoinments !');
+                        }
+                        else {
+                            this.saveOrganisationAppoinment();
+                        }
                     });
-                    this.router.navigate(['/app/appointmenttype/list']);
-                }
-            );
+            }
+            else {
+                this.saveOrganisationAppoinment();
+
+            }
+
+
         }
     }
+
+    saveOrganisationAppoinment() {
+
+
+        this.apptService.saveOrgAppointment(this.apptInfo).subscribe(
+            (data: HttpResponse<any>) => {
+                this.apptService.orgApptLoad = true;
+                setTimeout(() => {
+                    this.notifier.getConfig().behaviour.autoHide = 5000;
+                    this.notifier.notify('success', 'Your information has been saved!');
+                });
+                this.router.navigate(['/app/appointmenttype/list']);
+            }
+        );
+
+
+
+    }
+
+
 
     onChange() {
         this.apptTypeName = this.apptTypeName.trim();
@@ -164,15 +193,14 @@ export class OrgAppointmentComponent implements OnInit {
     }
 
     // This method associate to Delete Button.
-    onDelete(index: number,slot: any) {
+    onDelete(index: number, slot: any) {
         // Delete the corresponding entry from the list.
-        if(this.isEdit)
-        {
+        if (this.isEdit) {
             if (this.role == "Clinic Admin") {
                 //is check appointmentTypeId is associate with appointment.
                 this.apptService.getTypeAssociateWithAppointmentslot(slot.appointmentTypeSlotId).subscribe((data: boolean) => {
                     this.is_map_with_Appointment = data;
-                    if(this.is_map_with_Appointment==false){
+                    if (this.is_map_with_Appointment == false) {
                         this.slotDetails.splice(index, 1);
                     }
                     if (data) {
@@ -180,12 +208,12 @@ export class OrgAppointmentComponent implements OnInit {
                         this.notifier.notify('error', "You can not delete this appointment slot, since it is already associated with existing appointment(s)!");
                     }
                 });
-       
+
             }
             else if (this.role == "System Admin" || this.role == "Organization Admin") {
                 this.apptService.getTypeAssociateWithOrganizationClinic(this.apptId).subscribe((data: boolean) => {
                     this.is_map_with_Appointment = data;
-                    if(this.is_map_with_Appointment==false){
+                    if (this.is_map_with_Appointment == false) {
                         this.slotDetails.splice(index, 1);
                     }
                     if (data) {
@@ -196,45 +224,43 @@ export class OrgAppointmentComponent implements OnInit {
                             this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing clinic(s)!");
                     }
                 });
-      
+
             }
         }
-        else
-        {
+        else {
             this.slotDetails.splice(index, 1);
         }
 
-        
+
     }
     onEdit(content, slot: any, index: number) {
-        
+
         this.modelSlotsize = slot.slotSize;
         this.modelbillingcode = slot.billingCode;
-        this.fee=slot.fee;
-  
-        if(this.fee>0){
-            this.isCharged=true
+        this.fee = slot.fee;
+
+        if (this.fee > 0) {
+            this.isCharged = true
         }
 
-        if(this.isEdit)
-        {
+        if (this.isEdit) {
             if (this.role == "Clinic Admin") {
                 //is check appointmentTypeId is associate with appointment.
                 this.apptService.getTypeAssociateWithAppointmentslot(slot.appointmentTypeSlotId).subscribe((data: boolean) => {
                     this.is_map_with_Appointment = data;
-                    if(this.is_map_with_Appointment==false){
+                    if (this.is_map_with_Appointment == false) {
                         this.modalService.open(content, { centered: true }).result.then((result) => {
                             this.slotDetails[index].slotSize = this.modelSlotsize;
                             this.slotDetails[index].billingCode = this.modelbillingcode;
-                           
-                            if(this.isCharged){
-                                this.slotDetails[index].fee=this.fee
+
+                            if (this.isCharged) {
+                                this.slotDetails[index].fee = this.fee
                             }
-                            else{
-                                this.slotDetails[index].fee=0;
+                            else {
+                                this.slotDetails[index].fee = 0;
                             }
-                
-                            this.fee=0;
+
+                            this.fee = 0;
                             this.modelSlotsize = null;
                             this.modelbillingcode = "";
                         }
@@ -247,24 +273,24 @@ export class OrgAppointmentComponent implements OnInit {
                         this.notifier.notify('error', "You can not edit this appointment slot, since it is already associated with existing appointment(s)!");
                     }
                 });
-       
+
             }
             else if (this.role == "System Admin" || this.role == "Organization Admin") {
                 this.apptService.getTypeAssociateWithOrganizationClinic(this.apptId).subscribe((data: boolean) => {
                     this.is_map_with_Appointment = data;
-                    if(this.is_map_with_Appointment==false){
+                    if (this.is_map_with_Appointment == false) {
                         this.modalService.open(content, { centered: true }).result.then((result) => {
                             this.slotDetails[index].slotSize = this.modelSlotsize;
                             this.slotDetails[index].billingCode = this.modelbillingcode;
-                           
-                            if(this.isCharged){
-                                this.slotDetails[index].fee=this.fee
+
+                            if (this.isCharged) {
+                                this.slotDetails[index].fee = this.fee
                             }
-                            else{
-                                this.slotDetails[index].fee=0;
+                            else {
+                                this.slotDetails[index].fee = 0;
                             }
-                
-                            this.fee=0;
+
+                            this.fee = 0;
                             this.modelSlotsize = null;
                             this.modelbillingcode = "";
                         }
@@ -280,26 +306,26 @@ export class OrgAppointmentComponent implements OnInit {
                             this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing clinic(s)!");
                     }
                 });
-      
+
             }
 
 
         }
 
-        else{
+        else {
 
             this.modalService.open(content, { centered: true }).result.then((result) => {
                 this.slotDetails[index].slotSize = this.modelSlotsize;
                 this.slotDetails[index].billingCode = this.modelbillingcode;
-               
-                if(this.isCharged){
-                    this.slotDetails[index].fee=this.fee
+
+                if (this.isCharged) {
+                    this.slotDetails[index].fee = this.fee
                 }
-                else{
-                    this.slotDetails[index].fee="";
+                else {
+                    this.slotDetails[index].fee = "";
                 }
-    
-                this.fee=0;
+
+                this.fee = 0;
                 this.modelSlotsize = null;
                 this.modelbillingcode = "";
             }
@@ -317,11 +343,11 @@ export class OrgAppointmentComponent implements OnInit {
         this.modelbillingcode = "";
 
         const modalRef = this.modalService.open(content, { centered: true }).result.then((result) => {
-            this.slotDetails.push({ slotSize: this.modelSlotsize, billingCode: this.modelbillingcode ,fee:this.fee});
+            this.slotDetails.push({ slotSize: this.modelSlotsize, billingCode: this.modelbillingcode, fee: this.fee });
             this.appSlotSizes = this.slotDetails;
             this.modelSlotsize = null;
             this.modelbillingcode = "";
-            this.fee=0;
+            this.fee = 0;
         }, (reason) => {
             this.modalService.dismissAll();
         });
@@ -350,19 +376,19 @@ export class OrgAppointmentComponent implements OnInit {
         });
     }
 
-    onfreeclick(){
-        this.isCharged=false;
-        this.is_paid_appoinment=false;
+    onfreeclick() {
+        this.isCharged = false;
+        this.is_paid_appoinment = false;
     }
-    onchargeclick(){
-     
-        this.is_paid_appoinment=true;
-        this.fee=null
-        this.isCharged=true;
+    onchargeclick() {
+
+        this.is_paid_appoinment = true;
+        this.fee = null
+        this.isCharged = true;
     }
-    chargeEntered(fee){
-        if(0<fee){
-            this.is_paid_appoinment=false;
+    chargeEntered(fee) {
+        if (0 < fee) {
+            this.is_paid_appoinment = false;
         }
     }
 }

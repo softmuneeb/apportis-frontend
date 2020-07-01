@@ -40,4 +40,10 @@ export class OrgAppointmentService {
   public deleteAppointmentType(apptId: number) {
     return this.http.delete(this.orgAppApiUrl + '/delete/?orgAppointmentTypeId=' + apptId);
   }
+
+  existAnyAppoinmentsRelatedtoAppoinmentType(apptInfo) {
+    return this.http.post(this.orgAppApiUrl + "/existAnyAppoinmentsRelatedtoAppoinmentType", apptInfo)
+  }
+  
+
 }
