@@ -16,23 +16,23 @@ export class AddResourcesComponent implements OnInit {
   selectedFile: File = null;
   clinicList: any;
   categoryList: any;
-  Heading:string="Add Resource"
+  Heading: string = "Add Resource"
   public resourceInfo = new docinfo;
   resourceDetails: any;
-  resourceDetailsById:any=[];
+  resourceDetailsById: any = [];
 
   constructor(private modalService: NgbModal,
     private router: Router,
     public activeModal: NgbActiveModal,
     public adminService: AdminService,
     private resourceService: ResourcesService,
-    private resourceCategory:ResourceCategoryListService
+    private resourceCategory: ResourceCategoryListService
   ) { }
 
   // below code for file upload  
   fileUrl: string = "";
   isFileSet: boolean = false;
-  is_edit:boolean=false;
+  is_edit: boolean = false;
   public _resourceFileUrl: string;
 
   get resourceFileUrl(): any {
@@ -45,16 +45,20 @@ export class AddResourcesComponent implements OnInit {
   //
 
   ngOnInit() {
-    this.getCategoryList();
-    this.getClinicList();
-   
-   
-    if(this.id != null){
-      this.Heading="Edit Resources";
+
+    if (this.id != null) {
+      this.Heading = "Edit Resources";
       this.is_edit = true;
-      this.getDetails(this.id);
+      this.initilize();
+    }
+    else {
+      this.initilize();
     }
 
+  }
+
+  initilize() {
+    this.getClinicList();
   }
   //closePopup
   closeModal() {
@@ -66,32 +70,37 @@ export class AddResourcesComponent implements OnInit {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
         this.clinicList = data;
+        //load category
+        this.getCategoryList();
       });
   }
   //to get list of category 
   getCategoryList() {
     this.resourceCategory.getResourcecategoryList().subscribe((list: any) => {
       this.categoryList = list;
+      if (this.id > 0) {
+        this.getDetails(this.id);
+      }
     });
 
   }
 
   //submit to api
   saveResources(rid?) {
-    if(rid != null ){
-      this.resourceService.updateResource(rid,this.resourceInfo).subscribe((list: any) => {
+    if (rid != null) {
+      this.resourceService.updateResource(rid, this.resourceInfo).subscribe((list: any) => {
         this.resourceDetails = list;
-         this.closeModal();
+        this.closeModal();
       });
     }
-    else{
+    else {
       this.resourceInfo.resourceFile = this.selectedFile;
       this.resourceService.saveResource(this.resourceInfo).subscribe((list: any) => {
         this.resourceDetails = list;
         this.closeModal();
       });
     }
-   
+
 
   }
 
@@ -112,17 +121,17 @@ export class AddResourcesComponent implements OnInit {
     }
 
   }
-  getDetails(r_id){
+  getDetails(r_id) {
 
     this.resourceService.editResource(r_id).subscribe((details: any) => {
       this.resourceDetailsById = details;
-    
-if(details){
-  this.resourceInfo.documentTitle=details.documentTitle;
-  this.resourceInfo.description=details.description;
-  this.resourceInfo.clinicId=details.clinicId;
-  this.resourceInfo.categoryCd=details.categoryCd;
-}
+
+      if (details) {
+        this.resourceInfo.documentTitle = details.documentTitle;
+        this.resourceInfo.description = details.description;
+        this.resourceInfo.clinicId = details.clinicId;
+        this.resourceInfo.categoryCd = details.categoryCd;
+      }
 
 
     });
