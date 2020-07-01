@@ -306,7 +306,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
             label: '<i class="fas fa-fw fa-times"></i>',
             onClick: ({ event }: { event: CalendarEvent }): void => {
               if (this.isExist) {
-                this.notifier.notify('warning', 'You can not edit   schedule  , since it is already associated with existing appointment(s)!');
+                this.notifier.notify('error', 'You can not delete this schedule  , since it is already associated with existing appointment(s)!');
 
               }
               else {

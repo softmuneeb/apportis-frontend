@@ -8,6 +8,7 @@ import { areRangesOverlapping } from 'date-fns';
 import { NotifierService } from "angular-notifier";
 import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { DatePipe } from '@angular/common';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
     selector: 'app-special-day',
@@ -37,7 +38,9 @@ export class SpecialDayComponent implements OnInit {
 
     public oldName: string;
     public oldSpecialDayId: number = 0;
-
+    public isExist: boolean = false;
+    public deleteConfirm: boolean = false;
+    public itemTobeDeleted: any;
     @ViewChild('ctlMsgBox') ctlMsgBox;
 
     constructor(public dialog: MatDialog,
@@ -45,7 +48,7 @@ export class SpecialDayComponent implements OnInit {
         private notifier: NotifierService,
         private modalService: NgbModal,
         public datepipe: DatePipe,
-        ) { }
+    ) { }
 
     ngOnInit(): void {
         this.events = [];
@@ -81,13 +84,14 @@ export class SpecialDayComponent implements OnInit {
         this.events = [];
         this.specialDayId = null;
         this.eventId = 0;
-        this.isHourly=false;
+        this.isHourly = false;
+        this.isExist = false
     }
 
     public saveSpecialDay() {
 
         let startdate = new Date(this.specialDt).toLocaleDateString();
-       
+
         this.isInValid(startdate);
         if (this.validDate && this.validName) {
             this.specialDay = {};
@@ -106,7 +110,7 @@ export class SpecialDayComponent implements OnInit {
                 schedules.push(schedule);
             }
             this.specialDay.events = schedules;
-           
+
 
             this.scheduleService.saveSpecialDay(this.specialDay).subscribe(() => {
                 this.clearSpecialDay();
@@ -143,23 +147,32 @@ export class SpecialDayComponent implements OnInit {
         if (this.name.toLowerCase() == schName.toLowerCase())
             this.validName = false;
     }
-
+    delete() {
+        this.scheduleService.deleteSpecialDay(this.itemTobeDeleted).subscribe((data: any) => {
+          if (data.status != Constants.Exists) {
+            this.notifier.notify('success', 'Special day has been deleted');
+            this.loadSpecialDays();
+            this.clearSpecialDay();
+          }
+          else {
+            this.notifier.notify('error', 'You can not delete this special day , since it is already associated with existing appointment(s)!');
+    
+          }
+          this.deleteConfirm = false;  
+        });
+    
+      }
     public deleteSpecialDay(specialDay, e) {
         e.stopPropagation();
-
-        this.ctlMsgBox.confirm('Are you sure you want to delete this special day( ' + specialDay.name + ' )?', 'Delete Schedule',
-            () => {
-                this.scheduleService.deleteSpecialDay(specialDay.specialDayId).subscribe(() => {
-                    this.loadSpecialDays();
-                    this.clearSpecialDay();
-                });
-            });
+        this.deleteConfirm = true;
+        this.itemTobeDeleted = specialDay.specialDayId;
     }
 
     public editSpecialDay(specialday) {
         this.specialDayId = specialday.specialDayId;
         this.scheduleService.getSpecialDay(specialday.specialDayId).subscribe((info: any) => {
             this.name = info.name;
+            this.isExist = info.isexist;
             this.oldName = info.name;
             this.oldSpecialDayId = specialday.specialDayId;
             this.sdate = new Date(info.specialDt);
@@ -170,6 +183,10 @@ export class SpecialDayComponent implements OnInit {
                 this.addEvent(info.events[i], this.viewDate);
             }
             this.refresh.next();
+            if (this.isExist) {
+                this.notifier.notify('warning', 'You can not edit this special day , since it is already associated with existing appointment(s)!');
+
+            }
         });
     }
 
@@ -213,7 +230,7 @@ export class SpecialDayComponent implements OnInit {
                             //     data: { 'date': date, hideWeekDays: true, 'event': event }
                             // });
                             this.dialogRef = this.modalService.open(SchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
-                            this.dialogRef.componentInstance.data = { date: date, hideWeekDays: true, event: event, isHourly: this.isHourly };
+                            this.dialogRef.componentInstance.data = { date: date, hideWeekDays: true, event: event, isHourly: this.isHourly, isExist: this.isExist };
 
 
                             this.editEvent(date);
@@ -222,7 +239,13 @@ export class SpecialDayComponent implements OnInit {
                     {
                         label: '<i class="fas fa-fw fa-times"></i>',
                         onClick: ({ event }: { event: CalendarEvent }): void => {
-                            this.events = this.events.filter(iEvent => iEvent !== event);
+                            if (this.isExist) {
+                                this.notifier.notify('error', 'You can not delete this special day , since it is already associated with existing appointment(s)!');
+
+                            }
+                            else {
+                                this.events = this.events.filter(iEvent => iEvent !== event);
+                            }
                         }
                     }
                 ]
@@ -231,14 +254,6 @@ export class SpecialDayComponent implements OnInit {
     }
 
     private editEvent(date) {
-        // this.dialogRef.afterClosed().subscribe(data => {
-        //     if (data) {
-        //         for (let i = 0; i < data.weekdays.length; i++) {
-        //             this.addEvent(data, date);
-        //         }
-        //     }
-        //     this.refresh.next();
-        // });
         this.dialogRef.result.then((data) => {
             if (data) {
                 for (let i = 0; i < data.weekdays.length; i++) {
@@ -258,6 +273,10 @@ export class SpecialDayComponent implements OnInit {
         let date = new Date(this.viewDate);
         date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + time);
         return date;
+    }
+
+    cancelDelete(){
+        this.deleteConfirm = false;
     }
 }
 

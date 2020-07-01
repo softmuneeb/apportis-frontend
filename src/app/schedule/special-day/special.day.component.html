@@ -35,7 +35,7 @@
             <div class="col-md-3">
                 <div class="input-group">
                     <input type="text" class="form-control" placeholder="mm/dd/yyyy" name="dp" [(ngModel)]="specialDt" bsDatepicker
-                      #d="bsDatepicker" tabindex="2" >
+                      #d="bsDatepicker" tabindex="2" [disabled]="isExist" >
                     <div class="input-group-append cal-icon">
                       <img src="../../assets/calendar-normal.png" class="date-icon-cal" (click)="d.toggle()" type="button">
                     </div>
@@ -56,7 +56,7 @@
 
             <div class="col-md-2" style="padding-left: 0px;text-align:right;margin-top: 5px;">
             <!-- <input type="checkbox" name="hour" (change)="hourlyChange()" [(ngModel)]="isHourly" class="chk-box">Hourly -->
-            <button class="btn btn-apportis-primary-theme btn-block but"  (click)="saveSpecialDay();" [disabled]="(!name||!specialDt)" style="display: inline-block;margin-left: 10px;"
+            <button class="btn btn-apportis-primary-theme btn-block but"  (click)="saveSpecialDay();" [disabled]="(!name||!specialDt||isExist)" style="display: inline-block;margin-left: 10px;"
                    >Save</button>
             </div>
 
@@ -73,3 +73,16 @@
 </div>
 
 <app-msg-box #ctlMsgBox></app-msg-box>
+<div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
+    <div style="margin:12px;">
+        <div style="margin-left:10px;">
+            <div>Are you sure you want to delete this special day?</div>
+        </div>
+        <div style="margin-top: 10px;margin-left: 10px;">
+            <button style="width:100px;display: inline-block;margin-top:0px;"
+                class="btn btn-apportis-primary-theme btn-block" (click)="delete()">Confirm</button>
+            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">Cancel</button>
+        </div>
+    </div>
+  </div>
