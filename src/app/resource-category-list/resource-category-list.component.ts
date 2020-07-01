@@ -12,15 +12,15 @@ import { NotifierService } from 'angular-notifier';
 export class ResourceCategoryListComponent implements OnInit {
 
   resourceCategoryList: any = [];
-  categoryName:string;
-  description:string;
-  resource_id:number;
+  categoryName: string;
+  description: string;
+  resource_id: number;
   deleteConfirm: boolean = false;
-  nameExist:boolean=false;
+  nameExist: boolean = false;
   itemTobeDeleted: any;
   public categoryInfo = new ResourceCategoryDto;
 
-  constructor(private resourceCategory:ResourceCategoryListService,private modalService: NgbModal,private notifier: NotifierService) { }
+  constructor(private resourceCategory: ResourceCategoryListService, private modalService: NgbModal, private notifier: NotifierService) { }
 
   ngOnInit() {
     this.getResourceCategoryList();
@@ -28,7 +28,7 @@ export class ResourceCategoryListComponent implements OnInit {
 
   getResourceCategoryList() {
     this.resourceCategory.getResourcecategoryList().subscribe((list: any) => {
-            if (list) {
+      if (list) {
         this.resourceCategoryList = list;
       }
     });
@@ -38,109 +38,118 @@ export class ResourceCategoryListComponent implements OnInit {
   open(content) {
     this.categoryName = "";
     this.description = "";
-
+    this.resource_id = 0;
     const modalRef = this.modalService.open(content, { centered: true }).result.then((result) => {
-     
-      
+
+
     }, (reason) => {
-        this.modalService.dismissAll();
+      this.modalService.dismissAll();
     });
 
-}
+  }
 
-onEdit(content, info: any, index: number) {
-  this.resource_id=info.resourceCategoryId;
-  this.categoryName = info.categoryName;
-  this.description = info.description;
+  onEdit(content, info: any, index: number) {
+    this.resource_id = info.resourceCategoryId;
+    this.categoryName = info.categoryName;
+    this.description = info.description;
 
-  this.modalService.open(content, { centered: true }).result.then((result) => {
-  
+    this.modalService.open(content, { centered: true }).result.then((result) => {
+
       // this.resourceCategoryList[index].categoryName = this.categoryName;
       // this.resourceCategoryList[index].description = this.description;
 
       this.categoryName = null;
       this.description = "";
-  }
+    }
       , (reason) => {
-          this.modalService.dismissAll();
+        this.modalService.dismissAll();
       });
-}
+  }
 
-onSave(){
-  
-  this.categoryInfo.categoryName=this.categoryName,
-  this.categoryInfo.description= this.description
-  this.resourceCategory.checkCategoryNameExist(this.categoryInfo).subscribe((res: any) => {
+  onSave() {
 
-    if(res == true){
-      this.nameExist=true;
-      this.categoryName="";
-    }
-    else{
-  this.resourceCategory.saveResourceCategory(this.categoryInfo).subscribe((res: any) => {
-    this.modalService.dismissAll()
-    this.getResourceCategoryList();
-    
-  });
-    }
-    
-  });
-  
-}
+    this.categoryInfo.categoryName = this.categoryName;
+    this.categoryInfo.description = this.description;
+    this.categoryInfo.resourceCategoryId = this.resource_id;
+    this.resourceCategory.checkCategoryNameExist(this.categoryInfo).subscribe((res: any) => {
 
-textChange(){
-  this.nameExist=false;
-}
+      if (res == true) {
+        this.nameExist = true;
+        this.categoryName = "";
+      }
+      else {
+        this.resourceCategory.saveResourceCategory(this.categoryInfo).subscribe((res: any) => {
+          this.modalService.dismissAll()
+          this.getResourceCategoryList();
 
+        });
+      }
 
-onUpdate(){
-  
-  if(this.resource_id>0){
-    this.categoryInfo.resourceCategoryId=this.resource_id;
-    this.categoryInfo.categoryName=this.categoryName;
-    this.categoryInfo.description= this.description
-    this.resourceCategory.saveResourceCategory(this.categoryInfo).subscribe((res: any) => {
-      this.modalService.dismissAll()
-      this.getResourceCategoryList();
-      
     });
+
+  }
+
+  textChange() {
+    this.nameExist = false;
   }
 
 
-  
-}
+  onUpdate() {
 
-delete(){
-this.categoryInfo.resourceCategoryId=this.itemTobeDeleted.resourceCategoryId;
+    if (this.resource_id > 0) {
+      this.categoryInfo.resourceCategoryId = this.resource_id;
+      this.categoryInfo.categoryName = this.categoryName;
+      this.categoryInfo.description = this.description
+      this.resourceCategory.checkCategoryNameExist(this.categoryInfo).subscribe((res: any) => {
+        if (res == true) {
+          this.nameExist = true;
+          this.categoryName = "";
+        }
+        else {
+          this.resourceCategory.saveResourceCategory(this.categoryInfo).subscribe((res: any) => {
+            this.modalService.dismissAll()
+            this.getResourceCategoryList();
 
-  this.resourceCategory.checkCategorylinked(this.categoryInfo).subscribe((res: any) => {
-
-    if(res == true){
-    
-    this.deleteConfirm = false;
-    this.notifier.notify('error', 'Resource Category has been used in Resources, Cannot Delete')
-    }
-    else{
-      this.resourceCategory.deleteresourcesCategory(this.itemTobeDeleted.resourceCategoryId).subscribe((res: any) => {
-        this.notifier.notify('success', 'Resource Category has been deleted')
-        this.deleteConfirm = false;
-        this.getResourceCategoryList();
-        
+          });
+        }
       });
     }
-    
-  });
 
 
-}
 
-confirmDelete(deleteData) {
-  this.deleteConfirm = true;
-  this.itemTobeDeleted = deleteData;
-}
+  }
 
-cancelDelete() {
-  this.deleteConfirm = false;
-}
+  delete() {
+    this.categoryInfo.resourceCategoryId = this.itemTobeDeleted.resourceCategoryId;
+
+    this.resourceCategory.checkCategorylinked(this.categoryInfo).subscribe((res: any) => {
+
+      if (res == true) {
+
+        this.deleteConfirm = false;
+        this.notifier.notify('error', 'Resource Category has been used in Resources, Cannot Delete')
+      }
+      else {
+        this.resourceCategory.deleteresourcesCategory(this.itemTobeDeleted.resourceCategoryId).subscribe((res: any) => {
+          this.notifier.notify('success', 'Resource Category has been deleted')
+          this.deleteConfirm = false;
+          this.getResourceCategoryList();
+
+        });
+      }
+
+    });
+
+
+  }
+
+  confirmDelete(deleteData) {
+    this.deleteConfirm = true;
+    this.itemTobeDeleted = deleteData;
+  }
+
+  cancelDelete() {
+    this.deleteConfirm = false;
+  }
 
 }
