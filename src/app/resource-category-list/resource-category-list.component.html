@@ -64,7 +64,7 @@
               <div class="col-md-7 form-group">
                   <input type="text" class="form-control" required placeholder="Category Name" (change)="textChange()"
                       [(ngModel)]="categoryName" name="name" #name="ngModel" [ngClass]="{'not-valid': !categoryName && (name.touched)}">
-                      <span *ngIf="nameExist"><label class="label-page red"> Category Name already Exist !!</label></span>
+                      <span *ngIf="nameExist"><label class="label-page red"> Category name already exist !!</label></span>
               </div>
           </div>
           <div class="row form-group required">
@@ -114,7 +114,7 @@
               <div class="col-md-7 form-group">
                   <input type="text" class="form-control" required placeholder="Category Name"
                       [(ngModel)]="categoryName" name="name" #name="ngModel" (change)="textChange()" [ngClass]="{'not-valid': !categoryName && (name.touched)}">
-                      <span *ngIf="nameExist"><label class="label-page red"> Category Name already Exist !!</label></span>
+                      <span *ngIf="nameExist"><label class="label-page red"> Category name already exist !!</label></span>
               </div>
              </div>
           <div class="row form-group required">
