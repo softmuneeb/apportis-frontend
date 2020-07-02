@@ -20,6 +20,7 @@ export class AddResourcesComponent implements OnInit {
   public resourceInfo = new docinfo;
   resourceDetails: any;
   resourceDetailsById: any = [];
+  resourceTargetList: any = [];
 
   constructor(private modalService: NgbModal,
     private router: Router,
@@ -70,10 +71,21 @@ export class AddResourcesComponent implements OnInit {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
         this.clinicList = data;
-        //load category
-        this.getCategoryList();
+        //load target
+        this.getTargetList();
       });
   }
+
+  //to get list of target
+  getTargetList() {
+    this.resourceService.getTargetList().subscribe((list: any) => {
+      this.resourceTargetList = list;
+      //load category
+      this.getCategoryList();
+    });
+
+  }
+
   //to get list of category 
   getCategoryList() {
     this.resourceCategory.getResourcecategoryList().subscribe((list: any) => {
@@ -131,6 +143,7 @@ export class AddResourcesComponent implements OnInit {
         this.resourceInfo.description = details.description;
         this.resourceInfo.clinicId = details.clinicId;
         this.resourceInfo.categoryCd = details.categoryCd;
+        this.resourceInfo.targetTypeId = details.targetTypeId;
       }
 
 

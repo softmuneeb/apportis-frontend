@@ -39,6 +39,19 @@
 
     <div class="row ">
       <div class="col-md-4 form-group  required">
+        <label class="control-label label-page">Target</label>
+
+      </div>
+      <div class="col-md-8 form-group">
+        <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='resourceTargetList'
+        [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="resourceInfo.targetTypeId"
+        [class.is-invalid]="role.invalid && role.touched" placeholder="Select"></ejs-dropdownlist>
+      </div>
+    </div>
+
+
+    <div class="row ">
+      <div class="col-md-4 form-group  required">
         <label class="control-label label-page">Category</label>
 
       </div>

@@ -17,6 +17,10 @@ export class ResourcesService {
     return this.http.get(this.baseUrl + "/resources/categorylist");
   }
 
+  getTargetList() {
+    return this.http.get(this.baseUrl + "/resources/target");
+  }
+
   saveResource(resourceInfo) {
 
     //convert Formdata format
@@ -25,6 +29,7 @@ export class ResourcesService {
     details.append('description', resourceInfo.description);
     details.append('resourceFile', resourceInfo.resourceFile);
     details.append('categoryCd', resourceInfo.categoryCd);
+    details.append('targetTypeId', resourceInfo.targetTypeId);
     resourceInfo.clinicId.forEach(element => {
       details.append('clinicId', JSON.stringify(element));
     });
