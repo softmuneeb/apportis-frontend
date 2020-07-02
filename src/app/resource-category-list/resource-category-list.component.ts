@@ -39,6 +39,7 @@ export class ResourceCategoryListComponent implements OnInit {
     this.categoryName = "";
     this.description = "";
     this.resource_id = 0;
+    this.nameExist = false;
     const modalRef = this.modalService.open(content, { centered: true }).result.then((result) => {
 
 
@@ -52,7 +53,7 @@ export class ResourceCategoryListComponent implements OnInit {
     this.resource_id = info.resourceCategoryId;
     this.categoryName = info.categoryName;
     this.description = info.description;
-
+    this.nameExist = false;
     this.modalService.open(content, { centered: true }).result.then((result) => {
 
       // this.resourceCategoryList[index].categoryName = this.categoryName;
