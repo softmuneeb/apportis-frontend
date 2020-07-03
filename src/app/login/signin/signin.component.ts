@@ -61,7 +61,6 @@ export class SigninComponent implements OnInit {
 
     var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
-      debugger;
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
       this.orgId = res.clinicalOrgId?res.clinicalOrgId:0;
       if (res.isShowHelpNow == true) {
@@ -191,6 +190,7 @@ export class SigninComponent implements OnInit {
         if (this.secretCode != undefined) {
           info.secretCode = this.secretCode;
         }
+        info.clinicOrgId=this.orgId;
         //-------
         this.patientService.helpNow(info).subscribe(status => {
           if (!status) {
