@@ -7,6 +7,9 @@ import { AnnouncementService } from '../announcement.service';
 import { AnnouncementInfo } from '../announcementInfo';
 import { NotifierService } from 'angular-notifier';
 import { DatePipe } from '@angular/common';
+import { Constants } from 'src/app/app.constants';
+import { UserService } from 'src/app/user/user.service';
+import { Role } from 'src/app/common';
 
 @Component({
   selector: 'app-edit-annoucement',
@@ -39,7 +42,7 @@ export class EditAnnoucementComponent implements OnInit {
   ];
   constructor(private announcementService: AnnouncementService,
     private adminService: AdminService, private router: Router,
-    private route: ActivatedRoute, private notifier: NotifierService,
+    private route: ActivatedRoute, private notifier: NotifierService, private userService: UserService,
     public datepipe: DatePipe,
   ) { }
 
@@ -53,7 +56,42 @@ export class EditAnnoucementComponent implements OnInit {
     }
 
     this.getClinicList();
+
+
+    this.getOrgisCAAorNot();
   }
+
+  public getOrgisCAAorNot() {
+
+    if (this.userService.CurrentUser) {
+
+      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+        this.announcementTarget = [
+          { 'name': Role.CaseManager, 'targetId': "1" },
+          { 'name': Role.Participants, 'targetId': "2" },
+          { 'name': ("Both"), 'targetId': "3" },
+        ];
+
+      }
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+
+            this.announcementTarget = [
+              { 'name': Role.CaseManager, 'targetId': "1" },
+              { 'name': Role.Participants, 'targetId': "2" },
+              { 'name': ("Both"), 'targetId': "3" },
+            ];
+          }
+          userLoaded.unsubscribe();
+        }
+      })
+    }
+  }
+
+
 
   saveAnnoucement() {
     if (this.startDate > this.endDate) {

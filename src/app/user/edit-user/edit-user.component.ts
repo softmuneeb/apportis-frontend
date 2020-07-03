@@ -44,7 +44,7 @@ export class EditUserComponent implements OnInit {
   showClientBook_org: boolean = false;
   userId: any;
   ClientLabel: string = Constants.Client;
-  ClinicianLabel:string = Constants.Clinician;
+  ClinicianLabel: string = Constants.Clinician;
 
 
   constructor(private adminService: AdminService, private router: Router,
@@ -143,7 +143,7 @@ export class EditUserComponent implements OnInit {
         break;
       }
     }
-    this.isClinician = strRoleName ==this.ClinicianLabel ? true : false;
+    this.isClinician = strRoleName == this.ClinicianLabel ? true : false;
 
     if (strRoleName == Role.ClinicAdmin) {
       this.isClientAppointmentBook = false;

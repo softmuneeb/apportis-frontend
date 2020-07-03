@@ -35,7 +35,7 @@ export class PatientListComponent implements OnInit {
   userData: UserInfo = new UserInfo();
   isCAA: boolean = false;
   ClientLabel: string = Constants.Client;
-  ClinicianLabel:string = Constants.Clinician;
+  ClinicianLabel: string = Constants.Clinician;
 
   constructor(
     private adminService: AdminService
@@ -46,7 +46,7 @@ export class PatientListComponent implements OnInit {
     , private userService: UserService) { }
 
   ngOnInit(): void {
-    debugger;
+
     this.getUserdetails();
     this.loadClinics();
     this.loadPatients();
@@ -131,7 +131,7 @@ export class PatientListComponent implements OnInit {
         if (data.status == Constants.Success) {
 
           this.loadPatients();
-          this.notifier.notify('success', this.ClientLabel +' information has been deleted')
+          this.notifier.notify('success', this.ClientLabel + ' information has been deleted')
         }
         else if (data.status == Constants.Exists) {
           this.notifier.notify('error', 'You can not delete this user , since the user is associated with existing appointment(s)!')
