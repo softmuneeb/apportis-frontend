@@ -59,12 +59,12 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
  
         this.dialogRef.close();
-if(this.appointmentService.AppointmentInfo.role== Constants.Clinician){
+if(this.appointmentService.AppointmentInfo.role== this.ClinicianLabel){
     this.appointmentService.createAppointment(appt).subscribe(() => {
         this.router.navigate(['app/appointment/list']);
     })  
 }
-      else if(this.appointmentService.AppointmentInfo.role== Constants.Patient){
+      else if(this.appointmentService.AppointmentInfo.role== Constants.Patient || this.appointmentService.AppointmentInfo.role== Constants.Participants){
     
         this.appointmentService.createAppointment(appt).subscribe(() => {
             this.router.navigate(['app/appointment/patientlist']);

@@ -48,9 +48,7 @@
     padding-right: 5px;
 }
 @media screen and (max-width: 565px) and (min-width: 300px) {
-    .col5{
-        display:none;
-    }
+  
     .col4{
         display:none;
     }
@@ -62,9 +60,7 @@
 
 @media screen and (max-width: 1024px) and (min-width: 767px) {
 
-    .col2{
-        display:none;
-    } 
+ 
 }
 
 @media screen and (max-width: 1024px) and (min-width: 767px) {
