@@ -22,7 +22,7 @@
           <i class="fas fa-spinner fa-spin"></i>
         </span> </button>
         <label *ngIf="is_count_available &&  role == ClinicianLabel" style="padding-right: 60px;"> Queue Size :  {{count}}</label>  
-        <mat-slide-toggle class="topMenuToggle" (change)="emergencyChanged()" *ngIf="role == PatientLabel " [(ngModel)]="isReadyForEmergency"
+        <mat-slide-toggle class="topMenuToggle" (change)="emergencyChanged()" *ngIf="role == ClinicianLabel " [(ngModel)]="isReadyForEmergency"
         style="margin-left:0px;" [checked]="false">
         <span *ngIf="!isReadyForEmergency " style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Not Available</span>
         <span *ngIf="isReadyForEmergency " style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Available</span>
