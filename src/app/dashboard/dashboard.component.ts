@@ -49,31 +49,34 @@ export class DashboardComponent implements OnInit {
       this.userRole = Role.ClinicAdmin;
     else if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1)
       this.userRole = Role.Clinician;
-
+    else if (this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1)
+      this.userRole = Role.Clinician;
+    else if (this.userService.CurrentUser.roles.indexOf(Role.Participants) > -1)
+      this.userRole = Role.Patient;
   }
   setTheme() {
-      this.orgService.getOrganizationTheme().subscribe((theme: any) => {
-        if (theme != null && theme != "") {
-          if (theme.name != null && theme.name != "") {
-            this.themService.setActiveThem(theme.name);
-          }
-          else {
-            this.themService.setActiveThem(Constants.Default);
-          }
+    this.orgService.getOrganizationTheme().subscribe((theme: any) => {
+      if (theme != null && theme != "") {
+        if (theme.name != null && theme.name != "") {
+          this.themService.setActiveThem(theme.name);
         }
         else {
           this.themService.setActiveThem(Constants.Default);
         }
-      });
+      }
+      else {
+        this.themService.setActiveThem(Constants.Default);
+      }
+    });
   }
   reDirectRoute() {
     // if (this.userRole == Role.Patient){
     //   this.router.navigate(["/app/appointment/patientlist"]);
     // }
-    if (this.userRole == Role.Patient) {
+    if (this.userRole == Role.Patient || this.userRole == Role.Participants ) {
       this.router.navigate(["/app/dashboard/patient"]);
     }
-    else if (this.userRole == Role.Clinician) {
+    else if (this.userRole == Role.Clinician || this.userRole == Role.CaseManager) {
       this.router.navigate(["/app/dashboard/clinician"]);
     }
     else if (this.userRole == Role.ClinicAdmin) {
@@ -85,6 +88,8 @@ export class DashboardComponent implements OnInit {
     else if (this.userRole == Role.SysAdmin) {
       this.router.navigate(["/app/organization/list"]);
     }
+
+
   }
 
 }

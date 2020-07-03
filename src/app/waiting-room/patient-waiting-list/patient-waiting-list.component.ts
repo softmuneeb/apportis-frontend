@@ -6,6 +6,7 @@ import { OrgService } from 'src/app/organization/org.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { PatientService } from 'src/app/patient/patient.service';
 import { NotifierService } from 'angular-notifier';
+import { Constants } from 'src/app/app.constants';
 @Component({
   selector: 'app-patient-waiting-list',
   templateUrl: './patient-waiting-list.component.html',
@@ -22,6 +23,7 @@ export class PatientWaitingListComponent implements OnInit {
   waitingroomlevel: any;
   licencenumber: any;
   name: string;
+  ClientLabel: string = Constants.Client;
 
   constructor(private router: Router,
     private waitingroomservice: WaitingRoomService,
@@ -51,8 +53,29 @@ export class PatientWaitingListComponent implements OnInit {
 
     });
 
-
+    this.getOrgisCAAorNot();
   }
+
+  public getOrgisCAAorNot() {
+
+    if (this.userService.CurrentUser) {
+
+      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+        this.ClientLabel = Constants.Participants;
+      }
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+            this.ClientLabel = Constants.Participants;
+          }
+          userLoaded.unsubscribe();
+        }
+      })
+    }
+  }
+
 
   getUserdetails() {
     this.userService.getUserInfo().subscribe((info: any) => {
@@ -104,7 +127,7 @@ export class PatientWaitingListComponent implements OnInit {
       });
     }
     else{
-      this.notifier.notify("error", "Client is not ready yet. Please try again after sometime.")
+      this.notifier.notify("error", this.ClientLabel+ "  is not ready yet. Please try again after sometime.")
     }
     });
   }

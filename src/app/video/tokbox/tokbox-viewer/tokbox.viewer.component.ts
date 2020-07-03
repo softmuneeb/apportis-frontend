@@ -100,10 +100,10 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 }
                 else {
                     if (this.userService.CurrentUser) {
-                        if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
+                        if ((this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1)) {
                             //this.isClininician = true;
                         }
-                        else if (this.userService.CurrentUser.roles.indexOf(Role.Patient) > -1) {
+                        else if ((this.userService.CurrentUser.roles.indexOf(Role.Patient) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.Participants) > -1)) {
                             this.isPatient = true;
                         }
                     }
@@ -202,7 +202,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     }
     private redirect() {
         if (this.userService.CurrentUser) {
-            if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
+            if ((this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1)) {
                 if (this.userService.appointmentId) {
                     this.router.navigate(['/app/appointment/complete', this.userService.appointmentId, 0]);
                 }

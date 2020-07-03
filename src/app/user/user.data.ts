@@ -4,4 +4,7 @@ export interface UserData {
     profileImageUrl: string;
     roles: string[];
     isOrgSwitched: boolean;
+    orgName:string;
+
+
 }

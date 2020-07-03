@@ -15,6 +15,15 @@ export class Constants {
     public static CheckedIn="checkedIn";
     public static Success="success";
 
+    // for CAA
+    public static Participants="Participant";
+    public static Client="Client";
+    public static CaseManager="Case Manager";
+
+    //CAA ORGS
+    public static LancasterFairfieldCAA="Lancaster-Fairfield Community Action Alliance";
+
+
 
     
 

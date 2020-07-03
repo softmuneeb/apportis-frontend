@@ -8,6 +8,7 @@ import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { ok } from 'assert';
 import { NotifierService } from 'angular-notifier';
 import { PatientService } from 'src/app/patient/patient.service';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
   selector: 'app-appointment-list',
@@ -22,6 +23,7 @@ export class AppointmentListComponent implements OnInit {
   public noAvailAppointment: boolean;
   public cancelledapptList: any[];
   public noCancelAppointment: boolean;
+  ClientLabel : string = Constants.Client;
 
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
 
@@ -38,8 +40,33 @@ export class AppointmentListComponent implements OnInit {
   ngOnInit() {
     this.getAppointmentList();
     this.getCancelledAppointmentList();
+    this.getOrgisCAAorNot();
+
+
+
   }
 
+  public getOrgisCAAorNot() {
+
+    if (this.userService.CurrentUser) {
+
+      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+        this.ClientLabel = Constants.Participants;
+
+      }
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+            this.ClientLabel = Constants.Participants;
+
+          }
+          userLoaded.unsubscribe();
+        }
+      })
+    }
+  }
   getAppointmentList() {
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
@@ -69,7 +96,7 @@ export class AppointmentListComponent implements OnInit {
       });
     }
     else{
-      this.notifier.notify("error", "Client is not ready yet. Please try again after sometime.")
+      this.notifier.notify("error", this.ClientLabel +" is not ready yet. Please try again after sometime.")
     }
     });
 

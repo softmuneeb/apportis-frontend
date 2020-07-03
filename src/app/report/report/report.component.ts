@@ -109,7 +109,7 @@ export class ReportComponent implements OnInit {
       this.data.clinicId = this.clinicId;
       this.getAppointmentTypeReport(this.data)
     }
-    else if (this.reportType == this.reporttypes.type_client) {
+    else if (this.reportType == this.reporttypes.type_client || this.reportType == this.reporttypes.type_participant){
       this.getClientReport(this.data);
     }
   }

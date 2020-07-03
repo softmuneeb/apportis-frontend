@@ -3,8 +3,8 @@
     <i class="fas fa-bars"></i>
   </button>
   <a class="navbar-brand mr-auto" style="padding-top: 0.2rem; padding-bottom: .2rem;">
-    <img *ngIf="role == 'Patient' || role == 'System Admin'" src="../../assets/apportis-new-logo.png" alt="logo-dark" style="max-width:180px;max-height:50px">
-    <img *ngIf="role == 'Clinician' || role == 'Organization Admin' || role == 'Clinic Admin'" src={{orgLogoImageUrl}}
+    <img *ngIf=" role == 'Patient' || role ==  ClientLabel || role == 'System Admin'" src="../../assets/apportis-new-logo.png" alt="logo-dark" style="max-width:180px;max-height:50px">
+    <img *ngIf="role == ClinicianLabel  || role == 'Organization Admin' || role == 'Clinic Admin'" src={{orgLogoImageUrl}}
       alt="logo-dark" style="width:180px;height:50px">
   </a>
 
@@ -15,14 +15,14 @@
 
   <div id="topMenuContent" class="navbar-collapse collapse">
     <div class="ml-auto">
-      <button [disabled]="isHelpNowRequested" *ngIf="role == 'Patient' && !is_hospital_organisation" class="btn btn-apportis-primary-theme btn-block help-now-btn" 
+      <button [disabled]="isHelpNowRequested" *ngIf="role == ClientLabel && !is_hospital_organisation" class="btn btn-apportis-primary-theme btn-block help-now-btn" 
         (click)="helpNow()">
         <span>Help Now</span>
         <span *ngIf="isHelpNowRequested" style="padding-left:2px;">
           <i class="fas fa-spinner fa-spin"></i>
         </span> </button>
-        <label *ngIf="is_count_available &&  role == 'Clinician'" style="padding-right: 60px;"> Queue Size :  {{count}}</label>  
-        <mat-slide-toggle class="topMenuToggle" (change)="emergencyChanged()" *ngIf="role == 'Clinician'" [(ngModel)]="isReadyForEmergency"
+        <label *ngIf="is_count_available &&  role == ClinicianLabel" style="padding-right: 60px;"> Queue Size :  {{count}}</label>  
+        <mat-slide-toggle class="topMenuToggle" (change)="emergencyChanged()" *ngIf="role == ClientLabel || role == 'Patient'" [(ngModel)]="isReadyForEmergency"
         style="margin-left:0px;" [checked]="false">
         <span *ngIf="!isReadyForEmergency " style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Not Available</span>
         <span *ngIf="isReadyForEmergency " style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Available</span>
@@ -39,7 +39,8 @@
             <i *ngIf="!profileImageUrl" class="fas fa-user-circle img-circle" style="font-size:20px;vertical-align: super;"></i>
             <div class="d-none d-md-inline-block" style="display: inline-block;margin-left: 10px;">
               <div style="line-height: 1;"> {{username}}</div>
-              <div style="line-height: 1;font-size: 12px;">{{role!='Patient'?role:'Client'}}</div>
+              <div  style="line-height: 1;font-size: 12px;">{{role!='Patient'?role:'Client'}}</div>
+            
             </div>
           </a>
 
@@ -61,7 +62,7 @@
   <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true" ></audio>
   <div style="margin:12px;">
     <div style="margin-left:10px;">
-      A patient is wating in emergency room. Do you want to attend?
+      A {{ClientLabel}} is wating in emergency room. Do you want to attend?
     </div>
     <div style="margin-top: 10px;margin-left: 10px;">
       <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block" 
@@ -76,7 +77,7 @@
   <div style="margin:12px;">
     <div style="margin-left:10px;">
       <div>You have an appointment scheduled at {{ appt_date }}.</div>
-      <div>The clinician ( {{clinicianName}} ) has checked in. Checkin now?</div>
+      <div>The {{ClinicianLabel}} ( {{clinicianName}} ) has checked in. Checkin now?</div>
     </div>
     <div style="margin-top: 10px;margin-left: 10px;">
       <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block" 

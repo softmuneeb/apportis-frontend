@@ -33,7 +33,8 @@ export class PatientCheckinComponent implements OnInit {
   is_error: boolean = false;
   itemTobeUpdated: any;
   deleteConfirm: boolean = false;
-
+  ClinicianLabel:string = Constants.Clinician;
+  clinicianPlaceHolder= "Select "+this.ClinicianLabel;
   constructor(private router: Router,
     private adminService: AdminService,
     private appointmentService: AppointmentService,
@@ -64,6 +65,31 @@ export class PatientCheckinComponent implements OnInit {
     });
 
 
+    this.getOrgisCAAorNot();
+  }
+
+  public getOrgisCAAorNot() {
+
+    if (this.userService.CurrentUser) {
+
+      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+        this.ClinicianLabel=Constants.CaseManager;
+        this.clinicianPlaceHolder= "Select "+this.ClinicianLabel;
+
+      }
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+            this.ClinicianLabel=Constants.CaseManager;
+            this.clinicianPlaceHolder= "Select "+this.ClinicianLabel;
+
+          }
+          userLoaded.unsubscribe();
+        }
+      })
+    }
   }
   getUserdetails() {
     this.userService.getUserInfo().subscribe((info: any) => {
@@ -170,13 +196,13 @@ export class PatientCheckinComponent implements OnInit {
       else {
         if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
           this.notifier.getConfig().behaviour.autoHide = 5000;
-          this.notifier.notify('error', 'The clinician is currently meeting with other participants, please schedule an appointment for a different date or try again later.')
+          this.notifier.notify('error', 'The '+ this.ClinicianLabel+' is currently meeting with other participants, please schedule an appointment for a different date or try again later.')
           this.checkInInfo();
 
         }
         else if (this.orgDetails.waitingRoomlevel == Constants.ClinicWaitingRoomLevel) {
           this.notifier.getConfig().behaviour.autoHide = 5000;
-          this.notifier.notify('error', 'The clinicians are currently meeting with other participants, please schedule an appointment for a different date or try again later.')
+          this.notifier.notify('error', 'The '+ this.ClinicianLabel+'s are currently meeting with other participants, please schedule an appointment for a different date or try again later.')
           this.checkInInfo();
         }
       }

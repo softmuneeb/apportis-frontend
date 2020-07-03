@@ -6,6 +6,8 @@ import { MatDialogRef } from '@angular/material';
 import { NotifierService } from 'angular-notifier';
 import { AddressInfo } from 'src/app/user/AddressInfo';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { Constants } from 'src/app/app.constants';
+import { UserService } from 'src/app/user/user.service';
 
 
 @Component({
@@ -21,10 +23,11 @@ export class PatientRegistrationComponent implements OnInit {
   public patientRegisterform: FormGroup;
   public userInfo: UserInfo = new UserInfo();
   submitted = false;
-  
+  ClientLabel: string=Constants.Client;
   constructor(private fb: FormBuilder,
     private patientService: PatientService,
     private notifier: NotifierService,
+    private userService :UserService,
     // public dialogRef: MatDialogRef<PatientRegistrationComponent>,
     public activeModal: NgbActiveModal
    ) {
@@ -45,7 +48,34 @@ export class PatientRegistrationComponent implements OnInit {
       zip: new FormControl(null),
     });
     
+ 
+    this.getOrgisCAAorNot();
   }
+
+  public getOrgisCAAorNot() {
+
+    if (this.userService.CurrentUser) {
+
+      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+        this.ClientLabel = Constants.Participants;
+
+      }
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+            this.ClientLabel = Constants.Participants;
+
+          }
+          userLoaded.unsubscribe();
+        }
+      })
+    }
+  }
+
+ 
+
 
   get f() { return this.patientRegisterform.controls; }
 
@@ -70,7 +100,7 @@ export class PatientRegistrationComponent implements OnInit {
     this.patientService.saveAnonymousPatient(this.userInfo).subscribe((data: any) => {
       if (data.apportisUserId != null) {
         this.notifier.getConfig().behaviour.autoHide = 5000;
-        this.notifier.notify('success', 'Client information has been saved!')
+        this.notifier.notify('success', this.ClientLabel +' information has been saved!')
         this.saveclickEvent.emit(data);
         this.activeModal.close(data);
 

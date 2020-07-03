@@ -11,6 +11,7 @@ import { AddressInfo } from 'src/app/user/AddressInfo';
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { NotifierService } from "angular-notifier";
 import { PatientService } from 'src/app/patient/patient.service';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
   selector: 'edit-user',
@@ -42,12 +43,15 @@ export class EditUserComponent implements OnInit {
   isClientAppointmentBook: boolean = false;
   showClientBook_org: boolean = false;
   userId: any;
+  ClientLabel: string = Constants.Client;
+  ClinicianLabel:string = Constants.Clinician;
 
 
   constructor(private adminService: AdminService, private router: Router,
     private patientService: PatientService, private userService: UserService, private route: ActivatedRoute, private notifier: NotifierService) { }
 
   ngOnInit() {
+    this.getOrgisCAAorNot();
     if (this.route.snapshot.queryParams[""] != null) {
       this.getUser(this.route.snapshot.queryParams[""]);
       this.userId = this.route.snapshot.queryParams[""];
@@ -55,6 +59,30 @@ export class EditUserComponent implements OnInit {
     this.getApplicationRole();
     this.getUserTimezone();
     this.getClientAppointmentBook();
+  }
+
+  public getOrgisCAAorNot() {
+
+    if (this.userService.CurrentUser) {
+
+      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+        this.ClientLabel = Constants.Participants;
+        this.ClinicianLabel = Constants.CaseManager;
+
+      }
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+            this.ClientLabel = Constants.Participants;
+            this.ClinicianLabel = Constants.CaseManager;
+
+          }
+          userLoaded.unsubscribe();
+        }
+      })
+    }
   }
 
   getClientAppointmentBook() {
@@ -115,7 +143,8 @@ export class EditUserComponent implements OnInit {
         break;
       }
     }
-    this.isClinician = strRoleName == Role.Clinician ? true : false;
+    this.isClinician = strRoleName ==this.ClinicianLabel ? true : false;
+
     if (strRoleName == Role.ClinicAdmin) {
       this.isClientAppointmentBook = false;
       this.adminService.getClinicList().subscribe(
@@ -131,7 +160,7 @@ export class EditUserComponent implements OnInit {
         }
       );
     }
-    else if (strRoleName == Role.Clinician) {
+    else if (strRoleName == this.ClinicianLabel) {
       this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;

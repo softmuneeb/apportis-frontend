@@ -43,6 +43,9 @@ export class OrganizationComponent implements OnInit {
     critical_hospital_id: number;
     isClientAppointmentBook: boolean = true;
     isEnableClientMap: boolean = false;
+    ClientLabel: string=Constants.Client;
+    ClinicianLabel:string = Constants.Clinician;
+
     get profileImageUrl(): any {
         return this._profileImageUrl;
     }
@@ -121,6 +124,33 @@ export class OrganizationComponent implements OnInit {
         // this.getOrganizationType();
         // this.getWaitingRoomLevelType();
 
+        this.getOrgisCAAorNot();
+
+
+
+    }
+  
+    public getOrgisCAAorNot() {
+  
+      if (this.userService.CurrentUser) {
+  
+        if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+          this.ClientLabel = Constants.Participants;
+          this.ClinicianLabel=Constants.CaseManager;
+        }
+      }
+      else {
+        let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+          if (this.userService.CurrentUser) {
+            if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+              this.ClientLabel = Constants.Participants;
+              this.ClinicianLabel=Constants.CaseManager;
+
+            }
+            userLoaded.unsubscribe();
+          }
+        })
+      }
     }
     getDetails() {
         if (this.route.snapshot.queryParams[""] != null || this.role == "Organization Admin") {
@@ -189,7 +219,7 @@ export class OrganizationComponent implements OnInit {
             const filterdata = this.waitingRoomleveltype.filter(obj => (obj.codeId == this.waitingRoomlevelId));
             if (filterdata[0].value == Constants.ClinicWaitingRoomLevel) {
                 this.isEnableClientMap = false;
-                this.notifier.notify("warning","Invalid configuration, you can set client mapping only at clinician level.");
+                this.notifier.notify("warning","Invalid configuration, you can set "+this.ClientLabel+" mapping only at "+this.ClinicianLabel+" level.");
             }
         }
     }
@@ -201,7 +231,7 @@ export class OrganizationComponent implements OnInit {
                     if (filterdata[0].value == Constants.ClinicWaitingRoomLevel) {
                         filterdata = this.waitingRoomleveltype.filter(obj => (obj.value == Constants.ClinicianWaitingRoomLevel))
                         this.waitingRoomlevelId = filterdata[0].codeId;
-                        this.notifier.notify("warning","Invalid configuration, you can set client mapping only at clinician level.");
+                        this.notifier.notify("warning","Invalid configuration, you can set "+this.ClientLabel+" mapping only at "+this.ClinicianLabel+" level.");
                     }
                 }
             }

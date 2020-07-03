@@ -41,7 +41,7 @@ export class SigninComponent implements OnInit {
   url: any;
   enableHelpnow: boolean = false;
   orgUrl: string = null;
-
+  ClinicianLabel:string = Constants.Clinician;
   constructor(private userService: UserService
     , private fb: FormBuilder
     , private router: Router
@@ -73,7 +73,35 @@ export class SigninComponent implements OnInit {
       'email': new FormControl(this.signinInfo.email, [Validators.required, Validators.email]),
       'password': new FormControl(this.signinInfo.password, [Validators.required])
     })
+
+  
+    this.getOrgisCAAorNot();
   }
+
+  public getOrgisCAAorNot() {
+
+    if (this.userService.CurrentUser) {
+
+      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+          this.ClinicianLabel=Constants.CaseManager;
+
+      }
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+          this.ClinicianLabel=Constants.CaseManager;
+
+          }
+          userLoaded.unsubscribe();
+        }
+      })
+    }
+  }
+
+
+
 
   public openPopup() {
     const dialogRef = this.dialog.open(SecretcodePopupComponent, {
@@ -145,7 +173,7 @@ export class SigninComponent implements OnInit {
               this.router.navigate(['/app/clientvideo/show', data.sessionId,"Anonymous"])
           }
           else {
-            this.msgbox.alert('No Clinician available this time. Please try again after sometime.', '');
+            this.msgbox.alert('No'+ this.ClinicianLabel+' available this time. Please try again after sometime.', '');
           }
         });
         let info: any = {};

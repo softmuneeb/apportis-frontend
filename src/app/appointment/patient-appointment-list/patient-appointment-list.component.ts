@@ -29,7 +29,8 @@ export class PatientAppointmentListComponent implements OnInit {
   role: string;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   showAppointmentBtn: boolean = false;
-
+  ClinicianLabel:string = Constants.Clinician;
+    ClientLabel :string = Constants.Client;
 
 
   constructor(private userService: UserService
@@ -44,13 +45,38 @@ export class PatientAppointmentListComponent implements OnInit {
     this.getAppointmentList();
     
     this.getCancelledAppointmentList();
+    this.getOrgisCAAorNot();
+  }
+
+  public getOrgisCAAorNot() {
+
+    if (this.userService.CurrentUser) {
+
+      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+        this.ClinicianLabel=Constants.CaseManager;
+        this.ClientLabel = Constants.Participants;
+
+      }
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+            this.ClinicianLabel=Constants.CaseManager;
+            this.ClientLabel = Constants.Participants;
+
+          }
+          userLoaded.unsubscribe();
+        }
+      })
+    }
   }
 
   getUserRole() {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
         this.role = info.roles[0];
-        if (this.role == Constants.Patient) {
+        if (this.role == Constants.Patient || this.role == Constants.Participants ) {
           this.adminService.getClinicList().subscribe(
             (data: any) => {
               let d = data.filter(obj => (obj.isClientAppointmentBook == true))
@@ -113,7 +139,7 @@ export class PatientAppointmentListComponent implements OnInit {
       }
       else {
         
-        this.notifier.notify("error", "Clinician is not ready yet. Please try again after sometime.")
+        this.notifier.notify("error", +this.ClinicianLabel+ " is not ready yet. Please try again after sometime.")
       }
     })
   }

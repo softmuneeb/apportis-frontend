@@ -36,6 +36,8 @@ export class ResourcesListComponent implements OnInit {
   ngOnInit() {
     this.userinfo();
     this.getResourceList();
+
+
   }
 
   //  To get Appuser name

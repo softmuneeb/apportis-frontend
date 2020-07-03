@@ -25,7 +25,7 @@
     <div style="margin:12px;">
         <div style="margin-left:10px;">
             <div>You have an appointment scheduled at {{objAppt.appointmentDt | date:'medium'}}.</div>
-            <div>The patient ( {{objAppt.patientName}} ) has checked in. Checkin now?</div>
+            <div>The {{ClientLabel}} ( {{objAppt.patientName}} ) has checked in. Checkin now?</div>
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block" 
@@ -40,7 +40,7 @@
  
     <div style="margin:12px;">
         <div style="margin-left:10px;">
-            <div>A new client ( {{patientname}} ) has been checked in to the waiting room. Please check</div>
+            <div>A new {{ClientLabel}} ( {{patientname}} ) has been checked in to the waiting room. Please check</div>
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block" 
@@ -53,7 +53,7 @@
     <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true" ></audio>
     <div style="margin:12px;">
       <div style="margin-left:10px;">
-        <div>A clinician ( {{clinicianName}} ) has been checked in to the waiting room. Please Checkin now?</div>
+        <div>A {{ClinicianLabel}} ( {{clinicianName}} ) has been checked in to the waiting room. Please Checkin now?</div>
       </div>
       <div style="margin-top: 10px;margin-left: 10px;">
         <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block" 

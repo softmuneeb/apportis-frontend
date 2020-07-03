@@ -8,16 +8,16 @@
     <div class="col-md-3 form-group">
       <label class="control-label" for="role">Clinic:</label>
       <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="patientCheckinData.clinicId"
-        [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select clinic'"
+        [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select Clinic'"
         (select)="getClinicianList($event)"></ejs-dropdownlist>
       <label class="error-label" *ngIf="is_error && !patientCheckinData.clinicId">* Please Choose clinic </label>
     </div>
     <div class="col-md-3" *ngIf="is_clinician_level_waiting_room">
-      <label>Clinician:</label>
+      <label>{{ClinicianLabel}}:</label>
       <ejs-dropdownlist [dataSource]='clinicianlist' [(ngModel)]="patientCheckinData.clinicianId"
-        [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]="'Select clinician'">
+        [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]=clinicianPlaceHolder>
       </ejs-dropdownlist>
-      <label class="error-label" *ngIf="is_error && ! patientCheckinData.clinicianId">* Please Choose clinician </label>
+      <label class="error-label" *ngIf="is_error && ! patientCheckinData.clinicianId">* Please Choose {{ClinicianLabel}} </label>
     </div>
     <div class="col-md-3">
       <div style="padding-top: 35px;">
@@ -40,7 +40,7 @@
             <thead>
               <tr>
                 <th scope="col">Clinic</th>
-                <th scope="col" *ngIf="is_clinician_level_waiting_room"> Clinician </th>
+                <th scope="col" *ngIf="is_clinician_level_waiting_room"> {{ClinicianLabel}} </th>
                 <th scope="col">Status </th>
                 <!-- <th scope="col">Queue Size</th> -->
                 <th scope="col"> Position</th>

@@ -8,6 +8,8 @@ import { NotifierService } from 'angular-notifier';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ClinicianPopupComponent } from 'src/app/common/clinician-popup/clinician-popup.component';
 import { Constants } from 'src/app/app.constants';
+import { constants } from 'os';
+import { Role } from 'src/app/common';
 
 
 @Component({
@@ -31,6 +33,9 @@ export class PatientListComponent implements OnInit {
   resendInvitationConfirm: boolean = false;
   patientData: any = null;
   userData: UserInfo = new UserInfo();
+  isCAA: boolean = false;
+  ClientLabel: string = Constants.Client;
+  ClinicianLabel:string = Constants.Clinician;
 
   constructor(
     private adminService: AdminService
@@ -41,10 +46,41 @@ export class PatientListComponent implements OnInit {
     , private userService: UserService) { }
 
   ngOnInit(): void {
+    debugger;
     this.getUserdetails();
     this.loadClinics();
     this.loadPatients();
+    this.getOrgisCAAorNot();
+
+
+
   }
+
+  public getOrgisCAAorNot() {
+
+    if (this.userService.CurrentUser) {
+
+      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+        this.ClientLabel = Constants.Participants;
+        this.ClinicianLabel = Constants.CaseManager;
+
+
+      }
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+            this.ClientLabel = Constants.Participants;
+            this.ClinicianLabel = Constants.CaseManager;
+
+          }
+          userLoaded.unsubscribe();
+        }
+      })
+    }
+  }
+
 
   public patientNameChanged() {
     this.loadPatients();
@@ -95,7 +131,7 @@ export class PatientListComponent implements OnInit {
         if (data.status == Constants.Success) {
 
           this.loadPatients();
-          this.notifier.notify('success', 'Client information has been deleted')
+          this.notifier.notify('success', this.ClientLabel +' information has been deleted')
         }
         else if (data.status == Constants.Exists) {
           this.notifier.notify('error', 'You can not delete this user , since the user is associated with existing appointment(s)!')

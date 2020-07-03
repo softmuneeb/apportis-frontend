@@ -6,7 +6,7 @@
 <div style="margin:20px;">
     <div class="row labels" *ngIf="!is_client_appoinment">
         <span class="col-md-5">
-            Client Name:
+            {{ClientLabel}} Name:
         </span>
         <span class="col-md-5" >
             {{patientName}}
@@ -22,7 +22,7 @@
     </div>
     <div class="row labels" *ngIf="is_client_appoinment">
         <span class="col-md-5">
-            Clinician Name:
+            {{ClinicianLabel}} Name:
         </span>
         <span class="col-md-5" >
             {{clinicianName}}

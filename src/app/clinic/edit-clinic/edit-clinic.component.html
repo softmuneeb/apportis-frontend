@@ -33,7 +33,7 @@
     </div>
     <div class="row"  *ngIf="showClientBook">
       <div class="col-md-2 form-group " >
-        <label class="control-label" for="isClientAppointmentBook">Client Appointment</label>
+        <label class="control-label" for="isClientAppointmentBook">{{ClientLabel}} Appointment</label>
       </div>
       <div class="col-md-4 form-group" >
         <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box">

@@ -6,9 +6,9 @@
   </div>
   <div class="patient-header row align-top" style="padding-right: 10px;">
     <div class="col-md-3  " *ngIf="!is_client">
-      <label>Client:</label>
+      <label>{{ClientLabel}}:</label>
       <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId" (select)="patientChange($event.itemData.patientId)"
-        [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select client'" 
+        [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]=clientPlaceHolder
          ></ejs-dropdownlist>
     </div>
     
@@ -25,9 +25,9 @@
         [class.is-invalid]="clinics.invalid && clinics.touched" [showSelectAll]="true"></multi-select-dropdown> -->
     </div>
     <div class="col-md-3" *ngIf="is_client">
-      <label>Clinician:</label>
+      <label>{{ClinicianLabel}}:</label>
       <ejs-dropdownlist [dataSource]='clinicianlist' [(ngModel)]="clinician"
-        [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]="'Select clinician'"></ejs-dropdownlist>
+        [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]=clinicianPlaceHolder></ejs-dropdownlist>
     </div>
     
     <div class="col-md-3">
@@ -88,9 +88,9 @@
   <div class="patient-header align-top" style="padding-right: 10px;">
     <div class="row">
       <div class="col-md-4  " >
-        <label>Client:</label>
+        <label>{{ClientLabel}}:</label>
         <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
-          [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]="'Select client'" (select)="patientChange($event.itemData.patientId)"></ejs-dropdownlist>
+          [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]=clientPlaceHolder (select)="patientChange($event.itemData.patientId)"></ejs-dropdownlist>
       </div>
      
       <div class="col-md-4">
@@ -104,9 +104,9 @@
           [class.is-invalid]="clinics.invalid && clinics.touched" [showSelectAll]="true"></multi-select-dropdown> -->
       </div>
       <div class="col-md-4" >
-        <label>Clinician:</label>
+        <label>{{ClinicianLabel}}:</label>
         <ejs-dropdownlist [dataSource]='clinicianlist' [(ngModel)]="clinician"
-          [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]="'Select clinician'"></ejs-dropdownlist>
+          [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]= clinicianPlaceHolder  ></ejs-dropdownlist>
       </div>
     </div>
     

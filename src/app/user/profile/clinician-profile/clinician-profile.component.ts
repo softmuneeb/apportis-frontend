@@ -8,6 +8,7 @@ import { AdminService } from '../../admin.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
 import { LicenseComponent } from '../license/license.component';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
   selector: 'app-clinician-profile',
@@ -35,6 +36,7 @@ export class ClinicianProfileComponent implements OnInit {
   isPrevDisable: boolean = false;
   isNextDisable: boolean = false;
 
+  ClientLabel: string=Constants.Client;
   constructor(private userService: UserService,
     private fb: FormBuilder,
     private notifier: NotifierService,
@@ -58,7 +60,34 @@ export class ClinicianProfileComponent implements OnInit {
       this.initForm();
     });
     this.getLicenseList();
+
+    this.getOrgisCAAorNot();
   }
+
+  public getOrgisCAAorNot() {
+
+    if (this.userService.CurrentUser) {
+
+      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+        this.ClientLabel = Constants.Participants;
+
+      }
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+            this.ClientLabel = Constants.Participants;
+
+          }
+          userLoaded.unsubscribe();
+        }
+      })
+    }
+  }
+
+
+
   
 
   onUploadChange(imageurl){

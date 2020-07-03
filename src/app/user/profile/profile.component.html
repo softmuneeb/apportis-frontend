@@ -66,7 +66,7 @@
 
       <div class="row" *ngIf="isClinician && isClientAppointmentBook && showIsClientBook">
         <div class="col-md-3 form-group " >
-          <label class="control-label label-page" for="isClientAppointmentBook">Client Appointment</label>
+          <label class="control-label label-page" for="isClientAppointmentBook">{{ClientLabel}} Appointment</label>
         </div>
         <div class="col-md-6 form-group" >
           <input type="checkbox" formControlName="isClientAppointmentBook" class="chk-box">

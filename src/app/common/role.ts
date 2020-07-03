@@ -4,5 +4,9 @@ export class Role {
     public static readonly ClinicAdmin = 'Clinic Admin';
     public static readonly Clinician = 'Clinician';
     public static readonly Patient = 'Patient';
+
+    //CAA
+    public static readonly Participants="Participant";
+    public static readonly CaseManager="Case Manager";
 }
 

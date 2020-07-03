@@ -28,7 +28,9 @@ export class ProfileComponent implements OnInit {
   relationList: any = [];
   isClientAppointmentBook: boolean = false;
   showIsClientBook: boolean = false;
-
+  ClientLabel: string=Constants.Client;
+  ClinicianLabel:string = Constants.Clinician;
+  patientLabel:string=Constants.Patient
   constructor(
     private userService: UserService,
     private fb: FormBuilder,
@@ -39,14 +41,15 @@ export class ProfileComponent implements OnInit {
   }
 
   ngOnInit() {
-    
+    this.getOrgisCAAorNot();
+
     this.initDefaultForm();
     this.getEmergencyContactRelationsCategoryList();
     this.userService.getUserProfileInfo().subscribe((result: any) => {
 
       this.userInfo = result.userInfo;
-      this.isClinician = this.userInfo.roleName == Constants.Clinician ? true : false;
-      this.isPatient = this.userInfo.roleName == Constants.Patient ? true : false;
+      this.isClinician = this.userInfo.roleName == this.ClinicianLabel ? true : false;  //return true Clinician or Case manger Role
+      this.isPatient = this.userInfo.roleName == this.patientLabel ? true : false; //return true Patient or ParticipantRole Role
       this.addressInfo = result.addressInfo;
       if (!this.addressInfo) {
         this.addressInfo = <AddressInfo>{};
@@ -59,6 +62,32 @@ export class ProfileComponent implements OnInit {
     });
 
   }
+
+  public getOrgisCAAorNot() {
+
+    if (this.userService.CurrentUser) {
+
+      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+        this.ClientLabel = Constants.Participants;
+        this.ClinicianLabel = Constants.CaseManager;
+        this.patientLabel=Constants.Participants;
+      }
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+            this.ClientLabel = Constants.Participants;
+            this.ClinicianLabel = Constants.CaseManager;
+            this.patientLabel=Constants.Participants;
+
+          }
+          userLoaded.unsubscribe();
+        }
+      })
+    }
+  }
+
 
   onUploadChange(imageurl){
     if (this.userInfo!=undefined) {

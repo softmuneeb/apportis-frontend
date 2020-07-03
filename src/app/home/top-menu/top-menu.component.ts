@@ -26,6 +26,7 @@ export class TopMenuComponent implements OnInit {
   userInfo: UserInfo = new UserInfo();
   username: string;
   role: string;
+  orgName: string;
   public isOrgSwitched: boolean = false;
   public isReadyForEmergency: boolean = false;
   public showHelp: boolean = false;
@@ -56,7 +57,10 @@ export class TopMenuComponent implements OnInit {
   clinicianName: string;
   appt_date: any;
   isClinician: boolean = false;
-
+  // is_caa_casemanger: boolean = false;
+  // is_caa_participant: boolean = false;
+  ClientLabel:string = Constants.Client;
+    ClinicianLabel:string = Constants.Clinician;
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
     , private router: Router
@@ -73,11 +77,21 @@ export class TopMenuComponent implements OnInit {
     if (!this.userService.isHelpFromSignin) {
       this.userService.getUserInfo().subscribe((info: any) => {
         this.username = info.firstName + ' ' + info.lastName;
-
+        this.orgName = info.orgName;
         this.role = info.roles[0];
-        this.isClinician = this.role == Role.Clinician ? true : false;
+           // CAA labels
+           if (this.orgName == Constants.LancasterFairfieldCAA) {
+            this.ClientLabel=Constants.Participants;
+            this.ClinicianLabel=Constants.CaseManager;
+             }
+        this.isClinician = this.role ==  this.ClinicianLabel ? true : false;
+
         this.profileImageUrl = info.profileImageUrl;
         this.userService.CurrentUser = info;
+     
+    
+
+
 
         this.isOrgSwitched = this.userService.CurrentUser.isOrgSwitched;
         this.userInfoLoaded.emit(info);
@@ -109,7 +123,7 @@ export class TopMenuComponent implements OnInit {
   }
 
   initializeHub() {
-    if (this.role == Role.Clinician) {
+    if (this.role == this.ClinicianLabel) {
       var isAvailable = this.userService.getSessionItem(Constants.Available);
       if (isAvailable != undefined && isAvailable != "" && isAvailable != null) {
         if (isAvailable == "true") {
@@ -194,7 +208,7 @@ export class TopMenuComponent implements OnInit {
 
           }
           else {
-            _this.msgbox.alert('Request has already been attended by another clincian.');
+            _this.msgbox.alert('Request has already been attended by another'+ this.ClinicianLabel+ '.');
           }
         })
       }
@@ -412,7 +426,7 @@ export class TopMenuComponent implements OnInit {
         this.patientId = data.patientId;
         this.clinicianName = data.clinicianName;
         this.appt_date = data.appointmentDt + ' ' + data.startTime;
-        this.appointmentId=data.appointmentId;
+        this.appointmentId = data.appointmentId;
         if (this.apportisService.isConnected) {
           //  this.isclinicianCheckIn = true;
           navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
@@ -424,7 +438,7 @@ export class TopMenuComponent implements OnInit {
         }
       }
       else
-        this.msgbox.alert('Patient not available this time. Please try again after some time.', '');
+        this.msgbox.alert(this.ClientLabel + ' not available this time. Please try again after some time.', '');
     });
     //}
   }
@@ -456,7 +470,7 @@ export class TopMenuComponent implements OnInit {
 
       }
       else
-        this.msgbox.alert('No Clinician available this time. Please try again after some time.', '');
+        this.msgbox.alert('No '+this.ClinicianLabel+' available this time. Please try again after some time.', '');
     });
 
     let info: any = {};
@@ -521,7 +535,7 @@ export class TopMenuComponent implements OnInit {
       (data: any) => {
         this.waitingRoomlevel = data.waitingRoomlevel;
         this.userOrganizationType = data.organizationType;
-        if (this.role == Role.Clinician)
+        if (this.role == Role.Clinician  || this.role == Constants.CaseManager )
           this.getPatientCount();
         if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (hospital)//
           this.is_hospital_organisation = true;
@@ -536,7 +550,7 @@ export class TopMenuComponent implements OnInit {
           this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;
         }
         //get initialize the apportis connection
-        if (this.role == Role.Patient || this.role == Role.Clinician) {
+        if (this.role == Role.Patient || this.role == Role.Clinician ||  this.role == Constants.CaseManager || this.role == Constants.Participants  ) {
           this.apportisService.iniitializeHub();
           this.clinicianCheckIn();
           this.getPatientCount();

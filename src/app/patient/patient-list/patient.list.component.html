@@ -1,16 +1,16 @@
 <div class="row page-header">
 
-    <div class="col-md-9">
-        <span>Clients</span>
+    <div class="col-md-9"  >
+        <span >  {{ClientLabel}} </span>
     </div>
     <div class="col-md-3 text-center">
         <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/patient">
-            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> Client</button>
+            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{ClientLabel}}</button>
     </div>
 </div>
 <div class="row" style="margin:15px;">
     <div class="col-md-6">
-        <label>Client name</label>
+        <label>{{ClientLabel}} name</label>
         <input (keyup)="patientNameChanged()" [(ngModel)]="patientName" style="width:100%" type="text"
             class="form-control">
     </div>
@@ -28,7 +28,7 @@
                 <th scope="col">Last name </th>
                 <th scope="col">Email</th>
                 <th scope="col">Action</th>
-                <th scope="col" *ngIf="role == 'Clinician'">Notes</th>
+                <th scope="col" *ngIf="role == ClinicianLabel">Notes</th>
 
             </tr>
         </thead>
@@ -52,7 +52,7 @@
                         </span>
                     </a>
                 </td>
-                <td *ngIf="role == 'Clinician'">
+                <td *ngIf="role == ClinicianLabel">
                     <a title="View" class="grid-link" (click)="openNote(pl)">
                         <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true"></i></span>
                     </a>

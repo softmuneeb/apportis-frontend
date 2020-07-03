@@ -1,6 +1,6 @@
 <div class="row page-header page-heade-no-link">
     <div class="col-md-9">
-        <span>Client</span>
+        <span>{{ClientLabel}}</span>
     </div>
 </div>
 <div class="row" style="margin:20px;">
@@ -127,9 +127,9 @@
                 </multi-select-dropdown>
             </div>
         </div>
-        <div class="row" *ngIf="isEnableClientMap && role != 'Clinician'">
+        <div class="row" *ngIf="isEnableClientMap && role != ClinicianLabel ">
             <div class="col-md-2 form-group required">
-                <label class="control-label label-page" for="clinicians">Clinician</label>
+                <label class="control-label label-page" for="clinicians">{{ClinicianLabel}}</label>
             </div>
             <div class="col-md-4 form-group required">
                 <multi-select-dropdown formControlName="clinicians" [valueField]="'clinicianId'"
@@ -160,7 +160,7 @@
 
                     <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
                         (click)="savePatient(); "
-                        [disabled]="userform.invalid || (isEnableClientMap && role != 'Clinician' && ! userInfo.clinicianId ) || ( !userform.controls['clinics'].value)">Save</button>
+                        [disabled]="userform.invalid || (isEnableClientMap && role != ClinicianLabel && ! userInfo.clinicianId ) || ( !userform.controls['clinics'].value)">Save</button>
                 </div>
             </div>
 

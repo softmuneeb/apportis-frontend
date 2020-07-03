@@ -36,16 +36,16 @@ export class HomeComponent implements OnInit {
     { icon: 'fas fa-sitemap', menu: 'My Organization', route: '/app/organization/info', role: Role.OrgAdmin },
     { icon: 'fas fa-map-marker', menu: 'Clinics', route: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fas fa-users', menu: 'Users', route: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
-    { icon: 'fas fa fa-calendar-alt', menu: 'Availability', route: '/app/availability', role: Role.Clinician },
-    { icon: 'fas fa fa-calendar-check', menu: 'Appointments', route: '/app/appointment/list', role: Role.Clinician },
+    { icon: 'fas fa fa-calendar-alt', menu: 'Availability', route: '/app/availability', role: Role.Clinician + Role.CaseManager },
+    { icon: 'fas fa fa-calendar-check', menu: 'Appointments', route: '/app/appointment/list', role: Role.Clinician + Role.CaseManager },
     { icon: 'fas fa fa-calendar-check', menu: 'Appointments', route: '/app/appointment/clinicadminlist', role: Role.ClinicAdmin },
-    { icon: 'fas fa fa-calendar', menu: 'Appointments', route: '/app/appointment/patientlist', role: Role.Patient },
-    { icon: 'fas fa-user-friends', menu: 'Waiting Room', route: '/app/waitingroom', role: Role.Clinician },
-    { icon: 'fas fa-users', menu: 'Clients', route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin },
+    { icon: 'fas fa fa-calendar', menu: 'Appointments', route: '/app/appointment/patientlist', role: Role.Patient + Role.Participants},
+    { icon: 'fas fa-user-friends', menu: 'Waiting Room', route: '/app/waitingroom', role: Role.Clinician + Role.CaseManager },
+    { icon: 'fas fa-users', menu: 'Clients', route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager },
     { icon: 'fas fa fa-bullhorn', menu: 'Announcements', route: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fas fa-map-marker', menu: 'Appointment Types', route: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
-    { icon: 'fas fa-user-check', menu: 'Waiting Room', route: '/app/checkin', role: Role.Patient },
-    { icon: 'fas fa-file-export', menu: 'Resources', route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient },
+    { icon: 'fas fa-user-check', menu: 'Waiting Room', route: '/app/checkin', role: Role.Patient +  Role.Participants },
+    { icon: 'fas fa-file-export', menu: 'Resources', route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient +  Role.CaseManager + Role.Participants },
     { icon: 'fas fa-file-export', menu: 'Resource Categories', route: '/app/resourcescategory', role: Role.OrgAdmin },
     { icon: 'fas fa-chart-bar', menu: 'Reports', route: '/app/report/list', role: Role.OrgAdmin + Role.ClinicAdmin },
   ];
@@ -56,6 +56,8 @@ export class HomeComponent implements OnInit {
   waitingRoomId: any;
   clinicianId: any;
   patientId: any;
+  ClientLabel: string=Constants.Client;
+    ClinicianLabel:string = Constants.Clinician;
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
     , private patientService: PatientService
@@ -159,7 +161,16 @@ export class HomeComponent implements OnInit {
 
   userInfoLoaded(userInfo) {
     this.userService.CurrentUser = userInfo;
+    if(userInfo.orgName == Constants.LancasterFairfieldCAA){
+      this.ClientLabel = Constants.Participants;
+      this.ClinicianLabel=Constants.CaseManager;
+    }
     this.roleMenuitems = this.allMenuItems.filter(function (item) {
+      if((item.menu == "Clients")    && (userInfo.orgName == Constants.LancasterFairfieldCAA)){
+        item.menu="Participants"
+
+      }
+
       if (item.role == '')
         return item;
       for (let i = 0; i < userInfo.roles.length; i++) {

@@ -38,6 +38,8 @@ export class PatientComponent implements OnInit {
     appUserdata: any = [];
     role: string;
     isEnableClientMap: boolean = true;
+    ClientLabel:string = Constants.Client;
+    ClinicianLabel:string = Constants.Clinician;
     constructor(private userService: UserService
         , private adminService: AdminService
         , private fb: FormBuilder
@@ -107,17 +109,36 @@ export class PatientComponent implements OnInit {
         });
 
     }
+
+
+
+
     public showClinics() {
+      
+
         if (this.userService.CurrentUser) {
             if (this.userService.CurrentUser.roles.indexOf(Role.OrgAdmin) == -1) {
                 this.isOrgAdmin = false;
             }
+            if(this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA){
+                     
+                this.ClientLabel = Constants.Participants;
+                this.ClinicianLabel=Constants.CaseManager;
+            }    
+       
         }
         else {
             let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
                 if (this.userService.CurrentUser) {
+
                     if (this.userService.CurrentUser.roles.indexOf(Role.OrgAdmin) == -1) {
+
                         this.isOrgAdmin = false;
+
+                    }
+                    if(this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA){
+                        this.ClientLabel = Constants.Participants;
+                        this.ClinicianLabel=Constants.CaseManager;
 
                     }
                     userLoaded.unsubscribe();
@@ -154,7 +175,7 @@ export class PatientComponent implements OnInit {
             });
         }
 
-        if (this.role == Constants.Clinician) {
+        if (this.role == this.ClinicianLabel) {
             this.userInfo.clinicians = [this.appuserId];
 
         }
@@ -174,7 +195,7 @@ export class PatientComponent implements OnInit {
                             this.savePatients(this.userInfo)
                         }
                         else {
-                            this.notifier.notify('error', 'You can not unmap the clinicians since there are appointment scheduled for  ' + cliniciandata);
+                            this.notifier.notify('error', 'You can not unmap the '+this.ClinicianLabel+' since there are appointment scheduled for  ' + cliniciandata);
                         }
                     });
                 }
@@ -194,7 +215,7 @@ export class PatientComponent implements OnInit {
         this.patientService.savePatient(userInfo).subscribe((data: any) => {
             if (data == "success") {
                 this.notifier.getConfig().behaviour.autoHide = 5000;
-                this.notifier.notify('success', 'Client information has been saved!')
+                this.notifier.notify('success',  this.ClientLabel+' information has been saved!')
                 this.router.navigate(['app/patient/list']);
             }
             else if (data == "exists") {

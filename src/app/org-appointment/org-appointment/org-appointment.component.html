@@ -10,7 +10,7 @@
             <label class="control-label label-page" for="apptTypeName">Appointment Type</label>
             <input [ngClass]="{'not-valid': !apptTypeName && (!isPageLoad|| appType.touched)}" type="text"
                 [(ngModel)]="apptTypeName" class="form-control" name="appType" #appType="ngModel" (change)="onChange()"
-                required>
+                required  maxlength="50">
         </div>
 
 

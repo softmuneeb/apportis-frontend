@@ -8,6 +8,7 @@ import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { ok } from 'assert';
 import { NotifierService } from 'angular-notifier';
 import { PatientService } from 'src/app/patient/patient.service';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
   selector: 'app-clinic-admin-appointment',
@@ -22,7 +23,8 @@ export class ClinicAdminAppointmentComponent implements OnInit {
   public noAvailAppointment: boolean;
   public cancelledapptList: any[];
   public noCancelAppointment: boolean;
-
+  ClientLabel : string = Constants.Client;
+  ClinicianLabel:string = Constants.Clinician;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
 
 
@@ -36,6 +38,31 @@ export class ClinicAdminAppointmentComponent implements OnInit {
   ngOnInit() {
     this.getAppointmentList();
     this.getCancelledAppointmentList();
+    this.getOrgisCAAorNot();
+  }
+
+  public getOrgisCAAorNot() {
+
+    if (this.userService.CurrentUser) {
+
+      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+        this.ClientLabel = Constants.Participants;
+        this.ClinicianLabel=Constants.CaseManager;
+
+      }
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+            this.ClientLabel = Constants.Participants;
+            this.ClinicianLabel=Constants.CaseManager;
+
+          }
+          userLoaded.unsubscribe();
+        }
+      })
+    }
   }
   getAppointmentList() {
     this.appointmentService.getAppointments().subscribe(

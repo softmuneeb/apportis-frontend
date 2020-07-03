@@ -17,6 +17,7 @@ import { NotifierService } from 'angular-notifier';
 import { CommonTokboxViewerComponent } from 'src/app/common/common-tokbox/common-tokbox-viewer/common-tokbox-viewer.component';
 import { InvitePopupComponent } from '../invite-popup/invite-popup.component';
 import { DatePipe } from '@angular/common';
+import { Constants } from 'src/app/app.constants';
 declare var $: any;
 
 @Component({
@@ -59,6 +60,8 @@ export class ClinicianComponent implements OnInit {
   enableEdit: boolean = false;
   isReadonly: boolean = false;
   invitation: string;
+  ClientLabel: string=Constants.Client;
+  ClinicianLabel:string = Constants.Clinician;
   @ViewChild('videocall') videocall: CommonTokboxViewerComponent;
   constructor(private userService: UserService,
     private modalService: NgbModal,
@@ -179,7 +182,7 @@ export class ClinicianComponent implements OnInit {
             this.apportisHubservice.connection.on('patientDeclinedAppointment', (obj: any) => {
               if (obj) {
                 this.notifier.getConfig().behaviour.autoHide = 5000;
-                this.notifier.notify('error', 'Client has declined the call!');
+                this.notifier.notify('error', this.ClientLabel+' has declined the call!');
                 setTimeout(() => {
                   this.router.navigate(['/app/dashboard']);
                 }, 1000);
@@ -207,7 +210,35 @@ export class ClinicianComponent implements OnInit {
     this.countupTimerService.startTimer();
     this.expandCollapse();
 
+  
+    this.getOrgisCAAorNot();
   }
+
+  public getOrgisCAAorNot() {
+
+    if (this.userService.CurrentUser) {
+
+      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+        this.ClientLabel = Constants.Participants;
+          this.ClinicianLabel=Constants.CaseManager;
+
+      }
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+            this.ClientLabel = Constants.Participants;
+          this.ClinicianLabel=Constants.CaseManager;
+
+          }
+          userLoaded.unsubscribe();
+        }
+      })
+    }
+  }
+
+
 
   getOrganizationLogo() {
     this.orgService.getCurrentOrganizationDetails().subscribe(

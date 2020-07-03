@@ -4,6 +4,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { StringUtil } from 'src/app/common/utils/string.util';
 import { PatientService } from 'src/app/patient/patient.service';
 import { DatePipe } from '@angular/common';
+import { UserService } from 'src/app/user/user.service';
+import { Constants } from 'src/app/app.constants';
 @Component({
     selector: 'app-appt-completion',
     templateUrl: './app-completion.component.html'
@@ -14,9 +16,12 @@ export class AppointmentCompletionComponent implements OnInit {
     public notes: string;
     public appt: any = {};
     public sessionDetails: any = [];
+    ClientLabel:string = Constants.Client;
+
     constructor(private appointmentServie: AppointmentService
         , private route: ActivatedRoute
-        , private router: Router, private patientservice: PatientService,
+        , private router: Router, private patientservice: PatientService,    private userService: UserService,
+
           private datepipe:DatePipe) { }
 
     ngOnInit(): void {
@@ -36,6 +41,31 @@ export class AppointmentCompletionComponent implements OnInit {
                 })
             }
         });
+        this.getOrgisCAAorNot();
+
+
+
+    }
+  
+    public getOrgisCAAorNot() {
+  
+      if (this.userService.CurrentUser) {
+  
+        if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+          this.ClientLabel = Constants.Participants;
+        }
+      }
+      else {
+        let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+          if (this.userService.CurrentUser) {
+            if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+              this.ClientLabel = Constants.Participants;
+  
+            }
+            userLoaded.unsubscribe();
+          }
+        })
+      }
     }
     sessionDuration() {
         var date=this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')

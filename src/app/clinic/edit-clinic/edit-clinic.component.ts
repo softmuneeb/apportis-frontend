@@ -9,6 +9,7 @@ import { ActivatedRoute } from '@angular/router';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { OrgAppointmentService } from 'src/app/org-appointment/org-appointment.service';
+import { Constants } from 'src/app/app.constants';
 
 
 @Component({
@@ -42,6 +43,7 @@ export class EditClinicComponent implements OnInit {
   clinicId: number;
   is_edit: boolean = false;
   @ViewChild("addressEl") addressElementRef: ElementRef;
+  ClientLabel: string = Constants.Client;
 
   constructor(private userService: UserService
     , private adminService: AdminService
@@ -97,6 +99,30 @@ export class EditClinicComponent implements OnInit {
 
 
 
+    this.getOrgisCAAorNot();
+
+
+
+  }
+
+  public getOrgisCAAorNot() {
+
+    if (this.userService.CurrentUser) {
+
+      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+        this.ClientLabel = Constants.Participants;
+      }
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+            this.ClientLabel = Constants.Participants;
+          }
+          userLoaded.unsubscribe();
+        }
+      })
+    }
   }
 
   getClientAppointmentBook() {

@@ -18,7 +18,8 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
     public is_client_appoinment:boolean=false;
     public clinicName:string;
     public clinicianName:string;
-
+    ClientLabel:string = Constants.Client;
+    ClinicianLabel:string = Constants.Clinician;
     constructor(private appointmentService: AppointmentService, private router: Router,
         @Inject(MAT_DIALOG_DATA) public data: any
         , public dialogRef: MatDialogRef<AppointmentConfirmationPopupComponent>
@@ -27,6 +28,10 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         this.is_client_appoinment=this.data.source;
         this.clinicName=this.data.clinicName;
         this.clinicianName=this.data.clinicianName;
+        if(this.data.is_Caa){
+            this.ClientLabel= Constants.Participants;
+            this.ClinicianLabel = Constants.CaseManager;   
+        }
         if (!this.appointmentService.AppointmentInfo)
             this.router.navigate(['app/appointment']);
         else {
