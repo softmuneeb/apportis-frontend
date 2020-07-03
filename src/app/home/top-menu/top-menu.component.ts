@@ -61,6 +61,7 @@ export class TopMenuComponent implements OnInit {
   // is_caa_participant: boolean = false;
   ClientLabel:string = Constants.Client;
     ClinicianLabel:string = Constants.Clinician;
+    PatientLabel:string=Constants.Patient;
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
     , private router: Router
@@ -82,6 +83,7 @@ export class TopMenuComponent implements OnInit {
            // CAA labels
            if (this.orgName == Constants.LancasterFairfieldCAA) {
             this.ClientLabel=Constants.Participants;
+            this.PatientLabel=Constants.Participants;
             this.ClinicianLabel=Constants.CaseManager;
              }
         this.isClinician = this.role ==  this.ClinicianLabel ? true : false;
