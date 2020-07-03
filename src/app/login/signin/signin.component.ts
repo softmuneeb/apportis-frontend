@@ -41,7 +41,8 @@ export class SigninComponent implements OnInit {
   url: any;
   enableHelpnow: boolean = false;
   orgUrl: string = null;
-  ClinicianLabel:string = Constants.Clinician;
+  ClinicianLabel: string = Constants.Clinician;
+  orgId: number = 0;
   constructor(private userService: UserService
     , private fb: FormBuilder
     , private router: Router
@@ -58,23 +59,24 @@ export class SigninComponent implements OnInit {
 
   ngOnInit() {
 
-    var cname={"cname":this.url}
+    var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
+      debugger;
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
+      this.orgId = res.clinicalOrgId?res.clinicalOrgId:0;
       if (res.isShowHelpNow == true) {
-        this.enableHelpnow = true; 
+        this.enableHelpnow = true;
       }
       else {
         this.enableHelpnow = false
       }
     });
-    console.log(true);
     this.signinForm = this.fb.group({
       'email': new FormControl(this.signinInfo.email, [Validators.required, Validators.email]),
       'password': new FormControl(this.signinInfo.password, [Validators.required])
     })
 
-  
+
     this.getOrgisCAAorNot();
   }
 
@@ -83,7 +85,7 @@ export class SigninComponent implements OnInit {
     if (this.userService.CurrentUser) {
 
       if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-          this.ClinicianLabel=Constants.CaseManager;
+        this.ClinicianLabel = Constants.CaseManager;
 
       }
     }
@@ -91,7 +93,7 @@ export class SigninComponent implements OnInit {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
           if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-          this.ClinicianLabel=Constants.CaseManager;
+            this.ClinicianLabel = Constants.CaseManager;
 
           }
           userLoaded.unsubscribe();
@@ -170,10 +172,10 @@ export class SigninComponent implements OnInit {
           this.isHelpNowRequested = false;
           if (data.status) {
             this.userService.isHelpFromSignin = true;
-              this.router.navigate(['/app/clientvideo/show', data.sessionId,"Anonymous"])
+            this.router.navigate(['/app/clientvideo/show', data.sessionId, "Anonymous"])
           }
           else {
-            this.msgbox.alert('No'+ this.ClinicianLabel+' available this time. Please try again after sometime.', '');
+            this.msgbox.alert('No' + this.ClinicianLabel + ' available this time. Please try again after sometime.', '');
           }
         });
         let info: any = {};
