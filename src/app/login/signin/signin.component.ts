@@ -151,8 +151,10 @@ export class SigninComponent implements OnInit {
             this.router.navigate(['/app/clientvideo/show', data.sessionId, "Anonymous"])
           }
           else {
-            var msg="No "+this.ClinicianLabel+ " available this time. Please try again after sometime.";
-            this.msgbox.alert(msg, '');
+            if (this.orgName == Constants.LancasterFairfieldCAA)
+              this.msgbox.alert('No case manager available this time. Please try again after sometime.', '');
+             else
+              this.msgbox.alert('No clinician available this time. Please try again after sometime.', '');
           }
         });
         let info: any = {};
