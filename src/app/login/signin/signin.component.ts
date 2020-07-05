@@ -151,7 +151,8 @@ export class SigninComponent implements OnInit {
             this.router.navigate(['/app/clientvideo/show', data.sessionId, "Anonymous"])
           }
           else {
-            this.msgbox.alert('No' + this.ClinicianLabel + ' available this time. Please try again after sometime.', '');
+            var msg="No "+this.ClinicianLabel+ " available this time. Please try again after sometime.";
+            this.msgbox.alert(msg, '');
           }
         });
         let info: any = {};
