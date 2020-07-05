@@ -61,19 +61,18 @@ export class SigninComponent implements OnInit {
   ngOnInit() {
 
     var cname = { "cname": this.url }
-    this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
-      this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
-      this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
-      this.orgName = res.clinicalOrgName;
-      if (this.orgName == Constants.LancasterFairfieldCAA)
-        this.ClinicianLabel = Constants.CaseManager;
-      if (res.isShowHelpNow == true) {
-        this.enableHelpnow = true;
-      }
-      else {
-        this.enableHelpnow = false
-      }
-    });
+    // this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
+    //   this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
+    //   this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
+    //   this.orgName = res.clinicalOrgName;
+    //   if (res.isShowHelpNow == true) {
+    //     this.enableHelpnow = true;
+    //   }
+    //   else {
+    //     this.enableHelpnow = false
+    //   }
+    // });
+    this.msgbox.alert('No clinician available this time. Please try again after sometime.', '');
     this.signinForm = this.fb.group({
       'email': new FormControl(this.signinInfo.email, [Validators.required, Validators.email]),
       'password': new FormControl(this.signinInfo.password, [Validators.required])
