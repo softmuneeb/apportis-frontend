@@ -163,7 +163,7 @@ export class SigninComponent implements OnInit {
       this.apportisHubService.sendMessage('GetConnectionId');
       this.apportisHubService.connection.on('ConnectionId', (id) => {
         this.apportisHubService.connection.off('ConnectionId');
-
+        console.log(id);
         this.apportisHubService.connection.on('ClinicianAvailable', (data: any) => {
           this.apportisHubService.connection.off('ClinicianAvailable');
 
@@ -191,6 +191,7 @@ export class SigninComponent implements OnInit {
           info.secretCode = this.secretCode;
         }
         info.clinicOrgId=this.orgId;
+        console.log(this.orgId);
         //-------
         this.patientService.helpNow(info).subscribe(status => {
           if (!status) {
