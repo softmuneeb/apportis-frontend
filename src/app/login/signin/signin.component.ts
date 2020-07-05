@@ -39,7 +39,7 @@ export class SigninComponent implements OnInit {
   ipAddress: any;
   secretCode: string;
   url: any;
-  enableHelpnow: boolean = true;
+  enableHelpnow: boolean = false;
   orgUrl: string = null;
   ClinicianLabel: string = Constants.Clinician;
   orgId: number = 0;
@@ -61,17 +61,17 @@ export class SigninComponent implements OnInit {
   ngOnInit() {
 
     var cname = { "cname": this.url }
-    // this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
-    //   this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
-    //   this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
-    //   this.orgName = res.clinicalOrgName;
-    //   if (res.isShowHelpNow == true) {
-    //     this.enableHelpnow = true;
-    //   }
-    //   else {
-    //     this.enableHelpnow = false
-    //   }
-    // });
+    this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
+      this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
+      this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
+      this.orgName = res.clinicalOrgName;
+      if (res.isShowHelpNow == true) {
+        this.enableHelpnow = true;
+      }
+      else {
+        this.enableHelpnow = false
+      }
+    });
     this.signinForm = this.fb.group({
       'email': new FormControl(this.signinInfo.email, [Validators.required, Validators.email]),
       'password': new FormControl(this.signinInfo.password, [Validators.required])
@@ -138,7 +138,6 @@ export class SigninComponent implements OnInit {
       this.apportisHubService.sendMessage('GetConnectionId');
       this.apportisHubService.connection.on('ConnectionId', (id) => {
         this.apportisHubService.connection.off('ConnectionId');
-        console.log(id);
         this.apportisHubService.connection.on('ClinicianAvailable', (data: any) => {
           this.apportisHubService.connection.off('ClinicianAvailable');
 
@@ -149,11 +148,10 @@ export class SigninComponent implements OnInit {
             this.router.navigate(['/app/clientvideo/show', data.sessionId, "Anonymous"])
           }
           else {
-            // if (this.orgName == Constants.LancasterFairfieldCAA)
-            //   this.msgbox.alert('No case manager available this time. Please try again after sometime.', '');
-            //  else
-            this.msgbox.alert('testing', '');
-              //this.msgbox.alert('No clinician available this time. Please try again after sometime.', '');
+            if (this.orgName == Constants.LancasterFairfieldCAA)
+               this.msgbox.alert('No case manager available this time. Please try again after sometime.', '');
+              else
+             this.msgbox.alert('No clinician available this time. Please try again after sometime.', '');
           }
         });
         let info: any = {};
