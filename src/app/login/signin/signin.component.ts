@@ -43,6 +43,7 @@ export class SigninComponent implements OnInit {
   orgUrl: string = null;
   ClinicianLabel: string = Constants.Clinician;
   orgId: number = 0;
+  orgName: string = null;
   constructor(private userService: UserService
     , private fb: FormBuilder
     , private router: Router
@@ -62,7 +63,10 @@ export class SigninComponent implements OnInit {
     var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
-      this.orgId = res.clinicalOrgId?res.clinicalOrgId:0;
+      this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
+      this.orgName = res.clinicalOrgName;
+      if (this.orgName == Constants.LancasterFairfieldCAA)
+        this.ClinicianLabel = Constants.CaseManager;
       if (res.isShowHelpNow == true) {
         this.enableHelpnow = true;
       }
@@ -75,34 +79,7 @@ export class SigninComponent implements OnInit {
       'password': new FormControl(this.signinInfo.password, [Validators.required])
     })
 
-
-    this.getOrgisCAAorNot();
   }
-
-  public getOrgisCAAorNot() {
-
-    if (this.userService.CurrentUser) {
-
-      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-        this.ClinicianLabel = Constants.CaseManager;
-
-      }
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-        if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-            this.ClinicianLabel = Constants.CaseManager;
-
-          }
-          userLoaded.unsubscribe();
-        }
-      })
-    }
-  }
-
-
-
 
   public openPopup() {
     const dialogRef = this.dialog.open(SecretcodePopupComponent, {
@@ -190,8 +167,7 @@ export class SigninComponent implements OnInit {
         if (this.secretCode != undefined) {
           info.secretCode = this.secretCode;
         }
-        info.clinicOrgId=this.orgId;
-        console.log(this.orgId);
+        info.clinicOrgId = this.orgId;
         //-------
         this.patientService.helpNow(info).subscribe(status => {
           if (!status) {
