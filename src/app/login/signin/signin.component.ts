@@ -39,7 +39,7 @@ export class SigninComponent implements OnInit {
   ipAddress: any;
   secretCode: string;
   url: any;
-  enableHelpnow: boolean = false;
+  enableHelpnow: boolean = true;
   orgUrl: string = null;
   ClinicianLabel: string = Constants.Clinician;
   orgId: number = 0;
@@ -72,7 +72,6 @@ export class SigninComponent implements OnInit {
     //     this.enableHelpnow = false
     //   }
     // });
-    this.msgbox.alert('No clinician available this time. Please try again after sometime.', '');
     this.signinForm = this.fb.group({
       'email': new FormControl(this.signinInfo.email, [Validators.required, Validators.email]),
       'password': new FormControl(this.signinInfo.password, [Validators.required])
