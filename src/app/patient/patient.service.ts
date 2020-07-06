@@ -161,6 +161,9 @@ export class PatientService {
 
     }
 
-
+     
+    public getExportData(patient: string, clinic: number) {
+        return this.http.get(this.baseUrl + '/patient/exportlist?patient=' + patient + '&clinic=' + clinic);
+    }
 
 }

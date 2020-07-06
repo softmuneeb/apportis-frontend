@@ -10,6 +10,8 @@ import { ClinicianPopupComponent } from 'src/app/common/clinician-popup/clinicia
 import { Constants } from 'src/app/app.constants';
 import { constants } from 'os';
 import { Role } from 'src/app/common';
+import { DatePipe } from '@angular/common';
+import { ExportService } from 'src/app/export.service';
 
 
 @Component({
@@ -43,7 +45,9 @@ export class PatientListComponent implements OnInit {
     , private router: Router
     , private notifier: NotifierService
     , private modalService: NgbModal
-    , private userService: UserService) { }
+    , private userService: UserService
+    , private exportService: ExportService
+    , public datepipe: DatePipe) { }
 
   ngOnInit(): void {
 
@@ -187,4 +191,55 @@ export class PatientListComponent implements OnInit {
       }
     )
   }
+
+  exportXL(): void {
+    let exportpatients: any=[];
+    var newlist: any[] = []; 
+    var filter: any[];
+    let isSame: boolean = false;
+    this.patientService.getExportData(this.patientName, this.clinicId).subscribe((data: any) => {
+      exportpatients = data;
+      filter = exportpatients; 
+      for (let i = 0; i < filter.length; i++) {
+        let obj: any = {};
+        if (filter[i].notes.length) {
+          for (let j = 0; j < filter[i].notes.length; j++) {
+            if (isSame == false) {
+              let aptDate = new Date(new Date(filter[i].notes[j].appointmentDate).toLocaleString("en-US") + ' UTC');
+              obj = {
+                'First name': filter[i].firstName,
+                'Last name': filter[i].firstName,
+                'Email': filter[i].email,
+                'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
+                'Clinician name': filter[i].notes[j].clinicianName,
+                'Notes': filter[i].notes[j].note
+              }
+              isSame = true;
+            }
+            else {
+              let aptDate = new Date(new Date(filter[i].notes[j].appointmentDate).toLocaleString("en-US") + ' UTC');
+              obj = {
+                'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
+                'Clinician name': filter[i].notes[j].clinicianName,
+                'Notes': filter[i].notes[j].note
+              }             
+              
+            }
+            newlist.push(obj);
+          }
+        }
+        else {
+          obj['First name'] = filter[i].firstName;
+          obj['Last name'] = filter[i].lastName;
+          obj['Email'] = filter[i].email;
+          newlist.push(obj);
+        }
+
+      }
+      this.exportService.exportAsExcelFile(newlist, 'Clients Report');
+    });
+   
+  }
+
+
 }

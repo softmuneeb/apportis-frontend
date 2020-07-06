@@ -1,12 +1,18 @@
 <div class="row page-header">
 
-    <div class="col-md-9"  >
+    <div class="col-md-5"  >
         <span >  {{ClientLabel}} </span>
     </div>
-    <div class="col-md-3 text-center">
+    <div class="col-md-7 " align='right'>
+        <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="button" (click)="exportXL()" *ngIf="role == ClinicianLabel">
+            <i class="fas fa-file-excel" style="color: #ffffff;"></i> Export</button>
+            <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/patient">
+                <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{ClientLabel}}</button>
+    </div>
+    <!-- <div class="col-md-3 text-center">
         <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/patient">
             <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{ClientLabel}}</button>
-    </div>
+    </div> -->
 </div>
 <div class="row" style="margin:15px;">
     <div class="col-md-6">
