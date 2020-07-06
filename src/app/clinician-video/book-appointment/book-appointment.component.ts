@@ -43,7 +43,7 @@ export class BookAppointmentComponent implements OnInit {
     // public dialogRef: MatDialogRef<BookAppointmentComponent>,
     private notifier: NotifierService,
     public activeModal: NgbActiveModal,
-    private datepipe:DatePipe
+    private datepipe: DatePipe
   ) { }
 
   ngOnInit() {
@@ -54,8 +54,8 @@ export class BookAppointmentComponent implements OnInit {
   }
 
   getPatientDetails() {
-    var date=this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-    this.patientService.getPatientInfo(this.data.patient_id,date).subscribe((patientinfo: any) => {
+    var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+    this.patientService.getPatientInfo(this.data.patient_id, date).subscribe((patientinfo: any) => {
       this.patientDetails = patientinfo;
     });
   }
@@ -117,19 +117,34 @@ export class BookAppointmentComponent implements OnInit {
   }
 
   private loadSchedules() {
-    const clinicianid=0;
+    const clinicianid = 0;
     let slotSize = this.getSlotSize();
     if (slotSize > 0 && this.selectedDate) {
       let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
-      this.appointmentService.getAppointmentSlots(sDate, slotSize,clinicianid).subscribe((info: any) => {
-        this.schedules = info.slots;
+
+      this.appointmentService.getAppointmentSlots(sDate, slotSize, clinicianid).subscribe((info: any) => {
+        let selectedDt = this.datepipe.transform(this.selectedDate, 'yyyy-MM-dd');
+        let currentDt = this.datepipe.transform(new Date(), 'yyyy-MM-dd');
+        let slots = [];
+        let today = new Date();
+        today.setMinutes(today.getMinutes() + 15);
+        for (let i = 0; i < info.slots.length; i++) {
+          var dateObj = new Date(selectedDt + ' ' + info.slots[i].startTime);
+          if (dateObj >= today) {
+            slots.push(info.slots[i])
+          }
+        }
+        this.schedules = slots;
+
         this.schedules.forEach(element => {
-          element.isSelect=false;
+          element.isSelect = false;
         });
-   
+
       })
     }
   }
+
+
 
   public dateSelected(date: Date) {
     this.selectedDate = date;
@@ -177,15 +192,15 @@ export class BookAppointmentComponent implements OnInit {
   }
 
   onTimingSelect(schedule) {
-    schedule.isSelect=true;
+    schedule.isSelect = true;
     this.savedata = schedule;
     this.viewConfirm = true;
     this.time = schedule.startTime + ' to ' + schedule.endTime;
 
-    this.schedules.forEach(x=>{
-       if(x.startTime!=schedule.startTime && x.endTime!=schedule.endTime){
-         x.isSelect=false;
-       }
+    this.schedules.forEach(x => {
+      if (x.startTime != schedule.startTime && x.endTime != schedule.endTime) {
+        x.isSelect = false;
+      }
     });
   }
 
@@ -200,7 +215,7 @@ export class BookAppointmentComponent implements OnInit {
     appt.startTime = this.savedata.startTime;
     appt.endTime = this.savedata.endTime;
     appt.appointmentId = this.appointmentId;
-    appt.clinicId=this.clinicId;
+    appt.clinicId = this.clinicId;
     let date = this.selectedDate;
     appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
 
