@@ -80,8 +80,9 @@ export class TopMenuComponent implements OnInit {
       this.userService.getUserInfo().subscribe((info: any) => {
 
         this.username = info.firstName + ' ' + info.lastName;
-        if (this.username.length > 50) {
-          this.username = info.firstName;
+        if (this.username.length > 55) {
+
+          this.username = this.username.substring(0, 55);
         }
         this.orgName = info.orgName;
         this.role = info.roles[0];

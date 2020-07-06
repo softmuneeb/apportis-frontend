@@ -42,9 +42,9 @@ export class ClinicianComponent implements OnInit {
   patientId: number;
   sessionId: string;
   s_id: number;
-  waitingRoomId:number;
+  waitingRoomId: number;
   patientTitle: string;
-  name:string;
+  name: string;
   locationdetails: any;
   patientdetails: any;
   timerConfig: countUpTimerConfigModel;
@@ -60,8 +60,8 @@ export class ClinicianComponent implements OnInit {
   enableEdit: boolean = false;
   isReadonly: boolean = false;
   invitation: string;
-  ClientLabel: string=Constants.Client;
-  ClinicianLabel:string = Constants.Clinician;
+  ClientLabel: string = Constants.Client;
+  ClinicianLabel: string = Constants.Clinician;
   @ViewChild('videocall') videocall: CommonTokboxViewerComponent;
   constructor(private userService: UserService,
     private modalService: NgbModal,
@@ -75,15 +75,16 @@ export class ClinicianComponent implements OnInit {
     public dialog: MatDialog,
     private notifier: NotifierService,
     private apportisHubservice: ApportisHubService,
-    private datepipe:DatePipe) { }
+    private datepipe: DatePipe) { }
 
 
   ngOnInit() {
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
-if(this.username.length > 50){
-  this.username= info.firstName; 
-}
+      if (this.username.length > 55) {
+
+        this.username = this.username.substring(0, 55);
+      }
       this.role = info.roles[0];
       this.profileImageUrl = info.profileImageUrl;
       this.userService.CurrentUser = info;
@@ -95,30 +96,30 @@ if(this.username.length > 50){
     this.route.params.subscribe(params => {
       if (params['sessionId']) {
         if (params['name'] != 'undefined' && params['name'] != undefined) {
-          this.name= params['name'];
+          this.name = params['name'];
 
         }
-        else{
-          this.name="";
+        else {
+          this.name = "";
         }
 
-        if(params['s_id'] != 'undefined' && params['s_id'] != undefined){
-          this.s_id=params['s_id']
-        }else{
-          this.s_id=0;
+        if (params['s_id'] != 'undefined' && params['s_id'] != undefined) {
+          this.s_id = params['s_id']
+        } else {
+          this.s_id = 0;
         }
 
-        if(params['secretCode'] != 'undefined' &&  params['secretCode'] != undefined){
-          this.secretCode=params['secretCode']
+        if (params['secretCode'] != 'undefined' && params['secretCode'] != undefined) {
+          this.secretCode = params['secretCode']
         }
         this.sessionId = params['sessionId'];
         if (params['uniqueId'] != 'undefined' && params['uniqueId'] != undefined) {
           this.uniqueId = params['uniqueId']
         }
-        if(params['waiting_room_id'] != 'undefined' && params['waiting_room_id'] != undefined){
-          this.waitingRoomId=params['waiting_room_id']
-        }else{
-          this.waitingRoomId=0;
+        if (params['waiting_room_id'] != 'undefined' && params['waiting_room_id'] != undefined) {
+          this.waitingRoomId = params['waiting_room_id']
+        } else {
+          this.waitingRoomId = 0;
         }
         if (params['zipcode'] != 'undefined' && params['zipcode'] != undefined && params['patientId'] != 'undefined' && params['patientId'] != undefined) {
 
@@ -136,9 +137,9 @@ if(this.username.length > 50){
             this.patientTitle = "Anonymous Patient"
           }
           else {
-            this.patientId=params['patientId'];
-            var date=this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-            this.patientService.getPatientInfo(this.patientId,date).subscribe((patientinfo: any) => {
+            this.patientId = params['patientId'];
+            var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+            this.patientService.getPatientInfo(this.patientId, date).subscribe((patientinfo: any) => {
               this.patientTitle = patientinfo.displayName;
               this.patientdetails = patientinfo;
               this.appointmentDt = patientinfo.appointmentDt;
@@ -159,16 +160,16 @@ if(this.username.length > 50){
 
         let connected = this.apportisHubservice.connected.subscribe((status) => {
           if (status && this.apportisHubservice.connection) {
-            this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any,sessionId:any) => {
+            this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any, sessionId: any) => {
               if (county != 'undefined' && county != undefined && county != null) {
                 this.county = county;
               } else {
                 this.county = "";
               }
-              this.s_id=sessionId;
+              this.s_id = sessionId;
               this.patientService.getPatientNote(this.s_id).subscribe(
                 (note: any) => {
-                 this.getNotes(note);
+                  this.getNotes(note);
                 }
               );
               ///getlocation
@@ -184,7 +185,7 @@ if(this.username.length > 50){
             this.apportisHubservice.connection.on('patientDeclinedAppointment', (obj: any) => {
               if (obj) {
                 this.notifier.getConfig().behaviour.autoHide = 5000;
-                this.notifier.notify('error', this.ClientLabel+' has declined the call!');
+                this.notifier.notify('error', this.ClientLabel + ' has declined the call!');
                 setTimeout(() => {
                   this.router.navigate(['/app/dashboard']);
                 }, 1000);
@@ -212,7 +213,7 @@ if(this.username.length > 50){
     this.countupTimerService.startTimer();
     this.expandCollapse();
 
-  
+
     this.getOrgisCAAorNot();
   }
 
@@ -222,7 +223,7 @@ if(this.username.length > 50){
 
       if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
         this.ClientLabel = Constants.Participants;
-          this.ClinicianLabel=Constants.CaseManager;
+        this.ClinicianLabel = Constants.CaseManager;
 
       }
     }
@@ -231,7 +232,7 @@ if(this.username.length > 50){
         if (this.userService.CurrentUser) {
           if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
             this.ClientLabel = Constants.Participants;
-          this.ClinicianLabel=Constants.CaseManager;
+            this.ClinicianLabel = Constants.CaseManager;
 
           }
           userLoaded.unsubscribe();
@@ -333,7 +334,7 @@ if(this.username.length > 50){
         this.notes = "";
         this.patientService.getPatientNote(this.s_id).subscribe(
           (note: any) => {
-          this.getNotes(note);
+            this.getNotes(note);
           }
         );
 
@@ -365,8 +366,8 @@ if(this.username.length > 50){
     modalRef.result.then((result) => {
       if (result) {
         this.patientId = result.apportisUserId;
-        var date=this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-        this.patientService.getPatientInfo(this.patientId,date).subscribe((patientinfo: any) => {
+        var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+        this.patientService.getPatientInfo(this.patientId, date).subscribe((patientinfo: any) => {
           this.patientTitle = patientinfo.displayName;
           this.patientdetails = patientinfo;
           this.appointmentDt = patientinfo.appointmentDt;
@@ -392,8 +393,8 @@ if(this.username.length > 50){
     const dialogRef = this.modalService.open(BookAppointmentComponent, { size: 'lg', windowClass: 'modalstyle' });
     dialogRef.componentInstance.data = { patient_id: this.patientId, appointment_id: this.patientdetails.appointmentId };
     dialogRef.result.then((result) => {
-      var date=this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-      this.patientService.getPatientInfo(this.patientId,date).subscribe((patientinfo: any) => {
+      var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+      this.patientService.getPatientInfo(this.patientId, date).subscribe((patientinfo: any) => {
         this.patientTitle = patientinfo.displayName;
         this.patientdetails = patientinfo;
         this.appointmentDt = patientinfo.appointmentDt;
@@ -404,7 +405,7 @@ if(this.username.length > 50){
 
   invitepopup() {
     const dialogRef = this.modalService.open(InvitePopupComponent, { size: 'lg', windowClass: 'invitestyle' });
-    dialogRef.componentInstance.data = { sessionId: this.sessionId ,s_id:this.s_id,uniqueId: this.uniqueId};
+    dialogRef.componentInstance.data = { sessionId: this.sessionId, s_id: this.s_id, uniqueId: this.uniqueId };
     dialogRef.result.then((result) => {
 
     });
@@ -417,12 +418,12 @@ if(this.username.length > 50){
     this.videocall.flexlayout();
   }
 
-  getNotes(notes){
+  getNotes(notes) {
     this.patientNote = notes;
-    if(this.patientNote.length>0){
+    if (this.patientNote.length > 0) {
       this.patientNote.forEach(element => {
-        var temp=new Date(element.appointmentDate).toLocaleString("en-US")
-        element.appointmentDate=new Date(temp+ ' UTC');
+        var temp = new Date(element.appointmentDate).toLocaleString("en-US")
+        element.appointmentDate = new Date(temp + ' UTC');
       });
     }
     this.filternotes = this.patientNote.slice(0, 2);
