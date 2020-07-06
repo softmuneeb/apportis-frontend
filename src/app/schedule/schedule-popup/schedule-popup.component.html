@@ -21,7 +21,7 @@
     <div style="width:25%;display:inline-block;"></div>
     <div style="width:25%;display:inline-block;">
         <label>To:</label>
-        <ejs-dropdownlist [dataSource]='endTimes' [(ngModel)]="endTime" [fields]="{ text: 'name', value: 'value' }"
+        <ejs-dropdownlist [dataSource]='endTimes' [(ngModel)]="endTime" [fields]="{ text: 'name', value: 'value' }" (select)="endTimeChange()"
             [placeholder]="'Time'" name="eTime" #eTime="ngModel" [ngClass]="{'not-valid': !endTime&&isSubmitted}" [disabled]="isExist"></ejs-dropdownlist>
     </div>
 </div>

@@ -95,7 +95,7 @@ export class SchedulePopupComponent implements OnInit {
     }
 
     private isValid() {
-        if (this.data.scheduleHours != null && this.data.scheduleHours != undefined) {
+       
             let date: Date = new Date();
             let start: Date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.startTime);
             let end: Date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.endTime);
@@ -107,6 +107,7 @@ export class SchedulePopupComponent implements OnInit {
                 this.showOverlappingMessage = false;
                 return false;
             }
+            if (this.data.scheduleHours != null && this.data.scheduleHours != undefined) {
             for (let hour of this.data.scheduleHours) {
                 let scheduleStartTime = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + hour.startTime);
                 let scheduleEndTime = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + hour.endTime);
@@ -239,5 +240,9 @@ export class SchedulePopupComponent implements OnInit {
             this.showMessage = false;
             return false;
         }
+    }
+
+    endTimeChange(){
+        this.showMessage = false;
     }
 }
