@@ -29,7 +29,7 @@ export class PatientAppointmentListComponent implements OnInit {
   role: string;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   showAppointmentBtn: boolean = false;
-  ClinicianLabel:string = Constants.Clinician;
+    ClinicianLabel:string = Constants.Clinician;
     ClientLabel :string = Constants.Client;
 
 

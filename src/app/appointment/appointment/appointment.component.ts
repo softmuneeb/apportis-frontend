@@ -198,12 +198,11 @@ export class AppointmentComponent implements OnInit {
   }
 
   private loadSchedules() {
-
     let slotSize = this.getSlotSize();
     if (slotSize > 0 && this.selectedDate) {
 
       let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
-      if (this.role == this.ClinicianLabel) {
+      if (this.role == Constants.Clinician || this.role==Constants.CaseManager) {
         this.clinician = this.appUserId
       }
       this.appointmentService.getAppointmentSlots(sDate, slotSize, this.clinician).subscribe((info: any) => {
@@ -248,7 +247,6 @@ export class AppointmentComponent implements OnInit {
       let patients = this.patients.filter(function (item) {
         return item.patientId == _the.patientId;
       });
-
       this.appointmentService.AppointmentInfo.patientName = patients[0].displayName;
       this.appointmentService.AppointmentInfo.date = this.selectedDate;
       this.appointmentService.AppointmentInfo.startTime = schedule.startTime;
@@ -260,7 +258,7 @@ export class AppointmentComponent implements OnInit {
       this.appointmentService.AppointmentInfo.role = this.role;
       this.clinicname = this.clinicList.filter(obj => obj.clinicId == this.clinicId);
 
-      if (this.role == this.ClientLabel || this.role == Constants.Cliadmin) {
+      if (this.role == Constants.Patient || this.role==Constants.Participants || this.role == Constants.Cliadmin) {
         this.appointmentService.AppointmentInfo.clinicianId = this.clinician;
         const clinicianArray = this.clinicianlist.filter(obj => obj.clinicianId == this.clinician);
         this.clinicianName = clinicianArray[0].clinicianName
@@ -273,7 +271,7 @@ export class AppointmentComponent implements OnInit {
         height: '300px',
         width: '600px',
 
-        data: { source: this.is_client, clinicName: this.clinicname[0].clinicName, clinicianName: this.clinicianName, is_Caa: this.is_Caa },
+        data: {isAdmin:this.is_admin, source: this.is_client, clinicName: this.clinicname[0].clinicName, clinicianName: this.clinicianName, is_Caa: this.is_Caa },
         disableClose: true
       });
     }

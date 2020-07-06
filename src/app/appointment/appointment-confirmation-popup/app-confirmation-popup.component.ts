@@ -16,6 +16,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
     public appointmentDate: Date;
     public description: string;
     public is_client_appoinment:boolean=false;
+    public is_admin:boolean=false;
     public clinicName:string;
     public clinicianName:string;
     ClientLabel:string = Constants.Client;
@@ -26,6 +27,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
     ) { }
     ngOnInit() {
         this.is_client_appoinment=this.data.source;
+        this.is_admin=this.data.isAdmin;
         this.clinicName=this.data.clinicName;
         this.clinicianName=this.data.clinicianName;
         if(this.data.is_Caa){

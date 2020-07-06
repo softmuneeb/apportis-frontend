@@ -12,7 +12,7 @@
             {{patientName}}
         </span>
     </div>
-    <div class="row labels"  >
+    <div class="row labels">
         <span class="col-md-5">
             Clinic Name:
         </span>
@@ -20,7 +20,7 @@
             {{clinicName}}
         </span>
     </div>
-    <div class="row labels" *ngIf="is_client_appoinment">
+    <div class="row labels" *ngIf="is_client_appoinment || is_admin">
         <span class="col-md-5">
             {{ClinicianLabel}} Name:
         </span>
