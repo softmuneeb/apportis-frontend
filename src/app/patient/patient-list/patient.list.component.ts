@@ -38,7 +38,6 @@ export class PatientListComponent implements OnInit {
   isCAA: boolean = false;
   ClientLabel: string = Constants.Client;
   ClinicianLabel: string = Constants.Clinician;
-  ClientLoverCaseLabel: string ='client';
 
   constructor(
     private adminService: AdminService
@@ -68,7 +67,6 @@ export class PatientListComponent implements OnInit {
       if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
         this.ClientLabel = Constants.Participants;
         this.ClinicianLabel = Constants.CaseManager;
-        this.ClientLoverCaseLabel='participant'
 
       }
     }
@@ -78,7 +76,6 @@ export class PatientListComponent implements OnInit {
           if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
             this.ClientLabel = Constants.Participants;
             this.ClinicianLabel = Constants.CaseManager;
-            this.ClientLoverCaseLabel='participant'
 
           }
           userLoaded.unsubscribe();
@@ -195,13 +192,13 @@ export class PatientListComponent implements OnInit {
   }
 
   exportXL(): void {
-    let exportpatients: any=[];
-    var newlist: any[] = []; 
+    let exportpatients: any = [];
+    var newlist: any[] = [];
     var filter: any[];
     let isSame: boolean = false;
     this.patientService.getExportData(this.patientName, this.clinicId).subscribe((data: any) => {
       exportpatients = data;
-      filter = exportpatients; 
+      filter = exportpatients;
       for (let i = 0; i < filter.length; i++) {
         let obj: any = {};
         if (filter[i].notes.length) {
@@ -224,8 +221,8 @@ export class PatientListComponent implements OnInit {
                 'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
                 'Clinician name': filter[i].notes[j].clinicianName,
                 'Notes': filter[i].notes[j].note
-              }             
-              
+              }
+
             }
             newlist.push(obj);
           }
@@ -240,7 +237,7 @@ export class PatientListComponent implements OnInit {
       }
       this.exportService.exportAsExcelFile(newlist, 'Clients Report');
     });
-   
+
   }
 
 

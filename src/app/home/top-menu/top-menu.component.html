@@ -1,51 +1,58 @@
-<nav class="navbar navbar-expand fixed-top px-3"  style="padding:5px; box-shadow: 0 1px 1px 0px #ddd; background-color: #fff;">
-  <button type="button" class="btn btn-apportis-outline-primary-theme mr-3"  (click)="onToggleSidebar()">
+<nav class="navbar navbar-expand fixed-top px-3"
+  style="padding:5px; box-shadow: 0 1px 1px 0px #ddd; background-color: #fff;">
+  <button type="button" class="btn btn-apportis-outline-primary-theme mr-3" (click)="onToggleSidebar()">
     <i class="fas fa-bars"></i>
   </button>
   <a class="navbar-brand mr-auto" style="padding-top: 0.2rem; padding-bottom: .2rem;">
-    <img *ngIf="role == 'System Admin'" src="../../assets/apportis-new-logo.png" alt="logo-dark" style="max-width:180px;max-height:50px">
-    <img *ngIf="role == 'Patient' || role ==  PatientLabel || role == ClinicianLabel  || role == 'Organization Admin' || role == 'Clinic Admin'" src={{orgLogoImageUrl}}
-      alt="logo-dark" style="width:180px;height:50px">
+    <img *ngIf="role == 'System Admin'" src="../../assets/apportis-new-logo.png" alt="logo-dark"
+      style="max-width:180px;max-height:50px">
+    <img
+      *ngIf="role == 'Patient' || role ==  PatientLabel || role == ClinicianLabel  || role == 'Organization Admin' || role == 'Clinic Admin'"
+      src={{orgLogoImageUrl}} alt="logo-dark" style="width:180px;height:50px">
   </a>
 
-  <button class="navbar-toggler btn" type="button" data-toggle="collapse" data-target="#topMenuContent" aria-controls="topMenuContent"
-    aria-expanded="false" aria-label="Toggle navigation">
+  <button class="navbar-toggler btn" type="button" data-toggle="collapse" data-target="#topMenuContent"
+    aria-controls="topMenuContent" aria-expanded="false" aria-label="Toggle navigation">
     <span class="navbar-toggler-icon"></span>
   </button>
 
   <div id="topMenuContent" class="navbar-collapse collapse">
     <div class="ml-auto">
-      <button [disabled]="isHelpNowRequested" *ngIf="role == PatientLabel && !is_hospital_organisation " class="btn btn-apportis-primary-theme btn-block help-now-btn" 
-        (click)="helpNow()">
+      <button [disabled]="isHelpNowRequested" *ngIf="role == PatientLabel && !is_hospital_organisation "
+        class="btn btn-apportis-primary-theme btn-block help-now-btn" (click)="helpNow()">
         <span>Help Now</span>
         <span *ngIf="isHelpNowRequested" style="padding-left:2px;">
           <i class="fas fa-spinner fa-spin"></i>
         </span> </button>
-        <label *ngIf="is_count_available &&  role == ClinicianLabel" style="padding-right: 60px;"> Queue Size :  {{count}}</label>  
-        <mat-slide-toggle class="topMenuToggle" (change)="emergencyChanged()" *ngIf="role == ClinicianLabel " [(ngModel)]="isReadyForEmergency"
-        style="margin-left:0px;" [checked]="false">
-        <span *ngIf="!isReadyForEmergency " style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Not Available</span>
-        <span *ngIf="isReadyForEmergency " style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Available</span>
+      <label *ngIf="is_count_available &&  role == ClinicianLabel" style="padding-right: 60px;"> Queue Size :
+        {{count}}</label>
+      <mat-slide-toggle class="topMenuToggle" (change)="emergencyChanged()" *ngIf="role == ClinicianLabel "
+        [(ngModel)]="isReadyForEmergency" style="margin-left:0px;" [checked]="false">
+        <span *ngIf="!isReadyForEmergency "
+          style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Not Available</span>
+        <span *ngIf="isReadyForEmergency "
+          style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Available</span>
       </mat-slide-toggle>
 
- 
 
-      <ul class="navbar-nav ml-auto"  style="display: inline-block;">
+
+      <ul class="navbar-nav ml-auto" style="display: inline-block;">
         <li class="nav-item dropdown ml-auto">
-          <a class="nav-link dropdown-toggle ml-auto"  href="#" id="navbarDropdownMenuLink" data-toggle="dropdown"
+          <a class="nav-link dropdown-toggle ml-auto" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown"
             aria-haspopup="true" aria-expanded="false" style="padding-right: 0px !important">
-            <img *ngIf="profileImageUrl" style="height:35px;border-radius: 16px;width: 35px;vertical-align: top;" class="img-circle"
-              [src]="profileImageUrl">
-            <i *ngIf="!profileImageUrl" class="fas fa-user-circle img-circle" style="font-size:20px;vertical-align: super;"></i>
+            <img *ngIf="profileImageUrl" style="height:35px;border-radius: 16px;width: 35px;vertical-align: top;"
+              class="img-circle" [src]="profileImageUrl">
+            <i *ngIf="!profileImageUrl" class="fas fa-user-circle img-circle"
+              style="font-size:20px;vertical-align: super;"></i>
             <div class="d-none d-md-inline-block" style="display: inline-block;margin-left: 10px;">
               <div style="line-height: 1;"> {{username}}</div>
-              <div  style="line-height: 1;font-size: 12px;">{{role!='Patient'?role:'Client'}}</div>
-            
+              <div style="line-height: 1;font-size: 12px;">{{role!='Patient'?role:'Client'}}</div>
+
             </div>
           </a>
 
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <a routerLink="/app/dashboard" class="dropdown-item" >My Dashboard</a>
+            <a routerLink="/app/dashboard" class="dropdown-item">My Dashboard</a>
             <!-- <a routerLink="/app/user/profile" class="dropdown-item">My Profile</a> -->
             <a *ngIf="!isClinician" routerLink="/app/user/profile" class="dropdown-item">My Profile</a>
             <a *ngIf="isClinician" routerLink="/app/user/clinician-profile" class="dropdown-item">My Profile</a>
@@ -59,31 +66,31 @@
 </nav>
 
 <div *ngIf="showHelp" class="info-popup" style="width:315px;">
-  <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true" ></audio>
+  <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
   <div style="margin:12px;">
     <div style="margin-left:10px;">
-      A {{ClientLabel}} is wating in emergency room. Do you want to attend?
+      A {{ClientLabel | lowercase}} is wating in emergency room. Do you want to attend?
     </div>
     <div style="margin-top: 10px;margin-left: 10px;">
-      <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block" 
+      <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
         (click)="helpNowConfirm()">Confirm</button>
-      <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px" class="btn btn-apportis-primary-theme btn-block" 
-        (click)="showHelp = false">Cancel</button>
+      <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+        class="btn btn-apportis-primary-theme btn-block" (click)="showHelp = false">Cancel</button>
     </div>
   </div>
 </div>
 <div *ngIf="isclinicianCheckIn" class="info-popup" style="width:315px;">
-  <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true" ></audio>
+  <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
   <div style="margin:12px;">
     <div style="margin-left:10px;">
       <div>You have an appointment scheduled at {{ appt_date }}.</div>
-      <div>The {{ClinicianLabel}} ( {{clinicianName}} ) has checked in. Checkin now?</div>
+      <div>The {{ClinicianLabel | lowercase }} ( {{clinicianName}} ) has checked in. checkin now?</div>
     </div>
     <div style="margin-top: 10px;margin-left: 10px;">
-      <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block" 
+      <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
         (click)="ClinicainCheckInConfirm()">Confirm</button>
-      <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px" class="btn btn-apportis-primary-theme btn-block" 
-        (click)="ClinicainCheckInCancel()">Cancel</button>
+      <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+        class="btn btn-apportis-primary-theme btn-block" (click)="ClinicainCheckInCancel()">Cancel</button>
     </div>
   </div>
 </div>

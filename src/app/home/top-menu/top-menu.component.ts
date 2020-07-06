@@ -59,9 +59,10 @@ export class TopMenuComponent implements OnInit {
   isClinician: boolean = false;
   // is_caa_casemanger: boolean = false;
   // is_caa_participant: boolean = false;
-  ClientLabel:string = Constants.Client;
-    ClinicianLabel:string = Constants.Clinician;
-    PatientLabel:string=Constants.Patient;
+  ClientLabel: string = Constants.Client;
+  ClinicianLabel: string = Constants.Clinician;
+  PatientLabel: string = Constants.Patient;
+  is_Caa: boolean = false;
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
     , private router: Router
@@ -79,23 +80,24 @@ export class TopMenuComponent implements OnInit {
       this.userService.getUserInfo().subscribe((info: any) => {
 
         this.username = info.firstName + ' ' + info.lastName;
-        if(this.username.length > 50){
+        if (this.username.length > 50) {
           this.username = info.firstName;
         }
         this.orgName = info.orgName;
         this.role = info.roles[0];
-           // CAA labels
-           if (this.orgName == Constants.LancasterFairfieldCAA) {
-            this.ClientLabel=Constants.Participants;
-            this.PatientLabel=Constants.Participants;
-            this.ClinicianLabel=Constants.CaseManager;
-             }
-        this.isClinician = this.role ==  this.ClinicianLabel ? true : false;
+        // CAA labels
+        if (this.orgName == Constants.LancasterFairfieldCAA) {
+          this.ClientLabel = Constants.Participants;
+          this.PatientLabel = Constants.Participants;
+          this.ClinicianLabel = Constants.CaseManager;
+          this.is_Caa = true;
+        }
+        this.isClinician = this.role == this.ClinicianLabel ? true : false;
 
         this.profileImageUrl = info.profileImageUrl;
         this.userService.CurrentUser = info;
-     
-    
+
+
 
 
 
@@ -214,7 +216,7 @@ export class TopMenuComponent implements OnInit {
 
           }
           else {
-            _this.msgbox.alert('Request has already been attended by another'+ this.ClinicianLabel+ '.');
+            _this.msgbox.alert('Request has already been attended by another' + this.ClinicianLabel + '.');
           }
         })
       }
@@ -476,7 +478,7 @@ export class TopMenuComponent implements OnInit {
 
       }
       else
-        this.msgbox.alert('No '+this.ClinicianLabel+' available this time. Please try again after some time.', '');
+        this.msgbox.alert('No ' + this.ClinicianLabel + ' available this time. Please try again after some time.', '');
     });
 
     let info: any = {};
@@ -541,7 +543,7 @@ export class TopMenuComponent implements OnInit {
       (data: any) => {
         this.waitingRoomlevel = data.waitingRoomlevel;
         this.userOrganizationType = data.organizationType;
-        if (this.role == Role.Clinician  || this.role == Constants.CaseManager )
+        if (this.role == Role.Clinician || this.role == Constants.CaseManager)
           this.getPatientCount();
         if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (hospital)//
           this.is_hospital_organisation = true;
@@ -556,7 +558,7 @@ export class TopMenuComponent implements OnInit {
           this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;
         }
         //get initialize the apportis connection
-        if (this.role == Role.Patient || this.role == Role.Clinician ||  this.role == Constants.CaseManager || this.role == Constants.Participants  ) {
+        if (this.role == Role.Patient || this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Constants.Participants) {
           this.apportisService.iniitializeHub();
           this.clinicianCheckIn();
           this.getPatientCount();

@@ -1,13 +1,14 @@
 <div class="row page-header">
 
-    <div class="col-md-5"  >
-        <span >  {{ClientLabel}} </span>
+    <div class="col-md-5">
+        <span> {{ClientLabel}} </span>
     </div>
     <div class="col-md-7 " align='right'>
-        <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="button" (click)="exportXL()" *ngIf="role == ClinicianLabel">
+        <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="button" (click)="exportXL()"
+            *ngIf="role == ClinicianLabel">
             <i class="fas fa-file-excel" style="color: #ffffff;"></i> Export</button>
-            <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/patient">
-                <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{ClientLabel}}</button>
+        <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/patient">
+            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{ClientLabel}}</button>
     </div>
     <!-- <div class="col-md-3 text-center">
         <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/patient">
@@ -71,7 +72,7 @@
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
     <div style="margin:12px;">
         <div style="margin-left:10px;">
-            <div>Are you sure that you want to delete this {{ClientLoverCaseLabel}} ?</div>
+            <div>Are you sure that you want to delete this {{ClientLabel | lowercase}} ?</div>
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"

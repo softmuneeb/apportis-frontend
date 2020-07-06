@@ -10,11 +10,11 @@
 </div>
 
 <div>
-    <app-footer class="footer" ></app-footer>
+    <app-footer class="footer"></app-footer>
 </div>
 
 <div class="info-popup" style="width:315px;" *ngIf="showCheckIn">
-    <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true" ></audio>
+    <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
     <!-- <div style="height:15%;">
         <a (click)="close(" class="grid-link" style="float:right;margin-right: 10px;">
             <span>
@@ -24,43 +24,48 @@
     </div> -->
     <div style="margin:12px;">
         <div style="margin-left:10px;">
-            <div>You have an appointment scheduled at {{objAppt.appointmentDt | date:'medium'}}. The {{ClientLabel}} ( {{objAppt.patientName}} ) has checked in. Checkin now?</div>
+            <div>You have an appointment scheduled at {{objAppt.appointmentDt | date:'medium'}}. The
+                {{ClientLabel | lowercase}} ( {{objAppt.patientName}} ) has checked in. checkin now?</div>
+
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
-            <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block" 
-                (click)="confirmCheckIn()">Confirm</button>
-            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px" class="btn btn-apportis-primary-theme btn-block" 
-                (click)="snooze()">Snooze</button>
+            <button style="width:100px;display: inline-block;margin-top:0px;"
+                class="btn btn-apportis-primary-theme btn-block" (click)="confirmCheckIn()">Confirm</button>
+            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+                class="btn btn-apportis-primary-theme btn-block" (click)="snooze()">Snooze</button>
         </div>
     </div>
 </div>
 <div class="info-popup" style="width:315px;" *ngIf="waiting_room_CheckIn">
-    <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true" ></audio>
- 
+    <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
+
     <div style="margin:12px;">
         <div style="margin-left:10px;">
-            <div>A new {{ClientLabel}} ( {{patientname}} ) has been checked in to the waiting room. Please check</div>
+            <div>A new {{ClientLabel | lowercase}} ( {{patientname}} ) has been checked in to the waiting room. Please
+                check</div>
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
-            <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block" 
-                (click)="confirmWaitingRoomCheckIn()">Ok</button>
-        
+            <button style="width:100px;display: inline-block;margin-top:0px;"
+                class="btn btn-apportis-primary-theme btn-block" (click)="confirmWaitingRoomCheckIn()">Ok</button>
+
         </div>
     </div>
 </div>
 <div *ngIf="isclinicianCheckInWaitingRoom" class="info-popup" style="width:315px;">
-    <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true" ></audio>
+    <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
     <div style="margin:12px;">
-      <div style="margin-left:10px;">
-        <div>A {{ClinicianLabel}} ( {{clinicianName}} ) has been checked in to the waiting room. Please Checkin now?</div>
-      </div>
-      <div style="margin-top: 10px;margin-left: 10px;">
-        <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block" 
-          (click)="ClinicainCheckInWaitingRoomConfirm()">Confirm</button>
-        <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px" class="btn btn-apportis-primary-theme btn-block" 
-          (click)="ClinicainCheckInCancel()">Cancel</button>
-      </div>
+        <div style="margin-left:10px;">
+            <div>A {{ClinicianLabel | lowercase}} ( {{clinicianName}} ) has been checked in to the waiting room. Please
+                checkin now?</div>
+        </div>
+        <div style="margin-top: 10px;margin-left: 10px;">
+            <button style="width:100px;display: inline-block;margin-top:0px;"
+                class="btn btn-apportis-primary-theme btn-block"
+                (click)="ClinicainCheckInWaitingRoomConfirm()">Confirm</button>
+            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+                class="btn btn-apportis-primary-theme btn-block" (click)="ClinicainCheckInCancel()">Cancel</button>
+        </div>
     </div>
-  </div>
+</div>
 
-  <app-msg-box #msgbox></app-msg-box>
+<app-msg-box #msgbox></app-msg-box>

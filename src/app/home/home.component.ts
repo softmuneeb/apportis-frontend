@@ -39,13 +39,13 @@ export class HomeComponent implements OnInit {
     { icon: 'fas fa fa-calendar-alt', menu: 'Availability', route: '/app/availability', role: Role.Clinician + Role.CaseManager },
     { icon: 'fas fa fa-calendar-check', menu: 'Appointments', route: '/app/appointment/list', role: Role.Clinician + Role.CaseManager },
     { icon: 'fas fa fa-calendar-check', menu: 'Appointments', route: '/app/appointment/clinicadminlist', role: Role.ClinicAdmin },
-    { icon: 'fas fa fa-calendar', menu: 'Appointments', route: '/app/appointment/patientlist', role: Role.Patient + Role.Participants},
+    { icon: 'fas fa fa-calendar', menu: 'Appointments', route: '/app/appointment/patientlist', role: Role.Patient + Role.Participants },
     { icon: 'fas fa-user-friends', menu: 'Waiting Room', route: '/app/waitingroom', role: Role.Clinician + Role.CaseManager },
     { icon: 'fas fa-users', menu: 'Clients', route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager },
     { icon: 'fas fa fa-bullhorn', menu: 'Announcements', route: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
     { icon: 'fas fa-map-marker', menu: 'Appointment Types', route: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
-    { icon: 'fas fa-user-check', menu: 'Waiting Room', route: '/app/checkin', role: Role.Patient +  Role.Participants },
-    { icon: 'fas fa-file-export', menu: 'Resources', route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient +  Role.CaseManager + Role.Participants },
+    { icon: 'fas fa-user-check', menu: 'Waiting Room', route: '/app/checkin', role: Role.Patient + Role.Participants },
+    { icon: 'fas fa-file-export', menu: 'Resources', route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants },
     { icon: 'fas fa-file-export', menu: 'Resource Categories', route: '/app/resourcescategory', role: Role.OrgAdmin },
     { icon: 'fas fa-chart-bar', menu: 'Reports', route: '/app/report/list', role: Role.OrgAdmin + Role.ClinicAdmin },
   ];
@@ -56,14 +56,15 @@ export class HomeComponent implements OnInit {
   waitingRoomId: any;
   clinicianId: any;
   patientId: any;
-  ClientLabel: string=Constants.Client;
-    ClinicianLabel:string = Constants.Clinician;
+  ClientLabel: string = Constants.Client;
+  ClinicianLabel: string = Constants.Clinician;
+  is_caa: boolean = false;
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
     , private patientService: PatientService
     , private router: Router
     , private waitingRoomService: WaitingRoomService
-    ,private checkinService: CheckinService) { }
+    , private checkinService: CheckinService) { }
 
   ngOnInit() {
     let connected = this.apportisHubservice.connected.subscribe((status) => {
@@ -75,17 +76,17 @@ export class HomeComponent implements OnInit {
             this.showCheckIn = true;
           }
         });
-        this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any,is_update:any) => {
+        this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any, is_update: any) => {
           if (objAppt) {
             this.patientname = name;
 
-            if(!is_update){
+            if (!is_update) {
               this.waiting_room_CheckIn = true;
               setTimeout(() => {
                 this.waiting_room_CheckIn = false;;
               }, 5000);
             }
-            else{
+            else {
               this.waiting_room_CheckIn = false;
 
             }
@@ -146,10 +147,10 @@ export class HomeComponent implements OnInit {
         _this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
           if (data) {
             const name = data.firstName + " " + data.lastName;
-            _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county,name]);
+            _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name]);
 
-          }  
-    });
+          }
+        });
         // _this.router.navigate(['/app/clientvideo/show', _this.objAppt.sessionId]);
       })
     });
@@ -161,13 +162,14 @@ export class HomeComponent implements OnInit {
 
   userInfoLoaded(userInfo) {
     this.userService.CurrentUser = userInfo;
-    if(userInfo.orgName == Constants.LancasterFairfieldCAA){
+    if (userInfo.orgName == Constants.LancasterFairfieldCAA) {
       this.ClientLabel = Constants.Participants;
-      this.ClinicianLabel=Constants.CaseManager;
+      this.ClinicianLabel = Constants.CaseManager;
+      this.is_caa = true;
     }
     this.roleMenuitems = this.allMenuItems.filter(function (item) {
-      if((item.menu == "Clients")    && (userInfo.orgName == Constants.LancasterFairfieldCAA)){
-        item.menu="Participants"
+      if ((item.menu == "Clients") && (userInfo.orgName == Constants.LancasterFairfieldCAA)) {
+        item.menu = "Participants"
 
       }
 
@@ -175,7 +177,7 @@ export class HomeComponent implements OnInit {
         return item;
       for (let i = 0; i < userInfo.roles.length; i++) {
         if (item.role.indexOf(userInfo.roles[i]) > -1) {
-          if (item.menu == "Waiting Room" ) {
+          if (item.menu == "Waiting Room") {
             if (userInfo.orgType == Constants.Hospital_org && userInfo.waitingRoomType != Constants.None) {
 
               return item;
@@ -230,16 +232,16 @@ export class HomeComponent implements OnInit {
 
       _this.patientService.insertSession(session).subscribe((resp: any) => {
         _this.waitingRoomService.UpdateStartTime(_this.waitingRoomId).subscribe(res => {
-          _this.patientService.patientConnected(session, zipcode, county,resp.sessionId).subscribe((info: any) => {
+          _this.patientService.patientConnected(session, zipcode, county, resp.sessionId).subscribe((info: any) => {
 
 
             _this.userService.getUsername(_this.patientId).subscribe((data) => {
-              if(data){
-                const name=data.name;
-              _this.router.navigate(['/app/clientvideo/show', _this.sessionId,name]);
+              if (data) {
+                const name = data.name;
+                _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name]);
 
-            }
-             });
+              }
+            });
 
 
           });
@@ -273,19 +275,19 @@ export class HomeComponent implements OnInit {
       this.patientLat = position.coords.latitude;
       this.patientLng = position.coords.longitude;
     }
-    else{
-      this.patientLat=0;
-      this.patientLng=0;
+    else {
+      this.patientLat = 0;
+      this.patientLng = 0;
     }
   }
 
-  ClinicainCheckInCancel(){
-    this.checkinService.leave_from_waiting_room(this.waitingRoomId,true).subscribe((data: any) => {
+  ClinicainCheckInCancel() {
+    this.checkinService.leave_from_waiting_room(this.waitingRoomId, true).subscribe((data: any) => {
       if (data) {
         this.isclinicianCheckInWaitingRoom = false;
-        this.patientService.patientDeclinedAppointment(this.patientId,this.clinicianId).subscribe((info: any) => {
-    
-         });
+        this.patientService.patientDeclinedAppointment(this.patientId, this.clinicianId).subscribe((info: any) => {
+
+        });
       }
 
     });

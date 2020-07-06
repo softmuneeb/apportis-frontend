@@ -21,7 +21,9 @@
         <tbody>
 
             <tr *ngFor="let anList of announcementList; index as i">
-                <td> <div class="cut-text">  {{anList.title}} </div> </td>
+                <td>
+                    <div class="cut-text"> {{anList.title}} </div>
+                </td>
                 <td> {{anList.startDate | date}} </td>
                 <td> {{anList.endDate | date}} </td>
                 <td>

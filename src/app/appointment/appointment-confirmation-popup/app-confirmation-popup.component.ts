@@ -15,29 +15,29 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
     public patientName: string;
     public appointmentDate: Date;
     public description: string;
-    public is_client_appoinment:boolean=false;
+    public is_client_appoinment: boolean = false;
     public is_admin:boolean=false;
-    public clinicName:string;
-    public clinicianName:string;
-    ClientLabel:string = Constants.Client;
-    ClinicianLabel:string = Constants.Clinician;
+    public clinicName: string;
+    public clinicianName: string;
+    ClientLabel: string = Constants.Client;
+    ClinicianLabel: string = Constants.Clinician;
     constructor(private appointmentService: AppointmentService, private router: Router,
         @Inject(MAT_DIALOG_DATA) public data: any
         , public dialogRef: MatDialogRef<AppointmentConfirmationPopupComponent>
     ) { }
     ngOnInit() {
-        this.is_client_appoinment=this.data.source;
+        this.is_client_appoinment = this.data.source;
         this.is_admin=this.data.isAdmin;
-        this.clinicName=this.data.clinicName;
-        this.clinicianName=this.data.clinicianName;
-        if(this.data.is_Caa){
-            this.ClientLabel= Constants.Participants;
-            this.ClinicianLabel = Constants.CaseManager;   
+        this.clinicName = this.data.clinicName;
+        this.clinicianName = this.data.clinicianName;
+        if (this.data.is_Caa) {
+            this.ClientLabel = Constants.Participants;
+            this.ClinicianLabel = Constants.CaseManager;
         }
         if (!this.appointmentService.AppointmentInfo)
             this.router.navigate(['app/appointment']);
         else {
-            
+
             this.patientName = this.appointmentService.AppointmentInfo.patientName;
             let date = new Date(this.appointmentService.AppointmentInfo.date);
             this.appointmentDate = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.appointmentService.AppointmentInfo.startTime)
@@ -47,7 +47,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         this.dialogRef.close();
     }
     public confirm() {
-     
+
         let appt: any = {};
         appt.description = this.description;
         appt.slotId = this.appointmentService.AppointmentInfo.slotSizeId;
@@ -56,29 +56,29 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         appt.endTime = this.appointmentService.AppointmentInfo.endTime;
         appt.appointmentId = this.appointmentService.AppointmentInfo.appointmentId;
         appt.clinicId = this.appointmentService.AppointmentInfo.clinicId;
-        appt.clinicianId=this.appointmentService.AppointmentInfo.clinicianId;
-        let date =  this.appointmentService.AppointmentInfo.date;
+        appt.clinicianId = this.appointmentService.AppointmentInfo.clinicianId;
+        let date = this.appointmentService.AppointmentInfo.date;
         appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
- 
-        this.dialogRef.close();
-if(this.appointmentService.AppointmentInfo.role== this.ClinicianLabel){
-    this.appointmentService.createAppointment(appt).subscribe(() => {
-        this.router.navigate(['app/appointment/list']);
-    })  
-}
-      else if(this.appointmentService.AppointmentInfo.role== Constants.Patient || this.appointmentService.AppointmentInfo.role== Constants.Participants){
-    
-        this.appointmentService.createAppointment(appt).subscribe(() => {
-            this.router.navigate(['app/appointment/patientlist']);
-        }) 
-    }
 
-    else if(this.appointmentService.AppointmentInfo.role==Constants.Cliadmin){
-     
-        this.appointmentService.createAppointment(appt).subscribe(() => {
-            this.router.navigate(['app/appointment/clinicadminlist']);
-        }) 
-    }
+        this.dialogRef.close();
+        if (this.appointmentService.AppointmentInfo.role == this.ClinicianLabel) {
+            this.appointmentService.createAppointment(appt).subscribe(() => {
+                this.router.navigate(['app/appointment/list']);
+            })
+        }
+        else if (this.appointmentService.AppointmentInfo.role == Constants.Patient || this.appointmentService.AppointmentInfo.role == Constants.Participants) {
+
+            this.appointmentService.createAppointment(appt).subscribe(() => {
+                this.router.navigate(['app/appointment/patientlist']);
+            })
+        }
+
+        else if (this.appointmentService.AppointmentInfo.role == Constants.Cliadmin) {
+
+            this.appointmentService.createAppointment(appt).subscribe(() => {
+                this.router.navigate(['app/appointment/clinicadminlist']);
+            })
+        }
 
     }
 }
