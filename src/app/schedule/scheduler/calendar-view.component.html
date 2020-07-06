@@ -11,7 +11,7 @@
       </th>
     </tr>
     <tr (click)="editSchedule(schedule)" *ngFor="let schedule of schedules">
-      <td>{{schedule.name}}</td>
+      <td > <div class="cut-text"> {{schedule.name}} </div></td>
       <td>{{schedule.startDt}}</td>
       <td>
         <a (click)="deleteSchedule(schedule,$event)">

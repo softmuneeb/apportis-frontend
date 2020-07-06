@@ -11,7 +11,7 @@
             </th>
         </tr>
         <tr (click)="editSpecialDay(day)" *ngFor="let day of specialDays">
-            <td>{{day.name}}</td>
+            <td><div> {{day.name}} </div> </td>
             <td>{{day.specialDt}}</td>
             <td>
                 <a style="cursor:pointer;" (click)="deleteSpecialDay(day,$event)">

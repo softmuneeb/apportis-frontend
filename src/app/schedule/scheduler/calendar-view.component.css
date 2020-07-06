@@ -30,6 +30,13 @@
 .form-control{
   font-size: 12px !important;
 }
+
+.cut-text { 
+
+  width: 40px !important; 
+ 
+  }
+
   }
 
   @media (max-width: 500px) {
@@ -43,4 +50,12 @@
   .hourly-div{
 padding-left: 10px;
   }
+}
+
+.cut-text { 
+
+white-space: nowrap; 
+width: 80px; 
+overflow: hidden;
+text-overflow: ellipsis; 
 }

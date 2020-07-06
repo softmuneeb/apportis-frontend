@@ -3,8 +3,9 @@
 <div class="card" role="tab" >
 	<b class="card-header">
 		<a role="button" data-toggle="collapse" data-parent="#accordion" [href]="'#collapse'+announcementId" aria-expanded="true" [attr.aria-controls]="'collapse'+announcementId">
-      {{announcementTitle}} | {{startdate | date: 'MM/dd/yyyy'}}
-      <i class="fa fa-plus" style="float: right;"  aria-hidden="true" data-toggle="collapse"  href="#collapse'+announcementId"></i>
+     <div style="float: left; padding-right: 2px;" class="cut-text"> {{announcementTitle}}  </div> <div style="padding-left: 5px;">  |  {{startdate | date: 'MM/dd/yyyy'}}
+      <i class="fa fa-plus" style="float: right; padding-top: 5px;"  aria-hidden="true" data-toggle="collapse"  href="#collapse'+announcementId"></i>
+    </div>
     </a>
     
 	</b>

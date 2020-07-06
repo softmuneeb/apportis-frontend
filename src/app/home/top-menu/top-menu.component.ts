@@ -77,7 +77,11 @@ export class TopMenuComponent implements OnInit {
   ngOnInit() {
     if (!this.userService.isHelpFromSignin) {
       this.userService.getUserInfo().subscribe((info: any) => {
+
         this.username = info.firstName + ' ' + info.lastName;
+        if(this.username.length > 50){
+          this.username = info.firstName;
+        }
         this.orgName = info.orgName;
         this.role = info.roles[0];
            // CAA labels

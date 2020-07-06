@@ -1,0 +1,18 @@
+.cut-text { 
+
+    white-space: nowrap; 
+    width: 300px; 
+    overflow: hidden;
+    text-overflow: ellipsis; 
+    }
+    @media  (max-width: 1024px){
+    
+        .cut-text { 
+
+            white-space: nowrap; 
+            width: 200px; 
+            overflow: hidden;
+            text-overflow: ellipsis; 
+            }
+    
+    }

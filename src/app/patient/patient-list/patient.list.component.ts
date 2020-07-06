@@ -38,6 +38,7 @@ export class PatientListComponent implements OnInit {
   isCAA: boolean = false;
   ClientLabel: string = Constants.Client;
   ClinicianLabel: string = Constants.Clinician;
+  ClientLoverCaseLabel: string ='client';
 
   constructor(
     private adminService: AdminService
@@ -67,7 +68,7 @@ export class PatientListComponent implements OnInit {
       if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
         this.ClientLabel = Constants.Participants;
         this.ClinicianLabel = Constants.CaseManager;
-
+        this.ClientLoverCaseLabel='participant'
 
       }
     }
@@ -77,6 +78,7 @@ export class PatientListComponent implements OnInit {
           if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
             this.ClientLabel = Constants.Participants;
             this.ClinicianLabel = Constants.CaseManager;
+            this.ClientLoverCaseLabel='participant'
 
           }
           userLoaded.unsubscribe();

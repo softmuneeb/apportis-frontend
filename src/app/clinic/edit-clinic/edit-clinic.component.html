@@ -12,7 +12,7 @@
       </div>
       <div class="col-md-4 form-group">
         <input name="name" type="text" class="form-control-theme textbox-height-class textwidth"  id="name"
-        [(ngModel)]="clinicInfo.clinicName" required #name="ngModel"
+        [(ngModel)]="clinicInfo.clinicName" required #name="ngModel" maxlength="200"
         [class.is-invalid]="name.invalid && name.touched" style="width: 100%;">
       </div>
       <div class="col-md-5"></div>

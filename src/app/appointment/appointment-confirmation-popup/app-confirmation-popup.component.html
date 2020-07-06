@@ -4,19 +4,19 @@
     </div>
 </div>
 <div style="margin:20px;">
-    <div class="row labels" *ngIf="!is_client_appoinment">
+    <div class="row labels " *ngIf="!is_client_appoinment">
         <span class="col-md-5">
             {{ClientLabel}} Name:
         </span>
-        <span class="col-md-5" >
+        <span class="col-md-5  cut-text" >
             {{patientName}}
         </span>
     </div>
-    <div class="row labels"  *ngIf="is_client_appoinment">
+    <div class="row labels"  >
         <span class="col-md-5">
             Clinic Name:
         </span>
-        <span class="col-md-5" >
+        <span class="col-md-5 cut-text" >
             {{clinicName}}
         </span>
     </div>
@@ -24,7 +24,7 @@
         <span class="col-md-5">
             {{ClinicianLabel}} Name:
         </span>
-        <span class="col-md-5" >
+        <span class="col-md-5  cut-text" >
             {{clinicianName}}
         </span>
     </div>
