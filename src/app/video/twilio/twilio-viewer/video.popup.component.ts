@@ -66,7 +66,7 @@ export class VideoPopupComponent implements OnInit, OnDestroy {
 
     public closeVideo() {
         this.disconnect();
-        if( (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) ){
+        if( (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1) ){
             if (this.userService.appointmentId) {
                 this.router.navigate(['/app/appointment/complete', this.userService.appointmentId,0]);
             }
