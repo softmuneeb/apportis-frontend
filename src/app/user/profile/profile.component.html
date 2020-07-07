@@ -50,8 +50,9 @@
           <label for="phone" class="control-label label-page" >Phone number</label>
         </div>
           <div class="col-md-6 form-group">
-          <input type="text" formControlName="phone" maxlength="12" class="form-control-theme "  id="phone">
-               </div>
+            <input type="text" [value]="userform.get('phone').value | tel" formControlName="phone" maxlength="12" [minlength]=12
+              pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme " id="phone">
+          </div>
       </div>
 
 
@@ -98,7 +99,8 @@
           <label  for="emergencyPh" class="control-label label-page">Emergency Phone</label>
         </div>
           <div class="col-md-6 form-group">
-          <input type="text" formControlName="emergencyPhone" maxlength="12" class="form-control-theme "  id="phn" >
+          <input type="text" [value]="userform.get('emergencyPhone').value | tel" formControlName="emergencyPhone" maxlength="12" [minlength]=12
+          pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme "  id="phn" >
         </div>
       </div>
    

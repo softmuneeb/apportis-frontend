@@ -16,6 +16,7 @@ import { CommonPublisherComponent } from './common-tokbox/common-publisher/commo
 import { CommonSubscriberComponent } from './common-tokbox/common-subscriber/common-subscriber.component';
 import { ApportisCalendarComponent } from './calendar/apportis.calendar.component';
 import { ClinicianPopupComponent } from './clinician-popup/clinician-popup.component';
+import { TelPipe } from './pipes/tel.pipe';
 
 @NgModule({
     declarations: [
@@ -29,7 +30,8 @@ import { ClinicianPopupComponent } from './clinician-popup/clinician-popup.compo
         CommonPublisherComponent,
         CommonSubscriberComponent,
         ApportisCalendarComponent,
-        ClinicianPopupComponent
+        ClinicianPopupComponent,
+        TelPipe
     ],
     imports: [
         CommonModule,
@@ -52,7 +54,8 @@ import { ClinicianPopupComponent } from './clinician-popup/clinician-popup.compo
         CommonTokboxViewerComponent,
         CommonPublisherComponent,
         CommonSubscriberComponent,
-        ApportisCalendarComponent
+        ApportisCalendarComponent,
+        TelPipe
     ],
     providers: [],
 })
