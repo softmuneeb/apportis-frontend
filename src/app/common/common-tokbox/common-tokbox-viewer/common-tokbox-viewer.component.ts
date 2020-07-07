@@ -178,7 +178,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
 
   private redirect() {
     if (this.userService.CurrentUser) {
-      if (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) {
+      if ((this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1)) {
         if (this.userService.appointmentId) {
           this.router.navigate(['/app/appointment/complete', this.userService.appointmentId,this.s_id]);
         }
