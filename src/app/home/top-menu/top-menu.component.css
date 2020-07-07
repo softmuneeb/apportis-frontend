@@ -31,6 +31,45 @@ margin-bottom: 5px;
 
 }
 
+@media  (max-width: 415px){ 
+    .help-now-btn{
+        width: 64px;
+        display: inline-block;
+        vertical-align: middle;
+        background-color: red;
+        margin-right: 0px;
+        margin-left: 0px;
+        font-weight: bold;
+        margin-bottom: 8px;
+        margin-top: -15px;
+        font-size: 10px;
+        padding-left: 7px;
+        padding-right: 5px;
+        text-align: left;
+    }
+    .fsize{
+        font-size: 23px !important;
+    }
+
+
+}
+@media  (max-width: 320px){
+    .help-now-btn{
+
+        margin-top: 0px !important;
+
+    }
+    .fsize{
+        margin-left: 15px !important;
+    }
+
+
+}
+
+
+
+
+
 
 
 .topMenuToggle .mat-slide-toggle-label .mat-slide-toggle-bar {
