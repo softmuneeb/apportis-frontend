@@ -137,7 +137,7 @@ export class OrgAppointmentComponent implements OnInit {
                 (data: any) => {
                     if (data.status != '') {
                         if (this.is_clinic_admin) {
-                            this.notifier.notify('error', 'Appointment type is already exists for '+ data.status +' clinic(s). Please provide a unique name.');
+                            this.notifier.notify('error', 'Appointment type is already existing for '+ data.status +' clinic(s).Please provide a unique name.');
                             
                         }
                         else {
