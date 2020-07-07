@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { NotifierService } from "angular-notifier";
 import { OrgAppointmentService } from '../org-appointment.service';
 import { animate, state, style, transition, trigger } from '@angular/animations';
+import { UserService } from 'src/app/user/user.service';
 
 
 @Component({
@@ -29,19 +30,27 @@ export class OrgAppointmentListComponent implements OnInit {
     //Check and item for delete
     deleteConfirm: boolean = false;
     itemTobeDeleted: any;
+    is_clinic_admin: boolean = false;
     constructor(private apptService: OrgAppointmentService
-        , private router: Router, private notifier: NotifierService) {
+        , private router: Router, private notifier: NotifierService,
+        private userService: UserService) {
 
     }
     ngOnInit() {
-        this.getOrgAppointmentList();
+
+        this.userService.getUserInfo().subscribe(
+            (info: any) => {
+                if (info.roles[0] == "Clinic Admin") {
+                    this.is_clinic_admin = true
+                }
+                this.getOrgAppointmentList();
+            });
     }
     getOrgAppointmentList() {
-        this.orgAppointmentList=[];
+        this.orgAppointmentList = [];
         this.apptService.getOrgAppointmentListWithSlots().subscribe(
             (data: any) => {
                 this.orgAppointmentList = data;
-             //   this.getAppointmentDetails();
             }
         )
     }
@@ -63,13 +72,13 @@ export class OrgAppointmentListComponent implements OnInit {
     delete() {
         this.apptService.deleteAppointmentType(this.itemTobeDeleted).subscribe(
             (data: any) => {
-                if(data.status=="exists"){
+                if (data.status == "exists") {
                     this.notifier.notify('error', 'You can not delete this appointment type, since it is already associated with existing appointment(s)!')
                     this.deleteConfirm = false;
-                }else{
-                this.getOrgAppointmentList();
-                this.notifier.notify('success', 'Appointment type information has been deleted')
-                this.deleteConfirm = false;
+                } else {
+                    this.getOrgAppointmentList();
+                    this.notifier.notify('success', 'Appointment type information has been deleted')
+                    this.deleteConfirm = false;
                 }
             }
         )

@@ -42,6 +42,14 @@
 .even { 
     background-color: #f0f6f7;
 }
+    
+.cut-text { 
+
+    white-space: nowrap; 
+    width: 200px; 
+    overflow: hidden;
+    text-overflow: ellipsis; 
+    }
 
 @media (min-width: 1200px) {
 .container {
