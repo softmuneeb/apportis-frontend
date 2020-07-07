@@ -99,7 +99,7 @@ export class VideoViewerComponent implements OnInit {
               this.isPatient = true;
             }
             else if (this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1) {
-              this.isPatient = true;
+              this.isClininician = true;
             }
           }
           else {
