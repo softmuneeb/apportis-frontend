@@ -41,9 +41,12 @@ export class OrgAppointmentService {
     return this.http.delete(this.orgAppApiUrl + '/delete/?orgAppointmentTypeId=' + apptId);
   }
 
-  existAnyAppoinmentsRelatedtoAppoinmentType(apptInfo) {
+ public  existAnyAppoinmentsRelatedtoAppoinmentType(apptInfo) {
     return this.http.post(this.orgAppApiUrl + "/existAnyAppoinmentsRelatedtoAppoinmentType", apptInfo)
   }
   
+  public  appoinmentTypeNameIsExist(apptInfo) {
+    return this.http.post(this.orgAppApiUrl + "/appoinmentTypeNameIsExist", apptInfo)
+  }
 
 }

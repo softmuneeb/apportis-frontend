@@ -133,26 +133,52 @@ export class OrgAppointmentComponent implements OnInit {
         }
         else {
             this.isPageLoad = false;
-            if (this.role == Constants.Cliadmin && this.apptId > 0) {
-
-                this.apptService.existAnyAppoinmentsRelatedtoAppoinmentType(this.apptInfo).subscribe(
-                    (data: any) => {
-                        if (data.status != '') {
-                            this.notifier.notify('error', 'You can not edit appoinment type, since it is already associated with     ' + data.status + ' existing appoinments !');
+            this.apptService.appoinmentTypeNameIsExist(this.apptInfo).subscribe(
+                (data: any) => {
+                    if (data.status != '') {
+                        if (this.is_clinic_admin) {
+                            this.notifier.notify('error', 'Appointment type is already exists for '+ data.status +' clinic(s). Please provide a unique name.');
+                            
                         }
                         else {
-                            this.saveOrganisationAppoinment();
+                            this.notifier.notify('error', 'Appointment type is already exists.Please provide a unique name!');
                         }
-                    });
-            }
-            else {
-                this.saveOrganisationAppoinment();
+                    }
+                    else {
+                        this.appoinmentIsExistRelatedToAppoinmentType();
+                    }
+                });
 
-            }
+
+
+
 
 
         }
     }
+
+
+    appoinmentIsExistRelatedToAppoinmentType() {
+
+        if (this.role == Constants.Cliadmin && this.apptId > 0) {
+
+            this.apptService.existAnyAppoinmentsRelatedtoAppoinmentType(this.apptInfo).subscribe(
+                (data: any) => {
+                    if (data.status != '') {
+                        this.notifier.notify('error', 'You can not edit appoinment type, since it is already associated with     ' + data.status + ' existing appoinments !');
+                    }
+                    else {
+                        this.saveOrganisationAppoinment();
+                    }
+                });
+        }
+        else {
+
+            this.saveOrganisationAppoinment();
+
+        }
+    }
+
 
     saveOrganisationAppoinment() {
 
