@@ -204,13 +204,13 @@ export class PatientListComponent implements OnInit {
         if (filter[i].notes.length) {
           for (let j = 0; j < filter[i].notes.length; j++) {
             if (isSame == false) {
-              let aptDate = new Date(new Date(filter[i].notes[j].appointmentDate).toLocaleString("en-US") + ' UTC');
+              let aptDate = new Date(new Date(filter[i].notes[j].appointmentDate).toLocaleString("en-US") + ' UTC');            
               obj = {
                 'First name': filter[i].firstName,
-                'Last name': filter[i].firstName,
+                'Last name': filter[i].lastName,
                 'Email': filter[i].email,
                 'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
-                'Clinician name': filter[i].notes[j].clinicianName,
+                [this.ClinicianLabel]: filter[i].notes[j].clinicianName,
                 'Notes': filter[i].notes[j].note
               }
               isSame = true;
@@ -219,7 +219,7 @@ export class PatientListComponent implements OnInit {
               let aptDate = new Date(new Date(filter[i].notes[j].appointmentDate).toLocaleString("en-US") + ' UTC');
               obj = {
                 'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
-                'Clinician name': filter[i].notes[j].clinicianName,
+                [this.ClinicianLabel]: filter[i].notes[j].clinicianName,
                 'Notes': filter[i].notes[j].note
               }
 
