@@ -226,6 +226,7 @@ export class PatientListComponent implements OnInit {
             }
             newlist.push(obj);
           }
+          isSame = false;
         }
         else {
           obj['First name'] = filter[i].firstName;
