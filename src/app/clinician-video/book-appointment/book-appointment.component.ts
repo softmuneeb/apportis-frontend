@@ -123,18 +123,19 @@ export class BookAppointmentComponent implements OnInit {
       let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
 
       this.appointmentService.getAppointmentSlots(sDate, slotSize, clinicianid).subscribe((info: any) => {
-        let selectedDt = this.datepipe.transform(this.selectedDate, 'yyyy-MM-dd');
-        let currentDt = this.datepipe.transform(new Date(), 'yyyy-MM-dd');
+        let selectedDt = this.datepipe.transform(this.selectedDate, 'M/d/yy');
         let slots = [];
         let today = new Date();
         today.setMinutes(today.getMinutes() + 15);
         for (let i = 0; i < info.slots.length; i++) {
-          var dateObj = new Date(selectedDt + ' ' + info.slots[i].startTime);
+          var sdate = selectedDt + ',' + info.slots[i].startTime;
+          var dateObj = new Date(sdate);
           if (dateObj >= today) {
             slots.push(info.slots[i])
           }
         }
         this.schedules = slots;
+
 
         this.schedules.forEach(element => {
           element.isSelect = false;
@@ -143,8 +144,6 @@ export class BookAppointmentComponent implements OnInit {
       })
     }
   }
-
-
 
   public dateSelected(date: Date) {
     this.selectedDate = date;

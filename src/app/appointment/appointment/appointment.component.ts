@@ -202,23 +202,26 @@ export class AppointmentComponent implements OnInit {
     if (slotSize > 0 && this.selectedDate) {
 
       let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
-      if (this.role == Constants.Clinician || this.role==Constants.CaseManager) {
+      if (this.role == Constants.Clinician || this.role == Constants.CaseManager) {
         this.clinician = this.appUserId
       }
+      let selectedDt = this.datepipe.transform(this.selectedDate, 'M/d/yy');
+      let slots = [];
+      let today = new Date();
+      today.setMinutes(today.getMinutes() + 15);
+
       this.appointmentService.getAppointmentSlots(sDate, slotSize, this.clinician).subscribe((info: any) => {
-        // this.schedules = info.slots;
-        let selectedDt = this.datepipe.transform(this.selectedDate, 'yyyy-MM-dd');
-        let currentDt = this.datepipe.transform(new Date(), 'yyyy-MM-dd');
-        let slots = [];
-        let today = new Date();
-        today.setMinutes(today.getMinutes() + 15);
-        for (let i = 0; i < info.slots.length; i++) {
-          var dateObj = new Date(selectedDt + ' ' + info.slots[i].startTime);
-          if (dateObj >= today) {
-            slots.push(info.slots[i])
+        if (info) {
+          for (let i = 0; i < info.slots.length; i++) {
+            var sdate = selectedDt + ',' + info.slots[i].startTime;
+            var dateObj = new Date(sdate);
+            if (dateObj >= today) {
+              slots.push(info.slots[i])
+            }
           }
+          this.schedules = slots;
+
         }
-        this.schedules = slots;
       })
     }
   }
@@ -258,7 +261,7 @@ export class AppointmentComponent implements OnInit {
       this.appointmentService.AppointmentInfo.role = this.role;
       this.clinicname = this.clinicList.filter(obj => obj.clinicId == this.clinicId);
 
-      if (this.role == Constants.Patient || this.role==Constants.Participants || this.role == Constants.Cliadmin) {
+      if (this.role == Constants.Patient || this.role == Constants.Participants || this.role == Constants.Cliadmin) {
         this.appointmentService.AppointmentInfo.clinicianId = this.clinician;
         const clinicianArray = this.clinicianlist.filter(obj => obj.clinicianId == this.clinician);
         this.clinicianName = clinicianArray[0].clinicianName
@@ -271,7 +274,7 @@ export class AppointmentComponent implements OnInit {
         height: '300px',
         width: '600px',
 
-        data: {isAdmin:this.is_admin, source: this.is_client, clinicName: this.clinicname[0].clinicName, clinicianName: this.clinicianName, is_Caa: this.is_Caa },
+        data: { isAdmin: this.is_admin, source: this.is_client, clinicName: this.clinicname[0].clinicName, clinicianName: this.clinicianName, is_Caa: this.is_Caa },
         disableClose: true
       });
     }
