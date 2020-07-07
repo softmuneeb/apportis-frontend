@@ -18,7 +18,7 @@ import { Constants } from 'src/app/app.constants';
 })
 export class PatientAppointmentListComponent implements OnInit {
 
-  public apptList:any[];
+  public apptList: any[];
   public noAvailAppointment: boolean;
   private browserType;
   private ipAddress;
@@ -29,8 +29,8 @@ export class PatientAppointmentListComponent implements OnInit {
   role: string;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   showAppointmentBtn: boolean = false;
-    ClinicianLabel:string = Constants.Clinician;
-    ClientLabel :string = Constants.Client;
+  ClinicianLabel: string = Constants.Clinician;
+  ClientLabel: string = Constants.Client;
 
 
   constructor(private userService: UserService
@@ -43,7 +43,7 @@ export class PatientAppointmentListComponent implements OnInit {
   ngOnInit() {
     this.getUserRole();
     this.getAppointmentList();
-    
+
     this.getCancelledAppointmentList();
     this.getOrgisCAAorNot();
   }
@@ -53,7 +53,7 @@ export class PatientAppointmentListComponent implements OnInit {
     if (this.userService.CurrentUser) {
 
       if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-        this.ClinicianLabel=Constants.CaseManager;
+        this.ClinicianLabel = Constants.CaseManager;
         this.ClientLabel = Constants.Participants;
 
       }
@@ -62,7 +62,7 @@ export class PatientAppointmentListComponent implements OnInit {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
           if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-            this.ClinicianLabel=Constants.CaseManager;
+            this.ClinicianLabel = Constants.CaseManager;
             this.ClientLabel = Constants.Participants;
 
           }
@@ -76,7 +76,7 @@ export class PatientAppointmentListComponent implements OnInit {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
         this.role = info.roles[0];
-        if (this.role == Constants.Patient || this.role == Constants.Participants ) {
+        if (this.role == Constants.Patient || this.role == Constants.Participants) {
           this.adminService.getClinicList().subscribe(
             (data: any) => {
               let d = data.filter(obj => (obj.isClientAppointmentBook == true))
@@ -120,7 +120,7 @@ export class PatientAppointmentListComponent implements OnInit {
     //getting browser type and ipaddress
     this.browserType = this.getBrowserType();
     this.ipAddress = this.userService.getIpaddress();
-    var latitude=0;
+    var latitude = 0;
     var longitude = 0;
     if (position) {
       latitude = position.coords.latitude;
@@ -128,18 +128,18 @@ export class PatientAppointmentListComponent implements OnInit {
     }
     this.appointmentService.checkIn(this.userService.appointmentId, latitude, longitude, this.ipAddress, this.browserType).subscribe((info: any) => {
       if (info) {
-     
-      this.userService.getUsername(0).subscribe((data) => {
-      if(data){
-        const name=data.name;
-      this.router.navigate(['/app/clientvideo/show', info.sessionId,name]);
 
-    }
-     });
+        this.userService.getUsername(0).subscribe((data) => {
+          if (data) {
+            const name = data.name;
+            this.router.navigate(['/app/clientvideo/show', info.sessionId, name]);
+
+          }
+        });
       }
       else {
-        
-        this.notifier.notify("error", +this.ClinicianLabel+ " is not ready yet. Please try again after sometime.")
+
+        this.notifier.notify("error",this.ClinicianLabel + " is not ready yet. Please try again after sometime.")
       }
     })
   }
@@ -186,11 +186,11 @@ export class PatientAppointmentListComponent implements OnInit {
   }
 
   delete() {
-    this.appointmentService.cancelAppointment( this.itemTobeDeleted).subscribe(
+    this.appointmentService.cancelAppointment(this.itemTobeDeleted).subscribe(
       (data: any) => {
         this.getAppointmentList();
         this.notifier.notify('success', 'Appointment information has been cancelled')
-        this.deleteConfirm = false;    
+        this.deleteConfirm = false;
         this.getCancelledAppointmentList();
       });
   }
