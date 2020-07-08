@@ -9,6 +9,13 @@
 .but{
     width: 90%;
 }
+.cut-text { 
+
+    white-space: nowrap; 
+    width: 80px; 
+    overflow: hidden;
+    text-overflow: ellipsis; 
+    }
 
 @media screen and (min-width: 500px) and (max-width: 767px){
 

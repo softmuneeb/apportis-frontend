@@ -11,8 +11,9 @@
             </th>
         </tr>
         <tr (click)="editSpecialDay(day)" *ngFor="let day of specialDays">
-            <td><div> {{day.name}} </div> </td>
+            <td><div class="cut-text"> {{day.name}} </div> </td>
             <td>{{day.specialDt}}</td>
+
             <td>
                 <a style="cursor:pointer;" (click)="deleteSpecialDay(day,$event)">
                     <i class="fas fa-times" style="color:#903737" aria-hidden="true"></i>
