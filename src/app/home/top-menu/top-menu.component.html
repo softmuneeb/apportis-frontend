@@ -8,7 +8,7 @@
       style="max-width:180px;max-height:50px">
     <img
       *ngIf="role == 'Patient' || role ==  PatientLabel || role == ClinicianLabel  || role == 'Organization Admin' || role == 'Clinic Admin'"
-      src={{orgLogoImageUrl}} alt="logo-dark" style="width:180px;height:50px">
+      src={{orgLogoImageUrl}} alt="logo-dark" style="width:160px;height:50px">
   </a>
 
   <button class="navbar-toggler btn" type="button" data-toggle="collapse" data-target="#topMenuContent"
@@ -18,8 +18,14 @@
 
   <div id="topMenuContent" class="navbar-collapse collapse">
     <div class="ml-auto">
-      <button [disabled]="isHelpNowRequested" *ngIf="role == PatientLabel && !is_hospital_organisation "
+      <button [disabled]="isHelpNowRequested" *ngIf="role == PatientLabel && !is_hospital_organisation && profileImageUrl "
         class="btn btn-apportis-primary-theme btn-block help-now-btn" (click)="helpNow()">
+        <span>Help Now</span>
+        <span *ngIf="isHelpNowRequested" style="padding-left:2px;">
+          <i class="fas fa-spinner fa-spin"></i>
+        </span> </button>
+        <button [disabled]="isHelpNowRequested" *ngIf="role == PatientLabel && !is_hospital_organisation && !profileImageUrl "
+        class="btn btn-apportis-primary-theme btn-block help-now-btn-no-img" (click)="helpNow()">
         <span>Help Now</span>
         <span *ngIf="isHelpNowRequested" style="padding-left:2px;">
           <i class="fas fa-spinner fa-spin"></i>
@@ -42,7 +48,7 @@
             aria-haspopup="true" aria-expanded="false" style="padding-right: 0px !important">
             <img *ngIf="profileImageUrl" style="height:35px;border-radius: 16px;width: 35px;vertical-align: top;"
               class="img-circle" [src]="profileImageUrl">
-            <i *ngIf="!profileImageUrl" class="fas fa-user-circle img-circle fsize"
+            <i *ngIf="!profileImageUrl" class="fas fa-user-circle img-circle "
               style="font-size:20px;vertical-align: super;"></i>
             <div class="d-none d-md-inline-block" style="display: inline-block;margin-left: 10px;">
               <div style="line-height: 1;"> {{username}}</div>

@@ -4,7 +4,7 @@
 .dropdown-toggle::after{
     display: none !important;
 }
-.help-now-btn{
+.help-now-btn,.help-now-btn-no-img{
     width: 91px;
     display: inline-block;
     vertical-align: middle;
@@ -15,8 +15,10 @@
 margin-bottom: 5px;
 }
 
+
+
 @media  (max-width: 720px){
-    .help-now-btn{
+    .help-now-btn,.help-now-btn-no-img {
         width: 91px;
         display: inline-block;
         vertical-align: middle;
@@ -34,23 +36,28 @@ margin-bottom: 5px;
 @media  (max-width: 415px){ 
     .help-now-btn{
         width: 64px;
-        display: inline-block;
-        vertical-align: middle;
-        background-color: red;
+     
         margin-right: 0px;
         margin-left: 0px;
-        font-weight: bold;
-        margin-bottom: 8px;
-        margin-top: -15px;
+        margin-bottom: 0px;
+        margin-top: 14px;
+        font-size: 10px;
+        padding-left: 7px;
+        padding-right: 5px;
+        text-align: left;
+    margin-bottom: 5px;
+    }
+    .help-now-btn-no-img{
+        width: 64px;
+        margin-right: 0px;
+        margin-left: 0px;
+        margin-bottom: 13px;
+        margin-top: 0px;
         font-size: 10px;
         padding-left: 7px;
         padding-right: 5px;
         text-align: left;
     }
-    .fsize{
-        font-size: 23px !important;
-    }
-
 
 }
 @media  (max-width: 320px){
@@ -59,9 +66,7 @@ margin-bottom: 5px;
         margin-top: 0px !important;
 
     }
-    .fsize{
-        margin-left: 15px !important;
-    }
+
 
 
 }
