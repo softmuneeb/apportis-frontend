@@ -76,7 +76,7 @@ export class TopMenuComponent implements OnInit {
     private waitingroomService: WaitingRoomService) { }
 
   ngOnInit() {
-    if (!this.userService.isHelpFromSignin) {
+    if (this.userService.isHelpFromSignin==undefined || !this.userService.isHelpFromSignin) {
       this.userService.getUserInfo().subscribe((info: any) => {
 
         this.username = info.firstName + ' ' + info.lastName;
@@ -384,7 +384,6 @@ export class TopMenuComponent implements OnInit {
             }
           });
         }
-
         else {
           this.apportisService.connection.off('helpNowRequested');
           this.userService.enableEmergency(false).subscribe();
