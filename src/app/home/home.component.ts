@@ -11,6 +11,7 @@ import { empty } from 'rxjs';
 import { MsgBoxComponent } from '../common/msg-box/msg.box.component';
 import { WaitingRoomService } from '../waiting-room/waiting-room.service';
 import { CheckinService } from '../checkin/checkin.service';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-home',
@@ -64,7 +65,9 @@ export class HomeComponent implements OnInit {
     , private patientService: PatientService
     , private router: Router
     , private waitingRoomService: WaitingRoomService
-    , private checkinService: CheckinService) { }
+    , private checkinService: CheckinService
+    , public datepipe: DatePipe,
+  ) { }
 
   ngOnInit() {
     let connected = this.apportisHubservice.connected.subscribe((status) => {
@@ -72,8 +75,9 @@ export class HomeComponent implements OnInit {
         this.apportisHubservice.connection.on('patientCheckedIn', (objAppt: any) => {
           if (objAppt) {
             this.objAppt = objAppt;
-            this.patientId=objAppt.patientId;
-            this.objAppt.appointmentDt = new Date(objAppt.appointmentDt + ',' + objAppt.startTime)
+            this.patientId = objAppt.patientId;
+            let appDt = this.datepipe.transform(new Date(objAppt.appointmentDt), 'M/d/yy');
+            this.objAppt.appointmentDt = new Date(appDt + ',' + objAppt.startTime)
             this.showCheckIn = true;
           }
         });
