@@ -10,7 +10,7 @@
       <label class="control-label label-page">Report</label>
       <ejs-dropdownlist (change)="onTextChange()" required #report="ngModel" name="report" [dataSource]='reportTypeList'
         [fields]="{text: 'codeValue', value: 'codeId'}" [(ngModel)]="reportType" 
-        [class.is-invalid]="report.invalid && report.touched" tabindex="1"></ejs-dropdownlist>
+        [class.is-invalid]="report.invalid && report.touched" tabindex="1" style="font-size: 12px;"></ejs-dropdownlist>
     </div>
 
     <div class="col-md-3 form-group required ">

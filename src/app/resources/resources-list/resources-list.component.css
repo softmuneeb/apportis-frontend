@@ -13,6 +13,11 @@
     padding: 10px; 
     min-width: 40px; 
 } 
+/* .cut-text { 
+
+    width: 200px; 
+    overflow: hidden;
+    } */
   
 .search-txt-box{
     border: 1px solid #CCCCCC; 
@@ -56,10 +61,13 @@
 
 }
 
-@media screen and (max-width: 1024px) and (min-width: 767px) {
+/* @media screen and (min-width: 767px) and (max-width: 1024px){
+    table.table tr td {
+        padding:  .3rem !important;
+    }
 
- 
-}
+
+} */
 
 @media screen and (max-width: 1024px) and (min-width: 767px) {
     table.table tr th {

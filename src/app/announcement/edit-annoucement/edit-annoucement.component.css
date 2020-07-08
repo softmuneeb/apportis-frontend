@@ -41,5 +41,17 @@
     padding: .375rem .75rem;
 
 }
+@media  (max-width: 768px){
 
+.clinic-padding{
+padding-left: 15px !important;
 
+}
+label,.form-control{
+    font-size: 12px;
+}
+.col-md-6{
+    padding-left: 10px !important;
+    padding-right: 5px !important;
+}
+}

@@ -11,3 +11,11 @@ margin-right: 15px !important;
    
 }
 }
+
+@media  (max-width: 768px){
+
+    .form-control{
+        font-size: 12px !important;
+      }
+      
+}

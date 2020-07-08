@@ -43,7 +43,7 @@
                 <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
                 <td style="max-width: 10%;" class=" col2"> {{element.description}}</td>
                 <td style="max-width: 10%;" class="col3"> {{element.category }}</td>
-                <td style="max-width: 8%;" class="col4" *ngIf="is_Org_or_Cli_admin"> {{element.clinicName}} </td>
+                <td style="max-width: 8%;" class="col4 cut-text" *ngIf="is_Org_or_Cli_admin"><div  class="cut-text">{{element.clinicName}}</div>  </td>
 
                 <td style="min-width: 25%; " class="col6">
                     <a title="Download" class="grid-link mr-2">
