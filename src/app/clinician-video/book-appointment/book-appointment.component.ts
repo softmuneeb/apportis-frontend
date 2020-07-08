@@ -55,7 +55,7 @@ export class BookAppointmentComponent implements OnInit {
 
   getPatientDetails() {
     var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-    this.patientService.getPatientInfo(this.data.patient_id, date).subscribe((patientinfo: any) => {
+    this.patientService.getPatientInfo(this.data.patient_id, date,0).subscribe((patientinfo: any) => {
       this.patientDetails = patientinfo;
     });
   }

@@ -75,8 +75,8 @@ export class PatientService {
         return this.http.post(this.baseUrl + '/patient/ContactInfo', info);
     }
 
-    public getPatientInfo(id: number, date: any) {
-        return this.http.get(this.baseUrl + '/patient/PatientInfo/?id=' + id + '&datetime=' + date);
+    public getPatientInfo(id: number, date: any, appointmentId: number) {
+        return this.http.get(this.baseUrl + '/patient/PatientInfo/?id=' + id + '&datetime=' + date + '&appointmentId=' + appointmentId);
     }
 
     public insertSession(session: any) {
@@ -88,8 +88,8 @@ export class PatientService {
             SessionId: sessionId
         });
     }
-    public getSessionDurationDetails(s_id: number, date: any) {
-        return this.http.get(this.baseUrl + '/patient/sessionDuration/?s_id=' + s_id + '&datetime=' + date);
+    public getSessionDurationDetails(s_id: number, date: any, appointmentId: number) {
+        return this.http.get(this.baseUrl + '/patient/sessionDuration/?s_id=' + s_id + '&datetime=' + date + '&appointmentId=' + appointmentId);
     }
 
 

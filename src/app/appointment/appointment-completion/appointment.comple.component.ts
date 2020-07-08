@@ -68,8 +68,9 @@ export class AppointmentCompletionComponent implements OnInit {
       }
     }
     sessionDuration() {
-        var date=this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-        this.patientservice.getSessionDurationDetails(this.s_id,date).subscribe((info: any) => {
+        var date=this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
+        var appointmentId = this.userService.appointmentId;
+        this.patientservice.getSessionDurationDetails(this.s_id,date,appointmentId).subscribe((info: any) => {
             var tempstarttime = new Date(info.startTime).toLocaleString("en-US")
             info.startTime = new Date(tempstarttime + ' UTC');
             var tempendtime = new Date(info.endTime).toLocaleString("en-US")

@@ -139,7 +139,8 @@ export class ClinicianComponent implements OnInit {
           else {
             this.patientId = params['patientId'];
             var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-            this.patientService.getPatientInfo(this.patientId, date).subscribe((patientinfo: any) => {
+            var appointmentId = this.userService.appointmentId ? this.userService.appointmentId : 0;
+            this.patientService.getPatientInfo(this.patientId, date, appointmentId).subscribe((patientinfo: any) => {
               this.patientTitle = patientinfo.displayName;
               this.patientdetails = patientinfo;
               this.appointmentDt = patientinfo.appointmentDt;
@@ -367,7 +368,7 @@ export class ClinicianComponent implements OnInit {
       if (result) {
         this.patientId = result.apportisUserId;
         var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-        this.patientService.getPatientInfo(this.patientId, date).subscribe((patientinfo: any) => {
+        this.patientService.getPatientInfo(this.patientId, date, 0).subscribe((patientinfo: any) => {
           this.patientTitle = patientinfo.displayName;
           this.patientdetails = patientinfo;
           this.appointmentDt = patientinfo.appointmentDt;
@@ -394,7 +395,8 @@ export class ClinicianComponent implements OnInit {
     dialogRef.componentInstance.data = { patient_id: this.patientId, appointment_id: this.patientdetails.appointmentId };
     dialogRef.result.then((result) => {
       var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-      this.patientService.getPatientInfo(this.patientId, date).subscribe((patientinfo: any) => {
+      var appointmentId = this.userService.appointmentId ? this.userService.appointmentId : 0;
+      this.patientService.getPatientInfo(this.patientId, date, appointmentId).subscribe((patientinfo: any) => {
         this.patientTitle = patientinfo.displayName;
         this.patientdetails = patientinfo;
         this.appointmentDt = patientinfo.appointmentDt;
