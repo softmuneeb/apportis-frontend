@@ -429,12 +429,26 @@ app-publisher div{
     }
 }
 
+    .e-multi-select-wrapper input[type='text'] {
+
+    padding-left: 6px !important;
+
+    }
+
+    .e-ddl-icon {
+
+        height: 34px !important;
+    }
 /* Syncfusion input height */
+
 .e-input-group {
     height: calc(2.25rem + 2px);
     
 }
-
+.e-input-group
+{
+    padding-top: 2px;
+}
 .e-input-group:focus {
     box-shadow: none !important;
     border-color: var(--background-primary) !important; 
