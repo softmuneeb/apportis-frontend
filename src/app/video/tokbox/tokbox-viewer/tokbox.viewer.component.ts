@@ -74,6 +74,15 @@ export class TokboxComponent implements OnInit, OnDestroy {
         var _this = this;
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
+
+                ///get secretcode
+                if (this.apportisHubService.isConnected) {
+                    this.apportisHubService.connection.on('helpNowSecretCode', (code: any) => {
+                        this.secretCode = code;
+                        console.log("secretCode " + code);
+                    });
+                }
+
                 if (params['name'] != 'undefined' && params['name'] != undefined) {
                     this.name = params['name'];
                 }
@@ -113,13 +122,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     }
                 }
 
-                ///get secretcode
-                if (this.apportisHubService.isConnected) {
-                    this.apportisHubService.connection.on('helpNowSecretCode', (code: any) => {
-                        this.secretCode = code;
-                        console.log("secretCode " + code);
-                    });
-                }
                 ///clinician snooze the call
                 if (this.apportisHubService.isConnected) {
                     this.apportisHubService.connection.on('clinicianSnoozeAppointment', (obj: any) => {
