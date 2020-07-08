@@ -9,6 +9,7 @@ import { NotifierService } from "angular-notifier";
 import { PatientService } from 'src/app/patient/patient.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Constants } from 'src/app/app.constants';
 const initLayoutContainer = require('opentok-layout-js');
 const options = {
     maxRatio: 3 / 2,             // The narrowest ratio that will be used (default 2x3)
@@ -89,9 +90,9 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
                             })
                         },
-                        (err: HttpErrorResponse) => {
-                            this.router.navigate(['/error']);
-                          }
+                            (err: HttpErrorResponse) => {
+                                this.router.navigate(['/error']);
+                            }
                         )
 
                     } else {
@@ -116,10 +117,28 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 if (this.apportisHubService.isConnected) {
                     this.apportisHubService.connection.on('helpNowSecretCode', (code: any) => {
                         this.secretCode = code;
-                        console.log("secretCode "+code);
+                        console.log("secretCode " + code);
                     });
                 }
-
+                ///clinician snooze the call
+                if (this.apportisHubService.isConnected) {
+                    this.apportisHubService.connection.on('clinicianSnoozeAppointment', (obj: any) => {
+                        if (obj) {
+                            this.notifier.getConfig().behaviour.autoHide = 5000;
+                            if (this.userService.CurrentUser) {
+                                if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA)
+                                    this.notifier.notify('error', 'Case manager has snoozed the call!');
+                                else
+                                    this.notifier.notify('error', 'Clinician has snoozed the call!');
+                            }
+                            else
+                                this.notifier.notify('error', 'Clinician has snoozed the call!');
+                            setTimeout(() => {
+                                window.location.replace('/app/appointment/patientlist');
+                            }, 1000);
+                        }
+                    });
+                }
                 this.tokboxService.getToken(params['sessionId']).subscribe((info: any) => {
                     this.tokboxService.initSession(info.token).then((session: OT.Session) => {
                         this.session = session;
@@ -161,7 +180,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 ///////
             }
             else {
-                this.router.navigate(['/app/dashboard']);
+                window.location.replace('/app/dashboard');
             }
         })
         //window resize

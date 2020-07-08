@@ -48,6 +48,9 @@ export class PatientService {
     public patientDeclinedAppointment(patientId, clinicianId) {
         return this.http.get(this.baseUrl + '/patient/PatientDeclined-Appointment?patientId=' + patientId + '&clinicianId=' + clinicianId);
     }
+    public clinicianSnoozeAppointment(patientId) {
+        return this.http.get(this.baseUrl + '/patient/ClinicianSnooze-Appointment?patientId=' + patientId);
+    }
     public handleEmergency(id: string) {
         return this.http.post(this.baseUrl + '/patient/HandleEmergency?id=' + id, null);
     }

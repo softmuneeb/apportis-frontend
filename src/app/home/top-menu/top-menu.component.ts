@@ -428,7 +428,6 @@ export class TopMenuComponent implements OnInit {
 
   clinicianCheckIn() {
     this.apportisService.connection.on('clinicianCheckedIn', (data: any) => {
-      this.apportisService.connection.off('clinicianCheckedIn');
       if (data) {
         this.sessionId = data.sessionId;
         this.clinicianId = data.clinicianId;

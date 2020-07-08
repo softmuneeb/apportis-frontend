@@ -72,7 +72,8 @@ export class HomeComponent implements OnInit {
         this.apportisHubservice.connection.on('patientCheckedIn', (objAppt: any) => {
           if (objAppt) {
             this.objAppt = objAppt;
-            this.objAppt.appointmentDt = new Date(objAppt.appointmentDt + ' ' + objAppt.startTime)
+            this.patientId=objAppt.patientId;
+            this.objAppt.appointmentDt = new Date(objAppt.appointmentDt + ',' + objAppt.startTime)
             this.showCheckIn = true;
           }
         });
@@ -102,7 +103,8 @@ export class HomeComponent implements OnInit {
 
   public snooze() {
     this.showCheckIn = false;
-
+    this.patientService.clinicianSnoozeAppointment(this.patientId).subscribe((info: any) => {
+    });
   }
   confirmWaitingRoomCheckIn() {
     this.waiting_room_CheckIn = false;
