@@ -78,7 +78,9 @@ export class PatientService {
     public getPatientInfo(id: number, date: any, appointmentId: number) {
         return this.http.get(this.baseUrl + '/patient/PatientInfo/?id=' + id + '&datetime=' + date + '&appointmentId=' + appointmentId);
     }
-
+    public sendSecretCode(code: any, uniqueId: any) {
+        return this.http.get(this.baseUrl + '/patient/sendSecretCode/?uniqueId=' + uniqueId + '&secretCode=' + code);
+    }
     public insertSession(session: any) {
         return this.http.post(this.baseUrl + '/patient/createsession', session);
     }

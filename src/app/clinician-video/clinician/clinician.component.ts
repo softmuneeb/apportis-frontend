@@ -110,6 +110,10 @@ export class ClinicianComponent implements OnInit {
         }
 
         if (params['secretCode'] != 'undefined' && params['secretCode'] != undefined) {
+          if (params['uniqueId'] != 'undefined' && params['uniqueId'] != undefined) {
+            this.patientService.sendSecretCode(params['secretCode'], params['uniqueId']).subscribe(x => {
+            })
+          }
           this.secretCode = params['secretCode']
         }
         this.sessionId = params['sessionId'];
