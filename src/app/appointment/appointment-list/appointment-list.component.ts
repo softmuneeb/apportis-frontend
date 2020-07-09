@@ -87,7 +87,7 @@ export class AppointmentListComponent implements OnInit {
     this.userService.appointmentId = element.appointmentId;
 
     this.patientService.connectPatient(element).subscribe((info: any) => {
-      if (info) {
+      if (info.status) {
         this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
           if (data) {
             const name = data.firstName + " " + data.lastName;
@@ -96,6 +96,7 @@ export class AppointmentListComponent implements OnInit {
         });
       }
       else {
+        console.log(info.appointmentId);
         this.notifier.notify("error", this.ClientLabel + " is not ready yet. Please try again after sometime.")
       }
     });

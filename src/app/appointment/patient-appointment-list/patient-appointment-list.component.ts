@@ -127,7 +127,7 @@ export class PatientAppointmentListComponent implements OnInit {
       longitude = position.coords.longitude
     }
     this.appointmentService.checkIn(this.userService.appointmentId, latitude, longitude, this.ipAddress, this.browserType).subscribe((info: any) => {
-      if (info) {
+      if (info.status) {
 
         this.userService.getUsername(0).subscribe((data) => {
           if (data) {
@@ -138,8 +138,8 @@ export class PatientAppointmentListComponent implements OnInit {
         });
       }
       else {
-
-        this.notifier.notify("error",this.ClinicianLabel + " is not ready yet. Please try again after sometime.")
+        console.log(info.appointmentId);
+        this.notifier.notify("error", this.ClinicianLabel + " is not ready yet. Please try again after sometime.")
       }
     })
   }
