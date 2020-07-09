@@ -14,11 +14,11 @@
     margin-right: 5px;
 }
 
-@-moz-document url-prefix() {
+/* @-moz-document url-prefix() {
     .e-ddl.e-popup {
-        position: absolute !important;
+        position: relative !important;
     }
-}
+} */
 
 .popupHeading{
     font-size: 18px;
