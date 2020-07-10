@@ -102,9 +102,15 @@ export class PatientWaitingListComponent implements OnInit {
   getpatientList() {
     this.waitingroomservice.getpatientList(this.waitingroomlevel).subscribe((list: any) => {
       if (list) {
-        this.patientList = list;
-        if (this.patientList.length > 0) {
+
+        if (list.length > 0) {
           this.is_patient_availabel = true;
+          list.forEach(wr_obj => {
+            var tempDate = new Date(wr_obj.checkinTime).toLocaleString("en-US")
+            wr_obj.checkinTime = new Date(tempDate + ' UTC');
+          });
+          this.patientList = list;
+
         }
         else {
           this.is_patient_availabel = false;
