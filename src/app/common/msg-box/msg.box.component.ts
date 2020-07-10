@@ -47,8 +47,8 @@ export class MsgBoxPopupComponent {
 
     public ok() {
         this.dialogRef.close();
-        if (this.data.succsessFn)
-            this.data.succsessFn()
+        // if (this.data.succsessFn)
+        //     this.data.succsessFn()
     }
 
     public cancel() {

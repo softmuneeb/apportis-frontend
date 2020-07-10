@@ -148,7 +148,7 @@ export class SigninComponent implements OnInit {
             this.router.navigate(['/app/clientvideo/show', data.sessionId, "Anonymous"])
           }
           else {
-            this.apportisHubService.closeConenction();
+            //this.apportisHubService.closeConenction();
             if (this.orgName == Constants.LancasterFairfieldCAA)
                this.msgbox.alert('No case manager available this time. Please try again after sometime.', '');
               else
