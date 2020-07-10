@@ -26,6 +26,8 @@ export class PatientAppointmentListComponent implements OnInit {
   itemTobeDeleted: any;
   public cancelledapptList: any[];
   public noCancelAppointment: boolean;
+  public pastApptList: any[] = [];
+  public noPastAppointment: boolean;
   role: string;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   showAppointmentBtn: boolean = false;
@@ -43,7 +45,7 @@ export class PatientAppointmentListComponent implements OnInit {
   ngOnInit() {
     this.getUserRole();
     this.getAppointmentList();
-
+    this.getPastAppointmentList();
     this.getCancelledAppointmentList();
     this.getOrgisCAAorNot();
   }
@@ -207,6 +209,15 @@ export class PatientAppointmentListComponent implements OnInit {
       (data: any) => {
         this.cancelledapptList = data;
         this.cancelledapptList.length == 0 ? this.noCancelAppointment = true : this.noCancelAppointment = false;
+      }
+    )
+  }
+
+  getPastAppointmentList(){
+    this.appointmentService.getPastAppointmentList().subscribe(
+      (data: any) => {
+        this.pastApptList = data;
+        this.pastApptList.length == 0 ? this.noPastAppointment = true : this.noPastAppointment = false;
       }
     )
   }

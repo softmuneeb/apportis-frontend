@@ -23,6 +23,8 @@ export class ClinicAdminAppointmentComponent implements OnInit {
   public noAvailAppointment: boolean;
   public cancelledapptList: any[];
   public noCancelAppointment: boolean;
+  public pastApptList: any[] = [];
+  public noPastAppointment: boolean;
   ClientLabel : string = Constants.Client;
   ClinicianLabel:string = Constants.Clinician;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
@@ -39,6 +41,7 @@ export class ClinicAdminAppointmentComponent implements OnInit {
     this.getAppointmentList();
     this.getCancelledAppointmentList();
     this.getOrgisCAAorNot();
+    this.getPastAppointmentList();
   }
 
   public getOrgisCAAorNot() {
@@ -77,6 +80,14 @@ export class ClinicAdminAppointmentComponent implements OnInit {
       (data: any) => {
         this.cancelledapptList = data;
         this.cancelledapptList.length == 0 ? this.noCancelAppointment = true : this.noCancelAppointment = false;
+      }
+    )
+  }
+  getPastAppointmentList(){
+    this.appointmentService.getPastAppointmentList().subscribe(
+      (data: any) => {
+        this.pastApptList = data;
+        this.pastApptList.length == 0 ? this.noPastAppointment = true : this.noPastAppointment = false;
       }
     )
   }

@@ -21,6 +21,8 @@ export class AppointmentListComponent implements OnInit {
   public displayedColumns: string[] = ['appointmentDt', 'patientName', 'startTime', 'endTime', 'isPatientCheckedIn', 'appointmentId', 'appointmentdl'];
   public apptList: any[];
   public noAvailAppointment: boolean;
+  public pastApptList: any[] = [];
+  public noPastAppointment: boolean;
   public cancelledapptList: any[];
   public noCancelAppointment: boolean;
   ClientLabel: string = Constants.Client;
@@ -41,7 +43,7 @@ export class AppointmentListComponent implements OnInit {
     this.getAppointmentList();
     this.getCancelledAppointmentList();
     this.getOrgisCAAorNot();
-
+    this.getPastAppointmentList();
 
 
   }
@@ -80,6 +82,14 @@ export class AppointmentListComponent implements OnInit {
       (data: any) => {
         this.cancelledapptList = data;
         this.cancelledapptList.length == 0 ? this.noCancelAppointment = true : this.noCancelAppointment = false;
+      }
+    )
+  }
+  getPastAppointmentList(){
+    this.appointmentService.getPastAppointmentList().subscribe(
+      (data: any) => {
+        this.pastApptList = data;
+        this.pastApptList.length == 0 ? this.noPastAppointment = true : this.noPastAppointment = false;
       }
     )
   }
