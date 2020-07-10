@@ -152,7 +152,8 @@ export class SigninComponent implements OnInit {
             if (this.orgName == Constants.LancasterFairfieldCAA)
                this.msgbox.alert('No case manager available this time. Please try again after sometime.', '');
               else
-             this.msgbox.alert('No clinician available this time. Please try again after sometime.', '');
+              alert('No clinician available this time. Please try again after sometime.')
+            // this.msgbox.alert('No clinician available this time. Please try again after sometime.', '');
           }
         });
         let info: any = {};
