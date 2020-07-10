@@ -204,7 +204,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
         _this.publisher.unPublish();
         _this.changeDetectorRef.detectChanges();
         setTimeout(() => {
-            if(_this.isAnonymous || _this.invitation){
+            if(_this.isAnonymous){
                 _this.apportisHubService.closeConenction();
             }
             _this.redirect();
@@ -231,12 +231,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 }
                 else {
                     //this.router.navigate(['/app/dashboard']);
-                    window.location.replace('/app');
+                   // window.location.replace('/app/dashboard');
+                   this.router.navigate(['/app']);
                 }
             }
             else {
                 // this.router.navigate(['/app/dashboard']);
-                window.location.replace('/app');
+                //window.location.replace('/app/dashboard');
+                this.router.navigate(['/app']);
             }
         }
         else {
