@@ -203,7 +203,7 @@ export class EditUserComponent implements OnInit {
           }
           else {
 
-            this.notifier.notify('error', 'You can not unmap the clinics since there are appointment schduled for ' + clinicsdata + '.');
+            this.notifier.notify('error', 'You can not unmap the clinics since there are appointment scheduled  for ' + clinicsdata + '.');
 
           }
 

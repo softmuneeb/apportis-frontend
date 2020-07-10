@@ -115,20 +115,20 @@ export class PatientWaitingListComponent implements OnInit {
     });
   }
   connect(element) {
-    
-      
-        this.patientService.connectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId).subscribe((info: any) => {
-          if(info){
-          this.userService.getUserLicenceNumberandName(this.clinicianId).subscribe((data) => {
-            if (data) {     
-              this.name = data.firstName + " " + data.lastName
-              this.router.navigate(['/clinicianvideo/show', info.sessionId, element.patientId, element.waitingRoomId,this.name]);
-            }  
-      });
-    }
-    else{
-      this.notifier.notify("error", this.ClientLabel+ "  is not ready yet. Please try again after sometime.")
-    }
+
+
+    this.patientService.connectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId).subscribe((info: any) => {
+      if (info) {
+        this.userService.getUserLicenceNumberandName(this.clinicianId).subscribe((data) => {
+          if (data) {
+            this.name = data.firstName + " " + data.lastName
+            this.router.navigate(['/clinicianvideo/show', info.sessionId, element.patientId, element.waitingRoomId, this.name]);
+          }
+        });
+      }
+      else {
+        this.notifier.notify("error", this.ClientLabel + "  is not ready yet. Please try again after sometime.")
+      }
     });
   }
 }

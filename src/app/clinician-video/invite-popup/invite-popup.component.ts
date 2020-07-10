@@ -59,7 +59,7 @@ export class InvitePopupComponent implements OnInit {
     }
     else if (this.name == undefined || this.name == null || this.name == "") {
       this.notifier.getConfig().behaviour.autoHide = 5000;
-      this.notifier.notify('error', 'Please enter Name');
+      this.notifier.notify('error', 'Please enter name');
 
     }
 

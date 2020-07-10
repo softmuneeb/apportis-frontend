@@ -14,19 +14,17 @@
                         <tr>
                             <th>Sl.No</th>
                             <th scope="col">{{ClientLabel}}</th>
-                            <th scope="col"> Address </th>
-                            <th  scope="col">Clinic Name </th>
-                            <th scope="col">Check-In Time   </th>
+                            <th scope="col">Clinic Name </th>
+                            <th scope="col">Check-In Time </th>
                             <th scope="col">Action</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let pList of patientList; let i = index" >
+                        <tr *ngFor="let pList of patientList; let i = index">
                             <td> {{i+1}} </td>
                             <td> {{pList.patientName}}</td>
-                            <td>{{pList.address}}</td>
                             <td>{{pList.clinicName}}</td>
-                            <td>{{pList.checkinTime | date}}</td>
+                            <td>{{pList.checkinTime | date: 'MMM d, y, h:mm:ss a'}}</td>
                             <td>
                                 <span class="padright">
 
@@ -39,7 +37,7 @@
                         </tr>
                     </tbody>
                 </table>
-                <div style="text-align: center;"  *ngIf="!is_patient_availabel">
+                <div style="text-align: center;" *ngIf="!is_patient_availabel">
                     <label> Waiting room is empty!</label>
                 </div>
             </div>
