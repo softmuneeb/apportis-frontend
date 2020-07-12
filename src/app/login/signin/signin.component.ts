@@ -2,14 +2,13 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { Alert } from 'src/app/login/alert';
 import { UserService } from 'src/app/user/user.service';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { SignInInfo } from './signinInfo';
 import { NotifierService } from "angular-notifier";
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { PatientService } from 'src/app/patient/patient.service';
-import { MsgBoxComponent } from 'src/app/common/msg-box';
+import { MsgBoxComponent, MsgBoxPopupComponent } from 'src/app/common/msg-box';
 import { ThemeService } from 'src/app/theme/theme.service';
 import { Constants } from 'src/app/app.constants';
 import { HttpClient } from '@angular/common/http';
@@ -34,7 +33,6 @@ export class SigninComponent implements OnInit {
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   private subConnection;
 
-  public alert: Alert;
   submitted = false;
   ipAddress: any;
   secretCode: string;
@@ -150,10 +148,9 @@ export class SigninComponent implements OnInit {
           else {
             //this.apportisHubService.closeConenction();
             if (this.orgName == Constants.LancasterFairfieldCAA)
-               this.msgbox.alert('No case manager available this time. Please try again after sometime.', '');
-              else
-              alert('No clinician available this time. Please try again after sometime.')
-            // this.msgbox.alert('No clinician available this time. Please try again after sometime.', '');
+              this.msgbox.alert('No case manager available this time. Please try again after sometime.', '');
+            else
+              this.alert('No clinician available this time. Please try again after sometime.', '');
           }
         });
         let info: any = {};
@@ -188,7 +185,18 @@ export class SigninComponent implements OnInit {
       });
     }
   }
-
+  public alert(msg, title?, okFn?) {
+    debugger;
+    this.dialog.open(MsgBoxPopupComponent, {
+      disableClose: true,
+      data: {
+        title: title,
+        msg: msg,
+        succsessFn: okFn,
+        isAlert: true
+      }
+    });
+  }
   public getBrowserType() {
     const agent = window.navigator.userAgent.toLowerCase()
     switch (true) {
