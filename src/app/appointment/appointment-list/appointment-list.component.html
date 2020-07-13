@@ -15,7 +15,7 @@
     </li>
     <li class="nav-item">
         <a class="nav-link heading" id="past-tab" data-toggle="tab" href="#past" role="tab"
-            aria-controls="past" aria-selected="false">Past Appointments</a>
+            aria-controls="past" aria-selected="false">Past</a>
     </li>
     <li class="nav-item">
         <a class="nav-link heading" id="profile-tab" data-toggle="tab" href="#profile" role="tab"
@@ -98,13 +98,13 @@
             <table class="table table-striped table-sm" *ngIf="pastApptList">
                 <thead>
                     <tr>
-                        <th scope="col">Appt Date</th>
+                        <th scope="col">Appt. Date</th>
                         <th scope="col">Clinic</th>
                         <th scope="col">{{ClientLabel}} Name</th>
                         <th scope="col">Start Time</th>
                         <th scope="col">End Time</th>
                         <th scope="col">Source</th>
-
+                        <th scope="col">Status</th>
 
                     </tr>
                 </thead>
@@ -118,7 +118,7 @@
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
                         <td> {{appt.source}}</td>
-
+                        <td>{{appt.isCompleted?"Completed":"Scheduled"}}</td>
 
                     </tr>
                 </tbody>
@@ -140,7 +140,7 @@
             <table class="table table-striped table-sm" *ngIf="cancelledapptList">
                 <thead>
                     <tr>
-                        <th scope="col">Appt Date</th>
+                        <th scope="col">Appt. Date</th>
                         <th scope="col">Clinic</th>
                         <th scope="col">{{ClientLabel}} Name</th>
                         <th scope="col">Start Time</th>
