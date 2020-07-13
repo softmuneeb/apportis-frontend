@@ -85,14 +85,14 @@ export class AppointmentCompletionComponent implements OnInit {
         appt.notes = this.notes;
         this.appointmentServie.completeAppointment(appt).subscribe(() => {
             //this.router.navigate(['/app/dashboard']);
-            //window.location.replace('/app');
-            this.router.navigate(['/app']);
+            window.location.replace('/app/dashboard');
+            //this.router.navigate(['/app']);
         })
     }
 
     public cancel() {
         //this.router.navigate(['/app/dashboard']);
-        //window.location.replace('/app');
-        this.router.navigate(['/app']);
+        window.location.replace('/app/dashboard');
+        //this.router.navigate(['/app']);
     }
 }
