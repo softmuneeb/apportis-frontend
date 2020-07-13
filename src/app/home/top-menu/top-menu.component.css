@@ -4,7 +4,7 @@
 .dropdown-toggle::after{
     display: none !important;
 }
-.help-now-btn,.help-now-btn-no-img{
+.help-now-btn{
     width: 91px;
     display: inline-block;
     vertical-align: middle;
@@ -13,6 +13,16 @@
     margin-left: 10px;
     font-weight: bold;
 margin-bottom: 5px;
+}
+.help-now-btn-no-img{
+    width: 91px;
+    display: inline-block;
+    vertical-align: middle;
+    background-color: red;
+    margin-right: 10px;
+    margin-left: 10px;
+    font-weight: bold;
+margin-bottom: 15px;
 }
 
 
