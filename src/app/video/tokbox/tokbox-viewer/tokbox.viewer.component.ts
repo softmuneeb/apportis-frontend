@@ -231,14 +231,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 }
                 else {
                     //this.router.navigate(['/app/dashboard']);
-                   // window.location.replace('/app/dashboard');
-                   this.router.navigate(['/app']);
+                    window.location.replace('/app/dashboard');
+                   //this.router.navigate(['/app']);
                 }
             }
             else {
                 // this.router.navigate(['/app/dashboard']);
-                //window.location.replace('/app/dashboard');
-                this.router.navigate(['/app']);
+                window.location.replace('/app/dashboard');
+                //this.router.navigate(['/app']);
             }
         }
         else {
