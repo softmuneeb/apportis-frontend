@@ -6,7 +6,7 @@
   </div>
   <div class="patient-header row align-top" style="padding-right: 10px;">
     <div class="col-md-3  " *ngIf="!is_client">
-      <label>{{ClientLabel}}:</label>
+      <label>{{ 'Client' | translateOrgSpecific }}:</label>
       <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
         (select)="patientChange($event.itemData.patientId)" [fields]="{ text: 'displayName', value: 'patientId' }"
         [placeholder]=clientPlaceHolder></ejs-dropdownlist>
@@ -25,7 +25,7 @@
         [class.is-invalid]="clinics.invalid && clinics.touched" [showSelectAll]="true"></multi-select-dropdown> -->
     </div>
     <div class="col-md-3" *ngIf="is_client">
-      <label>{{ClinicianLabel}}:</label>
+      <label>{{ 'Clinician' | translateOrgSpecific }}:</label>
       <ejs-dropdownlist [dataSource]='clinicianlist' [(ngModel)]="clinician"
         [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]=clinicianPlaceHolder>
       </ejs-dropdownlist>

@@ -3,36 +3,35 @@
 
         <div class="pt-5 pl-5 pr-5 bg-apportis-secondary" style="margin-top: 5%">
             <div class="text-center mb-4">
-                 <img *ngIf="orgUrl" src={{orgUrl}} alt="logo-dark" style="width:50%;height:50%">
+                <img *ngIf="orgUrl" src={{orgUrl}} alt="logo-dark" style="width:50%;height:50%">
             </div>
 
             <form [formGroup]="signinForm" autocomplete="off">
                 <div class="form-group">
-                    <label for="email">Email address</label>
+                    <label for="email">{{ 'Email-Address' | translateOrgSpecific }}</label>
                     <input formControlName="email" name="email" type="email" class="form-control" id="email"
                         aria-describedby="emailHelp" required
                         [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
                 </div>
                 <div class="form-group">
-                    <label for="password">Password </label>
+                    <label for="password">{{ 'Password' | translateOrgSpecific }} </label>
                     <input formControlName="password" name="password" type="password" class="form-control" id="password"
                         required [ngClass]="{ 'is-invalid': (f.password.touched||submitted)  && f.password.errors }">
                 </div>
 
                 <div class="mb-3">
-                    <a routerLink="/resetpassword">Forgot password?</a>
+                    <a routerLink="/resetpassword">{{ 'Forgot-password' | translateOrgSpecific }}?</a>
                 </div>
                 <button (click)="onSubmit()" style="width:100%;display: inline-block;" [disabled]="signinForm.invalid"
-                    class="btn btn-apportis-primary btn-block mb-3">Log
-                    in</button>
+                    class="btn btn-apportis-primary btn-block mb-3">{{ 'Login' | translateOrgSpecific }}</button>
             </form>
         </div>
 
         <div align="center" class="p-2 bg-apportis-secondary" *ngIf="enableHelpnow">
-            <button style="border: 1px solid #000000;" [disabled]="isHelpNowRequested" class="btn btn-apportis-primary btn-block btn-help-now"
-                (click)="openPopup()">
+            <button style="border: 1px solid #000000;" [disabled]="isHelpNowRequested"
+                class="btn btn-apportis-primary btn-block btn-help-now" (click)="openPopup()">
                 <!-- (click)="helpNow()" -->
-                <span style="font-size: 30px; font-weight: bold;">GET HELP NOW</span>
+                <span style="font-size: 30px; font-weight: bold;">{{ 'GET-HELP-NOW' | translateOrgSpecific }}</span>
                 <span *ngIf="isHelpNowRequested">
                     <i class="fas fa-spinner fa-spin"></i>
                 </span>

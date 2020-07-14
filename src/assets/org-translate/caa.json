@@ -1,0 +1,13 @@
+{
+    "Email-Address":"Email address",
+    "Password":"Password",
+    "Forgot-password":"Forgot password",
+    "GET-HELP-NOW":"GET HELP NOW",
+    "Login":"Login",
+    "GO":"GO",
+    "Continue-As-Anonymous":"Continue as Anonymous",
+    "Enter-The-Secretcode":"Please Enter the secretcode.",
+    "Have-Request-Code-Previous-Session":"Do you have a Request Code for the previous session?",
+    "Client":"Participant",
+    "Clinician":"Case Manager"
+}

@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { Ng4LoadingSpinnerService } from 'ng4-loading-spinner';
 import { Router, RouteConfigLoadStart, RouteConfigLoadEnd, NavigationEnd } from '@angular/router';
+import { Constants } from './app.constants';
+import { UserService } from './user/user.service';
+import { HttpClient } from '@angular/common/http';
+import { OrgService } from './organization/org.service';
 
 @Component({
   selector: 'app-root',
@@ -8,10 +12,17 @@ import { Router, RouteConfigLoadStart, RouteConfigLoadEnd, NavigationEnd } from 
 })
 export class AppComponent implements OnInit {
   template: string;
+  url: any;
   constructor(private loadingSpinner: Ng4LoadingSpinnerService
-            ,private router: Router) { }
+    , private router: Router
+    , private userService: UserService
+    , private http: HttpClient
+    , private orgservice: OrgService) {
+    this.url = window.location.hostname;
+  }
 
   ngOnInit(): void {
+    this.readingJson();
     this.router.events.subscribe(event => {
       // To show loading spinner, while lazy loading modules
       if (event instanceof RouteConfigLoadStart) {
@@ -21,8 +32,23 @@ export class AppComponent implements OnInit {
       }
       // To send event to Google Analytics
       if (event instanceof NavigationEnd) {
-        window.scrollTo(0,0);
+        window.scrollTo(0, 0);
       }
     });
   }
+
+  readingJson() {
+    //reading jason
+    var json = Constants.Apportis;
+    if (this.userService.CurrentUser != undefined && this.userService.CurrentUser.orgName != undefined) {
+      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+        json = Constants.CAA;
+      }
+    }
+     this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
+      this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
+    });
+  }
+
+
 }

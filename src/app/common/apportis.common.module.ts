@@ -17,6 +17,7 @@ import { CommonSubscriberComponent } from './common-tokbox/common-subscriber/com
 import { ApportisCalendarComponent } from './calendar/apportis.calendar.component';
 import { ClinicianPopupComponent } from './clinician-popup/clinician-popup.component';
 import { TelPipe } from './pipes/tel.pipe';
+import { TranslateOrgSpecificPipe } from './pipes/translate-org-specific.pipe';
 
 @NgModule({
     declarations: [
@@ -31,7 +32,8 @@ import { TelPipe } from './pipes/tel.pipe';
         CommonSubscriberComponent,
         ApportisCalendarComponent,
         ClinicianPopupComponent,
-        TelPipe
+        TelPipe,
+        TranslateOrgSpecificPipe
     ],
     imports: [
         CommonModule,
@@ -55,7 +57,8 @@ import { TelPipe } from './pipes/tel.pipe';
         CommonPublisherComponent,
         CommonSubscriberComponent,
         ApportisCalendarComponent,
-        TelPipe
+        TelPipe,
+        TranslateOrgSpecificPipe
     ],
     providers: [],
 })

@@ -86,6 +86,8 @@ export class TopMenuComponent implements OnInit {
         }
         this.orgName = info.orgName;
         this.role = info.roles[0];
+        //reading Json
+        this.readingJson(this.orgName);
         // CAA labels
         if (this.orgName == Constants.LancasterFairfieldCAA) {
           this.ClientLabel = Constants.Participants;
@@ -606,5 +608,16 @@ export class TopMenuComponent implements OnInit {
     });
 
   }
+
+  readingJson(orgName){
+    //reading jason
+    var json = Constants.Apportis;
+    if (orgName == Constants.LancasterFairfieldCAA) {
+      json = Constants.CAA;
+    }
+     this.http.get("assets/org-translate/" + json + ".json").subscribe(data =>{
+      this.userService.setSessionItem(JSON.stringify(data),Constants.OrgSpecificResource);
+      });
+ }
 
 }

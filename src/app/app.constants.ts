@@ -22,6 +22,13 @@ export class Constants {
 
     //CAA ORGS
     public static LancasterFairfieldCAA="Lancaster-Fairfield Community Action Alliance";
+    
+    //constant for resource file
+    public static CAA="caa";
+    public static Apportis="apportis";
+
+    public static OrgSpecificResource="OrgSpecificResource";
+
 
 
 

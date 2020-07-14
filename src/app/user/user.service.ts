@@ -47,7 +47,7 @@ export class UserService {
     this.userInfoLoaded.next(user);
   }
 
-
+public OrgName=new BehaviorSubject<string>(null);
 
 
   constructor(private http: HttpClient) {
@@ -156,7 +156,6 @@ export class UserService {
   setUserPassword(userToken: UserToken) {
     return this.http.post(this.userApiUrl + "/password", userToken);
   }
-
   resetUserPassword(userInfo: UserInfo) {
     return this.http.post(this.userApiUrl + "/resetpassword", userInfo);
   }

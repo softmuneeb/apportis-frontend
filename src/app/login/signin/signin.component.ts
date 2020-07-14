@@ -63,6 +63,9 @@ export class SigninComponent implements OnInit {
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
       this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
       this.orgName = res.clinicalOrgName;
+      this.userService.OrgName.next(this.orgName);
+      //redaing orgSpecific label json
+      this.readingJson(this.orgName);
       if (res.isShowHelpNow == true) {
         this.enableHelpnow = true;
       }
@@ -272,4 +275,14 @@ export class SigninComponent implements OnInit {
   }
   get f() { return this.signinForm.controls; }
 
+  readingJson(orgName) {
+    //reading jason
+    var json = Constants.Apportis;
+    if (orgName == Constants.LancasterFairfieldCAA) {
+      json = Constants.CAA;
+    }
+    this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
+      this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
+    });
+  }
 }
