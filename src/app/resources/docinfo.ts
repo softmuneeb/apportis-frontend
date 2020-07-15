@@ -8,4 +8,5 @@ export class docinfo {
     clinicId:number[];
     resourceFile:File;
     targetTypeId: number;
+    clinicsNotinAppuser?: number[]; 
 }
