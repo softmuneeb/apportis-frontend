@@ -173,13 +173,13 @@ export class PatientService {
 
     
     public updateUserSessiontoExpired(sessionId: number) {
-        return this.http.post(this.baseUrl + '/patient/updateUserSessiontoExpired', {
+        return this.http.post(this.baseUrl + '/patient/sessionExpired', {
             SessionId: sessionId
         });
     }
  
     public updateInviteUserSessiontoExpired(token:string) {
-        return this.http.post(this.baseUrl + '/patient/updateInviteUserSessiontoExpired',{
+        return this.http.post(this.baseUrl + '/patient/inviteUserTokenExpired',{
             Token:token
         });
     }
