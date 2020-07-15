@@ -50,7 +50,7 @@ export class CommonPublisherComponent implements OnInit {
 
   disconnect() {
     if (this.session) {
-      //this.session.unpublish(this.publisher);
+      this.session.unpublish(this.publisher);
       this.session.disconnect();
       this.session = null;
     }
