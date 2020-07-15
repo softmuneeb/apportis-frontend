@@ -104,12 +104,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             })
                         },
                             (err: HttpErrorResponse) => {
-                                this.router.navigate(['/error']);
+                               // this.router.navigate(['/error']);
+                               window.location.replace('/error');
                             }
                         )
 
                     } else {
-                        this.router.navigate(['/error']);
+                       // this.router.navigate(['/error']);
+                       window.location.replace('/error');
                     }
                 }
                 else {
@@ -159,12 +161,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                     },
                                         (err: HttpErrorResponse) => {
 
-                                            this.router.navigate(['/error']);
+                                            //this.router.navigate(['/error']);
+                                            window.location.replace('/error');
                                         }
                                     )
                                 }
                                 else {
-                                    this.router.navigate(['/error']);
+                                   // this.router.navigate(['/error']);
+                                   window.location.replace('/error');
                                 }
                             }
                             this.streams.push(event.stream);
