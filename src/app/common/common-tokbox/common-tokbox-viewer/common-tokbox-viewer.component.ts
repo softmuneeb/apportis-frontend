@@ -120,6 +120,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     let connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any,sessionId:any) => {
+
           if(this.s_id==0 || this.s_id==undefined)
           this.s_id=sessionId;
         });
@@ -160,6 +161,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   }
   public closeVideo() {
     var _this = this;
+    this.patientservice.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
+    });
     this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
     })
     if (this.waitingRoomId > 0) {

@@ -50,7 +50,10 @@ export class TokboxComponent implements OnInit, OnDestroy {
     secretCode: any;
     invitation: boolean = false;
     public name: string;
-    //publisher: OT.Publisher;
+    public session_id:string;
+    public tokenId:string;
+    public s_id :number;
+        //publisher: OT.Publisher;
     @ViewChild('publisher') publisher: PublisherComponent;
     // @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
     layout;
@@ -70,16 +73,17 @@ export class TokboxComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit() {
-
         var _this = this;
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
-
-                ///get secretcode
+                this.session_id = params['sessionId'];
+   
+                    ///get secretcode
                 if (this.apportisHubService.isConnected) {
                     this.apportisHubService.connection.on('helpNowSecretCode', (code: any) => {
                         this.secretCode = code;
                     });
+            
                 }
 
                 if (params['name'] != 'undefined' && params['name'] != undefined) {
@@ -89,7 +93,9 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.name = "";
                 }
                 if (params['invitation'] != undefined && params['invitation']) {
+                    console.log(params['token'],"sssssss")
                     if (params['token'] != undefined && params['token']) {
+                        this.tokenId=params['token'];
                         this.patientService.validatetoken(params['token']).subscribe(data => {
                             this.invitation = true;
                             this.isPatient = false;
@@ -140,10 +146,26 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         }
                     });
                 }
-                this.tokboxService.getToken(params['sessionId']).subscribe((info: any) => {
+                this.tokboxService.getToken(params['sessionId']).subscribe((info: any) => {   
                     this.tokboxService.initSession(info.token).then((session: OT.Session) => {
                         this.session = session;
                         this.session.on('streamCreated', (event) => {
+                            if(this.invitation){
+                                if (params['token'] != undefined && params['token']) {
+                                    this.patientService.validatetoken(params['token']).subscribe(data => {
+                                        this.tokenId=params['token'];
+
+                                    },
+                                        (err: HttpErrorResponse) => {
+
+                                            this.router.navigate(['/error']);
+                                        }
+                                    )
+                            }
+                            else{
+                                this.router.navigate(['/error']);
+                            }
+                        }
                             this.streams.push(event.stream);
                             this.localStream = event.stream;
                             //set the layout
@@ -179,6 +201,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         });
                 })
                 ///////
+                
             }
             else {
                 window.location.replace('/app/dashboard');
@@ -203,12 +226,21 @@ export class TokboxComponent implements OnInit, OnDestroy {
         _this.unsubscribe();
         _this.publisher.unPublish();
         _this.changeDetectorRef.detectChanges();
+        if(this.invitation){
+
+            this.patientService.updateInviteUserSessiontoExpired(this.tokenId).subscribe((info: any) => {
+            });
+        }
+        else if(this.isPatient){
+            this.patientService.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
+            });        }
         setTimeout(() => {
             if(_this.isAnonymous){
                 _this.apportisHubService.closeConenction();
             }
             _this.redirect();
         }, 2000);
+       
 
     }
     unsubscribe() {

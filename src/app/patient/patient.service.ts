@@ -171,4 +171,17 @@ export class PatientService {
         return this.http.get(this.baseUrl + '/patient/exportlist?patient=' + patient + '&clinic=' + clinic);
     }
 
+    
+    public updateUserSessiontoExpired(sessionId: number) {
+        return this.http.post(this.baseUrl + '/patient/updateUserSessiontoExpired', {
+            SessionId: sessionId
+        });
+    }
+ 
+    public updateInviteUserSessiontoExpired(token:string) {
+        return this.http.post(this.baseUrl + '/patient/updateInviteUserSessiontoExpired',{
+            Token:token
+        });
+    }
+    
 }

@@ -7,10 +7,13 @@ import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { PatientService } from 'src/app/patient/patient.service';
 import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 @Component({
   selector: 'app-patient-waiting-list',
   templateUrl: './patient-waiting-list.component.html',
-  styleUrls: ['./patient-waiting-list.component.css']
+  styleUrls: ['./patient-waiting-list.component.css'],
+  providers: [ TranslateOrgSpecificPipe ]
+
 })
 export class PatientWaitingListComponent implements OnInit {
 
@@ -23,7 +26,6 @@ export class PatientWaitingListComponent implements OnInit {
   waitingroomlevel: any;
   licencenumber: any;
   name: string;
-  ClientLabel: string = Constants.Client;
 
   constructor(private router: Router,
     private waitingroomservice: WaitingRoomService,
@@ -31,9 +33,13 @@ export class PatientWaitingListComponent implements OnInit {
     private orgservice: OrgService,
     private apportisHubservice: ApportisHubService,
     private patientService: PatientService,
-    private notifier: NotifierService) { }
+    private notifier: NotifierService,
+    private orgSpecific: TranslateOrgSpecificPipe,
+    ) { }
 
   ngOnInit() {
+   let a:string;
+
     this.getOrganisationDetails();
     this.getUserdetails();
     let connected = this.apportisHubservice.connected.subscribe((status) => {
@@ -53,28 +59,9 @@ export class PatientWaitingListComponent implements OnInit {
 
     });
 
-    this.getOrgisCAAorNot();
   }
 
-  public getOrgisCAAorNot() {
 
-    if (this.userService.CurrentUser) {
-
-      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-        this.ClientLabel = Constants.Participants;
-      }
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-        if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-            this.ClientLabel = Constants.Participants;
-          }
-          userLoaded.unsubscribe();
-        }
-      })
-    }
-  }
 
 
   getUserdetails() {
@@ -133,7 +120,7 @@ export class PatientWaitingListComponent implements OnInit {
         });
       }
       else {
-        this.notifier.notify("error", this.ClientLabel + "  is not ready yet. Please try again after sometime.")
+        this.notifier.notify("error", this.orgSpecific.transform("Client") + "  is not ready yet. Please try again after sometime.")
       }
     });
   }
