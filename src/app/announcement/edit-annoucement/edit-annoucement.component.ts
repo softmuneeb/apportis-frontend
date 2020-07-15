@@ -98,6 +98,11 @@ export class EditAnnoucementComponent implements OnInit {
       this.notifier.notify('error', 'End Date should be greater than start date');
     }
     else {
+      if (this.announcementInfo.clinicsNotinAppuser != undefined && this.announcementInfo.clinicsNotinAppuser.length > 0) {
+        this.announcementInfo.clinicsNotinAppuser.forEach(element => {
+          this.announcementInfo.clinics.push(element);
+        });
+      }
       this.announcementInfo.startDate = this.datepipe.transform(new Date(this.startDate), 'yyyy-MM-dd');
       this.announcementInfo.endDate = this.datepipe.transform(new Date(this.endDate), 'yyyy-MM-dd');
       this.announcementService.createAnnouncement(this.announcementInfo).subscribe(
@@ -121,6 +126,7 @@ export class EditAnnoucementComponent implements OnInit {
         this.startDate = new Date(data.startDate);
         this.endDate = new Date(data.endDate);
         this.announcementInfo.clinics = data.clinics;
+        this.announcementInfo.clinicsNotinAppuser = data.clinicsNotinAppuser;
       }
     )
   }
