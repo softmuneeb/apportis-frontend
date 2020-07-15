@@ -18,6 +18,7 @@ import { ApportisCalendarComponent } from './calendar/apportis.calendar.componen
 import { ClinicianPopupComponent } from './clinician-popup/clinician-popup.component';
 import { TelPipe } from './pipes/tel.pipe';
 import { TranslateOrgSpecificPipe } from './pipes/translate-org-specific.pipe';
+import { TranslateSignInPipe } from './pipes/translate-sign-in.pipe';
 
 @NgModule({
     declarations: [
@@ -33,7 +34,8 @@ import { TranslateOrgSpecificPipe } from './pipes/translate-org-specific.pipe';
         ApportisCalendarComponent,
         ClinicianPopupComponent,
         TelPipe,
-        TranslateOrgSpecificPipe
+        TranslateOrgSpecificPipe,
+        TranslateSignInPipe
     ],
     imports: [
         CommonModule,
@@ -58,7 +60,8 @@ import { TranslateOrgSpecificPipe } from './pipes/translate-org-specific.pipe';
         CommonSubscriberComponent,
         ApportisCalendarComponent,
         TelPipe,
-        TranslateOrgSpecificPipe
+        TranslateOrgSpecificPipe,
+        TranslateSignInPipe
     ],
     providers: [],
 })
