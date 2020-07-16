@@ -116,16 +116,16 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           });
       })
       ///
-    //get session Id
-    let connected = this.apportisHubservice.connected.subscribe((status) => {
-      if (status && this.apportisHubservice.connection) {
-        this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any,sessionId:any) => {
+      //get session Id
+      let connected = this.apportisHubservice.connected.subscribe((status) => {
+        if (status && this.apportisHubservice.connection) {
+          this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any, sessionId: any) => {
 
-          if(this.s_id==0 || this.s_id==undefined)
-          this.s_id=sessionId;
-        });
-      }
-    });
+            if (this.s_id == 0 || this.s_id == undefined)
+              this.s_id = sessionId;
+          });
+        }
+      });
 
       ///////
       //window resize
@@ -177,6 +177,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     this.ngZone.run(() => {
       _this.publisher.disconnect();
       _this.session.disconnect();
+      _this.session.forceDisconnect(_this.session.connection, (err) => {
+        console.log(err);
+      });
       _this.session = null;
       setTimeout(() => {
         _this.redirect();
@@ -187,19 +190,19 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   private redirect() {
     if (this.userService.CurrentUser) {
       if ((this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1)) {
-        if (this.userService.appointmentId  && this.s_id > 0) {
-          this.router.navigate(['/app/appointment/complete', this.userService.appointmentId,this.s_id]);
+        if (this.userService.appointmentId && this.s_id > 0) {
+          this.router.navigate(['/app/appointment/complete', this.userService.appointmentId, this.s_id]);
         }
         else {
           //this.router.navigate(['/app/dashboard']);
           window.location.replace('/app/dashboard');
-         //this.router.navigate(['/app']);
+          //this.router.navigate(['/app']);
         }
       }
       else
         //this.router.navigate(['/app/dashboard']);
         window.location.replace('/app/dashboard');
-        //this.router.navigate(['/app']);
+      //this.router.navigate(['/app']);
     }
     else
       this.router.navigate(['/signin']);
