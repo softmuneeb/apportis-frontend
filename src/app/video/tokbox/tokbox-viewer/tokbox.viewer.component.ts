@@ -186,7 +186,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.changeDetectorRef.detectChanges();
                         });
                         this.session.on("sessionDisconnected", function (event) {
-                            event.preventDefault();
                             _this.publisher.disconnect();
                             setTimeout(() => {
                                 _this.redirect();
@@ -205,7 +204,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
                             setTimeout(() => {
                                 console.log("session disconnected")
-                            }, 8000);
+                            }, 12000);
                         });
                     })
                         .then(() => this.tokboxService.connect().then(() => {
