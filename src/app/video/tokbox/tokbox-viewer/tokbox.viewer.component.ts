@@ -186,18 +186,20 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.changeDetectorRef.detectChanges();
                         });
                         this.session.on("sessionDisconnected", function (event) {
+                            event.preventDefault();
                             _this.publisher.disconnect();
                             setTimeout(() => {
                                 _this.redirect();
                             }, 3000);
                         });
-                        this.session.on("connectionDestroyed ", function (event) {
-                            _this.publisher.disconnect();
-                            setTimeout(() => {
-                                _this.redirect();
-                            }, 3000);
-                        });
+                        // this.session.on("connectionDestroyed ", function (event) {
+                        //     _this.publisher.disconnect();
+                        //     setTimeout(() => {
+                        //         _this.redirect();
+                        //     }, 3000);
+                        // });
                         this.session.on('streamDestroyed', (event) => {
+                            event.preventDefault();
                             this.ngZone.run(() => {
                                 _this.flexlayout();
                             });
