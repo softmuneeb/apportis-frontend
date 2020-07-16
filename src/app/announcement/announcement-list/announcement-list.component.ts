@@ -3,6 +3,7 @@ import { AnnouncementInfo } from '../announcementInfo';
 import { AnnouncementService } from '../announcement.service';
 import { Router, NavigationExtras } from '@angular/router';
 import { NotifierService } from 'angular-notifier';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 @Component({
   selector: 'app-announcement-list',
   templateUrl: './announcement-list.component.html',
@@ -16,7 +17,10 @@ export class AnnouncementListComponent implements OnInit {
   deleteConfirm: boolean = false;
   itemTobeDeleted: AnnouncementInfo;
 
-  constructor(private announcementService: AnnouncementService, private router: Router, private notifier: NotifierService) { }
+  constructor(private announcementService: AnnouncementService, 
+    private router: Router, 
+    private notifier: NotifierService,
+    private translateOrgSpecific: TranslateOrgSpecificPipe,) { }
 
   ngOnInit() {
     // for (let i = 1; i < 10; i++) {
@@ -46,7 +50,7 @@ export class AnnouncementListComponent implements OnInit {
     this.announcementService.deleteAnnouncement(this.itemTobeDeleted.announcementId).subscribe(
       (data: any) => {
         this.getAnnouncementList();
-        this.notifier.notify('success', 'Announcement has been deleted')
+        this.notifier.notify('success', this.translateOrgSpecific.transform("AnnouncementDeletedMessage"))
         this.deleteConfirm = false;
       }
     )

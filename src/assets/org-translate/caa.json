@@ -10,6 +10,15 @@
     "HaveRequestCodePreviousSession":"Do you have a Request Code for the previous session?",
     "Client":"Participant",
     "Clinician":"Case Manager",
+    "Announcements":"Announcements",
+    "Announcement":"Announcement",
+    "Title":"Title",
+    "StartDate":"Start Date",
+    "EndDate":"End Date",
+    "DeleteAnnouncementConfirmMessage":"Are you sure that you want to delete this announcement?",
+    "Confirm":"Confirm",
+    "Cancel":"Cancel",
+    "AnnouncementDeletedMessage":"Announcement has been deleted"
 
 
 

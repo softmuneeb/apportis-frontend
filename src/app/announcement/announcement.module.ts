@@ -11,6 +11,7 @@ import { RichTextEditorAllModule} from '@syncfusion/ej2-angular-richtexteditor';
 import { MatFormFieldModule, MatInputModule } from '@angular/material';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { TranslateOrgSpecificPipe } from "../common/pipes/translate-org-specific.pipe";
 
 @NgModule({
     declarations: [
@@ -38,7 +39,8 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
         ToolbarService,
         LinkService,
         ImageService,
-        HtmlEditorService
+        HtmlEditorService,
+        TranslateOrgSpecificPipe
     ],
 })
 
