@@ -19,7 +19,14 @@
     "Confirm":"Confirm",
     "Cancel":"Cancel",
     "AnnouncementDeletedMessage":"Announcement has been deleted",
-
+    "Target":"Target",
+    "Clinics":"Clinics",
+    "Save":"Save",
+    "NewAnnouncement":"New Announcement",
+    "EditAnnouncement":"Edit Announcement",
+    "Both":"Both",
+    "EndDateValidationMessage":"End Date should be greater than start date",
+    "AnnouncementCreatedMessage":"Announcement has been created",
 
 
 

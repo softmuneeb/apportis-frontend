@@ -11,14 +11,14 @@
     <div class="form-group required">
       <div class="row" style="padding: 10px;">
         <div class="col-md-6" style="padding-bottom: 10px;">
-          <label class="control-label" for="title" style="padding-bottom: 5px;">Title</label>
+          <label class="control-label" for="title" style="padding-bottom: 5px;">{{'Title' | translateOrgSpecific}}</label>
           <input name="title" type="text" class="form-control textbox-add-css" id="title"
             [(ngModel)]="announcementInfo.title" required #title="ngModel"
             [class.is-invalid]="title.invalid && title.touched" tabindex="1">
         </div>
 
         <div class="col-md-6" style="padding-bottom: 10px;">
-          <label class="control-label" for="role" style="padding-bottom: 5px;">Target</label>
+          <label class="control-label" for="role" style="padding-bottom: 5px;">{{'Target' | translateOrgSpecific }}</label>
           <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='announcementTarget'
             [fields]="{text: 'name', value: 'targetId'}" [(ngModel)]="announcementInfo.targetType"
             [class.is-invalid]="role.invalid && role.touched" tabindex="2" placeholder="Select"></ejs-dropdownlist>
@@ -30,7 +30,7 @@
       <div class="col-md-6 form-group">
         <div class="row">
           <div class="col-md-6">
-            <label class="control-label" style="margin-bottom: 14px;">Start date</label>
+            <label class="control-label" style="margin-bottom: 14px;">{{'StartDate' | translateOrgSpecific}}</label>
 
             <div class="input-group">
 
@@ -48,7 +48,7 @@
           </div>
 
           <div class="col-md-6 form-group">
-            <label class="control-label " style="margin-bottom: 14px;">End date</label>
+            <label class="control-label " style="margin-bottom: 14px;">{{'EndDate' | translateOrgSpecific}}</label>
             <div class="input-group ">
               <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ded="bsDatepicker"
                 [(ngModel)]="endDate" [ngModelOptions]="{standalone: true}" tabindex="4">
@@ -64,7 +64,7 @@
       </div>
 
       <div class="col-md-6 form-group required clinic-padding">
-        <label class="control-label" for="role" style="margin-bottom: 14px;">Clinics</label>
+        <label class="control-label" for="role" style="margin-bottom: 14px;">{{'Clinics' | translateOrgSpecific}}</label>
         <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
           [valueField]="'clinicId'" [dataSource]="clinicList" [showSelectAll]="true"
           [(ngModel)]="announcementInfo.clinics" [class.is-invalid]="clinics.invalid && clinics.touched" tabindex="5">
@@ -92,10 +92,10 @@
   <div class="row justify-content-end" style="padding:10px;" align='right'>
     <div class="col-md-12 ">
       <button style="width: 100px;" class="btn btn-sm btn-apportis-tertiary btn-cancel"
-        routerLink="/app/announcement">Cancel </button>
+        routerLink="/app/announcement">{{'Cancel' | translateOrgSpecific}} </button>
 
       <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="saveAnnoucement()"
-        [disabled]="!userForm.form.valid">Save</button>
+        [disabled]="!userForm.form.valid">{{'Save' | translateOrgSpecific}}</button>
     </div>
   </div>
 </div>

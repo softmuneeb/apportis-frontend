@@ -10,6 +10,7 @@ import { DatePipe } from '@angular/common';
 import { Constants } from 'src/app/app.constants';
 import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-edit-annoucement',
@@ -36,66 +37,32 @@ export class EditAnnoucementComponent implements OnInit {
 
   announcementInfo: AnnouncementInfo = new AnnouncementInfo();
   announcementTarget = [
-    { 'name': ("Clinician"), 'targetId': "1" },
-    { 'name': ("Client"), 'targetId': "2" },
-    { 'name': ("Both"), 'targetId': "3" },
+    { 'name': (this.translateOrgSpecific.transform("Clinician")), 'targetId': "1" },
+    { 'name': (this.translateOrgSpecific.transform("Client")), 'targetId': "2" },
+    { 'name': (this.translateOrgSpecific.transform("Both")), 'targetId': "3" },
   ];
   constructor(private announcementService: AnnouncementService,
     private adminService: AdminService, private router: Router,
     private route: ActivatedRoute, private notifier: NotifierService, private userService: UserService,
-    public datepipe: DatePipe,
+    public datepipe: DatePipe, private translateOrgSpecific: TranslateOrgSpecificPipe
   ) { }
 
   ngOnInit() {
     // add a day for end date 
     this.endDate.setDate(this.endDate.getDate() + 1);
 
-    this.header = this.route.snapshot.queryParams[''] == null ? "New Announcement" : "Edit Announcement";
+    this.header = this.route.snapshot.queryParams[''] == null ? this.translateOrgSpecific.transform("NewAnnouncement") :  this.translateOrgSpecific.transform("EditAnnouncement");
     if (this.route.snapshot.queryParams[''] != null) {
       this.getAnnouncement(this.route.snapshot.queryParams['']);
     }
 
     this.getClinicList();
 
-
-    this.getOrgisCAAorNot();
   }
 
-  public getOrgisCAAorNot() {
-
-    if (this.userService.CurrentUser) {
-
-      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-        this.announcementTarget = [
-          { 'name': Role.CaseManager, 'targetId': "1" },
-          { 'name': Role.Participants, 'targetId': "2" },
-          { 'name': ("Both"), 'targetId': "3" },
-        ];
-
-      }
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-        if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-
-            this.announcementTarget = [
-              { 'name': Role.CaseManager, 'targetId': "1" },
-              { 'name': Role.Participants, 'targetId': "2" },
-              { 'name': ("Both"), 'targetId': "3" },
-            ];
-          }
-          userLoaded.unsubscribe();
-        }
-      })
-    }
-  }
-
-
-
-  saveAnnoucement() {
+   saveAnnoucement() {
     if (this.startDate > this.endDate) {
-      this.notifier.notify('error', 'End Date should be greater than start date');
+      this.notifier.notify('error', this.translateOrgSpecific.transform("EndDateValidationMessage"));
     }
     else {
       if (this.announcementInfo.clinicsNotinAppuser != undefined && this.announcementInfo.clinicsNotinAppuser.length > 0) {
@@ -109,7 +76,7 @@ export class EditAnnoucementComponent implements OnInit {
         (data: any) => {
           this.router.navigate(["/app/announcement"]);
           this.notifier.getConfig().behaviour.autoHide = 5000;
-          this.notifier.notify('success', 'Announcement has been created')
+          this.notifier.notify('success', this.translateOrgSpecific.transform("AnnouncementCreatedMessage"))
         }
       )
     }
