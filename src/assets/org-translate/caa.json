@@ -78,6 +78,27 @@
     "Action" : "Action",
     "WaitingRoomIsEmpty":"Waiting room is empty!",
     "Connect":"Connect",
-    "ClientIsNotReady" :"Participant is not ready yet. Please try again after sometime."
+    "ClientIsNotReady" :"Participant is not ready yet. Please try again after sometime.",
+    "PleaseKeepNoteOfTheBelow":"Please keep note of the below",
+    "RequestCodeForYourSubsequentSession":" request code for your subsequent session",
+    "ClinicianSnoozedTheCall" :"Case manager has snoozed the call!",
+    "UnableConnectContactAdministrator":"Unable to connect. Please contact administrator.",
+    "Users":"Users",
+    "FirstName":"First Name",
+    "LastName":"Last Name",
+    "Apply":"Apply",
+    "Roles":"Roles",
+    "Name":"Name",
+    "Email":"Email",
+    "Role":"Role",
+    "Status":"Status",
+    "DeleteUserConfirmMessage":"Are you sure that you want to delete this user?",
+    "InvitationResendConfirmation":"Are you sure that you want to resend invitation?",
+    "User":"User",
+    "Resend":"Resend",
+    "UserHasBeenDeleted":"User has been deleted.",
+    "DeleteUserErrorMessageRelatedAppoinment":"You can not delete this user , since the user is associated with existing appointment(s)!.",
+    "InvitationResendSuccessMessage":"Invitation has been resend."
+
 
 }

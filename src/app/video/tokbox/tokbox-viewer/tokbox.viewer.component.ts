@@ -9,7 +9,7 @@ import { NotifierService } from "angular-notifier";
 import { PatientService } from 'src/app/patient/patient.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Constants } from 'src/app/app.constants';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 const initLayoutContainer = require('opentok-layout-js');
 const options = {
     maxRatio: 3 / 2,             // The narrowest ratio that will be used (default 2x3)
@@ -38,7 +38,8 @@ const options = {
 @Component({
     selector: 'app-tokbox',
     templateUrl: './tokbox.component.html',
-    providers: [TokboxService, PatientService]
+    providers: [TokboxService, PatientService,TranslateOrgSpecificPipe]
+
 })
 export class TokboxComponent implements OnInit, OnDestroy {
     public session: OT.Session;
@@ -69,7 +70,9 @@ export class TokboxComponent implements OnInit, OnDestroy {
         , private ngZone: NgZone
         , private route: ActivatedRoute
         , private patientService: PatientService
-        , private apportisHubService: ApportisHubService) {
+        , private apportisHubService: ApportisHubService,
+        private orgSpecific: TranslateOrgSpecificPipe,
+        ) {
     }
 
     ngOnInit() {
@@ -133,14 +136,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.apportisHubService.connection.on('clinicianSnoozeAppointment', (obj: any) => {
                         if (obj) {
                             this.notifier.getConfig().behaviour.autoHide = 5000;
-                            if (this.userService.CurrentUser) {
-                                if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA)
-                                    this.notifier.notify('error', 'Case manager has snoozed the call!');
-                                else
-                                    this.notifier.notify('error', 'Clinician has snoozed the call!');
-                            }
-                            else
-                                this.notifier.notify('error', 'Clinician has snoozed the call!');
+                                this.notifier.notify('error',  this.orgSpecific.transform("ClinicianSnoozedTheCall"));
+
                             setTimeout(() => {
                                 window.location.replace('/app/appointment/patientlist');
                             }, 1000);
@@ -211,8 +208,9 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.publisher.publish();
                         }))
                         .catch((err) => {
+                         
+                            this.notifier.notify('error',  this.orgSpecific.transform("UnableConnectContactAdministrator"));
 
-                            this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
                         });
                 })
                 ///////

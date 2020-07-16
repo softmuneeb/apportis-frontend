@@ -14,7 +14,7 @@ export class Constants {
     public static sysadmin="System Admin";
     public static CheckedIn="checkedIn";
     public static Success="success";
-
+    public static All="All"
     // for CAA
     public static Participants="Participant";
     public static Client="Client";

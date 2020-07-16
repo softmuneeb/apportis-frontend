@@ -7,6 +7,7 @@ import { VideoPopupComponent } from './twilio/twilio-viewer/video.popup.componen
 import { TokboxComponent } from './tokbox/tokbox-viewer/tokbox.viewer.component';
 import { PublisherComponent } from './tokbox/publisher/publisher.component';
 import { SubscriberComponent } from './tokbox/subscriber/subscriber.component';
+import { ApportisCommonModule } from '../common';
 
 
 @NgModule({
@@ -19,7 +20,8 @@ import { SubscriberComponent } from './tokbox/subscriber/subscriber.component';
     imports: [
         CommonModule,
         videorouting,
-        MatProgressSpinnerModule
+        MatProgressSpinnerModule,
+        ApportisCommonModule,
     ],
     exports: [
     ],
