@@ -161,7 +161,12 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   }
   public closeVideo() {
     var _this = this;
+    // Update invite user table for  (UserSessiontoExpired) 
     this.patientservice.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
+    });
+        
+    // Update session table for  (session end bool) 
+    this.patientservice.updateSessiontoCompleted(this.s_id).subscribe((info: any) => {
     });
     this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
     })

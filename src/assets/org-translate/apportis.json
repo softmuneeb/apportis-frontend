@@ -1,13 +1,71 @@
 {
-    "Email-Address":"Email address",
+    "EmailAddress":"Email address",
     "Password":"Password",
-    "Forgot-password":"Forgot password",
-    "GET-HELP-NOW":"GET HELP NOW",
+    "ForgotPassword":"Forgot password",
+    "GetHelpNow":"GET HELP NOW",
     "Login":"Login",
-    "GO":"GO",
-    "Continue-As-Anonymous":"Continue as Anonymous",
-    "Enter-The-Secretcode":"Please Enter the secretcode.",
-    "Have-Request-Code-Previous-Session":"Do you have a Request Code for the previous session?",
+    "Go":"GO",
+    "ContinueAsAnonymous":"Continue as Anonymous",
+    "EnterTheSecretcode":"Please Enter the secretcode.",
+    "HaveRequestCodePreviousSession":"Do you have a Request Code for the previous session?",
     "Client":"Client",
-    "Clinician":"Clinician"
+    "Clinician":"Clinician",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "WaitingRoom":"Waiting Room",
+    "SlNo":"Sl.No",
+    "ClinicName":"Clinic Name",
+    "CheckInTime":"Check-In Time",
+    "Action" : "Action",
+    "WaitingRoomIsEmpty":"Waiting room is empty!",
+    "Connect":"Connect",
+    "ClientIsNotReady" :"Client is not ready yet. Please try again after sometime."
+
+
+
 }

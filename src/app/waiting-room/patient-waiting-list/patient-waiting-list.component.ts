@@ -120,7 +120,7 @@ export class PatientWaitingListComponent implements OnInit {
         });
       }
       else {
-        this.notifier.notify("error", this.orgSpecific.transform("Client") + "  is not ready yet. Please try again after sometime.")
+        this.notifier.notify("error", this.orgSpecific.transform("ClientIsNotReady") )
       }
     });
   }

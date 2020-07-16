@@ -184,4 +184,10 @@ export class PatientService {
         });
     }
     
+    public updateSessiontoCompleted(sessionId: number) {
+        return this.http.post(this.baseUrl + '/patient/updateSessiontoCompleted', {
+            SessionId: sessionId
+        });
+    }
+    
 }
