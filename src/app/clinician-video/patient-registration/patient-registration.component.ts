@@ -88,6 +88,11 @@ export class PatientRegistrationComponent implements OnInit {
 
     this.userInfo.address = new AddressInfo();
     this.userInfo.phone = f.phone;
+    if(this.userInfo.phone != null && this.userInfo.phone != undefined){
+      let ph = this.userInfo.phone;
+      ph = ph.split('-').join('');
+      this.userInfo.phone=ph;
+  }
     this.userInfo.email = f.email;
     this.userInfo.address.address1 = this.patientRegisterform.value.address1;
     this.userInfo.address.address2 = this.patientRegisterform.value.address2;

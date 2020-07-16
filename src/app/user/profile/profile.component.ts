@@ -9,6 +9,7 @@ import { NotifierService } from "angular-notifier";
 import { Constants } from 'src/app/app.constants';
 import { AdminService } from '../admin.service';
 import { Role } from 'src/app/common';
+import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 
 @Component({
   selector: 'app-profile',
@@ -34,7 +35,8 @@ export class ProfileComponent implements OnInit {
     private router: Router,
     private zone: NgZone,
     private notifier: NotifierService,
-    private adminService: AdminService) {
+    private adminService: AdminService,
+    private tel :TelPipe) {
   }
 
   ngOnInit() {
@@ -42,6 +44,8 @@ export class ProfileComponent implements OnInit {
     this.initDefaultForm();
     this.getEmergencyContactRelationsCategoryList();
     this.userService.getUserProfileInfo().subscribe((result: any) => {
+      result.userInfo.phone = this.tel.transform( result.userInfo.phone);
+      result.userInfo.emergencyPhone = this.tel.transform( result.userInfo.emergencyPhone);
 
       this.userInfo = result.userInfo;
       this.isClinician = this.userInfo.roleName == Role.CaseManager ? true : false || this.userInfo.roleName == Role.Clinician ? true : false ;  //return true Clinician or Case manger Role
@@ -94,9 +98,19 @@ export class ProfileComponent implements OnInit {
     this.userInfo.telemedicineUsername = this.userform.value.telemedicinename;
     this.userInfo.email = this.userform.value.email;
     this.userInfo.phone = this.userform.value.phone;
+    if(this.userInfo.phone != null && this.userInfo.phone != undefined){
+      let ph = this.userInfo.phone;
+      ph = ph.split('-').join('');
+      this.userInfo.phone=ph;
+  }
     this.userInfo.license = this.userform.value.license;
     this.userInfo.emergencyContact = this.userform.value.emergencyContact;
     this.userInfo.emergencyPhone = this.userform.value.emergencyPhone;
+    if(this.userInfo.emergencyPhone != null && this.userInfo.emergencyPhone != undefined){
+      let ph = this.userInfo.emergencyPhone;
+      ph = ph.split('-').join('');
+      this.userInfo.emergencyPhone=ph;
+  }
     this.userInfo.emergencyContactRelation = this.userform.value.emergencyContactRelation;
     this.userInfo.isClientAppointmentBook = this.userform.value.isClientAppointmentBook;
     this.addressInfo.addressId = this.userInfo.addressId == null ? 0 : this.userInfo.addressId;
@@ -154,7 +168,7 @@ export class ProfileComponent implements OnInit {
       'state': new FormControl(''),
       'zip': new FormControl(''),
       'license': new FormControl(''),
-      'emergencyContact': new FormControl(),
+      'emergencyContact': new FormControl(''),
       'emergencyPhone': new FormControl(),
       'emergencyContactRelation': new FormControl(),
       'isClientAppointmentBook': new FormControl(),

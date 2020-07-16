@@ -9,6 +9,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
 import { LicenseComponent } from '../license/license.component';
 import { Constants } from 'src/app/app.constants';
+import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 
 @Component({
   selector: 'app-clinician-profile',
@@ -41,12 +42,13 @@ export class ClinicianProfileComponent implements OnInit {
     private fb: FormBuilder,
     private notifier: NotifierService,
     private adminService: AdminService,
-    private modalService: NgbModal,) { }
+    private modalService: NgbModal, private tel :TelPipe) { }
 
   ngOnInit() {
     this.getClientAppointmentBook();
     this.initDefaultForm();
     this.userService.getUserProfileInfo().subscribe((result: any) => {
+      result.userInfo.phone = this.tel.transform( result.userInfo.phone);
 
       this.userInfo = result.userInfo;
       this.addressInfo = result.addressInfo;
@@ -165,6 +167,11 @@ export class ClinicianProfileComponent implements OnInit {
     this.userInfo.lastName = this.clinicianProfileform.value.lastname;
     this.userInfo.email = this.clinicianProfileform.value.email;
     this.userInfo.phone = this.clinicianProfileform.value.phone;
+    if(this.userInfo.phone != null && this.userInfo.phone != undefined){
+      let ph = this.userInfo.phone;
+      ph = ph.split('-').join('');
+      this.userInfo.phone=ph;
+  }
     this.userInfo.isClientAppointmentBook = this.clinicianProfileform.value.isClientAppointmentBook;
     this.userInfo.abbreviation = this.clinicianProfileform.value.abbreviation;
     this.userInfo.officeHours = this.clinicianProfileform.value.officeHours;

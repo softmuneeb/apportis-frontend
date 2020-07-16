@@ -12,11 +12,13 @@ import { NotifierService } from "angular-notifier";
 import { OrgService } from 'src/app/organization/org.service';
 import { Constants } from 'src/app/app.constants';
 import { DatePipe } from '@angular/common';
+import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 
 @Component({
     selector: 'app-patient',
     templateUrl: './patient.component.html',
-    styleUrls: ['./patient.component.css']
+    styleUrls: ['./patient.component.css'],
+
 })
 export class PatientComponent implements OnInit {
     public isOrgAdmin: boolean = true;
@@ -48,7 +50,8 @@ export class PatientComponent implements OnInit {
         , private route: ActivatedRoute
         , private orgService: OrgService
         , public datepipe: DatePipe,
-        private notifier: NotifierService) { }
+        private notifier: NotifierService,
+        private tel :TelPipe) { }
 
     ngOnInit(): void {
         this.userId = 0;
@@ -103,6 +106,7 @@ export class PatientComponent implements OnInit {
 
         //              
         this.patientService.getPatient(this.userId).subscribe((info: any) => {
+            info.phone = this.tel.transform(info.phone)
             this.userInfo = info;
             this.addressInfo = info.address;
             this.initForm();
@@ -159,6 +163,12 @@ export class PatientComponent implements OnInit {
         this.userInfo.address = new AddressInfo();
         this.userInfo.clinics = f.clinics;
         this.userInfo.phone = f.phone ? f.phone : null;
+        if(this.userInfo.phone != null && this.userInfo.phone != undefined){
+            let ph = this.userInfo.phone;
+            ph = ph.split('-').join('');
+            this.userInfo.phone=ph;
+        }
+        
         this.userInfo.dob = f.dob ? this.datepipe.transform(new Date(f.dob), 'yyyy-MM-dd') : null;
         this.userInfo.email = f.email;
         this.userInfo.address.address1 = this.userform.value.address1;
