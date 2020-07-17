@@ -176,7 +176,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       })
     }
     this.ngZone.run(() => {
-      _this.publisher.disconnect();
+      //_this.publisher.disconnect();
       _this.session.disconnect();
       _this.session.forceDisconnect(_this.session.connection, (err) => {
         console.log(err);
