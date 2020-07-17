@@ -199,7 +199,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                 this.ngZone.run(() => {
                                     _this.flexlayout();
                                 });
-                            }, 8000);
+                            }, 12000);
                         });
                     })
                         .then(() => this.tokboxService.connect().then(() => {
