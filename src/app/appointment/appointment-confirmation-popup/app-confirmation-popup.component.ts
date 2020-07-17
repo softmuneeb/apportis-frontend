@@ -3,6 +3,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
 import { AppointmentService } from '../appointment.service';
 import { Router } from '@angular/router';
 import { Constants } from 'src/app/app.constants';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
     selector: 'app-appt-confirmation-popup',
@@ -19,21 +20,16 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
     public is_admin:boolean=false;
     public clinicName: string;
     public clinicianName: string;
-    ClientLabel: string = Constants.Client;
-    ClinicianLabel: string = Constants.Clinician;
     constructor(private appointmentService: AppointmentService, private router: Router,
         @Inject(MAT_DIALOG_DATA) public data: any
         , public dialogRef: MatDialogRef<AppointmentConfirmationPopupComponent>
+        , private translateOrgSpecific: TranslateOrgSpecificPipe
     ) { }
     ngOnInit() {
         this.is_client_appoinment = this.data.source;
         this.is_admin=this.data.isAdmin;
         this.clinicName = this.data.clinicName;
         this.clinicianName = this.data.clinicianName;
-        if (this.data.is_Caa) {
-            this.ClientLabel = Constants.Participants;
-            this.ClinicianLabel = Constants.CaseManager;
-        }
         if (!this.appointmentService.AppointmentInfo)
             this.router.navigate(['app/appointment']);
         else {
@@ -61,7 +57,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
 
         this.dialogRef.close();
-        if (this.appointmentService.AppointmentInfo.role == this.ClinicianLabel) {
+        if (this.appointmentService.AppointmentInfo.role == this.translateOrgSpecific.transform(Constants.Clinician)) {
             this.appointmentService.createAppointment(appt).subscribe(() => {
                 this.router.navigate(['app/appointment/list']);
             })

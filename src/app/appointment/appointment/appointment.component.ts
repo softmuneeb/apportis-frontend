@@ -11,6 +11,7 @@ import { debug } from 'util';
 import { UserService } from 'src/app/user/user.service';
 import { Constants } from 'src/app/app.constants';
 import { DatePipe } from '@angular/common';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-appointment',
@@ -44,21 +45,21 @@ export class AppointmentComponent implements OnInit {
   clinicianName: any;
   clinicname: any[];
   is_edit: boolean = true;
-  ClientLabel: string = Constants.Client;
-  ClinicianLabel: string = Constants.Clinician;
-  is_Caa: boolean = false;
-  clientPlaceHolder = "Select " + this.ClientLabel;
-  clinicianPlaceHolder = "Select " + this.ClinicianLabel;
+  clientPlaceHolder: string;
+  clinicianPlaceHolder: string;
   constructor(private appointmentService: AppointmentService
     , private router: Router
     , private route: ActivatedRoute
     , public dialog: MatDialog
-    , private adminService: AdminService,
-    private userService: UserService
-    , public datepipe: DatePipe,
+    , private adminService: AdminService
+    , private userService: UserService
+    , public datepipe: DatePipe
+    , private translateOrgSpecific: TranslateOrgSpecificPipe
   ) { }
 
   ngOnInit() {
+    this.clientPlaceHolder = "Select " + this.translateOrgSpecific.transform("Client");
+    this.clinicianPlaceHolder = "Select " + this.translateOrgSpecific.transform("Clinician");
     this.getUserRole();
     this.loadPatients();
     this.appointmentId = 0;
@@ -74,39 +75,9 @@ export class AppointmentComponent implements OnInit {
     });
 
     // this.loadAppointmentTypes();
-    this.getOrgisCAAorNot();
-
-
 
   }
 
-  public getOrgisCAAorNot() {
-
-    if (this.userService.CurrentUser) {
-
-      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-        this.ClientLabel = Constants.Participants;
-        this.ClinicianLabel = Constants.CaseManager;
-        this.is_Caa = true
-        this.clientPlaceHolder = "Select " + this.ClientLabel;
-        this.clinicianPlaceHolder = "Select " + this.ClinicianLabel;
-      }
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-        if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-            this.ClientLabel = Constants.Participants;
-            this.ClinicianLabel = Constants.CaseManager;
-            this.is_Caa = true
-            this.clientPlaceHolder = "Select " + this.ClientLabel;
-            this.clinicianPlaceHolder = "Select " + this.ClinicianLabel;
-          }
-          userLoaded.unsubscribe();
-        }
-      })
-    }
-  }
   getUserRole() {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
@@ -274,7 +245,7 @@ export class AppointmentComponent implements OnInit {
         height: '300px',
         width: '600px',
 
-        data: { isAdmin: this.is_admin, source: this.is_client, clinicName: this.clinicname[0].clinicName, clinicianName: this.clinicianName, is_Caa: this.is_Caa },
+        data: { isAdmin: this.is_admin, source: this.is_client, clinicName: this.clinicname[0].clinicName, clinicianName: this.clinicianName },
         disableClose: true
       });
     }

@@ -1,12 +1,12 @@
 <div class="row page-header page-heade-no-link">
     <div class="col-md-9">
-        <span>Appointment Confirmation</span>
+        <span>{{'AppointmentConfirmation' | translateOrgSpecific}}</span>
     </div>
 </div>
 <div style="margin:20px;">
     <div class="row labels " *ngIf="!is_client_appoinment">
         <span class="col-md-5">
-            {{ClientLabel}} Name:
+            {{ 'Client' | translateOrgSpecific }} Name:
         </span>
         <span class="col-md-5  cut-text">
             {{patientName}}
@@ -14,7 +14,7 @@
     </div>
     <div class="row labels">
         <span class="col-md-5">
-            Clinic Name:
+            {{'ClinicName' | translateOrgSpecific}}:
         </span>
         <span class="col-md-5 cut-text">
             {{clinicName}}
@@ -22,7 +22,7 @@
     </div>
     <div class="row labels" *ngIf="is_client_appoinment || is_admin">
         <span class="col-md-5">
-            {{ClinicianLabel}} Name:
+            {{ 'Clinician' | translateOrgSpecific }} Name:
         </span>
         <span class="col-md-5  cut-text">
             {{clinicianName}}
@@ -31,7 +31,7 @@
 
     <div class="row labels">
         <span class="col-md-5">
-            Appointment Time:
+            {{'AppointmentTime' | translateOrgSpecific}}:
         </span>
         <span class="col-md-6">
             {{appointmentDate | date:'mediumDate'}}
@@ -45,9 +45,9 @@
         </div>
         <div class="col-md-7">
             <button style="width: 80px;display: inline-block;vertical-align: bottom;"
-                class="btn btn-apportis-tertiary btn-sm btn-block" (click)="closePopup()">Close</button>
+                class="btn btn-apportis-tertiary btn-sm btn-block" (click)="closePopup()">{{'Close' | translateOrgSpecific}}</button>
             <button class="btn btn-apportis-tertiary btn-sm btn-block confirmButton"
-                (click)="confirm()">Confirm</button>
+                (click)="confirm()">{{'Confirm' | translateOrgSpecific}}</button>
         </div>
     </div>
 </div>

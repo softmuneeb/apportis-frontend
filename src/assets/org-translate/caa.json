@@ -26,6 +26,14 @@
     "Both":"Both",
     "EndDateValidationMessage":"End Date should be greater than start date",
     "AnnouncementCreatedMessage":"Announcement has been created",
+    "Appointment":"Appointment",
+    "AppointmentType":"Appointment type",
+    "Duration":"Duration",
+    "Minutes":"minutes",
+    "NoSchedulesAvailable":"No schedules available",
+    "AppointmentConfirmation":"Appointment Confirmation",
+    "AppointmentTime":"Appointment Time",
+    "Close":"Close",
 
 
 

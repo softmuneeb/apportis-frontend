@@ -63,6 +63,7 @@ import { TranslateSignInPipe } from './pipes/translate-sign-in.pipe';
         TranslateOrgSpecificPipe,
         TranslateSignInPipe
     ],
-    providers: [TelPipe],
+    providers: [TelPipe,
+        TranslateOrgSpecificPipe],
 })
 export class ApportisCommonModule { }
