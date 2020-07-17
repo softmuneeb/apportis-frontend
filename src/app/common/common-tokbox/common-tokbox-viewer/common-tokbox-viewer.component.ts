@@ -174,14 +174,14 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
       })
     }
-    this.ngZone.run(() => {
+    //this.ngZone.run(() => {
       //_this.publisher.disconnect();
       _this.session.disconnect();
       _this.session = null;
       setTimeout(() => {
         _this.redirect();
       }, 3000);
-    });
+    //});
   }
 
   private redirect() {
