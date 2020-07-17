@@ -38,7 +38,7 @@ const options = {
 @Component({
     selector: 'app-tokbox',
     templateUrl: './tokbox.component.html',
-    providers: [TokboxService, PatientService,TranslateOrgSpecificPipe]
+    providers: [TokboxService, PatientService, TranslateOrgSpecificPipe]
 
 })
 export class TokboxComponent implements OnInit, OnDestroy {
@@ -72,7 +72,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
         , private patientService: PatientService
         , private apportisHubService: ApportisHubService,
         private orgSpecific: TranslateOrgSpecificPipe,
-        ) {
+    ) {
     }
 
     ngOnInit() {
@@ -107,14 +107,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             })
                         },
                             (err: HttpErrorResponse) => {
-                               // this.router.navigate(['/error']);
-                               window.location.replace('/error');
+                                // this.router.navigate(['/error']);
+                                window.location.replace('/error');
                             }
                         )
 
                     } else {
-                       // this.router.navigate(['/error']);
-                       window.location.replace('/error');
+                        // this.router.navigate(['/error']);
+                        window.location.replace('/error');
                     }
                 }
                 else {
@@ -136,7 +136,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.apportisHubService.connection.on('clinicianSnoozeAppointment', (obj: any) => {
                         if (obj) {
                             this.notifier.getConfig().behaviour.autoHide = 5000;
-                                this.notifier.notify('error',  this.orgSpecific.transform("ClinicianSnoozedTheCall"));
+                            this.notifier.notify('error', this.orgSpecific.transform("ClinicianSnoozedTheCall"));
 
                             setTimeout(() => {
                                 window.location.replace('/app/appointment/patientlist');
@@ -164,8 +164,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                     )
                                 }
                                 else {
-                                   // this.router.navigate(['/error']);
-                                   window.location.replace('/error');
+                                    // this.router.navigate(['/error']);
+                                    window.location.replace('/error');
                                 }
                             }
                             this.streams.push(event.stream);
@@ -195,22 +195,19 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         //     }, 3000);
                         // });
                         this.session.on('streamDestroyed', (event) => {
-                            console.log(this.session.capabilities.forceDisconnect);
-                            this.ngZone.run(() => {
-                                _this.flexlayout();
-                            });
-
                             setTimeout(() => {
-                                console.log("session disconnected")
-                            }, 12000);
+                                this.ngZone.run(() => {
+                                    _this.flexlayout();
+                                });
+                            }, 8000);
                         });
                     })
                         .then(() => this.tokboxService.connect().then(() => {
                             this.publisher.publish();
                         }))
                         .catch((err) => {
-                         
-                            this.notifier.notify('error',  this.orgSpecific.transform("UnableConnectContactAdministrator"));
+
+                            this.notifier.notify('error', this.orgSpecific.transform("UnableConnectContactAdministrator"));
 
                         });
                 })
