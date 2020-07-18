@@ -193,6 +193,13 @@ export class PatientComponent implements OnInit {
             this.userInfo.clinicians = f.clinicians;
 
         }
+
+        if (this.userInfo.cliniciansNotInAppUser != undefined && this.userInfo.cliniciansNotInAppUser.length > 0) {
+            this.userInfo.cliniciansNotInAppUser.forEach(element => {
+                this.userInfo.clinicians.push(element)
+            });
+        }
+
         this.submitted = true;
         if (this.userId > 0) {
             this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {

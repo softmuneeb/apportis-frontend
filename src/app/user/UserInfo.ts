@@ -34,4 +34,5 @@ export class UserInfo {
     clinicianId: number[];
     clinicId:number[];
     dob: any;
+    cliniciansNotInAppUser?: number[]; 
 }

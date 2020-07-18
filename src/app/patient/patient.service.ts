@@ -20,8 +20,9 @@ export class PatientService {
     public saveAnonymousPatient(user: any) {
         return this.http.post(this.baseUrl + '/patient/saveAnonymousPatient/', user);
     }
+
     public getPatient(patientId) {
-        return this.http.get(this.baseUrl + '/user/data?id=' + patientId);
+        return this.http.get(this.baseUrl + '/patient/PatientDetails?id=' + patientId);
     }
 
     public getClinics() {
