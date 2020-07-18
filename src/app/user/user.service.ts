@@ -230,5 +230,13 @@ public OrgName=new BehaviorSubject<string>(null);
     return this.http.put(this.userApiUrl + "/updateLicense", licenseInfo );
   }
    
+  public checkUnmappedClinicianWithPatient(userId, clinics) {
+    let info: any = {
+        ApportisUserId: userId,
+        Clinics: clinics,
+         };
+   return this.http.post(this.userApiUrl + '/checkUnmappedClinicianWithPatient', info);
+
+}
 
 }

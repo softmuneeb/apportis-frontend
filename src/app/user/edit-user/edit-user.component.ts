@@ -198,8 +198,16 @@ export class EditUserComponent implements OnInit {
       if (this.isClinician) {
         this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {
           if (clinicsdata == "") {
-            this.saveUserConfirm();
+            this.userService.checkUnmappedClinicianWithPatient(this.userId, this.userInfo.clinics).subscribe((data: any) => {
+            
+              if(data == ""){
+                this.saveUserConfirm();
+              }
+              else{
+                this.notifier.notify('error', 'You can not unmap the clinics since there are patients associated with ' + data + '.');
 
+              }
+            })
           }
           else {
 
