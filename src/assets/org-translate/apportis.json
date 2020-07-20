@@ -44,6 +44,21 @@
     "NoOtherAppoinments":" No other appoinments",
     "Notes":"Notes",
     "Complete":"Complete",
+    "Appointments":"Appointments",
+    "Scheduled":"Scheduled",
+    "Past":"Past",
+    "Cancelled":"Cancelled",
+    "ApptDate":"Appt. Date",
+    "Clinic":"Clinic",
+    "ClientName":"Client Name",
+    "Source":"Source",
+    "NoAppointmentListMsg":"You don't have any available appointment.",
+    "NoPastAppointmentListMsg":"You don't have any past appointments within last 30 days.",
+    "NoCancelledAppointmentListMsg":"You don't have any Cancelled appointment.",
+    "CancelConfirmationMsg":"Are you sure that you want to cancel this appointment?",
+    "ClientNotReadyMsg":"Client is not ready yet. Please try again after sometime.",
+    "AppointmentCancelledMsg":"Appointment information has been cancelled",
+    "ClinicianName":"Clinician Name",
 
 
 

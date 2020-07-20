@@ -1,25 +1,25 @@
 <div class="row page-header">
   <div class="col-md-9">
-      <span>Appointments</span>
+      <span>{{'Appointments' | translateOrgSpecific}}</span>
   </div>
   <div class="col-md-3 text-center">
       <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/appointment">
-          <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> Appointment</button>
+          <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{'Appointment' | translateOrgSpecific}}</button>
   </div>
 </div>
 
 <ul class="nav nav-tabs" id="myTab" role="tablist">
   <li class="nav-item">
     <a class="nav-link active heading" id="home-tab" data-toggle="tab" href="#home" role="tab" 
-    aria-controls="home" aria-selected="true" >Scheduled</a>
+    aria-controls="home" aria-selected="true" >{{'Scheduled' | translateOrgSpecific}}</a>
   </li>
   <li class="nav-item">
     <a class="nav-link heading" id="past-tab" data-toggle="tab" href="#past" role="tab"
-        aria-controls="past" aria-selected="false">Past</a>
+        aria-controls="past" aria-selected="false">{{'Past' | translateOrgSpecific}}</a>
   </li>
   <li class="nav-item">
     <a class="nav-link heading" id="profile-tab" data-toggle="tab" href="#profile" 
-    role="tab" aria-controls="profile" aria-selected="false">Cancelled</a>
+    role="tab" aria-controls="profile" aria-selected="false">{{'Cancelled' | translateOrgSpecific}}</a>
   </li> 
 </ul>
 <div class="tab-content" id="myTabContent">
@@ -30,13 +30,13 @@
       <table class="table table-striped table-sm " *ngIf="apptList">
           <thead>
               <tr>
-                  <th scope="col" >Appt. Date</th>
-                  <th scope="col">Clinic</th>
-                  <th scope="col">{{ClinicianLabel}} Name</th>
-                  <th scope="col">{{ClientLabel}} Name</th>
-                  <th scope="col">Start Time</th>
-                  <th scope="col">End Time</th>
-                  <th scope="col">Source</th>
+                  <th scope="col" >{{'ApptDate' | translateOrgSpecific}}</th>
+                  <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
+                  <th scope="col">{{'ClinicianName' | translateOrgSpecific}}</th>
+                  <th scope="col">{{'ClientName' | translateOrgSpecific}}</th>
+                  <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
+                  <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
+                  <th scope="col">{{'Source' | translateOrgSpecific}}</th>
 
                   <th scope="col">
                       <span></span></th>
@@ -84,7 +84,7 @@
   </div>
 
   <div align="center" *ngIf="noAvailAppointment">
-      You don't have any available appointment.
+    {{'NoAppointmentListMsg' | translateOrgSpecific}}
   </div> 
 
   </div>
@@ -96,14 +96,14 @@
         <table class="table table-striped table-sm" *ngIf="pastApptList">
             <thead>
                 <tr>
-                    <th scope="col">Appt. Date</th>
-                    <th scope="col">Clinic</th>
-                    <th scope="col">{{ClinicianLabel}} Name</th>
-                    <th scope="col">{{ClientLabel}} Name</th>
-                    <th scope="col">Start Time</th>
-                    <th scope="col">End Time</th>
-                    <th scope="col">Source</th>
-                    <th scope="col">Status</th>
+                    <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
+                    <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
+                    <th scope="col">{{'ClinicianName' | translateOrgSpecific}}</th>
+                    <th scope="col">{{'ClientName' | translateOrgSpecific}}</th>
+                    <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
+                    <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
+                    <th scope="col">{{'Source' | translateOrgSpecific}}</th>
+                    <th scope="col">{{'Status' | translateOrgSpecific}}</th>
 
 
                 </tr>
@@ -128,7 +128,7 @@
     </div>
 
     <div align="center" *ngIf="noPastAppointment">
-        You don't have any past appointments within last 30 days.
+        {{'NoPastAppointmentListMsg' | translateOrgSpecific}}
     </div>
 
 </div>
@@ -140,13 +140,13 @@
           <table class="table table-striped table-sm" *ngIf="cancelledapptList">
               <thead>
                   <tr>
-                      <th scope="col">Appt. Date</th>
-                      <th scope="col">Clinic</th>
-                      <th scope="col">{{ClinicianLabel}} Name</th>
-                      <th scope="col">{{ClientLabel}} Name</th>
-                      <th scope="col">Start Time</th>
-                      <th scope="col">End Time</th>
-                      <th scope="col">Source</th>
+                      <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
+                      <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
+                      <th scope="col">{{'ClinicianName' | translateOrgSpecific}}</th>
+                      <th scope="col">{{'ClientName' | translateOrgSpecific}}</th>
+                      <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
+                      <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
+                      <th scope="col">{{'Source' | translateOrgSpecific}}</th>
 
                     
                   </tr>
@@ -171,7 +171,7 @@
       </div>
   
       <div align="center" *ngIf="noCancelAppointment">
-          You don't have any Cancelled appointment.
+        {{'NoCancelledAppointmentListMsg' | translateOrgSpecific}}
       </div>
   
   </div>
@@ -193,13 +193,13 @@
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
   <div style="margin:12px;">
       <div style="margin-left:10px;">
-          <div>Are you sure that you want to cancel this appointment?</div>
+          <div>{{'CancelConfirmationMsg' | translateOrgSpecific}}</div>
       </div>
       <div style="margin-top: 10px;margin-left: 10px;">
           <button style="width:100px;display: inline-block;margin-top:0px;"
-              class="btn btn-apportis-primary-theme btn-block" (click)="delete()">Confirm</button>
+              class="btn btn-apportis-primary-theme btn-block" (click)="delete()">{{'Confirm' | translateOrgSpecific}}</button>
           <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-              class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">Cancel</button>
+              class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{'Cancel' | translateOrgSpecific}}</button>
       </div>
   </div>
 </div>

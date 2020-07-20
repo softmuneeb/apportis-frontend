@@ -9,6 +9,7 @@ import { ok } from 'assert';
 import { NotifierService } from 'angular-notifier';
 import { PatientService } from 'src/app/patient/patient.service';
 import { Constants } from 'src/app/app.constants';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-clinic-admin-appointment',
@@ -25,48 +26,23 @@ export class ClinicAdminAppointmentComponent implements OnInit {
   public noCancelAppointment: boolean;
   public pastApptList: any[] = [];
   public noPastAppointment: boolean;
-  ClientLabel : string = Constants.Client;
-  ClinicianLabel:string = Constants.Clinician;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
 
 
-  constructor(private appointmentService: AppointmentService,
-    private router: Router
+  constructor(private appointmentService: AppointmentService
+    , private router: Router
     , private userService: UserService
-    , private apportisHubService: ApportisHubService,
-    private patientService:PatientService,
-    private notifier: NotifierService) { }
+    , private apportisHubService: ApportisHubService
+    , private patientService:PatientService
+    , private notifier: NotifierService
+    , private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
   ngOnInit() {
     this.getAppointmentList();
     this.getCancelledAppointmentList();
-    this.getOrgisCAAorNot();
     this.getPastAppointmentList();
   }
 
-  public getOrgisCAAorNot() {
-
-    if (this.userService.CurrentUser) {
-
-      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-        this.ClientLabel = Constants.Participants;
-        this.ClinicianLabel=Constants.CaseManager;
-
-      }
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-        if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-            this.ClientLabel = Constants.Participants;
-            this.ClinicianLabel=Constants.CaseManager;
-
-          }
-          userLoaded.unsubscribe();
-        }
-      })
-    }
-  }
   getAppointmentList() {
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
@@ -100,7 +76,7 @@ export class ClinicAdminAppointmentComponent implements OnInit {
     this.appointmentService.cancelAppointment( this.itemTobeDeleted).subscribe(
       (data: any) => {
         this.getAppointmentList();
-        this.notifier.notify('success', 'Appointment information has been cancelled')
+        this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentCancelledMsg"))
         this.deleteConfirm = false;    
         this.getCancelledAppointmentList();
       });

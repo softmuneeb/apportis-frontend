@@ -9,6 +9,7 @@ import { ok } from 'assert';
 import { NotifierService } from 'angular-notifier';
 import { PatientService } from 'src/app/patient/patient.service';
 import { Constants } from 'src/app/app.constants';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-appointment-list',
@@ -25,50 +26,29 @@ export class AppointmentListComponent implements OnInit {
   public noPastAppointment: boolean;
   public cancelledapptList: any[];
   public noCancelAppointment: boolean;
-  ClientLabel: string = Constants.Client;
 
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
 
 
-  constructor(private appointmentService: AppointmentService,
-    private router: Router
+  constructor(private appointmentService: AppointmentService
+    , private router: Router
     , private userService: UserService
-    , private apportisHubService: ApportisHubService,
-    private patientService: PatientService,
-    private notifier: NotifierService) { }
+    , private apportisHubService: ApportisHubService
+    , private patientService: PatientService
+    , private notifier: NotifierService
+    , private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
 
 
   ngOnInit() {
     this.getAppointmentList();
     this.getCancelledAppointmentList();
-    this.getOrgisCAAorNot();
     this.getPastAppointmentList();
 
 
   }
 
-  public getOrgisCAAorNot() {
-
-    if (this.userService.CurrentUser) {
-
-      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-        this.ClientLabel = Constants.Participants;
-
-      }
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-        if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-            this.ClientLabel = Constants.Participants;
-
-          }
-          userLoaded.unsubscribe();
-        }
-      })
-    }
-  }
+  
   getAppointmentList() {
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
@@ -107,7 +87,7 @@ export class AppointmentListComponent implements OnInit {
       }
       else {
         console.log(info.appointmentId);
-        this.notifier.notify("error", this.ClientLabel + " is not ready yet. Please try again after sometime.")
+        this.notifier.notify("error", this.translateOrgSpecific.transform("ClientNotReadyMsg"));
       }
     });
 
@@ -127,7 +107,7 @@ export class AppointmentListComponent implements OnInit {
     this.appointmentService.cancelAppointment(this.itemTobeDeleted).subscribe(
       (data: any) => {
         this.getAppointmentList();
-        this.notifier.notify('success', 'Appointment information has been cancelled')
+        this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentCancelledMsg"));
         this.deleteConfirm = false;
         this.getCancelledAppointmentList();
       });
