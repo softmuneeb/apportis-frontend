@@ -1,9 +1,9 @@
 <div class="container mt-3">
-  <div class="row  container" >
-    
+  <div class="row  container">
+
 
     <form [formGroup]="userform" class="col-md-8">
-      
+
       <div class="row">
         <div class="col-md-3 form-group showProfileImage">
           <app-profile-img #profileImgResize (onUploadChange)="onUploadChange($event)"></app-profile-img>
@@ -11,12 +11,12 @@
       </div>
 
       <div class="row namerow">
-        <div class="col-md-3 form-group required " >
+        <div class="col-md-3 form-group required ">
           <label class="control-label label-page" for="firstname">{{ 'FirstName' | translateOrgSpecific }}</label>
         </div>
-          <div class="col-md-6 form-group ">
-            <input type="text" formControlName="firstname" class="form-control-theme "  id="firstname" required
-            [ngClass]="{ 'is-invalid': (f.firstname.touched||submitted)  && f.firstname.errors }"> 
+        <div class="col-md-6 form-group ">
+          <input type="text" formControlName="firstname" class="form-control-theme " id="firstname" required
+            [ngClass]="{ 'is-invalid': (f.firstname.touched||submitted)  && f.firstname.errors }">
         </div>
       </div>
 
@@ -25,8 +25,8 @@
           <label class="control-label label-page" for="lastname">{{ 'LastName' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group ">
-          <input type="text" formControlName="lastname" class="form-control-theme "  id="lastname" required
-          [ngClass]="{ 'is-invalid': (f.lastname.touched||submitted)  && f.lastname.errors }">
+          <input type="text" formControlName="lastname" class="form-control-theme " id="lastname" required
+            [ngClass]="{ 'is-invalid': (f.lastname.touched||submitted)  && f.lastname.errors }">
         </div>
       </div>
 
@@ -37,9 +37,9 @@
           <label class="control-label label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label>
 
         </div>
-        <div class="col-md-6 form-group " >
-          <input type="email" formControlName="email" class="form-control-theme "  id="email" required disabled
-          [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
+        <div class="col-md-6 form-group ">
+          <input type="email" formControlName="email" class="form-control-theme " id="email" required disabled
+            [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
         </div>
       </div>
 
@@ -47,12 +47,12 @@
 
         <div class="col-md-3 form-group">
 
-          <label for="phone" class="control-label label-page" >{{ 'PhoneNumber' | translateOrgSpecific }}</label>
+          <label for="phone" class="control-label label-page">{{ 'PhoneNumber' | translateOrgSpecific }}</label>
         </div>
-          <div class="col-md-6 form-group">
-            <input type="text" [value]="userform.get('phone').value | tel" formControlName="phone" maxlength="12" 
-              pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme " id="phone">
-          </div>
+        <div class="col-md-6 form-group">
+          <input type="text" [value]="userform.get('phone').value | tel" formControlName="phone" maxlength="12"
+            pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme " id="phone">
+        </div>
       </div>
 
 
@@ -66,44 +66,48 @@
       </div>
 
       <div class="row" *ngIf="isClinician && isClientAppointmentBook && showIsClientBook">
-        <div class="col-md-3 form-group " >
-          <label class="control-label label-page" for="isClientAppointmentBook">{{ 'ClientAppointment' | translateOrgSpecific }} </label>
+        <div class="col-md-3 form-group ">
+          <label class="control-label label-page"
+            for="isClientAppointmentBook">{{ 'ClientAppointment' | translateOrgSpecific }} </label>
         </div>
-        <div class="col-md-6 form-group" >
+        <div class="col-md-6 form-group">
           <input type="checkbox" formControlName="isClientAppointmentBook" class="chk-box">
-  
+
         </div>
       </div>
 
 
       <div class="row" *ngIf="isPatient">
         <div class="col-md-3 form-group">
-          <label class="control-label label-page" for="emergencyContact">{{ 'EmergencyContact' | translateOrgSpecific }} </label>
+          <label class="control-label label-page" for="emergencyContact">{{ 'EmergencyContact' | translateOrgSpecific }}
+          </label>
         </div>
-          <div class="col-md-6 form-group">
-          <input type="text" formControlName="emergencyContact" maxlength="200" class="form-control-theme "  id="contact">
+        <div class="col-md-6 form-group">
+          <input type="text" formControlName="emergencyContact" maxlength="200" class="form-control-theme "
+            id="contact">
         </div>
       </div>
       <div class="row" *ngIf="isPatient">
         <div class="col-md-3 form-group">
-          <label  for="emergencyPh" class="control-label label-page"> {{ 'Relation' | translateOrgSpecific }} </label>
+          <label for="emergencyPh" class="control-label label-page"> {{ 'Relation' | translateOrgSpecific }} </label>
         </div>
-          <div class="col-md-6 form-group">
-          <ejs-dropdownlist   [dataSource]='relationList'
-        [fields]="{text: 'value', value: 'codeId'}" placeholder="Select"  formControlName="emergencyContactRelation" >
-      </ejs-dropdownlist>
+        <div class="col-md-6 form-group">
+          <ejs-dropdownlist [dataSource]='relationList' [fields]="{text: 'value', value: 'codeId'}" placeholder="Select"
+            formControlName="emergencyContactRelation">
+          </ejs-dropdownlist>
         </div>
       </div>
-        <div class="row" *ngIf="isPatient">
+      <div class="row" *ngIf="isPatient">
         <div class="col-md-3 form-group">
-          <label  for="emergencyPh" class="control-label label-page"> {{ 'EmergencyPhone' | translateOrgSpecific }}</label>
+          <label for="emergencyPh" class="control-label label-page">
+            {{ 'EmergencyPhone' | translateOrgSpecific }}</label>
         </div>
-          <div class="col-md-6 form-group">
-          <input type="text" [value]="userform.get('emergencyPhone').value | tel" formControlName="emergencyPhone" maxlength="12" 
-          pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme "  id="phn" >
+        <div class="col-md-6 form-group">
+          <input type="text" [value]="userform.get('emergencyPhone').value | tel" formControlName="emergencyPhone"
+            maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme " id="phn">
         </div>
       </div>
-   
+
 
 
       <div class="row">
@@ -111,19 +115,19 @@
         <div class="col-md-3 form-group">
           <label for="address1" class="control-label label-page">{{ 'Address1' | translateOrgSpecific }}</label>
         </div>
-          <div class="col-md-6 form-group">
-          <input type="text" formControlName="address1" class="form-control-theme "  id="address1">
+        <div class="col-md-6 form-group">
+          <input type="text" formControlName="address1" class="form-control-theme " id="address1">
         </div>
 
       </div>
-      
+
       <div class="row">
         <div class="col-md-3 form-group">
-         <label for="address2" class="control-label label-page">{{ 'Address2' | translateOrgSpecific }}</label>
+          <label for="address2" class="control-label label-page">{{ 'Address2' | translateOrgSpecific }}</label>
         </div>
 
-         <div class="col-md-6 form-group">
-          <input type="text" formControlName="address2" class="form-control-theme "  id="address2">
+        <div class="col-md-6 form-group">
+          <input type="text" formControlName="address2" class="form-control-theme " id="address2">
         </div>
       </div>
 
@@ -133,45 +137,47 @@
         <div class="col-md-3 form-group">
           <label for="city" class="control-label label-page">{{ 'City' | translateOrgSpecific }}</label>
         </div>
-          <div class="col-md-6 form-group">
-          <input type="text" formControlName="city" class="form-control-theme "  id="city">
+        <div class="col-md-6 form-group">
+          <input type="text" formControlName="city" class="form-control-theme " id="city">
         </div>
-                </div>
+      </div>
 
-        <div class="row">
+      <div class="row">
         <div class="col-md-3 form-group">
           <label for="state" class="control-label label-page">{{ 'State' | translateOrgSpecific }}</label>
         </div>
-          <div class="col-md-6 form-group">
-          <input type="text" formControlName="state" class="form-control-theme "  id="state">
+        <div class="col-md-6 form-group">
+          <input type="text" formControlName="state" class="form-control-theme " id="state">
         </div>
-        </div>
+      </div>
 
-        <div class="row">
+      <div class="row">
         <div class="col-md-3 form-group">
           <label for="zip" class="control-label label-page">{{ 'Zipcode' | translateOrgSpecific }}</label>
         </div>
-          <div class="col-md-6 form-group">
-          <input type="text" formControlName="zip" class="form-control-theme "  id="zip" maxlength="5">
+        <div class="col-md-6 form-group">
+          <input type="text" formControlName="zip" class="form-control-theme " id="zip" minlength="5" maxlength="5"
+            pattern="\d*">
         </div>
       </div>
 
 
       <div class="row mt-3">
-        <div class="col-md-9  " style="text-align: right;" >
-          <button style="width:100px;" type="submit" class="btn btn-apportis-tertiary btn-sm mb-3" [disabled]="userform.invalid" (click)="onSave(); ">{{ 'Save' | translateOrgSpecific }}</button>
+        <div class="col-md-9  " style="text-align: right;">
+          <button style="width:100px;" type="submit" class="btn btn-apportis-tertiary btn-sm mb-3"
+            [disabled]="userform.invalid" (click)="onSave(); ">{{ 'Save' | translateOrgSpecific }}</button>
         </div>
       </div>
     </form>
- 
-  <div class="col-md-4 showImage">
-    <div class="row">
-      <div class="col-md-5" style="padding-right: 0px!important;padding-left: 0px!important;">
-        <app-profile-img #profileImg (onUploadChange)="onUploadChange($event)"></app-profile-img>
+
+    <div class="col-md-4 showImage">
+      <div class="row">
+        <div class="col-md-5" style="padding-right: 0px!important;padding-left: 0px!important;">
+          <app-profile-img #profileImg (onUploadChange)="onUploadChange($event)"></app-profile-img>
+        </div>
       </div>
+      <!-- <app-profile-img #profileImg (onUploadChange)="onUploadChange($event)"></app-profile-img> -->
     </div>
-    <!-- <app-profile-img #profileImg (onUploadChange)="onUploadChange($event)"></app-profile-img> -->
-  </div> 
   </div>
 
 </div>

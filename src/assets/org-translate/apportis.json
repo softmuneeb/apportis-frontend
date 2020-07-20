@@ -108,7 +108,24 @@
     "City":"City",
     "State":"State",
     "Zipcode":"Zipcode",
-    "YourInformationHasBeenSaved":"Your information has been saved!"
+    "YourInformationHasBeenSaved":"Your information has been saved!.",
+    "License":"License",
+    "LicenseNumber":"License Number",
+    "LicenseNumberExistsMessage":"License number already added for this state.",
+    "Update":"Update",
+    "Abbreviations":"Abbreviations",
+    "Office Hours":"OfficeHours",
+    "OfficeLocation":"OfficeLocation",
+    "TelehealthHours":"TelehealthHours",
+    "NoLicenseFound":"No license found",
+    "NoAvailableSchedule":"Available Hours : No available schedule.",
+    "AvailableHours":"Available Hours",
+    "DeleteLicenseConfirmMessage":"Are you sure that you want to delete this license?",
+    "DeleteLicenseSuccessMessage":"License has been deleted."
+
+
+
+
 
 
 }

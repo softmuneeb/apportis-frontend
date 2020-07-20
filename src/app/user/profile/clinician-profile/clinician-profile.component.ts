@@ -10,6 +10,7 @@ import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
 import { LicenseComponent } from '../license/license.component';
 import { Constants } from 'src/app/app.constants';
 import { TelPipe } from 'src/app/common/pipes/tel.pipe';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-clinician-profile',
@@ -31,27 +32,32 @@ export class ClinicianProfileComponent implements OnInit {
   clinicianLicenseInfoId: number;
   licenseNumber: string;
   stateId: number;
-  stateName:string;
+  stateName: string;
   i: number = 0;
   deleteConfirm: boolean = false;
   isPrevDisable: boolean = false;
   isNextDisable: boolean = false;
 
-  ClientLabel: string=Constants.Client;
   constructor(private userService: UserService,
     private fb: FormBuilder,
     private notifier: NotifierService,
     private adminService: AdminService,
-    private modalService: NgbModal, private tel :TelPipe) { }
+    private modalService: NgbModal, private tel: TelPipe,
+    private orgSpecificPipe: TranslateOrgSpecificPipe,
+  ) { }
 
   ngOnInit() {
     this.getClientAppointmentBook();
     this.initDefaultForm();
     this.userService.getUserProfileInfo().subscribe((result: any) => {
-      result.userInfo.phone = this.tel.transform( result.userInfo.phone);
+      result.userInfo.phone = this.tel.transform(result.userInfo.phone);
 
       this.userInfo = result.userInfo;
       this.addressInfo = result.addressInfo;
+      if (this.addressInfo.zip != null && this.addressInfo.zip != undefined &&  this.addressInfo.zip.length > 5) {
+        this.addressInfo.zip = this.addressInfo.zip.substring(0, 5);
+      }
+
       if (!this.addressInfo) {
         this.addressInfo = <AddressInfo>{};
       }
@@ -63,44 +69,15 @@ export class ClinicianProfileComponent implements OnInit {
     });
     this.getLicenseList();
 
-    this.getOrgisCAAorNot();
   }
 
-  public getOrgisCAAorNot() {
-
-    if (this.userService.CurrentUser) {
-
-      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-        this.ClientLabel = Constants.Participants;
-
-      }
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-        if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-            this.ClientLabel = Constants.Participants;
-
-          }
-          userLoaded.unsubscribe();
-        }
-      })
-    }
-  }
-
-
-
-  
-
-  onUploadChange(imageurl){
-    if (this.userInfo!=undefined) {
-      this.userInfo.profileImageUrl=imageurl;
+  onUploadChange(imageurl) {
+    if (this.userInfo != undefined) {
+      this.userInfo.profileImageUrl = imageurl;
       this.profileImg.profileImageUrl = this.userInfo.profileImageUrl;
-      this.profileImgResize.profileImageUrl=this.userInfo.profileImageUrl;
+      this.profileImgResize.profileImageUrl = this.userInfo.profileImageUrl;
     }
-   }
-
-
+  }
 
   getClientAppointmentBook() {
     this.adminService.getClientAppointmentBook().subscribe(
@@ -150,7 +127,7 @@ export class ClinicianProfileComponent implements OnInit {
       'address2': new FormControl(''),
       'city': new FormControl(''),
       'state': new FormControl(''),
-      'zip': new FormControl(''),
+      'zip': new FormControl('', [Validators.maxLength(5), Validators.minLength(5)]),
       'isClientAppointmentBook': new FormControl(),
       'abbreviation': new FormControl(),
       'officeHours': new FormControl(),
@@ -167,11 +144,11 @@ export class ClinicianProfileComponent implements OnInit {
     this.userInfo.lastName = this.clinicianProfileform.value.lastname;
     this.userInfo.email = this.clinicianProfileform.value.email;
     this.userInfo.phone = this.clinicianProfileform.value.phone;
-    if(this.userInfo.phone != null && this.userInfo.phone != undefined){
+    if (this.userInfo.phone != null && this.userInfo.phone != undefined) {
       let ph = this.userInfo.phone;
       ph = ph.split('-').join('');
-      this.userInfo.phone=ph;
-  }
+      this.userInfo.phone = ph;
+    }
     this.userInfo.isClientAppointmentBook = this.clinicianProfileform.value.isClientAppointmentBook;
     this.userInfo.abbreviation = this.clinicianProfileform.value.abbreviation;
     this.userInfo.officeHours = this.clinicianProfileform.value.officeHours;
@@ -187,7 +164,7 @@ export class ClinicianProfileComponent implements OnInit {
 
     this.submitted = true;
     this.userService.updateUserProfile(this.userInfo, this.addressInfo).subscribe((data: HttpResponse<any>) => {
-      this.notifier.notify('success', 'Your information has been saved!');
+      this.notifier.notify('success', this.orgSpecificPipe.transform("YourInformationHasBeenSaved"));
       // this.router.navigate(['/app/dashboard']);
 
     },
@@ -210,42 +187,42 @@ export class ClinicianProfileComponent implements OnInit {
   getLicenseList() {
     this.userService.getLicenseList().subscribe((result: any) => {
       this.licenseList = result;
-      if(this.licenseList.length){
-        this.showData(this.i);  
+      if (this.licenseList.length) {
+        this.showData(this.i);
       }
-        
+
     });
   }
 
-  prev(){
+  prev() {
     this.i = this.i - 1;
-    if(this.i >= 0){
+    if (this.i >= 0) {
       this.isPrevDisable = false;
       this.showData(this.i);
     }
-    else{
+    else {
       this.isPrevDisable = true;
       this.i = this.i + 1;
     }
   }
 
-  next(){
+  next() {
     this.i = this.i + 1;
-    if(this.i < this.licenseList.length){
+    if (this.i < this.licenseList.length) {
       this.isNextDisable = false;
       this.showData(this.i);
     }
-    else{
+    else {
       this.isNextDisable = true;
       this.i = this.i - 1;
     }
   }
 
-  showData(i: number){
+  showData(i: number) {
     this.clinicianLicenseInfoId = this.licenseList[i].clinicianLicenseInfoId;
-      this.licenseNumber = this.licenseList[i].licenseNumber;
-      this.stateId = this.licenseList[i].stateId;
-      this.stateName = this.licenseList[i].stateName;
+    this.licenseNumber = this.licenseList[i].licenseNumber;
+    this.stateId = this.licenseList[i].stateId;
+    this.stateName = this.licenseList[i].stateName;
   }
 
   confirmDelete() {
@@ -255,7 +232,8 @@ export class ClinicianProfileComponent implements OnInit {
   delete() {
     this.userService.deleteLicense(this.clinicianLicenseInfoId).subscribe(
       (data: any) => {
-        this.notifier.notify('success', 'License has been deleted')
+        this.notifier.notify('success', this.orgSpecificPipe.transform("DeleteLicenseSuccessMessage"));
+
         this.deleteConfirm = false;
         this.i = 0;
         this.getLicenseList();

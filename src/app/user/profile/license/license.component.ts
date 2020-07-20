@@ -3,6 +3,7 @@ import { LicenseInfo } from '../../licenseInfo';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { UserService } from '../../user.service';
 import { NotifierService } from 'angular-notifier';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-license',
@@ -21,13 +22,15 @@ export class LicenseComponent implements OnInit {
   isAdd: boolean = false;
   isEdit: boolean = false;
   licenseInfo: LicenseInfo = new LicenseInfo();
-  btnLabel: string = "Save";
+  btnLabel: string = this.orgSpecificPipe.transform("Save");
   licenseInfoId: number = null;
   isExist: boolean = false;
 
   constructor(public activeModal: NgbActiveModal,
     private userService: UserService,
-    private notifier: NotifierService
+    private notifier: NotifierService,
+    private orgSpecificPipe: TranslateOrgSpecificPipe,
+
   ) { }
 
   ngOnInit() {
@@ -35,7 +38,7 @@ export class LicenseComponent implements OnInit {
     if (this.data.action == 'edit') {
       this.isEdit = true;
       this.isExist = false;
-      this.btnLabel = "Update";
+      this.btnLabel = this.orgSpecificPipe.transform("Update");;
       this.userService.getStateList().subscribe((result: any) => {
         this.stateList = result;
         this.stateId = this.data.stateId;

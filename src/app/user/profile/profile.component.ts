@@ -37,9 +37,9 @@ export class ProfileComponent implements OnInit {
     private zone: NgZone,
     private notifier: NotifierService,
     private adminService: AdminService,
-    private tel :TelPipe,
+    private tel: TelPipe,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
-    ) {
+  ) {
   }
 
   ngOnInit() {
@@ -47,15 +47,20 @@ export class ProfileComponent implements OnInit {
     this.initDefaultForm();
     this.getEmergencyContactRelationsCategoryList();
     this.userService.getUserProfileInfo().subscribe((result: any) => {
-      result.userInfo.phone = this.tel.transform( result.userInfo.phone);
-      result.userInfo.emergencyPhone = this.tel.transform( result.userInfo.emergencyPhone);
+      result.userInfo.phone = this.tel.transform(result.userInfo.phone);
+      result.userInfo.emergencyPhone = this.tel.transform(result.userInfo.emergencyPhone);
 
       this.userInfo = result.userInfo;
-      this.isClinician = this.userInfo.roleName == Role.CaseManager ? true : false || this.userInfo.roleName == Role.Clinician ? true : false ;  //return true Clinician or Case manger Role
+      this.isClinician = this.userInfo.roleName == Role.CaseManager ? true : false || this.userInfo.roleName == Role.Clinician ? true : false;  //return true Clinician or Case manger Role
       this.isPatient = this.userInfo.roleName == Role.Patient ? true : false || this.userInfo.roleName == Role.Participants ? true : false; //return true Patient or ParticipantRole Role
       this.addressInfo = result.addressInfo;
+      if (this.addressInfo.zip != null && this.addressInfo.zip != undefined && this.addressInfo.zip.length > 5) {
+        this.addressInfo.zip = this.addressInfo.zip.substring(0, 5);
+      }
+
       if (!this.addressInfo) {
         this.addressInfo = <AddressInfo>{};
+
       }
       if (this.userInfo.profileImageUrl) {
         this.profileImg.profileImageUrl = this.userInfo.profileImageUrl;
@@ -69,13 +74,13 @@ export class ProfileComponent implements OnInit {
 
 
 
-  onUploadChange(imageurl){
-    if (this.userInfo!=undefined) {
-      this.userInfo.profileImageUrl=imageurl;
+  onUploadChange(imageurl) {
+    if (this.userInfo != undefined) {
+      this.userInfo.profileImageUrl = imageurl;
       this.profileImg.profileImageUrl = this.userInfo.profileImageUrl;
-      this.profileImgResize.profileImageUrl=this.userInfo.profileImageUrl;
+      this.profileImgResize.profileImageUrl = this.userInfo.profileImageUrl;
     }
-   }
+  }
 
 
   getEmergencyContactRelationsCategoryList() {
@@ -91,7 +96,7 @@ export class ProfileComponent implements OnInit {
 
   }
 
- 
+
 
   onSave() {
     this.userInfo.userId = 0;
@@ -101,19 +106,19 @@ export class ProfileComponent implements OnInit {
     this.userInfo.telemedicineUsername = this.userform.value.telemedicinename;
     this.userInfo.email = this.userform.value.email;
     this.userInfo.phone = this.userform.value.phone;
-    if(this.userInfo.phone != null && this.userInfo.phone != undefined){
+    if (this.userInfo.phone != null && this.userInfo.phone != undefined) {
       let ph = this.userInfo.phone;
       ph = ph.split('-').join('');
-      this.userInfo.phone=ph;
-  }
+      this.userInfo.phone = ph;
+    }
     this.userInfo.license = this.userform.value.license;
     this.userInfo.emergencyContact = this.userform.value.emergencyContact;
     this.userInfo.emergencyPhone = this.userform.value.emergencyPhone;
-    if(this.userInfo.emergencyPhone != null && this.userInfo.emergencyPhone != undefined){
+    if (this.userInfo.emergencyPhone != null && this.userInfo.emergencyPhone != undefined) {
       let ph = this.userInfo.emergencyPhone;
       ph = ph.split('-').join('');
-      this.userInfo.emergencyPhone=ph;
-  }
+      this.userInfo.emergencyPhone = ph;
+    }
     this.userInfo.emergencyContactRelation = this.userform.value.emergencyContactRelation;
     this.userInfo.isClientAppointmentBook = this.userform.value.isClientAppointmentBook;
     this.addressInfo.addressId = this.userInfo.addressId == null ? 0 : this.userInfo.addressId;
@@ -126,7 +131,7 @@ export class ProfileComponent implements OnInit {
 
     this.submitted = true;
     this.userService.updateUserProfile(this.userInfo, this.addressInfo).subscribe((data: HttpResponse<any>) => {
-      this.notifier.notify('success',  this.orgSpecificPipe.transform("YourInformationHasBeenSaved"));
+      this.notifier.notify('success', this.orgSpecificPipe.transform("YourInformationHasBeenSaved"));
       // this.router.navigate(['/app/dashboard']);
 
     },
@@ -169,7 +174,7 @@ export class ProfileComponent implements OnInit {
       'address2': new FormControl(''),
       'city': new FormControl(''),
       'state': new FormControl(''),
-      'zip': new FormControl(''),
+      'zip': new FormControl('', [Validators.maxLength(5), Validators.minLength(5)]),
       'license': new FormControl(''),
       'emergencyContact': new FormControl(''),
       'emergencyPhone': new FormControl(),
