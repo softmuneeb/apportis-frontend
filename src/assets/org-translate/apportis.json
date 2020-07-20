@@ -35,6 +35,15 @@
     "AppointmentConfirmation":"Appointment Confirmation",
     "AppointmentTime":"Appointment Time",
     "Close":"Close",
+    "AppointmentCompletion":"Appointment Completion",
+    "StartTime":"Start Time",
+    "EndTime":"End Time",
+    "DurationOfCall":"Duration Of Call",
+    "NextAppoinmentOn":"Next Appoinment On",
+    "To":"to",
+    "NoOtherAppoinments":" No other appoinments",
+    "Notes":"Notes",
+    "Complete":"Complete",
 
 
 

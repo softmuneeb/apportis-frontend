@@ -16,7 +16,6 @@ export class AppointmentCompletionComponent implements OnInit {
     public notes: string;
     public appt: any = {};
     public sessionDetails: any = [];
-    ClientLabel:string = Constants.Client;
 
     constructor(private appointmentServie: AppointmentService
         , private route: ActivatedRoute
@@ -41,32 +40,9 @@ export class AppointmentCompletionComponent implements OnInit {
                 })
             }
         });
-        this.getOrgisCAAorNot();
-
-
 
     }
   
-    public getOrgisCAAorNot() {
-  
-      if (this.userService.CurrentUser) {
-  
-        if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-          this.ClientLabel = Constants.Participants;
-        }
-      }
-      else {
-        let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-          if (this.userService.CurrentUser) {
-            if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-              this.ClientLabel = Constants.Participants;
-  
-            }
-            userLoaded.unsubscribe();
-          }
-        })
-      }
-    }
     sessionDuration() {
         var date=this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
         var appointmentId = this.userService.appointmentId;

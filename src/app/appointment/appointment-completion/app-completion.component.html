@@ -1,13 +1,13 @@
 <div class="row page-header page-heade-no-link">
     <div class="col-md-8">
-        <span>Appointment Completion</span>
+        <span>{{'AppointmentCompletion' | translateOrgSpecific}}</span>
     </div>
 </div>
 <form #completeForm="ngForm">
 <div style="margin:50px;">
     <div class="row" style="margin-top:10px;">
         <div class="col-md-3">
-            <span>{{ClientLabel}}:</span>
+            <span>{{ 'Client' | translateOrgSpecific }}:</span>
         </div>
         <div class="col-md-8">
             <span>{{appt.patientName}}</span>
@@ -15,7 +15,7 @@
     </div>
     <div class="row" style="margin-top:10px;">
         <div class="col-md-3">
-            <span>Appointment Time:</span>
+            <span>{{'AppointmentTime' | translateOrgSpecific}}:</span>
         </div>
         <div class="col-md-8" *ngIf="appt.apptTime">
             <span>
@@ -27,7 +27,7 @@
     </div>
     <div class="row" style="margin-top:10px;">
         <div class="col-md-3">
-            <span>Appointment Start Time</span>
+            <span>{{'Appointment' | translateOrgSpecific}} {{'StartTime' | translateOrgSpecific}}</span>
         </div>
         <div class="col-md-8" *ngIf="appt.apptTime">
             <span>
@@ -37,7 +37,7 @@
     </div>    
     <div class="row" style="margin-top:10px;">
         <div class="col-md-3">
-            <span>Appointment End Time</span>
+            <span>{{'Appointment' | translateOrgSpecific}} {{'EndTime' | translateOrgSpecific}}</span>
         </div>
         <div class="col-md-8" *ngIf="appt.apptTime">
             <span>
@@ -47,7 +47,7 @@
     </div>
     <div class="row" style="margin-top:10px;">
         <div class="col-md-3">
-            <span>Duration Of Call</span>
+            <span>{{'DurationOfCall' | translateOrgSpecific}}</span>
         </div>
         <div class="col-md-8" *ngIf="appt.apptTime">
             <span>
@@ -57,22 +57,22 @@
     </div>
     <div class="row" style="margin-top:10px;">
         <div class="col-md-3">
-            <span>Next Appoinment On</span>
+            <span>{{'NextAppoinmentOn' | translateOrgSpecific}}</span>
         </div>
         <div class="col-md-8" *ngIf="sessionDetails.nextApptAvailabel">
             <span>
-                {{sessionDetails.nextApptDate | date:'d MMM yyyy'}} {{sessionDetails.nextApptStartTime}} to
+                {{sessionDetails.nextApptDate | date:'d MMM yyyy'}} {{sessionDetails.nextApptStartTime}} {{'To' | translateOrgSpecific}}
                 {{sessionDetails.nextApptEndTime}}
             </span>
         </div>
         <div class="col-md-8" *ngIf="!sessionDetails.nextApptAvailabel">
-           <label> No other appoinments </label>
+           <label>{{'NoOtherAppoinments' | translateOrgSpecific}} </label>
         </div>
     </div>
 
     <div class="row" style="margin-top:10px;">
         <div class="col-md-3 form-group required ">
-            <span class="control-label label-page">Notes: </span>
+            <span class="control-label label-page">{{'Notes' | translateOrgSpecific}}: </span>
         </div>
         <div class="col-md-8" *ngIf="appt.apptTime">
             <textarea #note="ngModel" id="note" name="note" [(ngModel)]="notes" class="form-control-theme" style="resize: both;" rows="5" cols="32" required [class.is-invalid]="note.invalid && note.touched"></textarea>
@@ -82,8 +82,8 @@
         <div class="col-md-3">
         </div>
         <div class="col-md-8">
-            <button *ngIf="appt.apptTime" style="width:80px;display: inline-block;" class="btn btn-apportis-primary-theme btn-block" (click)="complete()" [disabled]="!completeForm.form.valid">Complete</button>
-            <button style="margin-left:10px;width:80px;display: inline-block;margin-top: 0px;" class="btn btn-apportis-primary-theme btn-block" (click)="cancel()">Cancel</button>
+            <button *ngIf="appt.apptTime" style="width:80px;display: inline-block;" class="btn btn-apportis-primary-theme btn-block" (click)="complete()" [disabled]="!completeForm.form.valid">{{'Complete' | translateOrgSpecific}}</button>
+            <button style="margin-left:10px;width:80px;display: inline-block;margin-top: 0px;" class="btn btn-apportis-primary-theme btn-block" (click)="cancel()">{{'Cancel' | translateOrgSpecific}}</button>
         </div>
     </div>
 
