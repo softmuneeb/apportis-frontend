@@ -29,7 +29,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
         MatTableModule,
         MatCheckboxModule,
         ApportisCommonModule,
-        NgbModule
+        NgbModule,
+
     ],
     exports: [],
     providers: [],

@@ -43,37 +43,29 @@
     "NoOtherAppoinments":" No other appoinments",
     "Notes":"Notes",
     "Complete":"Complete",
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     "WaitingRoom":"Waiting Room",
     "SlNo":"Sl.No",
     "ClinicName":"Clinic Name",
@@ -130,7 +122,19 @@
     "NoAvailableSchedule":"Available Hours : No available schedule.",
     "AvailableHours":"Available Hours",
     "DeleteLicenseConfirmMessage":"Are you sure that you want to delete this license?",
-    "DeleteLicenseSuccessMessage":"License has been deleted."
+    "DeleteLicenseSuccessMessage":"License has been deleted.",
+    "TimeZone":"Time Zone",
+    "NewUser":"New User",
+    "EditUser":"Edit User",
+    "UnmapClinicsWithMappedPatientErrorMessage":"You can not unmap the clinic(s), since there are participant associated with ",
+    "UnmapClinicsWithMappedAppointmentErrorMessage":"You can not unmap the clinic(s), since there are appointment scheduled  for ",
+    "Success":"success",
+    "UserInformationSavedMessage":"User Information has been saved!.",
+    "EmailAlreadyExists":"Email address already exists, please use a different email."
+
+
+
+
 
 
     
