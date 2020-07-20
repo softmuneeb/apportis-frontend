@@ -9,6 +9,7 @@ import { NotifierService } from "angular-notifier";
 import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { DatePipe } from '@angular/common';
 import { Constants } from 'src/app/app.constants';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
     selector: 'app-special-day',
@@ -48,6 +49,8 @@ export class SpecialDayComponent implements OnInit {
         private notifier: NotifierService,
         private modalService: NgbModal,
         public datepipe: DatePipe,
+        private orgSpecificPipe: TranslateOrgSpecificPipe,
+
     ) { }
 
     ngOnInit(): void {
@@ -129,10 +132,10 @@ export class SpecialDayComponent implements OnInit {
             }
         }
         if (!this.validName) {
-            this.notifier.notify('error', 'Please provide a unique name');
+            this.notifier.notify('error', this.orgSpecificPipe.transform("UniqueNameErrorMessage"));
         }
         else if (!this.validDate) {
-            this.notifier.notify('error', 'Please select another date');
+            this.notifier.notify('error', this.orgSpecificPipe.transform("UniqueDateErrorMessage"));
         }
     }
     overlappedDates(scheduleDate, spDate) {
@@ -149,19 +152,19 @@ export class SpecialDayComponent implements OnInit {
     }
     delete() {
         this.scheduleService.deleteSpecialDay(this.itemTobeDeleted).subscribe((data: any) => {
-          if (data.status != Constants.Exists) {
-            this.notifier.notify('success', 'Special day has been deleted');
-            this.loadSpecialDays();
-            this.clearSpecialDay();
-          }
-          else {
-            this.notifier.notify('error', 'You can not delete this special day , since it is already associated with existing appointment(s)!');
-    
-          }
-          this.deleteConfirm = false;  
+            if (data.status != Constants.Exists) {
+                this.notifier.notify('success', this.orgSpecificPipe.transform("SpecialDayDeletedSuccessmessage"));
+                this.loadSpecialDays();
+                this.clearSpecialDay();
+            }
+            else {
+                this.notifier.notify('error', this.orgSpecificPipe.transform("DeleteSpecialdayErrorMessageRelatedAppoinment"));
+
+            }
+            this.deleteConfirm = false;
         });
-    
-      }
+
+    }
     public deleteSpecialDay(specialDay, e) {
         e.stopPropagation();
         this.deleteConfirm = true;
@@ -184,7 +187,7 @@ export class SpecialDayComponent implements OnInit {
             }
             this.refresh.next();
             if (this.isExist) {
-                this.notifier.notify('warning', 'You can not edit this special day , since it is already associated with existing appointment(s)!');
+                this.notifier.notify('warning', this.orgSpecificPipe.transform("WarningMessageForEditSpecialdayRelatedAppoinment"));
 
             }
         });
@@ -240,7 +243,7 @@ export class SpecialDayComponent implements OnInit {
                         label: '<i class="fas fa-fw fa-times"></i>',
                         onClick: ({ event }: { event: CalendarEvent }): void => {
                             if (this.isExist) {
-                                this.notifier.notify('error', 'You can not delete this special day , since it is already associated with existing appointment(s)!');
+                                this.notifier.notify('error', this.orgSpecificPipe.transform("DeleteSpecialdayErrorMessageRelatedAppoinment"));
 
                             }
                             else {
@@ -275,7 +278,7 @@ export class SpecialDayComponent implements OnInit {
         return date;
     }
 
-    cancelDelete(){
+    cancelDelete() {
         this.deleteConfirm = false;
     }
 }

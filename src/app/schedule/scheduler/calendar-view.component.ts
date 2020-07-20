@@ -9,6 +9,7 @@ import { NotifierService } from "angular-notifier";
 import { NgbDate, NgbCalendar, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { DatePipe } from '@angular/common';
 import { Constants } from 'src/app/app.constants';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 
 declare var jQuery;
@@ -54,6 +55,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     private calendar: NgbCalendar,
     private modalService: NgbModal,
     public datepipe: DatePipe,
+    private orgSpecificPipe: TranslateOrgSpecificPipe,
+
 
   ) { }
 
@@ -82,11 +85,12 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   delete() {
     this.scheduleService.deleteSchedule(this.itemTobeDeleted).subscribe((data: any) => {
       if (data.status != Constants.Exists) {
-        this.notifier.notify('success', 'Appoinment schedule has been deleted');
+        this.notifier.notify('success', this.orgSpecificPipe.transform("ScheduleDeleteSuccessMessage"));
+
         this.loadSchedules();
       }
       else {
-        this.notifier.notify('error', 'You can not delete this  schedule , since it is already associated with existing appointment(s)!');
+        this.notifier.notify('error', this.orgSpecificPipe.transform("ErrorMessageScheduleDeleteRelatedAppoinment"));
 
       }
       this.deleteConfirm = false;
@@ -168,14 +172,17 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       }
     }
     if (!this.validName) {
-      this.notifier.notify('error', 'Please provide a unique name!');
+      this.notifier.notify('error', this.orgSpecificPipe.transform("UniqueNameErrorMessage"));
+
     }
     else if ((new Date(startdate)) > (new Date(endDate))) {
       this.validDate = false;
-      this.notifier.notify('error', 'End Date should be greater than Start Date!');
+      this.notifier.notify('error', this.orgSpecificPipe.transform("EndDateGreaterThanStartDate"));
+
     }
     else if (!this.validDate) {
-      this.notifier.notify('error', 'Date Overlapped. Please select another date range!');
+      this.notifier.notify('error', this.orgSpecificPipe.transform("DateOverlappedError"));
+
     }
   }
 
@@ -212,7 +219,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       }
       this.refresh.next();
       if (this.isExist) {
-        this.notifier.notify('warning', 'You can not edit   schedule  , since it is already associated with existing appointment(s)!');
+        this.notifier.notify('warning', this.orgSpecificPipe.transform("WarningMessageForEditScheduleRelatedAppoinment"));
 
       }
 
@@ -306,7 +313,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
             label: '<i class="fas fa-fw fa-times"></i>',
             onClick: ({ event }: { event: CalendarEvent }): void => {
               if (this.isExist) {
-                this.notifier.notify('error', 'You can not delete this schedule  , since it is already associated with existing appointment(s)!');
+                this.notifier.notify('error', this.orgSpecificPipe.transform("ErrorMessageScheduleDeleteRelatedAppoinment"));
 
               }
               else {
