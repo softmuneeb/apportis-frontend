@@ -13,7 +13,6 @@ import { Role } from 'src/app/common';
   selector: 'app-user-list',
   templateUrl: './user-list.component.html',
   styleUrls: ['./user-list.component.css'],
-  providers: [TranslateOrgSpecificPipe]
 
 })
 export class UserListComponent implements OnInit {
@@ -77,9 +76,7 @@ export class UserListComponent implements OnInit {
       (data: any) => {
 
         data.forEach(element => {
-          if (element.role_name == Role.Clinician || element.role_name == Role.CaseManager) {
-            element.role_name = this.orgSpecificPipe.transform("Clinician")
-          }
+            element.role_name = this.orgSpecificPipe.transform(element.role_name)
         });
         this.roleList = data;
 

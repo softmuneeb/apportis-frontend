@@ -12,7 +12,7 @@
 
       <div class="row namerow">
         <div class="col-md-3 form-group required " >
-          <label class="control-label label-page" for="firstname">First name</label>
+          <label class="control-label label-page" for="firstname">{{ 'FirstName' | translateOrgSpecific }}</label>
         </div>
           <div class="col-md-6 form-group ">
             <input type="text" formControlName="firstname" class="form-control-theme "  id="firstname" required
@@ -22,7 +22,7 @@
 
       <div class="row ">
         <div class="col-md-3 form-group required ">
-          <label class="control-label label-page" for="lastname">Last name</label>
+          <label class="control-label label-page" for="lastname">{{ 'LastName' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group ">
           <input type="text" formControlName="lastname" class="form-control-theme "  id="lastname" required
@@ -34,7 +34,7 @@
       <div class="row">
 
         <div class="col-md-3 form-group required">
-          <label class="control-label label-page" for="email">Email</label>
+          <label class="control-label label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label>
 
         </div>
         <div class="col-md-6 form-group " >
@@ -47,7 +47,7 @@
 
         <div class="col-md-3 form-group">
 
-          <label for="phone" class="control-label label-page" >Phone number</label>
+          <label for="phone" class="control-label label-page" >{{ 'PhoneNumber' | translateOrgSpecific }}</label>
         </div>
           <div class="col-md-6 form-group">
             <input type="text" [value]="userform.get('phone').value | tel" formControlName="phone" maxlength="12" 
@@ -58,7 +58,7 @@
 
       <div class="row" *ngIf="isClinician">
         <div class="col-md-3 form-group">
-          <label class="control-label label-page">License No.</label>
+          <label class="control-label label-page">{{ 'LicenseNo' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group">
           <input type="text" class="form-control-theme" formControlName="license">
@@ -67,7 +67,7 @@
 
       <div class="row" *ngIf="isClinician && isClientAppointmentBook && showIsClientBook">
         <div class="col-md-3 form-group " >
-          <label class="control-label label-page" for="isClientAppointmentBook">{{ 'Client' | translateOrgSpecific }} Appointment</label>
+          <label class="control-label label-page" for="isClientAppointmentBook">{{ 'ClientAppointment' | translateOrgSpecific }} </label>
         </div>
         <div class="col-md-6 form-group" >
           <input type="checkbox" formControlName="isClientAppointmentBook" class="chk-box">
@@ -78,7 +78,7 @@
 
       <div class="row" *ngIf="isPatient">
         <div class="col-md-3 form-group">
-          <label class="control-label label-page" for="emergencyContact">Emergency Contact</label>
+          <label class="control-label label-page" for="emergencyContact">{{ 'EmergencyContact' | translateOrgSpecific }} </label>
         </div>
           <div class="col-md-6 form-group">
           <input type="text" formControlName="emergencyContact" maxlength="200" class="form-control-theme "  id="contact">
@@ -86,7 +86,7 @@
       </div>
       <div class="row" *ngIf="isPatient">
         <div class="col-md-3 form-group">
-          <label  for="emergencyPh" class="control-label label-page">Relation</label>
+          <label  for="emergencyPh" class="control-label label-page"> {{ 'Relation' | translateOrgSpecific }} </label>
         </div>
           <div class="col-md-6 form-group">
           <ejs-dropdownlist   [dataSource]='relationList'
@@ -96,7 +96,7 @@
       </div>
         <div class="row" *ngIf="isPatient">
         <div class="col-md-3 form-group">
-          <label  for="emergencyPh" class="control-label label-page">Emergency Phone</label>
+          <label  for="emergencyPh" class="control-label label-page"> {{ 'EmergencyPhone' | translateOrgSpecific }}</label>
         </div>
           <div class="col-md-6 form-group">
           <input type="text" [value]="userform.get('emergencyPhone').value | tel" formControlName="emergencyPhone" maxlength="12" 
@@ -109,7 +109,7 @@
       <div class="row">
 
         <div class="col-md-3 form-group">
-          <label for="address1" class="control-label label-page">Address 1</label>
+          <label for="address1" class="control-label label-page">{{ 'Address1' | translateOrgSpecific }}</label>
         </div>
           <div class="col-md-6 form-group">
           <input type="text" formControlName="address1" class="form-control-theme "  id="address1">
@@ -119,7 +119,7 @@
       
       <div class="row">
         <div class="col-md-3 form-group">
-         <label for="address2" class="control-label label-page">Address 2</label>
+         <label for="address2" class="control-label label-page">{{ 'Address2' | translateOrgSpecific }}</label>
         </div>
 
          <div class="col-md-6 form-group">
@@ -131,7 +131,7 @@
       <div class="row">
 
         <div class="col-md-3 form-group">
-          <label for="city" class="control-label label-page">City</label>
+          <label for="city" class="control-label label-page">{{ 'City' | translateOrgSpecific }}</label>
         </div>
           <div class="col-md-6 form-group">
           <input type="text" formControlName="city" class="form-control-theme "  id="city">
@@ -140,7 +140,7 @@
 
         <div class="row">
         <div class="col-md-3 form-group">
-          <label for="state" class="control-label label-page">State</label>
+          <label for="state" class="control-label label-page">{{ 'State' | translateOrgSpecific }}</label>
         </div>
           <div class="col-md-6 form-group">
           <input type="text" formControlName="state" class="form-control-theme "  id="state">
@@ -149,17 +149,17 @@
 
         <div class="row">
         <div class="col-md-3 form-group">
-          <label for="zip" class="control-label label-page">Zipcode</label>
+          <label for="zip" class="control-label label-page">{{ 'Zipcode' | translateOrgSpecific }}</label>
         </div>
           <div class="col-md-6 form-group">
-          <input type="text" formControlName="zip" class="form-control-theme "  id="zip">
+          <input type="text" formControlName="zip" class="form-control-theme "  id="zip" maxlength="5">
         </div>
       </div>
 
 
       <div class="row mt-3">
         <div class="col-md-9  " style="text-align: right;" >
-          <button style="width:100px;" type="submit" class="btn btn-apportis-tertiary btn-sm mb-3" [disabled]="userform.invalid" (click)="onSave(); ">Save</button>
+          <button style="width:100px;" type="submit" class="btn btn-apportis-tertiary btn-sm mb-3" [disabled]="userform.invalid" (click)="onSave(); ">{{ 'Save' | translateOrgSpecific }}</button>
         </div>
       </div>
     </form>

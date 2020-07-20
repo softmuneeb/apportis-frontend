@@ -12,7 +12,6 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
   selector: 'app-patient-waiting-list',
   templateUrl: './patient-waiting-list.component.html',
   styleUrls: ['./patient-waiting-list.component.css'],
-  providers: [ TranslateOrgSpecificPipe ]
 
 })
 export class PatientWaitingListComponent implements OnInit {

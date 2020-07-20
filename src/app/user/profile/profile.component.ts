@@ -10,6 +10,7 @@ import { Constants } from 'src/app/app.constants';
 import { AdminService } from '../admin.service';
 import { Role } from 'src/app/common';
 import { TelPipe } from 'src/app/common/pipes/tel.pipe';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-profile',
@@ -36,7 +37,9 @@ export class ProfileComponent implements OnInit {
     private zone: NgZone,
     private notifier: NotifierService,
     private adminService: AdminService,
-    private tel :TelPipe) {
+    private tel :TelPipe,
+    private orgSpecificPipe: TranslateOrgSpecificPipe,
+    ) {
   }
 
   ngOnInit() {
@@ -123,7 +126,7 @@ export class ProfileComponent implements OnInit {
 
     this.submitted = true;
     this.userService.updateUserProfile(this.userInfo, this.addressInfo).subscribe((data: HttpResponse<any>) => {
-      this.notifier.notify('success', 'Your information has been saved!');
+      this.notifier.notify('success',  this.orgSpecificPipe.transform("YourInformationHasBeenSaved"));
       // this.router.navigate(['/app/dashboard']);
 
     },

@@ -65,21 +65,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     "WaitingRoom":"Waiting Room",
     "SlNo":"Sl.No",
     "ClinicName":"Clinic Name",
@@ -107,8 +92,23 @@
     "Resend":"Resend",
     "UserHasBeenDeleted":"User has been deleted.",
     "DeleteUserErrorMessageRelatedAppoinment":"You can not delete this user , since the user is associated with existing appointment(s)!.",
-    "InvitationResendSuccessMessage":"Invitation has been resend."
-
+    "InvitationResendSuccessMessage":"Invitation has been resend.",
+    "PhoneNumber":"Phone Number",
+    "LicenseNo ":"License No.",
+    "ClientAppointment":"Client Appointment",
+    "Clinic Admin":"Clinic Admin",
+    "Organization Admin":"Organization Admin",
+    "System Admin":"System Admin",
+    "All":"All",
+    "EmergencyContact":"Emergency Contact",
+    "Relation":"Relation",
+    "EmergencyPhone":"Emergency Phone",
+    "Address1":"Address 1",
+    "Address2":"Address 2",
+    "City":"City",
+    "State":"State",
+    "Zipcode":"Zipcode",
+    "YourInformationHasBeenSaved":"Your information has been saved!"
 
 
 }
