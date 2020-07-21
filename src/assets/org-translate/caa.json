@@ -121,7 +121,7 @@
     "LicenseNumberExistsMessage":"License number already added for this state.",
     "Update":"Update",
     "Abbreviations":"Abbreviations",
-    "Office Hours":"OfficeHours",
+    "OfficeHours":"Office Hours",
     "OfficeLocation":"OfficeLocation",
     "TelehealthHours":"TelehealthHours",
     "NoLicenseFound":"No license found",
@@ -154,7 +154,16 @@
     "ErrorMessageScheduleDeleteRelatedAppoinment":"You can not delete this schedule , since it is already associated with existing appointment(s)!",
     "EndDateGreaterThanStartDate":"End Date should be greater than Start Date!.",
     "DateOverlappedError":"Date Overlapped. Please select another date range!.",
-    "WarningMessageForEditScheduleRelatedAppoinment":"You can not edit schedule  , since it is already associated with existing appointment(s)!"
+    "WarningMessageForEditScheduleRelatedAppoinment":"You can not edit schedule  , since it is already associated with existing appointment(s)!",
+    "AddSchedule":"Add Schedule",
+    "From":"From",
+    "EndTimeGreaterThanStartTime":"End time should be greater than start time.",
+    "Add":"Add",
+    "StartTimeOverlapError":"Start time should not overlap existing schedule.",
+    "EndTimeOverlapError":"End time should not overlap existing schedule."
+
+
+
 
 
     

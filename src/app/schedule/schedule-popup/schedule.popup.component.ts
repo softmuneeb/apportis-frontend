@@ -2,6 +2,7 @@ import { Component, OnInit, Inject, Input } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material';
 import { NotifierService } from "angular-notifier";
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
     selector: 'app-schedule-popup',
@@ -10,7 +11,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 })
 export class SchedulePopupComponent implements OnInit {
     @Input() public data;
-    public isExist:boolean;
+    public isExist: boolean;
     public sun: boolean = false;
     public mon: boolean = false;
     public tue: boolean = false;
@@ -31,10 +32,12 @@ export class SchedulePopupComponent implements OnInit {
 
     constructor(
         private notifier: NotifierService,
-        public activeModal: NgbActiveModal) { }
+        public activeModal: NgbActiveModal
+        , private orgSpecificPipe: TranslateOrgSpecificPipe,
+    ) { }
 
     ngOnInit(): void {
-       this.isExist= this.data.isExist;
+        this.isExist = this.data.isExist;
         this.setDay(this.data.date.getDay());
         this.loadTimes();
         this.setEndTime();
@@ -76,7 +79,7 @@ export class SchedulePopupComponent implements OnInit {
                 this.times.push({ 'name': ("0" + i).slice(-2) + ':30 PM', 'value': ("0" + i).slice(-2) + ':30 PM' });
             }
             this.endTimes = JSON.parse(JSON.stringify(this.times));
-          //  this.endTimes.push({ 'name': '12:00 AM', 'value': '12:00 AM' })
+            //  this.endTimes.push({ 'name': '12:00 AM', 'value': '12:00 AM' })
             this.startTime = this.formatAMPM(this.data.date);
         }
         else if (this.data.isHourly == true) {
@@ -89,25 +92,25 @@ export class SchedulePopupComponent implements OnInit {
                 this.times.push({ 'name': ("0" + i).slice(-2) + ':00 PM', 'value': ("0" + i).slice(-2) + ':00 PM' });
             }
             this.endTimes = JSON.parse(JSON.stringify(this.times));
-          //  this.endTimes.push({ 'name': '12:00 AM', 'value': '12:00 AM' })
+            //  this.endTimes.push({ 'name': '12:00 AM', 'value': '12:00 AM' })
             this.startTime = this.formatAMPM(this.data.date);
         }
     }
 
     private isValid() {
-       
-            let date: Date = new Date();
-            let start: Date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.startTime);
-            let end: Date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.endTime);
-            if (isNaN(end.getTime())) {
-                return false;
-            }
-            if (start.getTime() > end.getTime()) {
-                this.showMessage = true;
-                this.showOverlappingMessage = false;
-                return false;
-            }
-            if (this.data.scheduleHours != null && this.data.scheduleHours != undefined) {
+
+        let date: Date = new Date();
+        let start: Date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.startTime);
+        let end: Date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.endTime);
+        if (isNaN(end.getTime())) {
+            return false;
+        }
+        if (start.getTime() > end.getTime()) {
+            this.showMessage = true;
+            this.showOverlappingMessage = false;
+            return false;
+        }
+        if (this.data.scheduleHours != null && this.data.scheduleHours != undefined) {
             for (let hour of this.data.scheduleHours) {
                 let scheduleStartTime = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + hour.startTime);
                 let scheduleEndTime = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + hour.endTime);
@@ -206,7 +209,7 @@ export class SchedulePopupComponent implements OnInit {
             case 3:
                 this.wed = true;
                 this.sun = false;
-               
+
 
                 break;
             case 4:
@@ -230,19 +233,20 @@ export class SchedulePopupComponent implements OnInit {
     checkHourOverlap(start: Date, end: Date, scheduleStartTime: Date, scheduleEndTime: Date) {
         if ((scheduleStartTime.getTime() < start.getTime()) && (start.getTime() < scheduleEndTime.getTime())) {
             this.showOverlappingMessage = true;
-            this.overlappingMessage = 'Start time should not overlap existing schedule.';
+            this.overlappingMessage = this.orgSpecificPipe.transform("StartTimeOverlapError");
+
             this.showMessage = false;
             return false;
         }
         if (start.getTime() < scheduleStartTime.getTime() && end.getTime() > scheduleStartTime.getTime()) {
             this.showOverlappingMessage = true;
-            this.overlappingMessage = 'End time should not overlap existing schedule.';
+            this.overlappingMessage = this.orgSpecificPipe.transform("EndTimeOverlapError");
             this.showMessage = false;
             return false;
         }
     }
 
-    endTimeChange(){
+    endTimeChange() {
         this.showMessage = false;
     }
 }

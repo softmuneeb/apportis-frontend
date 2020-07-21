@@ -109,6 +109,9 @@ export class PatientComponent implements OnInit {
             info.phone = this.tel.transform(info.phone)
             this.userInfo = info;
             this.addressInfo = info.address;
+            if (this.addressInfo.zip != null && this.addressInfo.zip != undefined && this.addressInfo.zip.length > 5) {
+                this.addressInfo.zip = this.addressInfo.zip.substring(0, 5);
+              }
             this.initForm();
         });
 
@@ -277,7 +280,7 @@ export class PatientComponent implements OnInit {
             'address2': new FormControl(''),
             'city': new FormControl(''),
             'state': new FormControl(''),
-            'zip': new FormControl(''),
+            'zip': new FormControl('',[Validators.maxLength(5),Validators.minLength(5)]),
             'clinics': new FormControl(''),
             'timeZone': new FormControl(''),
             'clinicians': new FormControl(''),

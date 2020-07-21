@@ -108,10 +108,10 @@
         </div>
         <div class="row">
             <div class="col-md-2 form-group">
-                <label for="zip" class="control-label label-page">Zipcode</label>
+                <label for="zip" class="control-label label-page">{{ 'Zipcode' | translateOrgSpecific }}</label>
             </div>
             <div class="col-md-4 form-group">
-                <input type="text" formControlName="zip" style="width: 100%;"
+                <input type="text" formControlName="zip" style="width: 100%;" minlength="5" maxlength="5" pattern="\d*"
                     class="form-control-theme textbox-height-class" id="zip">
             </div>
         </div>
