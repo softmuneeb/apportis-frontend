@@ -8,7 +8,7 @@
   <div class="container-fluid mt-4 form-group" >
     <div class="row">
       <div class="col-md-2 form-group required">
-        <label class="control-label" for="name">Name</label>
+        <label class="control-label" for="name">{{'Name' | translateOrgSpecific}}</label>
       </div>
       <div class="col-md-4 form-group">
         <input name="name" type="text" class="form-control-theme textbox-height-class textwidth"  id="name"
@@ -20,7 +20,7 @@
 
     <div class="row">
       <div class="col-md-2 form-group " >
-        <label class="control-label" for="appointmentTypes">Appointment Types</label>
+        <label class="control-label" for="appointmentTypes">{{'AppointmentTypes' | translateOrgSpecific}}</label>
       </div>
       <div class="col-md-4 form-group" >
         <multi-select-dropdown MultiSelectRequired name="appointmentTypes" [textField]="'appointmentTypeName'"
@@ -33,7 +33,7 @@
     </div>
     <div class="row"  *ngIf="showClientBook">
       <div class="col-md-2 form-group " >
-        <label class="control-label" for="isClientAppointmentBook">{{ClientLabel}} Appointment</label>
+        <label class="control-label" for="isClientAppointmentBook">{{'ClientAppointment' | translateOrgSpecific}}</label>
       </div>
       <div class="col-md-4 form-group" >
         <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box">
@@ -42,7 +42,7 @@
     </div>
     <div class="row">
       <div class="col-md-2 form-group required" >
-        <label class="control-label" for="address">Address</label>
+        <label class="control-label" for="address">{{'Address' | translateOrgSpecific}}</label>
       </div>
       <div class="col-md-4 form-group">
         <input name="address" type="text" class="form-control-theme textbox-height-class textwidth" id="address" #addressEl required
@@ -57,10 +57,10 @@
     <div class="col-md-6 " align='right'   >
       <div >
         <button  class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
-        routerLink="/app/clinics">Cancel</button>
+        routerLink="/app/clinics">{{'Cancel' | translateOrgSpecific}}</button>
     
       <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"  (click)="saveClinic()"
-        >Save</button>
+        >{{'Save' | translateOrgSpecific}}</button>
     </div>
   </div>
 
@@ -72,14 +72,14 @@
     <table class="table table-striped table-sm ">
       <thead>
         <tr>
-          <th scope="col"> Selected Appointment Types</th>
+          <th scope="col"> {{'SelectedAppointmentTypes' | translateOrgSpecific}}</th>
         </tr>
       </thead>
       <tbody>
         <tr *ngIf="!associateAppointmentType || associateAppointmentType.length == 0" >
   
     <td >
-      No Records Found
+      {{'NoRecordsFound' | translateOrgSpecific}}
     </td>
   </tr>
         <tr *ngFor="let clApp of associateAppointmentType ">

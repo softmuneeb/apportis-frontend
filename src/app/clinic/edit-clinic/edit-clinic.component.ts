@@ -10,6 +10,7 @@ import { UserInfo } from 'src/app/user/UserInfo';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { OrgAppointmentService } from 'src/app/org-appointment/org-appointment.service';
 import { Constants } from 'src/app/app.constants';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 
 @Component({
@@ -24,7 +25,7 @@ export class EditClinicComponent implements OnInit {
   userInfo: UserInfo = new UserInfo();
   name: string;
   address: string;
-  heading: string = " New Clinic";
+  heading: string; 
   firstname: string;
   lastname: string;
   role: string;
@@ -43,23 +44,24 @@ export class EditClinicComponent implements OnInit {
   clinicId: number;
   is_edit: boolean = false;
   @ViewChild("addressEl") addressElementRef: ElementRef;
-  ClientLabel: string = Constants.Client;
 
   constructor(private userService: UserService
     , private adminService: AdminService
     , private router: Router
     , private route: ActivatedRoute
-    , private apptService: OrgAppointmentService) {
+    , private apptService: OrgAppointmentService
+    , private translateOrgSpecific: TranslateOrgSpecificPipe) {
 
   }
 
   ngOnInit() {
+    this.heading = this.translateOrgSpecific.transform("NewClinic");
     this.getApplicationRole();
     this.getClientAppointmentBook();
     if (this.route.snapshot.queryParams[''] != null) {
       this.clinicId = this.route.snapshot.queryParams[''];
       this.getClinicInfo(this.route.snapshot.queryParams['']);
-      this.heading = "Edit Clinic";
+      this.heading = this.translateOrgSpecific.transform("EditClinic");
       this.is_edit = true;
     }
 
@@ -96,34 +98,8 @@ export class EditClinicComponent implements OnInit {
       }
     )
 
-
-
-
-    this.getOrgisCAAorNot();
-
-
-
   }
 
-  public getOrgisCAAorNot() {
-
-    if (this.userService.CurrentUser) {
-
-      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-        this.ClientLabel = Constants.Participants;
-      }
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-        if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-            this.ClientLabel = Constants.Participants;
-          }
-          userLoaded.unsubscribe();
-        }
-      })
-    }
-  }
 
   getClientAppointmentBook() {
     this.adminService.getClientAppointmentBook().subscribe(
