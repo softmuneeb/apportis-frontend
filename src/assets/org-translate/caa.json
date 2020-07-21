@@ -23,6 +23,7 @@
     "Clinics":"Clinics",
     "Save":"Save",
     "NewAnnouncement":"New Announcement",
+    "EditAnnouncement":"Edit Announcement",
     "Both":"Both",
     "EndDateValidationMessage":"End Date should be greater than start date",
     "AnnouncementCreatedMessage":"Announcement has been created",
@@ -60,6 +61,16 @@
     "ClinicianName":"Case Manager Name",
     "ClinicianNotReadyMsg":"Case Manager is not ready yet. Please try again after sometime.",
     "ConnectionNotEstablishedMsg":"Connection to the server is not established. Please try again after some time.",
+    "PleaseChooseClinic":"Please choose clinic",
+    "PleaseChooseClinician":"Please choose case manager",
+    "CheckIn":"Check-In",
+    "Position":"Position",
+    "Leave":"Leave",
+    "LeaveWaitingRoomConfirmMsg":"Are you sure , you want to leave this waiting room?",
+    "SelectClinician":"Select case manager",
+    "CheckinSavedMsg":"Your checkin has been saved!",
+    "ClinicianMeetingWithOtherParticipantsMsg":"The Case manager is currently meeting with other participants, please schedule an appointment for a different date or try again later.",
+    "CliniciansMeetingWithOtherParticipantsMsg":"The Case manager's are currently meeting with other participants, please schedule an appointment for a different date or try again later.",
     
 
 

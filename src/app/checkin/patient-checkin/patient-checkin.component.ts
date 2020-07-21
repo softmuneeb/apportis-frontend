@@ -10,6 +10,7 @@ import { CheckinService } from '../checkin.service';
 import { checkininfo } from '../checkin-info';
 import { NotifierService } from 'angular-notifier';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 
 @Component({
@@ -33,8 +34,7 @@ export class PatientCheckinComponent implements OnInit {
   is_error: boolean = false;
   itemTobeUpdated: any;
   deleteConfirm: boolean = false;
-  ClinicianLabel:string = Constants.Clinician;
-  clinicianPlaceHolder= "Select "+this.ClinicianLabel;
+  clinicianPlaceHolder: string;
   constructor(private router: Router,
     private adminService: AdminService,
     private appointmentService: AppointmentService,
@@ -43,9 +43,11 @@ export class PatientCheckinComponent implements OnInit {
     private checkinService: CheckinService,
     private notifier: NotifierService,
     private apportisHubservice: ApportisHubService,
+    private translateOrgSpecific: TranslateOrgSpecificPipe,
     ) { }
 
   ngOnInit() {
+    this.clinicianPlaceHolder= this.translateOrgSpecific.transform("SelectClinician");
     this.getOrganisationDetails();
     this.getClinicList();
     let connected = this.apportisHubservice.connected.subscribe((status) => {
@@ -64,33 +66,9 @@ export class PatientCheckinComponent implements OnInit {
       }
     });
 
-
-    this.getOrgisCAAorNot();
   }
 
-  public getOrgisCAAorNot() {
-
-    if (this.userService.CurrentUser) {
-
-      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-        this.ClinicianLabel=Constants.CaseManager;
-        this.clinicianPlaceHolder= "Select "+this.ClinicianLabel;
-
-      }
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-        if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-            this.ClinicianLabel=Constants.CaseManager;
-            this.clinicianPlaceHolder= "Select "+this.ClinicianLabel;
-
-          }
-          userLoaded.unsubscribe();
-        }
-      })
-    }
-  }
+  
   getUserdetails() {
     this.userService.getUserInfo().subscribe((info: any) => {
       if (info) {
@@ -187,7 +165,7 @@ export class PatientCheckinComponent implements OnInit {
           const checkin = data;
           if (checkin == true) {
             this.notifier.getConfig().behaviour.autoHide = 5000;
-            this.notifier.notify('success', 'Your checkin has been saved!')
+            this.notifier.notify('success', this.translateOrgSpecific.transform("CheckinSavedMsg"));
             this.checkInInfo();
 
           }
@@ -196,13 +174,13 @@ export class PatientCheckinComponent implements OnInit {
       else {
         if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
           this.notifier.getConfig().behaviour.autoHide = 5000;
-          this.notifier.notify('error', 'The '+ this.ClinicianLabel+' is currently meeting with other participants, please schedule an appointment for a different date or try again later.')
+          this.notifier.notify('error', this.translateOrgSpecific.transform("ClinicianMeetingWithOtherParticipantsMsg"));
           this.checkInInfo();
 
         }
         else if (this.orgDetails.waitingRoomlevel == Constants.ClinicWaitingRoomLevel) {
           this.notifier.getConfig().behaviour.autoHide = 5000;
-          this.notifier.notify('error', 'The '+ this.ClinicianLabel+'s are currently meeting with other participants, please schedule an appointment for a different date or try again later.')
+          this.notifier.notify('error', this.translateOrgSpecific.transform("CliniciansMeetingWithOtherParticipantsMsg"));
           this.checkInInfo();
         }
       }

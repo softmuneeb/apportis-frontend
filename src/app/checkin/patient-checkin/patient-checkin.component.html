@@ -1,27 +1,27 @@
 <div class="row page-header">
   <div class="col-md-9">
-    <span>Waiting Room</span>
+    <span>{{'WaitingRoom' | translateOrgSpecific}}</span>
   </div>
 </div>
 <div class="container-fluid" style="padding-top: 10px;">
   <div class="row" *ngIf="!is_availabel_checkininfo">
     <div class="col-md-3 form-group">
-      <label class="control-label" for="role">Clinic:</label>
+      <label class="control-label" for="role">{{'Clinic' | translateOrgSpecific}}:</label>
       <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="patientCheckinData.clinicId"
         [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select Clinic'"
         (select)="getClinicianList($event)"></ejs-dropdownlist>
-      <label class="error-label" *ngIf="is_error && !patientCheckinData.clinicId">* Please Choose clinic </label>
+      <label class="error-label" *ngIf="is_error && !patientCheckinData.clinicId">* {{'PleaseChooseClinic' | translateOrgSpecific}} </label>
     </div>
     <div class="col-md-3" *ngIf="is_clinician_level_waiting_room">
-      <label>{{ClinicianLabel}}:</label>
+      <label>{{ 'Clinician' | translateOrgSpecific }}:</label>
       <ejs-dropdownlist [dataSource]='clinicianlist' [(ngModel)]="patientCheckinData.clinicianId"
         [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]=clinicianPlaceHolder>
       </ejs-dropdownlist>
-      <label class="error-label" *ngIf="is_error && ! patientCheckinData.clinicianId">* Please Choose {{ClinicianLabel}} </label>
+      <label class="error-label" *ngIf="is_error && ! patientCheckinData.clinicianId">* {{'PleaseChooseClinician' | translateOrgSpecific}} </label>
     </div>
     <div class="col-md-3">
       <div style="padding-top: 35px;">
-        <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="checkIn();" type="reset">Check-In</button>
+        <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="checkIn();" type="reset">{{'CheckIn' | translateOrgSpecific}}</button>
       </div>
 
     </div>
@@ -39,12 +39,12 @@
           <table class="table table-striped table-sm">
             <thead>
               <tr>
-                <th scope="col">Clinic</th>
-                <th scope="col" *ngIf="is_clinician_level_waiting_room"> {{ClinicianLabel}} </th>
-                <th scope="col">Status </th>
+                <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
+                <th scope="col" *ngIf="is_clinician_level_waiting_room"> {{ 'Clinician' | translateOrgSpecific }} </th>
+                <th scope="col">{{'Status' | translateOrgSpecific}} </th>
                 <!-- <th scope="col">Queue Size</th> -->
-                <th scope="col"> Position</th>
-                <th scope="col">Action</th>
+                <th scope="col"> {{'Position' | translateOrgSpecific}}</th>
+                <th scope="col">{{'Action' | translateOrgSpecific}}</th>
               </tr>
             </thead>
             <tbody>
@@ -54,12 +54,12 @@
               <!-- <td>{{usercheckininfo.queueSize}}</td> -->
               <td>{{usercheckininfo.position}} </td>
               <td> <span class="padright">
-                  <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="leaveroom(usercheckininfo.waitingRoomId)">Leave</button>
+                  <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
                 </span> </td>
             </tbody>
           </table>
           <div style="text-align: center;" *ngIf="!is_availabel_checkininfo">
-            <label> Waiting room is empty!</label>
+            <label> {{'WaitingRoomIsEmpty' | translateOrgSpecific}}</label>
           </div>
         </div>
 
@@ -75,13 +75,13 @@
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
     <div style="margin:12px;">
         <div style="margin-left:10px;">
-            <div>Are you sure , you want to leave this waiting room?</div>
+            <div>{{'LeaveWaitingRoomConfirmMsg' | translateOrgSpecific}}</div>
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block" (click)="leaveConfirm()">Confirm</button>
+                class="btn btn-apportis-primary-theme btn-block" (click)="leaveConfirm()">{{'Confirm' | translateOrgSpecific}}</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelLeave()">Cancel</button>
+                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelLeave()">{{'Cancel' | translateOrgSpecific}}</button>
         </div>
     </div>
 </div>
