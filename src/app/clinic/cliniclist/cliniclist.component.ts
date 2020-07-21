@@ -5,6 +5,7 @@ import { AdminService } from '../../user/admin.service';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { Role } from '../../common/role';
 import { NotifierService } from 'angular-notifier';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'clinic-list',
@@ -20,7 +21,7 @@ export class ClinicListComponent implements OnInit {
   deleteConfirm: boolean = false;
   itemTobeDeleted: ClinicInfo;
 
-  constructor(private userService: UserService, private adminService: AdminService, private router: Router, private notifier: NotifierService) { }
+  constructor(private userService: UserService, private adminService: AdminService, private router: Router, private notifier: NotifierService, private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
   isOrgAdmin(): boolean {
     var ret = false;
@@ -56,7 +57,7 @@ export class ClinicListComponent implements OnInit {
     this.adminService.deleteClinic(this.itemTobeDeleted.clinicId).subscribe(
       (data: any) => {
         this.getClinicList();
-        this.notifier.notify('success', 'Clinic has been deleted')
+        this.notifier.notify('success', this.translateOrgSpecific.transform("ClinicDeletedMsg"));
         this.deleteConfirm = false;
       }
     )

@@ -71,6 +71,9 @@
     "CheckinSavedMsg":"Your checkin has been saved!",
     "ClinicianMeetingWithOtherParticipantsMsg":"The Clinician is currently meeting with other clients, please schedule an appointment for a different date or try again later.",
     "CliniciansMeetingWithOtherParticipantsMsg":"The Clinician's are currently meeting with other clients, please schedule an appointment for a different date or try again later.",
+    "DeleteClinicConfirmMsg":"Are you sure that you want to delete this clinic?",
+    "ClinicDeletedMsg":"Clinic has been deleted",
+
 
 
 
