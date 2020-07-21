@@ -294,12 +294,12 @@
                   <div class="col" style="padding-right: 0px!important;">
                     <div class="row">
                       <div class="col">
-                        <textarea class="form-control" rows="2" [(ngModel)]="notes" [readonly]="isReadonly"></textarea>
+                        <textarea class="form-control" rows="2" [(ngModel)]="notes" [readonly]="isReadonly" (ngModelChange)="textAreaEmpty()"></textarea>
                       </div>
                     </div>
                     <div class="row" style="font-size: 14px;padding-top: 0.25rem;padding-bottom: 0.7rem">
                       <div class="col">
-                        <button (click)=saveNotes() class="btn btn-sm btn-apportis-tertiary">Save
+                        <button (click)=saveNotes() class="btn btn-sm btn-apportis-tertiary" [disabled]=isNotesEmpty>Save
 
                         </button>
                       </div>

@@ -62,6 +62,7 @@ export class ClinicianComponent implements OnInit {
   invitation: string;
   ClientLabel: string = Constants.Client;
   ClinicianLabel: string = Constants.Clinician;
+  isNotesEmpty: boolean = true;
   @ViewChild('videocall') videocall: CommonTokboxViewerComponent;
   constructor(private userService: UserService,
     private modalService: NgbModal,
@@ -336,6 +337,7 @@ export class ClinicianComponent implements OnInit {
       this.patientService.insertNotes(notesdetails).subscribe((res: any) => {
         this.enableEdit = true;
         this.isReadonly = true;
+        this.isNotesEmpty = true;
         this.notes = "";
         this.patientService.getPatientNote(this.s_id).subscribe(
           (note: any) => {
@@ -349,6 +351,7 @@ export class ClinicianComponent implements OnInit {
       this.patientService.updateNotes(notesdetails).subscribe((res: any) => {
         this.isReadonly = true;
         this.enableEdit = true;
+        this.isNotesEmpty = true;
         this.notes = "";
         this.patientService.getPatientNote(this.s_id).subscribe(
           (note: any) => {
@@ -363,6 +366,7 @@ export class ClinicianComponent implements OnInit {
 
   editNotes() {
     this.isReadonly = false;
+    this.isNotesEmpty = false;
     this.notes = this.toeditNotes;
   }
 
@@ -433,6 +437,15 @@ export class ClinicianComponent implements OnInit {
       });
     }
     this.filternotes = this.patientNote.slice(0, 2);
+  }
+
+  textAreaEmpty(){
+    if(this.notes.trim() == ''){
+      this.isNotesEmpty = true;
+    }
+    else{
+      this.isNotesEmpty = false;
+    }
   }
 
 }
