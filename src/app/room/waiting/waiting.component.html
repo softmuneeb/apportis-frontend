@@ -1,6 +1,6 @@
 <div class="row page-header page-header-no-link">
     <div class="col-md-3">
-        <span>Waiting Room</span>
+        <span>{{ 'WaitingRoom' | translateOrgSpecific }}</span>
     </div>
 </div>
 
@@ -9,19 +9,19 @@
 
         <!-- Name Column -->
         <ng-container matColumnDef="name">
-            <th mat-header-cell *matHeaderCellDef> Name </th>
+            <th mat-header-cell *matHeaderCellDef>{{ 'Name' | translateOrgSpecific }} </th>
             <td mat-cell *matCellDef="let element"> {{element.name}} </td>
         </ng-container>
 
         <!-- Weight Column -->
         <ng-container matColumnDef="apptTime">
-            <th mat-header-cell *matHeaderCellDef> Appt Time </th>
+            <th mat-header-cell *matHeaderCellDef>  {{ 'ApptTime' | translateOrgSpecific }}</th>
             <td mat-cell *matCellDef="let element"> {{element.apptTime}} </td>
         </ng-container>
 
         <!-- Symbol Column -->
         <ng-container matColumnDef="timeIn">
-            <th mat-header-cell *matHeaderCellDef> Time In </th>
+            <th mat-header-cell *matHeaderCellDef>  {{ 'TimeIn' | translateOrgSpecific }} </th>
             <td mat-cell *matCellDef="let element"> {{element.timeIn}} </td>
         </ng-container>
 

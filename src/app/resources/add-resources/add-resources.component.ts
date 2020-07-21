@@ -5,6 +5,7 @@ import { AdminService } from 'src/app/user/admin.service';
 import { ResourcesService } from '../resources.service';
 import { docinfo } from '../docinfo';
 import { ResourceCategoryListService } from 'src/app/resource-category-list/resource-category-list.service';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-add-resources',
@@ -16,7 +17,7 @@ export class AddResourcesComponent implements OnInit {
   selectedFile: File = null;
   clinicList: any;
   categoryList: any;
-  Heading: string = "Add Resource"
+  Heading: string = this.orgSpecificPipe.transform("AddResource");
   public resourceInfo = new docinfo;
   resourceDetails: any;
   resourceDetailsById: any = [];
@@ -27,7 +28,8 @@ export class AddResourcesComponent implements OnInit {
     public activeModal: NgbActiveModal,
     public adminService: AdminService,
     private resourceService: ResourcesService,
-    private resourceCategory: ResourceCategoryListService
+    private resourceCategory: ResourceCategoryListService,
+    private orgSpecificPipe: TranslateOrgSpecificPipe
   ) { }
 
   // below code for file upload  
@@ -48,7 +50,7 @@ export class AddResourcesComponent implements OnInit {
   ngOnInit() {
 
     if (this.id != null) {
-      this.Heading = "Edit Resources";
+      this.Heading = this.orgSpecificPipe.transform("EditResource");
       this.is_edit = true;
       this.initilize();
     }
@@ -79,6 +81,10 @@ export class AddResourcesComponent implements OnInit {
   //to get list of target
   getTargetList() {
     this.resourceService.getTargetList().subscribe((list: any) => {
+      list.forEach(element => {
+
+        element.value = this.orgSpecificPipe.transform(element.value);
+      });
       this.resourceTargetList = list;
       //load category
       this.getCategoryList();

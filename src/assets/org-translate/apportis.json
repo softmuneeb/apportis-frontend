@@ -162,7 +162,26 @@
     "EndTimeGreaterThanStartTime":"End time should be greater than start time.",
     "Add":"Add",
     "StartTimeOverlapError":"Start time should not overlap existing schedule.",
-    "EndTimeOverlapError":"End time should not overlap existing schedule."
+    "EndTimeOverlapError":"End time should not overlap existing schedule.",
+    "ApptTime":"Appt. Time",
+    "TimeIn":"Time In",
+    "EmergencyRoom":"Emergency Room",
+    "WaitingForPatients":"Waiting for patients...",
+    "No":"No",
+    "Yes":"Yes",
+    "Patienthelprequest":" A patient is in need your help. Are you ready to talk?",
+    "DocumentTittle":"Document Tittle",
+    "FileDescription":"File Description",
+    "File":"File",
+    "AddResource":"Add Resource",
+    "EditResource":"Edit Resource",
+    "DeleteResourceMessage":"Are you sure that you want to delete this resource?",
+    "ResourcedeletedSuccessmessage":"Resource information has been deleted.",
+    "Resources":"Resources",
+    "Resource":"Resource"
+
+
+
 
 
 

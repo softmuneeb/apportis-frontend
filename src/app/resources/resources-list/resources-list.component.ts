@@ -6,6 +6,7 @@ import { NgbModal, ModalDismissReasons, NgbActiveModal } from '@ng-bootstrap/ng-
 import { AddResourcesComponent } from '../add-resources/add-resources.component';
 import { ResourcesService } from '../resources.service';
 import { NotifierService } from 'angular-notifier';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 
 @Component({
@@ -31,6 +32,7 @@ export class ResourcesListComponent implements OnInit {
     private userService: UserService,
     private resourceService: ResourcesService,
     private modalService: NgbModal,
+    private orgSpecificPipe: TranslateOrgSpecificPipe,
     private notifier: NotifierService) { }
 
   ngOnInit() {
@@ -76,7 +78,8 @@ export class ResourcesListComponent implements OnInit {
     this.resourceService.deleteresources(this.itemTobeDeleted.resourceId, this.itemTobeDeleted.docUrl).subscribe(
       (data: any) => {
         this.getResourceList();
-        this.notifier.notify('success', 'Resource information has been deleted')
+        this.notifier.notify('success', this.orgSpecificPipe.transform("ResourcedeletedSuccessmessage"))
+
         this.deleteConfirm = false;
       });
   }
@@ -90,13 +93,13 @@ export class ResourcesListComponent implements OnInit {
 
   // To download uploaded file from cloud, Access clinic admin ,org admin, clinician and patient  
   downloadFile(fileUrl) {
-    this.resourceService.getUrl(fileUrl).subscribe(data=>{
+    this.resourceService.getUrl(fileUrl).subscribe(data => {
       window.open(data["fileUrl"], "_blank");
     });
   }
 
-  editResource(id){
-    
- this.open(id);
+  editResource(id) {
+
+    this.open(id);
   }
 }

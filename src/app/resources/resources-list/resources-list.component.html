@@ -1,13 +1,14 @@
 <div class="row page-header">
     <div class="col-md-9">
-        <span>Resources</span>
+        <span>{{ 'Resources' | translateOrgSpecific }}</span>
     </div>
 
     <div class="col-md-3 text-center">
 
         <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="open()"
             *ngIf="is_Org_or_Cli_admin">
-            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> Resource</button>
+            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+            {{ 'Resource' | translateOrgSpecific }}</button>
     </div>
 </div>
 <div class="row">
@@ -31,11 +32,11 @@
     <table class="table table-striped table-sm ">
         <thead>
             <tr>
-                <th scope="col" class="col1">Title</th>
-                <th scope="col" class="col2">Description</th>
-                <th scope="col" class="col3">Category</th>
-                <th scope="col" class="col4" *ngIf="is_Org_or_Cli_admin">Clinic</th>
-                <th scope="col" class="col6">Action</th>
+                <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
+                <th scope="col" class="col2">{{ 'Description' | translateOrgSpecific }}</th>
+                <th scope="col" class="col3">{{ 'Category' | translateOrgSpecific }}</th>
+                <th scope="col" class="col4" *ngIf="is_Org_or_Cli_admin">{{ 'Clinic' | translateOrgSpecific }}</th>
+                <th scope="col" class="col6">{{ 'Action' | translateOrgSpecific }}</th>
             </tr>
         </thead>
         <tbody>
@@ -43,7 +44,9 @@
                 <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
                 <td style="max-width: 10%;" class=" col2"> {{element.description}}</td>
                 <td style="max-width: 10%;" class="col3"> {{element.category }}</td>
-                <td style="max-width: 8%;" class="col4 cut-text" *ngIf="is_Org_or_Cli_admin"><div  class="cut-text">{{element.clinicName}}</div>  </td>
+                <td style="max-width: 8%;" class="col4 cut-text" *ngIf="is_Org_or_Cli_admin">
+                    <div class="cut-text">{{element.clinicName}}</div>
+                </td>
 
                 <td style="min-width: 25%; " class="col6">
                     <a title="Download" class="grid-link mr-2">
@@ -69,13 +72,15 @@
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
     <div style="margin:12px;">
         <div style="margin-left:10px;">
-            <div>Are you sure that you want to delete this resource?</div>
+            <div>{{ 'DeleteResourceMessage' | translateOrgSpecific }}</div>
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block" (click)="delete()">Confirm</button>
+                class="btn btn-apportis-primary-theme btn-block"
+                (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">Cancel</button>
+                class="btn btn-apportis-primary-theme btn-block" appTeme
+                (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
         </div>
     </div>
 </div>

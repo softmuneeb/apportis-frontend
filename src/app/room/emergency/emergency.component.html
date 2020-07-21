@@ -1,11 +1,11 @@
 <div class="row page-header">
     <div class="col-md-3">
-        <span>Emergency Room</span>
+        <span>{{ 'EmergencyRoom' | translateOrgSpecific }}</span>
     </div>
 </div>
 <div *ngIf="!showPatient">
     <div class="wait-text">
-        <span>Waiting for patients...</span>
+        <span>{{ 'WaitingForPatients' | translateOrgSpecific }}</span>
     </div>
     <div class="wait-progress">
         <mat-progress-spinner [color]="'Primary'" [mode]="'indeterminate'" [value]="50">
@@ -15,14 +15,14 @@
 
 <div *ngIf="showPatient">
     <div class="wait-text">
-        A patient is in need your help. Are you ready to talk?
+        {{ 'Patienthelprequest' | translateOrgSpecific }}
     </div>
     <div class="wait-button">
         <div style="display:inline-block">
-            <button style="width: 65px;" class="btn btn-apportis-primary btn-block" (click)="noClick()">No</button>
+            <button style="width: 65px;" class="btn btn-apportis-primary btn-block" (click)="noClick()">{{ 'No' | translateOrgSpecific }}</button>
         </div>
         <div style="display:inline-block;margin-left:50px">
-            <button style="width: 65px;" class="btn btn-apportis-primary btn-block">Yes</button>
+            <button style="width: 65px;" class="btn btn-apportis-primary btn-block">{{ 'Yes' | translateOrgSpecific }}</button>
         </div>
     </div>
 </div>
