@@ -3,6 +3,7 @@ import { ResourceCategoryListService } from './resource-category-list.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ResourceCategoryDto } from './resource-categoryDto';
 import { NotifierService } from 'angular-notifier';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-resource-category-list',
@@ -20,7 +21,7 @@ export class ResourceCategoryListComponent implements OnInit {
   itemTobeDeleted: any;
   public categoryInfo = new ResourceCategoryDto;
 
-  constructor(private resourceCategory: ResourceCategoryListService, private modalService: NgbModal, private notifier: NotifierService) { }
+  constructor(private resourceCategory: ResourceCategoryListService, private modalService: NgbModal, private notifier: NotifierService,private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
   ngOnInit() {
     this.getResourceCategoryList();
@@ -128,11 +129,11 @@ export class ResourceCategoryListComponent implements OnInit {
       if (res == true) {
 
         this.deleteConfirm = false;
-        this.notifier.notify('error', 'Resource Category has been used in Resources, Cannot Delete')
+        this.notifier.notify('error', this.translateOrgSpecific.transform("ResourceCategoryUsedInCategory"))
       }
       else {
         this.resourceCategory.deleteresourcesCategory(this.itemTobeDeleted.resourceCategoryId).subscribe((res: any) => {
-          this.notifier.notify('success', 'Resource Category has been deleted')
+          this.notifier.notify('success', this.translateOrgSpecific.transform("ResourceCategoryDeleted"))
           this.deleteConfirm = false;
           this.getResourceCategoryList();
 

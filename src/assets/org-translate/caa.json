@@ -194,7 +194,6 @@
 
 
 
-
     
 
 
@@ -204,6 +203,27 @@
 
 
 
+    "ResourceCategory":"Resource Category" ,
+    "Category":"Category",
+    "Description":"Description",
+    "Edit":"Edit",
+    "Delete":"Delete",
+    "AddCategory":"Add Category",
+    "CategoryName":"Category Name",
+    "CategoryNameAlreadyExist":"Category name already exist !!",
+    "EditCategory":"Edit Category",
+    "ConfirmationMessageForDeleteCategory":"Are you sure that you want to delete this category?",
+    "ResourceCategoryUsedInCategory":"Resource Category has been used in Resources, Cannot Delete",
+    "ResourceCategoryDeleted":"Resource Category has been deleted",
+    "Report":"Report",
+    "Submit":"Submit",
+    "DateOfBirth":"Date of Birth",
+    "Age":"Age",
+    "CannotMapMessage":"You can not unmap the clinics since there are appointment schduled for ",
+    "CannotMapClinicianAppointment1":"You can not unmap the ",
+    "CannotMapClinicianAppointment2":" since there are appointment scheduled for   ",
+    "SaveSuccessMessage":" information has been saved!"
+    
     
 
 

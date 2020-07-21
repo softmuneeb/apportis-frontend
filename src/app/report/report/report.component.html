@@ -1,20 +1,20 @@
 <div class="row page-header">
   <div class="col-md-3">
-    <span>Report</span>
+    <span>{{'Report' | translateOrgSpecific }}</span>
   </div>
 </div>
 
 <div class="container mt-4">
   <div class="row">
     <div class="col-md-3 form-group required ">
-      <label class="control-label label-page">Report</label>
+      <label class="control-label label-page">{{'Report' | translateOrgSpecific }}</label>
       <ejs-dropdownlist (change)="onTextChange()" required #report="ngModel" name="report" [dataSource]='reportTypeList'
         [fields]="{text: 'codeValue', value: 'codeId'}" [(ngModel)]="reportType" 
         [class.is-invalid]="report.invalid && report.touched" tabindex="1" style="font-size: 12px;"></ejs-dropdownlist>
     </div>
 
     <div class="col-md-3 form-group required ">
-      <label class="control-label label-page">Clinic</label>
+      <label class="control-label label-page">{{'Clinic' | translateOrgSpecific }}</label>
       <ejs-dropdownlist *ngIf="reportType=='Appointment Types'" required #clinic="ngModel" name="clinic" [dataSource]='clinicList'
         [fields]="{text: 'clinicName', value: 'clinicId'}" [(ngModel)]="clinicId"
         [class.is-invalid]="clinic.invalid && clinic.touched" tabindex="2"></ejs-dropdownlist>
@@ -26,7 +26,7 @@
 
     </div>
     <div class="col-md-3 form-group required">
-      <label class="control-label label-page">From</label>
+      <label class="control-label label-page">{{'From' | translateOrgSpecific }}</label>
       <div class="input-group">
 
 
@@ -42,7 +42,7 @@
 
     </div>
     <div class="col-md-3 form-group required">
-      <label class="control-label label-page">To</label>
+      <label class="control-label label-page">{{'To' | translateOrgSpecific }}</label>
       <div class="input-group ">
         <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ded="bsDatepicker"
           [(ngModel)]="endDate" [ngModelOptions]="{standalone: true}" tabindex="4">
@@ -58,8 +58,8 @@
   </div>
 
   <div class="pt-3 pb-3" align="right" >
-    <button *ngIf="reportType==reporttypes.type_appointmenttype" class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicId || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">Submit</button>
-     <button *ngIf="!reportType || reportType !=reporttypes.type_appointmenttype" class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicIds || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">Submit</button>
+    <button *ngIf="reportType==reporttypes.type_appointmenttype" class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicId || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">{{'Submit' | translateOrgSpecific }}</button>
+     <button *ngIf="!reportType || reportType !=reporttypes.type_appointmenttype" class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicIds || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">{{'Submit' | translateOrgSpecific }}</button>
   </div>
 </div>
 

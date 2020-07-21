@@ -7,7 +7,7 @@
     <form [formGroup]="userform" class="col-md-12">
         <div class="row">
             <div class="col-md-2 form-group required">
-                <label class="control-label label-page" for="firstName">First Name</label>
+                <label class="control-label label-page" for="firstName">{{'FirstName' | translateOrgSpecific }}</label>
             </div>
             <div class="col-md-4 form-group required">
                 <input type="text" required formControlName="firstName" style="width: 100%;"
@@ -17,7 +17,7 @@
         </div>
         <div class="row">
             <div class="col-md-2 form-group required">
-                <label class="control-label label-page" for="lastName">Last name</label>
+                <label class="control-label label-page" for="lastName"> {{'LastName' | translateOrgSpecific }}</label>
             </div>
             <div class="col-md-4 form-group required">
                 <input type="text" formControlName="lastName" style="width: 100%;"
@@ -27,7 +27,7 @@
         </div>
         <div class="row">
             <div class="col-md-2 form-group required">
-                <label class="control-label label-page" for="email">Email</label>
+                <label class="control-label label-page" for="email">{{'Email' | translateOrgSpecific }}</label>
             </div>
             <div class="col-md-4 form-group required">
                 <input type="email" formControlName="email" style="width: 100%;"
@@ -38,7 +38,7 @@
         </div>
         <div class="row">
             <div class="col-md-2 form-group">
-                <label for="phone" class="control-label label-page">Phone number</label>
+                <label for="phone" class="control-label label-page">{{'PhoneNumber' | translateOrgSpecific }}</label>
             </div>
             <div class="col-md-4 form-group">
                 <input type="text" [value]="userform.get('phone').value | tel" formControlName="phone" style="width: 100%;" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
@@ -47,7 +47,7 @@
         </div>
         <div class="row">
             <div class="col-md-2 form-group">
-                <label for="phone" class="control-label label-page">Date of Birth</label>
+                <label for="dob" class="control-label label-page">{{'DateOfBirth' | translateOrgSpecific }}</label>
             </div>
             <div class="col-md-4">
                 <div class="input-group">
@@ -62,7 +62,7 @@
         </div>
         <div class="row">
             <div class="col-md-2 form-group">
-                <label for="age" class="control-label label-page">Age</label>
+                <label for="age" class="control-label label-page">{{'Age' | translateOrgSpecific }}</label>
             </div>
             <div class="col-md-4 form-group">
                 <input type="text" formControlName="age" style="width: 100%;"
@@ -71,7 +71,7 @@
         </div>
         <div class="row">
             <div class="col-md-2 form-group">
-                <label for="address1" class="control-label label-page">Address 1</label>
+                <label for="address1" class="control-label label-page">{{'Address1' | translateOrgSpecific }}</label>
             </div>
             <div class="col-md-4 form-group">
                 <input type="text" formControlName="address1" style="width: 100%;"
@@ -80,7 +80,7 @@
         </div>
         <div class="row">
             <div class="col-md-2 form-group">
-                <label for="address2" class="control-label label-page">Address 2</label>
+                <label for="address2" class="control-label label-page">{{'Address2' | translateOrgSpecific }}</label>
             </div>
             <div class="col-md-4 form-group">
                 <input type="text" formControlName="address2" style="width: 100%;"
@@ -89,7 +89,7 @@
         </div>
         <div class="row">
             <div class="col-md-2 form-group">
-                <label for="city" class="control-label label-page">City</label>
+                <label for="city" class="control-label label-page">{{'City' | translateOrgSpecific }}</label>
             </div>
             <div class="col-md-4 form-group">
                 <input type="text" formControlName="city" style="width: 100%;"
@@ -98,7 +98,7 @@
         </div>
         <div class="row">
             <div class="col-md-2 form-group">
-                <label for="state" class="control-label label-page">State</label>
+                <label for="state" class="control-label label-page">{{'State' | translateOrgSpecific }}</label>
             </div>
             <div class="col-md-4 form-group">
 
@@ -117,7 +117,7 @@
         </div>
         <div class="row">
             <div class="col-md-2 form-group required">
-                <label class="control-label label-page" for="clinics">Clinics</label>
+                <label class="control-label label-page" for="clinics">{{ 'Clinics' | translateOrgSpecific }}</label>
             </div>
             <div class="col-md-4 form-group required">
                 <multi-select-dropdown formControlName="clinics" [textField]="'clinicName'" [valueField]="'clinicId'"
@@ -140,7 +140,7 @@
         </div>
         <div class="row" *ngIf="isOrgAdmin">
             <div class="col-md-2 form-group required">
-                <label class="control-label label-page" for="timeZone">Time zone</label>
+                <label class="control-label label-page" for="timeZone">{{ 'TimeZone' | translateOrgSpecific }}</label>
             </div>
             <div class="col-md-4 form-group required">
                 <ejs-dropdownlist formControlName="timeZone"  name="timeZone" [dataSource]='timeZoneList'
@@ -156,11 +156,11 @@
             <div class="col-md-6 " align='right'>
                 <div>
                     <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
-                        routerLink="/app/patient/list">Cancel</button>
+                        routerLink="/app/patient/list">{{ 'Cancel' | translateOrgSpecific }}</button>
 
                     <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
                         (click)="savePatient(); "
-                        [disabled]="userform.invalid || (isEnableClientMap && role != ClinicianLabel && ! userInfo.clinicianId ) || ( !userform.controls['clinics'].value)">Save</button>
+                        [disabled]="userform.invalid || (isEnableClientMap && role != ClinicianLabel && ! userInfo.clinicianId ) || ( !userform.controls['clinics'].value)">{{ 'Save' | translateOrgSpecific }}</button>
                 </div>
             </div>
 

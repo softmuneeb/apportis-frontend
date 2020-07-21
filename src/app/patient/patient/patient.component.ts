@@ -13,6 +13,7 @@ import { OrgService } from 'src/app/organization/org.service';
 import { Constants } from 'src/app/app.constants';
 import { DatePipe } from '@angular/common';
 import { TelPipe } from 'src/app/common/pipes/tel.pipe';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
     selector: 'app-patient',
@@ -51,7 +52,8 @@ export class PatientComponent implements OnInit {
         , private orgService: OrgService
         , public datepipe: DatePipe,
         private notifier: NotifierService,
-        private tel :TelPipe) { }
+        private tel :TelPipe
+        ,private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
     ngOnInit(): void {
         this.userId = 0;
@@ -215,12 +217,12 @@ export class PatientComponent implements OnInit {
                             this.savePatients(this.userInfo)
                         }
                         else {
-                            this.notifier.notify('error', 'You can not unmap the '+this.ClinicianLabel+' since there are appointment scheduled for  ' + cliniciandata);
+                            this.notifier.notify('error', this.translateOrgSpecific.transform("CannotMapClinicianAppointment1") +this.ClinicianLabel+this.translateOrgSpecific.transform("CannotMapClinicianAppointment2") + cliniciandata);
                         }
                     });
                 }
                 else {
-                    this.notifier.notify('error', 'You can not unmap the clinics since there are appointment schduled for ' + clinicsdata);
+                    this.notifier.notify('error', this.translateOrgSpecific.transform("CannotMapMessage") + clinicsdata);
                 }
             });
         }
@@ -235,12 +237,12 @@ export class PatientComponent implements OnInit {
         this.patientService.savePatient(userInfo).subscribe((data: any) => {
             if (data == "success") {
                 this.notifier.getConfig().behaviour.autoHide = 5000;
-                this.notifier.notify('success',  this.ClientLabel+' information has been saved!')
+                this.notifier.notify('success',  this.ClientLabel+this.translateOrgSpecific.transform("SaveSuccessMessage"))
                 this.router.navigate(['app/patient/list']);
             }
             else if (data == "exists") {
 
-                this.notifier.notify('error', 'Email address already exists, please use a different email.');
+                this.notifier.notify('error',this.translateOrgSpecific.transform("EmailAlreadyExists") );
             }
 
 
