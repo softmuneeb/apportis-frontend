@@ -59,6 +59,8 @@
     "ClientNotReadyMsg":"Client is not ready yet. Please try again after sometime.",
     "AppointmentCancelledMsg":"Appointment information has been cancelled",
     "ClinicianName":"Clinician Name",
+    "ClinicianNotReadyMsg":"Clinician is not ready yet. Please try again after sometime.",
+    "ConnectionNotEstablishedMsg":"Connection to the server is not established. Please try again after some time.",
 
 
 

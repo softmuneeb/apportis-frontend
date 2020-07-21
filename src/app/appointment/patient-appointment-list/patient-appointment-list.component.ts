@@ -9,6 +9,7 @@ import { NotifierService } from 'angular-notifier';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { AdminService } from 'src/app/user/admin.service';
 import { Constants } from 'src/app/app.constants';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 
 @Component({
@@ -31,8 +32,6 @@ export class PatientAppointmentListComponent implements OnInit {
   role: string;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   showAppointmentBtn: boolean = false;
-  ClinicianLabel: string = Constants.Clinician;
-  ClientLabel: string = Constants.Client;
 
 
   constructor(private userService: UserService
@@ -40,39 +39,17 @@ export class PatientAppointmentListComponent implements OnInit {
     , private router: Router
     , private notifier: NotifierService
     , private apportisService: ApportisHubService
-    , private adminService: AdminService) { }
+    , private adminService: AdminService
+    , private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
   ngOnInit() {
     this.getUserRole();
     this.getAppointmentList();
     this.getPastAppointmentList();
     this.getCancelledAppointmentList();
-    this.getOrgisCAAorNot();
   }
 
-  public getOrgisCAAorNot() {
-
-    if (this.userService.CurrentUser) {
-
-      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-        this.ClinicianLabel = Constants.CaseManager;
-        this.ClientLabel = Constants.Participants;
-
-      }
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-        if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-            this.ClinicianLabel = Constants.CaseManager;
-            this.ClientLabel = Constants.Participants;
-
-          }
-          userLoaded.unsubscribe();
-        }
-      })
-    }
-  }
+  
 
   getUserRole() {
     this.userService.getUserInfo().subscribe(
@@ -113,7 +90,7 @@ export class PatientAppointmentListComponent implements OnInit {
       }, { timeout: 3000 });
     }
     else {
-      this.msgbox.alert('Connection to the server is not established. Please try again after some time.', '');
+      this.msgbox.alert('', this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"));
     }
     // this.apportisHubService.sendMessage('Checkin', element.appointmentId);
 
@@ -141,7 +118,7 @@ export class PatientAppointmentListComponent implements OnInit {
       }
       else {
         console.log(info.appointmentId);
-        this.notifier.notify("error", this.ClinicianLabel + " is not ready yet. Please try again after sometime.")
+        this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianNotReadyMsg"));
       }
     })
   }
@@ -191,7 +168,7 @@ export class PatientAppointmentListComponent implements OnInit {
     this.appointmentService.cancelAppointment(this.itemTobeDeleted).subscribe(
       (data: any) => {
         this.getAppointmentList();
-        this.notifier.notify('success', 'Appointment information has been cancelled')
+        this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentCancelledMsg"))
         this.deleteConfirm = false;
         this.getCancelledAppointmentList();
       });

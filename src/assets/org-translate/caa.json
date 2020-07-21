@@ -58,6 +58,8 @@
     "ClientNotReadyMsg":"Participant is not ready yet. Please try again after sometime.",
     "AppointmentCancelledMsg":"Appointment information has been cancelled",
     "ClinicianName":"Case Manager Name",
+    "ClinicianNotReadyMsg":"Case Manager is not ready yet. Please try again after sometime.",
+    "ConnectionNotEstablishedMsg":"Connection to the server is not established. Please try again after some time.",
     
 
 
