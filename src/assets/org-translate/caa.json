@@ -86,6 +86,9 @@
     "AppointmentFor":"Appointment for",
     "On":"on",
     "AppointmentHasBeenSavedMsg":"Appointment has been saved!",
+    "Invite":"Invite",
+    "PleaseEnterValidEmailMsg":"Please enter the valid email!",
+    "PleaseEnterNameMsg":"Please enter name",
     
 
 

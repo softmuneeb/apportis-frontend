@@ -2,6 +2,7 @@ import { Component, OnInit, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { PatientService } from 'src/app/patient/patient.service';
 import { NotifierService } from 'angular-notifier';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-invite-popup',
@@ -21,7 +22,7 @@ export class InvitePopupComponent implements OnInit {
   constructor(public activeModal: NgbActiveModal,
     public patientService: PatientService,
     private notifier: NotifierService,
-
+    private translateOrgSpecific: TranslateOrgSpecificPipe
   ) { }
 
   ngOnInit() {
@@ -55,11 +56,11 @@ export class InvitePopupComponent implements OnInit {
 
     if (email == undefined || email == null || email == "") {
       this.notifier.getConfig().behaviour.autoHide = 5000;
-      this.notifier.notify('error', 'Please enter the valid email!');
+      this.notifier.notify('error', this.translateOrgSpecific.transform("PleaseEnterValidEmailMsg"));
     }
     else if (this.name == undefined || this.name == null || this.name == "") {
       this.notifier.getConfig().behaviour.autoHide = 5000;
-      this.notifier.notify('error', 'Please enter name');
+      this.notifier.notify('error', this.translateOrgSpecific.transform("PleaseEnterNameMsg"));
 
     }
 
