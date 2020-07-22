@@ -185,7 +185,7 @@
     "ScheduleDeleteSuccessMessage":"Appoinment schedule has been deleted.",
     "ErrorMessageScheduleDeleteRelatedAppoinment":"You can not delete this schedule , since it is already associated with existing appointment(s)!",
     "EndDateGreaterThanStartDate":"End Date should be greater than Start Date!.",
-    "DateOverlappedError":"Date Overlapped. Please select another date range!.",
+    "DateOverlappedError":"Date overlapped. Please select another date range.",
     "WarningMessageForEditScheduleRelatedAppoinment":"You can not edit schedule  , since it is already associated with existing appointment(s)!",
     "AddSchedule":"Add Schedule",
     "From":"From",
