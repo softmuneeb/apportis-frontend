@@ -51,7 +51,9 @@ export class SignupCaseQuestionAnswerComponent implements OnInit {
 
   }
 
-
+  onSubmit(){
+    
+  }
   
   // public showTab(n) {
   //   // This function will display the specified tab of the form ...
