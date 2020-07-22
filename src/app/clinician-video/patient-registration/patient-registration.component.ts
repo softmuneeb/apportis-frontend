@@ -8,6 +8,7 @@ import { AddressInfo } from 'src/app/user/AddressInfo';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Constants } from 'src/app/app.constants';
 import { UserService } from 'src/app/user/user.service';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 
 @Component({
@@ -23,11 +24,12 @@ export class PatientRegistrationComponent implements OnInit {
   public patientRegisterform: FormGroup;
   public userInfo: UserInfo = new UserInfo();
   submitted = false;
-  ClientLabel: string=Constants.Client;
+ // ClientLabel: string=Constants.Client;
   constructor(private fb: FormBuilder,
     private patientService: PatientService,
     private notifier: NotifierService,
     private userService :UserService,
+    private translateOrgSpecific: TranslateOrgSpecificPipe,
     // public dialogRef: MatDialogRef<PatientRegistrationComponent>,
     public activeModal: NgbActiveModal
    ) {
@@ -49,34 +51,9 @@ export class PatientRegistrationComponent implements OnInit {
     });
     
  
-    this.getOrgisCAAorNot();
   }
 
-  public getOrgisCAAorNot() {
-
-    if (this.userService.CurrentUser) {
-
-      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-        this.ClientLabel = Constants.Participants;
-
-      }
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-        if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-            this.ClientLabel = Constants.Participants;
-
-          }
-          userLoaded.unsubscribe();
-        }
-      })
-    }
-  }
-
- 
-
-
+  
   get f() { return this.patientRegisterform.controls; }
 
   public savePatient() {
@@ -105,14 +82,14 @@ export class PatientRegistrationComponent implements OnInit {
     this.patientService.saveAnonymousPatient(this.userInfo).subscribe((data: any) => {
       if (data.apportisUserId != null) {
         this.notifier.getConfig().behaviour.autoHide = 5000;
-        this.notifier.notify('success', this.ClientLabel +' information has been saved!')
+        this.notifier.notify('success', this.translateOrgSpecific.transform("ClientInfoSavedMsg"));
         this.saveclickEvent.emit(data);
         this.activeModal.close(data);
 
       }
       if (data.apportisUserId == null) {
         
-        this.notifier.notify('error', 'Email address already exists, please use a different email.');
+        this.notifier.notify('error', this.translateOrgSpecific.transform("EmailAlreadyExists"));
       }
     })
   }

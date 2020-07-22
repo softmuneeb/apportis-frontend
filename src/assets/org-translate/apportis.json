@@ -89,6 +89,9 @@
     "Invite":"Invite",
     "PleaseEnterValidEmailMsg":"Please enter the valid email!",
     "PleaseEnterNameMsg":"Please enter name",
+    "RegisterClient":" Register Client",
+    "Phone":"Phone",
+    "ClientInfoSavedMsg":"Client information has been saved!",
 
 
 
