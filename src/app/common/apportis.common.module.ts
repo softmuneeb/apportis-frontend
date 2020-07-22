@@ -19,6 +19,7 @@ import { ClinicianPopupComponent } from './clinician-popup/clinician-popup.compo
 import { TelPipe } from './pipes/tel.pipe';
 import { TranslateOrgSpecificPipe } from './pipes/translate-org-specific.pipe';
 import { TranslateSignInPipe } from './pipes/translate-sign-in.pipe';
+import { OptionControlComponent } from './option-control/option-control.component';
 
 @NgModule({
     declarations: [
@@ -35,7 +36,8 @@ import { TranslateSignInPipe } from './pipes/translate-sign-in.pipe';
         ClinicianPopupComponent,
         TelPipe,
         TranslateOrgSpecificPipe,
-        TranslateSignInPipe
+        TranslateSignInPipe,
+        OptionControlComponent
     ],
     imports: [
         CommonModule,
@@ -61,7 +63,8 @@ import { TranslateSignInPipe } from './pipes/translate-sign-in.pipe';
         ApportisCalendarComponent,
         TelPipe,
         TranslateOrgSpecificPipe,
-        TranslateSignInPipe
+        TranslateSignInPipe,
+        OptionControlComponent
     ],
     providers: [TelPipe,
         TranslateOrgSpecificPipe],
