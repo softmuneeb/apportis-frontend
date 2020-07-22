@@ -6,6 +6,7 @@ import { UserToken } from '../UserToken';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NotifierService } from "angular-notifier";
 import { OrgService } from 'src/app/organization/org.service';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-reset-password',
@@ -21,7 +22,7 @@ export class ResetPasswordComponent implements OnInit {
   url: any;
   userInfo: UserInfo = new UserInfo();
 
-  constructor(private userService: UserService, private router: Router, private route: ActivatedRoute,
+  constructor(private userService: UserService, private router: Router, private route: ActivatedRoute, private translateOrgSpecific: TranslateOrgSpecificPipe,
     private notifier: NotifierService, private orgservice: OrgService) { 
       this.url = window.location.hostname;
     }
@@ -42,9 +43,9 @@ export class ResetPasswordComponent implements OnInit {
       (err: HttpErrorResponse) => {
         
         if (err.status === 500) {
-          this.notifier.notify('error', 'Invitation Expired or Already Used.');
+          this.notifier.notify('error', this.translateOrgSpecific.transform("InvitationExpiredOrAlreadyUsed"));
         } else {
-          this.notifier.notify('error', 'oops, something went wrong. Please try again later');
+          this.notifier.notify('error', this.translateOrgSpecific.transform("SomethingWentWrongMsg"));
         }
       }
     );

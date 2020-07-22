@@ -97,6 +97,16 @@
     "Ok":"OK",
     "Dashboard":"Dashboard",
     "NoAvailableAnnouncementMsg":"You don't have any available announcement.",
+    "Previous":"Previous",
+    "InvitationExpiredOrAlreadyUsed":"Your invitation is expired or already used.",
+    "PleaseEnterYourNewPassword":"Please enter your new password",
+    "NewPassword":"New Password",
+    "ConfirmPassword":"Confirm Password",
+    "TokenExpiredOrNotExist":"Your token is expired or does not exist. Please try again later!",
+    "SomethingWentWrongMsg":"oops, something went wrong. Please try again later",
+    "PasswordsNotMatch":"Your passwords did not match. Please try again!",
+    "RedirectYouBackToSignInMsg":"Success! We will now redirect you back to sign in.",
+    "PleaseEnterYourEmailAddress":"Please enter your email address",
 
 
 

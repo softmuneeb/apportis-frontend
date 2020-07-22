@@ -7,6 +7,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { NotifierService } from "angular-notifier";
 import { OrgService } from 'src/app/organization/org.service';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-new-password',
@@ -29,6 +30,7 @@ export class NewPasswordComponent implements OnInit {
     private router: Router, 
     private route: ActivatedRoute,
     private notifier: NotifierService,
+    private translateOrgSpecific: TranslateOrgSpecificPipe,
     private orgservice: OrgService) {
       this.url = window.location.hostname;
      }
@@ -61,16 +63,16 @@ export class NewPasswordComponent implements OnInit {
         (err: HttpErrorResponse) => {
           
           if (err.status === 500) {
-            this.notifier.notify('error', 'Invitation Expired or Already Used.');
+            this.notifier.notify('error', this.translateOrgSpecific.transform("InvitationExpiredOrAlreadyUsed"));
             //window.alert('Invitation Expired or Already Used.');
           } else {
-            this.notifier.notify('error', 'oops, something went wrong. Please try again later');
+            this.notifier.notify('error', this.translateOrgSpecific.transform("SomethingWentWrongMsg"));
             //window.alert("oops, something went wrong. Please try again later");
           }
         }
       );
     } else {
-      this.notifier.notify('error', 'Your passwords did not match. Please try again!');
+      this.notifier.notify('error', this.translateOrgSpecific.transform("PasswordsNotMatch"));
       //window.alert("Your passwords did not match. Pleas try again!")
     }
   }
