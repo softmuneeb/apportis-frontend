@@ -79,6 +79,13 @@
     "NoRecordsFound":"No Records Found",
     "NewClinic":"New Clinic",
     "EditClinic":"Edit Clinic",
+    "BookAppointment":"Book Appointment",
+    "Type":"Type",
+    "DurationMinutes":"Duration (minutes)",
+    "NoAvailableTimings":"No available timings",
+    "AppointmentFor":"Appointment for",
+    "On":"on",
+    "AppointmentHasBeenSavedMsg":"Appointment has been saved!",
     
 
 

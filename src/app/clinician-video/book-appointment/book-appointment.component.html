@@ -2,7 +2,7 @@
 
   <div class="row " style="margin-bottom: 20px;">
     <div class="col-md-10 popupHeading">
-      <span>Book Appointment</span>
+      <label>{{'BookAppointment' | translateOrgSpecific}}</label>
     </div>
     <div class="col-md-2">
       <a style="cursor: pointer;" (click)="onClose()"><i class="fas fa-times closebtn"></i></a>
@@ -10,20 +10,20 @@
   </div>
 
   <div class="row">
-    <div class="col-md-6" style="padding-left:8px;">
+    <div class="col-md-6" style="padding-left:16px;">
       <div *ngIf="patientDetails">
         <label for="name"><b>{{patientDetails.displayName}}</b></label><br />
         <label for="address">{{patientDetails.address1}},</label><br />
         <label for="">{{patientDetails.city}},{{patientDetails.state}} {{patientDetails.zipCode}}</label><br />
         <label for="email">{{patientDetails.email}}</label><br />
-        <label for="phone">{{patientDetails.phone}}</label>
+        <label for="phone">{{patientDetails.phone | tel}}</label>
       </div>
     </div>
     <div class="col-md-6">
       <div>
         <div class="row">
           <div class="col-md-12" style="text-align: left;">
-            <label for="clinic">Clinic :</label>
+            <label for="clinic">{{'Clinic' | translateOrgSpecific}} :</label>
           </div>
           <div class="col-md-12">
             <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
@@ -35,7 +35,7 @@
 
         <div class="row">
           <div class="col-md-12" style="text-align: left;">
-            <label for="type">Type :</label>
+            <label for="type">{{'Type' | translateOrgSpecific}} :</label>
           </div>
           <div class="col-md-12">
 
@@ -48,7 +48,7 @@
 
         <div class="row">
           <div class="col-md-12" style="text-align: left;">
-            <label for="duration">Duration (minutes) :</label>
+            <label for="duration">{{'DurationMinutes' | translateOrgSpecific}} :</label>
           </div>
           <div class="col-md-12">
 
@@ -86,7 +86,7 @@
           </div>
         </div>
         <div *ngIf="schedules.length==0" class="schedule" style="max-height: 280px;">
-          <span>No available timings</span>
+          <span>{{'NoAvailableTimings' | translateOrgSpecific}}</span>
         </div>
       </div>
     </div>
@@ -96,11 +96,11 @@
   <div *ngIf="patientDetails ">
     <div class="row confirm" *ngIf="viewConfirm || appointmentId">
       <div class="col-md-10">
-        <label for="">Appointment for {{patientDetails.displayName}} on {{selectedDate | date:'d MMM, y'}}
+        <label for="">{{'AppointmentFor' | translateOrgSpecific}} {{patientDetails.displayName}} {{'On' | translateOrgSpecific}} {{selectedDate | date:'d MMM, y'}}
           {{time}}</label>
       </div>
       <div class="col-md-2">
-        <button class="btn btn-apportis-primary-theme" style="float: right;" (click)="onConfirm()">Confirm</button>
+        <button class="btn btn-apportis-primary-theme" style="float: right;" (click)="onConfirm()">{{'Confirm' | translateOrgSpecific}}</button>
       </div>
     </div>
   </div>

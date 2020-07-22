@@ -9,6 +9,7 @@ import { Appointment } from 'src/app/appointment/appointment';
 import { NotifierService } from 'angular-notifier';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DatePipe } from '@angular/common';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 @Component({
   selector: 'app-book-appointment',
   templateUrl: './book-appointment.component.html',
@@ -43,7 +44,8 @@ export class BookAppointmentComponent implements OnInit {
     // public dialogRef: MatDialogRef<BookAppointmentComponent>,
     private notifier: NotifierService,
     public activeModal: NgbActiveModal,
-    private datepipe: DatePipe
+    private datepipe: DatePipe,
+    private translateOrgSpecific: TranslateOrgSpecificPipe
   ) { }
 
   ngOnInit() {
@@ -220,7 +222,7 @@ export class BookAppointmentComponent implements OnInit {
 
     this.appointmentService.createAppointment(appt).subscribe((data) => {
       this.notifier.getConfig().behaviour.autoHide = 5000;
-      this.notifier.notify('success', 'Appointment has been saved!')
+      this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentHasBeenSavedMsg"));
       this.activeModal.close();
     })
   }

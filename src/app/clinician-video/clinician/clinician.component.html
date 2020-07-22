@@ -225,7 +225,7 @@
                   {{patientdetails.address1}},{{patientdetails.address2}}<br>
                   {{patientdetails.city}},{{patientdetails.state}}-{{patientdetails.zipCode}}<br>
                   {{patientdetails.email}}<br>
-                  {{patientdetails.phone}}<br>
+                  {{patientdetails.phone | tel}}<br>
                 </span>
                 <span *ngIf="!patientdetails">
                   No records Found !
