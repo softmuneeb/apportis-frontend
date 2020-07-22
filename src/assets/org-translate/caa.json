@@ -92,6 +92,9 @@
     "RegisterClient":"Register Participant",
     "Phone":"Phone",
     "ClientInfoSavedMsg":"Participant information has been saved!",
+    "AppointmentNote":"Appointment Note",
+    "NoNotesAvailable":"No notes available",
+    "Ok":"OK",
     
 
 

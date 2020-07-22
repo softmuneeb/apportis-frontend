@@ -1,7 +1,7 @@
 <div class="container paddingtop ">
   <div class="container">
     <div style="padding-bottom: 0.75rem!important;">
-      <span class="popupHeading"><b>Notes</b></span>
+      <span class="popupHeading"><b>{{'Notes' | translateOrgSpecific}}</b></span>
       <a (click)="close()"><i class="fas fa-times closebtn"></i></a>
     </div>
     <div class="popup" *ngIf="patientNote.length">
@@ -21,7 +21,7 @@
             </div>
 
             <div class="noteContent" *ngIf="list.appointmentNote">
-             Appointment Note: {{list.appointmentNote}} 
+             {{'AppointmentNote' | translateOrgSpecific}}: {{list.appointmentNote}} 
             </div>
 
           </div>
@@ -29,7 +29,7 @@
       </div>
     </div>
     <div *ngIf="patientNote.length == 0" style="height: 350px;">
-      <label>No notes available</label>
+      <label>{{'NoNotesAvailable' | translateOrgSpecific}}</label>
     </div>
   </div>
 </div>
