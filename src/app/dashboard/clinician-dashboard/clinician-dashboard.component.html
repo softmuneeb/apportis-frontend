@@ -1,6 +1,6 @@
 <div class="row page-header">
   <div class="col-md-3">
-    <span>Dashboard</span>
+    <span>{{'Dashboard' | translateOrgSpecific}}</span>
   </div>
 </div>
 
@@ -20,5 +20,5 @@
 </div>
 
 <div align="center" *ngIf="noAvailAnnouncement">
-  You don't have any available announcement.
+ {{'NoAvailableAnnouncementMsg' | translateOrgSpecific}}
 </div>

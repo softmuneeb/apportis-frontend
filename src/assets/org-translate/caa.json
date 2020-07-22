@@ -95,6 +95,8 @@
     "AppointmentNote":"Appointment Note",
     "NoNotesAvailable":"No notes available",
     "Ok":"OK",
+    "Dashboard":"Dashboard",
+    "NoAvailableAnnouncementMsg":"You don't have any available announcement.",
     
 
 
