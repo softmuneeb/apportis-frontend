@@ -1,5 +1,5 @@
 {
-    "EmailAddress":"Email address",
+    "EmailAddress":"Email Address",
     "Password":"Password",
     "ForgotPassword":"Forgot password",
     "GetHelpNow":"GET HELP NOW",
@@ -244,6 +244,117 @@
     "SaveSuccessMessage":" information has been saved!"
     
     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    , "Signup" :"Sign Up"  ,
+    "Next":"Next",
+    "Age":"Age",
+    "DateOfBirth":"Date of Birth",
+    "Submit":"Submit"
+
 
 
 }

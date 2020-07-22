@@ -73,6 +73,7 @@ body {
     color: #fff;
     font-size: 13px;
 }
+
 .btn-apportis-primary-theme{
     background-color: var(--btn-apportis-color);
     color: #fff;
@@ -621,5 +622,11 @@ height: 20px;
         right: 30px !important;
     }
     
+    }
+
+    .SignUpLabel{
+        color: #0eafb5;
+        font-size: 16px;
+     
     }
 

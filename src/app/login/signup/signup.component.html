@@ -1,0 +1,104 @@
+<div class="signup-form-div">
+
+  <div class="row" style="margin-right:0px;margin-left:0px;">
+    <div class="offset-md-4 col-md-4 " style="margin-top: 3%">
+
+      <div class="pt-5 pl-5 pr-5 bg-apportis-secondary" style="margin-top: 2%">
+        <div class="text-center mb-4">
+          <img *ngIf="orgUrl" src={{orgUrl}} alt="logo-dark" style="width:50%;height:50%">
+        </div>
+
+        <div style="color: black; padding-bottom: 10px;">{{ 'Signup' | translateSignIn }} </div>
+        <form [formGroup]="signupForm" autocomplete="off">
+
+          <div class="form-group required">
+            <label for="FirstName " class="control-label">{{ 'FirstName' | translateSignIn }}</label>
+            <input formControlName="firstName" name="FirstName" type="text" class="form-control" id="FirstName" required
+              tabindex="1" [ngClass]="{ 'is-invalid': (f.firstName.touched||submitted)  && f.firstName.errors }">
+
+          </div>
+          <div class="form-group required">
+            <label for="LastName" class="control-label">{{ 'LastName' | translateSignIn }}</label>
+            <input formControlName="lastName" name="LastName" type="text" class="form-control" id="LastName" required
+              tabindex="2" [ngClass]="{ 'is-invalid': (f.lastName.touched||submitted)  && f.lastName.errors }">
+
+          </div>
+          <div class="form-group">
+            <label for="PhoneNumber">{{ 'PhoneNumber' | translateSignIn }}</label>
+            <input formControlName="phoneNumber" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+              [value]="signupForm.get('phoneNumber').value | tel" name="PhoneNumber" maxlength="12" type="text"
+              tabindex="3" class="form-control" id="PhoneNumber"
+              [ngClass]="{ 'is-invalid': (f.phoneNumber.touched||submitted)  && f.phoneNumber.errors }">
+
+          </div>
+          <div class="form-group required ">
+            <label class="control-label" for="email">{{ 'EmailAddress' | translateSignIn |titlecase }}</label>
+            <input formControlName="email" name="email" type="email" tabindex="4" class="form-control" id="email"
+              aria-describedby="emailHelp" required
+              [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
+
+          </div>
+          <div class="form-group required">
+
+            <label class="control-label" for="Dob"
+              style="margin-bottom: 14px;">{{ 'DateOfBirth' | translateSignIn |titlecase }}</label>
+
+            <div class="input-group">
+
+
+              <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
+                formControlName="dob" tabindex="5" (bsValueChange)="onValueChange($event)">
+
+              <div class="input-group-append cal-icon">
+                <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()"
+                  type="button">
+
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="Age">{{ 'Age' | translateSignIn }}</label>
+            <input formControlName="age" name="Age" type="text" class="form-control" id="Age" disabled>
+          </div>
+          <button (click)="Next()" style="width:100%;display: inline-block;" [disabled]="signupForm.invalid"
+            class="btn btn-apportis-primary btn-block mb-3" tabindex="6">{{ 'Next' | translateSignIn }}</button>
+          <div class="mb-3" align="center"> <a class="SignUpLabel"
+              routerLink="/signin">{{ 'Cancel' | translateSignIn }}</a>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="case-question-div" style="display: none">
+  <div class="row" style="margin-right:0px;margin-left:0px;">
+    <div class="offset-md-3 col-md-6" style="margin-top: 3%">
+
+      <div class="pt-5 pl-5 pr-5 bg-apportis-secondary" style="margin-top: 2%">
+        <div class="text-center mb-4">
+          <img *ngIf="orgUrl" src={{orgUrl}} alt="logo-dark" style="width:30%;height:30%">
+        </div>
+     
+        <div class="row">
+          <div class="col-md-6">
+            <button (click)="prev()" style="width:150px; display: inline-block;"
+            class="btn btn-apportis-primary btn-block mb-3" tabindex="6">Previous</button>
+  
+          </div>
+          <div class="col-md-6" style="text-align: right;">
+
+          <button (click)="onSubmit()" style="width:150px; display: inline-block;"
+          class="btn btn-apportis-primary btn-block mb-3" tabindex="6">Submit</button>
+        </div>
+
+        </div>
+     
+      </div>
+
+    </div>
+  </div>
+
+</div>

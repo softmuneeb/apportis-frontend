@@ -42,6 +42,7 @@ export class SigninComponent implements OnInit {
   ClinicianLabel: string = Constants.Clinician;
   orgId: number = 0;
   orgName: string = null;
+  Is_Caa: boolean=false;
   constructor(private userService: UserService
     , private fb: FormBuilder
     , private router: Router
@@ -54,12 +55,15 @@ export class SigninComponent implements OnInit {
     private orgservice: OrgService) {
     this.getIpAddress();
     this.url = window.location.hostname;
+
   }
 
   ngOnInit() {
 
+
     var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
+      console.log("res",res);
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
       this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
       this.orgName = res.clinicalOrgName;
@@ -280,6 +284,7 @@ export class SigninComponent implements OnInit {
     var json = Constants.Apportis;
     if (orgName == Constants.LancasterFairfieldCAA) {
       json = Constants.CAA;
+      this.Is_Caa=true;
     }
     this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
       this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);

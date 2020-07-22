@@ -11,6 +11,9 @@ import { SecretcodePopupComponent } from './signin/secretcode-popup/secretcode-p
 import {MatButtonModule} from '@angular/material/button'; 
 import { MatDividerModule } from '@angular/material';
 import { ErrorPageComponent } from './error-page/error-page.component';
+import { SignupComponent } from './signup/signup.component';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { SignupCaseQuestionAnswerComponent } from './signup-case-question-answer/signup-case-question-answer.component';
 
 @NgModule({
     declarations: [
@@ -19,7 +22,9 @@ import { ErrorPageComponent } from './error-page/error-page.component';
         ResetPasswordComponent,
         RedirectComponent,
         SecretcodePopupComponent,
-        ErrorPageComponent
+        ErrorPageComponent,
+        SignupComponent,
+        SignupCaseQuestionAnswerComponent
     ],
     imports: [
         CommonModule, 
@@ -28,7 +33,9 @@ import { ErrorPageComponent } from './error-page/error-page.component';
         ReactiveFormsModule,
         ApportisCommonModule,
         MatDividerModule ,
-        MatButtonModule    
+        MatButtonModule  ,
+        BsDatepickerModule.forRoot()
+  
     ],
     exports: [],
     providers: [],
