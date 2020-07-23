@@ -24,3 +24,5 @@ pipelines:
                 ACL: 'public-read'
                 DELETE_FLAG: 'true'
                 EXTRA_ARGS: '--quiet'
+                DISTRIBUTION_ID: $AWS_DIST_ID_DEV
+                PATHS: '/*'
