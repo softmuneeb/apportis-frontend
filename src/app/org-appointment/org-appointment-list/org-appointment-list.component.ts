@@ -4,6 +4,7 @@ import { NotifierService } from "angular-notifier";
 import { OrgAppointmentService } from '../org-appointment.service';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { UserService } from 'src/app/user/user.service';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 
 @Component({
@@ -32,8 +33,9 @@ export class OrgAppointmentListComponent implements OnInit {
     itemTobeDeleted: any;
     is_clinic_admin: boolean = false;
     constructor(private apptService: OrgAppointmentService
-        , private router: Router, private notifier: NotifierService,
-        private userService: UserService) {
+        , private router: Router, private notifier: NotifierService
+        , private userService: UserService
+        , private translateOrgSpecific: TranslateOrgSpecificPipe) {
 
     }
     ngOnInit() {
@@ -73,11 +75,11 @@ export class OrgAppointmentListComponent implements OnInit {
         this.apptService.deleteAppointmentType(this.itemTobeDeleted).subscribe(
             (data: any) => {
                 if (data.status == "exists") {
-                    this.notifier.notify('error', 'You can not delete this appointment type, since it is already associated with existing appointment(s)!')
+                    this.notifier.notify('error', this.translateOrgSpecific.transform("YouCannotDeleteThisAppointmentType"));
                     this.deleteConfirm = false;
                 } else {
                     this.getOrgAppointmentList();
-                    this.notifier.notify('success', 'Appointment type information has been deleted')
+                    this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentTypeInfoDeletedMsg"));
                     this.deleteConfirm = false;
                 }
             }

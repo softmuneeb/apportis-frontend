@@ -1,23 +1,23 @@
 <div class="row page-header">
     <div class="col-md-7">
-        <span>Appointment Types</span>
+        <span>{{'AppointmentTypes' | translateOrgSpecific}}</span>
     </div>
     <div class="col-md-5 text-center">
         <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="saveOrgAppointment()">
-            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> Appointment Type</button>
+            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{'AppointmentType' | translateOrgSpecific}}</button>
     </div>
 </div>
 
 <div class="container mat-elevation-z8" style="margin:15px; width: none; color: rgba(0,0,0,.54);">
     <div class="row tb-row">
         <div class="tb-row-content col-4" style="font-weight: bold;">
-            Appointment Type
+            {{'AppointmentType' | translateOrgSpecific}}
         </div>
         <div class="tb-row-content col-4" style="font-weight: bold;" *ngIf="is_clinic_admin">
-            Clinic
+            {{'Clinic' | translateOrgSpecific}}
         </div>
         <div class="tb-row-content col-4" style="font-weight: bold;">
-            Action
+            {{'Action' | translateOrgSpecific}}
         </div>
     </div>
 
@@ -53,10 +53,10 @@
                 data-parent="#accordionExample">
                 <div class="row detail-row" style="margin-left: 0px; margin-right: 0px;">
                     <div class="detail-row-content col-6 offset-1">
-                        Slot Size
+                        {{'SlotSize' | translateOrgSpecific}}
                     </div>
                     <div class="detail-row-content col-5">
-                        Billing Code
+                        {{'BillingCode' | translateOrgSpecific}}
                     </div>
                 </div>
 
@@ -78,13 +78,13 @@
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
     <div style="margin:12px;">
         <div style="margin-left:10px;">
-            <div>Are you sure that you want to delete this appointment type?</div>
+            <div>{{'DeleteThisAppointmentTypeConfirmMsg' | translateOrgSpecific}}</div>
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block" (click)="delete()">Confirm</button>
+                class="btn btn-apportis-primary-theme btn-block" (click)="delete()">{{'Confirm' | translateOrgSpecific}}</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">Cancel</button>
+                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{'Cancel' | translateOrgSpecific}}</button>
         </div>
     </div>
 </div>

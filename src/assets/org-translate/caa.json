@@ -123,6 +123,10 @@
     "YouCannotEditThisAppointmentTypeSinceAssociatedWithClinics":"You can not edit this appointment type, since it is already associated with existing clinic(s)!",
     "YouCannotEditThisAppointmentSlot":"You can not edit this appointment slot, since it is already associated with existing appointment(s)!",
     "YouCannotEditThisAppointmentTypeSinceAssociatedWithAppointments":"You can not edit this appointment type, since it is already associated with existing appointment(s)!",
+    "SlotSize":"Slot Size",
+    "DeleteThisAppointmentTypeConfirmMsg":"Are you sure that you want to delete this appointment type?",
+    "YouCannotDeleteThisAppointmentType":"You can not delete this appointment type, since it is already associated with existing appointment(s)!",
+    "AppointmentTypeInfoDeletedMsg":"Appointment type information has been deleted",
     
 
 
