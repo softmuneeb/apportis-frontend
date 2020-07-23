@@ -160,7 +160,7 @@ export class BookAppointmentComponent implements OnInit {
 
 
   getClinicList() {
-    this.adminService.getClinicList().subscribe(
+    this.adminService.getClinicListByUserId(this.data.patient_id).subscribe(
       (data: any) => {
         this.clinicList = data;
       }

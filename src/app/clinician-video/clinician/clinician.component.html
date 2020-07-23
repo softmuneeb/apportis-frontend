@@ -190,7 +190,7 @@
                   </div>
                  <div>
                   <span *ngIf="patientdetails.emergencyPhone">              
-                    {{patientdetails.emergencyPhone}}                
+                    {{patientdetails.emergencyPhone | tel}}                
                   </span>
                  </div>
                <div *ngIf="patientdetails.emergencyRelation ">
