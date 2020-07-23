@@ -52,7 +52,7 @@ export class BookAppointmentComponent implements OnInit {
     this.appointmentId = this.data.appointment_id ? this.data.appointment_id : 0;
     this.getClinicList();
     this.getPatientDetails();
-    this.loadAppointmentTypes();
+    // this.loadAppointmentTypes();
   }
 
   getPatientDetails() {
@@ -163,6 +163,7 @@ export class BookAppointmentComponent implements OnInit {
     this.adminService.getClinicListByUserId(this.data.patient_id).subscribe(
       (data: any) => {
         this.clinicList = data;
+        this.loadAppointmentTypes();
       }
     )
   }

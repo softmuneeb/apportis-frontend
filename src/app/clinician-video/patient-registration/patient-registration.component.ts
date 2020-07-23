@@ -19,8 +19,8 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 export class PatientRegistrationComponent implements OnInit {
 
   
-   @Output() saveclickEvent = new EventEmitter<any>();
-
+  @Output() saveclickEvent = new EventEmitter<any>();
+  public appuserId: number;
   public patientRegisterform: FormGroup;
   public userInfo: UserInfo = new UserInfo();
   submitted = false;
@@ -50,6 +50,12 @@ export class PatientRegistrationComponent implements OnInit {
       zip: new FormControl(null),
     });
     
+    this.userService.getUserInfo().subscribe((info: any) => {
+      if (info) {
+          this.appuserId = info.apportisUserId;
+      }
+
+  });
  
   }
 
@@ -76,7 +82,7 @@ export class PatientRegistrationComponent implements OnInit {
     this.userInfo.address.city = this.patientRegisterform.value.city;
     this.userInfo.address.state = this.patientRegisterform.value.state;
     this.userInfo.address.zip = this.patientRegisterform.value.zip;
-
+    this.userInfo.clinicians = [this.appuserId];
     this.submitted = true;
 
     this.patientService.saveAnonymousPatient(this.userInfo).subscribe((data: any) => {

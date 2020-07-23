@@ -66,7 +66,7 @@
                           <button class="btn btn-apportis-tertiary btn-sm  grid-btn margintop "
                               (click)="cancelAppointment(appt);">Cancel</button>
                       </span> -->
-                      <a  title="Edit" class="grid-link mr-2">
+                      <a  title="Edit" class="grid-link mr-2" *ngIf="appt.isActive">
                         <span class="grid-icon"><i class="fas fa-calendar-check 7x" aria-hidden="true"
                                 (click)="editAppointment(appt);"></i></span>
                       </a>
