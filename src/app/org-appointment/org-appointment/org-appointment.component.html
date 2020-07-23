@@ -1,13 +1,13 @@
 <div class="row page-header page-heade-no-link page-header-addon ">
     <div class="col-md-9 ">
-        <span>Appointment Type</span>
+        <span>{{'AppointmentType' | translateOrgSpecific}}</span>
     </div>
 </div>
 
 <div class="container-fluid ">
     <div class="row form-group required ">
         <div class="col-md-4">
-            <label class="control-label label-page" for="apptTypeName">Appointment Type</label>
+            <label class="control-label label-page" for="apptTypeName">{{'AppointmentType' | translateOrgSpecific}}</label>
             <input [ngClass]="{'not-valid': !apptTypeName && (!isPageLoad|| appType.touched)}" type="text"
                 [(ngModel)]="apptTypeName" class="form-control" name="appType" #appType="ngModel" (change)="onChange()"
                 required  maxlength="50">
@@ -15,7 +15,7 @@
 
 
         <div class="col-md-4" *ngIf="role=='Clinic Admin'">
-            <label class="control-label label-page" for="clinics">Clinics</label>
+            <label class="control-label label-page" for="clinics">{{'Clinics' | translateOrgSpecific}}</label>
             <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
                 [dataSource]="clinicList" [showSelectAll]="true" [(ngModel)]="clinicIds" [valueField]="'clinicId'"
                 [class.is-invalid]="clinics.invalid && clinics.touched"
@@ -30,9 +30,9 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th scope="col">Slot Size (Minutes)</th>
-                    <th scope="col">Billing Code</th>
-                    <th scope="col" *ngIf="is_clinic_admin">Fee</th>
+                    <th scope="col">{{'SlotSizeMinutes' | translateOrgSpecific}}</th>
+                    <th scope="col">{{'BillingCode' | translateOrgSpecific}}</th>
+                    <th scope="col" *ngIf="is_clinic_admin">{{'Fee' | translateOrgSpecific}}</th>
                     <th scope="col">
                         <span style="padding-right:2rem;" (click)="open(add)"><i class="fa fa-plus cursor"
                                 aria-hidden="true"></i>
@@ -71,7 +71,7 @@
             </tbody>
 
         </table>
-        <div class="message " *ngIf="appSlotSizes.length == 0">Click plus(+) button to create a slot.</div>
+        <div class="message " *ngIf="appSlotSizes.length == 0">{{'ClickPlusButtonToCreateSlot' | translateOrgSpecific}}</div>
 
     </div>
 </div>
@@ -81,10 +81,10 @@
 
         <div class="col-md-12" style="padding-bottom: 10px;float: left; ">
             <button style="width: 100px; " (click)="onCancel()"
-                class="btn btn-sm btn-apportis-tertiary btn-cancel">Cancel</button>
+                class="btn btn-sm btn-apportis-tertiary btn-cancel">{{'Cancel' | translateOrgSpecific}}</button>
 
             <button  (click)="saveOrgAppointment()" [disabled]="!apptTypeName"
-                style="width:100px;" class="btn btn-sm btn-apportis-tertiary">Save</button>
+                style="width:100px;" class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
         </div>
     </div>
 </div>
@@ -93,7 +93,7 @@
 
 <ng-template #add let-modal>
     <div class="modal-header">
-        <h4 class="modal-title" id="modal-basic-title">Add Slot Details</h4>
+        <h4 class="modal-title" id="modal-basic-title">{{'AddSlotDetails' | translateOrgSpecific}}</h4>
         <!-- <button type="button" class="close" aria-label="Close" (click)="modal.dismiss()">
             <span aria-hidden="true">&times;</span>
         </button> -->
@@ -108,7 +108,7 @@
                 <div class="row form-group">
 
                     <div class="col-md-5 form-group required">
-                        <label class="control-label label-page">Slot Size (Minutes)</label>
+                        <label class="control-label label-page">{{'SlotSizeMinutes' | translateOrgSpecific}}</label>
                     </div>
 
                     <div class="col-md-7 form-group required">
@@ -124,7 +124,7 @@
 
                 <div class="row form-group">
                     <div class="col-md-5 form-group ">
-                        <label class="label-page"> Billing Code</label>
+                        <label class="label-page"> {{'BillingCode' | translateOrgSpecific}}</label>
                     </div>
                     <div class="col-md-7 form-group ">
                         <input type="text" class="form-control" placeholder="Billing Code"
@@ -134,17 +134,17 @@
 
                 <div class="row form-group" *ngIf="is_clinic_admin">
                     <div class="col-md-5 form-group">
-                        <label>Fee</label>
+                        <label>{{'Fee' | translateOrgSpecific}}</label>
                     </div>
                     <div class="col-md-7 form-group">
                         <div style="float: left;">
                             <span class=" btn-group btnsize col nopadding" role="group">
                                 <button type="button" class=" btnleftround btn btn-secondary"
                                     [ngClass]="isCharged ? 'unselected' : 'selected'"
-                                    (click)="onfreeclick()">Free</button>
+                                    (click)="onfreeclick()">{{'Free' | translateOrgSpecific}}</button>
                                 <button type="button" class=" btnround btn btn-secondary"
                                     [ngClass]="isCharged ? 'selected' : 'unselected'"
-                                    (click)="onchargeclick()">Charge</button>
+                                    (click)="onchargeclick()">{{'Charge' | translateOrgSpecific}}</button>
                                 <span *ngIf="isCharged"
                                     style="margin-left:0.3rem;padding-top: 0.5rem; padding-right: 0.4rem;"><i
                                         class="fas fa-dollar-sign"></i>
@@ -170,10 +170,10 @@
     <div class="modal-footer">
         <div>
             <button (click)="modal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
-                type="submit">Cancel</button>
+                type="submit">{{'Cancel' | translateOrgSpecific}}</button>
 
             <button type="button" style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="modal.close()"
-                [disabled]="!modelSlotsize  || is_paid_appoinment">Save</button>
+                [disabled]="!modelSlotsize  || is_paid_appoinment">{{'Save' | translateOrgSpecific}}</button>
         </div>
 
     </div>
@@ -211,7 +211,7 @@
 
 <ng-template #edit let-modal>
     <div class="modal-header">
-        <h4 class="modal-title" id="modal-basic-title">Edit Slot Details</h4>
+        <h4 class="modal-title" id="modal-basic-title">{{'EditSlotDetails' | translateOrgSpecific}}</h4>
         <!-- <button type="button" class="close" aria-label="Close" (click)="modal.dismiss()">
             <span aria-hidden="true">&times;</span>
         </button> -->
@@ -224,7 +224,7 @@
                 <!-- <input class="form-control" type="number" value="0" placeholder="Slot Size" [(ngModel)]="slot.slotSize"> -->
                 <div class="row form-group required">
                     <div class="col-md-5 form-group">
-                        <label class="control-label label-page">Slot Size(Minutes)</label>
+                        <label class="control-label label-page">{{'SlotSizeMinutes' | translateOrgSpecific}}</label>
                     </div>
                     <div class="col-md-7 form-group">
                         <input class="form-control " [ngClass]="{'not-valid': !modelSlotsize && (appSlot.touched)}"
@@ -234,7 +234,7 @@
                 </div>
                 <div class="row form-group">
                     <div class="col-md-5 form-group">
-                        <label> Billing Code</label>
+                        <label> {{'BillingCode' | translateOrgSpecific}}</label>
                     </div>
                     <div class="col-md-7 form-group">
                         <input type="text" class="form-control" placeholder="Billing Code"
@@ -243,7 +243,7 @@
                 </div>
                 <div class="row form-group" *ngIf="is_clinic_admin">
                     <div class="col-md-5 form-group">
-                        <label for="fee"> Fee</label>
+                        <label for="fee"> {{'Fee' | translateOrgSpecific}}</label>
                     </div>
                     <div class="col-md-7 form-group">
                         <div style="float: left;">
@@ -251,10 +251,10 @@
                             <span class=" btn-group btnsize col nopadding" role="group">
                                 <button type="button" class=" btnleftround btn btn-secondary"
                                     [ngClass]="isCharged ? 'unselected' : 'selected'"
-                                    (click)="onfreeclick()">Free</button>
+                                    (click)="onfreeclick()">{{'Free' | translateOrgSpecific}}</button>
                                 <button type="button" class=" btnround btn btn-secondary"
                                     [ngClass]="isCharged ? 'selected' : 'unselected'"
-                                    (click)="onchargeclick()">Charge</button>
+                                    (click)="onchargeclick()">{{'Charge' | translateOrgSpecific}}</button>
                                 <span *ngIf="isCharged"
                                     style="margin-left:0.3rem;padding-top: 0.5rem; padding-right: 0.3rem;"><i
                                         class="fas fa-dollar-sign"></i>
@@ -283,10 +283,10 @@
 
         <div>
             <button (click)="modal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
-                type="submit">Cancel</button>
+                type="submit">{{'Cancel' | translateOrgSpecific}}</button>
 
             <button type="button" style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="modal.close()"
-                [disabled]="!modelSlotsize || is_paid_appoinment ">Save</button>
+                [disabled]="!modelSlotsize || is_paid_appoinment ">{{'Save' | translateOrgSpecific}}</button>
         </div>
 
 

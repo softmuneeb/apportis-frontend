@@ -107,6 +107,23 @@
     "PasswordsNotMatch":"Your passwords did not match. Please try again!",
     "RedirectYouBackToSignInMsg":"Success! We will now redirect you back to sign in.",
     "PleaseEnterYourEmailAddress":"Please enter your email address",
+    "SlotSizeMinutes":"Slot Size (Minutes)",
+    "BillingCode":"Billing Code",
+    "Fee":"Fee",
+    "ClickPlusButtonToCreateSlot":"Click plus(+) button to create a slot.",
+    "AddSlotDetails":"Add Slot Details",
+    "Free":"Free",
+    "Charge":"Charge",
+    "EditSlotDetails":"Edit Slot Details",
+    "YouShouldAssociateAtleastOneClinicMsg":"You should associate atleast one clinic to  an appointment type!",
+    "YouNeedToHaveMinimumOneAppointmentSlot":"You need to have minimum one appointment slot for an appointment type!",
+    "AppointmentTypeAlreadyExists":"Appointment type is already exists.Please provide a unique name!",
+    "YouCannotDeleteAppointmentSlot":"You can not delete this appointment slot, since it is already associated with existing appointment(s)!",
+    "YouCannotEditThisAppointmentType":"You can not edit this appointment type, since it is already associated with existing organization(s)!",
+    "YouCannotEditThisAppointmentTypeSinceAssociatedWithClinics":"You can not edit this appointment type, since it is already associated with existing clinic(s)!",
+    "YouCannotEditThisAppointmentSlot":"You can not edit this appointment slot, since it is already associated with existing appointment(s)!",
+    "YouCannotEditThisAppointmentTypeSinceAssociatedWithAppointments":"You can not edit this appointment type, since it is already associated with existing appointment(s)!",
+
 
 
 

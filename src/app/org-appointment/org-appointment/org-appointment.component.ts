@@ -12,6 +12,7 @@ import { UserService } from "src/app/user/user.service";
 import { AdminService } from "src/app/user/admin.service";
 import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
 import { Constants } from "src/app/app.constants";
+import { TranslateOrgSpecificPipe } from "src/app/common/pipes/translate-org-specific.pipe";
 
 declare var $: any;
 
@@ -54,8 +55,9 @@ export class OrgAppointmentComponent implements OnInit {
         , private apptValidator: ValidatorService
         , private notifier: NotifierService
         , private userService: UserService
-        , private adminService: AdminService,
-        private modalService: NgbModal) {
+        , private adminService: AdminService
+        , private modalService: NgbModal
+        , private translateOrgSpecific: TranslateOrgSpecificPipe) {
     }
 
     ngOnInit() {
@@ -125,11 +127,11 @@ export class OrgAppointmentComponent implements OnInit {
 
         if (this.role == "Clinic Admin" && (this.clinicIds == undefined || this.clinicIds.length == 0)) {
             this.notifier.getConfig().behaviour.autoHide = 5000;
-            this.notifier.notify('error', 'You should associate atleast one clinic to  an appointment type!');
+            this.notifier.notify('error', this.translateOrgSpecific.transform("YouShouldAssociateAtleastOneClinicMsg"));
         }
         else if (this.appSlotSizes.length == 0) {
             this.notifier.getConfig().behaviour.autoHide = 5000;
-            this.notifier.notify('error', 'You need to have minimum one appointment slot for an appointment type!');
+            this.notifier.notify('error', this.translateOrgSpecific.transform("YouNeedToHaveMinimumOneAppointmentSlot"));
         }
         else {
             this.isPageLoad = false;
@@ -141,7 +143,7 @@ export class OrgAppointmentComponent implements OnInit {
                             
                         }
                         else {
-                            this.notifier.notify('error', 'Appointment type is already exists.Please provide a unique name!');
+                            this.notifier.notify('error', this.translateOrgSpecific.transform("AppointmentTypeAlreadyExists"));
                         }
                     }
                     else {
@@ -188,7 +190,7 @@ export class OrgAppointmentComponent implements OnInit {
                 this.apptService.orgApptLoad = true;
                 setTimeout(() => {
                     this.notifier.getConfig().behaviour.autoHide = 5000;
-                    this.notifier.notify('success', 'Your information has been saved!');
+                    this.notifier.notify('success', this.translateOrgSpecific.transform("YourInformationHasBeenSaved"));
                 });
                 this.router.navigate(['/app/appointmenttype/list']);
             }
@@ -231,7 +233,7 @@ export class OrgAppointmentComponent implements OnInit {
                     }
                     if (data) {
                         this.notifier.getConfig().behaviour.autoHide = 7000;
-                        this.notifier.notify('error', "You can not delete this appointment slot, since it is already associated with existing appointment(s)!");
+                        this.notifier.notify('error', this.translateOrgSpecific.transform("YouCannotDeleteAppointmentSlot"));
                     }
                 });
 
@@ -245,9 +247,9 @@ export class OrgAppointmentComponent implements OnInit {
                     if (data) {
                         this.notifier.getConfig().behaviour.autoHide = 7000;
                         if (this.role == "System Admin")
-                            this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing organization(s)!");
+                            this.notifier.notify('error', this.translateOrgSpecific.transform("YouCannotEditThisAppointmentType"));
                         else
-                            this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing clinic(s)!");
+                            this.notifier.notify('error', this.translateOrgSpecific.transform("YouCannotEditThisAppointmentTypeSinceAssociatedWithClinics"));
                     }
                 });
 
@@ -296,7 +298,7 @@ export class OrgAppointmentComponent implements OnInit {
                     }
                     if (data) {
                         this.notifier.getConfig().behaviour.autoHide = 7000;
-                        this.notifier.notify('error', "You can not edit this appointment slot, since it is already associated with existing appointment(s)!");
+                        this.notifier.notify('error', this.translateOrgSpecific.transform("YouCannotEditThisAppointmentSlot"));
                     }
                 });
 
@@ -327,9 +329,9 @@ export class OrgAppointmentComponent implements OnInit {
                     if (data) {
                         this.notifier.getConfig().behaviour.autoHide = 7000;
                         if (this.role == "System Admin")
-                            this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing organization(s)!");
+                            this.notifier.notify('error', this.translateOrgSpecific.transform("YouCannotEditThisAppointmentType"));
                         else
-                            this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing clinic(s)!");
+                            this.notifier.notify('error', this.translateOrgSpecific.transform("YouCannotEditThisAppointmentTypeSinceAssociatedWithClinics"));
                     }
                 });
 
@@ -384,7 +386,7 @@ export class OrgAppointmentComponent implements OnInit {
             this.is_map_with_Appointment = data;
             if (data) {
                 this.notifier.getConfig().behaviour.autoHide = 7000;
-                this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing appointment(s)!");
+                this.notifier.notify('error', this.translateOrgSpecific.transform("YouCannotEditThisAppointmentTypeSinceAssociatedWithAppointments"));
             }
         });
     }
@@ -395,9 +397,9 @@ export class OrgAppointmentComponent implements OnInit {
             if (data) {
                 this.notifier.getConfig().behaviour.autoHide = 7000;
                 if (this.role == "System Admin")
-                    this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing organization(s)!");
+                    this.notifier.notify('error', this.translateOrgSpecific.transform("YouCannotEditThisAppointmentType"));
                 else
-                    this.notifier.notify('error', "You can not edit this appointment type, since it is already associated with existing clinic(s)!");
+                    this.notifier.notify('error', this.translateOrgSpecific.transform("YouCannotEditThisAppointmentTypeSinceAssociatedWithClinics"));
             }
         });
     }
