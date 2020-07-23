@@ -5,6 +5,7 @@ import { UserService } from '../../user/user.service';
 import { NotifierService } from "angular-notifier";
 import { ThemeService } from 'src/app/theme/theme.service';
 import { Constants } from 'src/app/app.constants';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 @Component({
     selector: 'app-org-list',
     templateUrl: './org-list.component.html',
@@ -14,13 +15,13 @@ export class OrgListComponent implements OnInit {
     orgList: any[] = [];
 
     constructor(private userService: UserService, private orgService: OrgService, private router: Router
-        , private notifier: NotifierService, private themService: ThemeService) { }
+        , private notifier: NotifierService, private themService: ThemeService, private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
     ngOnInit(): void {
         if (this.orgService.orgListLoad) {
             setTimeout(() => {
                 this.notifier.getConfig().behaviour.autoHide = 5000;
-                this.notifier.notify('success', 'Your information has been saved!');
+                this.notifier.notify('success', this.translateOrgSpecific.transform("YourInformationHasBeenSaved"));
                 this.orgService.orgListLoad = false;
             });
         }
@@ -73,7 +74,7 @@ export class OrgListComponent implements OnInit {
             (err: any) => {
                 // window.alert("Failed to switch Organization!");
                 
-                this.notifier.notify('error', 'Failed to switch Organization!');
+                this.notifier.notify('error', this.translateOrgSpecific.transform("FailedToSwitchOrganization"));
             }
         );
     }
