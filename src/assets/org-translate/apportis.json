@@ -132,6 +132,15 @@
     "OrganizationName":"Organization Name",
     "Select":"Select",
     "FailedToSwitchOrganization":"Failed to switch Organization!",
+    "Theme":"Theme",
+    "OrganizationType":"Organization Type",
+    "ClientVisibility":"Client Visibility",
+    "WaitingRoomLevel":"Waiting Room Level",
+    "OrganizationLogoImage":"Organization Logo Image",
+    "ClickToLogoUpload":"Click here to upload logo (Recommended 180px by 50px for best image quality)",
+    "UploadedFileShouldBeImage":"The type of the uploaded file should be an image!",
+    "FailedToUploadImage":"Failed to upload an image. The image maximum size is 2MB!",
+    "InvalidConfiguration":"Invalid configuration, you can set Client mapping only at Clinician level.",
 
 
 

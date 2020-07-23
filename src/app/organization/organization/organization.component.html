@@ -1,6 +1,6 @@
 <div class="row page-header">
     <div class="col-md-9">
-        <span>Organization</span>
+        <span>{{'Organization' | translateOrgSpecific}}</span>
     </div>
 </div>
 <br>
@@ -8,7 +8,7 @@
 <div class="container-fluid mt-3">
     <div class="row">
         <div class="col-md-3 form-group required " *ngIf="showDetails">
-            <label class="control-label label-page" for="ClinicOrgName">Organization Name</label>
+            <label class="control-label label-page" for="ClinicOrgName">{{'OrganizationName' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
             <input name="orgName" #orgName="ngModel" style="width: 100%; "
@@ -19,7 +19,7 @@
     </div>
     <div class="row">
         <div class="col-md-3 form-group" *ngIf="showAppointmentTypes">
-            <label class="control-label label-page" for="appointmentTypes">Appointment Types</label>
+            <label class="control-label label-page" for="appointmentTypes">{{'AppointmentTypes' | translateOrgSpecific}}</label>
 
         </div>
         <div class="col-md-6 form-group" *ngIf="showAppointmentTypes">
@@ -31,7 +31,7 @@
     </div>
     <div class="row">
         <div class="col-md-3 form-group" *ngIf="showDetails">
-            <label class="control-label label-page" for="theme">Theme</label>
+            <label class="control-label label-page" for="theme">{{'Theme' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
             <ejs-dropdownlist required #theme="ngModel" name="theme" [dataSource]='themeList'
@@ -41,7 +41,7 @@
     </div>
     <div class="row">
         <div class="col-md-3 form-group required " *ngIf="showDetails">
-            <label class="control-label label-page" for="organizationType">Organization Type</label>
+            <label class="control-label label-page" for="organizationType">{{'OrganizationType' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
             <ejs-dropdownlist required #organizationType="ngModel" name="organizationType"
@@ -52,7 +52,7 @@
     </div>
     <div class="row" *ngIf="showDetails">
         <div class="col-md-3 form-group ">
-            <label class="control-label label-page" for="is_enable_client_map">{{ClientLabel}} Visibility </label>
+            <label class="control-label label-page" for="is_enable_client_map">{{'ClientVisibility' | translateOrgSpecific}} </label>
         </div>
         <div class="col-md-6 form-group">
             <input type="checkbox" name="clientNote" [(ngModel)]="isEnableClientMap" (change)="checkboxChange()"
@@ -61,7 +61,7 @@
     </div>
     <div class="row" *ngIf="critical_hospital_id != organizationTypeId">
         <div class="col-md-3 form-group required " *ngIf="showDetails">
-            <label class="control-label label-page" for="waitingRoomlevel">Waiting Room Level</label>
+            <label class="control-label label-page" for="waitingRoomlevel">{{'WaitingRoomLevel' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
 
@@ -74,7 +74,7 @@
 
     <div class="row" *ngIf="showDetails">
         <div class="col-md-3 form-group ">
-            <label class="control-label label-page" for="isClientAppointmentBook">{{ClientLabel}} Appointment</label>
+            <label class="control-label label-page" for="isClientAppointmentBook">{{'ClientAppointment' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group">
             <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box">
@@ -82,13 +82,11 @@
     </div>
     <div class="row">
         <div class="col-md-3" *ngIf="showDetails">
-            <label class="control-label label-page" for="ClinicOrgImage">Organization Logo Image</label>
+            <label class="control-label label-page" for="ClinicOrgImage">{{'OrganizationLogoImage' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6" *ngIf="showDetails">
             <a (click)="imageClicked()">
-                <span id="noImg" class="logospan" *ngIf="!isImageSet">Click here to upload logo (Recommended 180px
-                    by
-                    50px for best image quality)</span>
+                <span id="noImg" class="logospan" *ngIf="!isImageSet">{{'ClickToLogoUpload' | translateOrgSpecific}}</span>
                 <img id="img2" src={{profileImageUrl}} class="img-fluid"
                     style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;"
                     *ngIf="isImageSet">
@@ -105,11 +103,11 @@
 
         <div class="col-md-9" align='right'>
             <div>
-                <button (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary btn-cancel">Cancel</button>
+                <button (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary btn-cancel">{{'Cancel' | translateOrgSpecific}}</button>
 
                 <button
                     [disabled]="!clinicOrgName || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId )|| !organizationTypeId"
-                    (click)="onOrgSave()" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">Save</button>
+                    (click)="onOrgSave()" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
 
             </div>
         </div>
@@ -119,7 +117,7 @@
     <div class="row" *ngIf="role == 'Organization Admin' && showDetails">
         <div class="col-md-9" align='right'>
             <button [disabled]="!clinicOrgName" (click)="onOrgSave()" style="width:100px;"
-                class="btn btn-sm btn-apportis-tertiary">Save</button>
+                class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
         </div>
     </div>
 

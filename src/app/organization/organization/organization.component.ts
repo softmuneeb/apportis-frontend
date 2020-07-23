@@ -11,6 +11,7 @@ import { invalid } from "@angular/compiler/src/render3/view/util";
 import { ThemeInfo } from "../themeinfo";
 import { ThemeService } from "src/app/theme/theme.service";
 import { Constants } from "src/app/app.constants";
+import { TranslateOrgSpecificPipe } from "src/app/common/pipes/translate-org-specific.pipe";
 
 @Component({
     selector: 'app-organization',
@@ -43,8 +44,6 @@ export class OrganizationComponent implements OnInit {
     critical_hospital_id: number;
     isClientAppointmentBook: boolean = true;
     isEnableClientMap: boolean = false;
-    ClientLabel: string = Constants.Client;
-    ClinicianLabel: string = Constants.Clinician;
 
     get profileImageUrl(): any {
         return this._profileImageUrl;
@@ -67,7 +66,7 @@ export class OrganizationComponent implements OnInit {
         var _the = this;
         var mimeType = files[0].type;
         if (mimeType.match(/image\/*/) == null) {
-            this.notifier.notify('error', 'The type of the uploaded file should be an image !');
+            this.notifier.notify('error', this.translateOrgSpecific.transform("UploadedFileShouldBeImage"));
         }
         else {
             if (files && files[0]) {
@@ -89,7 +88,7 @@ export class OrganizationComponent implements OnInit {
                 }
                 else {
                     console.log("Image size error");
-                    this.notifier.notify('error', 'Failed to upload an image. The image maximum size is 2MB !');
+                    this.notifier.notify('error', this.translateOrgSpecific.transform("FailedToUploadImage"));
 
                 }
             }
@@ -102,7 +101,8 @@ export class OrganizationComponent implements OnInit {
         , private notifier: NotifierService
         , private apptService: OrgAppointmentService
         , private userService: UserService
-        , private themService: ThemeService) {
+        , private themService: ThemeService
+        , private translateOrgSpecific: TranslateOrgSpecificPipe) {
     }
 
     ngOnInit() {
@@ -124,34 +124,8 @@ export class OrganizationComponent implements OnInit {
         // this.getOrganizationType();
         // this.getWaitingRoomLevelType();
 
-        this.getOrgisCAAorNot();
-
-
-
     }
 
-    public getOrgisCAAorNot() {
-
-        if (this.userService.CurrentUser) {
-
-            if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-                this.ClientLabel = Constants.Participants;
-                this.ClinicianLabel = Constants.CaseManager;
-            }
-        }
-        else {
-            let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-                if (this.userService.CurrentUser) {
-                    if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-                        this.ClientLabel = Constants.Participants;
-                        this.ClinicianLabel = Constants.CaseManager;
-
-                    }
-                    userLoaded.unsubscribe();
-                }
-            })
-        }
-    }
     getDetails() {
         if (this.route.snapshot.queryParams[""] != null || this.role == "Organization Admin") {
             this.orgService.getOrganizationDetails(this.route.snapshot.queryParams[""]).subscribe(
@@ -219,7 +193,7 @@ export class OrganizationComponent implements OnInit {
             const filterdata = this.waitingRoomleveltype.filter(obj => (obj.codeId == this.waitingRoomlevelId));
             if (filterdata[0].value == Constants.ClinicWaitingRoomLevel) {
                 this.isEnableClientMap = false;
-                this.notifier.notify("warning", "Invalid configuration, you can set " + this.ClientLabel + " mapping only at " + this.ClinicianLabel + " level.");
+                this.notifier.notify("warning", this.translateOrgSpecific.transform("InvalidConfiguration"));
             }
         }
     }
@@ -231,7 +205,7 @@ export class OrganizationComponent implements OnInit {
                     if (filterdata[0].value == Constants.ClinicWaitingRoomLevel) {
                         filterdata = this.waitingRoomleveltype.filter(obj => (obj.value == Constants.ClinicianWaitingRoomLevel))
                         this.waitingRoomlevelId = filterdata[0].codeId;
-                        this.notifier.notify("warning", "Invalid configuration, you can set " + this.ClientLabel + " mapping only at " + this.ClinicianLabel + " level.");
+                        this.notifier.notify("warning", this.translateOrgSpecific.transform("InvalidConfiguration"));
                     }
                 }
             }
@@ -248,7 +222,7 @@ export class OrganizationComponent implements OnInit {
                     this.router.navigate(['/app/organization/list']);
                 } else {
                     this.notifier.getConfig().behaviour.autoHide = 5000;
-                    this.notifier.notify('success', 'Your information has been saved!');
+                    this.notifier.notify('success', this.translateOrgSpecific.transform("YourInformationHasBeenSaved"));
                     //set theme
                     var theme = this.themeList.filter(
                         t => t.id === this.themId)[0].name;
