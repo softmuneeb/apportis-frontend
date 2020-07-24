@@ -148,6 +148,21 @@
     "Clients":"Participants",
     "ResourceCategories":"Resource Categories",
     "Reports":"Reports",
+    "HelpNow":"Help Now",
+    "QueueSize":"Queue Size",
+    "NotAvailable":"Not Available",
+    "Available":"Available",
+    "MyDashboard":"My Dashboard",
+    "MyProfile":"My Profile",
+    "ExitOrg":"Exit Org",
+    "SignOut":"Sign out",
+    "ClientWaitingInEmergencyRoom":"A participant is wating in emergency room. Do you want to attend?",
+    "YouHaveAnAppointmentScheduledAt":"You have an appointment scheduled at",
+    "RequestAlreadyAttendedByAnotherClincian":"Request has already been attended by another case manager.",
+    "ClientNotAvailableThisTime":"Participant not available this time. Please try again after some time.",
+    "NoClinicianAvailable":"No case manager available this time. Please try again after some time.",
+    "ErrorOccured":"Error occured. Please try again after some time.",
+    "FailedToExitOrganization":"Failed to exit Organization!",
     
     
 

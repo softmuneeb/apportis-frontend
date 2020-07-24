@@ -20,24 +20,24 @@
     <div class="ml-auto">
       <button [disabled]="isHelpNowRequested" *ngIf="role == PatientLabel && !is_hospital_organisation && profileImageUrl "
         class="btn btn-apportis-primary-theme btn-block help-now-btn" (click)="helpNow()">
-        <span>Help Now</span>
+        <span>{{'HelpNow' | translateOrgSpecific}}</span>
         <span *ngIf="isHelpNowRequested" style="padding-left:2px;">
           <i class="fas fa-spinner fa-spin"></i>
         </span> </button>
         <button [disabled]="isHelpNowRequested" *ngIf="role == PatientLabel && !is_hospital_organisation && !profileImageUrl "
         class="btn btn-apportis-primary-theme btn-block help-now-btn-no-img" (click)="helpNow()">
-        <span>Help Now</span>
+        <span>{{'HelpNow' | translateOrgSpecific}}</span>
         <span *ngIf="isHelpNowRequested" style="padding-left:2px;">
           <i class="fas fa-spinner fa-spin"></i>
         </span> </button>
-      <label *ngIf="is_count_available &&  role == ClinicianLabel" style="padding-right: 60px;"> Queue Size :
+      <label *ngIf="is_count_available &&  role == ClinicianLabel" style="padding-right: 60px;"> {{'QueueSize' | translateOrgSpecific}} :
         {{count}}</label>
       <mat-slide-toggle class="topMenuToggle" (change)="emergencyChanged()" *ngIf="role == ClinicianLabel "
         [(ngModel)]="isReadyForEmergency" style="margin-left:0px;" [checked]="false">
         <span *ngIf="!isReadyForEmergency "
-          style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Not Available</span>
+          style="font-size:13px; display: inline-block; width: 80px; text-align: center;">{{'NotAvailable' | translateOrgSpecific}}</span>
         <span *ngIf="isReadyForEmergency "
-          style="font-size:13px; display: inline-block; width: 80px; text-align: center;">Available</span>
+          style="font-size:13px; display: inline-block; width: 80px; text-align: center;">{{'Available' | translateOrgSpecific}}</span>
       </mat-slide-toggle>
 
 
@@ -58,12 +58,12 @@
           </a>
 
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <a routerLink="/app/dashboard" class="dropdown-item">My Dashboard</a>
+            <a routerLink="/app/dashboard" class="dropdown-item">{{'MyDashboard' | translateOrgSpecific}}</a>
             <!-- <a routerLink="/app/user/profile" class="dropdown-item">My Profile</a> -->
-            <a *ngIf="!isClinician" routerLink="/app/user/profile" class="dropdown-item">My Profile</a>
-            <a *ngIf="isClinician" routerLink="/app/user/clinician-profile" class="dropdown-item">My Profile</a>
-            <a href="" class="dropdown-item" (click)="switchToSysAdmin();false" *ngIf="isOrgSwitched">Exit Org</a>
-            <a routerLink="/signin" class="dropdown-item" (click)="signOut()">Sign out</a>
+            <a *ngIf="!isClinician" routerLink="/app/user/profile" class="dropdown-item">{{'MyProfile' | translateOrgSpecific}}</a>
+            <a *ngIf="isClinician" routerLink="/app/user/clinician-profile" class="dropdown-item">{{'MyProfile' | translateOrgSpecific}}</a>
+            <a href="" class="dropdown-item" (click)="switchToSysAdmin();false" *ngIf="isOrgSwitched">{{'ExitOrg' | translateOrgSpecific}}</a>
+            <a routerLink="/signin" class="dropdown-item" (click)="signOut()">{{'SignOut' | translateOrgSpecific}}</a>
           </div>
         </li>
       </ul>
@@ -75,13 +75,13 @@
   <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
   <div style="margin:12px;">
     <div style="margin-left:10px;">
-      A {{ClientLabel | lowercase}} is wating in emergency room. Do you want to attend?
+      {{'ClientWaitingInEmergencyRoom' | translateOrgSpecific}}
     </div>
     <div style="margin-top: 10px;margin-left: 10px;">
       <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
-        (click)="helpNowConfirm()">Confirm</button>
+        (click)="helpNowConfirm()">{{'Confirm' | translateOrgSpecific}}</button>
       <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-        class="btn btn-apportis-primary-theme btn-block" (click)="showHelp = false">Cancel</button>
+        class="btn btn-apportis-primary-theme btn-block" (click)="showHelp = false">{{'Cancel' | translateOrgSpecific}}</button>
     </div>
   </div>
 </div>
@@ -89,14 +89,14 @@
   <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
   <div style="margin:12px;">
     <div style="margin-left:10px;">
-      <div>You have an appointment scheduled at {{ appt_date }}.</div>
+      <div>{{'YouHaveAnAppointmentScheduledAt' | translateOrgSpecific}} {{ appt_date }}.</div>
       <div>The {{ClinicianLabel | lowercase }} ( {{clinicianName}} ) has checked in. checkin now?</div>
     </div>
     <div style="margin-top: 10px;margin-left: 10px;">
       <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
-        (click)="ClinicainCheckInConfirm()">Confirm</button>
+        (click)="ClinicainCheckInConfirm()">{{'Confirm' | translateOrgSpecific}}</button>
       <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-        class="btn btn-apportis-primary-theme btn-block" (click)="ClinicainCheckInCancel()">Cancel</button>
+        class="btn btn-apportis-primary-theme btn-block" (click)="ClinicainCheckInCancel()">{{'Cancel' | translateOrgSpecific}}</button>
     </div>
   </div>
 </div>

@@ -14,6 +14,7 @@ import { ThemeService } from 'src/app/theme/theme.service';
 import { HttpClient } from '@angular/common/http';
 import { Constants } from 'src/app/app.constants';
 import { WaitingRoomService } from 'src/app/waiting-room/waiting-room.service';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-top-menu',
@@ -70,10 +71,10 @@ export class TopMenuComponent implements OnInit {
     , private patientService: PatientService
     , private notifier: NotifierService
     , private themeService: ThemeService
-    , private http: HttpClient,
-    private apportisHubservice: ApportisHubService,
-
-    private waitingroomService: WaitingRoomService) { }
+    , private http: HttpClient
+    , private apportisHubservice: ApportisHubService
+    , private translateOrgSpecific: TranslateOrgSpecificPipe
+    , private waitingroomService: WaitingRoomService) { }
 
   ngOnInit() {
     if (this.userService.isHelpFromSignin==undefined || !this.userService.isHelpFromSignin) {
@@ -219,7 +220,7 @@ export class TopMenuComponent implements OnInit {
 
           }
           else {
-            _this.msgbox.alert('Request has already been attended by another' + this.ClinicianLabel + '.');
+            _this.msgbox.alert(this.translateOrgSpecific.transform("RequestAlreadyAttendedByAnotherClincian"));
           }
         })
       }
@@ -257,7 +258,7 @@ export class TopMenuComponent implements OnInit {
 
           }
           else {
-            _this.msgbox.alert('Request has already been attended by another clincian.');
+            _this.msgbox.alert(this.translateOrgSpecific.transform("RequestAlreadyAttendedByAnotherClincian"));
           }
         })
       }
@@ -408,7 +409,7 @@ export class TopMenuComponent implements OnInit {
 
     }
     else {
-      this.msgbox.alert('Connection to the server is not established. Please try again after some time.', '');
+      this.msgbox.alert(this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"), '');
       setTimeout(() => {
         this.isReadyForEmergency = false;
       });
@@ -423,7 +424,7 @@ export class TopMenuComponent implements OnInit {
       }, { timeout: 3000 });
     }
     else {
-      this.msgbox.alert('Connection to the server is not established. Please try again after some time.', '');
+      this.msgbox.alert(this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"), '');
     }
   }
 
@@ -443,11 +444,11 @@ export class TopMenuComponent implements OnInit {
           }, { timeout: 3000 });
         }
         else {
-          this.msgbox.alert('Connection to the server is not established. Please try again after some time.', '');
+          this.msgbox.alert(this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"), '');
         }
       }
       else
-        this.msgbox.alert(this.ClientLabel + ' not available this time. Please try again after some time.', '');
+        this.msgbox.alert(this.translateOrgSpecific.transform("ClientNotAvailableThisTime"), '');
     });
     //}
   }
@@ -479,7 +480,7 @@ export class TopMenuComponent implements OnInit {
 
       }
       else
-        this.msgbox.alert('No ' + this.ClinicianLabel + ' available this time. Please try again after some time.', '');
+        this.msgbox.alert(this.translateOrgSpecific.transform("NoClinicianAvailable"), '');
     });
 
     let info: any = {};
@@ -497,12 +498,12 @@ export class TopMenuComponent implements OnInit {
       if (!status) {
         this.isHelpNowRequested = false;
         this.apportisService.connection.off('ClinicianAvailable');
-        this.msgbox.alert('Error occured. Please try again after some time.', '');
+        this.msgbox.alert(this.translateOrgSpecific.transform("ErrorOccured"), '');
       }
     }, (err => {
       this.isHelpNowRequested = false;
       this.apportisService.connection.off('ClinicianAvailable');
-      this.msgbox.alert('Error occured. Please try again after some time.', '');
+      this.msgbox.alert(this.translateOrgSpecific.transform("ErrorOccured"), '');
     }));
   }
 
@@ -532,7 +533,7 @@ export class TopMenuComponent implements OnInit {
       },
       (err: any) => {
 
-        this.notifier.notify('error', 'Failed to exit Organization!');
+        this.notifier.notify('error', this.translateOrgSpecific.transform("FailedToExitOrganization"));
       }
     );
 
