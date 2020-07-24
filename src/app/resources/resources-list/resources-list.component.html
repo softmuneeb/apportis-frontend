@@ -40,7 +40,7 @@
             </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let element of resourceList  | filter:searchText">
+            <tr *ngFor="let element of resourceList  | resourceSearchfilter:searchText">
                 <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
                 <td style="max-width: 10%;" class=" col2"> {{element.description}}</td>
                 <td style="max-width: 10%;" class="col3"> {{element.category }}</td>

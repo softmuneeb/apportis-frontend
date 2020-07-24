@@ -69,6 +69,7 @@ export class ResourcesListComponent implements OnInit {
     this.resourceService.getResourceList().subscribe((list: any) => {
       if (list) {
         this.resourceList = list;
+        console.log(this.resourceList);
       }
     });
   }

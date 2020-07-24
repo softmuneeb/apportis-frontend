@@ -20,6 +20,7 @@ import { TelPipe } from './pipes/tel.pipe';
 import { TranslateOrgSpecificPipe } from './pipes/translate-org-specific.pipe';
 import { TranslateSignInPipe } from './pipes/translate-sign-in.pipe';
 import { OptionControlComponent } from './option-control/option-control.component';
+import { ResourceSearchfilterPipe } from './pipes/resource-searchfilter.pipe';
 
 @NgModule({
     declarations: [
@@ -37,7 +38,8 @@ import { OptionControlComponent } from './option-control/option-control.componen
         TelPipe,
         TranslateOrgSpecificPipe,
         TranslateSignInPipe,
-        OptionControlComponent
+        OptionControlComponent,
+        ResourceSearchfilterPipe
     ],
     imports: [
         CommonModule,
@@ -64,7 +66,8 @@ import { OptionControlComponent } from './option-control/option-control.componen
         TelPipe,
         TranslateOrgSpecificPipe,
         TranslateSignInPipe,
-        OptionControlComponent
+        OptionControlComponent,
+        ResourceSearchfilterPipe
     ],
     providers: [TelPipe,
         TranslateOrgSpecificPipe],
