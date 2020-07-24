@@ -9,7 +9,7 @@
   <div id="topMenuContent" class="navbar-collapse collapse">
 
     <div class="ml-auto">
-      <label class="btnclass inviteLink" (click)="invitepopup()">Invite</label>
+      <label class="btnclass inviteLink" (click)="invitepopup()">{{'Invite' | translateOrgSpecific}}</label>
 
       <ul class="navbar-nav ml-auto" style="display: inline-block;">
 
@@ -30,10 +30,10 @@
           </a>
 
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <a routerLink="/app/dashboard" class="dropdown-item" target="_blank">My Dashboard</a>
+            <a routerLink="/app/dashboard" class="dropdown-item" target="_blank">{{'MyDashboard' | translateOrgSpecific}}</a>
             <!-- <a routerLink="/app/user/profile" class="dropdown-item" target="_blank">My Profile</a> -->
-            <a *ngIf="role != ClinicianLabel " routerLink="/app/user/profile" class="dropdown-item" target="_blank">My Profile</a>
-            <a *ngIf="role == ClinicianLabel" routerLink="/app/user/clinician-profile" class="dropdown-item" target="_blank">My Profile</a>
+            <a *ngIf="role != ClinicianLabel " routerLink="/app/user/profile" class="dropdown-item" target="_blank">{{'MyProfile' | translateOrgSpecific}}</a>
+            <a *ngIf="role == ClinicianLabel" routerLink="/app/user/clinician-profile" class="dropdown-item" target="_blank">{{'MyProfile' | translateOrgSpecific}}</a>
             <!-- <a routerLink="/signin" class="dropdown-item" (click)="signOut()">Sign out</a> -->
           </div>
         </li>
@@ -58,21 +58,19 @@
       <div class="col-md-7 nopadding" style="padding-top: 0.25rem;text-align: right;font-size: 14px;">
 
         <label *ngIf="patientId==0"
-          style="margin-left: 2rem; font-weight: bold;color: red;float: left; padding-top: 4px!important;">Request
-          Code : {{secretCode}}</label>
+          style="margin-left: 2rem; font-weight: bold;color: red;float: left; padding-top: 4px!important;">{{'RequestCode' | translateOrgSpecific}} : {{secretCode}}</label>
 
         <!-- <a class="btnclass" *ngIf="patientId==0" routerLink="editannouncement">Register</a> -->
         <!-- <a class="btnclass" *ngIf="patientdetails && patientId>0">Book an Appointment</a> -->
         <span>
-          <label class="btnclass" *ngIf="patientId==0" (click)="onRegister()">Register</label>
-          <label class="btnclass" *ngIf="appointmentDt == null && patientId>0" (click)="onBookAppointment()">Book an
-            Appointment</label>
+          <label class="btnclass" *ngIf="patientId==0" (click)="onRegister()">{{'Register' | translateOrgSpecific}}</label>
+          <label class="btnclass" *ngIf="appointmentDt == null && patientId>0" (click)="onBookAppointment()">{{'BookAnAppointment' | translateOrgSpecific}}</label>
 
 
         </span>
 
-        <span class="nextlbl" *ngIf="appointmentDt">Next Appointment
-          {{patientdetails.appointmentDt | date:'d MMM yyyy'}} {{patientdetails.startTime}} to
+        <span class="nextlbl" *ngIf="appointmentDt">{{'NextAppointment' | translateOrgSpecific}}
+          {{patientdetails.appointmentDt | date:'d MMM yyyy'}} {{patientdetails.startTime}} {{'To' | translateOrgSpecific}}
           {{patientdetails.endTime}}</span>&nbsp;
         <a class="grid-link mr-2" *ngIf="appointmentDt">
           <span class="grid-icon"><i class="fas fa-edit" aria-hidden="true" (click)="onBookAppointment()"></i></span>
@@ -104,14 +102,14 @@
           <span id="rightslide">
             <i class="fas fa-angle-double-right" style="cursor:pointer;" (click)="infoclick()"></i>
           </span>
-          Info
+          {{'Info' | translateOrgSpecific}}
         </div>
         <div id="accordion">
           <div class="card">
             <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
               href="#collapseOne">
               <a class="card-back-color">
-                Location
+                {{'Location' | translateOrgSpecific}}
               </a>
               <i class="fa fa-plus" style="float: right;" aria-hidden="true" data-toggle="collapse"
                 href="#collapseOne"></i>
@@ -124,7 +122,7 @@
                   {{locationdetails.county}},{{locationdetails.state}}
                 </span>
                 <span *ngIf="!locationdetails">
-                  No records Found !
+                  {{'NoRecordsFound' | translateOrgSpecific}}
                 </span>
               </div>
 
@@ -134,7 +132,7 @@
             <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
               href="#collapseTwo">
               <a class="card-back-color">
-                Emergency Info
+                {{'EmergencyInfo' | translateOrgSpecific}}
                 <i class="fa fa-plus" style="float: right;" aria-hidden="true" data-toggle="collapse"
                   href="#collapseTwo"></i>
               </a>
@@ -163,7 +161,7 @@
                 </div>
            
                 <div class="card-body" *ngIf="!locationdetails || locationdetails.emergencyInfo.length==0">
-                  No Records Found !
+                 {{'NoRecordsFound' | translateOrgSpecific}}
                 </div>
               </div>
               </div>
@@ -174,7 +172,7 @@
             <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
               href="#collapseFive">
               <a class="card-back-color">
-                Emergency Contact
+                {{'EmergencyContact' | translateOrgSpecific}}
                 <i class="fa fa-plus" style="float: right;" aria-hidden="true" data-toggle="collapse"
                   href="#collapseFive"></i>
               </a>
@@ -194,13 +192,13 @@
                   </span>
                  </div>
                <div *ngIf="patientdetails.emergencyRelation ">
-                 <label>Relation: </label>  {{patientdetails.emergencyRelation}}
+                 <label>{{'Relation' | translateOrgSpecific}}: </label>  {{patientdetails.emergencyRelation}}
                
                </div>
                
                 </div>
                 <div class="card-body" *ngIf="!patientdetails.emergencyPhone && !patientdetails.emergencyContact">
-                  No Records Found !
+                  {{'NoRecordsFound' | translateOrgSpecific}}
                 </div>
               </div>
               </div>
@@ -212,7 +210,7 @@
             <div class="card-link card-header card-back-color" style="cursor: pointer; " data-toggle="collapse"
               href="#collapseThree">
               <a class="card-back-color">
-                {{ClientLabel}} Info
+                {{'ClientInfo' | translateOrgSpecific}}
               </a>
               <i class="fa fa-plus" style="float: right;" aria-hidden="true" data-toggle="collapse"
                 href="#collapseThree"></i>
@@ -228,7 +226,7 @@
                   {{patientdetails.phone | tel}}<br>
                 </span>
                 <span *ngIf="!patientdetails">
-                  No records Found !
+                 {{'NoRecordsFound' | translateOrgSpecific}}
                 </span>
               </div>
             </div>
@@ -238,7 +236,7 @@
             <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
               href="#collapseFour">
               <a class="card-back-color">
-                Notes
+                {{'Notes' | translateOrgSpecific}}
               </a>
               <i class="fa fa-plus" style="float: right;" aria-hidden="true" data-toggle="collapse"
                 href="#collapseFour"></i>
@@ -248,7 +246,7 @@
               <div class="card-body" style="height:265px;padding: 0.5rem!important; ">
                 <div class="row">
                   <span class="col viewcursor" *ngIf="filternotes.length>0">
-                    <a (click)="openModelNotes()" style="float: right;">View More</a>
+                    <a (click)="openModelNotes()" style="float: right;">{{'ViewMore' | translateOrgSpecific}}</a>
                   </span>
 
                 </div>
@@ -299,7 +297,7 @@
                     </div>
                     <div class="row" style="font-size: 14px;padding-top: 0.25rem;padding-bottom: 0.7rem">
                       <div class="col">
-                        <button (click)=saveNotes() class="btn btn-sm btn-apportis-tertiary" [disabled]=isNotesEmpty>Save
+                        <button (click)=saveNotes() class="btn btn-sm btn-apportis-tertiary" [disabled]=isNotesEmpty>{{'Save' | translateOrgSpecific}}
 
                         </button>
                       </div>

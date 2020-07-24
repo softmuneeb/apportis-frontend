@@ -163,6 +163,18 @@
     "NoClinicianAvailable":"No case manager available this time. Please try again after some time.",
     "ErrorOccured":"Error occured. Please try again after some time.",
     "FailedToExitOrganization":"Failed to exit Organization!",
+    "RequestCode":"Request Code",
+    "Register":"Register",
+    "BookAnAppointment":"Book an Appointment",
+    "NextAppointment":"Next Appointment",
+    "Info":"Info",
+    "Location":"Location",
+    "EmergencyInfo":"Emergency Info",
+    "ClientInfo":"Participant Info",
+    "ViewMore":"View More",
+    "Anonymous":"anonymous",
+    "AnonymousPatient":"Anonymous Patient",
+    "ClientDeclinedTheCall":"Client has declined the call!",
     
     
 

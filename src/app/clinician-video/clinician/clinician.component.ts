@@ -18,6 +18,7 @@ import { CommonTokboxViewerComponent } from 'src/app/common/common-tokbox/common
 import { InvitePopupComponent } from '../invite-popup/invite-popup.component';
 import { DatePipe } from '@angular/common';
 import { Constants } from 'src/app/app.constants';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 declare var $: any;
 
 @Component({
@@ -34,7 +35,7 @@ export class ClinicianComponent implements OnInit {
   role: string;
   profileImageUrl: any;
   orgLogoImageUrl: string;
-  anonymous: string = "anonymous";
+  anonymous: string = this.translateOrgSpecific.transform("Anonymous");
   iscollaspe: boolean = true;
   mode = new FormControl('over');
   county: string = "";
@@ -60,8 +61,8 @@ export class ClinicianComponent implements OnInit {
   enableEdit: boolean = false;
   isReadonly: boolean = false;
   invitation: string;
-  ClientLabel: string = Constants.Client;
-  ClinicianLabel: string = Constants.Clinician;
+  ClientLabel: string = this.translateOrgSpecific.transform("Client");
+  ClinicianLabel: string = this.translateOrgSpecific.transform("Clinician");
   isNotesEmpty: boolean = true;
   @ViewChild('videocall') videocall: CommonTokboxViewerComponent;
   constructor(private userService: UserService,
@@ -76,7 +77,8 @@ export class ClinicianComponent implements OnInit {
     public dialog: MatDialog,
     private notifier: NotifierService,
     private apportisHubservice: ApportisHubService,
-    private datepipe: DatePipe) { }
+    private datepipe: DatePipe,
+    private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
 
   ngOnInit() {
@@ -139,7 +141,7 @@ export class ClinicianComponent implements OnInit {
 
         if (params['patientId'] != 'undefined' && params['patientId'] != undefined) {
           if (this.patientId == 0) {
-            this.patientTitle = "Anonymous Patient"
+            this.patientTitle = this.translateOrgSpecific.transform("AnonymousPatient");
           }
           else {
             this.patientId = params['patientId'];
@@ -191,7 +193,7 @@ export class ClinicianComponent implements OnInit {
             this.apportisHubservice.connection.on('patientDeclinedAppointment', (obj: any) => {
               if (obj) {
                 this.notifier.getConfig().behaviour.autoHide = 5000;
-                this.notifier.notify('error', this.ClientLabel + ' has declined the call!');
+                this.notifier.notify('error', this.translateOrgSpecific.transform("ClientDeclinedTheCall"));
                 setTimeout(() => {
                   this.router.navigate(['/app/dashboard']);
                 }, 1000);
@@ -220,32 +222,32 @@ export class ClinicianComponent implements OnInit {
     this.expandCollapse();
 
 
-    this.getOrgisCAAorNot();
+   // this.getOrgisCAAorNot();
   }
 
-  public getOrgisCAAorNot() {
+  // public getOrgisCAAorNot() {
 
-    if (this.userService.CurrentUser) {
+  //   if (this.userService.CurrentUser) {
 
-      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-        this.ClientLabel = Constants.Participants;
-        this.ClinicianLabel = Constants.CaseManager;
+  //     if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+  //       this.ClientLabel = Constants.Participants;
+  //       this.ClinicianLabel = Constants.CaseManager;
 
-      }
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-        if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-            this.ClientLabel = Constants.Participants;
-            this.ClinicianLabel = Constants.CaseManager;
+  //     }
+  //   }
+  //   else {
+  //     let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+  //       if (this.userService.CurrentUser) {
+  //         if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+  //           this.ClientLabel = Constants.Participants;
+  //           this.ClinicianLabel = Constants.CaseManager;
 
-          }
-          userLoaded.unsubscribe();
-        }
-      })
-    }
-  }
+  //         }
+  //         userLoaded.unsubscribe();
+  //       }
+  //     })
+  //   }
+  // }
 
 
 
