@@ -141,6 +141,14 @@
     "UploadedFileShouldBeImage":"The type of the uploaded file should be an image!",
     "FailedToUploadImage":"Failed to upload an image. The image maximum size is 2MB!",
     "InvalidConfiguration":"Invalid configuration, you can set Participant mapping only at Case manager level.",
+    "Snooze":"Snooze",
+    "Home":"Home",
+    "MyOrganization":"My Organization",
+    "Availability":"Availability",
+    "Clients":"Participants",
+    "ResourceCategories":"Resource Categories",
+    "Reports":"Reports",
+    
     
 
 

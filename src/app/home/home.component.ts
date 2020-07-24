@@ -12,6 +12,7 @@ import { MsgBoxComponent } from '../common/msg-box/msg.box.component';
 import { WaitingRoomService } from '../waiting-room/waiting-room.service';
 import { CheckinService } from '../checkin/checkin.service';
 import { DatePipe } from '@angular/common';
+import { TranslateOrgSpecificPipe } from '../common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-home',
@@ -32,23 +33,23 @@ export class HomeComponent implements OnInit {
   public roleMenuitems;
 
   public allMenuItems: any[] = [
-    { icon: 'fas fa-home', menu: 'Home', route: '/app/dashboard/', role: '' },
-    { icon: 'fas fa-sitemap', menu: 'Organizations', route: '/app/organization/list', role: Role.SysAdmin },
-    { icon: 'fas fa-sitemap', menu: 'My Organization', route: '/app/organization/info', role: Role.OrgAdmin },
-    { icon: 'fas fa-map-marker', menu: 'Clinics', route: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
-    { icon: 'fas fa-users', menu: 'Users', route: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
-    { icon: 'fas fa fa-calendar-alt', menu: 'Availability', route: '/app/availability', role: Role.Clinician + Role.CaseManager },
-    { icon: 'fas fa fa-calendar-check', menu: 'Appointments', route: '/app/appointment/list', role: Role.Clinician + Role.CaseManager },
-    { icon: 'fas fa fa-calendar-check', menu: 'Appointments', route: '/app/appointment/clinicadminlist', role: Role.ClinicAdmin },
-    { icon: 'fas fa fa-calendar', menu: 'Appointments', route: '/app/appointment/patientlist', role: Role.Patient + Role.Participants },
-    { icon: 'fas fa-user-friends', menu: 'Waiting Room', route: '/app/waitingroom', role: Role.Clinician + Role.CaseManager },
-    { icon: 'fas fa-users', menu: 'Clients', route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager },
-    { icon: 'fas fa fa-bullhorn', menu: 'Announcements', route: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
-    { icon: 'fas fa-map-marker', menu: 'Appointment Types', route: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
-    { icon: 'fas fa-user-check', menu: 'Waiting Room', route: '/app/checkin', role: Role.Patient + Role.Participants },
-    { icon: 'fas fa-file-export', menu: 'Resources', route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants },
-    { icon: 'fas fa-file-export', menu: 'Resource Categories', route: '/app/resourcescategory', role: Role.OrgAdmin },
-    { icon: 'fas fa-chart-bar', menu: 'Reports', route: '/app/report/list', role: Role.OrgAdmin + Role.ClinicAdmin },
+    { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Home"), route: '/app/dashboard/', role: '' },
+    { icon: 'fas fa-sitemap', menu: this.translateOrgSpecific.transform("Organizations"), route: '/app/organization/list', role: Role.SysAdmin },
+    { icon: 'fas fa-sitemap', menu: this.translateOrgSpecific.transform("MyOrganization"), route: '/app/organization/info', role: Role.OrgAdmin },
+    { icon: 'fas fa-map-marker', menu: this.translateOrgSpecific.transform("Clinics"), route: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
+    { icon: 'fas fa-users', menu: this.translateOrgSpecific.transform("Users"), route: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
+    { icon: 'fas fa fa-calendar-alt', menu: this.translateOrgSpecific.transform("Availability"), route: '/app/availability', role: Role.Clinician + Role.CaseManager },
+    { icon: 'fas fa fa-calendar-check', menu: this.translateOrgSpecific.transform("Appointments"), route: '/app/appointment/list', role: Role.Clinician + Role.CaseManager },
+    { icon: 'fas fa fa-calendar-check', menu: this.translateOrgSpecific.transform("Appointments"), route: '/app/appointment/clinicadminlist', role: Role.ClinicAdmin },
+    { icon: 'fas fa fa-calendar', menu: this.translateOrgSpecific.transform("Appointments"), route: '/app/appointment/patientlist', role: Role.Patient + Role.Participants },
+    { icon: 'fas fa-user-friends', menu: this.translateOrgSpecific.transform("WaitingRoom"), route: '/app/waitingroom', role: Role.Clinician + Role.CaseManager },
+    { icon: 'fas fa-users', menu: this.translateOrgSpecific.transform("Clients"), route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager },
+    { icon: 'fas fa fa-bullhorn', menu: this.translateOrgSpecific.transform("Announcements"), route: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
+    { icon: 'fas fa-map-marker', menu: this.translateOrgSpecific.transform("AppointmentTypes"), route: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
+    { icon: 'fas fa-user-check', menu: this.translateOrgSpecific.transform("WaitingRoom"), route: '/app/checkin', role: Role.Patient + Role.Participants },
+    { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("Resources"), route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants },
+    { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("ResourceCategories"), route: '/app/resourcescategory', role: Role.OrgAdmin },
+    { icon: 'fas fa-chart-bar', menu: this.translateOrgSpecific.transform("Reports"), route: '/app/report/list', role: Role.OrgAdmin + Role.ClinicAdmin },
   ];
   patientname: any;
   isclinicianCheckInWaitingRoom: boolean = false;
@@ -66,7 +67,8 @@ export class HomeComponent implements OnInit {
     , private router: Router
     , private waitingRoomService: WaitingRoomService
     , private checkinService: CheckinService
-    , public datepipe: DatePipe,
+    , public datepipe: DatePipe
+    , private translateOrgSpecific: TranslateOrgSpecificPipe
   ) { }
 
   ngOnInit() {
@@ -174,10 +176,10 @@ export class HomeComponent implements OnInit {
       this.is_caa = true;
     }
     this.roleMenuitems = this.allMenuItems.filter(function (item) {
-      if ((item.menu == "Clients") && (userInfo.orgName == Constants.LancasterFairfieldCAA)) {
-        item.menu = "Participants"
+      // if ((item.menu == "Clients") && (userInfo.orgName == Constants.LancasterFairfieldCAA)) {
+      //   item.menu = "Participants"
 
-      }
+      // }
 
       if (item.role == '')
         return item;
@@ -269,7 +271,7 @@ export class HomeComponent implements OnInit {
         }, { timeout: 3000 });
       }
       else {
-        this.msgbox.alert('Connection to the server is not established. Please try again after some time.', '');
+        this.msgbox.alert(this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"), '');
       }
     });
   }
