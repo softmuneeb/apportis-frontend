@@ -15,6 +15,7 @@ import { HttpClient } from '@angular/common/http';
 import { Constants } from 'src/app/app.constants';
 import { WaitingRoomService } from 'src/app/waiting-room/waiting-room.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { UserData } from 'src/app/user/user.data';
 
 @Component({
   selector: 'app-top-menu',
@@ -79,7 +80,7 @@ export class TopMenuComponent implements OnInit {
   ngOnInit() {
     if (this.userService.isHelpFromSignin==undefined || !this.userService.isHelpFromSignin) {
       this.userService.getUserInfo().subscribe((info: any) => {
-
+debugger;
         this.username = info.firstName + ' ' + info.lastName;
         if (this.username.length > 55) {
 
@@ -99,6 +100,9 @@ export class TopMenuComponent implements OnInit {
         this.isClinician = this.role == this.ClinicianLabel ? true : false;
 
         this.profileImageUrl = info.profileImageUrl;
+        if(info.isCaseManagement==undefined)
+            info.isCaseManagement=false;
+            
         this.userService.CurrentUser = info;
 
 

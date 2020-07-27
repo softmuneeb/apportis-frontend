@@ -90,6 +90,9 @@ export class ClinicianComponent implements OnInit {
       }
       this.role = info.roles[0];
       this.profileImageUrl = info.profileImageUrl;
+      if(info.isCaseManagement==undefined)
+            info.isCaseManagement=false;
+            
       this.userService.CurrentUser = info;
     });
     this.getOrganizationLogo();

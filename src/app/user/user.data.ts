@@ -5,6 +5,7 @@ export interface UserData {
     roles: string[];
     isOrgSwitched: boolean;
     orgName:string;
+    isCaseManagement:boolean;
 
 
 }
