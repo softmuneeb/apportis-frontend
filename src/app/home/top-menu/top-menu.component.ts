@@ -78,9 +78,9 @@ export class TopMenuComponent implements OnInit {
     , private waitingroomService: WaitingRoomService) { }
 
   ngOnInit() {
-    if (this.userService.isHelpFromSignin==undefined || !this.userService.isHelpFromSignin) {
+    if (this.userService.isHelpFromSignin == undefined || !this.userService.isHelpFromSignin) {
       this.userService.getUserInfo().subscribe((info: any) => {
-debugger;
+
         this.username = info.firstName + ' ' + info.lastName;
         if (this.username.length > 55) {
 
@@ -88,8 +88,10 @@ debugger;
         }
         this.orgName = info.orgName;
         this.role = info.roles[0];
+        if (info.isCaseManagement == undefined)
+        info.isCaseManagement = false;
         //reading Json
-        this.readingJson(this.orgName);
+        this.readingJson(this.orgName,info);
         // CAA labels
         if (this.orgName == Constants.LancasterFairfieldCAA) {
           this.ClientLabel = Constants.Participants;
@@ -100,9 +102,7 @@ debugger;
         this.isClinician = this.role == this.ClinicianLabel ? true : false;
 
         this.profileImageUrl = info.profileImageUrl;
-        if(info.isCaseManagement==undefined)
-            info.isCaseManagement=false;
-            
+
         this.userService.CurrentUser = info;
 
 
@@ -110,7 +110,7 @@ debugger;
 
 
         this.isOrgSwitched = this.userService.CurrentUser.isOrgSwitched;
-        this.userInfoLoaded.emit(info);
+       // this.userInfoLoaded.emit(info);
         this.getOrganizationLogo();
         this.themeService.orgLogoImageUrl.subscribe(logo => {
           this.orgLogoImageUrl = logo;
@@ -614,15 +614,23 @@ debugger;
 
   }
 
-  readingJson(orgName){
+  readingJson(orgName,info) {
     //reading jason
-    var json = Constants.Apportis;
-    if (orgName == Constants.LancasterFairfieldCAA) {
-      json = Constants.CAA;
-    }
-     this.http.get("assets/org-translate/" + json + ".json").subscribe(data =>{
-      this.userService.setSessionItem(JSON.stringify(data),Constants.OrgSpecificResource);
+    let promise = new Promise((resolve, reject) => {
+      var json = Constants.Apportis;
+      if (orgName == Constants.LancasterFairfieldCAA) {
+        json = Constants.CAA;
+      }
+      // this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
+      //   this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
+      // });
+      this.http.get("assets/org-translate/" + json + ".json").toPromise().then(data => {
+        this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
+        this.userInfoLoaded.emit(info);
+        resolve();
       });
- }
+    });
+    return promise;
+  }
 
 }

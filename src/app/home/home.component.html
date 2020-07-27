@@ -1,7 +1,7 @@
 <app-top-menu (userInfoLoaded)="userInfoLoaded($event)" (toggleSidebar)="toggleSidebar()"></app-top-menu>
 
 <div id="home-wrapper" [ngClass]="{'active':isSidenavActive}">
-    <div id="side-nav">
+    <div id="side-nav" *ngIf="isMenu">
         <app-side-nav [menuItems]="roleMenuitems" (toggleSidebar)="toggleSidebar()"></app-side-nav>
     </div>
     <div id="main-content" class="container-fluid">
