@@ -175,19 +175,6 @@
     "Anonymous":"anonymous",
     "AnonymousPatient":"Anonymous Patient",
     "ClientDeclinedTheCall":"Client has declined the call!",
-    
-    
-
-
-
-
-
-
-
-
-    
-    
-    
     "WaitingRoom":"Waiting Room",
     "SlNo":"Sl.No",
     "ClinicName":"Clinic Name",
@@ -293,19 +280,6 @@
     "ResourcedeletedSuccessmessage":"Resource information has been deleted.",
     "Resources":"Resources",
     "Resource":"Resource",
-
-
-
-
-    
-
-
-
-
-
-
-
-
     "ResourceCategory":"Resource Category" ,
     "Category":"Category",
     "Description":"Description",
@@ -325,117 +299,9 @@
     "CannotMapMessage":"You can not unmap the clinics since there are appointment schduled for ",
     "CannotMapClinicianAppointment1":"You can not unmap the ",
     "CannotMapClinicianAppointment2":" since there are appointment scheduled for   ",
-    "SaveSuccessMessage":" information has been saved!"
-    
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    , "Signup" :"Sign Up"  ,
+    "SaveSuccessMessage":" information has been saved!", 
+    "Signup" :"Sign Up"  ,
     "Next":"Next",
-    "Previous":"Previous",
     "ChooseOptionNeedAssistance":"Choose an option in which you need assistance",
     "Exists":"exists",
     "CountyQuestion":"What County are you seeking services in ?"
