@@ -60,7 +60,7 @@ export class SigninComponent implements OnInit {
 
   ngOnInit() {
 
-
+    this.themService.setActiveThem(Constants.Default);
     var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
       console.log("res",res);
