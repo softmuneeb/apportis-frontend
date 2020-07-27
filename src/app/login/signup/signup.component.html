@@ -1,16 +1,15 @@
-<div class="signup-form-div">
+<div class="row" style="margin-right:0px;margin-left:0px;">
+  <div class="offset-md-3 col-md-6 " style="margin-top: 1%">
 
-  <div class="row" style="margin-right:0px;margin-left:0px;">
-    <div class="offset-md-4 col-md-4 " style="margin-top: 3%">
+    <div class="pt-5 pl-5 pr-5 bg-apportis-secondary">
+      <div class="text-center mb-4" style="padding-bottom: .5rem;">
+        <img *ngIf="orgUrl" src={{orgUrl}} alt="logo-dark" style="width:40%;height:40%">
+      </div>
 
-      <div class="pt-5 pl-5 pr-5 bg-apportis-secondary" style="margin-top: 2%">
-        <div class="text-center mb-4">
-          <img *ngIf="orgUrl" src={{orgUrl}} alt="logo-dark" style="width:50%;height:50%">
-        </div>
+      <form [formGroup]="signupForm" autocomplete="off">
+        <div class="signup-form-div" style="margin-left: 18%; margin-right: 18%;">
 
-        <div style="color: black; padding-bottom: 10px;">{{ 'Signup' | translateSignIn }} </div>
-        <form [formGroup]="signupForm" autocomplete="off">
-
+          <div style="color: black; padding-bottom: 10px; font-size: 18px;">{{ 'Signup' | translateSignIn }} </div>
           <div class="form-group required">
             <label for="FirstName " class="control-label">{{ 'FirstName' | translateSignIn }}</label>
             <input formControlName="firstName" name="FirstName" type="text" class="form-control" id="FirstName" required
@@ -31,6 +30,8 @@
               [ngClass]="{ 'is-invalid': (f.phoneNumber.touched||submitted)  && f.phoneNumber.errors }">
 
           </div>
+
+
           <div class="form-group required ">
             <label class="control-label" for="email">{{ 'EmailAddress' | translateSignIn |titlecase }}</label>
             <input formControlName="email" name="email" type="email" tabindex="4" class="form-control" id="email"
@@ -66,37 +67,92 @@
               routerLink="/signin">{{ 'Cancel' | translateSignIn }}</a>
           </div>
 
-        </form>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-<div class="case-question-div" style="display: none">
-  <div class="row" style="margin-right:0px;margin-left:0px;">
-    <div class="offset-md-3 col-md-6" style="margin-top: 3%">
-
-      <div class="pt-5 pl-5 pr-5 bg-apportis-secondary" style="margin-top: 2%">
-        <div class="text-center mb-4">
-          <img *ngIf="orgUrl" src={{orgUrl}} alt="logo-dark" style="width:30%;height:30%">
         </div>
-     
-        <div class="row">
-          <div class="col-md-6">
-            <button (click)="prev()" style="width:150px; display: inline-block;"
-            class="btn btn-apportis-primary btn-block mb-3" tabindex="6">Previous</button>
-  
+
+
+
+        <div class="case-question-div" style="display: none">
+          <div style="padding-bottom: 2%;cursor: pointer; color: black;">
+            <i class="fa fa-arrow-left" aria-hidden="true"></i>
+            <a (click)="prev()"> {{ 'Signup' | translateSignIn }}</a>
+
           </div>
-          <div class="col-md-6" style="text-align: right;">
+          <div class="row">
 
-          <button (click)="onSubmit()" style="width:150px; display: inline-block;"
-          class="btn btn-apportis-primary btn-block mb-3" tabindex="6">Submit</button>
-        </div>
+            <div class="col-md-6" style="padding-left: 0px; padding-right: 3px;">
+
+              <div *ngFor="let ans of eligibilityQuestionAnswer; ">
+                <div *ngIf="ans.displaySeq =='1'" style="padding-bottom: 10px;">
+                  <label class="question-label"> {{ans.questionText}}</label>
+                  <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd"
+                    (RadioChange)="onChange($event)" [answeroptionid]=answeroptionid>
+                  </app-option-control>
+
+                  <div style="padding-left: 25px; padding-bottom: 2%;">
+                    <input type="text" *ngIf="is_others_check" class="form-control" [(ngModel)]="othersReason"
+                      [ngModelOptions]="{standalone: true}">
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+            <div class="col-md-6" style="padding-left: 0px; padding-right: 3px;">
+
+              <div *ngFor="let ans of eligibilityQuestionAnswer;">
+
+                <div *ngIf="ans.displaySeq !='1'">
+                  <label class="question-label"> {{ans.questionText}}</label>
+
+                  <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd"
+                    (RadioChange)="onChange($event)">
+                  </app-option-control>
+                </div>
+
+
+              </div>
+              <div>
+                <label class="question-label"> {{ 'CountyQuestion' | translateSignIn }}</label>
+
+
+                <div *ngFor="let cou of Countylist;" class="question-label">
+                  <label>
+                    <input name="County" type="radio" [value]="cou.coutyId" (change)="countyChange(cou.coutyId)" />
+                    {{cou.name}} <br>
+
+                  </label>
+
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- <div class="row" style="padding-top: 5%;">
+            <div class="col-md-6">
+              <button (click)="prev()" style="width:120px; display: inline-block;"
+                class="btn btn-apportis-primary btn-block mb-3">{{ 'Previous' | translateSignIn }}</button>
+
+            </div>
+            <div class="col-md-6" style="text-align: right;">
+
+              
+
+            </div>
+          </div> -->
+          <div class="mb-3" align="center"> <button (click)="onSubmit()" style="width:50%; display: inline-block;"
+              [disabled]="((!all_answered && !is_others_check  ) || (is_others_check && !othersReason) || county_id == 0 )"
+              class="btn btn-apportis-primary btn-block mb-3">{{ 'Submit' | translateSignIn }}</button>
+          </div>
+
+          <div class="mb-3" align="center"> <a class="SignUpLabel"
+              routerLink="/signin">{{ 'Cancel' | translateSignIn }}</a>
+          </div>
 
         </div>
-     
-      </div>
+      </form>
+
 
     </div>
   </div>

@@ -192,7 +192,6 @@ export class PatientService {
     }
     
     public emailCheck(email) {
-        debugger;
         return this.http.post(this.baseUrl + '/patient/emailCheck', email);
     }
     

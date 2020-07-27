@@ -1,24 +1,31 @@
 <div [ngSwitch]="type">
   <div class="select" *ngSwitchCase="'Drop Down'">
-      <!-- <mat-form-field> -->
-      <select class="form-control" placeholder="Select options" [(ngModel)]="answeroptionid">
-          <option *ngFor="let option of options" [value]="option.optionId">
-              {{option.optionText}}
-          </option>
-      </select>
-      <!-- </mat-form-field> -->
+    <!-- <mat-form-field> -->
+    <select class="form-control" placeholder="Select options" [(ngModel)]="answeroptionid">
+      <option *ngFor="let option of options" [value]="option.answerChoiceId">
+        {{option.answerText}}
+      </option>
+    </select>
+    <!-- </mat-form-field> -->
   </div>
   <div class="radio" *ngSwitchCase="'Radio Buttons'">
-    <label *ngFor="let option of options">
-      <input type="radio" name="answer" [(ngModel)]="answeroptionid"  value="{{option.optionId}}" > {{option.optionText}}
-      </label>
+    <div *ngFor="let option of options">
+
+      <label style="font-size: 16px; padding-bottom: .3rem;">
+        <input type="radio" name="{{option.issueQuestionId}}" [(ngModel)]="answeroptionid" (change)="onChange(option,'Radio')"
+          value="{{option.answerChoiceId}}"> {{option.answerText}}
+      </label> <br>
+    </div>
+
   </div>
+
+
   <div class="check" *ngSwitchCase="'Check Boxes'">
     <label *ngFor="let option of options">
-    <input type="checkbox" name="optn" [(ngModel)]="option.isChecked"> {{option.optionText}}
+      <input type="checkbox" name="{{option.issueQuestionId}}" [(ngModel)]="option.isChecked"> {{option.answerText}}
     </label>
   </div>
   <div class="check" *ngSwitchCase="'Text Box'">
-      <input type="text" [(ngModel)]="anstext" class="form-control">
+    <input type="text" [(ngModel)]="anstext" class="form-control">
   </div>
 </div>

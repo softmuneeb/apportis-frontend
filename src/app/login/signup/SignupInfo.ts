@@ -1,9 +1,13 @@
 export class SignUpInfo {
     firstName: string;
-    lastname: string;
+    lastName: string;
     phoneNumber: string;
     email:string;
     dob:string;
     age:number;
+    questionAndAnswer?:any[];
+    orgId:number;
+    countyId:number;
+
 
 }

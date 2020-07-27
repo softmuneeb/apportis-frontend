@@ -193,7 +193,7 @@ export class SigninComponent implements OnInit {
     }
   }
   public alert(msg, title?, okFn?) {
-    debugger;
+ 
     this.dialog.open(MsgBoxPopupComponent, {
       disableClose: true,
       data: {

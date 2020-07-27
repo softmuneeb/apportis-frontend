@@ -15,6 +15,10 @@ export class Constants {
     public static CheckedIn="checkedIn";
     public static Success="success";
     public static All="All"
+    public static Other="Other"
+    public static OtherSupport="Other Support Assistance"
+
+    
     // for CAA
     public static Participants="Participant";
     public static Client="Client";

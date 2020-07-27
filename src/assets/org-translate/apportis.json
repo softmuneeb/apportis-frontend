@@ -294,6 +294,7 @@
     "ResourcedeletedSuccessmessage":"Resource information has been deleted.",
     "Resources":"Resources",
     "Resource":"Resource",
+    
 
 
 
@@ -330,7 +331,8 @@
     "CannotMapMessage":"You can not unmap the clinics since there are appointment schduled for ",
     "CannotMapClinicianAppointment1":"You can not unmap the ",
     "CannotMapClinicianAppointment2":" since there are appointment scheduled for   ",
-    "SaveSuccessMessage":" information has been saved!"
+    "SaveSuccessMessage":" information has been saved!",
+    
 
 
 
@@ -431,9 +433,15 @@
 
 
 
- ,
+ 
  "Signup" :"Sign Up"  ,
- "Next":"Next"
+ "Next":"Next",
+ "Previous":"Previous",
+ "ChooseOptionNeedAssistance":"Choose an option in which you need assistance",
+"Exists":"exists",
+"CountyQuestion":"What County are you seeking services in ?"
+
+
 
 
 

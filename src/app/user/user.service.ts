@@ -8,6 +8,7 @@ import { SignInInfo } from '../login/signin/signinInfo';
 import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import { UserToken } from '../login/UserToken';
 import { UserData } from './user.data';
+import { SignUpInfo } from '../login/signup/SignupInfo';
 
 
 @Injectable({
@@ -238,5 +239,25 @@ public OrgName=new BehaviorSubject<string>(null);
    return this.http.post(this.userApiUrl + '/checkUnmappedClinicianWithPatient', info);
 
 }
+
+//SignupService
+
+public getNeedAssistanceIssueCategory(orgId) {
+  return this.http.get(this.userApiUrl + '/NeedAssistanceIssueCategory/' + orgId);
+
+}   
+public GetDefaultQuestionAnswer(orgid) {
+  return this.http.get(this.userApiUrl + '/GetDefaultQuestionAnswer/'+ orgid );
+
+}   
+public getcountyDetails(orgid) {
+  return this.http.get(this.userApiUrl + '/Countydetails/'+ orgid );
+
+}   
+
+public SignupUser(userInfo: SignUpInfo) {
+  return this.http.post(this.userApiUrl  + '/signup/', userInfo);
+}
+
 
 }

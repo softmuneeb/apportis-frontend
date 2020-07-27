@@ -434,7 +434,12 @@
 
 
     , "Signup" :"Sign Up"  ,
-    "Next":"Next"
+    "Next":"Next",
+    "Previous":"Previous",
+    "ChooseOptionNeedAssistance":"Choose an option in which you need assistance",
+    "Exists":"exists",
+    "CountyQuestion":"What County are you seeking services in ?"
+
 
 
 
