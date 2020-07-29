@@ -33,20 +33,20 @@ this.appointmentService.getParticipantlist().subscribe(
 }
 
 CardClick(data){
-  debugger;
 
   //Card select or not(color change)
    const index = this.participantlist.indexOf(data)
   this.participantlist[index].isHighlight=!this.participantlist[index].isHighlight;
 
   // Return Selected array
+  const selectedCases_index = this.selectedCases.indexOf(data)
+
   const found = this.selectedCases.find(ele => ele.case_id == data.case_id);
   if (found) {
-    this.selectedCases.splice(index, 1);
+    this.selectedCases.splice(selectedCases_index, 1);
   }
   else {
     this.selectedCases.push(data)
   }
-  console.log("dsdsd",this.selectedCases)
 }
 }

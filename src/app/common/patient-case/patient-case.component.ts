@@ -64,11 +64,16 @@ export class PatientCaseComponent implements OnInit {
     const index = this.patientCaseList.indexOf(caseData)
     this.patientCaseList[index].isHighlight=!this.patientCaseList[index].isHighlight;
   
+
+    
     // Return Selected array
+
+    const array_index = this.array.indexOf(caseData)
+
     const found = this.array.find(ele => ele.case_id == caseData.case_id);
   
     if (found) {
-      this.array.splice(index, 1);
+      this.array.splice(array_index, 1);
     }
     else {
       this.array.push(caseData)
