@@ -1,0 +1,85 @@
+.page-head{
+
+    font-size: 16px;
+    padding-top: 1.5rem;
+    padding-right: 1rem;
+    padding-bottom: 3px;
+    padding-left: 1rem;
+    font-weight: bold;
+}
+/* search bar css */
+.input-icons i { 
+    position: absolute; 
+} 
+  
+.input-icons { 
+    width: 100%; 
+
+} 
+  
+.icon { 
+    padding: 10px; 
+    min-width: 40px; 
+} 
+/* .cut-text { 
+
+    width: 200px; 
+    overflow: hidden;
+    } */
+  
+.search-txt-box{
+    border: 1px solid #CCCCCC; 
+    border-radius: 25px; 
+    background-repeat: no-repeat;
+     background-position: 10px;
+     padding-left: 35px;
+     font-size: 1.3vw;
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif!important;
+     font-style: normal!important;
+    }
+    .search-box-align{
+        padding-top: 0.3rem;
+        text-align: right;
+        }
+        .form-control{
+            display: inline-grid;
+            height: calc(1.0em + .75rem + 2px);
+        }
+
+
+
+
+        
+.case-list{
+    font-size: 16px;
+    padding-top: 0.5rem;
+    padding-right: 1rem;
+    padding-bottom: 3px;
+    padding-left: 1rem;
+}
+
+.card-data {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .highlight {
+    /* background-color: #4dc1c2; */
+    background-color: var(--background-primary);
+    color: #ffffff;
+  }
+  
+  .noHighlight{
+    background-color: #4dc1c2
+  }
+
+.card{
+    width: 200px !important;
+    height: 90px !important;
+
+}
+  /* background-color: var(--background-primary);
+    color: #ffffff;
+    */

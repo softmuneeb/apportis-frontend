@@ -10,6 +10,9 @@ import { NotifierService } from 'angular-notifier';
 import { PatientService } from 'src/app/patient/patient.service';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Role } from 'src/app/common';
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { CasemanagerCasePopupComponent } from 'src/app/common/casemanager-case-popup/casemanager-case-popup.component';
 
 @Component({
   selector: 'app-appointment-list',
@@ -28,17 +31,18 @@ export class AppointmentListComponent implements OnInit {
   public noCancelAppointment: boolean;
   public is_case_mgmt: boolean=false;
   public CaseMgmtApptList:any=[];
+  public is_case_manger: boolean=false;
+  modalOption: NgbModalOptions = {};
 
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
-
-
   constructor(private appointmentService: AppointmentService
     , private router: Router
     , private userService: UserService
     , private apportisHubService: ApportisHubService
     , private patientService: PatientService
     , private notifier: NotifierService
-    , private translateOrgSpecific: TranslateOrgSpecificPipe) { }
+    , private translateOrgSpecific: TranslateOrgSpecificPipe,
+    private modalService: NgbModal) { }
 
 
 
@@ -64,20 +68,15 @@ this.isCaseManagementOrgansation();
   }
   isCaseManagementOrgansation(){
     if (this.userService.CurrentUser) {
-      if (this.userService.CurrentUser.isCaseManagement ) {
+      if (this.userService.CurrentUser.isCaseManagement ) 
         this.is_case_mgmt=true;
-
-      }
 
     }
     else {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.isCaseManagement) {
+          if (this.userService.CurrentUser.isCaseManagement) 
             this.is_case_mgmt=true;
-
-          }
-  
           userLoaded.unsubscribe();
         }
       })
@@ -96,6 +95,7 @@ this.isCaseManagementOrgansation();
   //   );
 
   // }
+
   getAppointmentList() {
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
@@ -108,6 +108,7 @@ this.isCaseManagementOrgansation();
       }
     )
   }
+
   getCancelledAppointmentList() {
     this.appointmentService.getCancelledAppointments().subscribe(
       (data: any) => {
@@ -176,7 +177,23 @@ this.isCaseManagementOrgansation();
   cancelDelete() {
     this.deleteConfirm = false;
   }
+  addAppoinment(){
 
+    if(this.is_case_mgmt){
+      this.modalOption.backdrop = 'static';
+      this.modalOption.keyboard = false;
+      this.modalOption.size='lg'
+        const dialogRef = this.modalService.open(CasemanagerCasePopupComponent,this.modalOption);
+        dialogRef.result.then((result) => {
+    
+        });
+    }
+else{
+  this.router.navigate(['/app/appointment']);
+
+}
+
+  }
 
 
 

@@ -3,7 +3,7 @@
         <span>{{'Appointments' | translateOrgSpecific}}</span>
     </div>
     <div class="col-md-5 text-center">
-        <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/appointment">
+        <button class="btn btn-sm float-right btn-apportis-tertiary" (click)="addAppoinment()" type="submit">
             <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
             {{'Appointment' | translateOrgSpecific}}</button>
     </div>
@@ -286,7 +286,7 @@
                                                 <td>
                                                     {{ appt.appointmentDt | date }}
                                                 </td>
-                                                <td>{{ appt.issueCgy}}</td>
+                                                <td><div class="cut-text">{{ appt.issueCgy}}</div></td>
                                                 <td>{{ appt.county}}</td>
                                                 <td>{{ appt.patientName}}</td>
                         
@@ -331,7 +331,7 @@
                                                 <td>
                                                     {{ appt.appointmentDt | date }}
                                                 </td>
-                                                <td>{{ appt.issueCgy}}</td>
+                                                <td><div class="cut-text">{{ appt.issueCgy}}</div></td>
                                                 <td>{{ appt.county}}</td>
                                                 <td>{{ appt.patientName}}</td>
                         

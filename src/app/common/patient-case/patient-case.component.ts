@@ -26,40 +26,56 @@ export class PatientCaseComponent implements OnInit {
     this.appointmentService.getCaseListForPatient().subscribe(
       (data: any) => {
         this.patientCaseList = data;
-        if(this.patientCaseList.length){
-        this.array.push(this.patientCaseList[0].case_id);
-        this.patientCaseList[0].isHighlight = true;
-        }
+        
       }
     )
   }
 
-  public setcurrentlyClickedCardIndex(cardIndex: number): void {
-    this.currentlyClickedCardIndex = cardIndex;
-    if (this.array.length) {
-      let a = this.array.filter(x => x == cardIndex)
-      if (a.length) {
-        this.patientCaseList.forEach(element => {
-          if (element.case_id == cardIndex)
-            element.isHighlight = false;
-        });
-        this.array = this.array.filter(x => x != cardIndex)
-      }
-      else {
-        this.patientCaseList.forEach(element => {
-          if (element.case_id == cardIndex)
-            element.isHighlight = true;
-        });
-        this.array.push(cardIndex);
-      }
+  public setcurrentlyClickedCardIndex(caseData) {
+    // this.currentlyClickedCardIndex = cardIndex;
+    // if (this.array.length) {
+    //   let a = this.array.filter(x => x == cardIndex)
+    //   if (a.length) {
+    //     this.patientCaseList.forEach(element => {
+    //       if (element.case_id == cardIndex)
+    //         element.isHighlight = false;
+    //     });
+    //     this.array = this.array.filter(x => x != cardIndex)
+    //   }
+    //   else {
+    //     this.patientCaseList.forEach(element => {
+    //       if (element.case_id == cardIndex)
+    //         element.isHighlight = true;
+    //     });
+    //     this.array.push(cardIndex);
+    //   }
+    // }
+    // else {
+    //   this.patientCaseList.forEach(element => {
+    //     if (element.case_id == cardIndex)
+    //       element.isHighlight = true;
+    //   });
+    //   this.array.push(cardIndex);
+    // }
+
+
+
+    //select or deselect
+    const index = this.patientCaseList.indexOf(caseData)
+    this.patientCaseList[index].isHighlight=!this.patientCaseList[index].isHighlight;
+  
+    // Return Selected array
+    const found = this.array.find(ele => ele.case_id == caseData.case_id);
+  
+    if (found) {
+      this.array.splice(index, 1);
     }
     else {
-      this.patientCaseList.forEach(element => {
-        if (element.case_id == cardIndex)
-          element.isHighlight = true;
-      });
-      this.array.push(cardIndex);
+      this.array.push(caseData)
     }
+
+
+
   }
 
    //closePopup

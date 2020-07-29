@@ -310,7 +310,12 @@
     "Ready":"Ready?",
     "RemoveCase":"Remove Case",
     "EditCase":"Edit Case",
-"Patient":"Participant"
+    "Patient":"Participant",
+    "ChooseCase":"Choose Case",
+    "NewCase":"NewCase",
+    "CreateAppointment":"Create Appointment",
+    "NoCasesFound":"No cases found!"
+
 
 
 

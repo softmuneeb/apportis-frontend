@@ -21,9 +21,12 @@ import { TranslateOrgSpecificPipe } from './pipes/translate-org-specific.pipe';
 import { TranslateSignInPipe } from './pipes/translate-sign-in.pipe';
 import { OptionControlComponent } from './option-control/option-control.component';
 import { ResourceSearchfilterPipe } from './pipes/resource-searchfilter.pipe';
+
 import { PatientCaseComponent } from './patient-case/patient-case.component';
 import { AppointmentService } from '../appointment/appointment.service';
 import { NewCaseComponent } from './new-case/new-case.component';
+import { CasemanagerCasePopupComponent } from './casemanager-case-popup/casemanager-case-popup.component';
+import { CaseSearchfilterPipe } from './pipes/case-searchfilter.pipe';
 
 @NgModule({
     declarations: [
@@ -43,8 +46,11 @@ import { NewCaseComponent } from './new-case/new-case.component';
         TranslateSignInPipe,
         OptionControlComponent,
         ResourceSearchfilterPipe,
+
         PatientCaseComponent,
-        NewCaseComponent
+        NewCaseComponent,
+        CasemanagerCasePopupComponent,
+        CaseSearchfilterPipe
     ],
     imports: [
         CommonModule,
@@ -56,7 +62,7 @@ import { NewCaseComponent } from './new-case/new-case.component';
         NumericTextBoxModule,
         DropDownListModule
     ],
-    entryComponents: [MsgBoxPopupComponent,ClinicianPopupComponent,PatientCaseComponent,NewCaseComponent],
+    entryComponents: [MsgBoxPopupComponent,ClinicianPopupComponent,PatientCaseComponent,NewCaseComponent,CasemanagerCasePopupComponent],
     exports: [
         GetHelpComponent,
         MsgBoxComponent,
@@ -72,7 +78,8 @@ import { NewCaseComponent } from './new-case/new-case.component';
         TranslateOrgSpecificPipe,
         TranslateSignInPipe,
         OptionControlComponent,
-        ResourceSearchfilterPipe
+        ResourceSearchfilterPipe,
+        CaseSearchfilterPipe
     ],
     providers: [TelPipe,
         TranslateOrgSpecificPipe,

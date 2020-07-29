@@ -14,8 +14,8 @@
   <div *ngFor="let anList of patientCaseList; index as i" class="case-list">
     <div>
 
-      <div class="card" style=" cursor: pointer;" [ngClass]="{'highlight':anList.isHighlight}"
-        (click)="setcurrentlyClickedCardIndex(anList.case_id)" name="anList.id">
+      <div class="card" style=" cursor: pointer;" [ngClass]="{'highlight':!anList.isHighlight}"
+        (click)="setcurrentlyClickedCardIndex(anList)" name="anList.id">
         <div class="row" style=" cursor: pointer;">
           <div class="col-md-2">
             <i class="fa fa-check-circle" aria-hidden="true"
@@ -32,7 +32,7 @@
     </div>
   </div>
   <div *ngIf="patientCaseList.length == 0" class="case-list">
-    No cases found!
+    {{ 'NoCasesFound' | translateOrgSpecific }} 
   </div>
 
 </div>

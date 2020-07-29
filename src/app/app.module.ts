@@ -29,6 +29,7 @@ import { NgxTimerModule } from 'ngx-timer';
 import { PatientService } from './patient/patient.service';
 import { TokboxService } from './video/tokbox/tokbox-viewer/tokbox.service';
 import { PatientCheckinComponent } from './checkin/patient-checkin/patient-checkin.component';
+import { CaseSearchfilterPipe } from './common/pipes/case-searchfilter.pipe';
 
 
 const customNotifierOptions: NotifierOptions = {
@@ -77,6 +78,7 @@ const customNotifierOptions: NotifierOptions = {
   declarations: [
     AppComponent,
     LandingScreenComponent,
+    
     
  
   ],
