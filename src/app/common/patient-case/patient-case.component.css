@@ -1,0 +1,37 @@
+.page-head{
+    /* background-color: var(--background-primary); */
+    /* color: #ffffff; */
+    font-size: 16px;
+    padding-top: 1.5rem;
+    padding-right: 1rem;
+    padding-bottom: 3px;
+    padding-left: 1rem;
+    font-weight: bold;
+}
+
+.case-list{
+    font-size: 16px;
+    padding-top: 0.5rem;
+    padding-right: 1rem;
+    padding-bottom: 3px;
+    padding-left: 1rem;
+}
+
+.card-data {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .highlight {
+    background-color: var(--background-primary);
+    color: #ffffff;
+  }
+  .noHighlight{
+    background-color: #4dc1c2
+  }
+
+  /* background-color: var(--background-primary);
+    color: #ffffff;
+    */

@@ -2,8 +2,12 @@
     <div class="col-md-9">
         <span>{{'Appointments' | translateOrgSpecific}}</span>
     </div>
-    <div class="col-md-3 text-center">
+    <div class="col-md-3 text-center"  *ngIf="!caseManagement">
         <button *ngIf="showAppointmentBtn" class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/appointment">
+            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{'Appointment' | translateOrgSpecific}}</button>
+    </div>
+    <div class="col-md-3 text-center" *ngIf="caseManagement">
+        <button *ngIf="showAppointmentBtn" class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addAppointment()">
             <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{'Appointment' | translateOrgSpecific}}</button>
     </div>
 </div>

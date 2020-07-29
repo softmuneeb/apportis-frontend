@@ -21,6 +21,8 @@ import { TranslateOrgSpecificPipe } from './pipes/translate-org-specific.pipe';
 import { TranslateSignInPipe } from './pipes/translate-sign-in.pipe';
 import { OptionControlComponent } from './option-control/option-control.component';
 import { ResourceSearchfilterPipe } from './pipes/resource-searchfilter.pipe';
+import { PatientCaseComponent } from './patient-case/patient-case.component';
+import { AppointmentService } from '../appointment/appointment.service';
 
 @NgModule({
     declarations: [
@@ -39,7 +41,8 @@ import { ResourceSearchfilterPipe } from './pipes/resource-searchfilter.pipe';
         TranslateOrgSpecificPipe,
         TranslateSignInPipe,
         OptionControlComponent,
-        ResourceSearchfilterPipe
+        ResourceSearchfilterPipe,
+        PatientCaseComponent
     ],
     imports: [
         CommonModule,
@@ -51,7 +54,7 @@ import { ResourceSearchfilterPipe } from './pipes/resource-searchfilter.pipe';
         NumericTextBoxModule,
         DropDownListModule
     ],
-    entryComponents: [MsgBoxPopupComponent,ClinicianPopupComponent],
+    entryComponents: [MsgBoxPopupComponent,ClinicianPopupComponent,PatientCaseComponent],
     exports: [
         GetHelpComponent,
         MsgBoxComponent,
@@ -70,6 +73,7 @@ import { ResourceSearchfilterPipe } from './pipes/resource-searchfilter.pipe';
         ResourceSearchfilterPipe
     ],
     providers: [TelPipe,
-        TranslateOrgSpecificPipe],
+        TranslateOrgSpecificPipe,
+        AppointmentService],
 })
 export class ApportisCommonModule { }

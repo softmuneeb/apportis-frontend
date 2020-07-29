@@ -10,6 +10,8 @@ import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { AdminService } from 'src/app/user/admin.service';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.component';
 
 
 @Component({
@@ -32,7 +34,8 @@ export class PatientAppointmentListComponent implements OnInit {
   role: string;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   showAppointmentBtn: boolean = false;
-
+  modalOption: NgbModalOptions = {};
+  caseManagement: boolean = false;
 
   constructor(private userService: UserService
     , private appointmentService: AppointmentService
@@ -40,7 +43,8 @@ export class PatientAppointmentListComponent implements OnInit {
     , private notifier: NotifierService
     , private apportisService: ApportisHubService
     , private adminService: AdminService
-    , private translateOrgSpecific: TranslateOrgSpecificPipe) { }
+    , private translateOrgSpecific: TranslateOrgSpecificPipe
+    , private modalService: NgbModal) { }
 
   ngOnInit() {
     this.getUserRole();
@@ -54,6 +58,9 @@ export class PatientAppointmentListComponent implements OnInit {
   getUserRole() {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
+        if(info.isCaseManagement){
+          this.caseManagement = info.isCaseManagement;
+        }
         this.role = info.roles[0];
         if (this.role == Constants.Patient || this.role == Constants.Participants) {
           this.adminService.getClinicList().subscribe(
@@ -197,6 +204,15 @@ export class PatientAppointmentListComponent implements OnInit {
         this.pastApptList.length == 0 ? this.noPastAppointment = true : this.noPastAppointment = false;
       }
     )
+  }
+
+  addAppointment(){
+    this.modalOption.backdrop = 'static';
+    this.modalOption.keyboard = false;
+      const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
+      dialogRef.result.then((result) => {
+  
+      });
   }
 
 }

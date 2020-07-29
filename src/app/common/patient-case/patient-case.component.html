@@ -1,0 +1,49 @@
+<div class="row page-head">
+  <div class="col-md-5">
+    <span>Reasons for my visit </span>
+  </div>
+  <div class="col-md-7 text-center">
+    <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addReason()">
+      <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> New Reason</button>
+  </div>
+</div>
+<hr>
+
+
+<div class="card-data d-flex" style="height: 145px;overflow: auto;">
+  <div *ngFor="let anList of patientCaseList; index as i" class="case-list">
+    <div>
+
+      <div class="card" style=" cursor: pointer;" [ngClass]="{'highlight':anList.isHighlight}"
+        (click)="setcurrentlyClickedCardIndex(anList.case_id)" name="anList.id">
+        <div class="row" style=" cursor: pointer;">
+          <div class="col-md-2">
+            <i class="fa fa-check-circle" aria-hidden="true"
+              style="font-size:20px;margin-top: 15px; margin-left: 6px;"></i>
+          </div>
+          <div class="col-md-10">
+            {{anList.issueCategoryName}}<br>
+            <label>{{anList.countyName}} {{anList.create_ts | date: 'dd-MMM-yyyy'}}</label>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div *ngIf="patientCaseList.length == 0" class="case-list">
+    No cases found!
+  </div>
+
+</div>
+
+<div class="modal-footer">
+  <div>
+    <button (click)="closeModal()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
+      type="submit">{{ 'Cancel' | translateOrgSpecific }}</button>
+
+    <button class="btn btn-sm btn-apportis-tertiary " [disabled]="array.length == 0" type="submit"
+      (click)="makeAppointment() ">Make Appointment</button>
+  </div>
+
+</div>

@@ -81,4 +81,10 @@ export class AppointmentService {
     // return this.http.get(this.baseUrl + '/appointment/clinician/list?clinicId=' + clinicId)
 
   }
+
+  getCaseListForPatient(){
+    return this.http.get(this.baseUrl + '/appointment/patientCaseList');
+  }
+
+  
 }
