@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
+import { NewCaseComponent } from '../new-case/new-case.component';
 
 @Component({
   selector: 'app-patient-case',
@@ -14,7 +15,8 @@ export class PatientCaseComponent implements OnInit {
   public array: any[] = [];
 
   constructor(public activeModal: NgbActiveModal
-    , private appointmentService: AppointmentService) { }
+    , private appointmentService: AppointmentService
+    , private modalService: NgbModal) { }
 
   ngOnInit() {
     this.getCaseListForPatient();
@@ -24,8 +26,10 @@ export class PatientCaseComponent implements OnInit {
     this.appointmentService.getCaseListForPatient().subscribe(
       (data: any) => {
         this.patientCaseList = data;
+        if(this.patientCaseList.length){
         this.array.push(this.patientCaseList[0].case_id);
         this.patientCaseList[0].isHighlight = true;
+        }
       }
     )
   }
@@ -69,7 +73,10 @@ export class PatientCaseComponent implements OnInit {
   }
 
   addReason(){
-    console.log('add reason');
+      const dialogRef = this.modalService.open(NewCaseComponent);
+      dialogRef.result.then((result) => {
+  
+      });
   }
 
 }

@@ -23,6 +23,7 @@ import { OptionControlComponent } from './option-control/option-control.componen
 import { ResourceSearchfilterPipe } from './pipes/resource-searchfilter.pipe';
 import { PatientCaseComponent } from './patient-case/patient-case.component';
 import { AppointmentService } from '../appointment/appointment.service';
+import { NewCaseComponent } from './new-case/new-case.component';
 
 @NgModule({
     declarations: [
@@ -42,7 +43,8 @@ import { AppointmentService } from '../appointment/appointment.service';
         TranslateSignInPipe,
         OptionControlComponent,
         ResourceSearchfilterPipe,
-        PatientCaseComponent
+        PatientCaseComponent,
+        NewCaseComponent
     ],
     imports: [
         CommonModule,
@@ -54,7 +56,7 @@ import { AppointmentService } from '../appointment/appointment.service';
         NumericTextBoxModule,
         DropDownListModule
     ],
-    entryComponents: [MsgBoxPopupComponent,ClinicianPopupComponent,PatientCaseComponent],
+    entryComponents: [MsgBoxPopupComponent,ClinicianPopupComponent,PatientCaseComponent,NewCaseComponent],
     exports: [
         GetHelpComponent,
         MsgBoxComponent,

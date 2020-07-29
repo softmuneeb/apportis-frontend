@@ -1,0 +1,5 @@
+.closebtn{
+    color: var(--btn-close-color);
+    cursor: pointer;
+    float:right;
+}
