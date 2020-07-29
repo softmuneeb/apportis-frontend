@@ -26,6 +26,9 @@ export class ClinicAdminAppointmentComponent implements OnInit {
   public noCancelAppointment: boolean;
   public pastApptList: any[] = [];
   public noPastAppointment: boolean;
+  public is_case_mgmt: boolean=false;
+
+  
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
 
 
@@ -41,7 +44,34 @@ export class ClinicAdminAppointmentComponent implements OnInit {
     this.getAppointmentList();
     this.getCancelledAppointmentList();
     this.getPastAppointmentList();
+    this.isCaseManagementOrgansation();
   }
+
+
+  isCaseManagementOrgansation(){
+    if (this.userService.CurrentUser) {
+      if (this.userService.CurrentUser.isCaseManagement ) {
+        this.is_case_mgmt=true;
+
+      }
+
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.isCaseManagement) {
+            this.is_case_mgmt=true;
+
+          }
+  
+          userLoaded.unsubscribe();
+        }
+      })
+    }
+
+  }
+
+
 
   getAppointmentList() {
     this.appointmentService.getAppointments().subscribe(

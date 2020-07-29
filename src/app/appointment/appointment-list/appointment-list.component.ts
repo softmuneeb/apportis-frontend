@@ -26,6 +26,8 @@ export class AppointmentListComponent implements OnInit {
   public noPastAppointment: boolean;
   public cancelledapptList: any[];
   public noCancelAppointment: boolean;
+  public is_case_mgmt: boolean=false;
+  public CaseMgmtApptList:any=[];
 
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
 
@@ -42,18 +44,67 @@ export class AppointmentListComponent implements OnInit {
 
   ngOnInit() {
     this.getAppointmentList();
-    this.getCancelledAppointmentList();
-    this.getPastAppointmentList();
+this.getCancelledAppointmentList();
+this.getPastAppointmentList();
 
+this.isCaseManagementOrgansation();
+    
+
+   
+// this.casemangementAppoinmentList();
+
+
+
+    
+  
+
+
+
+ 
+  }
+  isCaseManagementOrgansation(){
+    if (this.userService.CurrentUser) {
+      if (this.userService.CurrentUser.isCaseManagement ) {
+        this.is_case_mgmt=true;
+
+      }
+
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.isCaseManagement) {
+            this.is_case_mgmt=true;
+
+          }
+  
+          userLoaded.unsubscribe();
+        }
+      })
+    }
 
   }
 
+
   
+  // casemangementAppoinmentList(){
+  //   this.appointmentService.getCasemgmtAppointments().subscribe(
+  //     (data: any) => {
+  //       this.CaseMgmtApptList = data;
+  //       console.log("hai",this.CaseMgmtApptList)
+  //     }
+  //   );
+
+  // }
   getAppointmentList() {
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
         this.apptList = data;
-        this.apptList.length == 0 ? this.noAvailAppointment = true : this.noAvailAppointment = false;
+
+        data.forEach(element => {
+          element.source = this.translateOrgSpecific.transform(element.source)
+      });
+      this.apptList.length == 0 ? this.noAvailAppointment = true : this.noAvailAppointment = false;
       }
     )
   }
@@ -61,6 +112,9 @@ export class AppointmentListComponent implements OnInit {
     this.appointmentService.getCancelledAppointments().subscribe(
       (data: any) => {
         this.cancelledapptList = data;
+        data.forEach(element => {
+          element.source = this.translateOrgSpecific.transform(element.source)
+      });
         this.cancelledapptList.length == 0 ? this.noCancelAppointment = true : this.noCancelAppointment = false;
       }
     )
@@ -68,6 +122,9 @@ export class AppointmentListComponent implements OnInit {
   getPastAppointmentList(){
     this.appointmentService.getPastAppointmentList().subscribe(
       (data: any) => {
+        data.forEach(element => {
+          element.source = this.translateOrgSpecific.transform(element.source)
+      });
         this.pastApptList = data;
         this.pastApptList.length == 0 ? this.noPastAppointment = true : this.noPastAppointment = false;
       }
@@ -119,5 +176,8 @@ export class AppointmentListComponent implements OnInit {
   cancelDelete() {
     this.deleteConfirm = false;
   }
+
+
+
 
 }

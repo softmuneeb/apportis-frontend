@@ -600,7 +600,10 @@ height: 20px;
 .bs-datepicker-body table td{
     color: black !important;
 }
+.bottom{
+    transform: translate3d(600px, 600px, 0px) !important;
 
+}
 .theme-green .bs-datepicker-body table td.week span {
     color:  white;
 }

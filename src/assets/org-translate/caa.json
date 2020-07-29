@@ -304,9 +304,13 @@
     "Next":"Next",
     "ChooseOptionNeedAssistance":"Choose an option in which you need assistance",
     "Exists":"exists",
-    "CountyQuestion":"What County are you seeking services in ?"
-
-
+    "CountyQuestion":"What County are you seeking services in ?",
+    "Case":"Case",
+    "County":"County",
+    "Ready":"Ready?",
+    "RemoveCase":"Remove Case",
+    "EditCase":"Edit Case",
+"Patient":"Participant"
 
 
 

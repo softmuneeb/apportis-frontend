@@ -48,7 +48,7 @@
 
 
               <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
-                formControlName="dob" tabindex="5" (bsValueChange)="onValueChange($event)">
+                formControlName="dob" tabindex="5" (bsValueChange)="onValueChange($event)" placement="top">
 
               <div class="input-group-append cal-icon">
                 <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()"

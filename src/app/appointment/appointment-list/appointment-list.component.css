@@ -49,4 +49,23 @@ width: 1.4vw;
 .source-img-user{
     height: 1.2vw;
 width: 1.2vw;
+
+
 }
+
+/* casemgmt */
+
+  
+
+  
+.cut-text { 
+
+    white-space: nowrap; 
+    width: 280px; 
+    overflow: hidden;
+    text-overflow: ellipsis; 
+    }
+
+    .cut-text:hover {
+        overflow: visible;
+      }
