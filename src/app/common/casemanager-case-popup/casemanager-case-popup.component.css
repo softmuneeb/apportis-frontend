@@ -72,14 +72,26 @@
   }
   
   .noHighlight{
-    background-color: #4dc1c2
+    background-color: #eaf8f7;
   }
 
 .card{
-    width: 200px !important;
-    height: 90px !important;
+    width: 350px !important;
+    height: 80px !important;
 
+}
+
+
+.modal-body {
+    
+    padding: 0rem 1rem 1rem 1rem !important ;
 }
   /* background-color: var(--background-primary);
     color: #ffffff;
     */
+    @media(max-width:768px) {
+        .card{
+      
+            margin: 10px 30px 10px 40px !important;
+        }
+    }

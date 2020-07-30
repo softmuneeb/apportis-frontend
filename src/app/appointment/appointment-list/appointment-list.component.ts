@@ -32,6 +32,8 @@ export class AppointmentListComponent implements OnInit {
   public is_case_mgmt: boolean=false;
   public CaseMgmtApptList:any=[];
   public is_case_manger: boolean=false;
+  public scroll_hidden: boolean=false;
+
   modalOption: NgbModalOptions = {};
 
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
@@ -178,14 +180,17 @@ this.isCaseManagementOrgansation();
     this.deleteConfirm = false;
   }
   addAppoinment(){
+    this.scroll_hidden=true;
 
     if(this.is_case_mgmt){
       this.modalOption.backdrop = 'static';
       this.modalOption.keyboard = false;
       this.modalOption.size='lg'
+      // this.modalOption.windowClass ='invitestyle'
         const dialogRef = this.modalService.open(CasemanagerCasePopupComponent,this.modalOption);
         dialogRef.result.then((result) => {
-    
+          this.scroll_hidden=false;
+
         });
     }
 else{
