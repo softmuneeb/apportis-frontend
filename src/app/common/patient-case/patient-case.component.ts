@@ -58,7 +58,7 @@ export class PatientCaseComponent implements OnInit {
     //   this.array.push(cardIndex);
     // }
 
-
+console.log(caseData,'casedata')
 
     //select or deselect
     const index = this.patientCaseList.indexOf(caseData)
@@ -94,10 +94,16 @@ export class PatientCaseComponent implements OnInit {
   }
 
   addReason(){
-      const dialogRef = this.modalService.open(NewCaseComponent);
-      dialogRef.result.then((result) => {
-  
+    const dialogRef = this.modalService.open(NewCaseComponent, { size: 'lg', windowClass: 'invitestyle' });
+    dialogRef.result.then((result) => {
+      this.getCaseListForPatient();
+      console.log(this.array,'array')
+      this.array.forEach(x=>{
+        //x.isHighlight = false
+        this.setcurrentlyClickedCardIndex(x)
+        console.log(x,'xs')
       });
-  }
+    });
+}
 
 }

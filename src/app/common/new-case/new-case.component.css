@@ -3,3 +3,8 @@
     cursor: pointer;
     float:right;
 }
+
+.highlight {
+    background-color: var(--background-primary);
+    color: #ffffff;
+  }

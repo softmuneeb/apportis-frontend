@@ -35,3 +35,31 @@
   /* background-color: var(--background-primary);
     color: #ffffff;
     */
+
+    
+    ::ng-deep .invitestyle .modal-lg{
+      width: 780px!important;
+    }
+
+
+    .card{
+      width: 190px !important;
+      height: 85px !important;
+  
+  }
+  @media(max-width:380px) {
+    .card{
+        width: 200px !important;
+        height: 100px !important;
+        margin: 2px 30px 2px 50px !important;
+    }
+  
+  }
+  @media screen and (min-width: 381px) and (max-width: 500px){
+    .card{
+        width: 250px !important;
+        height: 100px !important;
+        margin: 2px 40px 2px 50px !important;
+    }
+  
+  }

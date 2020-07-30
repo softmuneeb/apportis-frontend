@@ -93,4 +93,17 @@ export class AppointmentService {
   getParticipantlist(){
     return this.http.get(this.baseUrl + '/appointment/participantList');
   }
+
+  public getCaseList(){
+    return this.http.get(this.baseUrl + '/appointment/caseList');
+  }
+
+  public getCaseCountyList(){
+    return this.http.get(this.baseUrl + '/appointment/caseCountyList');
+  }
+
+  public saveNewCase(data: any){
+    return this.http.post(this.baseUrl + '/appointment/saveNewCase', data);
+  }
+
 }

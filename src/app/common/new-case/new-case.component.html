@@ -2,3 +2,79 @@
   <h4 class="modal-title">New Reason </h4>
   <a><i class="fas fa-times closebtn" (click)="closeModal()"></i></a>
 </div>
+
+<div style="margin-top: 15px;">
+  <div class="row" style="margin-left:10px">
+    <div class="col-md-5">
+      <div>
+        <label>Choose all that applies</label>
+      </div>
+
+      <div>
+        <div>
+          <!-- <div *ngFor="let list of caseList; index as i" class="case-list">
+            <div>      
+              <div class="card" style=" cursor: pointer;margin-bottom: 12px;" [ngClass]="{'highlight':list.isHighlight}"
+                (click)="setcurrentlyClickedCardIndex(list.issue_category_id)" name="list.issue_category_id">
+                <div style="margin-bottom: 10px;margin-top: 10px;">
+                  <i class="fa fa-check-circle" aria-hidden="true"
+                  style="font-size:20px; margin-left: 6px;"></i>
+                  {{list.issueCategoryName}}<br>
+                </div>
+              </div>
+        
+            </div>
+          </div> -->
+
+          <div *ngFor="let list of caseList; index as i" class="case-list">
+            <div>      
+              <div class="card" style=" cursor: pointer;margin-bottom: 12px;" [ngClass]="{'highlight':!list.isHighlight}"
+                (click)="cardClick(list)" name="list.issue_category_id">
+                <div style="margin-bottom: 10px;margin-top: 10px;">
+                  <i class="fa fa-check-circle" aria-hidden="true"
+                  style="font-size:20px; margin-left: 6px;"></i>
+                  {{list.issueCategoryName}}<br>
+                </div>
+              </div>
+        
+            </div>
+          </div>
+
+          <!-- <div *ngIf="patientCaseList.length == 0" class="case-list">
+            No cases found!
+          </div> -->
+        
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-1"></div>
+
+    <div class="col-md-6">
+      <div>
+        <label>Select County in which you need assistance</label>
+        <div style="width: 80%;">
+          <label>County</label>
+          <ejs-dropdownlist required #cou="ngModel" name="cou" [dataSource]='caseCountyList' 
+          [fields]="{text: 'name', value: 'coutyId'}" [(ngModel)]="county"
+          [class.is-invalid]="cou.invalid && cou.touched" placeholder="Select"></ejs-dropdownlist>
+        </div>
+      </div>
+      <div style="margin-top: 15px;color:#c75252;">
+        <label>IMPORTANT</label>
+        <label>For emergency medical care, please care call 911</label>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+<div class="modal-footer">
+  <div>
+    <button class="btn btn-sm btn-apportis-tertiary " [disabled]="selectedCases.length == 0 || !county" type="submit"
+      (click)="onSubmit() ">Submit</button>
+  </div>
+
+</div>
+
