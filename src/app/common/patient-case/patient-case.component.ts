@@ -58,8 +58,6 @@ export class PatientCaseComponent implements OnInit {
     //   this.array.push(cardIndex);
     // }
 
-console.log(caseData,'casedata')
-
     //select or deselect
     const index = this.patientCaseList.indexOf(caseData)
     this.patientCaseList[index].isHighlight=!this.patientCaseList[index].isHighlight;
@@ -97,12 +95,7 @@ console.log(caseData,'casedata')
     const dialogRef = this.modalService.open(NewCaseComponent, { size: 'lg', windowClass: 'invitestyle' });
     dialogRef.result.then((result) => {
       this.getCaseListForPatient();
-      console.log(this.array,'array')
-      this.array.forEach(x=>{
-        //x.isHighlight = false
-        this.setcurrentlyClickedCardIndex(x)
-        console.log(x,'xs')
-      });
+      
     });
 }
 
