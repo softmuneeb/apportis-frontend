@@ -5,7 +5,7 @@
       <span>{{'ChooseCase' | translateOrgSpecific}}</span>
     </div>
     <div class="col-md-7 text-center">
-      <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addReason()">
+      <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="newcase()">
         <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
         {{'NewCase' | translateOrgSpecific}}</button>
     </div>
@@ -33,7 +33,7 @@
   
  
  
-  <div class="card-data d-flex" style="height: 100%;overflow: auto;">
+  <div class="card-data d-flex" style="height: 200px;overflow: auto;">
   <div *ngFor="let ele of participantlist   | caseSearchfilter:searchText" class="case-list">
     <div>
 
