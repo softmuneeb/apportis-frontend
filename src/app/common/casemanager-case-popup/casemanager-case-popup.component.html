@@ -31,9 +31,8 @@
 <hr>
 <div class="modal-body">
   
-  <!-- <img *ngIf="profileImageUrl" style="height:35px;border-radius: 16px;width: 35px;vertical-align: top;"
-  class="img-circle" [src]="profileImageUrl">
- -->
+ 
+ 
   <div class="card-data d-flex" style="height: 100%;overflow: auto;">
   <div *ngFor="let ele of participantlist   | caseSearchfilter:searchText" class="case-list">
     <div>
@@ -42,7 +41,7 @@
          name="ele.case_id">
         <div class="row" style=" cursor: pointer;">
           <div class="col-md-2">
-            <img *ngIf="ele.profileUrl" style="height:35px;border-radius: 16px;width: 35px;vertical-align: top;"
+            <img *ngIf="ele.profileUrl" style="height:35px;margin-top: 20px;margin-left: 5px;border-radius: 16px;width: 35px;vertical-align: top;"
   class="img-circle" [src]="ele.profileUrl">
             <i *ngIf="!ele.profileUrl" class="fas fa-user-circle img-circle "
   style="font-size:25px;vertical-align: super; padding: 27px 5px 25px 7px;"></i>
