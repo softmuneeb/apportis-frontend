@@ -27,4 +27,16 @@
             margin-top: 5px!important;
             }
     }
+
+    .cut-text { 
+
+        white-space: nowrap; 
+        width: 280px; 
+        overflow: hidden;
+        text-overflow: ellipsis; 
+        }
+    
+    .cut-text:hover {
+        overflow: visible;
+    }
     

@@ -47,20 +47,37 @@ export class PatientAppointmentListComponent implements OnInit {
     , private modalService: NgbModal) { }
 
   ngOnInit() {
+    this.checkCaseManagementOrgansation();
     this.getUserRole();
     this.getAppointmentList();
     this.getPastAppointmentList();
     this.getCancelledAppointmentList();
   }
 
-  
+  checkCaseManagementOrgansation(){
+    if (this.userService.CurrentUser) {
+      if (this.userService.CurrentUser.isCaseManagement ) 
+        this.caseManagement = true;
+
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.isCaseManagement) 
+            this.caseManagement = true;
+          userLoaded.unsubscribe();
+        }
+      })
+    }
+
+  }
 
   getUserRole() {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
-        if(info.isCaseManagement){
-          this.caseManagement = info.isCaseManagement;
-        }
+        // if(info.isCaseManagement){
+        //   this.caseManagement = info.isCaseManagement;
+        // }
         this.role = info.roles[0];
         if (this.role == Constants.Patient || this.role == Constants.Participants) {
           this.adminService.getClinicList().subscribe(
@@ -68,7 +85,7 @@ export class PatientAppointmentListComponent implements OnInit {
               let d = data.filter(obj => (obj.isClientAppointmentBook == true))
               if (d.length) {
                 this.showAppointmentBtn = true;
-              }
+              } 
             }
           )
         }
