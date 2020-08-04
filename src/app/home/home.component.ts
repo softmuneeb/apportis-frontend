@@ -31,8 +31,8 @@ export class HomeComponent implements OnInit {
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   isSidenavActive: boolean = false;
   public roleMenuitems;
-   public isMenu=false;
-  public allMenuItems: any[] ;
+  public isMenu = false;
+  public allMenuItems: any[];
   patientname: any;
   isclinicianCheckInWaitingRoom: boolean = false;
   clinicianName: any;
@@ -157,8 +157,7 @@ export class HomeComponent implements OnInit {
       this.ClinicianLabel = Constants.CaseManager;
       this.is_caa = true;
     }
-    this.isMenu=true;
-    debugger;
+    this.isMenu = true;
     var obj = this.userService.getSessionItem(Constants.OrgSpecificResource);
     this.initializeMenu();
     this.roleMenuitems = this.allMenuItems.filter(function (item) {
@@ -166,7 +165,6 @@ export class HomeComponent implements OnInit {
       //   item.menu = "Participants"
 
       // }
-
       if (item.role == '')
         return item;
       for (let i = 0; i < userInfo.roles.length; i++) {
@@ -178,11 +176,12 @@ export class HomeComponent implements OnInit {
             }
 
           }
-
+          else if (userInfo.roles[i] == Constants.Cliadmin && item.menu == "Appointments" && userInfo.isCaseManagement) {
+           return null
+          }
           else {
             return item;
           }
-
         }
 
       }
@@ -286,8 +285,8 @@ export class HomeComponent implements OnInit {
 
     });
   }
-  initializeMenu(){
-  this.allMenuItems  = [
+  initializeMenu() {
+    this.allMenuItems = [
       { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Home"), route: '/app/dashboard/', role: '' },
       { icon: 'fas fa-sitemap', menu: this.translateOrgSpecific.transform("Organizations"), route: '/app/organization/list', role: Role.SysAdmin },
       { icon: 'fas fa-sitemap', menu: this.translateOrgSpecific.transform("MyOrganization"), route: '/app/organization/info', role: Role.OrgAdmin },
