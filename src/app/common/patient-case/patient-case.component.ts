@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { NewCaseComponent } from '../new-case/new-case.component';
+import { Router, NavigationExtras } from '@angular/router';
 
 @Component({
   selector: 'app-patient-case',
@@ -9,14 +10,15 @@ import { NewCaseComponent } from '../new-case/new-case.component';
   styleUrls: ['./patient-case.component.css']
 })
 export class PatientCaseComponent implements OnInit {
-
+  @Input() public appointmentId;
   patientCaseList: any[] = [];
   public currentlyClickedCardIndex: number;
   public array: any[] = [];
 
   constructor(public activeModal: NgbActiveModal
     , private appointmentService: AppointmentService
-    , private modalService: NgbModal) { }
+    , private modalService: NgbModal
+    , private router: Router) { }
 
   ngOnInit() {
     this.getCaseListForPatient();
@@ -83,12 +85,25 @@ export class PatientCaseComponent implements OnInit {
 
    //closePopup
    closeModal() {
-    this.activeModal.close('Modal Closed');
+    this.activeModal.close();
   }
 
 
   makeAppointment(){
-    console.log('clicked');
+    let caseId:any[]=[];
+    this.array.forEach(element => {
+      caseId.push(element.case_id)
+    })
+    let params: NavigationExtras = {
+      queryParams: {
+        "": caseId.toString()
+      }
+    }
+    this.activeModal.close(caseId.toString());
+    if(!this.appointmentId){
+      this.router.navigate(['/app/appointment'], params);
+    }
+   
   }
 
   addReason(){

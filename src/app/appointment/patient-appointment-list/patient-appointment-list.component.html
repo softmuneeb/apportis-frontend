@@ -171,7 +171,7 @@
                         <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
                         <th scope="col">{{'County' | translateOrgSpecific}}</th>
                         <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
-                        <th scope="col">{{'ClinicianName' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'Clinician' | translateOrgSpecific}}</th>
                         <th scope="col">{{'Source' | translateOrgSpecific}}</th>
                         <th scope="col">{{'Action' | translateOrgSpecific}}</th>
 
@@ -180,14 +180,30 @@
                 <tbody>
                     <tr *ngFor="let appt of apptList; index as i">
                         <td>
-                            <div class="cut-text">{{ appt.issueCgy}}</div>
+                                <ng-template #toolTipContent>
+                                  <div> {{ appt.issueCgy}}</div>
+                                 </ng-template>
+        
+                                <div style="cursor: pointer;"  class="cut-text"
+                                  [ngbTooltip]="toolTipContent">
+                                  {{ appt.issueCgy}}
+                                </div>
                         </td>
                         <td>
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'mediumDate'}}
                             &nbsp;
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'shortTime'}}
                         </td>
-                        <td>{{ appt.county}}</td>
+                        <td>
+                            <ng-template #toolTipCounty>
+                                <div> {{ appt.county}}</div>
+                               </ng-template>
+      
+                              <div style="cursor: pointer;"  class="countycut-text"
+                                [ngbTooltip]="toolTipCounty">
+                                {{ appt.county}}
+                              </div>                           
+                        </td>
                         <td>{{ appt.clinicName}}</td>
                         <td> {{appt.clinicianName}} </td>
                         <td> {{appt.source | translateOrgSpecific}} </td>
@@ -228,7 +244,7 @@
                         <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
                         <th scope="col">{{'County' | translateOrgSpecific}}</th>
                         <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
-                        <th scope="col">{{'ClinicianName' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'Clinician' | translateOrgSpecific}}</th>
                         <th scope="col">{{'Source' | translateOrgSpecific}}</th>
                         <th scope="col">{{'Status' | translateOrgSpecific}}</th>
 
@@ -237,14 +253,30 @@
                 <tbody>
                     <tr *ngFor="let appt of pastApptList; index as i">
                         <td>
-                            <div class="cut-text">{{ appt.issueCgy}}</div>
+                            <ng-template #toolTipContent>
+                                <div> {{ appt.issueCgy}}</div>
+                               </ng-template>
+      
+                              <div style="cursor: pointer;"  class="cut-text"
+                                [ngbTooltip]="toolTipContent">
+                                {{ appt.issueCgy}}
+                              </div>
                         </td>
                         <td>
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'mediumDate'}}
                             &nbsp;
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'shortTime'}}
                         </td>
-                        <td>{{ appt.county}}</td>
+                        <td>
+                            <ng-template #toolTipCounty>
+                                <div> {{ appt.county}}</div>
+                               </ng-template>
+      
+                              <div style="cursor: pointer;"  class="countycut-text"
+                                [ngbTooltip]="toolTipCounty">
+                                {{ appt.county}}
+                              </div>
+                        </td>
                         <td>{{ appt.clinicName}}</td>
                         <td>{{ appt.clinicianName}}</td>
                         <td> {{appt.source}}</td>
@@ -271,7 +303,7 @@
                         <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
                         <th scope="col">{{'County' | translateOrgSpecific}}</th>
                         <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
-                        <th scope="col">{{'ClinicianName' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'Clinician' | translateOrgSpecific}}</th>
                         <th scope="col">{{'Source' | translateOrgSpecific}}</th>
 
                     </tr>
@@ -279,14 +311,30 @@
                 <tbody>
                     <tr *ngFor="let appt of cancelledapptList; index as i">
                         <td>
-                            <div class="cut-text">{{ appt.issueCgy}}</div>
+                            <ng-template #toolTipContent>
+                                <div> {{ appt.issueCgy}}</div>
+                               </ng-template>
+      
+                              <div style="cursor: pointer;"  class="cut-text"
+                                [ngbTooltip]="toolTipContent">
+                                {{ appt.issueCgy}}
+                              </div>
                         </td>
                         <td>
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'mediumDate'}}
                             &nbsp;
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'shortTime'}}
                         </td>
-                        <td>{{ appt.county}}</td>
+                        <td>
+                            <ng-template #toolTipCounty>
+                                <div> {{ appt.county}}</div>
+                               </ng-template>
+      
+                              <div style="cursor: pointer;"  class="countycut-text"
+                                [ngbTooltip]="toolTipCounty">
+                                {{ appt.county}}
+                              </div>
+                        </td>
                         <td>{{ appt.clinicName}}</td>
                         <td> {{appt.clinicianName}} </td>
 

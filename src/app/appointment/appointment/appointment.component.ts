@@ -12,6 +12,8 @@ import { UserService } from 'src/app/user/user.service';
 import { Constants } from 'src/app/app.constants';
 import { DatePipe } from '@angular/common';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.component';
 
 @Component({
   selector: 'app-appointment',
@@ -47,6 +49,11 @@ export class AppointmentComponent implements OnInit {
   is_edit: boolean = true;
   clientPlaceHolder: string;
   clinicianPlaceHolder: string;
+  isCaseManagement: boolean;
+  caseIdList: any;
+  selectedCases: any;
+  modalOption: NgbModalOptions = {};
+
   constructor(private appointmentService: AppointmentService
     , private router: Router
     , private route: ActivatedRoute
@@ -55,9 +62,14 @@ export class AppointmentComponent implements OnInit {
     , private userService: UserService
     , public datepipe: DatePipe
     , private translateOrgSpecific: TranslateOrgSpecificPipe
+    , private modalService: NgbModal
   ) { }
 
   ngOnInit() {
+    if (this.route.snapshot.queryParams[''] != null) {
+      this.caseIdList = this.route.snapshot.queryParams[''];
+    }
+    this.checkCaseManagementOrg();
     this.clientPlaceHolder = "Select " + this.translateOrgSpecific.transform("Client");
     this.clinicianPlaceHolder = "Select " + this.translateOrgSpecific.transform("Clinician");
     this.getUserRole();
@@ -77,6 +89,34 @@ export class AppointmentComponent implements OnInit {
     // this.loadAppointmentTypes();
 
   }
+
+  checkCaseManagementOrg(){
+    if (this.userService.CurrentUser) {
+      if (this.userService.CurrentUser.isCaseManagement ) 
+        this.isCaseManagement=true;
+
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.isCaseManagement) 
+            this.isCaseManagement=true;
+          userLoaded.unsubscribe();
+        }
+      })
+    }
+    if(this.isCaseManagement && this.caseIdList){
+     this.getSelectedCaseDetails(this.caseIdList)
+    }
+
+  }
+
+  getSelectedCaseDetails(caseIDlist){
+    this.appointmentService.getSelectedCaseDetails(caseIDlist).subscribe((info: any) => {
+      this.selectedCases = info;
+    })
+  }
+
 
   getUserRole() {
     this.userService.getUserInfo().subscribe(
@@ -101,6 +141,10 @@ export class AppointmentComponent implements OnInit {
   private loadAppointment() {
 
     this.appointmentService.getAppointment(this.appointmentId).subscribe((info: any) => {
+      if(this.isCaseManagement){
+        this.caseIdList = info.caseIdList;
+        this.getSelectedCaseDetails(this.caseIdList);
+      }
       let d = <CalendarDate>{};
       d.mDate = moment(new Date(info.appointmentDt));
       this.dateSaved = d;
@@ -245,7 +289,7 @@ export class AppointmentComponent implements OnInit {
         height: '300px',
         width: '600px',
 
-        data: { isAdmin: this.is_admin, source: this.is_client, clinicName: this.clinicname[0].clinicName, clinicianName: this.clinicianName },
+        data: { isAdmin: this.is_admin, source: this.is_client, clinicName: this.clinicname[0].clinicName, clinicianName: this.clinicianName, caseIdList: this.caseIdList },
         disableClose: true
       });
     }
@@ -343,6 +387,22 @@ export class AppointmentComponent implements OnInit {
       });
 
   }
+
+  changeReason(){
+    this.modalOption.backdrop = 'static';
+    this.modalOption.keyboard = false;
+      const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
+      dialogRef.componentInstance.appointmentId = this.appointmentId;
+      dialogRef.result.then((result) => {
+        if (result) {
+          this.caseIdList = result;
+        }
+        this.getSelectedCaseDetails(this.caseIdList);
+      });
+     
+  }
+
+
 
 
 }

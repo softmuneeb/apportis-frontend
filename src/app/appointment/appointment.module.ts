@@ -15,6 +15,8 @@ import { VideoModule } from "../video/video.module";
 import { AppointmentCompletionComponent } from "./appointment-completion/appointment.comple.component";
 import { AppointmentConfirmationPopupComponent } from './appointment-confirmation-popup/app-confirmation-popup.component';
 import { ClinicAdminAppointmentComponent } from './clinic-admin-appointment/clinic-admin-appointment.component';
+import { TooltipModule } from "ngx-tooltip";
+import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 
 
 @NgModule({
@@ -37,7 +39,9 @@ import { ClinicAdminAppointmentComponent } from './clinic-admin-appointment/clin
         MatTableModule,
         MatSelectModule,
         MatTooltipModule,
-        VideoModule
+        VideoModule,
+        TooltipModule,
+        NgbModule
     ],
     exports: [],
     providers: [

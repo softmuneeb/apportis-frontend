@@ -106,4 +106,9 @@ export class AppointmentService {
     return this.http.post(this.baseUrl + '/appointment/saveNewCase', data);
   }
 
+  getSelectedCaseDetails(caseIdList){
+    return this.http.get(this.baseUrl + '/appointment/selectedCases?caseIdList=' + caseIdList );
+  }
+
+
 }
