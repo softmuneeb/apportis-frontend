@@ -8,3 +8,35 @@
     background-color: var(--background-primary);
     color: #ffffff;
   }
+  .question-label{
+    padding-left: 30px;
+}
+.modal-content{
+
+    width:500px !important;
+}
+.issue-cgy
+{
+    padding-top: 10px;
+    padding-left: 20px;
+    padding-bottom: 20px;
+    text-align: right;
+    padding-right: 20px;
+    font-size: 17px;
+    font-weight: 600;
+}
+.prev-but-gap{
+margin-left: 36.5rem;
+}
+
+.form-control {
+
+width: 50% !important;
+
+}
+
+@media(max-width:768px) {
+    .prev-but-gap{
+        margin-left: 17.5rem;
+        }
+}

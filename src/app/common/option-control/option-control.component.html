@@ -21,9 +21,12 @@
 
 
   <div class="check" *ngSwitchCase="'Check Boxes'">
-    <label *ngFor="let option of options">
-      <input type="checkbox" name="{{option.issueQuestionId}}" [(ngModel)]="option.isChecked"> {{option.answerText}}
-    </label>
+    <div *ngFor="let option of options">
+
+    <label style="font-size: 16px; padding-bottom: .3rem;" >
+      <input type="checkbox" name="{{option.issueQuestionId}}" [(ngModel)]="option.isChecked" (change)="onChange(option,'Check')"> {{option.answerText}}
+    </label> <br>
+    </div>
   </div>
   <div class="check" *ngSwitchCase="'Text Box'">
     <input type="text" [(ngModel)]="anstext" class="form-control">

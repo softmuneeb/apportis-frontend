@@ -312,9 +312,27 @@
     "EditCase":"Edit Case",
     "Patient":"Patient",
     "ChooseCase":"Choose Case",
-    "NewCase":"NewCase",
+    "NewCase":"New Case",
     "CreateAppointment":"Create Appointment",
-"NoCasesFound":"No cases found!"
+    "NoCasesFound":"No cases found!",
+    "ChooseAllApplies":"Choose all that applies.",
+    "Important":"IMPORTANT",
+    "Dial911":"For emergency medical care, please care call 911 .",
+    "CountyQuestionInCasePage":"Select County in which you need assistance.",
+    "AlreadyExists":"already exists",
+    "Cases":"Case(s)" ,
+    "Casesmall":"case(s)" ,
+    "For":"For",
+    "SavedSuccessfully":"saved successfully",
+    "ChooseClient":"Choose Client",
+    "Noclient":"No Client(s) found!",
+    "ErrorMessageForcreateNewcase":"You can not create new case(s) , since client has already associated with  "
+
+
+
+
+
+
 
 
 

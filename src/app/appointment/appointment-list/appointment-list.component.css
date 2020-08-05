@@ -61,7 +61,7 @@ width: 1.2vw;
 .cut-text { 
 
     white-space: nowrap; 
-    width: 280px; 
+    width: 200px; 
     overflow: hidden;
     text-overflow: ellipsis; 
     }

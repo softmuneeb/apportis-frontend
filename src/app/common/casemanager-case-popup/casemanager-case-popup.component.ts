@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { NewCaseComponent } from '../new-case/new-case.component';
+import { ClientListPopupComponent } from '../client-list-popup/client-list-popup.component';
 
 @Component({
   selector: 'app-casemanager-case-popup',
@@ -12,6 +13,8 @@ export class CasemanagerCasePopupComponent implements OnInit {
   participantlist:any=[];
   searchText: any;
 selectedCases:any[]=[];
+modalOption: NgbModalOptions = {};
+
   constructor(public activeModal: NgbActiveModal,
     private appointmentService: AppointmentService
     , private modalService: NgbModal
@@ -54,7 +57,10 @@ CardClick(data){
 }
 
 newcase(){
-  const dialogRef = this.modalService.open(NewCaseComponent);
+  this.modalOption.backdrop = 'static';
+  this.modalOption.keyboard = false;
+  this.modalOption.size='lg';
+  const dialogRef = this.modalService.open(ClientListPopupComponent,this.modalOption);
   dialogRef.result.then((result) => {
 
   });

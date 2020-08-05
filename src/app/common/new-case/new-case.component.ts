@@ -1,8 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ElementRef, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { NewCase } from './new-case';
 import { NotifierService } from 'angular-notifier';
+import { TranslateOrgSpecificPipe } from '../pipes/translate-org-specific.pipe';
+import { UserService } from 'src/app/user/user.service';
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
   selector: 'app-new-case',
@@ -10,31 +14,75 @@ import { NotifierService } from 'angular-notifier';
   styleUrls: ['./new-case.component.css']
 })
 export class NewCaseComponent implements OnInit {
-
+  @Input() public data;
   public currentlyClickedCardIndex: number;
   public array: any[] = [];
   public caseList: any[] = [];
   public county: number = 0;
   caseCountyList: any[];
-  selectedCases: any[]=[];
+  selectedCases: any[] = [];
   newCase = new NewCase();
-
+  newCaseQuestions: any[] = [];
+  role: string;
+  is_participant: boolean = false;
+  is_casemanager: boolean = false;
+  question_array_length: number;
+  is_last_que: boolean = false;
+  is_prev_but: boolean = false;
+  participantId: number = 0;
+  is_others_choice: boolean = false;
+  question_answer: any = [];
+  prev_clicked: boolean = false;
+  othersReason: any;
+  is_answered: boolean = false;
   constructor(public activeModal: NgbActiveModal
     , private appointmentService: AppointmentService
-    , private notifier: NotifierService,) { }
+    , private notifier: NotifierService,
+    private transorgpipe: TranslateOrgSpecificPipe,
+    private userService: UserService,
+    private elementRef: ElementRef,
 
+  ) { }
+  case_question_block;
+  signup_form_block;
+  last_element_call: boolean = true;
+  count: number;
+  question_footer;
   ngOnInit() {
+    debugger;
+    this.participantId = this.data.participantId;
+
+    this.signup_form_block = this.elementRef.nativeElement.querySelector('.signup-form-div');
+    this.question_footer = this.elementRef.nativeElement.querySelector('.question-footer');
+
+
+    this.getUserRole();
     this.getCaseList();
     this.getCaseCountyList();
   }
+  getUserRole() {
 
+    this.userService.getUserInfo().subscribe(
+      (info: any) => {
+        this.role = info.roles[0];
+        if (this.role == this.transorgpipe.transform('Clinician')) {
+          this.is_casemanager = true;
+        }
+        else {
+
+          this.is_participant = true;
+
+        }
+
+      });
+  }
   //closePopup
   closeModal() {
     this.activeModal.close('Modal Closed');
   }
 
 
-  getCaseList(){
+  getCaseList() {
     this.appointmentService.getCaseList().subscribe(
       (data: any) => {
         this.caseList = data;
@@ -42,7 +90,7 @@ export class NewCaseComponent implements OnInit {
     )
   }
 
-  getCaseCountyList(){
+  getCaseCountyList() {
     this.appointmentService.getCaseCountyList().subscribe(
       (data: any) => {
         this.caseCountyList = data;
@@ -52,11 +100,11 @@ export class NewCaseComponent implements OnInit {
 
 
 
-  cardClick(data){
+  cardClick(data) {
     //Card select or not(color change)
     const index = this.caseList.indexOf(data);
-    this.caseList[index].isHighlight=!this.caseList[index].isHighlight;
-  
+    this.caseList[index].isHighlight = !this.caseList[index].isHighlight;
+
     // Return Selected array
     const array_index = this.selectedCases.indexOf(data);
     const found = this.selectedCases.find(ele => ele.issueCategoryId == data.issueCategoryId);
@@ -68,24 +116,260 @@ export class NewCaseComponent implements OnInit {
     }
   }
 
-  onSubmit(){
-    let selected: any[]=[];
+  onSubmit() {
+
+    let selected: any[] = [];
     this.selectedCases.forEach(element => {
       selected.push(element.issueCategoryId)
-  });
+    });
     this.newCase.issueCategoryList = selected;
     this.newCase.county_id = this.county;
+    this.newCase.client_id = this.participantId;
+    if (this.is_casemanager) {
+      this.GetCaseQuestions();
+    }
+    else {
+      this.saveNewCase();
+    }
+  }
+
+
+
+  GetCaseQuestions() {
+
+    this.appointmentService.GetNewCaseQuestions(this.newCase).subscribe(
+      (data: any) => {
+        if (data.status) {
+          this.notifier.notify('error', this.transorgpipe.transform('ErrorMessageForcreateNewcase') + "  " + data.status + " " + this.transorgpipe.transform('Casesmall'));
+
+
+        }
+        else {
+          this.newCaseQuestions = data;
+          this.question_array_length = this.newCaseQuestions.length;
+
+        }
+
+
+      });
+
+  }
+
+  callFunction(last) {
+    if (this.last_element_call) {
+
+      this.signup_form_block.style.display = 'none';
+
+      this.case_question_block = document.getElementsByClassName("case-question-div");
+      if (this.question_array_length == 1) {
+        this.is_last_que = true;
+        this.is_prev_but = false;
+      }
+      (this.case_question_block[0] as HTMLElement).style.display = 'block';
+      this.question_footer.style.display = 'block';
+
+      this.count = 0;
+
+
+
+    }
+    this.last_element_call = false;
+
+  }
+  next() {
+    debugger;
+    let found;
+    let index;
+    let qid;
+    this.is_answered = false;
+    this.prev_clicked = false;
+
+    // Save Other remarks
+    if (this.is_others_choice) {
+      qid = this.newCaseQuestions[this.count].issueQuestionId;
+      found = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
+      if (!found) {
+        found = this.question_answer.find(ele => ele.issueQuestionId == qid);
+      }
+      index = this.question_answer.indexOf(found)
+      this.question_answer[index].remarks = this.othersReason
+      this.is_others_choice = false;
+    }
+    this.othersReason = "";
+    //
+
+
+    // Next question already answered or not
+    qid = this.newCaseQuestions[this.count + 1].issueQuestionId;
+    found = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
+    if (!found) {
+      found = this.question_answer.find(ele => ele.issueQuestionId == qid);
+    }
+    index = this.question_answer.indexOf(found)
+
+    if (found) {
+
+      this.is_answered = true;
+
+      if (this.question_answer[index].remarks != "" || this.question_answer[index].answerText == Constants.Other) {
+
+
+        this.is_others_choice = true;
+        this.othersReason = this.question_answer[index].remarks;
+      }
+      else {
+        this.is_others_choice = false;
+
+      }
+    }
+
+    (this.case_question_block[this.count] as HTMLElement).style.display = 'none';
+    this.is_prev_but = true;;
+
+    this.count = this.count + 1;
+    if (this.count == this.question_array_length - 1) {
+      this.is_last_que = true;
+    }
+    if (this.count < this.question_array_length) {
+      (this.case_question_block[this.count] as HTMLElement).style.display = 'block';
+    }
+
+
+  }
+
+  prev() {
+    let found;
+    this.is_answered = true;
+    var qid = this.newCaseQuestions[this.count - 1].issueQuestionId;
+    found = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
+    if (!found) {
+      found = this.question_answer.find(ele => ele.issueQuestionId == qid);
+    }
+    const index = this.question_answer.indexOf(found)
+    if (this.question_answer[index].remarks != "" || this.question_answer[index].answerText == Constants.Other) {
+
+
+      this.is_others_choice = true;
+      this.othersReason = this.question_answer[index].remarks;
+    }
+    else {
+      this.is_others_choice = false;
+
+    }
+
+
+    this.prev_clicked = true;
+    (this.case_question_block[this.count] as HTMLElement).style.display = 'none';
+    this.count = this.count - 1
+    if (this.count <= 0) {
+      this.is_prev_but = false;
+
+    }
+    this.is_last_que = false;
+
+    (this.case_question_block[this.count] as HTMLElement).style.display = 'block';
+
+
+
+
+
+
+  }
+
+
+  saveNewCase() {
+
     this.appointmentService.saveNewCase(this.newCase).subscribe(
       (data: any) => {
-        if(data.status){
-          this.notifier.notify('error', 'Case(s) for ' + data.status +' already exists');
+        if (data.status) {
+
+          this.notifier.notify('error', this.transorgpipe.transform('Cases') + " " + this.transorgpipe.transform('For') + " " + data.status + this.transorgpipe.transform('AlreadyExists'));
         }
-        else{
-          this.notifier.notify('success', 'Case(s) saved successfully');
+
+
+        else {
+          this.notifier.notify('success', this.transorgpipe.transform('Cases') + " " + this.transorgpipe.transform('SavedSuccessfully'));
           this.closeModal();
         }
       }
-    )
+    );
+  }
+
+  onChange(event) {
+    debugger;
+    if (event.event.answerText == Constants.Other) {
+      this.is_others_choice = true;
+    }
+
+
+    const qid = event.event.issueQuestionId;
+    const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
+
+    if (event.type == Constants.Radio) {
+
+      if (event.event.answerText != Constants.Other) {
+        this.is_others_choice = false;
+        this.othersReason = "";
+
+      }
+      this.is_answered = true;
+
+      if (found) {
+        this.question_answer.splice(this.question_answer.indexOf(found), 1);
+        this.question_answer.push(event.event)
+      }
+      else {
+
+        this.question_answer.push(event.event)
+      }
+
+    }
+
+    else if (event.type == Constants.Check) {
+      this.is_answered = true;
+
+      if (event.event.isChecked) {
+        this.question_answer.push(event.event)
+
+      }
+
+      else {
+        this.question_answer.splice(this.question_answer.indexOf(found), 1);
+        var answer_found = this.question_answer.find(ele => ele.issueQuestionId == qid);
+        if (!answer_found) {
+
+          this.is_answered = false;
+
+        }
+
+
+      }
+      var others_answer_found = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
+      if (!others_answer_found) {
+
+        this.is_others_choice = false;
+        this.othersReason = "";
+      }
+    }
+
+
+
+  }
+
+
+  submit() {
+
+    if (this.is_others_choice) {
+      var qid = this.newCaseQuestions[this.count].issueQuestionId;
+      const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
+      const index = this.question_answer.indexOf(found)
+      this.question_answer[index].remarks = this.othersReason
+    }
+    this.newCase.questionAndAnswer = this.question_answer;
+    this.saveNewCase();
+
+
+
   }
 
 

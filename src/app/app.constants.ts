@@ -17,6 +17,10 @@ export class Constants {
     public static All="All"
     public static Other="Other"
     public static OtherSupport="Other Support Assistance"
+    public static Radio="Radio"
+    public static Check="Check"
+
+    
 
     
     // for CAA

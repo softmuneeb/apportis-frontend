@@ -85,6 +85,12 @@ margin-left: 10px !important;
     
     padding: 0rem 1rem 1rem 1rem !important ;
 }
+
+::ng-deep .invitestyle .modal-lg{
+    width: 600px!important;
+    height: 600px !important;
+  }
+
   /* background-color: var(--background-primary);
     color: #ffffff;
     */
