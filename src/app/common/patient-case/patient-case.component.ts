@@ -25,7 +25,7 @@ export class PatientCaseComponent implements OnInit {
   }
 
   getCaseListForPatient(){
-    this.appointmentService.getCaseListForPatient().subscribe(
+    this.appointmentService.getCaseListForPatient(this.appointmentId?this.appointmentId:0).subscribe(
       (data: any) => {
         this.patientCaseList = data;
         

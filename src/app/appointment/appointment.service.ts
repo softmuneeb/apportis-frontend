@@ -82,8 +82,8 @@ export class AppointmentService {
 
   }
 
-  getCaseListForPatient(){
-    return this.http.get(this.baseUrl + '/appointment/patientCaseList');
+  getCaseListForPatient(appointmentId){
+    return this.http.get(this.baseUrl + '/appointment/patientCaseList?appointmentId=' + appointmentId);
   }
 
   public getCasemgmtAppointments() {
