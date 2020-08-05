@@ -65,15 +65,22 @@ width: 1.2vw;
     overflow: hidden;
     text-overflow: ellipsis; 
     }
+    .county-cut-text { 
 
-    .cut-text:hover {
+        white-space: nowrap; 
+        width: 100px; 
+        overflow: hidden;
+        text-overflow: ellipsis; 
+        }
+
+    /* .cut-text:hover {
         overflow: visible;
-      }
-      ::ng-deep .invitestyle .modal-lg{
-        /* max-width: calc(100vw - 500px); */
-        z-index: 20000;
-      }
-      .hide-scroll{
+      } */
+    
+      /* .hide-scroll{
         overflow: ellipsis;
 
+      } */
+      ::ng-deep .invitestyle .modal-lg{
+        z-index: 20000;
       }

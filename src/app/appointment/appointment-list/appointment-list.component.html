@@ -223,8 +223,27 @@
                         <td>
                             {{ appt.appointmentDt | date }}
                         </td>
-                        <td><div class="cut-text">{{ appt.issueCgy}}</div></td>
-                        <td>{{ appt.county}}</td>
+                        <td>  
+                             <ng-template #CategorytoolTip>
+                            <div> {{ appt.issueCgy}}</div>
+                           </ng-template>
+  
+                          <div style="cursor: pointer;"  class="cut-text"
+                            [ngbTooltip]="CategorytoolTip">
+                            {{ appt.issueCgy}}
+                          </div>
+                        
+                        </td>
+                        <td>
+                            <ng-template #CountyTooltip>
+                                <div> {{ appt.county}}</div>
+                               </ng-template>
+      
+                              <div style="cursor: pointer;"  class="county-cut-text"
+                                [ngbTooltip]="CountyTooltip">
+                                {{ appt.county}}
+                              </div>
+                        </td>
                         <td> <a href="" class="grid-link mr-2">
                             {{ appt.patientName}} </a></td>
                                               

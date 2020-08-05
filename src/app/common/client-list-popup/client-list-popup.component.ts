@@ -50,8 +50,8 @@ export class ClientListPopupComponent implements OnInit {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     this.modalOption.size = 'lg';
-    this.activeModal.close('Modal Closed');
     this.modalOption.windowClass='invitestyle';
+    this.activeModal.close('Modal Closed');
     const dialogRef = this.modalService.open(NewCaseComponent, this.modalOption);
     dialogRef.componentInstance.data = { participantId: this.selected_patient_id };
 
