@@ -4,13 +4,15 @@ import { PatientWaitingListComponent } from './patient-waiting-list/patient-wait
 import { ApportisCommonModule } from '../common';
 import { routing } from './waiting-room.routing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 @NgModule({
   imports: [
     CommonModule,
     ApportisCommonModule,
     routing,
     FormsModule,
-    ReactiveFormsModule,    
+    ReactiveFormsModule,   
+    NgbModule 
   ],
   declarations: [
     PatientWaitingListComponent]

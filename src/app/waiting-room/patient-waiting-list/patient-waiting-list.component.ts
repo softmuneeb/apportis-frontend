@@ -25,6 +25,7 @@ export class PatientWaitingListComponent implements OnInit {
   waitingroomlevel: any;
   licencenumber: any;
   name: string;
+  isCaseManagement: boolean = false;
 
   constructor(private router: Router,
     private waitingroomservice: WaitingRoomService,
@@ -34,10 +35,10 @@ export class PatientWaitingListComponent implements OnInit {
     private patientService: PatientService,
     private notifier: NotifierService,
     private orgSpecific: TranslateOrgSpecificPipe,
-    ) { }
+  ) { }
 
   ngOnInit() {
-   let a:string;
+    let a: string;
 
     this.getOrganisationDetails();
     this.getUserdetails();
@@ -66,6 +67,9 @@ export class PatientWaitingListComponent implements OnInit {
   getUserdetails() {
     this.userService.getUserInfo().subscribe((info: any) => {
       if (info) {
+        if (info.isCaseManagement)
+          this.isCaseManagement = true;
+
         this.appUserdata = info;
         this.clinicianId = this.appUserdata.apportisUserId;
 
@@ -119,7 +123,7 @@ export class PatientWaitingListComponent implements OnInit {
         });
       }
       else {
-        this.notifier.notify("error", this.orgSpecific.transform("ClientIsNotReady") )
+        this.notifier.notify("error", this.orgSpecific.transform("ClientIsNotReady"))
       }
     });
   }

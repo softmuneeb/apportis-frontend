@@ -1,0 +1,14 @@
+.cut-text { 
+
+    white-space: nowrap; 
+    width: 200px; 
+    overflow: hidden;
+    text-overflow: ellipsis; 
+    }
+    .county-cut-text { 
+
+        white-space: nowrap; 
+        width: 100px; 
+        overflow: hidden;
+        text-overflow: ellipsis; 
+        }

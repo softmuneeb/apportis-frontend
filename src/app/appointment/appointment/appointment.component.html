@@ -5,43 +5,73 @@
     </div>
   </div>
 
-<div class="row" *ngIf="isCaseManagement">
-  <div class="col-md-10">
-    <div class="card-data" style="margin-top: 10px;" >
-      <div *ngFor="let anList of selectedCases; index as i">
-        <div>
-    
-          <div  name="anList.id">
-            <div class="row">
-              <div class="col-md-2">
-                <i class="fa fa-check-circle" aria-hidden="true"
-                  style="font-size:20px;margin-top: 15px; margin-left: 6px;"></i>
+  <div class="row" *ngIf="isCaseManagement">
+    <div class="col-md-10">
+      <div class="card-data" style="margin-top: 10px;">
+        <div *ngFor="let obj of selectedCases; index as i">
+
+
+          <div *ngIf="is_client">
+
+            <div name="obj.id">
+              <div class="row">
+                <div class="col-md-2">
+                  <i class="fa fa-check-circle" aria-hidden="true"
+                    style="font-size:20px;margin-top: 15px; margin-left: 6px;"></i>
+                </div>
+                <div class="col-md-10">
+                  {{obj.issueCategoryName}}<br>
+                  <label>{{obj.countyName}} {{obj.create_ts | date: 'dd-MMM-yyyy'}}</label>
+                </div>
+
               </div>
-              <div class="col-md-10">
-                {{anList.issueCategoryName}}<br>
-                <label>{{anList.countyName}} {{anList.create_ts | date: 'dd-MMM-yyyy'}}</label>
-              </div>
-    
             </div>
+
           </div>
-    
+
+          <div *ngIf="!is_client ">
+
+            <div name="obj.case_id">
+              
+              <div class="row">
+                <div class="col-md-2">
+                  <img *ngIf="obj.profileUrl"
+                    style="height:35px;margin-top: 20px;margin-left: 5px;border-radius: 16px;width: 35px;vertical-align: top;"
+                    class="img-circle" [src]="obj.profileUrl">
+                  <i *ngIf="!obj.profileUrl" class="fas fa-user-circle img-circle "
+                    style="font-size:25px;vertical-align: super; padding: 27px 5px 25px 7px;"></i>
+                </div>
+                <div class="col-md-10">
+                  <label style="font-size: 16px;">{{obj.participantName}}</label> <br>
+                  <label style="font-size: 14px;"> {{'Case' | translateOrgSpecific }} : {{ obj.case_number}},
+                    {{obj.issueCategoryName }}</label>
+                </div>
+
+              </div>
+
+
+
+              
+            </div>
+
+          </div>
+
+
         </div>
+
+
       </div>
-     
-    
+    </div>
+    <div class="col-md-2" style="margin-top: 10px;" *ngIf="is_client">
+      <!-- <div> -->
+      <button (click)="changeReason()" class="btn btn-sm btn-apportis-tertiary" type="submit">Change Reason</button>
+      <!-- </div> -->
     </div>
   </div>
-  <div class="col-md-2" style="margin-top: 10px;">
-    <!-- <div> -->
-      <button (click)="changeReason()" class="btn btn-sm btn-apportis-tertiary"
-      type="submit">Change Reason</button>
-    <!-- </div> -->
-  </div>
-</div>
- 
+
 
   <div class="patient-header row align-top" style="padding-right: 10px;">
-    <div class="col-md-3  " *ngIf="!is_client">
+    <div class="col-md-3  " *ngIf="!is_client && !isCaseManagement">
       <label>{{ 'Client' | translateOrgSpecific }}:</label>
       <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
         (select)="patientChange($event.itemData.patientId)" [fields]="{ text: 'displayName', value: 'patientId' }"

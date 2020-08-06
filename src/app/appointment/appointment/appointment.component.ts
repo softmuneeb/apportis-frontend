@@ -34,6 +34,8 @@ export class AppointmentComponent implements OnInit {
   public appointmentId: number;
   public dateSaved: CalendarDate;
   public time: string;
+  is_caa_edit: boolean = true;
+
   private dialogRef;
   clinicianlist: any = [];
   //Variables for setting appointmentType on a clinic level
@@ -70,8 +72,8 @@ export class AppointmentComponent implements OnInit {
       this.caseIdList = this.route.snapshot.queryParams[''];
     }
     this.checkCaseManagementOrg();
-    this.clientPlaceHolder = "Select " + this.translateOrgSpecific.transform("Client");
-    this.clinicianPlaceHolder = "Select " + this.translateOrgSpecific.transform("Clinician");
+    this.clientPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Client");
+    this.clinicianPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinician");
     this.getUserRole();
     this.loadPatients();
     this.appointmentId = 0;
@@ -90,30 +92,39 @@ export class AppointmentComponent implements OnInit {
 
   }
 
-  checkCaseManagementOrg(){
+  checkCaseManagementOrg() {
     if (this.userService.CurrentUser) {
-      if (this.userService.CurrentUser.isCaseManagement ) 
-        this.isCaseManagement=true;
+      if (this.userService.CurrentUser.isCaseManagement)
+        this.isCaseManagement = true;
 
     }
     else {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.isCaseManagement) 
-            this.isCaseManagement=true;
+          if (this.userService.CurrentUser.isCaseManagement)
+            this.isCaseManagement = true;
           userLoaded.unsubscribe();
         }
       })
     }
-    if(this.isCaseManagement && this.caseIdList){
-     this.getSelectedCaseDetails(this.caseIdList)
+    if (this.isCaseManagement && this.caseIdList) {
+      this.getSelectedCaseDetails(this.caseIdList)
     }
 
   }
 
-  getSelectedCaseDetails(caseIDlist){
+  getSelectedCaseDetails(caseIDlist) {
     this.appointmentService.getSelectedCaseDetails(caseIDlist).subscribe((info: any) => {
       this.selectedCases = info;
+      if (!this.is_client && !this.is_admin) {
+        if (this.selectedCases.length > 0) {
+          if (this.is_caa_edit) {
+            this.patientChange(this.selectedCases[0].client_id)
+            this.is_caa_edit = false;
+          }
+
+        }
+      }
     })
   }
 
@@ -141,7 +152,7 @@ export class AppointmentComponent implements OnInit {
   private loadAppointment() {
 
     this.appointmentService.getAppointment(this.appointmentId).subscribe((info: any) => {
-      if(this.isCaseManagement){
+      if (this.isCaseManagement) {
         this.caseIdList = info.caseIdList;
         this.getSelectedCaseDetails(this.caseIdList);
       }
@@ -388,18 +399,18 @@ export class AppointmentComponent implements OnInit {
 
   }
 
-  changeReason(){
+  changeReason() {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
-      const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
-      dialogRef.componentInstance.appointmentId = this.appointmentId;
-      dialogRef.result.then((result) => {
-        if (result) {
-          this.caseIdList = result;
-        }
-        this.getSelectedCaseDetails(this.caseIdList);
-      });
-     
+    const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
+    dialogRef.componentInstance.appointmentId = this.appointmentId;
+    dialogRef.result.then((result) => {
+      if (result) {
+        this.caseIdList = result;
+      }
+      this.getSelectedCaseDetails(this.caseIdList);
+    });
+
   }
 
 

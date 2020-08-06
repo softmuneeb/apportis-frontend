@@ -13,8 +13,11 @@
                     <thead>
                         <tr>
                             <th>{{ 'SlNo' | translateOrgSpecific }}</th>
+                            <th scope="col" *ngIf="isCaseManagement">{{'Case' | translateOrgSpecific}}</th>
+                            <th scope="col" *ngIf="isCaseManagement">{{'County' | translateOrgSpecific}}</th>
+
                             <th scope="col">{{ 'Client' | translateOrgSpecific }}</th>
-                            <th scope="col"> {{ 'ClinicName' | translateOrgSpecific }} </th>
+                            <th scope="col" *ngIf="!isCaseManagement"> {{ 'ClinicName' | translateOrgSpecific }} </th>
                             <th scope="col">{{ 'CheckInTime' | translateOrgSpecific }} </th>
                             <th scope="col"> {{ 'Action' | translateOrgSpecific }}</th>
                         </tr>
@@ -22,8 +25,36 @@
                     <tbody>
                         <tr *ngFor="let pList of patientList; let i = index">
                             <td> {{i+1}} </td>
-                            <td> {{pList.patientName}}</td>
-                            <td>{{pList.clinicName}}</td>
+
+                            <td *ngIf="isCaseManagement">
+                                <ng-template #CategorytoolTip>
+                                    <div> {{pList.issueCgy}}</div>
+                                </ng-template>
+
+                                <div style="cursor: pointer;" class="cut-text" [ngbTooltip]="CategorytoolTip">
+                                    {{ pList.issueCgy}}
+                                </div>
+
+                            </td>
+                            <td *ngIf="isCaseManagement">
+                                <ng-template #CountyTooltip>
+                                    <div> {{pList.countyNames}}</div>
+                                </ng-template>
+
+                                <div style="cursor: pointer;" class="county-cut-text" [ngbTooltip]="CountyTooltip">
+                                    {{pList.countyNames}}
+                                </div>
+                            </td>
+
+
+                            <td>
+                                <div *ngIf="!isCaseManagement"> {{pList.patientName}} </div>
+
+                                <div *ngIf="isCaseManagement"> <a href="" class="grid-link mr-2">
+                                        {{pList.patientName}} </a>
+                                </div>
+                            </td>
+                            <td *ngIf="!isCaseManagement">{{pList.clinicName}}</td>
                             <td>{{pList.checkinTime | date: 'MMM d, y, h:mm:ss a'}}</td>
                             <td>
                                 <span class="padright">

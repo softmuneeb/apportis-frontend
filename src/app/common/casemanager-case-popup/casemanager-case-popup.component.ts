@@ -5,6 +5,7 @@ import { NewCaseComponent } from '../new-case/new-case.component';
 import { ClientListPopupComponent } from '../client-list-popup/client-list-popup.component';
 import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from '../pipes/translate-org-specific.pipe';
+import { NavigationExtras, Router } from '@angular/router';
 
 @Component({
   selector: 'app-casemanager-case-popup',
@@ -22,6 +23,8 @@ export class CasemanagerCasePopupComponent implements OnInit {
     , private modalService: NgbModal
     , private notifier: NotifierService
     , private translateOrgSpecific: TranslateOrgSpecificPipe
+    , private router: Router
+
 
   ) { }
 
@@ -96,5 +99,22 @@ export class CasemanagerCasePopupComponent implements OnInit {
 
     });
   }
+
+  CreateAppointment(){
+    let caseId:any[]=[];
+    this.selectedCases.forEach(ele => {
+      caseId.push(ele.case_id)
+    })
+    let params: NavigationExtras = {
+      queryParams: {
+        "": caseId.toString()
+      }
+    }
+    this.activeModal.close(caseId.toString());
+      this.router.navigate(['/app/appointment'], params);
+    
+   
+  }
+
 
 }
