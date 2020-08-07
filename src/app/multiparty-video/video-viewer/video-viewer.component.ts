@@ -7,6 +7,7 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { Role } from 'src/app/common';
 import { TokboxService } from 'src/app/video/tokbox/tokbox-viewer/tokbox.service';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 const initLayoutContainer = require('opentok-layout-js');
 const options = {
@@ -63,7 +64,8 @@ export class VideoViewerComponent implements OnInit {
     , private notifier: NotifierService
     , private ngZone: NgZone
     , private route: ActivatedRoute
-    , private patientService: PatientService
+    , private patientService: PatientService,
+    private translateOrgSpecific: TranslateOrgSpecificPipe
     , private apportisHubService: ApportisHubService) { }
 
   ngOnInit() {
@@ -155,7 +157,7 @@ export class VideoViewerComponent implements OnInit {
             }))
             .catch((err) => {
 
-              this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
+              this.notifier.notify('error', this.translateOrgSpecific.transform("UnableConnectContactAdministrator"));
             });
         })
 

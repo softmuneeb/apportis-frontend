@@ -326,9 +326,24 @@
     "SavedSuccessfully":"saved successfully",
     "ChooseClient":"Choose Client",
     "Noclient":"No Client(s) found!",
-    "ErrorMessageForcreateNewcase":"You can not create new case(s) , since client has already associated with  "
+    "ErrorMessageForcreateNewcase":"You can not create new case(s) , since client has already associated with  ",
 
-
+    "GetHelp":"GET HELP NOW!",
+    "EnterInformation":"Enter information",
+    "WhoToCallMessage":"Who would you like to call?",
+    "Call":"Call",
+    "ReasonsForMyVisit":"Reasons for my visit",
+    "Pleasekeepnoteofthebelow":"Please keep note of the below",
+    "Requestcodeforyoursubsequentsession":"request code for your subsequent session",
+    "Export":"Export",
+    "AreyouSureDeleteMessage":"Are you sure that you want to delete this",
+    "InformationDeleteMessage":"information has been deleted",
+    "CannotDeleteUserMessage":"You can not delete this user , since the user is already checked in waiting room!",
+    "ResendInvitation":"Invitation has been resend",
+    "TakenBy":"Taken By",
+    "TakenOn":"Taken On",
+    "Note":"Note",
+    "DoesNotHaveNotes":"does not have any note"
 
 
 

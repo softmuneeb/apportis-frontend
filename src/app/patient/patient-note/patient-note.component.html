@@ -1,6 +1,6 @@
 <div class="row page-header">
   <div class="col-md-9">
-    <span>Notes</span>
+    <span>{{'Notes' | translateOrgSpecific}}</span>
   </div>
 
 </div>
@@ -10,9 +10,9 @@
     <thead>
         <tr>
             <th scope="col">{{ClientLabel}}</th>
-            <th scope="col">Taken By</th>
-            <th scope="col">Taken On</th>
-            <th scope="col">Note</th>
+            <th scope="col">{{'TakenBy' | translateOrgSpecific}}</th>
+            <th scope="col">{{'TakenOn' | translateOrgSpecific}}</th>
+            <th scope="col">{{'Note' | translateOrgSpecific}}</th>
         </tr>
     </thead>
     <tbody>
@@ -28,5 +28,5 @@
 </div>
 
 <div align="center" *ngIf="checkEmptyNote()">
- <label> This {{ClientLabel}}   does not have any note. </label>
+ <label> This {{ClientLabel}}  {{'DoesNotHaveNotes' | translateOrgSpecific}} . </label>
 </div>

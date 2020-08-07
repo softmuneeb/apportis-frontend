@@ -6,7 +6,7 @@
     <div class="col-md-7 " align='right'>
         <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="button" (click)="exportXL()"
             *ngIf="role == ClinicianLabel">
-            <i class="fas fa-file-excel" style="color: #ffffff;"></i> Export</button>
+            <i class="fas fa-file-excel" style="color: #ffffff;"></i> {{'Export' | translateOrgSpecific}}</button>
         <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/patient">
             <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{ClientLabel}}</button>
     </div>
@@ -22,7 +22,7 @@
             class="form-control">
     </div>
     <div class="col-md-6" *ngIf="clinicList != null">
-        <label>Clinic:</label>
+        <label>{{'Clinic' | translateOrgSpecific}}:</label>
         <ejs-dropdownlist (change)="clinicChanged()" [dataSource]='clinicList' [(ngModel)]="clinicId"
             [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'All'"></ejs-dropdownlist>
     </div>
@@ -31,11 +31,11 @@
     <table class="table table-striped table-sm ">
         <thead>
             <tr>
-                <th scope="col"> First name </th>
-                <th scope="col">Last name </th>
-                <th scope="col">Email</th>
-                <th scope="col">Action</th>
-                <th scope="col" *ngIf="role == ClinicianLabel">Notes</th>
+                <th scope="col"> {{'FirstName' | translateOrgSpecific}}</th>
+                <th scope="col">{{'LastName' | translateOrgSpecific}}</th>
+                <th scope="col">{{'Email' | translateOrgSpecific}}</th>
+                <th scope="col">{{'Action' | translateOrgSpecific}}</th>
+                <th scope="col" *ngIf="role == ClinicianLabel">{{'Notes' | translateOrgSpecific}}</th>
 
             </tr>
         </thead>
@@ -72,13 +72,13 @@
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
     <div style="margin:12px;">
         <div style="margin-left:10px;">
-            <div>Are you sure that you want to delete this {{ClientLabel | lowercase}} ?</div>
+            <div>{{'AreyouSureDeleteMessage' | translateOrgSpecific}} {{ClientLabel | lowercase}} ?</div>
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block" (click)="delete()">Confirm</button>
+                class="btn btn-apportis-primary-theme btn-block" (click)="delete()">{{'Confirm' | translateOrgSpecific}}</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">Cancel</button>
+                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{'Cancel' | translateOrgSpecific}}</button>
         </div>
     </div>
 </div>
@@ -86,13 +86,13 @@
 <div class="info-popup" style="width:315px;" *ngIf="resendInvitationConfirm">
     <div style="margin:12px;">
         <div style="margin-left:10px;">
-            <div>Are you sure that you want to resend invitation?</div>
+            <div>{{'InvitationResendConfirmation' | translateOrgSpecific}}?</div>
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block" (click)="resend()">Resend</button>
+                class="btn btn-apportis-primary-theme btn-block" (click)="resend()">{{'Resend' | translateOrgSpecific}}</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block" (click)="cancelResend()">Cancel</button>
+                class="btn btn-apportis-primary-theme btn-block" (click)="cancelResend()">{{'Cancel' | translateOrgSpecific}}</button>
         </div>
     </div>
 </div>

@@ -12,6 +12,7 @@ import { constants } from 'os';
 import { Role } from 'src/app/common';
 import { DatePipe } from '@angular/common';
 import { ExportService } from 'src/app/export.service';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 
 @Component({
@@ -47,6 +48,7 @@ export class PatientListComponent implements OnInit {
     , private modalService: NgbModal
     , private userService: UserService
     , private exportService: ExportService
+    ,private translateOrgSpecific: TranslateOrgSpecificPipe
     , public datepipe: DatePipe) { }
 
   ngOnInit(): void {
@@ -134,14 +136,14 @@ export class PatientListComponent implements OnInit {
         if (data.status == Constants.Success) {
 
           this.loadPatients();
-          this.notifier.notify('success', this.ClientLabel + ' information has been deleted')
+          this.notifier.notify('success', this.ClientLabel +this.translateOrgSpecific.transform("InformationDeleteMessage"))
         }
         else if (data.status == Constants.Exists) {
-          this.notifier.notify('error', 'You can not delete this user , since the user is associated with existing appointment(s)!')
+          this.notifier.notify('error', this.translateOrgSpecific.transform("DeleteUserErrorMessageRelatedAppoinment"))
 
         }
         else if (data.status == Constants.CheckedIn) {
-          this.notifier.notify('error', 'You can not delete this user , since the user is already checked in waiting room!')
+          this.notifier.notify('error', this.translateOrgSpecific.transform("CannotDeleteUserMessage"))
 
         }
         this.deleteConfirm = false;
@@ -184,7 +186,7 @@ export class PatientListComponent implements OnInit {
       (data: any) => {
         this.loadPatients();
         if (data.status) {
-          this.notifier.notify('success', 'Invitation has been resend')
+          this.notifier.notify('success',this.translateOrgSpecific.transform("ResendInvitation") )
         }
         this.resendInvitationConfirm = false;
       }
