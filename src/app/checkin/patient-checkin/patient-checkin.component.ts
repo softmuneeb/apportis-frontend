@@ -11,6 +11,9 @@ import { checkininfo } from '../checkin-info';
 import { NotifierService } from 'angular-notifier';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { BehaviorSubject } from 'rxjs';
+import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.component';
 
 
 @Component({
@@ -35,6 +38,10 @@ export class PatientCheckinComponent implements OnInit {
   itemTobeUpdated: any;
   deleteConfirm: boolean = false;
   clinicianPlaceHolder: string;
+  isCaseManagement:boolean = false;
+  modalOption: NgbModalOptions = {};
+  selectedCases: any;
+  
   constructor(private router: Router,
     private adminService: AdminService,
     private appointmentService: AppointmentService,
@@ -44,6 +51,7 @@ export class PatientCheckinComponent implements OnInit {
     private notifier: NotifierService,
     private apportisHubservice: ApportisHubService,
     private translateOrgSpecific: TranslateOrgSpecificPipe,
+    private modalService: NgbModal
     ) { }
 
   ngOnInit() {
@@ -53,7 +61,6 @@ export class PatientCheckinComponent implements OnInit {
     let connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         if (this.apportisHubservice.connection) {
-
           this.apportisHubservice.connection.on('patientnotify', (objAppt: any) => {
             if (objAppt) {
               this.checkInInfo();
@@ -64,6 +71,45 @@ export class PatientCheckinComponent implements OnInit {
         if (connected)
           connected.unsubscribe();
       }
+    });
+
+  }
+
+  checkCaseManagementOrgansation(){
+    if (this.userService.CurrentUser) {
+      if (this.userService.CurrentUser.isCaseManagement ) 
+       this.isCaseManagement = true
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.isCaseManagement) 
+         this.isCaseManagement = true
+          userLoaded.unsubscribe();
+        }
+      })
+    }
+    if(this.isCaseManagement && !this.is_availabel_checkininfo){
+      this.changeReason();   
+    }
+  }
+
+  getSelectedCaseDetails(caseIDlist){
+    this.appointmentService.getSelectedCaseDetails(caseIDlist).subscribe((info: any) => {
+      this.selectedCases = info;
+    })
+  }
+
+  changeReason() {
+    this.modalOption.backdrop = 'static';
+    this.modalOption.keyboard = false;
+    const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
+    dialogRef.componentInstance.data = 'Waiting Room';
+    dialogRef.result.then((result) => {
+      if (result) {
+        this.getSelectedCaseDetails(result);
+      }
+      
     });
 
   }
@@ -102,10 +148,11 @@ export class PatientCheckinComponent implements OnInit {
       this.clinicId=info.clinicId;
     
       if (info.clinicianId != null) {
-     
-
         this.is_availabel_checkininfo = true;
       }
+
+      this.checkCaseManagementOrgansation();
+     
     });
 
   }
@@ -117,13 +164,10 @@ export class PatientCheckinComponent implements OnInit {
         this.clinicList = data;
       });
   }
+
   getClinicianList(event: any) {
-
     const clinicid = event.itemData.clinicId;
-
-
     this.checkinService.getClinicianList(clinicid).subscribe((data: any) => {
-
       this.clinicianlist = data;
     });
   }
@@ -132,7 +176,10 @@ export class PatientCheckinComponent implements OnInit {
   checkIn() {
 
     this.patientCheckinData.patientId = this.appUserdata.apportisUserId;
-    this.patientCheckinData.waitingRoomType = this.orgDetails.waitingRoomlevel
+    this.patientCheckinData.waitingRoomType = this.orgDetails.waitingRoomlevel;
+    if(this.isCaseManagement){
+      this.patientCheckinData.caseIdList = this.selectedCases;
+    }
     if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
       if ((this.patientCheckinData.clinicId != null && this.patientCheckinData.clinicId != undefined) && (this.patientCheckinData.clinicianId != null && this.patientCheckinData.clinicianId != undefined)) {
         this.saveCheckin();
@@ -157,7 +204,6 @@ export class PatientCheckinComponent implements OnInit {
 
 
   saveCheckin() {
-
     this.checkinService.getwaitingroomlimit(this.patientCheckinData).subscribe((data: any) => {
       const limit = data;
       if (limit < 10) {

@@ -5,6 +5,8 @@ import { ApportisCommonModule } from '../common';
 import { routing } from './checkin.routing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppointmentService } from '../appointment/appointment.service';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { TooltipModule } from 'ngx-tooltip';
 @NgModule({
   imports: [
     CommonModule,
@@ -12,6 +14,8 @@ import { AppointmentService } from '../appointment/appointment.service';
     routing,
     FormsModule,
     ReactiveFormsModule,  
+    TooltipModule,
+    NgbModule
   ],
   declarations: [
     PatientCheckinComponent,

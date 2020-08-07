@@ -49,8 +49,11 @@ export class NewCaseComponent implements OnInit {
   count: number;
   question_footer;
   ngOnInit() {
-    debugger;
-    this.participantId = this.data.participantId;
+
+    if(this.data){
+      this.participantId = this.data.participantId;
+    }
+   
 
     this.signup_form_block = this.elementRef.nativeElement.querySelector('.signup-form-div');
     this.question_footer = this.elementRef.nativeElement.querySelector('.question-footer');
@@ -177,7 +180,7 @@ export class NewCaseComponent implements OnInit {
 
   }
   next() {
-    debugger;
+    
     let found;
     let index;
     let qid;
@@ -296,7 +299,7 @@ export class NewCaseComponent implements OnInit {
   }
 
   onChange(event) {
-    debugger;
+  
     if (event.event.answerText == Constants.Other) {
       this.is_others_choice = true;
     }

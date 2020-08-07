@@ -11,6 +11,8 @@ import { Router, NavigationExtras } from '@angular/router';
 })
 export class PatientCaseComponent implements OnInit {
   @Input() public appointmentId;
+  @Input() public data;
+  btnLabel: string;
   patientCaseList: any[] = [];
   public currentlyClickedCardIndex: number;
   public array: any[] = [];
@@ -21,57 +23,41 @@ export class PatientCaseComponent implements OnInit {
     , private router: Router) { }
 
   ngOnInit() {
+    this.btnLabel = this.data ? 'Check-In' : 'Create Appointment';
     this.getCaseListForPatient();
   }
 
   getCaseListForPatient(){
-    this.appointmentService.getCaseListForPatient(this.appointmentId?this.appointmentId:0).subscribe(
-      (data: any) => {
-        this.patientCaseList = data;
-        
-      }
-    )
+    if(this.data){
+      //get client's all case list
+      this.appointmentService.getFullCaseListOfPatient().subscribe(
+        (data: any) => {
+          this.patientCaseList = data;
+          
+        }
+      )
+    }
+    else{
+      // cases which already have an appointment will not be in this list
+      this.appointmentService.getCaseListForPatient(this.appointmentId?this.appointmentId:0).subscribe(
+        (data: any) => {
+          this.patientCaseList = data;
+          
+        }
+      )
+    }
+   
   }
 
   public setcurrentlyClickedCardIndex(caseData) {
-    // this.currentlyClickedCardIndex = cardIndex;
-    // if (this.array.length) {
-    //   let a = this.array.filter(x => x == cardIndex)
-    //   if (a.length) {
-    //     this.patientCaseList.forEach(element => {
-    //       if (element.case_id == cardIndex)
-    //         element.isHighlight = false;
-    //     });
-    //     this.array = this.array.filter(x => x != cardIndex)
-    //   }
-    //   else {
-    //     this.patientCaseList.forEach(element => {
-    //       if (element.case_id == cardIndex)
-    //         element.isHighlight = true;
-    //     });
-    //     this.array.push(cardIndex);
-    //   }
-    // }
-    // else {
-    //   this.patientCaseList.forEach(element => {
-    //     if (element.case_id == cardIndex)
-    //       element.isHighlight = true;
-    //   });
-    //   this.array.push(cardIndex);
-    // }
-
     //select or deselect
     const index = this.patientCaseList.indexOf(caseData)
     this.patientCaseList[index].isHighlight=!this.patientCaseList[index].isHighlight;
-  
-
-    
+     
     // Return Selected array
 
-    const array_index = this.array.indexOf(caseData)
-
-    const found = this.array.find(ele => ele.case_id == caseData.case_id);
-  
+    const array_index = this.array.indexOf(caseData);
+    const found = this.array.find(ele => ele.case_id == caseData.case_id);  
     if (found) {
       this.array.splice(array_index, 1);
     }
@@ -79,13 +65,15 @@ export class PatientCaseComponent implements OnInit {
       this.array.push(caseData)
     }
 
-
-
   }
 
    //closePopup
    closeModal() {
     this.activeModal.close();
+     if(this.data){
+      this.router.navigate(['/app/dashboard']);
+     }
+    
   }
 
 
@@ -100,7 +88,7 @@ export class PatientCaseComponent implements OnInit {
       }
     }
     this.activeModal.close(caseId.toString());
-    if(!this.appointmentId){
+    if(!this.appointmentId && !this.data){
       this.router.navigate(['/app/appointment'], params);
     }
    

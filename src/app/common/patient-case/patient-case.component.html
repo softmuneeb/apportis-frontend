@@ -39,12 +39,12 @@
 
 <div class="modal-footer">
   <div>
-    <button (click)="closeModal()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
+    <button (click)="closeModal()" class="btn btn-sm btn-apportis-tertiary btn-cancel" 
       type="submit">{{ 'Cancel' | translateOrgSpecific }}</button>
 
     <button class="btn btn-sm btn-apportis-tertiary " [disabled]="array.length == 0" type="submit"
       (click)="makeAppointment() ">
-      <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> Create Appointment</button>
+      <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{btnLabel}}</button>
   </div>
 
 </div>

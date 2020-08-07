@@ -86,6 +86,10 @@ export class AppointmentService {
     return this.http.get(this.baseUrl + '/appointment/patientCaseList?appointmentId=' + appointmentId);
   }
 
+  getFullCaseListOfPatient(){
+    return this.http.get(this.baseUrl + '/appointment/fullPatientCaseList');
+  }
+
   public getCasemgmtAppointments() {
     return this.http.get(this.baseUrl + '/appointment/casemgmtappointment/list');
   }
