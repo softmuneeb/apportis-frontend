@@ -29,6 +29,8 @@ import { CasemanagerCasePopupComponent } from './casemanager-case-popup/casemana
 import { CaseSearchfilterPipe } from './pipes/case-searchfilter.pipe';
 import { ClientListPopupComponent } from './client-list-popup/client-list-popup.component';
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
+import { AddNotePopupComponent } from './add-note-popup/add-note-popup.component';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
     declarations: [
@@ -53,7 +55,8 @@ import { Ng2SearchPipeModule } from 'ng2-search-filter';
         NewCaseComponent,
         CasemanagerCasePopupComponent,
         CaseSearchfilterPipe,
-        ClientListPopupComponent
+        ClientListPopupComponent,
+        AddNotePopupComponent
     ],
     imports: [
         CommonModule,
@@ -64,10 +67,11 @@ import { Ng2SearchPipeModule } from 'ng2-search-filter';
         CheckBoxModule, 
         NumericTextBoxModule,
         DropDownListModule,
-        Ng2SearchPipeModule
+        Ng2SearchPipeModule,
+        NgbModule
 
     ],
-    entryComponents: [MsgBoxPopupComponent,ClinicianPopupComponent,PatientCaseComponent,NewCaseComponent,CasemanagerCasePopupComponent,ClientListPopupComponent],
+    entryComponents: [MsgBoxPopupComponent,ClinicianPopupComponent,PatientCaseComponent,NewCaseComponent,CasemanagerCasePopupComponent,ClientListPopupComponent,AddNotePopupComponent],
     exports: [
         GetHelpComponent,
         MsgBoxComponent,

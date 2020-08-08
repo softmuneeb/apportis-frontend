@@ -4,11 +4,13 @@ import { VideoSubscriberComponent } from './video-subscriber/video-subscriber.co
 import { VideoPublisherComponent } from './video-publisher/video-publisher.component';
 import { VideoViewerComponent } from './video-viewer/video-viewer.component';
 import { multivideorouting } from './multiparty-video.routing';
+import { ApportisCommonModule } from '../common';
 
 @NgModule({
   imports: [
     CommonModule,
-    multivideorouting
+    multivideorouting,
+    ApportisCommonModule
   ],
   declarations: [
     VideoViewerComponent,

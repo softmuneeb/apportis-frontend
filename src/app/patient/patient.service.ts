@@ -194,6 +194,32 @@ export class PatientService {
     public emailCheck(email) {
         return this.http.post(this.baseUrl + '/patient/emailCheck', email);
     }
+
+    getCaseList(waitingRoomId:number,patient_id:number,s_id:number){
+        
+       
+        return this.http.get(this.baseUrl + '/patient/Caselist?wrid=' + waitingRoomId + '&clientId=' + patient_id + '&sId=' + s_id );
+    }
+
+    saveCaseNotes(noteInfo){
+
+        return this.http.post(this.baseUrl + '/patient/createcasenote', noteInfo);
+
+    }
+
+    caseNoteList(caseIds){
+
+        return this.http.post(this.baseUrl + '/patient/SavedNotesList', {
+            CaseIds: caseIds
+        });
+        
+    } 
+    caseNotebyParticipant(patient_id:number,){
+        
+       
+        return this.http.get(this.baseUrl + '/patient/caseNotebyParticipant?patientId=' + patient_id  );
+    }
+    
     
     
 }

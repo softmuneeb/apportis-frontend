@@ -322,7 +322,9 @@
     "AlreadyExists":"already exists",
     "Cases":"Case(s)" ,
     "Casesmall":"case(s)" ,
-
+    "ViewNote":"View note",
+    "AddNote" :"Add note",
+    "SelectCase":"Select Case",
     "For":"For",
     "SavedSuccessfully":"saved successfully",
     "ChooseClient":"Choose Participant",

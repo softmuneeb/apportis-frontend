@@ -19,6 +19,7 @@ import { InvitePopupComponent } from '../invite-popup/invite-popup.component';
 import { DatePipe } from '@angular/common';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { AddNotePopupComponent } from 'src/app/common/add-note-popup/add-note-popup.component';
 declare var $: any;
 
 @Component({
@@ -65,6 +66,7 @@ export class ClinicianComponent implements OnInit {
   ClinicianLabel: string = this.translateOrgSpecific.transform("Clinician");
   isNotesEmpty: boolean = true;
   @ViewChild('videocall') videocall: CommonTokboxViewerComponent;
+  isCaseManagement: boolean = false;
   constructor(private userService: UserService,
     private modalService: NgbModal,
     private orgService: OrgService,
@@ -84,15 +86,18 @@ export class ClinicianComponent implements OnInit {
   ngOnInit() {
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
+      if (info.isCaseManagement)
+      debugger;
+        this.isCaseManagement = true;
+
       if (this.username.length > 55) {
 
         this.username = this.username.substring(0, 55);
       }
       this.role = info.roles[0];
       this.profileImageUrl = info.profileImageUrl;
-      if(info.isCaseManagement==undefined)
-            info.isCaseManagement=false;
-            
+    
+
       this.userService.CurrentUser = info;
     });
     this.getOrganizationLogo();
@@ -225,7 +230,7 @@ export class ClinicianComponent implements OnInit {
     this.expandCollapse();
 
 
-   // this.getOrgisCAAorNot();
+    // this.getOrgisCAAorNot();
   }
 
   // public getOrgisCAAorNot() {
@@ -444,13 +449,46 @@ export class ClinicianComponent implements OnInit {
     this.filternotes = this.patientNote.slice(0, 2);
   }
 
-  textAreaEmpty(){
-    if(this.notes.trim() == ''){
+  textAreaEmpty() {
+    if (this.notes.trim() == '') {
       this.isNotesEmpty = true;
     }
-    else{
+    else {
       this.isNotesEmpty = false;
     }
   }
+  AddNote() {
+
+    const notedialogRef = this.modalService.open(AddNotePopupComponent, { size: 'lg', windowClass: 'invitestyle' });
+    notedialogRef.componentInstance.data = { patient_id: this.patientId, appointment_id: this.patientdetails.appointmentId, waitingRoomId: this.waitingRoomId, s_id: this.s_id, };
+    notedialogRef.result.then((result) => {
+
+    });
+  }
+  ViewNote() {
+    this.patientService.caseNotebyParticipant(this.patientId).subscribe(
+      (note: any) => {
+        if (note) {
+          debugger;
+          this.patientNote = note;
+          console.log(this.patientNote)
+          if (this.patientNote.length > 0) {
+            this.patientNote.forEach(element => {
+              element.notesArray.forEach(obj => {
+                var temp = new Date(obj.noteDate).toLocaleString("en-US")
+                obj.noteDate = new Date(temp + ' UTC');
+
+              });
+            });
+
+          }
+
+
+          const ViewNotedialogRef = this.modalService.open(ClinicianPopupComponent, { size: 'lg', windowClass: 'modalstyle' });
+          ViewNotedialogRef.componentInstance.patientNote = this.patientNote;
+        }
+      });
+  }
+
 
 }

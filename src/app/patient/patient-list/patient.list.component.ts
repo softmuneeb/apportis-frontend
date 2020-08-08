@@ -39,7 +39,7 @@ export class PatientListComponent implements OnInit {
   isCAA: boolean = false;
   ClientLabel: string = Constants.Client;
   ClinicianLabel: string = Constants.Clinician;
-
+  isCaseManagement: boolean = false;
   constructor(
     private adminService: AdminService
     , private patientService: PatientService
@@ -115,18 +115,45 @@ export class PatientListComponent implements OnInit {
   }
 
   openNote(element) {
-    this.patientService.getPatientNoteByPatientId(element.patientId).subscribe(
-      (note: any) => {
-        this.patientNote = note;
-        if (this.patientNote.length > 0) {
-          this.patientNote.forEach(element => {
-            var temp = new Date(element.appointmentDate).toLocaleString("en-US")
-            element.appointmentDate = new Date(temp + ' UTC');
-          });
-        }
-        const dialogRef = this.modalService.open(ClinicianPopupComponent, { size: 'lg', windowClass: 'modalstyle' });
-        dialogRef.componentInstance.patientNote = this.patientNote;
-      });
+
+    if (this.isCaseManagement) {
+      this.patientService.caseNotebyParticipant(element.patientId).subscribe(
+        (note: any) => {
+          if (note) {
+
+            this.patientNote = note;
+            if (this.patientNote.length > 0) {
+              this.patientNote.forEach(element => {
+                element.notesArray.forEach(obj => {
+                  var temp = new Date(obj.noteDate).toLocaleString("en-US")
+                  obj.noteDate = new Date(temp + ' UTC');
+
+                });
+              });
+
+            }
+
+
+            const ViewNotedialogRef = this.modalService.open(ClinicianPopupComponent, { size: 'lg', windowClass: 'modalstyle' });
+            ViewNotedialogRef.componentInstance.patientNote = this.patientNote;
+          }
+        });
+    }
+    else {
+      this.patientService.getPatientNoteByPatientId(element.patientId).subscribe(
+        (note: any) => {
+          this.patientNote = note;
+          if (this.patientNote.length > 0) {
+            this.patientNote.forEach(element => {
+              var temp = new Date(element.appointmentDate).toLocaleString("en-US")
+              element.appointmentDate = new Date(temp + ' UTC');
+            });
+          }
+          const dialogRef = this.modalService.open(ClinicianPopupComponent, { size: 'lg', windowClass: 'modalstyle' });
+          dialogRef.componentInstance.patientNote = this.patientNote;
+        });
+    }
+
     //  this.router.navigate(['/app/patient/note', element.patientId]);
   }
 
@@ -163,6 +190,9 @@ export class PatientListComponent implements OnInit {
   getUserdetails() {
     this.userService.getUserInfo().subscribe((info: any) => {
       if (info) {
+        if (info.isCaseManagement) {
+          this.isCaseManagement = true;
+        }
         this.appUserdata = info;
         this.role = info.roles[0];
       }
@@ -206,7 +236,7 @@ export class PatientListComponent implements OnInit {
         if (filter[i].notes.length) {
           for (let j = 0; j < filter[i].notes.length; j++) {
             if (isSame == false) {
-              let aptDate = new Date(new Date(filter[i].notes[j].appointmentDate).toLocaleString("en-US") + ' UTC');            
+              let aptDate = new Date(new Date(filter[i].notes[j].appointmentDate).toLocaleString("en-US") + ' UTC');
               obj = {
                 'First name': filter[i].firstName,
                 'Last name': filter[i].lastName,

@@ -232,7 +232,7 @@
             </div>
           </div>
 
-          <div class="card" style="position: relative;">
+          <div class="card" style="position: relative;" *ngIf="!isCaseManagement">
             <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
               href="#collapseFour">
               <a class="card-back-color">
@@ -309,7 +309,21 @@
 
             </div>
           </div>
+          
+          <div style="padding-left: 25px;" *ngIf="isCaseManagement" >
+            <div  style="float: left;padding-right: 60px;">
+              <label class="btnclass " (click)="AddNote()">{{'AddNote' | translateOrgSpecific}}</label>
+
+            </div>   
+            <div >
+              <label class="btnclass " (click)="ViewNote()">{{'ViewNote' | translateOrgSpecific}}</label>
+
+            </div>     
+
+   
         </div>
+        </div>
+
       </div>
     </div>
   </div>
