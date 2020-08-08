@@ -343,7 +343,9 @@
     "TakenBy":"Taken By",
     "TakenOn":"Taken On",
     "Note":"Note",
-    "DoesNotHaveNotes":"does not have any note"
+    "DoesNotHaveNotes":"does not have any note",
+    "ChangeReason":"Change Reason",
+    "NewReason":"New Reason"
 
 
 

@@ -104,7 +104,7 @@ export class PatientCheckinComponent implements OnInit {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
-    dialogRef.componentInstance.data = 'Waiting Room';
+    dialogRef.componentInstance.data = this.translateOrgSpecific.transform("WaitingRoom");; 
     dialogRef.result.then((result) => {
       if (result) {
         this.getSelectedCaseDetails(result);

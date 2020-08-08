@@ -3,6 +3,7 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { NewCaseComponent } from '../new-case/new-case.component';
 import { Router, NavigationExtras } from '@angular/router';
+import { TranslateOrgSpecificPipe } from '../pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-patient-case',
@@ -20,10 +21,11 @@ export class PatientCaseComponent implements OnInit {
   constructor(public activeModal: NgbActiveModal
     , private appointmentService: AppointmentService
     , private modalService: NgbModal
-    , private router: Router) { }
+    , private router: Router
+    , private translateOrgSpecific: TranslateOrgSpecificPipe,) { }
 
   ngOnInit() {
-    this.btnLabel = this.data ? 'Check-In' : 'Create Appointment';
+    this.btnLabel = this.data ? this.translateOrgSpecific.transform("CheckIn") : this.translateOrgSpecific.transform("CreateAppointment");
     this.getCaseListForPatient();
   }
 

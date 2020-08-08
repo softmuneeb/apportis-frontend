@@ -1,5 +1,5 @@
 <div class="modal-header">
-  <h4 class="modal-title">New Reason </h4>
+  <h4 class="modal-title">{{'NewReason' | translateOrgSpecific}} </h4>
   <a><i class="fas fa-times closebtn" (click)="closeModal()"></i></a>
 </div>
 
@@ -120,7 +120,7 @@
 
       <button class="btn btn-sm btn-apportis-tertiary prev-but-gap   " type="submit" *ngIf="is_last_que"
         [disabled]="((!is_answered )|| (is_others_choice  && !othersReason) )" style="width: 90px;"
-        (click)="submit()">Submit</button>
+        (click)="submit()">{{'Submit' | translateOrgSpecific}}</button>
     </div>
 
   </div>
