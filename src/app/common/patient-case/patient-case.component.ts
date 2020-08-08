@@ -29,37 +29,28 @@ export class PatientCaseComponent implements OnInit {
     this.getCaseListForPatient();
   }
 
-  getCaseListForPatient(){
-    if(this.data){
-      //get client's all case list
-      this.appointmentService.getFullCaseListOfPatient().subscribe(
-        (data: any) => {
-          this.patientCaseList = data;
-          
-        }
-      )
+  getCaseListForPatient() {
+    var isAll = false;
+    if (this.data) {
+      isAll = true;
     }
-    else{
-      // cases which already have an appointment will not be in this list
-      this.appointmentService.getCaseListForPatient(this.appointmentId?this.appointmentId:0).subscribe(
-        (data: any) => {
-          this.patientCaseList = data;
-          
-        }
-      )
-    }
-   
+    this.appointmentService.getCaseListForPatient(this.appointmentId ? this.appointmentId : 0, isAll).subscribe(
+      (data: any) => {
+        this.patientCaseList = data;
+
+      }
+    )
   }
 
   public setcurrentlyClickedCardIndex(caseData) {
     //select or deselect
     const index = this.patientCaseList.indexOf(caseData)
-    this.patientCaseList[index].isHighlight=!this.patientCaseList[index].isHighlight;
-     
+    this.patientCaseList[index].isHighlight = !this.patientCaseList[index].isHighlight;
+
     // Return Selected array
 
     const array_index = this.array.indexOf(caseData);
-    const found = this.array.find(ele => ele.case_id == caseData.case_id);  
+    const found = this.array.find(ele => ele.case_id == caseData.case_id);
     if (found) {
       this.array.splice(array_index, 1);
     }
@@ -69,18 +60,17 @@ export class PatientCaseComponent implements OnInit {
 
   }
 
-   //closePopup
-   closeModal() {
+  //closePopup
+  closeModal() {
     this.activeModal.close();
-     if(this.data){
+    if (this.data) {
       this.router.navigate(['/app/dashboard']);
-     }
-    
+    }
+
   }
 
-
-  makeAppointment(){
-    let caseId:any[]=[];
+  makeAppointment() {
+    let caseId: any[] = [];
     this.array.forEach(element => {
       caseId.push(element.case_id)
     })
@@ -90,18 +80,16 @@ export class PatientCaseComponent implements OnInit {
       }
     }
     this.activeModal.close(caseId.toString());
-    if(!this.appointmentId && !this.data){
+    if (!this.appointmentId && !this.data) {
       this.router.navigate(['/app/appointment'], params);
     }
-   
-  }
 
-  addReason(){
+  }
+  addReason() {
     const dialogRef = this.modalService.open(NewCaseComponent, { size: 'lg', windowClass: 'invitestyle' });
     dialogRef.result.then((result) => {
       this.getCaseListForPatient();
-      
     });
-}
+  }
 
 }
