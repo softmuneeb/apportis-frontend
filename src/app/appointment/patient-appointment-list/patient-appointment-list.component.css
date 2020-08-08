@@ -28,38 +28,4 @@
             }
     }
 
-    .cut-text { 
-
-        white-space: nowrap; 
-        width: 150px; 
-        overflow: hidden;
-        text-overflow: ellipsis; 
-        }
-    
-    /* .cut-text:hover {
-        overflow: visible;
-    } */
-
-    .countycut-text{
-        white-space: nowrap; 
-        width: 100px; 
-        overflow: hidden;
-        text-overflow: ellipsis; 
-    }
-
-    /* :host >>> .tooltip-inner {
-        min-width: 24em;
-      }
-      
-      @media not all and (min-resolution:.001dpcm)
-      { @supports (-webkit-appearance:none) {
-      
-        :host >>> .tooltip-inner {
-          min-width: 24em;
-        }
-      
-        :host >>> .tooltip {
-          left: 20px!important;
-        }
-      }} */
     

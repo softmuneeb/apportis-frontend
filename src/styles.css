@@ -261,6 +261,11 @@ a, a:hover {
     border:1px solid red;
 }
 
+.wrap-text{
+    white-space: nowrap; 
+    overflow: hidden;
+    text-overflow: ellipsis; 
+  }
 
 /* Loading animation */
 @keyframes spinner {

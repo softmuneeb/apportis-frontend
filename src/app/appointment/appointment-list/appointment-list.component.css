@@ -53,34 +53,6 @@ width: 1.2vw;
 
 }
 
-/* casemgmt */
-
-  
-
-  
-.cut-text { 
-
-    white-space: nowrap; 
-    width: 200px; 
-    overflow: hidden;
-    text-overflow: ellipsis; 
-    }
-    .county-cut-text { 
-
-        white-space: nowrap; 
-        width: 100px; 
-        overflow: hidden;
-        text-overflow: ellipsis; 
-        }
-
-    /* .cut-text:hover {
-        overflow: visible;
-      } */
-    
-      /* .hide-scroll{
-        overflow: ellipsis;
-
-      } */
-      ::ng-deep .invitestyle .modal-lg{
-        z-index: 20000;
-      }
+::ng-deep .invitestyle .modal-lg{
+  z-index: 20000;
+}

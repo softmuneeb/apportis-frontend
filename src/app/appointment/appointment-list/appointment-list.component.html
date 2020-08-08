@@ -13,16 +13,16 @@
 <!-- Tabs Heading -->
 <ul class="nav nav-tabs" id="myTab" role="tablist">
     <li class="nav-item">
-        <a class="nav-link active heading" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home"
-            aria-selected="true">{{'Scheduled' | translateOrgSpecific}}</a>
+        <a class="nav-link active heading" id="schedule-tab" data-toggle="tab" href="#schedule" role="tab"
+            aria-controls="schedule" aria-selected="true">{{'Scheduled' | translateOrgSpecific}}</a>
     </li>
     <li class="nav-item">
         <a class="nav-link heading" id="past-tab" data-toggle="tab" href="#past" role="tab" aria-controls="past"
             aria-selected="false">{{'Past' | translateOrgSpecific}}</a>
     </li>
     <li class="nav-item">
-        <a class="nav-link heading" id="profile-tab" data-toggle="tab" href="#profile" role="tab"
-            aria-controls="profile" aria-selected="false">{{'Cancelled' | translateOrgSpecific}}</a>
+        <a class="nav-link heading" id="cancelled-tab" data-toggle="tab" href="#cancelled" role="tab"
+            aria-controls="cancelled" aria-selected="false">{{'Cancelled' | translateOrgSpecific}}</a>
     </li>
 </ul>
 
@@ -32,11 +32,12 @@
 
 <div class="tab-content" id="myTabContent">
 
-     <!--  Appoinment List (not case mgmt)  -->
+    <!--  Appoinment List (not case mgmt)  -->
 
 
-            <!-- Scheduled -->
-    <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab" *ngIf="!is_case_mgmt">
+    <!-- Scheduled -->
+    <div class="tab-pane fade show active" id="schedule" role="tabpanel" aria-labelledby="schedule-tab"
+        *ngIf="!is_case_mgmt">
         <div style="padding:15px;">
 
             <table class="table table-striped table-sm " *ngIf="apptList">
@@ -101,14 +102,14 @@
             {{'NoAppointmentListMsg' | translateOrgSpecific}}
         </div>
 
-    </div>  
+    </div>
 
 
 
-    
 
 
-                        <!-- Past Appoinment -->
+
+    <!-- Past Appoinment -->
 
 
     <div class="tab-pane fade" id="past" role="tabpanel" aria-labelledby="past-tab" *ngIf="!is_case_mgmt">
@@ -153,7 +154,7 @@
 
 
 
-    <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab"  *ngIf="!is_case_mgmt">
+    <div class="tab-pane fade" id="cancelled" role="tabpanel" aria-labelledby="cancelled-tab" *ngIf="!is_case_mgmt">
         <div class="table-responsive" style="padding:15px;">
 
             <table class="table table-striped table-sm" *ngIf="cancelledapptList">
@@ -197,10 +198,11 @@
 
 
 
-                                 <!-- Case appoinments -->
+    <!-- Case appoinments -->
 
-    <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab" *ngIf="is_case_mgmt">
-        <div style="padding:25px;"  [ngClass]="{'table-responsive':!scroll_hidden,'hide-scroll':scroll_hidden}">
+    <div class="tab-pane fade show active" id="schedule" role="tabpanel" aria-labelledby="schedule-tab"
+        *ngIf="is_case_mgmt">
+        <div style="padding:25px;" [ngClass]="{'table-responsive':!scroll_hidden,'hide-scroll':scroll_hidden}">
 
             <table class="table table-striped table-sm " *ngIf="CaseMgmtApptList">
                 <thead>
@@ -223,31 +225,29 @@
                         <td>
                             {{ appt.appointmentDt | date }}
                         </td>
-                        <td>  
-                             <ng-template #CategorytoolTip>
-                            <div> {{ appt.issueCgy}}</div>
-                           </ng-template>
-  
-                          <div style="cursor: pointer;"  class="cut-text"
-                            [ngbTooltip]="CategorytoolTip">
-                            {{ appt.issueCgy}}
-                          </div>
-                        
+                        <td>
+                            <ng-template #CategorytoolTip>
+                                <div> {{ appt.issueCgy}}</div>
+                            </ng-template>
+
+                            <div style="cursor: pointer;width: 160px;" class="wrap-text" [ngbTooltip]="CategorytoolTip">
+                                {{ appt.issueCgy}}
+                            </div>
+
                         </td>
                         <td>
                             <ng-template #CountyTooltip>
                                 <div> {{ appt.county}}</div>
-                               </ng-template>
-      
-                              <div style="cursor: pointer;"  class="county-cut-text"
-                                [ngbTooltip]="CountyTooltip">
+                            </ng-template>
+
+                            <div style="cursor: pointer;width: 100px;" class="wrap-text" [ngbTooltip]="CountyTooltip">
                                 {{ appt.county}}
-                              </div>
+                            </div>
                         </td>
                         <td> <a href="" class="grid-link mr-2">
-                            {{ appt.patientName}} </a></td>
-                                              
-                         <td>{{ appt.startTime}}</td>
+                                {{ appt.patientName}} </a></td>
+
+                        <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
                         <td>{{ appt.isPatientCheckedIn ? 'Yes':'No'}}</td>
                         <td> {{appt.source}}</td>
@@ -277,100 +277,124 @@
         </div>
 
         <div align="center" *ngIf="apptList && apptList.length == 0 ">
-            {{'NoAppointmentListMsg' | translateOrgSpecific}} 
+            {{'NoAppointmentListMsg' | translateOrgSpecific}}
         </div>
 
     </div>
 
-                            <!-- Past Appoiment Case mgmt -->
-                            <div class="tab-pane fade" id="past" role="tabpanel" aria-labelledby="past-tab" *ngIf="is_case_mgmt">
-                                <div class="table-responsive" style="padding:15px;">
-                        
-                                    <table class="table table-striped table-sm" *ngIf="pastApptList">
-                                        <thead>
-                                            <tr>
-                                                <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
-                                                <th scope="col">{{'Case' | translateOrgSpecific}}</th>
-                                                <th scope="col">{{'County' | translateOrgSpecific}}</th>
-                                                <th scope="col">{{'ClientName' | translateOrgSpecific}}</th>
-                                                <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
-                                                <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
-                                                <th scope="col">{{'Source' | translateOrgSpecific}}</th>
-                                                <th scope="col">{{'Status' | translateOrgSpecific}}</th>
-                        
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr *ngFor="let appt of pastApptList; index as i">
-                                                <td>
-                                                    {{ appt.appointmentDt | date }}
-                                                </td>
-                                                <td><div class="cut-text">{{ appt.issueCgy}}</div></td>
-                                                <td>{{ appt.county}}</td>
-                                                <td>{{ appt.patientName}}</td>
-                        
-                                                <td>{{ appt.startTime}}</td>
-                                                <td>{{ appt.endTime}}</td>
-                                                <td> {{appt.source}}</td>
-                                                <td>{{appt.isCompleted?"Completed":"Scheduled"}}</td>
+    <!-- Past Appoiment Case mgmt -->
+    <div class="tab-pane fade" id="past" role="tabpanel" aria-labelledby="past-tab" *ngIf="is_case_mgmt">
+        <div class="table-responsive" style="padding:15px;">
 
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                        
-                                </div>
-                        
-                                <div align="center" *ngIf="noPastAppointment">
-                                    {{'NoPastAppointmentListMsg' | translateOrgSpecific}}
-                                </div>
-                        
+            <table class="table table-striped table-sm" *ngIf="pastApptList">
+                <thead>
+                    <tr>
+                        <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'Case' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'County' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'ClientName' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'Source' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'Status' | translateOrgSpecific}}</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let appt of pastApptList; index as i">
+                        <td>
+                            {{ appt.appointmentDt | date }}
+                        </td>
+                        <td>
+                            <ng-template #CategorytoolTip>
+                                <div> {{ appt.issueCgy}}</div>
+                            </ng-template>
+                            <div [ngbTooltip]="CategorytoolTip" style="width: 160px;" class="wrap-text">
+                                {{ appt.issueCgy}}</div>
+                        </td>
+                        <td>
+                            <ng-template #CountytoolTip>
+                                <div> {{ appt.county}}</div>
+                            </ng-template>
+                            <div [ngbTooltip]="CountytoolTip" style="width: 100px;" class="wrap-text"> {{ appt.county}}
                             </div>
+                        </td>
+                        <td>{{ appt.patientName}}</td>
+
+                        <td>{{ appt.startTime}}</td>
+                        <td>{{ appt.endTime}}</td>
+                        <td> {{appt.source}}</td>
+                        <td>{{appt.isCompleted?"Completed":"Scheduled"}}</td>
+
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div align="center" *ngIf="noPastAppointment">
+            {{'NoPastAppointmentListMsg' | translateOrgSpecific}}
+        </div>
+
+    </div>
 
 
-                            <!-- Cancelled with Case mgmt -->
-                            <div class="tab-pane fade" id="profile" role="tabpanel" aria-labelledby="profile-tab"  *ngIf="is_case_mgmt">
-                                <div class="table-responsive" style="padding:15px;">
-                        
-                                    <table class="table table-striped table-sm" *ngIf="cancelledapptList">
-                                        <thead>
-                                            <tr>
-                                                <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
-                                                <th scope="col">{{'Case' | translateOrgSpecific}}</th>
-                                                <th scope="col">{{'County' | translateOrgSpecific}}</th>
-                                                <th scope="col">{{'ClientName' | translateOrgSpecific}}</th>
-                                                <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
-                                                <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
-                                                <th scope="col">{{'Source' | translateOrgSpecific}}</th>
-                        
-                        
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr *ngFor="let appt of cancelledapptList; index as i">
-                                                <td>
-                                                    {{ appt.appointmentDt | date }}
-                                                </td>
-                                                <td><div class="cut-text">{{ appt.issueCgy}}</div></td>
-                                                <td>{{ appt.county}}</td>
-                                                <td>{{ appt.patientName}}</td>
-                        
-                                                <td>{{ appt.startTime}}</td>
-                                                <td>{{ appt.endTime}}</td>
-                                                <td> {{appt.source}}</td>
+    <!-- Cancelled with Case mgmt -->
+    <div class="tab-pane fade" id="cancelled" role="tabpanel" aria-labelledby="cancelled-tab" *ngIf="is_case_mgmt">
+        <div class="table-responsive" style="padding:15px;">
 
-                        
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                        
-                                </div>
-                        
-                                <div align="center" *ngIf="noCancelAppointment">
-                                    {{'NoCancelledAppointmentListMsg' | translateOrgSpecific}}
-                                </div>
-                        
+            <table class="table table-striped table-sm" *ngIf="cancelledapptList">
+                <thead>
+                    <tr>
+                        <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'Case' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'County' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'ClientName' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'Source' | translateOrgSpecific}}</th>
+
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let appt of cancelledapptList; index as i">
+                        <td>
+                            {{ appt.appointmentDt | date }}
+                        </td>
+                        <td>
+                            <ng-template #CategorytoolTip>
+                                <div> {{ appt.issueCgy}}</div>
+                            </ng-template>
+                            <div [ngbTooltip]="CategorytoolTip" style="width: 160px;" class="wrap-text">
+                                {{ appt.issueCgy}}</div>
+                        </td>
+                        <td>
+                            <ng-template #CountytoolTip>
+                                <div> {{ appt.county}}</div>
+                            </ng-template>
+                            <div [ngbTooltip]="CountytoolTip" style="width: 100px;" class="wrap-text"> {{ appt.county}}
                             </div>
-                        
+                        </td>
+                        <td>{{ appt.patientName}}</td>
+
+                        <td>{{ appt.startTime}}</td>
+                        <td>{{ appt.endTime}}</td>
+                        <td> {{appt.source}}</td>
+
+
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div align="center" *ngIf="noCancelAppointment">
+            {{'NoCancelledAppointmentListMsg' | translateOrgSpecific}}
+        </div>
+
+    </div>
+
 
 </div>
 
