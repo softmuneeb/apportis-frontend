@@ -36,15 +36,18 @@
     color: #ffffff;
     */
 
-    
+    .noHighlight{
+      background-color: #eaf8f7;
+    }
     ::ng-deep .invitestyle .modal-lg{
       width: 780px!important;
     }
 
 
     .card{
-      width: 190px !important;
+      width: 210px !important;
       height: 85px !important;
+      margin-left: 1px;
   
   }
   @media(max-width:380px) {

@@ -68,8 +68,8 @@ export class AppointmentComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    if (this.route.snapshot.queryParams[''] != null) {
-      this.caseIdList = this.route.snapshot.queryParams[''];
+    if (this.route.snapshot.queryParams['case-id'] != null) {
+      this.caseIdList = this.route.snapshot.queryParams['case-id'];
     }
     this.checkCaseManagementOrg();
     this.clientPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Client");
@@ -404,6 +404,7 @@ export class AppointmentComponent implements OnInit {
     this.modalOption.keyboard = false;
     const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
     dialogRef.componentInstance.appointmentId = this.appointmentId;
+    dialogRef.componentInstance.caseIds = this.caseIdList;
     dialogRef.result.then((result) => {
       if (result) {
         this.caseIdList = result;

@@ -107,7 +107,7 @@ export class CasemanagerCasePopupComponent implements OnInit {
     })
     let params: NavigationExtras = {
       queryParams: {
-        "": caseId.toString()
+        "case-id": caseId.toString()
       }
     }
     this.activeModal.close(caseId.toString());

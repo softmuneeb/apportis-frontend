@@ -80,8 +80,8 @@ export class NewCaseComponent implements OnInit {
       });
   }
   //closePopup
-  closeModal() {
-    this.activeModal.close('Modal Closed');
+  closeModal(msg:string) {
+    this.activeModal.close(msg);
   }
 
 
@@ -288,11 +288,9 @@ export class NewCaseComponent implements OnInit {
 
           this.notifier.notify('error', this.transorgpipe.transform('Cases') + " " + this.transorgpipe.transform('For') + " " + data.status + this.transorgpipe.transform('AlreadyExists'));
         }
-
-
         else {
           this.notifier.notify('success', this.transorgpipe.transform('Cases') + " " + this.transorgpipe.transform('SavedSuccessfully'));
-          this.closeModal();
+          this.closeModal(data.caseIds);
         }
       }
     );

@@ -41,7 +41,8 @@ export class PatientCheckinComponent implements OnInit {
   isCaseManagement:boolean = false;
   modalOption: NgbModalOptions = {};
   selectedCases: any;
-  
+  caseIdList: any;
+
   constructor(private router: Router,
     private adminService: AdminService,
     private appointmentService: AppointmentService,
@@ -104,9 +105,11 @@ export class PatientCheckinComponent implements OnInit {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
-    dialogRef.componentInstance.data = this.translateOrgSpecific.transform("WaitingRoom");; 
+    dialogRef.componentInstance.data = this.translateOrgSpecific.transform("WaitingRoom");
+    dialogRef.componentInstance.caseIds = this.caseIdList;
     dialogRef.result.then((result) => {
       if (result) {
+        this.caseIdList=result;
         this.getSelectedCaseDetails(result);
       }
       

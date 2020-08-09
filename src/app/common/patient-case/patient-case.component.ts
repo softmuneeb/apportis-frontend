@@ -13,11 +13,12 @@ import { TranslateOrgSpecificPipe } from '../pipes/translate-org-specific.pipe';
 export class PatientCaseComponent implements OnInit {
   @Input() public appointmentId;
   @Input() public data;
+  @Input() public caseIds;
   btnLabel: string;
   patientCaseList: any[] = [];
   public currentlyClickedCardIndex: number;
   public array: any[] = [];
-
+  savedCaseIds: string = "";
   constructor(public activeModal: NgbActiveModal
     , private appointmentService: AppointmentService
     , private modalService: NgbModal
@@ -26,10 +27,11 @@ export class PatientCaseComponent implements OnInit {
 
   ngOnInit() {
     this.btnLabel = this.data ? this.translateOrgSpecific.transform("CheckIn") : this.translateOrgSpecific.transform("CreateAppointment");
+    this.savedCaseIds = this.caseIds ? this.caseIds : "";
     this.getCaseListForPatient();
   }
 
-  getCaseListForPatient() {
+  getCaseListForPatient(type: string = "") {
     var isAll = false;
     if (this.data) {
       isAll = true;
@@ -37,7 +39,28 @@ export class PatientCaseComponent implements OnInit {
     this.appointmentService.getCaseListForPatient(this.appointmentId ? this.appointmentId : 0, isAll).subscribe(
       (data: any) => {
         this.patientCaseList = data;
+        var ids = [];
+        if (this.savedCaseIds != "")
+          ids = this.savedCaseIds.split(",");
 
+        if (type == "callback" || ids.length > 0) {
+          this.patientCaseList.forEach(element => {
+            if (this.array.length > 0) {
+              const found = this.array.find(ele => ele.case_id == element.case_id);
+              if (found) {
+                element.isHighlight = true;
+              }
+            }
+            if (ids.length > 0) {
+              const found = ids.find(ele => ele == element.case_id);
+              if (found) {
+                element.isHighlight = true;
+                var casedata = { case_id: Number(found) };
+                this.array.push(casedata);
+              }
+            }
+          });
+        }
       }
     )
   }
@@ -46,10 +69,8 @@ export class PatientCaseComponent implements OnInit {
     //select or deselect
     const index = this.patientCaseList.indexOf(caseData)
     this.patientCaseList[index].isHighlight = !this.patientCaseList[index].isHighlight;
-
     // Return Selected array
-
-    const array_index = this.array.indexOf(caseData);
+    const array_index = this.array.findIndex(d => d.case_id === caseData.case_id);
     const found = this.array.find(ele => ele.case_id == caseData.case_id);
     if (found) {
       this.array.splice(array_index, 1);
@@ -63,7 +84,7 @@ export class PatientCaseComponent implements OnInit {
   //closePopup
   closeModal() {
     this.activeModal.close();
-    if (this.data) {
+    if (this.data && !this.caseIds) {
       this.router.navigate(['/app/dashboard']);
     }
 
@@ -76,11 +97,12 @@ export class PatientCaseComponent implements OnInit {
     })
     let params: NavigationExtras = {
       queryParams: {
-        "": caseId.toString()
+        "case-id": caseId.toString()
       }
     }
     this.activeModal.close(caseId.toString());
     if (!this.appointmentId && !this.data) {
+      // this.router.navigate(['/app/appointment/info', element.appointmentId]);
       this.router.navigate(['/app/appointment'], params);
     }
 
@@ -88,7 +110,10 @@ export class PatientCaseComponent implements OnInit {
   addReason() {
     const dialogRef = this.modalService.open(NewCaseComponent, { size: 'lg', windowClass: 'invitestyle' });
     dialogRef.result.then((result) => {
-      this.getCaseListForPatient();
+      if (result != "Modal Closed") {
+        this.savedCaseIds = result;
+        this.getCaseListForPatient("callback");
+      }
     });
   }
 
