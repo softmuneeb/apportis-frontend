@@ -87,7 +87,7 @@ export class ClinicianComponent implements OnInit {
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
       if (info.isCaseManagement)
-      debugger;
+
         this.isCaseManagement = true;
 
       if (this.username.length > 55) {
@@ -469,7 +469,7 @@ export class ClinicianComponent implements OnInit {
     this.patientService.caseNotebyParticipant(this.patientId).subscribe(
       (note: any) => {
         if (note) {
-          debugger;
+
           this.patientNote = note;
           console.log(this.patientNote)
           if (this.patientNote.length > 0) {

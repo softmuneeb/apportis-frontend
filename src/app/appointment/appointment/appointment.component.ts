@@ -419,7 +419,7 @@ export class AppointmentComponent implements OnInit {
     });
     }
   else{
-    debugger;
+  
     const dialogRef = this.modalService.open(CasemanagerCasePopupComponent, this.modalOption);
     dialogRef.componentInstance.data = { appointmentId: this.appointmentId, caseIds:this.caseIdList };
 

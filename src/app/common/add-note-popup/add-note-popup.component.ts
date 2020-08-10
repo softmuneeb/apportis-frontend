@@ -29,7 +29,7 @@ noteList:any=[];
  list_availabel:boolean=false;
 
       ngOnInit() {
-        debugger;
+
     if(this.data.waitingRoomId && this.data.waitingRoomId > 0 ){
       this.waitingRoomId=this.data.waitingRoomId;
     }
@@ -42,7 +42,7 @@ noteList:any=[];
 
   }
   getAllCasesForDropdown(){
-    debugger;
+
 
     this.patientService.getCaseList(this.waitingRoomId,this.patient_id,this.s_id).subscribe((info: any) => {
       this.caseList = info;
@@ -55,7 +55,7 @@ noteList:any=[];
    }
 
    saveNotes(){
-     debugger;
+  
      this.newCaseNote.caseId=this.caseId;
      this.newCaseNote.noteText=this.notes;
      this.patientService.saveCaseNotes(this.newCaseNote).subscribe((info: any) => {

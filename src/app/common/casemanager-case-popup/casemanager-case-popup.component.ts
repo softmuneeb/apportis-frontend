@@ -35,7 +35,7 @@ appoinmentId:any;
 
 this.savedCaseIds = this.data.caseIds ? this.data.caseIds : "";
    
-this.getPatientlist();
+this.getCaseListWithParticipant();
 
   }
   //closePopup
@@ -52,13 +52,12 @@ this.getPatientlist();
 
   // }
   
-  getPatientlist(type: string = "") {
+  getCaseListWithParticipant(type: string = "") {
     
-    this.appointmentService.getParticipantlist(this.data.appointmentId ? this.data.appointmentId : 0).subscribe(
+    this.appointmentService.getCaseListWithParticipant(this.data.appointmentId ? this.data.appointmentId : 0).subscribe(
       (data: any) => {
-        debugger;
+ 
         this.participantlist = data;
-        debugger;
 
         var ids = [];
 
@@ -90,7 +89,6 @@ this.getPatientlist();
   }
 
   CardClick(data) {
-    debugger;
     let is_sameuserId = false; //ensure selected  cases  are to the  same patient 
 
     const index = this.participantlist.indexOf(data)
