@@ -44,10 +44,22 @@ export class AppComponent implements OnInit {
       if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
         json = Constants.CAA;
       }
+      this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
+        this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
+      });
     }
-     this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
-      this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
-    });
+    else{
+      var cname = { "cname": this.url }
+      this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
+        if ( res.clinicalOrgName == Constants.LancasterFairfieldCAA) {
+          json = Constants.CAA;
+        }
+        this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
+          this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
+        });
+      });
+    }
+
   }
 
 
