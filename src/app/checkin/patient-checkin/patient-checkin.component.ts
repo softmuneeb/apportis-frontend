@@ -38,7 +38,7 @@ export class PatientCheckinComponent implements OnInit {
   itemTobeUpdated: any;
   deleteConfirm: boolean = false;
   clinicianPlaceHolder: string;
-  isCaseManagement:boolean = false;
+  isCaseManagement: boolean = false;
   modalOption: NgbModalOptions = {};
   selectedCases: any;
   caseIdList: any;
@@ -53,10 +53,10 @@ export class PatientCheckinComponent implements OnInit {
     private apportisHubservice: ApportisHubService,
     private translateOrgSpecific: TranslateOrgSpecificPipe,
     private modalService: NgbModal
-    ) { }
+  ) { }
 
   ngOnInit() {
-    this.clinicianPlaceHolder= this.translateOrgSpecific.transform("SelectClinician");
+    this.clinicianPlaceHolder = this.translateOrgSpecific.transform("SelectClinician");
     this.getOrganisationDetails();
     this.getClinicList();
     let connected = this.apportisHubservice.connected.subscribe((status) => {
@@ -76,26 +76,26 @@ export class PatientCheckinComponent implements OnInit {
 
   }
 
-  checkCaseManagementOrgansation(){
+  checkCaseManagementOrgansation() {
     if (this.userService.CurrentUser) {
-      if (this.userService.CurrentUser.isCaseManagement ) 
-       this.isCaseManagement = true
+      if (this.userService.CurrentUser.isCaseManagement)
+        this.isCaseManagement = true
     }
     else {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.isCaseManagement) 
-         this.isCaseManagement = true
+          if (this.userService.CurrentUser.isCaseManagement)
+            this.isCaseManagement = true
           userLoaded.unsubscribe();
         }
       })
     }
-    if(this.isCaseManagement && !this.is_availabel_checkininfo){
-      this.changeReason();   
+    if (this.isCaseManagement && !this.is_availabel_checkininfo) {
+      this.changeReason();
     }
   }
 
-  getSelectedCaseDetails(caseIDlist){
+  getSelectedCaseDetails(caseIDlist) {
     this.appointmentService.getSelectedCaseDetails(caseIDlist).subscribe((info: any) => {
       this.selectedCases = info;
     })
@@ -109,15 +109,15 @@ export class PatientCheckinComponent implements OnInit {
     dialogRef.componentInstance.caseIds = this.caseIdList;
     dialogRef.result.then((result) => {
       if (result) {
-        this.caseIdList=result;
+        this.caseIdList = result;
         this.getSelectedCaseDetails(result);
       }
-      
+
     });
 
   }
 
-  
+
   getUserdetails() {
     this.userService.getUserInfo().subscribe((info: any) => {
       if (info) {
@@ -144,18 +144,18 @@ export class PatientCheckinComponent implements OnInit {
   checkInInfo() {
     const waitingroomlevel = this.orgDetails.waitingRoomlevel
     const patientId = this.appUserdata.apportisUserId;
-   
+
     this.checkinService.getCheckInInfo(patientId, waitingroomlevel).subscribe((info: any) => {
       this.usercheckininfo = info;
-      this.clinicianid=info.clinicianId;
-      this.clinicId=info.clinicId;
-    
+      this.clinicianid = info.clinicianId;
+      this.clinicId = info.clinicId;
+
       if (info.clinicianId != null) {
         this.is_availabel_checkininfo = true;
       }
 
       this.checkCaseManagementOrgansation();
-     
+
     });
 
   }
@@ -180,7 +180,7 @@ export class PatientCheckinComponent implements OnInit {
 
     this.patientCheckinData.patientId = this.appUserdata.apportisUserId;
     this.patientCheckinData.waitingRoomType = this.orgDetails.waitingRoomlevel;
-    if(this.isCaseManagement){
+    if (this.isCaseManagement) {
       this.patientCheckinData.caseIdList = this.selectedCases;
     }
     if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
@@ -219,7 +219,7 @@ export class PatientCheckinComponent implements OnInit {
 
           }
         });
-      } 
+      }
       else {
         if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
           this.notifier.getConfig().behaviour.autoHide = 5000;
@@ -238,10 +238,12 @@ export class PatientCheckinComponent implements OnInit {
 
   // Leave waiting room
   leaveConfirm() {
- const w_room_type=this.orgDetails.waitingRoomlevel;
+    const w_room_type = this.orgDetails.waitingRoomlevel;
     this.checkinService.leave_from_waiting_room(this.itemTobeUpdated).subscribe((data: any) => {
       if (data) {
         this.deleteConfirm = false;
+        this.caseIdList = "";
+        this.selectedCases=null;
         this.getOrganisationDetails();
         this.is_availabel_checkininfo = false;
 
@@ -253,8 +255,8 @@ export class PatientCheckinComponent implements OnInit {
 
 
   leaveroom(id) {
-this.patientCheckinData.clinicId=undefined;
-this.patientCheckinData.clinicianId=undefined;
+    this.patientCheckinData.clinicId = undefined;
+    this.patientCheckinData.clinicianId = undefined;
     this.deleteConfirm = true;
     this.itemTobeUpdated = id;
   }
@@ -262,7 +264,7 @@ this.patientCheckinData.clinicianId=undefined;
     this.deleteConfirm = false;
   }
 
- 
+
 
 
 
