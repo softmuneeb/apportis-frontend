@@ -184,7 +184,7 @@
 
 <div class="modal-footer">
   <div>
-    <button (click)="closeModal()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
+    <button (click)="closeModal('Modal Closed')" class="btn btn-sm btn-apportis-tertiary btn-cancel"
       type="submit">{{'Cancel' | translateOrgSpecific}}</button>
 
     <button class="btn btn-sm btn-apportis-tertiary" (click)="clientSelect()" type="submit" style="width: 6.5rem;" [disabled]="participantId == 0" >
