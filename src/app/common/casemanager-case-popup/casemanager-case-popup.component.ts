@@ -19,7 +19,8 @@ export class CasemanagerCasePopupComponent implements OnInit {
   modalOption: NgbModalOptions = {};
   @Input() public data;
   savedCaseIds: string = "";
-appoinmentId:any;
+  appoinmentId: any;
+  returnIds: string = "";
 
   constructor(public activeModal: NgbActiveModal,
     private appointmentService: AppointmentService
@@ -33,9 +34,9 @@ appoinmentId:any;
 
   ngOnInit() {
 
-this.savedCaseIds = this.data.caseIds ? this.data.caseIds : "";
-   
-this.getCaseListWithParticipant();
+    this.savedCaseIds = this.data.caseIds ? this.data.caseIds : "";
+
+    this.getCaseListWithParticipant();
 
   }
   //closePopup
@@ -43,26 +44,23 @@ this.getCaseListWithParticipant();
     this.activeModal.close();
   }
 
-  // getPatientlist() {
-  //   this.appointmentService.getParticipantlist().subscribe(
-  //     (data: any) => {
-  //       this.participantlist = data;
-  //     }
-  //   );
 
-  // }
-  
+
   getCaseListWithParticipant(type: string = "") {
-    
+
     this.appointmentService.getCaseListWithParticipant(this.data.appointmentId ? this.data.appointmentId : 0).subscribe(
       (data: any) => {
- 
+
         this.participantlist = data;
 
         var ids = [];
 
         if (this.savedCaseIds != "")
           ids = this.savedCaseIds.split(",");
+
+        if (this.returnIds != "")
+          ids = this.returnIds.split(",");
+
 
         if (type == "callback" || ids.length > 0) {
           this.participantlist.forEach(element => {
@@ -77,7 +75,7 @@ this.getCaseListWithParticipant();
 
               if (found) {
                 element.isHighlight = true;
-                const data =  this.participantlist.find(ele => ele.case_id == element.case_id);
+                const data = this.participantlist.find(ele => ele.case_id == element.case_id);
 
                 this.selectedCases.push(data);
               }
@@ -99,12 +97,12 @@ this.getCaseListWithParticipant();
         is_sameuserId = true;
 
       }
-    
+
 
     }
     else {
       this.selectedCases.push(data);
-      this.participantlist[index].isHighlight =true;
+      this.participantlist[index].isHighlight = true;
 
     }
 
@@ -136,14 +134,23 @@ this.getCaseListWithParticipant();
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     this.modalOption.size = 'lg';
-    const dialogRef = this.modalService.open(ClientListPopupComponent, this.modalOption);
+    const dialogRef = this.modalService.open(NewCaseComponent, this.modalOption);
     dialogRef.result.then((result) => {
+      debugger;
+
+      if(result != "" && result != undefined && result != null){
+        this.getCaseListWithParticipant('callback');
+        this.returnIds = result;
+      }
+   
+
+
 
     });
   }
 
-  CreateAppointment(){
-    let caseId:any[]=[];
+  CreateAppointment() {
+    let caseId: any[] = [];
     this.selectedCases.forEach(ele => {
       caseId.push(ele.case_id)
     })
@@ -153,9 +160,9 @@ this.getCaseListWithParticipant();
       }
     }
     this.activeModal.close(caseId.toString());
-      this.router.navigate(['/app/appointment'], params);
-    
-   
+    this.router.navigate(['/app/appointment'], params);
+
+
   }
 
 

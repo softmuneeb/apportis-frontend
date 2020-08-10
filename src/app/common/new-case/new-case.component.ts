@@ -5,7 +5,6 @@ import { NewCase } from './new-case';
 import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from '../pipes/translate-org-specific.pipe';
 import { UserService } from 'src/app/user/user.service';
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { Constants } from 'src/app/app.constants';
 
 @Component({
@@ -45,23 +44,27 @@ export class NewCaseComponent implements OnInit {
   ) { }
   case_question_block;
   signup_form_block;
+  client_list_block;
+  new_reason_block;
   last_element_call: boolean = true;
   count: number;
   question_footer;
+  patients: any[] = [];
+  selected_patient_id: number = 0;
+  searchText;
   ngOnInit() {
+    this.getUserRole();
 
-    if(this.data){
+    if (this.data) {
       this.participantId = this.data.participantId;
     }
-   
 
-    this.signup_form_block = this.elementRef.nativeElement.querySelector('.signup-form-div');
+    this.signup_form_block = this.elementRef.nativeElement.querySelector('.new-reason');
     this.question_footer = this.elementRef.nativeElement.querySelector('.question-footer');
-
-
-    this.getUserRole();
+    this.client_list_block = this.elementRef.nativeElement.querySelector('.client-list');
     this.getCaseList();
     this.getCaseCountyList();
+
   }
   getUserRole() {
 
@@ -70,8 +73,13 @@ export class NewCaseComponent implements OnInit {
         this.role = info.roles[0];
         if (this.role == this.transorgpipe.transform('Clinician')) {
           this.is_casemanager = true;
+          this.loadPatients();
+          this.signup_form_block.style.display = 'none';
+          this.client_list_block.style.display = 'block';
+
         }
         else {
+          this.signup_form_block.style.display = 'block';
 
           this.is_participant = true;
 
@@ -80,11 +88,16 @@ export class NewCaseComponent implements OnInit {
       });
   }
   //closePopup
-  closeModal(msg:string) {
+  closeModal(msg: string) {
     this.activeModal.close(msg);
   }
 
+  loadPatients() {
+    this.appointmentService.getPatientslookup().subscribe((patients: any) => {
+      this.patients = patients;
 
+    })
+  }
   getCaseList() {
     this.appointmentService.getCaseList().subscribe(
       (data: any) => {
@@ -120,7 +133,6 @@ export class NewCaseComponent implements OnInit {
   }
 
   onSubmit() {
-
     let selected: any[] = [];
     this.selectedCases.forEach(element => {
       selected.push(element.issueCategoryId)
@@ -158,9 +170,8 @@ export class NewCaseComponent implements OnInit {
 
   }
 
-  callFunction(last) {
+  callFunction() {
     if (this.last_element_call) {
-
       this.signup_form_block.style.display = 'none';
 
       this.case_question_block = document.getElementsByClassName("case-question-div");
@@ -180,7 +191,7 @@ export class NewCaseComponent implements OnInit {
 
   }
   next() {
-    
+
     let found;
     let index;
     let qid;
@@ -281,7 +292,6 @@ export class NewCaseComponent implements OnInit {
 
 
   saveNewCase() {
-
     this.appointmentService.saveNewCase(this.newCase).subscribe(
       (data: any) => {
         if (data.status) {
@@ -297,7 +307,7 @@ export class NewCaseComponent implements OnInit {
   }
 
   onChange(event) {
-  
+
     if (event.event.answerText == Constants.Other) {
       this.is_others_choice = true;
     }
@@ -374,5 +384,28 @@ export class NewCaseComponent implements OnInit {
   }
 
 
+
+  ///client list popup
+  ClientCardClick(data) {
+    const index = this.patients.indexOf(data)
+
+    //for single selection
+    this.patients.forEach(ele => {
+      ele.isHighlight = true;
+    });
+    //Card select or not(color change)
+    this.patients[index].isHighlight = !this.patients[index].isHighlight;
+    this.participantId = data.patientId;
+
+
+  }
+  clientSelect() {
+
+
+    this.signup_form_block.style.display = 'block';
+    this.client_list_block.style.display = 'none';
+
+
+  }
 
 }

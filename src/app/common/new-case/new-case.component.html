@@ -1,9 +1,8 @@
 <div class="modal-header">
   <h4 class="modal-title">{{'NewReason' | translateOrgSpecific}} </h4>
-  <a><i class="fas fa-times closebtn" (click)="closeModal('Modal Closed')"></i></a>
 </div>
 
-<div class="signup-form-div">
+<div class="new-reason" style="display: none;">
 
   <div style="margin-top: 15px;">
     <div class="row" style="margin-left:10px">
@@ -14,19 +13,7 @@
 
         <div>
           <div>
-            <!-- <div *ngFor="let list of caseList; index as i" class="case-list">
-            <div>      
-              <div class="card" style=" cursor: pointer;margin-bottom: 12px;" [ngClass]="{'highlight':list.isHighlight}"
-                (click)="setcurrentlyClickedCardIndex(list.issue_category_id)" name="list.issue_category_id">
-                <div style="margin-bottom: 10px;margin-top: 10px;">
-                  <i class="fa fa-check-circle" aria-hidden="true"
-                  style="font-size:20px; margin-left: 6px;"></i>
-                  {{list.issueCategoryName}}<br>
-                </div>
-              </div>
-        
-            </div>
-          </div> -->
+
 
             <div *ngFor="let list of caseList; index as i" class="case-list">
               <div>
@@ -124,4 +111,85 @@
     </div>
 
   </div>
+</div>
+
+<!-- qwdwwewewewe -->
+<div class="client-list" style="display: none;">
+
+  <div class="row " style="padding-bottom: 2%; padding-left: 10px; padding-top: 10px;">
+    <div class="col-md-5" style="font-size: 16px;">
+      <span>{{'ChooseClient' | translateOrgSpecific}}</span>
+    </div>
+
+
+  </div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class=" search-box-align">
+        <div class="input-icons">
+          <i class="fas fa-search" style="padding:7px;"></i>
+          <input class="search-txt-box form-control  " type="text" [(ngModel)]="searchText" style="width:100%" autocomplete="true">
+        </div>
+
+
+      </div>
+    </div>
+
+  </div>
+  <hr>
+<div class="modal-body">
+
+
+
+
+  <div class="card-data d-flex" style="height: 200px;overflow: auto;">
+    <div *ngFor="let ele of patients | filter:searchText" class="case-list">
+      <div>
+
+        <div class="card card-client " style=" cursor: pointer;"
+          [ngClass]="{'highlight':!ele.isHighlight,'noHighlight':ele.isHighlight}" (click)="ClientCardClick(ele)"
+          name="ele.case_id">
+          <div class="row" style=" cursor: pointer;">
+            <div class="col-md-3">
+              <img *ngIf="ele.profileImage"
+                style="height:35px;margin-top: 20px;margin-left: 10px;border-radius: 16px;width: 35px;vertical-align: top;"
+                class="img-circle" [src]="ele.profileImage">
+              <i *ngIf="!ele.profileImage" class="fas fa-user-circle img-circle "
+                style="font-size:25px;vertical-align: super; padding: 27px 5px 25px 7px;"></i>
+            </div>
+            <div class="col-md-9" style="padding-top:5px">
+              <label style="font-size: 16px;">{{ele.displayName}}</label> <br>
+              <div *ngIf="ele.age">Age: <label style="font-size: 16px;">{{ele.age}}</label> </div>
+
+
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <div *ngIf=" patients.length == 0" class="case-list">
+        {{'Noclient' | translateOrgSpecific}}
+
+      </div>
+    </div>
+
+
+  </div>
+
+
+
+</div>
+
+<div class="modal-footer">
+  <div>
+    <button (click)="closeModal()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
+      type="submit">{{'Cancel' | translateOrgSpecific}}</button>
+
+    <button class="btn btn-sm btn-apportis-tertiary" (click)="clientSelect()" type="submit" style="width: 6.5rem;" [disabled]="participantId == 0" >
+      {{'Next' | translateOrgSpecific}} </button>
+  </div>
+</div>
+
 </div>

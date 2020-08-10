@@ -29,14 +29,131 @@
 margin-left: 36.5rem;
 }
 
-.form-control {
+/* .form-control {
 
 width: 50% !important;
 
-}
+} */
 
 @media(max-width:768px) {
     .prev-but-gap{
         margin-left: 17.5rem;
         }
 }
+
+
+
+.page-head{
+
+    font-size: 16px;
+    padding-top: 1.5rem;
+    padding-right: 1rem;
+    padding-bottom: 3px;
+    padding-left: 1rem;
+    font-weight: bold;
+}
+
+
+      
+.case-list{
+    font-size: 16px;
+    padding-top: 0.5rem;
+    padding-right: 1rem;
+    padding-bottom: 3px;
+    padding-left: 1rem;
+}
+
+.card-data {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+
+  
+  .noHighlight{
+    background-color: #eaf8f7;
+  }
+
+.card-client{
+    width: 320px !important;
+    height: 80px !important;
+margin-left: 10px !important;
+}
+
+/* ::ng-deep .modalstyle .modal-lg .invitestyle{
+    /* max-width: calc(100vw - 500px); */
+    /* width: 700px!important;
+    height: 690px!important;
+  
+  } */ */
+.modal-body {
+    
+    padding: 0rem 1rem 1rem 1rem !important ;
+}
+::ng-deep .invitestyle .modal-lg{
+    width: 800px!important;
+  }
+
+
+    @media(max-width:768px) {
+        .card{
+      
+            margin: 10px 30px 10px 40px !important;
+        }
+    }
+
+
+    /* //search box */
+
+    .page-head{
+
+        font-size: 16px;
+        padding-top: 1.5rem;
+        padding-right: 1rem;
+        padding-bottom: 3px;
+        padding-left: 1rem;
+        font-weight: bold;
+    }
+    /* search bar css */
+    .input-icons i { 
+        position: absolute; 
+    } 
+      
+    .input-icons { 
+        width: 100%; 
+    padding-left: 10px;
+    padding-right: 10px;
+    } 
+      
+    .icon { 
+        padding: 10px; 
+        min-width: 40px; 
+    } 
+
+      
+    .search-txt-box{
+        border: 1px solid #CCCCCC; 
+        border-radius: 25px; 
+        background-repeat: no-repeat;
+         background-position: 10px;
+         padding-left: 35px;
+         font-size: 1.3vw;
+         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif!important;
+         font-style: normal!important;
+        }
+        .search-box-align{
+            padding-top: 0.3rem;
+            text-align: right;
+            }
+            .form-control{
+                display: inline-grid;
+                height: calc(1.0em + .75rem + 2px);
+            }
+   
+            
+            
+    
+    
+    
