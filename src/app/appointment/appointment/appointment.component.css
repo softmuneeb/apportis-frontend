@@ -46,3 +46,8 @@ label{
   }
 label{
         margin-bottom: 0.1 rem !important;    }
+
+        .cls-width{
+            width:17rem;
+            margin-left: 5px;
+        }

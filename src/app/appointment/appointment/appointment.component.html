@@ -8,11 +8,8 @@
   <div class="row" *ngIf="isCaseManagement">
     <div class="col-md-10">
       <div class="card-data" style="margin-top: 10px;">
-        <div *ngFor="let obj of selectedCases; index as i">
-
-
+        <div *ngFor="let obj of selectedCases; index as i" class="cls-width">
           <div *ngIf="is_client">
-
             <div name="obj.id">
               <div class="row">
                 <div class="col-md-2">
@@ -26,13 +23,11 @@
 
               </div>
             </div>
-
           </div>
-
-          <div *ngIf="!is_client ">
+          <div *ngIf="!is_client">
 
             <div name="obj.case_id">
-              
+
               <div class="row">
                 <div class="col-md-2">
                   <img *ngIf="obj.profileUrl"
@@ -48,28 +43,20 @@
                 </div>
 
               </div>
-
-
-
-              
             </div>
 
           </div>
-
-
         </div>
-
-
       </div>
     </div>
-    <div class="col-md-2" style="margin-top: 10px;" >
+    <div class="col-md-2" style="margin-top: 10px;">
       <!-- <div> -->
       <button (click)="changeReason()" class="btn btn-sm btn-apportis-tertiary" type="submit">Change Reason</button>
       <!-- </div> -->
     </div>
+
   </div>
-
-
+  <hr *ngIf="isCaseManagement">
   <div class="patient-header row align-top" style="padding-right: 10px;">
     <div class="col-md-3  " *ngIf="!is_client && !isCaseManagement">
       <label>{{ 'Client' | translateOrgSpecific }}:</label>

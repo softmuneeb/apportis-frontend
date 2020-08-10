@@ -161,10 +161,9 @@ export class CasemanagerCasePopupComponent implements OnInit {
       }
     }
     this.activeModal.close(caseId.toString());
-    this.router.navigate(['/app/appointment'], params);
-
+    if (!this.data.appointmentId)
+      this.router.navigate(['/app/appointment'], params);
 
   }
-
 
 }

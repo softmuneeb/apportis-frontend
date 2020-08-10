@@ -98,21 +98,22 @@ export class AppointmentComponent implements OnInit {
     if (this.userService.CurrentUser) {
       if (this.userService.CurrentUser.isCaseManagement)
         this.isCaseManagement = true;
-
+      if (this.isCaseManagement && this.caseIdList) {
+        this.getSelectedCaseDetails(this.caseIdList)
+      }
     }
     else {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
           if (this.userService.CurrentUser.isCaseManagement)
             this.isCaseManagement = true;
+          if (this.isCaseManagement && this.caseIdList) {
+            this.getSelectedCaseDetails(this.caseIdList)
+          }
           userLoaded.unsubscribe();
         }
       })
     }
-    if (this.isCaseManagement && this.caseIdList) {
-      this.getSelectedCaseDetails(this.caseIdList)
-    }
-
   }
 
   getSelectedCaseDetails(caseIDlist) {
@@ -402,40 +403,32 @@ export class AppointmentComponent implements OnInit {
   }
 
   changeReason() {
-    debugger;
-    this.modalOption.size='lg'
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
-    if(this.is_client){
-
-    
-    const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
-    
-    dialogRef.componentInstance.appointmentId = this.appointmentId;
-    dialogRef.componentInstance.caseIds = this.caseIdList;
-    dialogRef.result.then((result) => {
-      if (result) {
-        this.caseIdList = result;
-      }
-      this.getSelectedCaseDetails(this.caseIdList);
-    });
+    if (this.is_client) {
+      const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
+      dialogRef.componentInstance.appointmentId = this.appointmentId;
+      dialogRef.componentInstance.caseIds = this.caseIdList;
+      dialogRef.result.then((result) => {
+        if (result) {
+          this.caseIdList = result;
+        }
+        this.getSelectedCaseDetails(this.caseIdList);
+      });
     }
-  else{
-  
-    const dialogRef = this.modalService.open(CasemanagerCasePopupComponent, this.modalOption);
-    dialogRef.componentInstance.data = { appointmentId: this.appointmentId, caseIds:this.caseIdList };
+    else {
+      this.modalOption.size = 'lg'
+      const dialogRef = this.modalService.open(CasemanagerCasePopupComponent, this.modalOption);
+      dialogRef.componentInstance.data = { appointmentId: this.appointmentId, caseIds: this.caseIdList };
 
-    dialogRef.result.then((result) => {
-      if (result) {
-        this.caseIdList = result;
-      }
-      this.getSelectedCaseDetails(this.caseIdList);
-    });
+      dialogRef.result.then((result) => {
+        if (result) {
+          this.caseIdList = result;
+        }
+        this.getSelectedCaseDetails(this.caseIdList);
+      });
+    }
+
   }
-    
-  }
-
-
-
 
 }
