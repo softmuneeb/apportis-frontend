@@ -90,8 +90,8 @@ export class AppointmentService {
     return this.http.get(this.baseUrl + '/appointment/casemgmtappointment/list');
   }
 
-  getParticipantlist(){
-    return this.http.get(this.baseUrl + '/appointment/participantList');
+  getParticipantlist(appointmentId){
+    return this.http.get(this.baseUrl + '/appointment/participantList?caselist?appointmentId=' + appointmentId);
   }
 
   public getCaseList(){

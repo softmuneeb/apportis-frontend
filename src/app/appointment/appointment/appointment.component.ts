@@ -14,6 +14,7 @@ import { DatePipe } from '@angular/common';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.component';
+import { CasemanagerCasePopupComponent } from 'src/app/common/casemanager-case-popup/casemanager-case-popup.component';
 
 @Component({
   selector: 'app-appointment',
@@ -400,9 +401,14 @@ export class AppointmentComponent implements OnInit {
   }
 
   changeReason() {
+    this.modalOption.size='lg'
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
+    if(this.is_client){
+
+    
     const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
+    
     dialogRef.componentInstance.appointmentId = this.appointmentId;
     dialogRef.componentInstance.caseIds = this.caseIdList;
     dialogRef.result.then((result) => {
@@ -411,7 +417,20 @@ export class AppointmentComponent implements OnInit {
       }
       this.getSelectedCaseDetails(this.caseIdList);
     });
+    }
+  else{
+    debugger;
+    const dialogRef = this.modalService.open(CasemanagerCasePopupComponent, this.modalOption);
+    dialogRef.componentInstance.data = { appointmentId: this.appointmentId, caseIds:this.caseIdList };
 
+    dialogRef.result.then((result) => {
+      if (result) {
+        this.caseIdList = result;
+      }
+      this.getSelectedCaseDetails(this.caseIdList);
+    });
+  }
+    
   }
 
 

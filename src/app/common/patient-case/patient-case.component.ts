@@ -26,6 +26,7 @@ export class PatientCaseComponent implements OnInit {
     , private translateOrgSpecific: TranslateOrgSpecificPipe,) { }
 
   ngOnInit() {
+    debugger;
     this.btnLabel = this.data ? this.translateOrgSpecific.transform("CheckIn") : this.translateOrgSpecific.transform("CreateAppointment");
     this.savedCaseIds = this.caseIds ? this.caseIds : "";
     this.getCaseListForPatient();

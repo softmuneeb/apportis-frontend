@@ -53,6 +53,3 @@ width: 1.2vw;
 
 }
 
-::ng-deep .invitestyle .modal-lg{
-  z-index: 20000;
-}

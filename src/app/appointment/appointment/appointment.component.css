@@ -29,6 +29,7 @@
     }
 
 
+
 }
 @media screen and (min-width: 720px) and (max-width: 768px){
 
@@ -43,3 +44,5 @@ label{
     flex-direction: row;
     flex-wrap: wrap;
   }
+label{
+        margin-bottom: 0.1 rem !important;    }

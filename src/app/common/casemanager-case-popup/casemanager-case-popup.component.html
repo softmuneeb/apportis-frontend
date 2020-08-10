@@ -37,7 +37,7 @@
   <div *ngFor="let ele of participantlist   | caseSearchfilter:searchText" class="case-list">
     <div>
 
-      <div class="card" style=" cursor: pointer;" [ngClass]="{'highlight':!ele.isHighlight,'noHighlight':ele.isHighlight}"  (click)="CardClick(ele)"
+      <div class="card" style=" cursor: pointer;" [ngClass]="{'highlight':ele.isHighlight,'noHighlight':!ele.isHighlight}"  (click)="CardClick(ele)"
          name="ele.case_id">
         <div class="row" style=" cursor: pointer;">
           <div class="col-md-2">

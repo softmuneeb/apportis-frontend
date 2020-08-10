@@ -188,6 +188,8 @@ this.isCaseManagementOrgansation();
       this.modalOption.size='lg'
       // this.modalOption.windowClass ='invitestyle'
         const dialogRef = this.modalService.open(CasemanagerCasePopupComponent,this.modalOption);
+        dialogRef.componentInstance.data = { appointmentId: 0, caseIds:"" };
+
         dialogRef.result.then((result) => {
           this.scroll_hidden=false;
 

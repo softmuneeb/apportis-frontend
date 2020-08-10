@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { NgbActiveModal, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { NewCaseComponent } from '../new-case/new-case.component';
@@ -17,6 +17,9 @@ export class CasemanagerCasePopupComponent implements OnInit {
   searchText: any;
   selectedCases: any[] = [];
   modalOption: NgbModalOptions = {};
+  @Input() public data;
+  savedCaseIds: string = "";
+appoinmentId:any;
 
   constructor(public activeModal: NgbActiveModal,
     private appointmentService: AppointmentService
@@ -29,24 +32,65 @@ export class CasemanagerCasePopupComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.getPatientlist();
+
+this.savedCaseIds = this.data.caseIds ? this.data.caseIds : "";
+   
+this.getPatientlist();
 
   }
   //closePopup
   closeModal() {
-    this.activeModal.close('Modal Closed');
+    this.activeModal.close();
   }
 
-  getPatientlist() {
-    this.appointmentService.getParticipantlist().subscribe(
-      (data: any) => {
-        this.participantlist = data;
-      }
-    );
+  // getPatientlist() {
+  //   this.appointmentService.getParticipantlist().subscribe(
+  //     (data: any) => {
+  //       this.participantlist = data;
+  //     }
+  //   );
 
+  // }
+  
+  getPatientlist(type: string = "") {
+    
+    this.appointmentService.getParticipantlist(this.data.appointmentId ? this.data.appointmentId : 0).subscribe(
+      (data: any) => {
+        debugger;
+        this.participantlist = data;
+        debugger;
+
+        var ids = [];
+
+        if (this.savedCaseIds != "")
+          ids = this.savedCaseIds.split(",");
+
+        if (type == "callback" || ids.length > 0) {
+          this.participantlist.forEach(element => {
+            if (this.selectedCases.length > 0) {
+              const found = this.selectedCases.find(ele => ele.case_id == element.case_id);
+              if (found) {
+                element.isHighlight = true;
+              }
+            }
+            if (ids.length > 0) {
+              const found = ids.find(ele => ele == element.case_id);
+
+              if (found) {
+                element.isHighlight = true;
+                const data =  this.participantlist.find(ele => ele.case_id == element.case_id);
+
+                this.selectedCases.push(data);
+              }
+            }
+          });
+        }
+      }
+    )
   }
 
   CardClick(data) {
+    debugger;
     let is_sameuserId = false; //ensure selected  cases  are to the  same patient 
 
     const index = this.participantlist.indexOf(data)
@@ -57,14 +101,12 @@ export class CasemanagerCasePopupComponent implements OnInit {
         is_sameuserId = true;
 
       }
-      // else {
-
-      // }
+    
 
     }
     else {
       this.selectedCases.push(data);
-      this.participantlist[index].isHighlight = !this.participantlist[index].isHighlight;
+      this.participantlist[index].isHighlight =true;
 
     }
 
@@ -78,13 +120,16 @@ export class CasemanagerCasePopupComponent implements OnInit {
       const found = this.selectedCases.find(ele => ele.case_id == data.case_id);
       if (found) {
         this.selectedCases.splice(selectedCases_index, 1);
+        this.participantlist[index].isHighlight = false;
+
       }
       else {
         this.selectedCases.push(data)
+        this.participantlist[index].isHighlight = true;
+
       }
 
       //Card select or not(color change)
-      this.participantlist[index].isHighlight = !this.participantlist[index].isHighlight;
     }
 
   }
@@ -95,7 +140,6 @@ export class CasemanagerCasePopupComponent implements OnInit {
     this.modalOption.size = 'lg';
     const dialogRef = this.modalService.open(ClientListPopupComponent, this.modalOption);
     dialogRef.result.then((result) => {
-      this.getPatientlist();
 
     });
   }
