@@ -28,6 +28,8 @@ export class UserService {
 
 
   private userApiUrl = environment.apibaseUrl + "/user";
+  private caseApiUrl = environment.apibaseUrl + "/casemanagement";
+  private baseUrl = environment.apibaseUrl;
   //for testing purposes
   private testUrl = environment.apibaseUrl;
 
@@ -257,6 +259,19 @@ public getcountyDetails(orgid) {
 
 public SignupUser(userInfo: SignUpInfo) {
   return this.http.post(this.userApiUrl  + '/signup/', userInfo);
+}
+
+getParicipantDetails(patientId: number){
+  return this.http.get(this.caseApiUrl + '/participantInfo?participantId='+ patientId );
+}
+
+getParicipantCaseDetails(patientId: number){
+  return this.http.get(this.caseApiUrl + '/profilecaselist?participantId='+ patientId );
+}
+
+saveCaseNotes(noteInfo){
+  return this.http.post(this.baseUrl + '/patient/createcasenote', noteInfo);
+
 }
 
 

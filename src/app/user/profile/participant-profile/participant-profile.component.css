@@ -1,0 +1,58 @@
+.profileImg{
+    height: 190px;
+    width: 180px;
+}
+
+@media  (max-width: 1024px){
+    .profileImg{
+        height: 188px;
+        width: 120px;
+    }
+}
+
+.nameLabel{
+    color: #635e5e;
+    font-size: 18px;
+    padding-top: 1rem;
+    padding-left: 0.5rem;
+    font-weight: bold;
+}
+
+
+/* .card-data {
+    width: 50%;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+  } */
+
+.Open{
+    color:rgb(226, 10, 10) !important;
+}
+
+.Closed{
+    color: green;
+}
+
+::ng-deep .invitestyle .modal-lg{
+    /* max-width: calc(100vw - 500px); */
+    width: 600px!important;
+  }
+
+  .addNotesBtn{
+    text-align: right;
+    margin-right: 10px;
+    margin-top: 10px;
+  }
+
+  .highlight {
+    background-color: rgb(205, 208, 214);
+    /* color: #ffffff; */
+  }
+
+  .caseDisp{
+    padding-left: 15px; 
+    cursor: pointer;
+    margin-top: 10px;
+    padding-right: 10px;
+  }

@@ -11,6 +11,8 @@ import { ApportisCommonModule } from "../common";
 import { ClinicianProfileComponent } from './profile/clinician-profile/clinician-profile.component';
 import { LicenseComponent } from './profile/license/license.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { ParticipantProfileComponent } from './profile/participant-profile/participant-profile.component';
+import { AddNotesPopupComponent } from './profile/add-notes-popup/add-notes-popup.component';
 
 @NgModule({
     declarations: [
@@ -19,7 +21,9 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
         UserListComponent,
         EditUserComponent,
         ClinicianProfileComponent,
-        LicenseComponent
+        LicenseComponent,
+        ParticipantProfileComponent,
+        AddNotesPopupComponent
     ],
     imports: [
         CommonModule,
@@ -35,7 +39,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     exports: [],
     providers: [],
     entryComponents: [
-        LicenseComponent
+        LicenseComponent,
+        AddNotesPopupComponent
     ],
 })
 export class UserModule { }

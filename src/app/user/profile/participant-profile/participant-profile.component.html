@@ -1,0 +1,276 @@
+<!-- <div class="row page-header">
+  <div class="col-md-9">
+    <span>Client Profile - Finch Harold, 20 Male</span>
+  </div>
+</div>
+<div>
+  <div class="row" style="border-bottom: 1px solid rgb(241, 240, 240);">
+    <div class="col-md-2">
+      <img src="../../assets/images/profile-icon.png" class="profileImg">
+    </div>
+    <div class="col-md-4">
+      <div><label class="nameLabel">Finch Harold</label></div>
+      <div><span style="margin-left: 0.5rem;">20 Years</span></div>
+      <div class="row" style="position: absolute;bottom: 0px;padding-left: 0.5rem;">
+        <div class="col-md-6">
+          <span style="font-size: 12px;">Phone number</span> <br>
+          <span>123-456-7890</span>
+        </div>
+        <div class="col-md-6">
+          <span style="font-size: 12px;">E-mail</span> <br>
+          <span>finch@gmail.com</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <span style="font-size: 12px;">County</span><br>
+      <span><b>FairField</b></span>
+      <div style="margin-top: 10px;">
+        <span style="font-size: 12px;">What is your housing status?</span><br>
+        <span><b>Sleeping in a structure not suited for human habitation</b></span>
+      </div>
+      <div style="margin-top: 10px;">
+        <span style="font-size: 12px;">Are you currently pregnent?</span><br>
+        <span><b>No</b></span>
+      </div>
+    </div>
+    <div class="col-md-2" style="text-align: right;padding-right: 38px;margin-top: 10px;">
+      <button class="btn btn-apportis-primary-theme" style="width:3rem; margin-right: 15px;">Edit</button>
+      <a style="cursor: pointer;"><i class="fas fa-times closebtn"></i></a>
+    </div>
+  </div>
+
+  <div class="row" style="margin-top: 10px;">
+    <div class="col-xs-6 col-sm-6 col-lg-4">
+      <div>
+        <label style="padding-left: 15px;font-weight: bold;">Cases</label>
+        <button class="btn btn-apportis-primary-theme" style="float: right;">Add Case</button>
+      </div>
+      <div class="row">
+        <div class="col-md-10">
+          <span style="font-size: 15px;">Physical health needs #1221</span><br>
+          <span style="font-size: 13px;">Registered by Participant</span><br>
+          <span style="font-size: 13px;">on 08 August 2020 10:49 PM</span>
+        </div>
+        <div class="col-md-2">
+          <span style="float: right;">Open</span>
+        </div>
+        <hr>
+      </div>
+    </div>
+    <div class="col-xs-6 col-sm-6 col-lg-8">
+      <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item">
+          <a class="nav-link active heading" id="home-tab" data-toggle="tab" href="#home" role="tab"
+            aria-controls="home" aria-selected="true">Case details</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link heading" id="notes-tab" data-toggle="tab" href="#note" role="tab" aria-controls="note"
+            aria-selected="false">Notes</a>
+        </li>
+
+      </ul>
+      <div class="tab-content" id="myTabContent">
+        <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+          <div class="row" style="margin-top:10px">
+            <div class="col-md-6">
+              <label>Housing needs #2221</label>
+            </div>
+            <div class="col-md-6">
+              <button class="btn btn-apportis-primary-theme">Action</button>&nbsp;
+              <button class="btn btn-apportis-primary-theme">Close</button>&nbsp;
+              <button class="btn btn-apportis-primary-theme">Edit Case</button>&nbsp;
+            </div>
+          </div>
+          <div class="row" style="margin-top: 15px;">
+            <div class="col-md-6">
+              <span style="font-size: 12px;">What is your housing status?</span><br>
+              <span>Sleeping in a structure not suited for human habitation</span>
+            </div>
+            <div class="col-md-6">
+              <span style="font-size: 12px;">County Location</span><br>
+              <span>Holmes county</span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <span style="font-size: 12px;">Gender Identity</span><br>
+              <span>Non-Binary/Gender non-conforming</span>
+            </div>
+            <div class="col-md-6">
+              <span style="font-size: 12px;">Are you pregnent or parenting?</span><br>
+              <span>Not answered</span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <span style="font-size: 12px;">If you are homeless, you are:</span><br>
+              <span>Own my own</span>
+            </div>
+            <div class="col-md-6">
+              <span style="font-size: 12px;">Are you a victim of domestic violence?</span><br>
+              <span>No</span>
+            </div>
+          </div>
+
+
+
+        </div>
+
+        <div class="tab-pane fade" id="note" role="tabpanel" aria-labelledby="notes-tab">
+
+          notes tab
+
+        </div>
+
+
+
+
+
+      </div>
+    </div>
+  </div>
+
+
+</div> -->
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="row page-header">
+  <div class="col-md-9">
+    <span>Client Profile - {{fullName}}, {{age}} {{gender}}</span>
+  </div>
+</div>
+<div>
+  <div class="row" style="border-bottom: 1px solid rgb(241, 240, 240);" *ngIf="patientDetails">
+    <div class="col-md-2" *ngIf="!patientDetails.profileUrl">
+      <img src="../../assets/images/profile-icon.png" class="profileImg">
+    </div>
+    <div class="col-md-2" *ngIf="patientDetails.profileUrl">
+      <img src="{{patientDetails.profileUrl}}" class="profileImg">
+    </div>
+    <div class="col-md-5">
+      <div><label class="nameLabel">{{fullName}}</label></div>
+      <div><span style="margin-left: 0.5rem;" *ngIf="age">{{age}} Years</span></div>
+      <div class="row" style="position: absolute;bottom: 0px;padding-left: 0.5rem;">
+        <div class="col-xs-6 col-sm-6 col-lg-6">
+          <span style="font-size: 13px;">Phone number</span> <br>
+          <span>{{patientDetails.phoneNumber | tel}}</span>
+        </div>
+        <div class="col-xs-6 col-sm-6 col-lg-6">
+          <span style="font-size: 13px;">E-mail</span> <br>
+          <span>{{patientDetails.email}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-5" style="padding-left: 55px;">
+      <div class="row">
+        <div class="col-md-4">
+          <span style="font-size: 13px;">County</span><br>
+          <span><b>{{patientDetails.county}}</b></span>
+        </div>
+        <div class="col-md-8" style="margin-top: 10px;text-align: right;">
+          <div style="margin-right: 10px;">
+            <a style="cursor: pointer;"><i class="fas fa-times closebtn" (click)="onClose()"></i></a>
+          </div>
+
+        </div>
+      </div>
+      <div style="margin-top: 10px;width: 65%;" *ngFor="let data of patientDetails.questionAndAnswer; index as i">
+        <span style="font-size: 13px;">{{data.questiontext}}</span><br>
+        <span><b>{{data.answerText}}</b></span>
+      </div>
+
+    </div>
+  </div>
+</div>
+<div class="row" style="margin-top: 10px;" *ngIf="caseDetailsList">
+  <div class="col-xs-6 col-sm-6 col-lg-4" style="border-right: 1px solid rgb(241, 240, 240);">
+    <div>
+      <label style="padding-left: 15px;font-weight: bold;">Cases</label>
+      <button class="btn btn-apportis-primary-theme" style="float: right;">Add Case</button>
+    </div>
+
+
+    <div class="caseDisp" *ngFor="let list of caseDetailsList; index as i"
+      (click)="onClick(i,list)" [ngClass]="{'highlight': selectedIndex === i}">
+      <div style="width: 90%;"><span>{{list.issueCategoryName}} #{{list.case_number}}</span></div>
+      <span style="font-size: 14px;">Registered by {{list.createUserName}}</span>
+      <span style="float: right;" [ngClass]="list.caseStatus">{{list.caseStatus}}</span><br>
+      <span style="font-size: 14px;">on {{list.update_ts}}</span>
+      <hr>
+    </div>
+
+
+  </div>
+  <div class="col-xs-6 col-sm-6 col-lg-8">
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+      <li class="nav-item">
+        <a class="nav-link active heading" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home"
+          aria-selected="true">Case details</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link heading" id="notes-tab" data-toggle="tab" href="#note" role="tab" aria-controls="note"
+          aria-selected="false">Notes</a>
+      </li>
+
+    </ul>
+    <div class="tab-content" id="myTabContent">
+      <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+        <div class="row" style="margin-top:10px">
+          <div class="col-xs-6 col-sm-4 col-lg-4">
+            <label>{{caseName}} #{{caseCode}}</label>
+          </div>
+
+          <div class="col-xs-6 col-sm-8 col-lg-8" style="text-align: right;">
+            <button class="btn btn-apportis-primary-theme">Action</button>&nbsp;
+            <button class="btn btn-apportis-primary-theme">Close</button>&nbsp;
+            <button class="btn btn-apportis-primary-theme">Edit Case</button>&nbsp;
+          </div>
+        </div>
+
+        <div class="row" style="margin-top: 10px;">
+          <div class="col-md-6">
+            <div *ngFor="let data of caseDetails; index as i">
+              <div *ngIf="i%2==0" style="margin-bottom: 10px;">
+                <span style="font-size: 13px;">{{data.questiontext}}</span><br>
+                <span>{{data.answerText}}</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div *ngFor="let data of caseDetails; index as i">
+              <div *ngIf="i%2!=0" style="margin-bottom: 10px;">
+                <span style="font-size: 13px;">{{data.questiontext}}</span><br>
+                <span>{{data.answerText}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane fade" id="note" role="tabpanel" aria-labelledby="notes-tab">
+        <div class="addNotesBtn">
+          <button class="btn btn-apportis-primary-theme" (click)="addNotes()">Add Notes</button>
+        </div>
+        <div *ngFor="let data of caseNotes; index as i" style="margin-top: 15px;">
+          <label *ngIf="data.isAppoinment">Appointment completed on {{data.noteDate | date:'dd MMM yyyy hh:mm a'}}</label>
+          <label *ngIf="!data.isAppoinment">Case Note on {{data.noteDate | date:'dd MMM yyyy hh:mm a'}}</label>
+          <div>
+            <label>Notes : {{data.notes}}</label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

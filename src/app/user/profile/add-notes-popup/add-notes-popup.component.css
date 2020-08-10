@@ -1,0 +1,17 @@
+textarea:focus { 
+    outline: none !important;
+    border-color: var(--background-primary)!important;   
+  }
+
+  .textArea{
+      margin-left: 10px;
+      margin-right: 10px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+  }
+
+  .caseData{
+    padding-left: 30px;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
