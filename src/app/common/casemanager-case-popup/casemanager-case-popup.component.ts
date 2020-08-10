@@ -31,8 +31,10 @@ export class CasemanagerCasePopupComponent implements OnInit {
 
 
   ) { }
-
+  appid: number;
   ngOnInit() {
+
+    this.appid = this.data.appointmentId ? this.data.appointmentId : 0
 
     this.savedCaseIds = this.data.caseIds ? this.data.caseIds : "";
 
@@ -47,8 +49,7 @@ export class CasemanagerCasePopupComponent implements OnInit {
 
 
   getCaseListWithParticipant(type: string = "") {
-
-    this.appointmentService.getCaseListWithParticipant(this.data.appointmentId ? this.data.appointmentId : 0).subscribe(
+    this.appointmentService.getCaseListWithParticipant(this.appid).subscribe(
       (data: any) => {
 
         this.participantlist = data;
@@ -136,13 +137,13 @@ export class CasemanagerCasePopupComponent implements OnInit {
     this.modalOption.size = 'lg';
     const dialogRef = this.modalService.open(NewCaseComponent, this.modalOption);
     dialogRef.result.then((result) => {
-      debugger;
 
-      if(result != "" && result != undefined && result != null){
+
+      if (result != "" && result != undefined && result != null) {
         this.getCaseListWithParticipant('callback');
         this.returnIds = result;
       }
-   
+
 
 
 
