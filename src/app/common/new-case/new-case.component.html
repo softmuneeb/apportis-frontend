@@ -5,26 +5,23 @@
 </div>
 
 <div class="new-reason" style="display: none;">
-  <div class="container" style="height: 500px; overflow: auto;">
-
-    <div style="margin-top: 10px;">
-      <div class="row" style="margin-left:10px">
-        <div class="col-md-5">
+  <div class="container" style="height: 500px; overflow: auto;margin-top: 10px;">
+      <div class="row">
+        <div class="col-md-6">
           <div>
             <label>{{'ChooseAllApplies' | translateOrgSpecific}}</label>
           </div>
 
           <div>
             <div>
-
-
               <div *ngFor="let list of caseList; index as i" class="case-list">
                 <div>
-                  <div class="card" style=" cursor: pointer;margin-bottom: 12px;"
-                    [ngClass]="{'highlight':!list.isHighlight}" (click)="cardClick(list)" name="list.issue_category_id">
+                  <div class="card card-category" style=" cursor: pointer;margin-bottom: 10px;"
+                    [ngClass]="{'highlight':!list.isHighlight,'noHighlight':list.isHighlight}" (click)="cardClick(list)" name="list.issue_category_id">
                     <div style="margin-bottom: 10px;margin-top: 10px;">
-                      <i class="fa fa-check-circle" aria-hidden="true" style="font-size:20px; margin-left: 6px;"></i>
-                      {{list.issueCategoryName}}<br>
+                      <i class="fa fa-check-circle" aria-hidden="true" style="font-size:20px; margin-left: 8px;"
+                      [ngClass]="{'icon-color-heighlight':!list.isHighlight,'icon-color':list.isHighlight}"></i>
+                      {{list.issueCategoryName}}
                     </div>
                   </div>
 
@@ -39,12 +36,12 @@
           </div>
         </div>
 
-        <div class="col-md-1"></div>
+       
 
         <div class="col-md-6">
           <div>
             <label>{{'CountyQuestionInCasePage' | translateOrgSpecific}}</label>
-            <div style="width: 80%;">
+            <div style="width: 85%;">
               <label>{{'County' | translateOrgSpecific}}</label>
               <ejs-dropdownlist required #cou="ngModel" name="cou" [dataSource]='caseCountyList'
                 [fields]="{text: 'name', value: 'coutyId'}" [(ngModel)]="county"
@@ -53,13 +50,13 @@
           </div>
           <div style="margin-top: 15px;color:#c75252;">
             <label> {{'Important' | translateOrgSpecific}}</label>
-            <label>{{'Dial911' | translateOrgSpecific}}</label>
+            <label>{{'ForEmergency' | translateOrgSpecific}}</label>
+            <label>{{'DialNumber' | translateOrgSpecific}}</label>
           </div>
         </div>
 
 
       </div>
-    </div>
   </div>
 
 
@@ -146,32 +143,38 @@
 
   </div>
   <hr>
-  <div class="modal-body">
-
-
-
-
-    <div class="card-data d-flex" >
+  <div class="modal-body" style="padding: 0rem 1rem 1rem 1rem !important;">
+   <div class="card-data d-flex" >
       <div *ngFor="let ele of patients | filter:searchText" class="case-list">
         <div>
 
-          <div class="card card-client " style=" cursor: pointer;"
+          <div class="card card-client " style=" cursor: pointer;height: 75px;;"
             [ngClass]="{'highlight':!ele.isHighlight,'noHighlight':ele.isHighlight}" (click)="ClientCardClick(ele)"
             name="ele.case_id">
             <div class="row" style=" cursor: pointer;">
-              <div class="col-md-3">
+              <!-- <div class="col-md-3">
                 <img *ngIf="ele.profileImage"
                   style="height:35px;margin-top: 20px;margin-left: 10px;border-radius: 16px;width: 35px;vertical-align: top;"
                   class="img-circle" [src]="ele.profileImage">
                 <i *ngIf="!ele.profileImage" class="fas fa-user-circle img-circle "
                   style="font-size:25px;vertical-align: super; padding: 27px 5px 25px 7px;"></i>
-              </div>
-              <div class="col-md-9" style="padding-top:5px">
-                <label style="font-size: 16px;">{{ele.displayName}}</label> <br>
-                <div *ngIf="ele.age">Age: <label style="font-size: 16px;">{{ele.age}}</label> </div>
-
-
-              </div>
+              </div> -->
+              <div class="col-md-12" style="padding-top:10px">
+                <div style="float: left;">
+                  <img *ngIf="ele.profileImage"
+                  style="height:35px;margin-top: 15px;margin-left: 10px;margin-right: 5px; border-radius: 16px;width: 35px;vertical-align: top;"
+                  class="img-circle" [src]="ele.profileImage">
+                <i *ngIf="!ele.profileImage" class="fas fa-user-circle img-circle "
+                  style="font-size:25px;margin: 15px 0px 20px 10px;"></i>
+                </div>
+                <div style="margin-left: 60px;" *ngIf="ele.age">
+                  <label style="font-size: 16px;">{{ele.displayName}}</label> <br>
+                  <div *ngIf="ele.age">Age: <label style="font-size: 16px;">{{ele.age}}</label> </div>
+                </div>  
+                <div style="margin-left: 60px;margin-top: 15px;margin-bottom: 20px;" *ngIf="!ele.age">
+                  <label style="font-size: 16px;">{{ele.displayName}}</label> <br>
+                </div>            
+             </div>
 
             </div>
           </div>

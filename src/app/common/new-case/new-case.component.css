@@ -8,6 +8,11 @@
     background-color: var(--background-primary);
     color: #ffffff;
   }
+
+  .highlight:hover {
+    background-color: var(--background-primary);
+    color: #ffffff;
+  }
   .question-label{
     padding-left: 30px;
 }
@@ -75,11 +80,17 @@ width: 50% !important;
   .noHighlight{
     background-color: #eaf8f7;
   }
-
+  .noHighlight:hover {
+    background-color: #cdf1ee;
+  }
 .card-client{
     width: 320px !important;
     height: 80px !important;
 margin-left: 10px !important;
+}
+.card-category{
+    width: 90% !important;
+    height: 90% !important;
 }
 
 /* ::ng-deep .modalstyle .modal-lg .invitestyle{
@@ -152,8 +163,20 @@ margin-left: 10px !important;
                 height: calc(1.0em + .75rem + 2px);
             }
    
-            
-            
+ .icon-color{
+    color: #bcccca;
+  }
+
+  .icon-color-heighlight{
+    color: white;
+  }      
+     
+  @media screen and (min-width: 768px) and (max-width: 991px){
+    .card-category{
+        width: 100% !important;
+        height: 100% !important;
+    }
+  }
     
     
     

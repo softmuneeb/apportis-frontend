@@ -12,7 +12,7 @@ import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.component';
-
+declare var $: any;
 
 @Component({
   selector: 'app-patient-appointment-list',
@@ -224,6 +224,7 @@ export class PatientAppointmentListComponent implements OnInit {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     this.modalOption.size='lg'
+    $('#app-ptnt').css('overflow','hidden')
       const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
       dialogRef.result.then((result) => {
   

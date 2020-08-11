@@ -1,10 +1,10 @@
 import { Component, OnInit, Input } from '@angular/core';
-import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbActiveModal, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { NewCaseComponent } from '../new-case/new-case.component';
 import { Router, NavigationExtras } from '@angular/router';
 import { TranslateOrgSpecificPipe } from '../pipes/translate-org-specific.pipe';
-
+declare var $: any;
 @Component({
   selector: 'app-patient-case',
   templateUrl: './patient-case.component.html',
@@ -19,6 +19,7 @@ export class PatientCaseComponent implements OnInit {
   public currentlyClickedCardIndex: number;
   public array: any[] = [];
   savedCaseIds: string = "";
+  modalOption: NgbModalOptions = {};
   constructor(public activeModal: NgbActiveModal
     , private appointmentService: AppointmentService
     , private modalService: NgbModal
@@ -85,6 +86,7 @@ export class PatientCaseComponent implements OnInit {
   //closePopup
   closeModal() {
     this.activeModal.close();
+    $('#app-ptnt').css('overflow','auto')
     if (this.data && !this.caseIds) {
       this.router.navigate(['/app/dashboard']);
     }
@@ -109,7 +111,10 @@ export class PatientCaseComponent implements OnInit {
 
   }
   addReason() {
-    const dialogRef = this.modalService.open(NewCaseComponent, { size: 'lg', windowClass: 'invitestyle' });
+    this.modalOption.backdrop = 'static';
+    this.modalOption.keyboard = false;
+    this.modalOption.size = 'lg';
+    const dialogRef = this.modalService.open(NewCaseComponent, this.modalOption);
     dialogRef.result.then((result) => {
       if (result != "Modal Closed") {
         this.savedCaseIds = result;

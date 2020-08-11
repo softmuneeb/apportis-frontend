@@ -13,7 +13,7 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 import { Role } from 'src/app/common';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { CasemanagerCasePopupComponent } from 'src/app/common/casemanager-case-popup/casemanager-case-popup.component';
-
+declare var $: any;
 @Component({
   selector: 'app-appointment-list',
   templateUrl: './appointment-list.component.html',
@@ -186,7 +186,7 @@ this.isCaseManagementOrgansation();
       this.modalOption.backdrop = 'static';
       this.modalOption.keyboard = false;
       this.modalOption.size='lg'
-      // this.modalOption.windowClass ='invitestyle'
+      $('#appt-csmg').css('overflow','hidden')
         const dialogRef = this.modalService.open(CasemanagerCasePopupComponent,this.modalOption);
         dialogRef.componentInstance.data = { appointmentId: 0, caseIds:"" };
 

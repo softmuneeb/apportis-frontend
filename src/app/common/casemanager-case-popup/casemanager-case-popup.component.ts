@@ -6,7 +6,7 @@ import { ClientListPopupComponent } from '../client-list-popup/client-list-popup
 import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from '../pipes/translate-org-specific.pipe';
 import { NavigationExtras, Router } from '@angular/router';
-
+declare var $: any;
 @Component({
   selector: 'app-casemanager-case-popup',
   templateUrl: './casemanager-case-popup.component.html',
@@ -44,6 +44,7 @@ export class CasemanagerCasePopupComponent implements OnInit {
   //closePopup
   closeModal() {
     this.activeModal.close();
+    $('#appt-csmg').css('overflow','auto');
   }
 
 
