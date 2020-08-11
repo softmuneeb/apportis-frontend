@@ -80,7 +80,6 @@ export class AppointmentComponent implements OnInit {
     this.appointmentId = 0;
     this.time = null;
     this.route.params.subscribe(params => {
-      debugger;
       if (params['id']) {
         this.appointmentId = params['id'];
 

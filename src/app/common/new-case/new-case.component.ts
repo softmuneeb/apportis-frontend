@@ -53,11 +53,13 @@ export class NewCaseComponent implements OnInit {
   selected_patient_id: number = 0;
   searchText;
   ngOnInit() {
-    this.getUserRole();
-
+    debugger
     if (this.data) {
       this.participantId = this.data.participantId;
     }
+    this.getUserRole();
+
+   
 
     this.signup_form_block = this.elementRef.nativeElement.querySelector('.new-reason');
     this.question_footer = this.elementRef.nativeElement.querySelector('.question-footer');
@@ -74,9 +76,17 @@ export class NewCaseComponent implements OnInit {
         if (this.role == this.transorgpipe.transform('Clinician')) {
           this.is_casemanager = true;
           this.loadPatients();
-          this.signup_form_block.style.display = 'none';
-          this.client_list_block.style.display = 'block';
+          if(this.participantId > 0  ){
+            this.signup_form_block.style.display = 'block';
 
+          }
+          else{
+            this.signup_form_block.style.display = 'none';
+            this.client_list_block.style.display = 'block';
+  
+          }
+
+    
         }
         else {
           this.signup_form_block.style.display = 'block';

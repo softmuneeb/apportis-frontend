@@ -3,6 +3,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { AddNotesPopupComponent } from '../add-notes-popup/add-notes-popup.component';
 import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { UserService } from '../../user.service';
+import { NewCaseComponent } from 'src/app/common/new-case/new-case.component';
 
 @Component({
   selector: 'app-participant-profile',
@@ -107,6 +108,24 @@ export class ParticipantProfileComponent implements OnInit {
     dialogRef.result.then((result) => {
       this.getParicipantCaseDetails();
     });
+  }
+
+  openCase(){
+    this.modalOption.backdrop = 'static';
+    this.modalOption.keyboard = false;
+    this.modalOption.size = 'lg';
+    this.modalOption.windowClass='invitestyle';
+    const dialogRef = this.modalService.open(NewCaseComponent, this.modalOption);
+    dialogRef.componentInstance.data = { participantId: this.patientId };
+    dialogRef.result.then((result) => {
+      this.getParicipantCaseDetails();    
+    });
+  }
+  EditCase(code){
+    debugger;
+  this.caseId ;
+    ;
+
   }
 
 }
