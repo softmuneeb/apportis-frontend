@@ -152,6 +152,7 @@ export class ClinicianComponent implements OnInit {
             this.patientTitle = this.translateOrgSpecific.transform("AnonymousPatient");
           }
           else {
+            debugger;
             this.patientId = params['patientId'];
             var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
             var appointmentId = this.userService.appointmentId ? this.userService.appointmentId : 0;
@@ -458,9 +459,10 @@ export class ClinicianComponent implements OnInit {
     }
   }
   AddNote() {
-
+    debugger;
+  var appoinmentId=  this.userService.appointmentId ? this.userService.appointmentId : 0;
     const notedialogRef = this.modalService.open(AddNotePopupComponent, { size: 'lg', windowClass: 'invitestyle' });
-    notedialogRef.componentInstance.data = { patient_id: this.patientId, appointment_id: this.patientdetails.appointmentId, waitingRoomId: this.waitingRoomId, s_id: this.s_id, };
+    notedialogRef.componentInstance.data = { patient_id: this.patientId, appointment_id: appoinmentId, waitingRoomId: this.waitingRoomId, s_id: this.s_id, };
     notedialogRef.result.then((result) => {
 
     });

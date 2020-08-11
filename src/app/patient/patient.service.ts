@@ -207,12 +207,16 @@ export class PatientService {
 
     }
 
-    caseNoteList(caseIds){
+    caseNoteList(caseIds,appoinmentId,WaitingRoomId,sessionId){
 
         return this.http.post(this.baseUrl + '/patient/SavedNotesList', {
-            CaseIds: caseIds
+            CaseIds: caseIds,
+            AppointmentId:appoinmentId,
+            WaitingRoomId:WaitingRoomId,
+            SessionId:sessionId
+
         });
-        
+
     } 
     caseNotebyParticipant(patient_id:number,){
         

@@ -22,6 +22,7 @@ export class AddNotePopupComponent implements OnInit {
     editCaseList:any;
     notes:any;
     caseId:any;
+    appoinmentId:any;
     valueAvailable:boolean=false;
     newCaseNote = new CaseNote();
 noteList:any=[];
@@ -29,12 +30,13 @@ noteList:any=[];
  list_availabel:boolean=false;
 
       ngOnInit() {
-
+debugger;
     if(this.data.waitingRoomId && this.data.waitingRoomId > 0 ){
       this.waitingRoomId=this.data.waitingRoomId;
     }
     else{
       this.waitingRoomId=0;
+      this.appoinmentId=this.data.appointment_id;
     }
     this.s_id=this.data.s_id;
     this.patient_id=this.data.patient_id;
@@ -51,6 +53,7 @@ noteList:any=[];
         this.caseIds.push(ele.case_id)
       })
       this.caseNoteList();
+      
     });
    }
 
@@ -68,14 +71,14 @@ noteList:any=[];
   } 
 
 caseNoteList(){
+  debugger;
   let caseIds : any[]=[];
-  this.patientService.caseNoteList(this.caseIds).subscribe((info: any) => {
+  this.patientService.caseNoteList(this.caseIds,this.appoinmentId,this.waitingRoomId,this.s_id).subscribe((info: any) => {
     if(info){
       this.noteList=info;
       if(this.noteList.length >0){
         this.list_availabel=true;
       }
-      console.log(this.noteList);
       // Reset Drop down
       this.noteList.forEach(ele => {
       caseIds.push(ele.caseId)
