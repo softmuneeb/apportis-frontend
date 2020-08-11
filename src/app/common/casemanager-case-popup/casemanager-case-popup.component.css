@@ -69,11 +69,16 @@
     background-color: var(--background-primary);
     color: #ffffff;
   }
-  
+  .highlight:hover {
+    background-color: var(--background-primary);
+    color: #ffffff;
+  }
   .noHighlight{
     background-color: #eaf8f7;
   }
-
+  .noHighlight:hover {
+    background-color: #cdf1ee;
+  }
 .card{
     width: 320px !important;
     height: 80px !important;
@@ -100,3 +105,5 @@ margin-left: 10px !important;
             margin: 10px 30px 10px 40px !important;
         }
     }
+
+    
