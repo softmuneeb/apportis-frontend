@@ -106,12 +106,13 @@ export class AppointmentComponent implements OnInit {
         if (this.userService.CurrentUser) {
           if (this.userService.CurrentUser.isCaseManagement)
             this.isCaseManagement = true;
-          if (this.isCaseManagement && this.caseIdList) {
-            this.getSelectedCaseDetails(this.caseIdList)
-          }
+  
           userLoaded.unsubscribe();
         }
       })
+    }
+    if (this.isCaseManagement && this.caseIdList) {
+      this.getSelectedCaseDetails(this.caseIdList)
     }
   }
 

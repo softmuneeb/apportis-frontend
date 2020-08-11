@@ -30,6 +30,7 @@ export class ParticipantProfileComponent implements OnInit {
   closeConfirm: boolean = false;
   caseTobeClosed: any;
   isButtonDisabled: boolean = false;
+caseQuestionAndAnswer:any[]=[];
 
   constructor(private router: Router
     , private modalService: NgbModal
@@ -103,6 +104,7 @@ export class ParticipantProfileComponent implements OnInit {
     dialogRef.componentInstance.casedata = { caseName: this.caseName, caseCode: this.caseCode, participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId};
     dialogRef.result.then((result) => {
      this.refreshCaseList(this.caseId);
+       this.getParicipantCaseDetails();
     });
   }
 
@@ -112,17 +114,25 @@ export class ParticipantProfileComponent implements OnInit {
     this.modalOption.size = 'lg';
     this.modalOption.windowClass='invitestyle';
     const dialogRef = this.modalService.open(NewCaseComponent, this.modalOption);
-    dialogRef.componentInstance.data = { participantId: this.patientId };
+    dialogRef.componentInstance.data = { participantId: this.patientId,caseId:0 };
     dialogRef.result.then((result) => {
       this.getParicipantCaseDetails();    
     });
   }
   EditCase(code){
   this.caseId ;
-
+  this.modalOption.backdrop = 'static';
+  this.modalOption.keyboard = false;
+  this.modalOption.size = 'lg';
+  this.modalOption.windowClass='invitestyle';
+  const dialogRef = this.modalService.open(NewCaseComponent, this.modalOption);
+  dialogRef.componentInstance.data = { participantId: 0,caseId:this.caseId };
+  dialogRef.result.then((result) => {
+    this.getParicipantCaseDetails();    
+  });
   }
 
-
+  
   close() {
     this.userService.closeCase(this.caseId).subscribe(
       (data: any) => {

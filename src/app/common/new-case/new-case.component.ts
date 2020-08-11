@@ -6,6 +6,7 @@ import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from '../pipes/translate-org-specific.pipe';
 import { UserService } from 'src/app/user/user.service';
 import { Constants } from 'src/app/app.constants';
+import { analyzeAndValidateNgModules } from '@angular/compiler';
 
 @Component({
   selector: 'app-new-case',
@@ -18,6 +19,7 @@ export class NewCaseComponent implements OnInit {
   public array: any[] = [];
   public caseList: any[] = [];
   public county: number = 0;
+  heading:string=this.transorgpipe.transform('NewCase')
   caseCountyList: any[];
   selectedCases: any[] = [];
   newCase = new NewCase();
@@ -30,7 +32,7 @@ export class NewCaseComponent implements OnInit {
   is_prev_but: boolean = false;
   participantId: number = 0;
   is_others_choice: boolean = false;
-  question_answer: any = [];
+  question_answer: any[] = [];
   prev_clicked: boolean = false;
   othersReason: any;
   is_answered: boolean = false;
@@ -52,14 +54,16 @@ export class NewCaseComponent implements OnInit {
   patients: any[] = [];
   selected_patient_id: number = 0;
   searchText;
+  caseId: number = 0;
   ngOnInit() {
-    debugger
+
     if (this.data) {
       this.participantId = this.data.participantId;
+      this.caseId = this.data.caseId;
     }
     this.getUserRole();
 
-   
+
 
     this.signup_form_block = this.elementRef.nativeElement.querySelector('.new-reason');
     this.question_footer = this.elementRef.nativeElement.querySelector('.question-footer');
@@ -76,17 +80,78 @@ export class NewCaseComponent implements OnInit {
         if (this.role == this.transorgpipe.transform('Clinician')) {
           this.is_casemanager = true;
           this.loadPatients();
-          if(this.participantId > 0  ){
+          if (this.participantId > 0) {
             this.signup_form_block.style.display = 'block';
 
           }
-          else{
+          else if (this.caseId > 0) {
+            this.heading=this.transorgpipe.transform('EditCase')
+
+            this.newCase.case_id = this.caseId
+
+            this.appointmentService.GetNewCaseQuestions(this.newCase).subscribe(
+              (data: any) => {
+                this.newCaseQuestions = data;
+                this.question_array_length = this.newCaseQuestions.length;
+                var question_array = [];
+                question_array = data;
+            
+                question_array.forEach(element => {
+
+                  if (element.answer != null && element.answer != "") {
+                    var a = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks }
+                    this.question_answer.push(a);
+                    this.is_answered = true
+                    console.log("assasasasas", this.question_answer)
+
+                  }
+
+
+                });
+                var qid = this.newCaseQuestions[0].issueQuestionId;
+        
+                var found = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
+          
+                if(!found){
+                  this.is_others_choice = false;
+                }
+
+                if (!found) {
+
+                  found = this.question_answer.find(ele => ele.issueQuestionId == qid);
+                }
+                const index = this.question_answer.indexOf(found)
+                if (this.question_answer[index].remarks != "" && this.question_answer[index].answerText == Constants.Other) {
+
+                  this.is_others_choice = true;
+                  this.othersReason = this.question_answer[index].remarks;
+
+
+
+
+                }
+                else {
+                  
+
+                  this.is_others_choice = false;
+
+                }
+
+
+
+
+
+                //sddsdsdd
+
+              });
+          }
+          else {
             this.signup_form_block.style.display = 'none';
             this.client_list_block.style.display = 'block';
-  
+
           }
 
-    
+
         }
         else {
           this.signup_form_block.style.display = 'block';
@@ -201,7 +266,7 @@ export class NewCaseComponent implements OnInit {
 
   }
   next() {
-
+debugger;
     let found;
     let index;
     let qid;
@@ -266,11 +331,14 @@ export class NewCaseComponent implements OnInit {
     this.is_answered = true;
     var qid = this.newCaseQuestions[this.count - 1].issueQuestionId;
     found = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
+
     if (!found) {
+      this.is_others_choice = false;
+
       found = this.question_answer.find(ele => ele.issueQuestionId == qid);
     }
     const index = this.question_answer.indexOf(found)
-    if (this.question_answer[index].remarks != "" || this.question_answer[index].answerText == Constants.Other) {
+    if (this.question_answer[index].remarks != "" && this.question_answer[index].answerText == Constants.Other) {
 
 
       this.is_others_choice = true;

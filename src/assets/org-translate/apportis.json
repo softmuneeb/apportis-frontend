@@ -338,7 +338,7 @@
     "Export":"Export",
     "AreyouSureDeleteMessage":"Are you sure that you want to delete this",
     "InformationDeleteMessage":"information has been deleted",
-    "CannotDeleteUserMessage":"You can not delete this user , since the user is already checked in waiting room!",
+    "CannotDeleteUserMessage":"You cannot delete this user , since the user is already checked in waiting room!",
     "ResendInvitation":"Invitation has been resend",
     "TakenBy":"Taken By",
     "TakenOn":"Taken On",
@@ -350,7 +350,7 @@
     "ViewNote":"View note",
     "AddNote" :"Add note",
     "SelectCase":"Select Case",
-    "AddCase":"AddCase"
+    "AddCase":"Add Case"
 
 
 

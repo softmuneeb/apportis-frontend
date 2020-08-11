@@ -1,80 +1,84 @@
 <div class="modal-header">
-  <h5 class="modal-title">{{'NewCase' | translateOrgSpecific}} </h5>
+  <h5 class="modal-title">{{heading}} </h5>
   <a><i class="fas fa-times closebtn" (click)="closeModal('close')"></i></a>
 
 </div>
 
 <div class="new-reason" style="display: none;">
+  <div class="container" style="height: 500px; overflow: auto;">
 
-  <div style="margin-top: 10px;">
-    <div class="row" style="margin-left:10px">
-      <div class="col-md-5">
-        <div>
-          <label>{{'ChooseAllApplies' | translateOrgSpecific}}</label>
-        </div>
-
-        <div>
+    <div style="margin-top: 10px;">
+      <div class="row" style="margin-left:10px">
+        <div class="col-md-5">
           <div>
+            <label>{{'ChooseAllApplies' | translateOrgSpecific}}</label>
+          </div>
+
+          <div>
+            <div>
 
 
-            <div *ngFor="let list of caseList; index as i" class="case-list">
-              <div>
-                <div class="card" style=" cursor: pointer;margin-bottom: 12px;"
-                  [ngClass]="{'highlight':!list.isHighlight}" (click)="cardClick(list)" name="list.issue_category_id">
-                  <div style="margin-bottom: 10px;margin-top: 10px;">
-                    <i class="fa fa-check-circle" aria-hidden="true" style="font-size:20px; margin-left: 6px;"></i>
-                    {{list.issueCategoryName}}<br>
+              <div *ngFor="let list of caseList; index as i" class="case-list">
+                <div>
+                  <div class="card" style=" cursor: pointer;margin-bottom: 12px;"
+                    [ngClass]="{'highlight':!list.isHighlight}" (click)="cardClick(list)" name="list.issue_category_id">
+                    <div style="margin-bottom: 10px;margin-top: 10px;">
+                      <i class="fa fa-check-circle" aria-hidden="true" style="font-size:20px; margin-left: 6px;"></i>
+                      {{list.issueCategoryName}}<br>
+                    </div>
                   </div>
+
                 </div>
-
               </div>
-            </div>
 
-            <!-- <div *ngIf="patientCaseList.length == 0" class="case-list">
+              <!-- <div *ngIf="patientCaseList.length == 0" class="case-list">
             No cases found!
           </div> -->
 
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="col-md-1"></div>
+        <div class="col-md-1"></div>
 
-      <div class="col-md-6">
-        <div>
-          <label>{{'CountyQuestionInCasePage' | translateOrgSpecific}}</label>
-          <div style="width: 80%;">
-            <label>{{'County' | translateOrgSpecific}}</label>
-            <ejs-dropdownlist required #cou="ngModel" name="cou" [dataSource]='caseCountyList'
-              [fields]="{text: 'name', value: 'coutyId'}" [(ngModel)]="county"
-              [class.is-invalid]="cou.invalid && cou.touched" placeholder="Select"></ejs-dropdownlist>
+        <div class="col-md-6">
+          <div>
+            <label>{{'CountyQuestionInCasePage' | translateOrgSpecific}}</label>
+            <div style="width: 80%;">
+              <label>{{'County' | translateOrgSpecific}}</label>
+              <ejs-dropdownlist required #cou="ngModel" name="cou" [dataSource]='caseCountyList'
+                [fields]="{text: 'name', value: 'coutyId'}" [(ngModel)]="county"
+                [class.is-invalid]="cou.invalid && cou.touched" placeholder="Select"></ejs-dropdownlist>
+            </div>
+          </div>
+          <div style="margin-top: 15px;color:#c75252;">
+            <label> {{'Important' | translateOrgSpecific}}</label>
+            <label>{{'Dial911' | translateOrgSpecific}}</label>
           </div>
         </div>
-        <div style="margin-top: 15px;color:#c75252;">
-          <label> {{'Important' | translateOrgSpecific}}</label>
-          <label>{{'Dial911' | translateOrgSpecific}}</label>
-        </div>
+
+
       </div>
-
-
     </div>
   </div>
 
-  <div class="modal-footer">
-    <div>
-      <button class="btn btn-sm btn-apportis-tertiary " [disabled]="selectedCases.length == 0 || !county" type="submit"
-        (click)="onSubmit() " *ngIf="is_participant">{{'Submit' | translateOrgSpecific}}</button>
-      <button class="btn btn-sm btn-apportis-tertiary " [disabled]="selectedCases.length == 0 || !county" type="submit"
-        (click)="onSubmit() " *ngIf="is_casemanager" style="width: 90px;">{{'Next' | translateOrgSpecific}}</button>
-    </div>
 
+<div class="modal-footer">
+  <div>
+    <button class="btn btn-sm btn-apportis-tertiary " [disabled]="selectedCases.length == 0 || !county" type="submit"
+      (click)="onSubmit() " *ngIf="is_participant">{{'Submit' | translateOrgSpecific}}</button>
+    <button class="btn btn-sm btn-apportis-tertiary " [disabled]="selectedCases.length == 0 || !county" type="submit"
+      (click)="onSubmit() " *ngIf="is_casemanager" style="width: 90px;">{{'Next' | translateOrgSpecific}}</button>
   </div>
+
 </div>
-
+</div>
 
 <!-- Questions -->
 <div *ngFor="let ans of newCaseQuestions; let last=last ">
   <div class="case-question-div" style="display: none">
+    <div class="container" style="height: 500px; overflow: auto;">
+
     <div class="issue-cgy">
       {{ans.issueCategoryName}}
 
@@ -84,19 +88,20 @@
     <label class="question-label"> {{ans.questionText}}</label>
 
 
-    <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd" (RadioChange)="onChange($event)">
+    <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd" [answeroptionid]=ans.answer
+      (RadioChange)="onChange($event)">
       <!-- (RadioChange)="onChange($event)" -->
     </app-option-control>
     {{last ? callFunction(ans) : '' }}
 
-    <div style="padding-left:10px; padding-bottom: 10px;" *ngIf="is_others_choice">
+    <div style="padding-left:10px; padding-bottom: 10px; padding-right: 10px;" *ngIf="is_others_choice">
       <input type="text" name="othersReason" class="form-control" [(ngModel)]="othersReason"
         [ngModelOptions]="{standalone: true}">
     </div>
 
   </div>
 
-
+</div>
 </div>
 <div class="question-footer" style="display: none">
   <div class="modal-footer">
@@ -117,6 +122,7 @@
 
 <!-- qwdwwewewewe -->
 <div class="client-list" style="display: none;">
+  <div class="container" style="height: 500px; overflow: auto;">
 
   <div class="row " style="padding-bottom: 2%; padding-left: 10px; padding-top: 10px;">
     <div class="col-md-5" style="font-size: 16px;">
@@ -130,7 +136,8 @@
       <div class=" search-box-align">
         <div class="input-icons">
           <i class="fas fa-search" style="padding:7px;"></i>
-          <input class="search-txt-box form-control  " type="text" [(ngModel)]="searchText" style="width:100%" autocomplete="true">
+          <input class="search-txt-box form-control  " type="text" [(ngModel)]="searchText" style="width:100%"
+            autocomplete="true">
         </div>
 
 
@@ -139,59 +146,60 @@
 
   </div>
   <hr>
-<div class="modal-body">
+  <div class="modal-body">
 
 
 
 
-  <div class="card-data d-flex" style="height: 200px;overflow: auto;">
-    <div *ngFor="let ele of patients | filter:searchText" class="case-list">
-      <div>
+    <div class="card-data d-flex" >
+      <div *ngFor="let ele of patients | filter:searchText" class="case-list">
+        <div>
 
-        <div class="card card-client " style=" cursor: pointer;"
-          [ngClass]="{'highlight':!ele.isHighlight,'noHighlight':ele.isHighlight}" (click)="ClientCardClick(ele)"
-          name="ele.case_id">
-          <div class="row" style=" cursor: pointer;">
-            <div class="col-md-3">
-              <img *ngIf="ele.profileImage"
-                style="height:35px;margin-top: 20px;margin-left: 10px;border-radius: 16px;width: 35px;vertical-align: top;"
-                class="img-circle" [src]="ele.profileImage">
-              <i *ngIf="!ele.profileImage" class="fas fa-user-circle img-circle "
-                style="font-size:25px;vertical-align: super; padding: 27px 5px 25px 7px;"></i>
+          <div class="card card-client " style=" cursor: pointer;"
+            [ngClass]="{'highlight':!ele.isHighlight,'noHighlight':ele.isHighlight}" (click)="ClientCardClick(ele)"
+            name="ele.case_id">
+            <div class="row" style=" cursor: pointer;">
+              <div class="col-md-3">
+                <img *ngIf="ele.profileImage"
+                  style="height:35px;margin-top: 20px;margin-left: 10px;border-radius: 16px;width: 35px;vertical-align: top;"
+                  class="img-circle" [src]="ele.profileImage">
+                <i *ngIf="!ele.profileImage" class="fas fa-user-circle img-circle "
+                  style="font-size:25px;vertical-align: super; padding: 27px 5px 25px 7px;"></i>
+              </div>
+              <div class="col-md-9" style="padding-top:5px">
+                <label style="font-size: 16px;">{{ele.displayName}}</label> <br>
+                <div *ngIf="ele.age">Age: <label style="font-size: 16px;">{{ele.age}}</label> </div>
+
+
+              </div>
+
             </div>
-            <div class="col-md-9" style="padding-top:5px">
-              <label style="font-size: 16px;">{{ele.displayName}}</label> <br>
-              <div *ngIf="ele.age">Age: <label style="font-size: 16px;">{{ele.age}}</label> </div>
-
-
-            </div>
-
           </div>
+
         </div>
 
+        <div *ngIf=" patients.length == 0" class="case-list">
+          {{'Noclient' | translateOrgSpecific}}
+
+        </div>
       </div>
 
-      <div *ngIf=" patients.length == 0" class="case-list">
-        {{'Noclient' | translateOrgSpecific}}
 
-      </div>
     </div>
 
 
-  </div>
 
-
-
-</div>
-
-<div class="modal-footer">
-  <div>
-    <button (click)="closeModal('Modal Closed')" class="btn btn-sm btn-apportis-tertiary btn-cancel"
-      type="submit">{{'Cancel' | translateOrgSpecific}}</button>
-
-    <button class="btn btn-sm btn-apportis-tertiary" (click)="clientSelect()" type="submit" style="width: 6.5rem;" [disabled]="participantId == 0" >
-      {{'Next' | translateOrgSpecific}} </button>
   </div>
 </div>
+  <div class="modal-footer">
+    <div>
+      <button (click)="closeModal('Modal Closed')" class="btn btn-sm btn-apportis-tertiary btn-cancel"
+        type="submit">{{'Cancel' | translateOrgSpecific}}</button>
+
+      <button class="btn btn-sm btn-apportis-tertiary" (click)="clientSelect()" type="submit" style="width: 6.5rem;"
+        [disabled]="participantId == 0">
+        {{'Next' | translateOrgSpecific}} </button>
+    </div>
+  </div>
 
 </div>

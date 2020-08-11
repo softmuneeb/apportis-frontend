@@ -274,8 +274,8 @@ saveCaseNotes(noteInfo){
 
 }
 
-closeCase(caseId){
-  return this.http.post(this.caseApiUrl + '/closeCase', caseId );
+Casequestionandanswer(caseId: number){
+  return this.http.get(this.caseApiUrl + 'case/questionandanswer?caseId='+ caseId );
 }
 
 refreshCaseNoteList(caseId){
@@ -283,4 +283,7 @@ refreshCaseNoteList(caseId){
 }
 
 
+closeCase(caseId){
+  return this.http.post(this.caseApiUrl + '/closeCase', caseId );
+}
 }
