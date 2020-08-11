@@ -459,7 +459,6 @@ export class ClinicianComponent implements OnInit {
     }
   }
   AddNote() {
-    debugger;
   var appoinmentId=  this.userService.appointmentId ? this.userService.appointmentId : 0;
     const notedialogRef = this.modalService.open(AddNotePopupComponent, { size: 'lg', windowClass: 'invitestyle' });
     notedialogRef.componentInstance.data = { patient_id: this.patientId, appointment_id: appoinmentId, waitingRoomId: this.waitingRoomId, s_id: this.s_id, };

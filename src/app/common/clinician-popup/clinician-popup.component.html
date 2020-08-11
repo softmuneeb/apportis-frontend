@@ -47,7 +47,7 @@
 
                   <label> {{ obj.noteDate | date:'M/d/yy, h:mm a' }}</label> <br>
 
-                  <div *ngIf="!obj.isAppoinment">
+                  <div *ngIf="!obj.isAppoinment ">
                     <label> {{ obj.notes }}</label> <br>
 
                   </div>
@@ -55,7 +55,14 @@
                     <label> {{'AppointmentNote' | translateOrgSpecific}}: {{obj.notes}}
                     </label>
                   </div>
-
+                  <div *ngIf="obj.caseactionId > 0 ">
+                    <label> {{'CaseActionNote' | translateOrgSpecific}}: {{obj.notes}}
+                    </label>
+                  </div>
+                  <div>
+                    <label> {{'NotesCreateBy' | translateOrgSpecific}}: {{obj.caseManager}}
+                    </label>
+                  </div>
 
                   <br>
                 </div>

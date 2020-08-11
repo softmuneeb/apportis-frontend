@@ -351,8 +351,9 @@
     "ViewNote":"View note",
     "AddNote" :"Add note",
     "SelectCase":"Select Case",
-    "AddCase":"Add Case"
-
+    "AddCase":"Add Case",
+"CaseActionNote": "Case action note :",
+"NotesCreateBy":"Notes created by"
 
 
 

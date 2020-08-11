@@ -350,7 +350,9 @@
     "DoesNotHaveNotes":"does not have any note",
     "ChangeReason":"Change Reason",
     "NewReason":"New Reason",
-    "AddCase":"AddCase"
+    "AddCase":"AddCase",
+    "CaseActionNote": "Case action note :",
+    "NotesCreateBy":"Notes created by"
 
 
 
