@@ -274,5 +274,13 @@ saveCaseNotes(noteInfo){
 
 }
 
+closeCase(caseId){
+  return this.http.post(this.caseApiUrl + '/closeCase', caseId );
+}
+
+refreshCaseNoteList(caseId){
+  return this.http.get(this.caseApiUrl + "/caseNoteList?caseId=" + caseId);
+}
+
 
 }

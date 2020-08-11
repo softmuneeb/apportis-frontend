@@ -19,6 +19,7 @@ export class Constants {
     public static OtherSupport="Other Support Assistance"
     public static Radio="Radio"
     public static Check="Check"
+    public static Closed = "Closed"
 
     
 

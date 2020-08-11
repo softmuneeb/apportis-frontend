@@ -4,6 +4,8 @@ import { AddNotesPopupComponent } from '../add-notes-popup/add-notes-popup.compo
 import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { UserService } from '../../user.service';
 import { NewCaseComponent } from 'src/app/common/new-case/new-case.component';
+import { NotifierService } from 'angular-notifier';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
   selector: 'app-participant-profile',
@@ -24,29 +26,18 @@ export class ParticipantProfileComponent implements OnInit {
   caseName: string;
   caseCode: string;
   caseNotes: any[] = [];
-  caseId: number;
-
-
-  // caseData: any[]=[{caseName:'Physical health needs',caseNo:'#1221',regBy:'Participant',status:'Open',date:'08 August 2020 10:49 PM',id:1},
-  // {caseName:'Mental health needs',caseNo:'#1221',regBy:'Participant',status:'Open',date:'08 August 2020 10:49 PM',id:11},
-  // {caseName:'Housing needs',caseNo:'#1221',regBy:'John Marshal',status:'Open',date:'08 August 2020 10:49 PM',id:111},
-  // {caseName:'Behavioral health needs',caseNo:'#1221',regBy:'Participant',status:'Closed',date:'08 August 2020 10:49 PM',id:1111},];
-
-  // caseDetails:any[]=[{q1:'What is your housing status?', ans:'Sleeping in a structure not suited for human habitation'},
-  // {q1:'County Location', ans:'Holmes county'},
-  // {q1:'Gender Identity', ans:'Non-Binary/Gender non-conforming'},
-  // {q1:'Are you pregnent or parenting?', ans:'Not answered'},
-  // {q1:'If you are homeless, you are:', ans:'Own my own'},
-  // {q1:'Are you a victim of domestic violence?', ans:'No'},
-  // ];
+  caseId: number = 0;
+  closeConfirm: boolean = false;
+  caseTobeClosed: any;
+  isButtonDisabled: boolean = false;
 
   constructor(private router: Router
     , private modalService: NgbModal
     , private route: ActivatedRoute
-    , private userService: UserService) { }
+    , private userService: UserService
+    , private notifier: NotifierService) { }
 
   ngOnInit() {
-   // this.selectedIndex = 0;
     this.route.params.subscribe(params => {
       this.patientId = params['id'];
     })
@@ -67,7 +58,7 @@ export class ParticipantProfileComponent implements OnInit {
 
   getParicipantCaseDetails() {
     this.userService.getParicipantCaseDetails(this.patientId).subscribe((result: any) => {
-      if (result) {
+      if (result.length != 0) {
         this.caseDetailsList = result;
         this.initialTabData(this.selectedIndex)
       }
@@ -79,7 +70,12 @@ export class ParticipantProfileComponent implements OnInit {
     this.caseCode = this.caseDetailsList[i].case_number;
     this.caseName = this.caseDetailsList[i].issueCategoryName;
     this.caseNotes = this.caseDetailsList[i].notesArray;
+    this.caseNotes.forEach(element => {
+      var temp = new Date(element.noteDate).toLocaleString("en-US")
+      element.noteDate = new Date(temp + ' UTC');
+    });
     this.caseId = this.caseDetailsList[i].case_id;
+    this.isButtonDisabled = this.caseDetailsList[i].caseStatus == Constants.Closed ? true : false
   }
 
   onClick(index, data) {
@@ -91,7 +87,7 @@ export class ParticipantProfileComponent implements OnInit {
       this.caseNotes = data.notesArray;
       this.caseId = data.case_id;
     }
-
+    this.isButtonDisabled = data.caseStatus == Constants.Closed ? true : false;
   }
 
   onClose() {
@@ -106,7 +102,7 @@ export class ParticipantProfileComponent implements OnInit {
     const dialogRef = this.modalService.open(AddNotesPopupComponent, this.modalOption);
     dialogRef.componentInstance.casedata = { caseName: this.caseName, caseCode: this.caseCode, participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId};
     dialogRef.result.then((result) => {
-      this.getParicipantCaseDetails();
+     this.refreshCaseList(this.caseId);
     });
   }
 
@@ -122,10 +118,41 @@ export class ParticipantProfileComponent implements OnInit {
     });
   }
   EditCase(code){
-    debugger;
   this.caseId ;
-    ;
 
   }
+
+
+  close() {
+    this.userService.closeCase(this.caseId).subscribe(
+      (data: any) => {
+        if(data.status == Constants.Closed){
+          this.notifier.notify('success', 'Case closed successfully');
+          this.caseDetailsList[this.selectedIndex].caseStatus = data.status;
+          this.isButtonDisabled = true;
+          this.closeConfirm = false;
+        }        
+      });
+  }
+  closeCase() {
+    this.closeConfirm = true;
+  }
+  cancelClose() {
+    this.closeConfirm = false;
+  }
+
+  refreshCaseList(caseId){
+    this.userService.refreshCaseNoteList(caseId).subscribe((result: any) => {
+      if(result){
+        this.caseNotes = result;
+        this.caseNotes.forEach(element => {
+          var temp = new Date(element.noteDate).toLocaleString("en-US")
+          element.noteDate = new Date(temp + ' UTC');
+        });
+        this.caseDetailsList[this.selectedIndex].notesArray = this.caseNotes;
+      }
+    })
+  }
+  
 
 }
