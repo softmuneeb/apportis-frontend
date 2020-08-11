@@ -17,13 +17,19 @@
       [ngClass]="{'highlight':anList.isHighlight,'noHighlight':!anList.isHighlight}"
       (click)="setcurrentlyClickedCardIndex(anList)" name="anList.id">
       <div class="row" style=" cursor: pointer;">
-        <div class="col-md-2">
+        <!-- <div class="col-md-2">
           <i class="fa fa-check-circle" aria-hidden="true"  [ngClass]="{'icon-color-heighlight':anList.isHighlight,'icon-color':!anList.isHighlight}"
             style="font-size:20px;padding-top: 20px;padding-bottom: 20px; margin-left: 10px;"></i>
-        </div>
-        <div class="col-md-10">
-          <label style="font-weight: bold;">{{anList.issueCategoryName}}</label><br>
-          <label>{{anList.countyName}} {{anList.create_ts | date: 'dd-MMM-yyyy'}}</label>
+        </div> -->
+        <div class="col-md-12">
+          <div style="float: left;margin-left: 10px;">
+            <i class="fa fa-check-circle" aria-hidden="true"  [ngClass]="{'icon-color-heighlight':anList.isHighlight,'icon-color':!anList.isHighlight}"
+            style="font-size:20px;padding-top: 20px;padding-bottom: 20px;"></i>
+          </div>
+          <div style="margin-left: 60px;">
+            <label style="font-weight: bold;">{{anList.issueCategoryName}}</label><br>
+            <label>{{anList.countyName}} {{anList.create_ts | date: 'dd-MMM-yyyy'}}</label>
+          </div>
         </div>
 
       </div>
