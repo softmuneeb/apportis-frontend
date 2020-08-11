@@ -173,6 +173,7 @@ this.isCaseManagementOrgansation();
       });
   }
   cancelAppointment(element) {
+    debugger;
     this.deleteConfirm = true;
     this.itemTobeDeleted = element;
   }

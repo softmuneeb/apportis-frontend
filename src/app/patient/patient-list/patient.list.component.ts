@@ -64,6 +64,9 @@ export class PatientListComponent implements OnInit {
 
   public getOrgisCAAorNot() {
 
+
+    
+
     if (this.userService.CurrentUser) {
 
       if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {

@@ -49,6 +49,12 @@
                     <a title="Edit" class="grid-link" (click)="editUser(pl)">
                         <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true"></i></span>
                     </a>
+                    <a title="Profile" class="grid-link" *ngIf="isCaseManagement">
+                        <span class="grid-icon">
+                            
+                           <a href="app/user/participant-profile/{{pl.patientId}}"> <i class="fas fa-user-alt" aria-hidden="true"></i> </a> 
+                        </span>
+                    </a>
                     <a title="Delete" class="grid-link">
                         <span *ngIf="pl.isDelete" class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                                 (click)="confirmDelete(pl)"></i></span>
@@ -58,6 +64,9 @@
                             <i class="fas fa-redo-alt" aria-hidden="true" (click)="resendInvitation(pl)"></i>
                         </span>
                     </a>
+             
+               
+                    
                 </td>
                 <td *ngIf="role == ClinicianLabel">
                     <a title="View" class="grid-link" (click)="openNote(pl)">

@@ -16,16 +16,12 @@ export class OptionControlComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {
-    debugger;
     this.answeroptionid
-    console.log("answer",this.answeroptionid);
   }
 
 
   public onChange(event:any,type:string)
   {
-    debugger;
-    // this.answeroptionid=event.answerChoiceId;
     var values={
       event,type
     }
