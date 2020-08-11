@@ -8,21 +8,21 @@
       {{'NewReason' | translateOrgSpecific}}</button>
   </div>
 </div>
-<hr style="margin-bottom: 0px;">
+<hr>
 
-
-<div class="card-data d-flex" style="height: 145px;overflow: auto;margin-top: 5px;margin-bottom: 5px;">
+<div class="modal-body">
+<div class="card-data d-flex" style="height: 200px;overflow: auto;">
   <div *ngFor="let anList of patientCaseList; index as i" class="case-list">
-    <div class="card" style=" cursor: pointer;"
+    <div class="card" style=" cursor: pointer;padding-top: 10px;padding-bottom: 10px;"
       [ngClass]="{'highlight':anList.isHighlight,'noHighlight':!anList.isHighlight}"
       (click)="setcurrentlyClickedCardIndex(anList)" name="anList.id">
       <div class="row" style=" cursor: pointer;">
         <div class="col-md-2">
-          <i class="fa fa-check-circle" aria-hidden="true"
-            style="font-size:20px;margin-top: 15px; margin-left: 6px;"></i>
+          <i class="fa fa-check-circle" aria-hidden="true"  [ngClass]="{'icon-color-heighlight':anList.isHighlight,'icon-color':!anList.isHighlight}"
+            style="font-size:20px;padding-top: 20px;padding-bottom: 20px; margin-left: 10px;"></i>
         </div>
         <div class="col-md-10">
-          {{anList.issueCategoryName}}<br>
+          <label style="font-weight: bold;">{{anList.issueCategoryName}}</label><br>
           <label>{{anList.countyName}} {{anList.create_ts | date: 'dd-MMM-yyyy'}}</label>
         </div>
 
@@ -34,7 +34,7 @@
   </div>
 
 </div>
-
+</div>
 <div class="modal-footer">
   <div>
     <button (click)="closeModal()" class="btn btn-sm btn-apportis-tertiary btn-cancel"

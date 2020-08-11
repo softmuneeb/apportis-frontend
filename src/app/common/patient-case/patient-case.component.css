@@ -27,11 +27,12 @@
   .highlight {
     background-color: var(--background-primary);
     color: #ffffff;
-  }
-  .noHighlight{
-    background-color: #4dc1c2
-  }
 
+  }
+  .highlight:hover {
+    background-color: var(--background-primary);
+    color: #ffffff;
+  }
   /* background-color: var(--background-primary);
     color: #ffffff;
     */
@@ -45,11 +46,13 @@
 
 
     .card{
-      width: 210px !important;
-      height: 85px !important;
-      margin-left: 1px;
-  
-  }
+      width: 330px !important;
+      height: 80px !important;
+      margin-left: 8px;
+    }
+    .noHighlight:hover {
+      background-color: #cdf1ee;
+    }
   @media(max-width:380px) {
     .card{
         width: 200px !important;
@@ -65,4 +68,15 @@
         margin: 2px 40px 2px 50px !important;
     }
   
+  }
+
+  .modal-body {
+    padding: 0rem 1rem 1rem 1rem !important ;
+  }
+  .icon-color{
+    color: #bcccca;
+  }
+
+  .icon-color-heighlight{
+    color: white;
   }

@@ -223,6 +223,7 @@ export class PatientAppointmentListComponent implements OnInit {
   addAppointment(){
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
+    this.modalOption.size='lg'
       const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
       dialogRef.result.then((result) => {
   

@@ -404,6 +404,7 @@ export class AppointmentComponent implements OnInit {
   changeReason() {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
+    this.modalOption.size = 'lg'
     if (this.is_client) {
       const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
       dialogRef.componentInstance.appointmentId = this.appointmentId;
@@ -416,7 +417,6 @@ export class AppointmentComponent implements OnInit {
       });
     }
     else {
-      this.modalOption.size = 'lg'
       const dialogRef = this.modalService.open(CasemanagerCasePopupComponent, this.modalOption);
       dialogRef.componentInstance.data = { appointmentId: this.appointmentId, caseIds: this.caseIdList };
 
