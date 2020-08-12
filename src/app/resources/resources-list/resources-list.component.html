@@ -11,7 +11,7 @@
             {{ 'Resource' | translateOrgSpecific }}</button>
     </div>
 </div>
-<div class="row">
+<div class="row" *ngIf="!caseManagement">
 
     <div class="col-md-7"></div>
     <div class="col-md-5">
@@ -28,7 +28,7 @@
     </div>
 </div>
 
-<div class="table-responsive" style="padding:15px;">
+<div class="table-responsive" style="padding:15px;" *ngIf="!caseManagement">
     <table class="table table-striped table-sm ">
         <thead>
             <tr>
@@ -83,4 +83,161 @@
                 (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
         </div>
     </div>
+</div>
+
+<!-- Case Mangement Resource -->
+
+<div class="container-fluid fill" *ngIf="caseManagement" >
+    <div class="row fill">
+        <div class="col-md-10">
+
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active heading" id="food-tab" data-toggle="tab" href="#food" role="tab"
+                        aria-controls="food" aria-selected="true">{{'FoodandShelter' | translateOrgSpecific}}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link heading" id="document-tab" data-toggle="tab" href="#document" role="tab"
+                        aria-controls="document" aria-selected="false">{{'Documents' | translateOrgSpecific}}</a>
+                </li>
+            </ul>
+            <div class="tab-content" id="myTabContent">
+
+
+                <div class="tab-pane fade show active" id="food" role="tabpanel" aria-labelledby="food-tab">
+                    <div class="row" style="padding-top: 5px;">
+
+                       
+                        <div class="col-md-3">
+                            <div style="width: 80%;padding-left: 1rem;">
+                                <ejs-dropdownlist required #cou="ngModel" name="cou" [dataSource]='caseCountyList'
+                                    [fields]="{text: 'name', value: 'coutyId'}" [(ngModel)]="county"
+                                    [class.is-invalid]="cou.invalid && cou.touched" placeholder="Select County" (change)='onChangeCounty($event)'>
+                                </ejs-dropdownlist>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div >
+                                <ejs-dropdownlist #agentType="ngModel" name="agentType" [dataSource]='agencyType'
+                                    [fields]="{text: 'agencyTypeName', value: 'agencyTypeId'}" [(ngModel)]="selectedagent"
+                                    [class.is-invalid]="agentType.invalid && agentType.touched" placeholder="Select Agency Type" (change)='onChangeAgency($event)'>
+                                </ejs-dropdownlist>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+
+                            <div class=" search-box-align" style="padding-top: 0rem!important;">
+                                <div class="input-icons">
+                                    <i class="fas fa-search" style="padding:7px;"></i>
+                                    <input class="search-txt-box form-control  " type="text" [(ngModel)]="searchfsText"
+                                        autocomplete="true" >
+                                </div>
+
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="table-responsive" style="padding:15px;"  >
+
+                        <table class="table table-striped table-sm ">
+                            <thead>
+                                <tr>
+                                    <th scope="col">{{'Agency' | translateOrgSpecific}}</th>
+                                    <th scope="col">{{'Location' | translateOrgSpecific}}</th>
+                                    <th scope="col">{{'Phone' | translateOrgSpecific}}</th>
+                                    <th scope="col">{{'Hours' | translateOrgSpecific}}</th>
+                                    <th scope="col">{{'Services' | translateOrgSpecific}}</th>
+                                    <th scope="col">{{'Eligibility' | translateOrgSpecific}}</th>
+                                </tr>
+                            </thead>
+                            <tbody *ngFor="let list of groupfoodandshelterList">
+                                <tr>
+                                    <td style="color: red;background-color: white;">{{list.name}}</td>
+                                  </tr>
+                                <tr *ngFor="let value of list.values| foodShelterSearchfilter:searchfsText ">
+                                    <td>{{ value.agencyName}}</td>
+                                    <td>{{ value.address}}</td>
+                                    <td>{{ value.phoneNumber}}</td>
+                                    <td>{{ value.hours}}</td>
+                                    <td>{{ value.service}}</td>
+                                    <td>{{ value.eligibility}}</td>
+                                </tr>
+                            </tbody>
+                           
+                        </table>
+                       
+                    </div>
+                    
+                </div>
+                
+                <!-- <pagination-controls (pageChange)="p = $event"></pagination-controls> -->
+
+                <div class="tab-pane fade" id="document" role="tabpanel" aria-labelledby="document-tab">
+                    <div class="table-responsive" style="padding:15px;">
+                        <table class="table table-striped table-sm ">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
+                                    <th scope="col" class="col2">{{ 'Description' | translateOrgSpecific }}</th>
+                                    <th scope="col" class="col3">{{ 'Category' | translateOrgSpecific }}</th>
+                                    <th scope="col" class="col4" *ngIf="is_Org_or_Cli_admin">
+                                        {{ 'Clinic' | translateOrgSpecific }}</th>
+                                    <th scope="col" class="col6">{{ 'Action' | translateOrgSpecific }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let element of resourceList  | resourceSearchfilter:searchText">
+                                    <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
+                                    <td style="max-width: 10%;" class=" col2"> {{element.description}}</td>
+                                    <td style="max-width: 10%;" class="col3"> {{element.category }}</td>
+                                    <td style="max-width: 8%;" class="col4 cut-text" *ngIf="is_Org_or_Cli_admin">
+                                        <div class="cut-text">{{element.clinicName}}</div>
+                                    </td>
+
+                                    <td style="min-width: 25%; " class="col6">
+                                        <a title="Download" class="grid-link mr-2">
+                                            <span class="grid-icon"><i class="fas fa-download" aria-hidden="true"
+                                                    (click)=" downloadFile(element.docUrl)"></i></span>
+                                        </a>
+
+                                        <a title="Edit" class="grid-link" (click)="editResource(element.resourceId)"
+                                            *ngIf="is_Org_or_Cli_admin">
+                                            <span class="grid-icon"><i class="fas fa-edit "
+                                                    aria-hidden="true"></i></span>
+                                        </a>
+                                        <a title="Delete" class="grid-link" *ngIf="is_Org_or_Cli_admin"
+                                            style="padding-left: 8px;">
+                                            <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
+                                                    (click)="confirmDelete(element)"></i></span>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-2 border-left " style="border: #dee2e6;padding: 0px;" >
+            <i class="fa fa-caret-right" aria-hidden="true"></i>
+
+            <span style="padding-left: 1rem;font-weight: bold;">
+                {{selectedCounty}}</span>
+
+            <div class="card" *ngFor="let list of countyEmergencyInfo; index as i">
+                <div class="card-body">
+                  <h5 class="card-title" style="color:red;font-size: 1rem;">{{list.service}}</h5>
+                  <p class="card-text" style="font-size: .85rem;">
+                      {{list.description}}
+                  </p>
+                 
+                </div>
+              </div>
+        </div>
+    </div>
+
 </div>

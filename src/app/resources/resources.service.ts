@@ -55,4 +55,21 @@ export class ResourcesService {
     return this.http.get(this.baseUrl + '/resources/url?docurl=' + fileurl);
   }
 
+  getFoodandShelterDetails(c_id) {
+    return this.http.get(this.baseUrl + "/resources/foodandshelters?c_id=" + c_id);
+    
+  }
+
+  getCountyEmergencyInfo(c_id) {
+    return this.http.get(this.baseUrl + "/resources/countyemergencyinfo?c_id=" + c_id);
+  }
+
+  getagencyTypelist() {
+    return this.http.get(this.baseUrl + "/resources/agencytype");
+  }
+  
+  getFoodandShelterDetailsAgency(c_id,agencyt_id) {
+    return this.http.get(this.baseUrl + "/resources/agencyfoodandshelters?c_id=" + c_id + "&agencyt_id=" +agencyt_id);
+    
+  }
 }

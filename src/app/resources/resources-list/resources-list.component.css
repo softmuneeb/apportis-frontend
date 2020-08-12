@@ -85,6 +85,12 @@ th,td{
 
 }
 
+.fill { 
+    /* min-height: 100%; */
+    height: max-content;
+    /* overflow-y: hidden; */
+}
+
 /* @media screen and (min-width: 1024px){
     table.table tr th {
 

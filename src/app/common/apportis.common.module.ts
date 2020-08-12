@@ -21,6 +21,7 @@ import { TranslateOrgSpecificPipe } from './pipes/translate-org-specific.pipe';
 import { TranslateSignInPipe } from './pipes/translate-sign-in.pipe';
 import { OptionControlComponent } from './option-control/option-control.component';
 import { ResourceSearchfilterPipe } from './pipes/resource-searchfilter.pipe';
+import { FoodShelterSearchfilterPipe } from './pipes/foodshelterfilter.pipe';
 
 import { PatientCaseComponent } from './patient-case/patient-case.component';
 import { AppointmentService } from '../appointment/appointment.service';
@@ -50,6 +51,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
         TranslateSignInPipe,
         OptionControlComponent,
         ResourceSearchfilterPipe,
+        FoodShelterSearchfilterPipe,
 
         PatientCaseComponent,
         NewCaseComponent,
@@ -88,7 +90,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
         TranslateSignInPipe,
         OptionControlComponent,
         ResourceSearchfilterPipe,
-        CaseSearchfilterPipe
+        CaseSearchfilterPipe,
+        FoodShelterSearchfilterPipe
     ],
     providers: [TelPipe,
         TranslateOrgSpecificPipe,
