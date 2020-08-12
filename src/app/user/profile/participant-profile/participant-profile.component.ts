@@ -145,6 +145,7 @@ caseQuestionAndAnswer:any[]=[];
         }   
         else if(data.status == Constants.Exists){
           this.notifier.notify('error', 'This Case cannot be closed');
+          this.closeConfirm = false;
         }
       });
   }
