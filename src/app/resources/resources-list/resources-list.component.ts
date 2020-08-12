@@ -31,14 +31,12 @@ export class ResourcesListComponent implements OnInit {
   groupfoodandshelterList: any[] = [];
   countyEmergencyInfo: any[] = [];
   p: number = 1;
-  agencyType: any[]=[{
-    agencyTypeId:0,
-    agencyTypeName:"All"
-  }];
-  public selectedagent: number = 0;
+  agencyType: any[]=[];
+  public selectedagent: number ;
   searchText: any;
   caseCountyList: any[];
   selectedCounty: any;
+
 
   constructor(private router: Router,
     private userService: UserService,
@@ -54,8 +52,15 @@ export class ResourcesListComponent implements OnInit {
 
     this.userinfo();
     this.getResourceList();
+
+    // if(!this.is_Org_or_Cli_admin && this.caseManagement){
+    //   this.getCaseCountyList();
+    //   this.getagencyTypeList();
+    // }
     this.getCaseCountyList();
     this.getagencyTypeList();
+  
+   
     //assigning the first data as default in county dropdown
 
   }
@@ -109,16 +114,21 @@ export class ResourcesListComponent implements OnInit {
     });
   }
   onChangeCounty(event) {
+    if(event.itemData != undefined){
     this.county = event.itemData.coutyId;
     this.selectedCounty = event.itemData.name;
+    this.selectedagent=this.agencyType[0].agencyTypeId;
     this.getfoodandsheelterDetails(this.county);
     this.getCountyEmergencyInfo(this.county);
+    }
   }
 
   onChangeAgency(event) {
-    this.selectedagent = event.itemData.agencyTypeId;
-    console.log()
-    this.getfoodandsheelterAgencyDetails(this.county,this.selectedagent);
+    if(event.itemData != undefined){
+      this.selectedagent = event.itemData.agencyTypeId;
+      this.getfoodandsheelterAgencyDetails(this.county,this.selectedagent);
+    }
+    
     
   
   }
@@ -171,8 +181,8 @@ export class ResourcesListComponent implements OnInit {
       (data: any) => {
         this.caseCountyList = data;
 
-        this.county = data[2].coutyId;
-        this.selectedCounty = data[2].name;
+        this.county = data[0].coutyId;
+        this.selectedCounty = data[0].name;
         this.getfoodandsheelterDetails(this.county);
         this.getCountyEmergencyInfo(this.county);
       }
@@ -182,15 +192,18 @@ export class ResourcesListComponent implements OnInit {
     this.resourceService.getagencyTypelist().subscribe(
       (data: any) => {
        // this.agencyType = data;
+       this.agencyType.push({agencyTypeId:-1,agencyTypeName:"All"})
        data.forEach(g =>
         this.agencyType.push({
           agencyTypeId: g.agencyTypeId,
           agencyTypeName: g.agencyTypeName
         }
         ))
+        this.selectedagent =  this.agencyType[0].agencyTypeId;
         console.log("agencyt", this.agencyType)
       }
     )
+    
   }
 
   //To delete resource from list
@@ -222,4 +235,6 @@ export class ResourcesListComponent implements OnInit {
 
     this.open(id);
   }
+
+  
 }
