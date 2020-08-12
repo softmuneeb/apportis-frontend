@@ -1,0 +1,43 @@
+<div class="modal-header">
+  <h4 class="modal-title">Actions</h4>
+</div>
+<div  class="col-md-6" style="margin-bottom: 10px;">
+  <label>Action Type</label>
+  <ejs-dropdownlist [dataSource]='actionTypeList' [(ngModel)]="actionTypeId" (select)="actionTypeChange($event.itemData.actionTypeId)"
+    [fields]="{ text: 'actionTypeName', value: 'actionTypeId' }" [placeholder]=actionTypePlaceHolder></ejs-dropdownlist>
+</div>
+<div class="col-md-11">
+  <div *ngFor="let action of actionTypeOptions;  index as i" class="actions">
+    <label>
+      <input name="actions" type="radio" [value]="action.actionId" (change)="actionChange(action)" />
+      {{action.actionName}} <br>
+    </label>
+
+    <!-- <div *ngIf="isOtherChoice">
+      <input type="text" class="form-control" [(ngModel)]="othersReason" [ngModelOptions]="{standalone: true}">
+    </div> -->
+
+  </div>
+</div>
+
+
+
+
+
+
+<div class="col-md-12 textArea">
+  <label>Notes</label>
+  <textarea class="form-control" rows="6" [(ngModel)]="notes"></textarea>
+</div>
+
+<div class="row">
+  <div class="col-md-6" class="caseData" *ngIf="casedata">
+    <label>{{casedata.caseName}} #{{casedata.caseCode}}, {{casedata.participantname}} {{casedata.age}} {{casedata.gender}}</label>
+  </div>
+  <div class="col-md-6" style="text-align: right;">
+    <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit" (click)="onCancel()">{{ 'Cancel' | translateOrgSpecific }}</button>
+    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="saveAction()"
+      [disabled]="!notes">{{ 'Save' | translateOrgSpecific }}</button>
+  </div>
+
+</div>

@@ -1,0 +1,17 @@
+.textArea{
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.caseData{
+    padding-left: 30px;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .actions{
+    border:1px solid darkgrey;
+    margin-bottom: 10px;
+    padding-left: 10px;
+    padding-top: 5px;
+  }

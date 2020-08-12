@@ -13,6 +13,7 @@ import { LicenseComponent } from './profile/license/license.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ParticipantProfileComponent } from './profile/participant-profile/participant-profile.component';
 import { AddNotesPopupComponent } from './profile/add-notes-popup/add-notes-popup.component';
+import { CaseActionComponent } from './profile/case-action/case-action.component';
 
 @NgModule({
     declarations: [
@@ -23,7 +24,8 @@ import { AddNotesPopupComponent } from './profile/add-notes-popup/add-notes-popu
         ClinicianProfileComponent,
         LicenseComponent,
         ParticipantProfileComponent,
-        AddNotesPopupComponent
+        AddNotesPopupComponent,
+        CaseActionComponent
     ],
     imports: [
         CommonModule,
@@ -40,7 +42,8 @@ import { AddNotesPopupComponent } from './profile/add-notes-popup/add-notes-popu
     providers: [],
     entryComponents: [
         LicenseComponent,
-        AddNotesPopupComponent
+        AddNotesPopupComponent,
+        CaseActionComponent
     ],
 })
 export class UserModule { }

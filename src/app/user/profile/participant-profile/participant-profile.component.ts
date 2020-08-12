@@ -6,6 +6,7 @@ import { UserService } from '../../user.service';
 import { NewCaseComponent } from 'src/app/common/new-case/new-case.component';
 import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
+import { CaseActionComponent } from '../case-action/case-action.component';
 
 @Component({
   selector: 'app-participant-profile',
@@ -141,7 +142,10 @@ caseQuestionAndAnswer:any[]=[];
           this.caseDetailsList[this.selectedIndex].caseStatus = data.status;
           this.isButtonDisabled = true;
           this.closeConfirm = false;
-        }        
+        }   
+        else if(data.status == Constants.Exists){
+          this.notifier.notify('error', 'This Case cannot be closed');
+        }
       });
   }
   closeCase() {
@@ -162,6 +166,18 @@ caseQuestionAndAnswer:any[]=[];
         this.caseDetailsList[this.selectedIndex].notesArray = this.caseNotes;
       }
     })
+  }
+
+
+  addAction() {
+    this.modalOption.backdrop = 'static';
+    this.modalOption.keyboard = false;
+    this.modalOption.size = 'lg';
+    this.modalOption.windowClass = 'invitestyle';
+    const dialogRef = this.modalService.open(CaseActionComponent, this.modalOption);
+    dialogRef.componentInstance.casedata = { caseName: this.caseName, caseCode: this.caseCode, participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId};
+    dialogRef.result.then((result) => {
+    });
   }
   
 

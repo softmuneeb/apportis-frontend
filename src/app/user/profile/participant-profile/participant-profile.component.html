@@ -59,7 +59,7 @@
       <div style="width: 90%;"><span>{{list.issueCategoryName}} #{{list.case_number}}</span></div>
       <span style="font-size: 14px;">Registered by {{list.createUserName}}</span>
       <span style="float: right;" [ngClass]="list.caseStatus">{{list.caseStatus}}</span><br>
-      <span style="font-size: 14px;">on {{list.update_ts}}</span>
+      <span style="font-size: 14px;">on {{list.update_ts | date:'dd MMM yyyy'}}</span>
       <!-- <hr> -->
     </div>
 
@@ -86,7 +86,7 @@
           </div>
 
           <div class="col-xs-6 col-sm-8 col-lg-8" style="text-align: right;">
-            <button class="btn btn-apportis-primary-theme" [disabled]="isButtonDisabled || caseId == 0">Action</button>&nbsp;
+            <button class="btn btn-apportis-primary-theme" (click)="addAction()" [disabled]="isButtonDisabled || caseId == 0">Action</button>&nbsp;
             <button class="btn btn-apportis-primary-theme"  (click)="closeCase()" [disabled]="isButtonDisabled || caseId == 0">Close</button>&nbsp;
             <button class="btn btn-apportis-primary-theme" (click)="EditCase(caseCode)" [disabled]="isButtonDisabled || caseId == 0">Edit Case</button>&nbsp;
           </div>

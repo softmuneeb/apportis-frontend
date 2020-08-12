@@ -282,6 +282,19 @@ refreshCaseNoteList(caseId){
   return this.http.get(this.caseApiUrl + "/caseNoteList?caseId=" + caseId);
 }
 
+getActionTypeList(caseId){
+  return this.http.get(this.caseApiUrl + "/getActionTypeList?caseId=" + caseId);
+}
+
+getActionTypeOptions(actionTypeId){
+  return this.http.get(this.caseApiUrl + "/getActionTypeOptions?actionTypeId=" + actionTypeId);
+}
+
+saveAction(actionInfo){
+  return this.http.post(this.caseApiUrl + '/saveAction', actionInfo);
+
+}
+
 
 closeCase(caseId){
   return this.http.post(this.caseApiUrl + '/closeCase', caseId );
