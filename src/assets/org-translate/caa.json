@@ -354,6 +354,7 @@
     "CaseActionNote": "Case action note :",
     "NotesCreateBy":"Notes created by",
     "CreateBy":"Created by",
+    "UserDeleteerrorrelatedCases":"You cannot delete this user , since the user is already associated with existing case(s)!",
 
 
 

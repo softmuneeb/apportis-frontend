@@ -102,7 +102,6 @@ export class NewCaseComponent implements OnInit {
                     var a = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks }
                     this.question_answer.push(a);
                     this.is_answered = true
-                    console.log("assasasasas", this.question_answer)
 
                   }
 
@@ -393,7 +392,7 @@ debugger;
 
     const qid = event.event.issueQuestionId;
     const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
-
+debugger;
     if (event.type == Constants.Radio) {
 
       if (event.event.answerText != Constants.Other) {

@@ -354,11 +354,11 @@
     "AddCase":"Add Case",
 "CaseActionNote": "Case action note :",
 "NotesCreateBy":"Notes created by",
+"UserDeleteerrorrelatedCases":"You cannot delete this user , since the user is already associated with existing case(s)!",
+
+
+
 "CreateBy":"Created by",
-
-
-
-
     "FoodandShelter":"Food & Shelters",
     "Documents":"Documents",
     "Agency":"Agency",

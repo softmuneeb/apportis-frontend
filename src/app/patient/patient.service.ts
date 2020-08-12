@@ -60,6 +60,16 @@ export class PatientService {
         return this.http.delete(this.baseUrl + '/patient/?userid=' + id);
     }
 
+    
+
+
+    public ValidCasesAvailabelwithPatient(id: number) {
+        return this.http.get(this.baseUrl + '/patient/case/casesavailable/?userid=' + id);
+    }
+
+
+
+    
     public getPatientNote(id: number) {
         return this.http.get(this.baseUrl + '/patient/note/?userid=' + id);
     }

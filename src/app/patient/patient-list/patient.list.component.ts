@@ -37,8 +37,8 @@ export class PatientListComponent implements OnInit {
   patientData: any = null;
   userData: UserInfo = new UserInfo();
   isCAA: boolean = false;
-  ClientLabel: string = Constants.Client;
-  ClinicianLabel: string = Constants.Clinician;
+  ClientLabel: string = this.translateOrgSpecific.transform("Client")    ;
+  ClinicianLabel: string = this.translateOrgSpecific.transform("Clinician") ;
   isCaseManagement: boolean = false;
   constructor(
     private adminService: AdminService
@@ -69,20 +69,12 @@ export class PatientListComponent implements OnInit {
 
     if (this.userService.CurrentUser) {
 
-      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-        this.ClientLabel = Constants.Participants;
-        this.ClinicianLabel = Constants.CaseManager;
 
-      }
     }
     else {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-            this.ClientLabel = Constants.Participants;
-            this.ClinicianLabel = Constants.CaseManager;
 
-          }
           userLoaded.unsubscribe();
         }
       })
@@ -161,25 +153,55 @@ export class PatientListComponent implements OnInit {
   }
 
   delete() {
-    this.patientService.deletePatient(this.itemTobeDeleted.patientId).subscribe(
-      (data: any) => {
-        if (data.status == Constants.Success) {
 
-          this.loadPatients();
-          this.notifier.notify('success', this.ClientLabel +this.translateOrgSpecific.transform("InformationDeleteMessage"))
-        }
-        else if (data.status == Constants.Exists) {
-          this.notifier.notify('error', this.translateOrgSpecific.transform("DeleteUserErrorMessageRelatedAppoinment"))
-
-        }
-        else if (data.status == Constants.CheckedIn) {
-          this.notifier.notify('error', this.translateOrgSpecific.transform("CannotDeleteUserMessage"))
+    if(this.isCaseManagement){
+      this.patientService.ValidCasesAvailabelwithPatient(this.itemTobeDeleted.patientId).subscribe(
+        (data: any) => {
+        debugger;
+        if(data==""){
+          this.DeleteMethod();
+          this.deleteConfirm = false;
 
         }
-        this.deleteConfirm = false;
-      }
-    )
+        else{
+          this.notifier.notify('error', this.translateOrgSpecific.transform("UserDeleteerrorrelatedCases"))
+
+        }
+        });
+    }
+    else{
+      this.DeleteMethod();
+    }
+    
+
   }
+DeleteMethod(){
+  this.patientService.deletePatient(this.itemTobeDeleted.patientId).subscribe(
+    (data: any) => {
+
+
+      if (data.status == Constants.Success) {
+
+        this.loadPatients();
+        this.notifier.notify('success', this.ClientLabel +this.translateOrgSpecific.transform("InformationDeleteMessage"))
+      }
+      else if (data.status == Constants.Exists) {
+        this.notifier.notify('error', this.translateOrgSpecific.transform("DeleteUserErrorMessageRelatedAppoinment"))
+
+      }
+      else if (data.status == Constants.CheckedIn) {
+        this.notifier.notify('error', this.translateOrgSpecific.transform("CannotDeleteUserMessage"))
+
+      }
+      this.deleteConfirm = false;
+    }
+  );
+}
+
+
+
+
+
 
   confirmDelete(patient) {
     this.deleteConfirm = true;

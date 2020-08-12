@@ -17,7 +17,7 @@
 </div>
 <div class="row" style="margin:15px;">
     <div class="col-md-6">
-        <label>{{ClientLabel}} name</label>
+        <label>{{ClientLabel}}  {{'Name' | translateOrgSpecific}}</label>
         <input (keyup)="patientNameChanged()" [(ngModel)]="patientName" style="width:100%" type="text"
             class="form-control">
     </div>
@@ -49,7 +49,7 @@
                     <a title="Edit" class="grid-link" (click)="editUser(pl)">
                         <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true"></i></span>
                     </a>
-                    <a title="Profile" class="grid-link" *ngIf="isCaseManagement">
+                    <a title="Profile" class="grid-link" *ngIf="isCaseManagement && role == ClinicianLabel">
                         <span class="grid-icon">
                             
                            <a href="app/user/participant-profile/{{pl.patientId}}"> <i class="fas fa-user-alt" aria-hidden="true"></i> </a> 
