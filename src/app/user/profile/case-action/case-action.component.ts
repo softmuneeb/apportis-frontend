@@ -20,12 +20,12 @@ export class CaseActionComponent implements OnInit {
   isOtherChoice: boolean =false;
   notes: string;
   caseAction = new CaseAction();
+  caseActionId: number = 0;
 
   constructor(private userService: UserService
     , public activeModal: NgbActiveModal) { }
 
   ngOnInit() {
-    console.log(this.casedata,'casedata')
     this.loadActionTypes();
   }
 
@@ -33,33 +33,51 @@ export class CaseActionComponent implements OnInit {
     this.activeModal.close();
   }
 
+  getSavedActionData(){
+    this.userService.getSavedActionData(this.casedata.caseId).subscribe((data: any) => {
+      this.caseAction = data;
+      if(data){
+        this.caseActionId = data.caseActionId;
+        this.actionTypeId = data.actionTypeId;
+        this.actionId = data.actionId;
+        this.notes = data.notes;
+      }
+
+    
+    })
+  }
+
   private loadActionTypes() {
     this.userService.getActionTypeList(this.casedata.caseId).subscribe((actionType: any) => {
-      this.actionTypeList = actionType;console.log(actionType,'actiontype')
+      this.actionTypeList = actionType;
+      if(this.actionTypeList){
+        this.actionTypeId = this.actionTypeList[0].actionTypeId;
+      }      
+      this.getSavedActionData();
     });
   }
 
   actionTypeChange(actionTypeId){
-    console.log(actionTypeId,'data')
     this.userService.getActionTypeOptions(actionTypeId).subscribe((actionTypeOptions: any) => {
       this.actionTypeOptions = actionTypeOptions;
-      console.log(actionTypeOptions,'actionTypeOptions')
     })
   }
 
   actionChange(action){
     this.actionId = action.actionId;
-    console.log(action.actionId,'actionid')
     this.isOtherChoice = action.actionName == Constants.Other? true : false;
   }
 
   saveAction(){
+    this.caseAction.caseActionId = this.caseActionId;
     this.caseAction.actionTypeId = this.actionTypeId;
     this.caseAction.actionId = this.actionId;
     this.caseAction.notes = this.notes;
-    console.log(this.caseAction,'save')
+    this.caseAction.caseId = this.casedata.caseId;
     this.userService.saveAction(this.caseAction).subscribe((result: any) => {
-      console.log(result,'result');
+      if(result.caseActionId){
+        this.activeModal.close(result);
+      }
     });
   }
 

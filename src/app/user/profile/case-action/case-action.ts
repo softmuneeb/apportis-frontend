@@ -5,4 +5,5 @@ export class CaseAction {
     caseId: number;
     remarks: string;
     agencyId: number;
+    caseActionId: number;
 }

@@ -4,12 +4,12 @@
 <div  class="col-md-6" style="margin-bottom: 10px;">
   <label>Action Type</label>
   <ejs-dropdownlist [dataSource]='actionTypeList' [(ngModel)]="actionTypeId" (select)="actionTypeChange($event.itemData.actionTypeId)"
-    [fields]="{ text: 'actionTypeName', value: 'actionTypeId' }" [placeholder]=actionTypePlaceHolder></ejs-dropdownlist>
+    [fields]="{ text: 'actionTypeName', value: 'actionTypeId' }" [placeholder]=actionTypePlaceHolder [value]="actionTypeId"></ejs-dropdownlist>
 </div>
 <div class="col-md-11">
   <div *ngFor="let action of actionTypeOptions;  index as i" class="actions">
     <label>
-      <input name="actions" type="radio" [value]="action.actionId" (change)="actionChange(action)" />
+      <input name="action" type="radio" [value]="action.actionId" (change)="actionChange(action)" [(ngModel)]="actionId"/>
       {{action.actionName}} <br>
     </label>
 

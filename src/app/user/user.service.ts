@@ -299,4 +299,9 @@ saveAction(actionInfo){
 closeCase(caseId){
   return this.http.post(this.caseApiUrl + '/closeCase', caseId );
 }
+
+getSavedActionData(caseId){
+  return this.http.get(this.caseApiUrl + '/caseActionInfo?caseId='+ caseId );
+}
+
 }

@@ -178,6 +178,10 @@ caseQuestionAndAnswer:any[]=[];
     const dialogRef = this.modalService.open(CaseActionComponent, this.modalOption);
     dialogRef.componentInstance.casedata = { caseName: this.caseName, caseCode: this.caseCode, participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId};
     dialogRef.result.then((result) => {
+      if(result && result.caseActionId){
+        this.notifier.notify('success', 'Action saved successfully');
+        this.refreshCaseList(this.caseId);
+      }
     });
   }
   
