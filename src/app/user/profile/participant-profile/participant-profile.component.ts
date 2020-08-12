@@ -143,8 +143,12 @@ caseQuestionAndAnswer:any[]=[];
           this.isButtonDisabled = true;
           this.closeConfirm = false;
         }   
-        else if(data.status == Constants.Exists){
-          this.notifier.notify('error', 'This Case cannot be closed');
+        else if(data.status == Constants.ExistsAppointment){
+          this.notifier.notify('error', 'You can not  close this case,since it is already associated with existing appointment(s)!');
+          this.closeConfirm = false;
+        }
+        else if(data.status == Constants.ExistsWaitingRoom){
+          this.notifier.notify('error', 'You can not  close this case,since it is already associated with waitng room!');
           this.closeConfirm = false;
         }
       });
