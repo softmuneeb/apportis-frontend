@@ -121,7 +121,7 @@
           <label *ngIf="!data.isAppoinment && !data.caseactionId">Case Note on {{data.noteDate | date:'dd MMM yyyy hh:mm a'}}</label>
           <label *ngIf="data.caseactionId > 0">Action Note on {{data.noteDate | date:'dd MMM yyyy hh:mm a'}}</label>
           <div>
-            <label> {{'NotesCreateBy' | translateOrgSpecific}}: {{data.firstName}} {{data.lastName}}</label>
+            <label> {{'CreateBy' | translateOrgSpecific}}: {{data.firstName}} {{data.lastName}}</label>
           </div>
           
           <div>
