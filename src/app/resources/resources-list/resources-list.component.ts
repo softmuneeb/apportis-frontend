@@ -200,7 +200,7 @@ export class ResourcesListComponent implements OnInit {
         }
         ))
         this.selectedagent =  this.agencyType[0].agencyTypeId;
-        console.log("agencyt", this.agencyType)
+        //console.log("agencyt", this.agencyType)
       }
     )
     
