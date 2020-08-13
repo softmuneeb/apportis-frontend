@@ -1,6 +1,7 @@
 <div class="row page-header">
   <div class="col-md-9">
-    <span>Client Profile - {{fullName}}, {{age}} {{gender}}</span>
+    <span>{{'ClientProfile' | translateOrgSpecific}} - {{fullName}}</span>
+    <span *ngIf="age">, {{age}}</span>&nbsp;<span *ngIf="gender">{{gender}}</span>
   </div>
 </div>
 <div>
@@ -13,14 +14,14 @@
     </div>
     <div class="col-md-5">
       <div><label class="nameLabel">{{fullName}}</label></div>
-      <div><span style="margin-left: 0.5rem;" *ngIf="age">{{age}} Years</span></div>
+      <div><span style="margin-left: 0.5rem;" *ngIf="age">{{age}} {{'Years' | translateOrgSpecific}}</span></div>
       <div class="row" style="position: absolute;bottom: 0px;padding-left: 0.5rem;">
         <div class="col-xs-6 col-sm-6 col-lg-6">
-          <span style="font-size: 13px;">Phone number</span> <br>
+          <span style="font-size: 13px;">{{'PhoneNumber' | translateOrgSpecific}}</span> <br>
           <span>{{patientDetails.phoneNumber | tel}}</span>
         </div>
         <div class="col-xs-6 col-sm-6 col-lg-6">
-          <span style="font-size: 13px;">E-mail</span> <br>
+          <span style="font-size: 13px;">{{'Email' | translateOrgSpecific}}</span> <br>
           <span>{{patientDetails.email}}</span>
         </div>
       </div>
@@ -28,7 +29,7 @@
     <div class="col-md-5" style="padding-left: 55px;">
       <div class="row">
         <div class="col-md-4">
-          <span style="font-size: 13px;">County</span><br>
+          <span style="font-size: 13px;">{{'County' | translateOrgSpecific}}</span><br>
           <span><b>{{patientDetails.county}}</b></span>
         </div>
         <div class="col-md-8" style="margin-top: 10px;text-align: right;">
@@ -68,10 +69,10 @@
 
     <div class="caseDisp" *ngFor="let list of caseDetailsList; index as i"
       (click)="onClick(i,list)" [ngClass]="{'highlight': selectedIndex === i}">
-      <div style="width: 90%;"><span>{{list.issueCategoryName}} #{{list.case_number}}</span></div>
-      <span style="font-size: 14px;">Registered by {{list.createUserName}}</span>
+      <div style="width: 90%;"><span>{{list.issueCategoryName}}</span></div>
+      <span style="font-size: 14px;">{{'RegisteredBy' | translateOrgSpecific}} {{list.createUserName}}</span>
       <span style="float: right;" [ngClass]="list.caseStatus">{{list.caseStatus}}</span><br>
-      <span style="font-size: 14px;">on {{list.update_ts | date:'dd MMM yyyy'}}</span>
+      <span style="font-size: 14px;">{{'on' | translateOrgSpecific}} {{list.update_ts | date:'MMMM dd, yyyy hh:mm a'}}</span>
       <!-- <hr> -->
     </div>
 
@@ -81,26 +82,25 @@
     <ul class="nav nav-tabs" id="myTab" role="tablist">
       <li class="nav-item">
         <a class="nav-link active heading" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home"
-          aria-selected="true">Case details</a>
+          aria-selected="true">{{'CaseDetails' | translateOrgSpecific}}</a>
       </li>
       <li class="nav-item">
         <a class="nav-link heading" id="notes-tab" data-toggle="tab" href="#note" role="tab" aria-controls="note"
-          aria-selected="false">Notes</a>
+          aria-selected="false">{{'Notes' | translateOrgSpecific}}</a>
       </li>
 
     </ul>
     <div class="tab-content" id="myTabContent">
       <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
         <div class="row" style="margin-top:10px">
-          <div class="col-xs-6 col-sm-4 col-lg-4">
-            <label class="caseHeading">{{caseName}}</label>&nbsp;
-            <label *ngIf="caseCode"> #{{caseCode}}</label>
+          <div class="col-xs-5 col-sm-3 col-lg-3">
+            <label class="caseHeading">{{caseName}}</label>
           </div>
 
-          <div class="col-xs-6 col-sm-8 col-lg-8" style="text-align: right;">
-            <button class="btn btn-apportis-primary-theme" (click)="addAction()" [disabled]="isButtonDisabled || caseId == 0">Action</button>&nbsp;
-            <button class="btn btn-apportis-primary-theme"  (click)="closeCase()" [disabled]="isButtonDisabled || caseId == 0">Close</button>&nbsp;
-            <button class="btn btn-apportis-primary-theme" (click)="EditCase(caseCode)" [disabled]="isButtonDisabled || caseId == 0">Edit Case</button>&nbsp;
+          <div class="col-xs-7 col-sm-9 col-lg-9" style="text-align: right;">
+            <button class="btn btn-apportis-primary-theme" (click)="addAction()" [disabled]="isButtonDisabled || caseId == 0">{{'Assistance' | translateOrgSpecific}}</button>&nbsp;
+            <button class="btn btn-apportis-primary-theme"  (click)="closeCase()" [disabled]="isButtonDisabled || caseId == 0">{{'Close' | translateOrgSpecific}}</button>&nbsp;
+            <button class="btn btn-apportis-primary-theme" (click)="EditCase(caseCode)" [disabled]="isButtonDisabled || caseId == 0">{{'EditCase' | translateOrgSpecific}}</button>&nbsp;
           </div>
         </div>
 
@@ -133,18 +133,18 @@
 
       <div class="tab-pane fade" id="note" role="tabpanel" aria-labelledby="notes-tab">
         <div class="addNotesBtn">
-          <button class="btn btn-apportis-primary-theme" (click)="addNotes()" [disabled]="isButtonDisabled || caseId == 0">Add Notes</button>
+          <button class="btn btn-apportis-primary-theme" (click)="addNotes()" [disabled]="isButtonDisabled || caseId == 0">{{'AddNotes' | translateOrgSpecific}}</button>
         </div>
         <div *ngFor="let data of caseNotes; index as i" style="margin-top: 15px;">
-          <label *ngIf="data.isAppoinment">Appointment completed on {{data.noteDate | date:'dd MMM yyyy hh:mm a'}}</label>
-          <label *ngIf="!data.isAppoinment && !data.caseactionId">Case Note on {{data.noteDate | date:'dd MMM yyyy hh:mm a'}}</label>
-          <label *ngIf="data.caseactionId > 0">Action Note on {{data.noteDate | date:'dd MMM yyyy hh:mm a'}}</label>
+          <label *ngIf="data.isAppoinment">{{'AppointmentCompletedOn' | translateOrgSpecific}} {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
+          <label *ngIf="!data.isAppoinment && !data.caseactionId">{{'CaseNoteOn' | translateOrgSpecific}} {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
+          <label *ngIf="data.caseactionId > 0">{{'ActionNoteOn' | translateOrgSpecific}} {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
           <div>
             <label> {{'CreateBy' | translateOrgSpecific}}: {{data.firstName}} {{data.lastName}}</label>
           </div>
           
           <div>
-            <label>Notes : {{data.notes}}</label>
+            <label>{{'Notes' | translateOrgSpecific}} : {{data.notes}}</label>
           </div>
         </div>
 
@@ -158,15 +158,15 @@
 <div class="info-popup" style="width:315px;" *ngIf="closeConfirm">
   <div style="margin:12px;">
       <div style="margin-left:10px;">
-          <div>Are you sure you want to close this case?</div>
+          <div>{{'CloseCaseConfirmMsg' | translateOrgSpecific}}</div>
       </div>
       <div style="margin-top: 10px;margin-left: 10px;">
           <button style="width:100px;display: inline-block;margin-top:0px;"
               class="btn btn-apportis-primary-theme btn-block"
-              (click)="close()">Confirm</button>
+              (click)="close()">{{'Confirm' | translateOrgSpecific}}</button>
           <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
               class="btn btn-apportis-primary-theme btn-block" appTeme
-              (click)="cancelClose()">Cancel</button>
+              (click)="cancelClose()">{{'Cancel' | translateOrgSpecific}}</button>
       </div>
   </div>
 </div>

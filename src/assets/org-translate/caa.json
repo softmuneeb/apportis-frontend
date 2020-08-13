@@ -366,5 +366,15 @@
     "Services":"Services",
     "Eligibility":"Eligibility/Availability",
     "Hours":"Hours",
-    "FoodandShelterFacilities":"Food & Shelters Facilities"
+    "FoodandShelterFacilities":"Food & Shelters Facilities",
+    "ClientProfile":"Participant Profile",
+    "Years":"Years",
+    "RegisteredBy":"Registered by",
+    "CaseDetails":"Case details",
+    "Assistance":"Assistance",
+    "AddNotes":"Add Notes",
+    "AppointmentCompletedOn":"Appointment completed on",
+    "CaseNoteOn":"Case Note on",
+    "ActionNoteOn":"Action Note on",
+    "CloseCaseConfirmMsg":"Are you sure you want to close this case?"
 }

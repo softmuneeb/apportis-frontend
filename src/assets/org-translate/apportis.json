@@ -366,7 +366,11 @@
     "Eligibility":"Eligibility/Availability",
     "Hours":"Hours",
     "FoodandShelterFacilities":"Food & Shelters Facilities",
-    "ErrorMessageForEditCase": "You cannot edit this case."
+    "ErrorMessageForEditCase": "You cannot edit this case.",
+    "ClientProfile":"Client Profile",
+    "Years":"Years",
+    "RegisteredBy":"Registered by",
+    "CaseDetails":"Case details"
 
 
 }
