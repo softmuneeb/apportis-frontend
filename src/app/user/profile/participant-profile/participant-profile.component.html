@@ -138,7 +138,7 @@
         <div *ngFor="let data of caseNotes; index as i" style="margin-top: 15px;">
           <label *ngIf="data.isAppoinment">{{'AppointmentCompletedOn' | translateOrgSpecific}} {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
           <label *ngIf="!data.isAppoinment && !data.caseactionId">{{'CaseNoteOn' | translateOrgSpecific}} {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
-          <label *ngIf="data.caseactionId > 0">{{'ActionNoteOn' | translateOrgSpecific}} {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
+          <label *ngIf="data.caseactionId > 0">{{'AssistanceNoteOn' | translateOrgSpecific}} {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
           <div>
             <label> {{'CreateBy' | translateOrgSpecific}}: {{data.firstName}} {{data.lastName}}</label>
           </div>
