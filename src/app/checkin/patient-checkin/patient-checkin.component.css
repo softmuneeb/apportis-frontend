@@ -26,4 +26,7 @@ th,td{
     flex-direction: row;
     flex-wrap: wrap;
   }
-
+  .cls-width{
+    width:17rem;
+    margin-left: 5px;
+}

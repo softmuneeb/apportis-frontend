@@ -50,7 +50,7 @@
                             <td>
                                 <div *ngIf="!isCaseManagement"> {{pList.patientName}} </div>
                                 
-                                <div *ngIf="isCaseManagement"> <a href="app/user/participant-profile/{{pList.patientId}}" class="grid-link mr-2">
+                                <div *ngIf="isCaseManagement"> <a href="app/user/participant-profile/{{pList.patientId}}" target="_blank" style="text-decoration: underline;" class="grid-link mr-2">
                                         {{pList.patientName}} </a>
 
                                 </div>

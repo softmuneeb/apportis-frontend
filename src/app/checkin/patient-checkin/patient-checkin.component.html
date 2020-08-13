@@ -8,9 +8,7 @@
 <div class="row" *ngIf="isCaseManagement && !is_availabel_checkininfo">
   <div class="col-md-10">
     <div class="card-data" style="margin-top: 10px;" >
-      <div *ngFor="let anList of selectedCases; index as i">
-        <div>
-    
+      <div *ngFor="let anList of selectedCases; index as i" class="cls-width">   
           <div  name="anList.id">
             <div class="row">
               <div class="col-md-2">
@@ -19,14 +17,12 @@
               </div>
               <div class="col-md-10">
                 {{anList.issueCategoryName}}<br>
-                <label>{{anList.countyName}} {{anList.create_ts | date: 'dd-MMM-yyyy'}}</label>
+                <label>{{anList.countyName}} {{anList.create_ts | date: 'MMMM dd, yyyy'}}</label>
               </div>
     
             </div>
-          </div>
-    
-        </div>
-      </div>
+          </div>  
+     </div>
      
     
     </div>
