@@ -205,7 +205,7 @@ export class NewCaseComponent implements OnInit {
     })
   }
   getCaseList() {
-    this.appointmentService.getCaseList().subscribe(
+    this.appointmentService.getissueCategoryList().subscribe(
       (data: any) => {
         this.caseList = data;
       }
