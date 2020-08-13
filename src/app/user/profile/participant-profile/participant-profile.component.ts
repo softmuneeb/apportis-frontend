@@ -51,6 +51,11 @@ caseQuestionAndAnswer:any[]=[];
   getParicipantDetails() {
     this.userService.getParicipantDetails(this.patientId).subscribe((result: any) => {
       if (result) {
+        console.log("firstDiv",result)
+        if (result.questionAndAnswer.length > 0 ) {
+
+        }
+  
         this.patientDetails = result;
         this.fullName = result.firstName + ' ' + result.lastName;
         this.age = result.age;
@@ -61,6 +66,7 @@ caseQuestionAndAnswer:any[]=[];
 
   getParicipantCaseDetails() {
     this.userService.getParicipantCaseDetails(this.patientId).subscribe((result: any) => {
+      console.log("result",result);
       if (result.length != 0) {
         this.caseDetailsList = result;console.log(result,'casedetails')
         this.initialTabData(this.selectedIndex)

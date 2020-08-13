@@ -157,7 +157,6 @@ export class PatientListComponent implements OnInit {
     if(this.isCaseManagement){
       this.patientService.ValidCasesAvailabelwithPatient(this.itemTobeDeleted.patientId).subscribe(
         (data: any) => {
-        debugger;
         if(data==""){
           this.DeleteMethod();
           this.deleteConfirm = false;
@@ -183,7 +182,7 @@ DeleteMethod(){
       if (data.status == Constants.Success) {
 
         this.loadPatients();
-        this.notifier.notify('success', this.ClientLabel +this.translateOrgSpecific.transform("InformationDeleteMessage"))
+        this.notifier.notify('success', this.ClientLabel + " " +this.translateOrgSpecific.transform("InformationDeleteMessage"))
       }
       else if (data.status == Constants.Exists) {
         this.notifier.notify('error', this.translateOrgSpecific.transform("DeleteUserErrorMessageRelatedAppoinment"))

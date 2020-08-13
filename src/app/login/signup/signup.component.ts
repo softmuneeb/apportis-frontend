@@ -49,6 +49,7 @@ export class SignupComponent implements OnInit {
   submitted: boolean = false;
   orgUrl: string = null;
   orgName: string = null;
+  questionIds: any[] = [];
   // IssueCategory: any = [];
   eligibilityQuestionAnswer: any = [];
   Countylist: any;
@@ -76,7 +77,7 @@ export class SignupComponent implements OnInit {
       'lastName': new FormControl(this.signupInfo.lastName, [Validators.required]),
       'phoneNumber': new FormControl(this.signupInfo.phoneNumber,),
       'email': new FormControl(this.signupInfo.email, [Validators.required, Validators.email]),
-      'age': new FormControl(this.signupInfo.age,),
+      // 'age': new FormControl(this.signupInfo.age,),
       'dob': new FormControl(this.signupInfo.dob, [Validators.required]),
 
 
@@ -96,7 +97,11 @@ export class SignupComponent implements OnInit {
   GetDefaultQuestionAnswer(orgid) {
     this.userService.GetDefaultQuestionAnswer(orgid).subscribe((data: any) => {
       this.eligibilityQuestionAnswer = data;
+      console.log("data", data)
       this.no_of_questio = this.eligibilityQuestionAnswer.length;
+      this.eligibilityQuestionAnswer.forEach(element => {
+        this.questionIds.push(element.issueQuestionId)
+      });
 
     });
   }
@@ -108,19 +113,19 @@ export class SignupComponent implements OnInit {
   }
   //find Age
   onValueChange(event) {
-    this.age = 0;
-    if (event) {
-      const today = new Date();
-      const birthDate = new Date(event);
-      this.age = today.getFullYear() - birthDate.getFullYear();
-      const Month = today.getMonth() - birthDate.getMonth();
-      if (Month < 0 || (Month === 0 && today.getDate() < birthDate.getDate())) {
-        this.age--;
-      }
-    }
-    this.signupForm.patchValue({
-      'age': this.age
-    });
+    //   this.age = 0;
+    //   if (event) {
+    //     const today = new Date();
+    //     const birthDate = new Date(event);
+    //     this.age = today.getFullYear() - birthDate.getFullYear();
+    //     const Month = today.getMonth() - birthDate.getMonth();
+    //     if (Month < 0 || (Month === 0 && today.getDate() < birthDate.getDate())) {
+    //       this.age--;
+    //     }
+    //   }
+    //   this.signupForm.patchValue({
+    //     'age': this.age
+    //   });
   }
 
 
@@ -146,30 +151,63 @@ export class SignupComponent implements OnInit {
 
   }
 
-  // Answer Choice change
   onChange(event) {
+    debugger;
 
     const qid = event.event.issueQuestionId;
     const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
 
-    if (found) {
-      this.question_answer.splice(this.question_answer.indexOf(found), 1);
-      this.question_answer.push(event.event)
 
+
+    if (found) {
+      if (event.type == Constants.Radio) {
+        this.question_answer.splice(this.question_answer.indexOf(found), 1);
+        this.question_answer.push(event.event)
+      }
+      else if (event.type == Constants.Check) {
+        debugger;
+
+        if (event.event.isChecked) {
+          this.question_answer.push(event.event)
+
+        }
+
+        else {
+          if (event.event.answerText == Constants.Other) {
+            this.is_others_check = false;
+
+          }
+          var index = this.question_answer.indexOf(found);
+          this.question_answer.splice(index, 1);
+        }
+
+
+      }
     }
     else {
 
       this.question_answer.push(event.event)
     }
 
+
+    const other_found = this.question_answer.find(ele => ele.answerText == Constants.Other);
+    if (other_found) {
+      this.is_others_check = true;
+
+    }
+    else {
+      this.is_others_check = false;
+
+    }
+
+
+
+
+
+
     this.checkAllQuestionAnswered(this.question_answer.length)
 
-    if (qid == 1) {
-      if (event.event.answerText == Constants.Other)
-        this.is_others_check = true;
-      else
-        this.is_others_check = false;
-    }
+
 
 
   }
@@ -182,10 +220,28 @@ export class SignupComponent implements OnInit {
 
 
   checkAllQuestionAnswered(answers_number) {
-    if (this.no_of_questio == answers_number)
-      this.all_answered = true;
-    else
-      this.all_answered = false;
+    var answered = true;
+    this.questionIds.forEach(element => {
+      const found = this.question_answer.find(ele => ele.issueQuestionId == element);
+      if (found) {
+        if (answered) {
+          this.all_answered = true;
+
+        }
+        else {
+          this.all_answered = false;
+
+        }
+      }
+      else {
+        this.all_answered = false;
+        answered = false;
+
+
+      }
+    });
+
+
 
 
   }
@@ -200,7 +256,7 @@ export class SignupComponent implements OnInit {
       this.signupInfo.email = this.signupForm.value.email;
       this.signupInfo.phoneNumber = this.signupForm.value.phoneNumber;
       this.signupInfo.dob = this.signupForm.value.dob;
-      this.signupInfo.age = this.signupForm.value.age;
+      // this.signupInfo.age = this.signupForm.value.age;
 
       this.signupInfo.countyId = this.county_id;
       if (this.is_others_check) {

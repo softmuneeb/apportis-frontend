@@ -365,7 +365,8 @@
     "Services":"Services",
     "Eligibility":"Eligibility/Availability",
     "Hours":"Hours",
-    "FoodandShelterFacilities":"Food & Shelters Facilities"
+    "FoodandShelterFacilities":"Food & Shelters Facilities",
+    "ErrorMessageForEditCase": "You cannot edit this case."
 
 
 }

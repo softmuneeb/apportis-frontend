@@ -22,7 +22,9 @@ export class Constants {
     public static Radio="Radio"
     public static Check="Check"
     public static Closed = "Closed"
-    public static AgencyReferredTo = "Agency referred to"
+    public static AgencyReferredTo = "Agency referred to";
+    public static  CheckBoxQuestion="Check Boxes";
+    public static RadioButtonType = "Radio Buttons";
 
     
 

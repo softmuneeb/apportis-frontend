@@ -4,7 +4,7 @@ export class SignUpInfo {
     phoneNumber: string;
     email:string;
     dob:string;
-    age:number;
+    age?:number;
     questionAndAnswer?:any[];
     orgId:number;
     countyId:number;

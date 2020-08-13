@@ -19,7 +19,7 @@ export class NewCaseComponent implements OnInit {
   public array: any[] = [];
   public caseList: any[] = [];
   public county: number = 0;
-  heading:string=this.transorgpipe.transform('NewCase')
+  heading: string = this.transorgpipe.transform('NewCase')
   caseCountyList: any[];
   selectedCases: any[] = [];
   newCase = new NewCase();
@@ -82,66 +82,96 @@ export class NewCaseComponent implements OnInit {
           this.loadPatients();
           if (this.participantId > 0) {
             this.signup_form_block.style.display = 'block';
-
           }
           else if (this.caseId > 0) {
-            this.heading=this.transorgpipe.transform('EditCase')
+            this.heading = this.transorgpipe.transform('EditCase')
 
             this.newCase.case_id = this.caseId
 
             this.appointmentService.GetNewCaseQuestions(this.newCase).subscribe(
               (data: any) => {
-                this.newCaseQuestions = data;
-                this.question_array_length = this.newCaseQuestions.length;
-                var question_array = [];
-                question_array = data;
-            
-                question_array.forEach(element => {
+                if (data.length > 0) {
+                  this.newCaseQuestions = data;
+                  this.question_array_length = this.newCaseQuestions.length;
+                  var question_array = []; 
+                  question_array = data;
 
-                  if (element.answer != null && element.answer != "") {
-                    var a = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks }
-                    this.question_answer.push(a);
-                    this.is_answered = true
+                //  Below foreach for save allready answered questions to question_answer array  
+                        //elementanswer== 0 means ,question have multipile answers(checkbox type)
+                        //elementanswer= null means ,question not answered(client created cases)
+                  question_array.forEach(element => {
+                    if (element.answer != null && element.answer != "") {
+                      if (element.answer == 0) {
+                        let index = 0; // index of checkbox answerlist
+                        element.checkboxAnswerChoiceIdList.forEach(obj => {
+
+                          var a = { answer: element.answer, 'answerChoiceId': obj, 'answerText': element.checkboxAnswerTextList[index], 'issueQuestionId': element.issueQuestionId, 'remarks': element.checkboxRemarkList[index], 'isChecked': true }
+                          this.question_answer.push(a);
+                          index++;
+                        });
+                        this.is_answered = true
+
+                      } else {
+                        var a = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks }
+                        this.question_answer.push(a);
+                      }
+
+                      this.is_answered = true
+
+                    }
+
+
+                  });
+
+                  // below code for question type radio buttons answer binding
+                  if (this.newCaseQuestions[0].questiontypeCd == Constants.RadioButtonType) {
+
+                    var qid = this.newCaseQuestions[0].issueQuestionId;
+
+                    var found = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
+
+                    if (!found) {
+                      this.is_others_choice = false;
+                    }
+
+                    if (!found) {
+
+                      found = this.question_answer.find(ele => ele.issueQuestionId == qid);
+                    }
+                    const index = this.question_answer.indexOf(found)
+                    if (this.question_answer[index].remarks != "" && this.question_answer[index].answerText == Constants.Other) {
+
+                      this.is_others_choice = true;
+                      this.othersReason = this.question_answer[index].remarks;
+                    }
+                    else {
+                      this.is_others_choice = false;
+
+                    }
+
+
 
                   }
+                  //Question type CheckBox, answer binding
+                  else if (this.newCaseQuestions[0].questiontypeCd == Constants.CheckBoxQuestion) {
+                    debugger;
+                    var question_id = this.newCaseQuestions[0].issueQuestionId;
+                    var other_found = this.question_answer.find(ele => ele.issueQuestionId == question_id && ele.answerText == Constants.Other);
 
+                    if (other_found)
+                      this.is_others_choice = true;
+                    this.othersReason = other_found.remarks;
+                    console.log("otherfound", other_found.remarks);
+                  }
 
-                });
-                var qid = this.newCaseQuestions[0].issueQuestionId;
-        
-                var found = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
-          
-                if(!found){
-                  this.is_others_choice = false;
-                }
-
-                if (!found) {
-
-                  found = this.question_answer.find(ele => ele.issueQuestionId == qid);
-                }
-                const index = this.question_answer.indexOf(found)
-                if (this.question_answer[index].remarks != "" && this.question_answer[index].answerText == Constants.Other) {
-
-                  this.is_others_choice = true;
-                  this.othersReason = this.question_answer[index].remarks;
-
-
-
-
-                }
-                else {
                   
-
-                  this.is_others_choice = false;
-
                 }
+                //No question found 
 
-
-
-
-
-                //sddsdsdd
-
+                else {
+                  this.notifier.notify('error',this.transorgpipe.transform('ErrorMessageForEditCase'));
+                  this.activeModal.close();
+                }
               });
           }
           else {
@@ -153,6 +183,8 @@ export class NewCaseComponent implements OnInit {
 
         }
         else {
+          this.heading = this.transorgpipe.transform('NewReason')
+
           this.signup_form_block.style.display = 'block';
 
           this.is_participant = true;
@@ -191,6 +223,7 @@ export class NewCaseComponent implements OnInit {
 
 
   cardClick(data) {
+    debugger;
     //Card select or not(color change)
     const index = this.caseList.indexOf(data);
     this.caseList[index].isHighlight = !this.caseList[index].isHighlight;
@@ -265,7 +298,7 @@ export class NewCaseComponent implements OnInit {
 
   }
   next() {
-debugger;
+    debugger;
     let found;
     let index;
     let qid;
@@ -392,7 +425,7 @@ debugger;
 
     const qid = event.event.issueQuestionId;
     const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
-debugger;
+    debugger;
     if (event.type == Constants.Radio) {
 
       if (event.event.answerText != Constants.Other) {
@@ -414,15 +447,18 @@ debugger;
     }
 
     else if (event.type == Constants.Check) {
-      this.is_answered = true;
 
       if (event.event.isChecked) {
         this.question_answer.push(event.event)
+        this.is_answered = true;
 
       }
 
       else {
-        this.question_answer.splice(this.question_answer.indexOf(found), 1);
+        var checkbox_datafind = this.question_answer.find(ele => ele.answerChoiceId == event.event.answerChoiceId);
+
+
+        this.question_answer.splice(this.question_answer.indexOf(checkbox_datafind), 1);
         var answer_found = this.question_answer.find(ele => ele.issueQuestionId == qid);
         if (!answer_found) {
 
@@ -432,7 +468,7 @@ debugger;
 
 
       }
-      var others_answer_found = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
+      var others_answer_found = this.question_answer.find(ele => ele.issueQuestionId == event.event.issueQuestionId && ele.answerText == Constants.Other);
       if (!others_answer_found) {
 
         this.is_others_choice = false;
@@ -464,6 +500,7 @@ debugger;
 
   ///client list popup
   ClientCardClick(data) {
+    debugger;
     const index = this.patients.indexOf(data)
 
     //for single selection
