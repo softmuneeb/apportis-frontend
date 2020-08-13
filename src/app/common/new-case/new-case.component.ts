@@ -406,7 +406,7 @@ export class NewCaseComponent implements OnInit {
       (data: any) => {
         if (data.status) {
 
-          this.notifier.notify('error', this.transorgpipe.transform('Cases') + " " + this.transorgpipe.transform('For') + " " + data.status + this.transorgpipe.transform('AlreadyExists'));
+          this.notifier.notify('error', this.transorgpipe.transform('Cases') + " " + this.transorgpipe.transform('For') + " " + data.status +" "+ this.transorgpipe.transform('AlreadyExists'));
         }
         else {
           this.notifier.notify('success', this.transorgpipe.transform('Cases') + " " + this.transorgpipe.transform('SavedSuccessfully'));
