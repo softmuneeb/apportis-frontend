@@ -13,38 +13,31 @@ export class CaseActionComponent implements OnInit {
 
   @Input() public casedata;
   public actionTypeList: any[];
+  public agencyReferredList: any[];
   actionTypePlaceHolder: string = 'select';
   actionTypeOptions: any[];
   actionId: number = 0;
   actionTypeId: number = 0;
+  agencyReferredId: number = 0;
   isOtherChoice: boolean =false;
   notes: string;
   caseAction = new CaseAction();
   caseActionId: number = 0;
+  prevIndex: number = 0;
+  isOther: boolean = false;
+  isAgency: boolean = false;
+  othersReason: string;
 
   constructor(private userService: UserService
     , public activeModal: NgbActiveModal) { }
 
   ngOnInit() {
     this.loadActionTypes();
+    this.loadAgencyReferred();
   }
 
   onCancel(){
     this.activeModal.close();
-  }
-
-  getSavedActionData(){
-    this.userService.getSavedActionData(this.casedata.caseId).subscribe((data: any) => {
-      this.caseAction = data;
-      if(data){
-        this.caseActionId = data.caseActionId;
-        this.actionTypeId = data.actionTypeId;
-        this.actionId = data.actionId;
-        this.notes = data.notes;
-      }
-
-    
-    })
   }
 
   private loadActionTypes() {
@@ -52,33 +45,65 @@ export class CaseActionComponent implements OnInit {
       this.actionTypeList = actionType;
       if(this.actionTypeList){
         this.actionTypeId = this.actionTypeList[0].actionTypeId;
-      }      
-      this.getSavedActionData();
+      }
+    });
+  }
+
+  loadAgencyReferred(){
+    this.userService.getAgencyReferredList(this.casedata.countyId).subscribe((agencyList: any) => {
+      this.agencyReferredList = agencyList;  
     });
   }
 
   actionTypeChange(actionTypeId){
     this.userService.getActionTypeOptions(actionTypeId).subscribe((actionTypeOptions: any) => {
       this.actionTypeOptions = actionTypeOptions;
+      if(this.actionTypeOptions){
+        this.actionId =  this.actionTypeOptions[0].actionId;
+      }
+    
     })
   }
 
-  actionChange(action){
+  actionChange(action, index){
     this.actionId = action.actionId;
-    this.isOtherChoice = action.actionName == Constants.Other? true : false;
+    if(action.actionName == Constants.Other){
+      action.isOther = true;
+      this.isOther = true;
+    }
+    else{
+      this.actionTypeOptions[this.prevIndex].isOther = false;
+      this.isOther = false;
+      this.othersReason = null;
+    }
+    if(action.actionName == Constants.AgencyReferredTo){
+      action.isAgencyRefered = true;
+      this.isAgency = true;
+    }
+    else{
+      this.actionTypeOptions[this.prevIndex].isAgencyRefered = false;
+      this.isAgency = false;
+      this.agencyReferredId = 0;
+    }
+    this.prevIndex = index;
   }
 
   saveAction(){
-    this.caseAction.caseActionId = this.caseActionId;
-    this.caseAction.actionTypeId = this.actionTypeId;
-    this.caseAction.actionId = this.actionId;
-    this.caseAction.notes = this.notes;
-    this.caseAction.caseId = this.casedata.caseId;
-    this.userService.saveAction(this.caseAction).subscribe((result: any) => {
-      if(result.caseActionId){
-        this.activeModal.close(result);
-      }
-    });
+   
+      this.caseAction.caseActionId = this.caseActionId;
+      this.caseAction.actionTypeId = this.actionTypeId;
+      this.caseAction.actionId = this.actionId;
+      this.caseAction.notes = this.notes;
+      this.caseAction.caseId = this.casedata.caseId;
+      this.caseAction.agencyId = this.agencyReferredId;
+      this.caseAction.remarks = this.othersReason;
+      this.userService.saveAction(this.caseAction).subscribe((result: any) => {
+        if(result.caseActionId){
+          this.activeModal.close(result);
+        }
+      });
+    
+   
   }
 
 }

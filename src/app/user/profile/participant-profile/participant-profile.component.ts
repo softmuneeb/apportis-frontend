@@ -28,6 +28,7 @@ export class ParticipantProfileComponent implements OnInit {
   caseCode: string;
   caseNotes: any[] = [];
   caseId: number = 0;
+  countyId: number;
   closeConfirm: boolean = false;
   caseTobeClosed: any;
   isButtonDisabled: boolean = false;
@@ -61,7 +62,7 @@ caseQuestionAndAnswer:any[]=[];
   getParicipantCaseDetails() {
     this.userService.getParicipantCaseDetails(this.patientId).subscribe((result: any) => {
       if (result.length != 0) {
-        this.caseDetailsList = result;
+        this.caseDetailsList = result;console.log(result,'casedetails')
         this.initialTabData(this.selectedIndex)
       }
     })
@@ -77,6 +78,7 @@ caseQuestionAndAnswer:any[]=[];
       element.noteDate = new Date(temp + ' UTC');
     });
     this.caseId = this.caseDetailsList[i].case_id;
+    this.countyId = this.caseDetailsList[i].county_id;
     this.isButtonDisabled = this.caseDetailsList[i].caseStatus == Constants.Closed ? true : false
   }
 
@@ -88,6 +90,7 @@ caseQuestionAndAnswer:any[]=[];
       this.caseName = data.issueCategoryName;
       this.caseNotes = data.notesArray;
       this.caseId = data.case_id;
+      this.countyId = data.county_id;
     }
     this.isButtonDisabled = data.caseStatus == Constants.Closed ? true : false;
   }
@@ -180,7 +183,7 @@ caseQuestionAndAnswer:any[]=[];
     this.modalOption.size = 'lg';
     this.modalOption.windowClass = 'invitestyle';
     const dialogRef = this.modalService.open(CaseActionComponent, this.modalOption);
-    dialogRef.componentInstance.casedata = { caseName: this.caseName, caseCode: this.caseCode, participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId};
+    dialogRef.componentInstance.casedata = { caseName: this.caseName, caseCode: this.caseCode, participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId, countyId:this.countyId};
     dialogRef.result.then((result) => {
       if(result && result.caseActionId){
         this.notifier.notify('success', 'Action saved successfully');

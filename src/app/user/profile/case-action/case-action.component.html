@@ -9,13 +9,19 @@
 <div class="col-md-11">
   <div *ngFor="let action of actionTypeOptions;  index as i" class="actions">
     <label>
-      <input name="action" type="radio" [value]="action.actionId" (change)="actionChange(action)" [(ngModel)]="actionId"/>
+      <input name="action" type="radio" [value]="action.actionId" (change)="actionChange(action, i)" [(ngModel)]="actionId"/>
       {{action.actionName}} <br>
     </label>
-
-    <!-- <div *ngIf="isOtherChoice">
+    <br>
+    <div *ngIf="action.isOther" style="margin-left: 10px;margin-right: 10px;">
       <input type="text" class="form-control" [(ngModel)]="othersReason" [ngModelOptions]="{standalone: true}">
-    </div> -->
+      <br>
+    </div>
+    <div class="col-md-6" *ngIf="action.isAgencyRefered" style="margin-left: 10px;margin-right: 10px;">
+      <ejs-dropdownlist [dataSource]='agencyReferredList' [(ngModel)]="agencyReferredId" 
+    [fields]="{ text: 'agencyName', value: 'agencyId' }" [placeholder]=actionTypePlaceHolder></ejs-dropdownlist>
+    <br>
+    </div>
 
   </div>
 </div>
@@ -27,7 +33,7 @@
 
 <div class="col-md-12 textArea">
   <label>Notes</label>
-  <textarea class="form-control" rows="6" [(ngModel)]="notes"></textarea>
+  <textarea class="form-control" rows="5" [(ngModel)]="notes"></textarea>
 </div>
 
 <div class="row">
@@ -37,7 +43,7 @@
   <div class="col-md-6" style="text-align: right;">
     <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit" (click)="onCancel()">{{ 'Cancel' | translateOrgSpecific }}</button>
     <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="saveAction()"
-      [disabled]="!notes">{{ 'Save' | translateOrgSpecific }}</button>
+      [disabled]="!notes || ((isOther && othersReason == null) || (isAgency && agencyReferredId == 0))">{{ 'Save' | translateOrgSpecific }}</button>
   </div>
 
 </div>

@@ -286,6 +286,10 @@ getActionTypeList(caseId){
   return this.http.get(this.caseApiUrl + "/getActionTypeList?caseId=" + caseId);
 }
 
+getAgencyReferredList(countyId){
+  return this.http.get(this.caseApiUrl + "/getAgencyReferredList?countyId=" + countyId);
+}
+
 getActionTypeOptions(actionTypeId){
   return this.http.get(this.caseApiUrl + "/getActionTypeOptions?actionTypeId=" + actionTypeId);
 }
