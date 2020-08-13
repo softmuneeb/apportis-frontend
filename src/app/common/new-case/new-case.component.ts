@@ -35,7 +35,9 @@ export class NewCaseComponent implements OnInit {
   question_answer: any[] = [];
   prev_clicked: boolean = false;
   othersReason: any;
+  otherCase: any;
   is_answered: boolean = false;
+  no_questions: boolean = false;
   constructor(public activeModal: NgbActiveModal
     , private appointmentService: AppointmentService
     , private notifier: NotifierService,
@@ -55,6 +57,8 @@ export class NewCaseComponent implements OnInit {
   selected_patient_id: number = 0;
   searchText;
   caseId: number = 0;
+  question_count = 0;
+  is_other_case: boolean = false;
   ngOnInit() {
 
     if (this.data) {
@@ -93,12 +97,12 @@ export class NewCaseComponent implements OnInit {
                 if (data.length > 0) {
                   this.newCaseQuestions = data;
                   this.question_array_length = this.newCaseQuestions.length;
-                  var question_array = []; 
+                  var question_array = [];
                   question_array = data;
 
-                //  Below foreach for save allready answered questions to question_answer array  
-                        //elementanswer== 0 means ,question have multipile answers(checkbox type)
-                        //elementanswer= null means ,question not answered(client created cases)
+                  //  Below foreach for save allready answered questions to question_answer array  
+                  //elementanswer== 0 means ,question have multipile answers(checkbox type)
+                  //elementanswer= null means ,question not answered(client created cases)
                   question_array.forEach(element => {
                     if (element.answer != null && element.answer != "") {
                       if (element.answer == 0) {
@@ -164,12 +168,12 @@ export class NewCaseComponent implements OnInit {
                     console.log("otherfound", other_found.remarks);
                   }
 
-                  
+
                 }
                 //No question found 
 
                 else {
-                  this.notifier.notify('error',this.transorgpipe.transform('ErrorMessageForEditCase'));
+                  this.notifier.notify('error', this.transorgpipe.transform('ErrorMessageForEditCase'));
                   this.activeModal.close();
                 }
               });
@@ -207,6 +211,7 @@ export class NewCaseComponent implements OnInit {
   getCaseList() {
     this.appointmentService.getissueCategoryList().subscribe(
       (data: any) => {
+        console.log(data, "datacount")
         this.caseList = data;
       }
     )
@@ -224,6 +229,7 @@ export class NewCaseComponent implements OnInit {
 
   cardClick(data) {
     debugger;
+
     //Card select or not(color change)
     const index = this.caseList.indexOf(data);
     this.caseList[index].isHighlight = !this.caseList[index].isHighlight;
@@ -233,9 +239,32 @@ export class NewCaseComponent implements OnInit {
     const found = this.selectedCases.find(ele => ele.issueCategoryId == data.issueCategoryId);
     if (found) {
       this.selectedCases.splice(array_index, 1);
+      if (data.issueCategoryName == Constants.Other)
+        this.is_other_case = false;
+      this.othersReason = "";
+
+      if (data.questionCount) {
+        this.question_count = this.question_count - data.questionCount
+      }
     }
     else {
       this.selectedCases.push(data)
+      if (data.issueCategoryName == Constants.Other) {
+
+        this.is_other_case = true;
+      }
+      if (data.questionCount) {
+        this.question_count = this.question_count + data.questionCount;
+
+
+      }
+
+    }
+    if (this.question_count > 0) {
+      this.no_questions = false
+    }
+    else {
+      this.no_questions = true;
     }
   }
 
@@ -247,7 +276,8 @@ export class NewCaseComponent implements OnInit {
     this.newCase.issueCategoryList = selected;
     this.newCase.county_id = this.county;
     this.newCase.client_id = this.participantId;
-    if (this.is_casemanager) {
+    this.newCase.otherCaseDetails = this.otherCase;
+    if (this.is_casemanager && !this.no_questions) {
       this.GetCaseQuestions();
     }
     else {

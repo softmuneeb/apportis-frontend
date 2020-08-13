@@ -4,4 +4,5 @@ export class NewCase {
     client_id:number; 
     questionAndAnswer?:any[];
     case_id?:number;
+    otherCaseDetails?:string;
    }
