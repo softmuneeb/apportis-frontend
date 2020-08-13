@@ -92,7 +92,7 @@ export class BaseService {
     private getOptions(isNoLoadingPanel: boolean): any {
         this.showLoadingPanel(isNoLoadingPanel);
         let options: any = {};
-        const token = sessionStorage.getItem('AuthToken');
+        const token = localStorage.getItem('AuthToken');
         const headers = new HttpHeaders({ 'Content-Type': ['application/json'], 'Authorization': `Bearer ${token}` });
         options.headers = headers;
         return options;
@@ -101,7 +101,7 @@ export class BaseService {
     private getOptionsForImage(isNoLoadingPanel: boolean): any {
         this.showLoadingPanel(isNoLoadingPanel);
         let options: any = {};
-        const token = sessionStorage.getItem('token');
+        const token = localStorage.getItem('token');
         const headers = new HttpHeaders({ 'session-id': [token] });
         options.headers = headers;
         return options;
@@ -121,7 +121,7 @@ export class BaseService {
         return (error: any): Observable<T> => {
 
             if (error.status == 401) {
-                sessionStorage.removeItem('token');
+                localStorage.removeItem('token');
                 let router: Router = this.injector.get(Router);
                 router.navigate(['/login']);
             }

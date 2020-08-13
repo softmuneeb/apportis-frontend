@@ -33,8 +33,8 @@ export class ApportisHubService {
     public iniitializeHub(reconnectOnError: boolean = true) {
         this._isConnected == false;
         let url = environment.hubUrl;
-        if (sessionStorage.getItem('AuthToken')) {
-            url = url + '?token=' + sessionStorage.getItem('AuthToken');
+        if (localStorage.getItem('AuthToken')) {
+            url = url + '?token=' + localStorage.getItem('AuthToken');
         }
         this._connection = new signalR.HubConnectionBuilder()
             .withUrl(url)

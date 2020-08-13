@@ -32,7 +32,7 @@
         </span> </button>
       <label *ngIf="is_count_available &&  role == ClinicianLabel" style="padding-right: 60px;"> {{'QueueSize' | translateOrgSpecific}} :
         {{count}}</label>
-      <mat-slide-toggle class="topMenuToggle" (change)="emergencyChanged()" *ngIf="role == ClinicianLabel "
+      <mat-slide-toggle class="topMenuToggle" (change)="emergencyChanged()" *ngIf="role == ClinicianLabel && !is_CaseManagement"
         [(ngModel)]="isReadyForEmergency" style="margin-left:0px;" [checked]="false">
         <span *ngIf="!isReadyForEmergency "
           style="font-size:13px; display: inline-block; width: 80px; text-align: center;">{{'NotAvailable' | translateOrgSpecific}}</span>

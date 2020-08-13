@@ -25,7 +25,7 @@ export class TokenInterceptor implements HttpInterceptor {
     this.spinnerCount += 1;
     this.spinnerService.show();
 
-    const token = sessionStorage.getItem('AuthToken');
+    const token = localStorage.getItem('AuthToken');
 
     if(token && token != null && !this.excludeHosts.includes(this.parseHostname(request.url))){
       request = request.clone({
@@ -75,6 +75,6 @@ export class TokenInterceptor implements HttpInterceptor {
     if(this.apportisHubservice!=undefined)
       this.apportisHubservice.closeConenction();
     this.userService.CurrentUser = null;
-    sessionStorage.clear();
+    localStorage.clear();
   }
 }

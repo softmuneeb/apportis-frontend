@@ -59,12 +59,11 @@ export class TopMenuComponent implements OnInit {
   clinicianName: string;
   appt_date: any;
   isClinician: boolean = false;
-  // is_caa_casemanger: boolean = false;
-  // is_caa_participant: boolean = false;
   ClientLabel: string = Constants.Client;
   ClinicianLabel: string = Constants.Clinician;
   PatientLabel: string = Constants.Patient;
   is_Caa: boolean = false;
+  is_CaseManagement: boolean = true;
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
     , private router: Router
@@ -88,10 +87,14 @@ export class TopMenuComponent implements OnInit {
         }
         this.orgName = info.orgName;
         this.role = info.roles[0];
-        if (info.isCaseManagement == undefined)
-        info.isCaseManagement = false;
+        if (info.isCaseManagement == undefined) {
+              info.isCaseManagement = false;
+              this.is_CaseManagement=false;
+        }else{
+          this.is_CaseManagement=info.isCaseManagement;
+        }
         //reading Json
-        this.readingJson(this.orgName,info);
+        this.readingJson(this.orgName, info);
         // CAA labels
         if (this.orgName == Constants.LancasterFairfieldCAA) {
           this.ClientLabel = Constants.Participants;
@@ -110,7 +113,7 @@ export class TopMenuComponent implements OnInit {
 
 
         this.isOrgSwitched = this.userService.CurrentUser.isOrgSwitched;
-       // this.userInfoLoaded.emit(info);
+        // this.userInfoLoaded.emit(info);
         this.getOrganizationLogo();
         this.themeService.orgLogoImageUrl.subscribe(logo => {
           this.orgLogoImageUrl = logo;
@@ -512,8 +515,8 @@ export class TopMenuComponent implements OnInit {
   }
 
   checkLogIn() {
-    if (sessionStorage.getItem("username") != null) {
-      this.username = sessionStorage.getItem("username");
+    if (localStorage.getItem("username") != null) {
+      this.username = localStorage.getItem("username");
       return true;
     }
     return false;
@@ -522,7 +525,7 @@ export class TopMenuComponent implements OnInit {
   signOut() {
     this.apportisService.closeConenction();
     this.userService.CurrentUser = null;
-    sessionStorage.clear();
+    localStorage.clear();
   }
   switchToSysAdmin() {
     //this.orgService.orgId = element.clinicalOrgId;
@@ -614,7 +617,7 @@ export class TopMenuComponent implements OnInit {
 
   }
 
-  readingJson(orgName,info) {
+  readingJson(orgName, info) {
     //reading jason
     let promise = new Promise((resolve, reject) => {
       var json = Constants.Apportis;

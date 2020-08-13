@@ -280,7 +280,7 @@ export class ClinicianComponent implements OnInit {
     this.stopTimer();
     this.apportisService.closeConenction();
     this.userService.CurrentUser = null;
-    sessionStorage.clear();
+    localStorage.clear();
   }
 
 

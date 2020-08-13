@@ -111,20 +111,20 @@ public OrgName=new BehaviorSubject<string>(null);
 
   setAuthToken(token: string) {
     //localStorage.setItem("AuthToken", token);
-    sessionStorage.setItem("AuthToken", token);
+    localStorage.setItem("AuthToken", token);
   }
 
   getAuthToken() {
     //return localStorage.getItem("AuthToken");
-    return sessionStorage.getItem("AuthToken");
+    return localStorage.getItem("AuthToken");
   }
 
   setIpaddress(ip: string) {
-    sessionStorage.setItem("ipaddress", ip);
+    localStorage.setItem("ipaddress", ip);
   }
 
   getIpaddress() {
-    return sessionStorage.getItem("ipaddress");
+    return localStorage.getItem("ipaddress");
   }
 
   public getBrowserType() {
@@ -147,10 +147,10 @@ public OrgName=new BehaviorSubject<string>(null);
     }
   }
   setSessionItem(item:string,key:string){
-    sessionStorage.setItem(key, item);
+    localStorage.setItem(key, item);
   }
   getSessionItem(key:string){
-    return sessionStorage.getItem(key);
+    return localStorage.getItem(key);
   }
   getUserToken(token: string) {
     return this.http.get(this.userApiUrl + "/validation/" + token);
