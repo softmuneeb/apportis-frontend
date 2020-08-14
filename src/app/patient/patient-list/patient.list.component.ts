@@ -37,8 +37,8 @@ export class PatientListComponent implements OnInit {
   patientData: any = null;
   userData: UserInfo = new UserInfo();
   isCAA: boolean = false;
-  ClientLabel: string = this.translateOrgSpecific.transform("Client")    ;
-  ClinicianLabel: string = this.translateOrgSpecific.transform("Clinician") ;
+  ClientLabel: string = this.translateOrgSpecific.transform("Client");
+  ClinicianLabel: string = this.translateOrgSpecific.transform("Clinician");
   isCaseManagement: boolean = false;
   constructor(
     private adminService: AdminService
@@ -48,7 +48,7 @@ export class PatientListComponent implements OnInit {
     , private modalService: NgbModal
     , private userService: UserService
     , private exportService: ExportService
-    ,private translateOrgSpecific: TranslateOrgSpecificPipe
+    , private translateOrgSpecific: TranslateOrgSpecificPipe
     , public datepipe: DatePipe) { }
 
   ngOnInit(): void {
@@ -65,7 +65,7 @@ export class PatientListComponent implements OnInit {
   public getOrgisCAAorNot() {
 
 
-    
+
 
     if (this.userService.CurrentUser) {
 
@@ -154,48 +154,48 @@ export class PatientListComponent implements OnInit {
 
   delete() {
 
-    if(this.isCaseManagement){
+    if (this.isCaseManagement) {
       this.patientService.ValidCasesAvailabelwithPatient(this.itemTobeDeleted.patientId).subscribe(
         (data: any) => {
-        if(data==""){
-          this.DeleteMethod();
-          this.deleteConfirm = false;
+          if (data == "") {
+            this.DeleteMethod();
+            this.deleteConfirm = false;
 
-        }
-        else{
-          this.notifier.notify('error', this.translateOrgSpecific.transform("UserDeleteerrorrelatedCases"))
+          }
+          else {
+            this.notifier.notify('error', this.translateOrgSpecific.transform("UserDeleteerrorrelatedCases"))
 
-        }
+          }
         });
     }
-    else{
+    else {
       this.DeleteMethod();
     }
-    
+
 
   }
-DeleteMethod(){
-  this.patientService.deletePatient(this.itemTobeDeleted.patientId).subscribe(
-    (data: any) => {
+  DeleteMethod() {
+    this.patientService.deletePatient(this.itemTobeDeleted.patientId).subscribe(
+      (data: any) => {
 
 
-      if (data.status == Constants.Success) {
+        if (data.status == Constants.Success) {
 
-        this.loadPatients();
-        this.notifier.notify('success', this.ClientLabel + " " +this.translateOrgSpecific.transform("InformationDeleteMessage"))
+          this.loadPatients();
+          this.notifier.notify('success', this.ClientLabel + " " + this.translateOrgSpecific.transform("InformationDeleteMessage"))
+        }
+        else if (data.status == Constants.Exists) {
+          this.notifier.notify('error', this.translateOrgSpecific.transform("DeleteUserErrorMessageRelatedAppoinment"))
+
+        }
+        else if (data.status == Constants.CheckedIn) {
+          this.notifier.notify('error', this.translateOrgSpecific.transform("CannotDeleteUserMessage"))
+
+        }
+        this.deleteConfirm = false;
       }
-      else if (data.status == Constants.Exists) {
-        this.notifier.notify('error', this.translateOrgSpecific.transform("DeleteUserErrorMessageRelatedAppoinment"))
-
-      }
-      else if (data.status == Constants.CheckedIn) {
-        this.notifier.notify('error', this.translateOrgSpecific.transform("CannotDeleteUserMessage"))
-
-      }
-      this.deleteConfirm = false;
-    }
-  );
-}
+    );
+  }
 
 
 
@@ -240,7 +240,7 @@ DeleteMethod(){
       (data: any) => {
         this.loadPatients();
         if (data.status) {
-          this.notifier.notify('success',this.translateOrgSpecific.transform("ResendInvitation") )
+          this.notifier.notify('success', this.translateOrgSpecific.transform("ResendInvitation"))
         }
         this.resendInvitationConfirm = false;
       }
@@ -252,12 +252,15 @@ DeleteMethod(){
     var newlist: any[] = [];
     var filter: any[];
     let isSame: boolean = false;
+    let sameRow: boolean = false;
     this.patientService.getExportData(this.patientName, this.clinicId).subscribe((data: any) => {
       exportpatients = data;
+      debugger;
+      console.log("data", data);
       filter = exportpatients;
       for (let i = 0; i < filter.length; i++) {
         let obj: any = {};
-        if (filter[i].notes.length) {
+        if (filter[i].notes && filter[i].notes.length) {
           for (let j = 0; j < filter[i].notes.length; j++) {
             if (isSame == false) {
               let aptDate = new Date(new Date(filter[i].notes[j].appointmentDate).toLocaleString("en-US") + ' UTC');
@@ -283,6 +286,55 @@ DeleteMethod(){
             newlist.push(obj);
           }
           isSame = false;
+        }
+
+
+
+        else if (filter[i].casenotes && filter[i].casenotes.length > 0) {
+          for (let j = 0; j < filter[i].casenotes.length; j++) {
+            if (filter[i].casenotes[j].notesArray && filter[i].casenotes[j].notesArray.length) {
+              if (sameRow == false) {
+                for (let k = 0; k < filter[i].casenotes[j].notesArray.length; k++) {
+
+                  if (isSame == false) {
+                    let aptDate = new Date(new Date(filter[i].casenotes[j].notesArray[k].noteDate).toLocaleString("en-US") + ' UTC');
+                    obj = {
+                      'First name': filter[i].firstName,
+                      'Last name': filter[i].lastName,
+                      'Email': filter[i].email,
+                      'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
+                      [this.ClinicianLabel]: filter[i].casenotes[j].notesArray[k].caseManager,
+                      'Case Name': filter[i].casenotes[j].issuCgy,
+                      'Case Status': filter[i].casenotes[j].caseStatus,
+                      'Notes': filter[i].casenotes[j].notesArray[k].notes
+                    }
+                    isSame = true;
+                  }
+                  else {
+                    let aptDate = new Date(new Date(filter[i].casenotes[j].notesArray[k].noteDate).toLocaleString("en-US") + ' UTC');
+                    obj = {
+                      'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
+                      [this.ClinicianLabel]: filter[i].casenotes[j].notesArray[k].caseManager,
+                      'Notes': filter[i].casenotes[j].notesArray[k].notes
+                    }
+                  }
+                  newlist.push(obj);
+
+                }
+              }
+              else {
+                obj = {
+                  'Case Name': filter[i].casenotes[j].issuCgy,
+                  'Case Status': filter[i].casenotes[j].caseStatus,
+                }
+                newlist.push(obj);
+
+              }
+            }
+
+
+            newlist.push(obj);
+          }
         }
         else {
           obj['First name'] = filter[i].firstName;
