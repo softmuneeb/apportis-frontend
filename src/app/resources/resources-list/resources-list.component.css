@@ -9,16 +9,50 @@
 
 } 
   
+.search-icons i { 
+    position: absolute; 
+} 
+  
+.search-icons { 
+    width: 100%; 
+    padding-left: 16px;
+
+} 
+
 .icon { 
     padding: 10px; 
     min-width: 40px; 
 } 
+
+.toppadding{
+    padding-top: 0px;
+}
+
+.dropdown-size{
+    width: 80%;
+    padding-left: 1rem;
+}
 /* .cut-text { 
 
     width: 200px; 
     overflow: hidden;
     } */
-  
+    .search-txtbox{
+        border: 1px solid #CCCCCC; 
+        border-radius: 25px; 
+        background-repeat: no-repeat;
+         background-position: 10px;
+         padding-left: 35px;
+         font-size: 1.7vw;
+         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif!important;
+         font-style: normal!important;
+        }
+        .search-boxalign{
+            padding-top: 0.3rem;
+            padding-right: 1rem;
+            text-align: right;
+            }
+
 .search-txt-box{
     border: 1px solid #CCCCCC; 
     border-radius: 25px; 
@@ -33,20 +67,53 @@
         padding-top: 0.3rem;
         padding-right: 1.8rem;
         text-align: right;
-        }
-        .form-control{
-            display: inline-grid;
-            height: calc(1.0em + .75rem + 2px);
-        }
+    }
+    .form-control{
+         display: inline-grid;
+         height: calc(1.0em + .75rem + 2px);
+    }
 
+    .tablepadding{
+        padding: 15px;
+    }
+    .cardpadding{
+        padding: 0px;
+    }   
 @media screen and (max-width: 550px){
 
+    .border-left{
+        border-left: 0px solid #dee2e6 !important;
+    }
+    .cardpadding{
+        padding: 15px;
+    } 
     .search-txt-box{
-    /* height: 30px;
-    width: 70%!important; */
     font-size: 2.3vw !important;
-
-
+    }
+    .search-txtbox{
+        font-size: 5vw !important;
+        }
+    .dropdown-size{
+        width: 100%;
+        padding-left: 0rem;
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+    .search-boxalign{
+        padding-top: 0.3rem;
+        padding-right: 0rem;
+        text-align: right;
+        }
+    .search-icons { 
+        width: 100%; 
+        padding-left: 0px;
+    
+    } 
+    .toppadding{
+        padding-top: 5px!important;
+    }
+    .tablepadding{
+        padding-left: 1px;
     }
 }
 .col6{
@@ -58,9 +125,29 @@
         display:none;
     }
     
-
+   
 }
 
+
+@media only screen 
+and (min-device-width : 768px) 
+and (max-device-width : 1024px) 
+and (orientation : landscape) {
+
+    .col-display{
+        display: none!important;
+    }
+
+}
+@media only screen 
+and (min-device-width : 768px) 
+and (max-device-width : 1024px) 
+and (orientation : portrait) {
+
+    .col-display{
+        display: none!important;
+    }
+}
 /* @media screen and (min-width: 767px) and (max-width: 1024px){
     table.table tr td {
         padding:  .3rem !important;
@@ -103,5 +190,4 @@ th,td{
 }
 
 } */
-
 

@@ -36,6 +36,8 @@ export class ResourcesListComponent implements OnInit {
   searchText: any;
   caseCountyList: any[];
   selectedCounty: any;
+  isvisible:boolean=false;
+  ishidden:boolean=false;
 
 
   constructor(private router: Router,
@@ -236,5 +238,11 @@ export class ResourcesListComponent implements OnInit {
     this.open(id);
   }
 
+  onSearchChange(searchValue: string): void {  
+    var list=this.foodandshelterList.filter(i => i.agencyType === searchValue )
+    console.log("filter",this.foodandshelterList)
+    console.log(searchValue);
+    
+  }
   
 }
