@@ -67,6 +67,10 @@ caseQuestionAndAnswer:any[]=[];
     this.userService.getParicipantCaseDetails(this.patientId).subscribe((result: any) => {
       if (result.length != 0) {
         this.caseDetailsList = result;
+        this.caseDetailsList.forEach(element => {
+          var temp = new Date(element.create_ts).toLocaleString("en-US")
+          element.create_ts = new Date(temp + ' UTC');
+        });
         this.initialTabData(this.selectedIndex)
       }
     })

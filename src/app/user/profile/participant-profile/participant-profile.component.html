@@ -72,7 +72,7 @@
       <div style="width: 90%;"><span>{{list.issueCategoryName}}</span></div>
       <span style="font-size: 14px;">{{'RegisteredBy' | translateOrgSpecific}} {{list.createUserName}}</span>
       <span style="float: right;" [ngClass]="list.caseStatus">{{list.caseStatus}}</span><br>
-      <span style="font-size: 14px;">{{'on' | translateOrgSpecific}} {{list.update_ts | date:'MMMM dd, yyyy hh:mm a'}}</span>
+      <span style="font-size: 14px;">{{'on' | translateOrgSpecific}} {{list.create_ts | date:'MMMM dd, yyyy hh:mm a'}}</span>
       <!-- <hr> -->
     </div>
 
