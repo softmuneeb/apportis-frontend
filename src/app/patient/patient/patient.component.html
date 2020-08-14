@@ -139,13 +139,13 @@
             </div>
         </div>
         <div class="row" *ngIf="isOrgAdmin">
-            <div class="col-md-2 form-group required">
+            <div class="col-md-2 form-group ">
                 <label class="control-label label-page" for="timeZone">{{ 'TimeZone' | translateOrgSpecific }}</label>
             </div>
-            <div class="col-md-4 form-group required">
+            <div class="col-md-4 form-group ">
                 <ejs-dropdownlist formControlName="timeZone"  name="timeZone" [dataSource]='timeZoneList'
-                    [fields]="{text: 'fullName', value: 'abbreviation'}" [(ngModel)]="userInfo.timeZone"
-                    [ngClass]="{ 'is-invalid': (f.timeZone.touched||submitted)  && f.timeZone.errors }">
+                    [fields]="{text: 'fullName', value: 'abbreviation'}" [(ngModel)]="userInfo.timeZone">
+                     <!-- [ngClass]="{ 'is-invalid': (f.timeZone.touched||submitted)  && f.timeZone.errors }" -->
                 </ejs-dropdownlist>
             </div>
         </div>
