@@ -56,6 +56,7 @@ export class AppointmentComponent implements OnInit {
   caseIdList: any;
   selectedCases: any;
   modalOption: NgbModalOptions = {};
+clinicLabelPlaceHolder=this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
 
   constructor(private appointmentService: AppointmentService
     , private router: Router

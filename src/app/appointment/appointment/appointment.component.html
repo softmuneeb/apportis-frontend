@@ -69,7 +69,7 @@
     <div class="col-md-3">
       <label class="control-label" for="role">{{'Clinics' | translateOrgSpecific}}:</label>
       <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
-        [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select Clinic'"
+        [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]=clinicLabelPlaceHolder
         (select)="getClinicAppointmentType($event)"></ejs-dropdownlist>
 
       <!-- <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
@@ -150,7 +150,7 @@
       <div class="col-md-4">
         <label class="control-label" for="role">{{'Clinics' | translateOrgSpecific}}:</label>
         <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
-          [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'Select Clinic'"
+          [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]=clinicLabelPlaceHolder
           (select)="getClinicAppointmentType($event)"></ejs-dropdownlist>
 
         <!-- <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"

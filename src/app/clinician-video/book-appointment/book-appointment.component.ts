@@ -17,6 +17,7 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 })
 export class BookAppointmentComponent implements OnInit {
   @Input() public data;
+  clinicLabelPlaceHolder=this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
 
   patientDetails: any;
   public appointmentTypes: any[];

@@ -42,6 +42,8 @@ export class PatientCheckinComponent implements OnInit {
   modalOption: NgbModalOptions = {};
   selectedCases: any;
   caseIdList: any;
+  clinicLabelPlaceHolder=this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
+
 
   constructor(private router: Router,
     private adminService: AdminService,
