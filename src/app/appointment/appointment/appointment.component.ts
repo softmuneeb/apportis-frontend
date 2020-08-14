@@ -76,17 +76,18 @@ clinicLabelPlaceHolder=this.translateOrgSpecific.transform("Select") + " " + thi
     this.checkCaseManagementOrg();
     this.clientPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Client");
     this.clinicianPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinician");
-    this.getUserRole();
-    this.loadPatients();
     this.appointmentId = 0;
     this.time = null;
     this.route.params.subscribe(params => {
       if (params['id']) {
         this.appointmentId = params['id'];
-
+        this.getUserRole();
+        this.loadPatients();
       }
       else {
         this.is_edit = false;
+        this.getUserRole();
+        this.loadPatients();
       }
     });
 
