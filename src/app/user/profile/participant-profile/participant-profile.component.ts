@@ -68,17 +68,22 @@ export class ParticipantProfileComponent implements OnInit {
     this.userService.getParicipantCaseDetails(this.patientId).subscribe((result: any) => {
       if (result.length != 0) {
         this.caseDetailsList = result;
+        console.log("result",result);
         this.caseDetailsList.forEach(element => {
           var temp = new Date(element.create_ts).toLocaleString("en-US")
           element.create_ts = new Date(temp + ' UTC');
-          element.assistanceHistory.forEach(element => {
-            var temp = new Date(element.createTs).toLocaleString("en-US")
-            element.createTs = new Date(temp + ' UTC');
-          });
+          if( element.assistanceHistory){
+            element.assistanceHistory.forEach(element => {
+              var temp = new Date(element.createTs).toLocaleString("en-US")
+              element.createTs = new Date(temp + ' UTC');
+            });
+          }
+          if( element.notesArray){
           element.notesArray.forEach(element => {
             var temp = new Date(element.noteDate).toLocaleString("en-US")
             element.noteDate = new Date(temp + ' UTC');
           });
+        }
         });
         this.initialTabData(this.selectedIndex)
       }
@@ -90,7 +95,7 @@ export class ParticipantProfileComponent implements OnInit {
     this.caseCode = this.caseDetailsList[i].case_number;
     this.caseName = this.caseDetailsList[i].issueCategoryName;
     this.caseNotes = this.caseDetailsList[i].notesArray;
-    if(this.caseDetailsList[i].assistanceHistory.length > 0){
+    if(this.caseDetailsList[i].assistanceHistory  &&   this.caseDetailsList[i].assistanceHistory.length > 0){
       this.assistanceHistory = this.caseDetailsList[i].assistanceHistory;
     }
     this.caseId = this.caseDetailsList[i].case_id;
