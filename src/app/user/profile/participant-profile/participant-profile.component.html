@@ -30,7 +30,7 @@
       <div class="row">
         <div class="col-md-4">
           <span style="font-size: 13px;">{{'County' | translateOrgSpecific}}</span><br>
-          <span><b>{{patientDetails.county}}</b></span>
+          <span style="color: var(--background-primary)"><b>{{patientDetails.county}}</b></span>
         </div>
         <div class="col-md-8" style="margin-top: 10px;text-align: right;">
           <div style="margin-right: 10px;">
@@ -47,7 +47,7 @@
                 <div>           {{data.joinedAnswer}}
                 </div>
             </ng-template>
-            <div [ngbTooltip]="CategorytoolTip" style="width: 160px;" class="wrap-text">
+            <div [ngbTooltip]="CategorytoolTip" class="wrap-text answer">
               {{data.joinedAnswer}}
             </div>
       
@@ -62,7 +62,7 @@
 <div class="row" style="margin-top: 10px;" *ngIf="caseDetailsList">
   <div class="col-xs-6 col-sm-6 col-lg-4" style="border-right: 1px solid rgb(241, 240, 240);">
     <div style="margin-bottom: 10px;">
-      <label style="padding-left: 15px;font-weight: bold;">Cases</label>
+      <label class="caselistHead">Cases</label>
       <button class="btn btn-apportis-primary-theme"  (click)="openCase()" style="float: right;">{{ 'AddCase' | translateOrgSpecific }}</button>
     </div>
 
