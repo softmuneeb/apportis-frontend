@@ -53,11 +53,12 @@ export class EditUserComponent implements OnInit {
 
   ngOnInit() {
     
+    this.getApplicationRole();
+    this.getUserTimezone();
+    this.getClientAppointmentBook();
+    
     this.route.params.subscribe(param => {
       if (param['user-id']) {
-      this.getApplicationRole();
-      this.getUserTimezone();
-      this.getClientAppointmentBook();
       this.getUser(param['user-id']);
       this.userId = param['user-id'];
       }

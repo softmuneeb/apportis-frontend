@@ -10,6 +10,7 @@ import { ParticipantProfileComponent } from './profile/participant-profile/parti
 const routes: Routes = [
     { path: '', component: UserListComponent},
     { path: 'edituser/:user-id', component: EditUserComponent},
+    { path: 'edituser', component: EditUserComponent},
     { path: 'profile', component: ProfileComponent},
     { path: 'clinician-profile', component: ClinicianProfileComponent},
     { path: 'participant-profile/:id', component: ParticipantProfileComponent}

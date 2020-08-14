@@ -44,12 +44,7 @@ export class ClinicListComponent implements OnInit {
   }
 
   edit(clinic: ClinicInfo) {
-    let params: NavigationExtras = {
-      queryParams: {
-        "": clinic.clinicId
-      }
-    }
-    this.router.navigate(["/app/clinics/editclinic"], params);
+    this.router.navigate(["/app/clinics/editclinic",clinic.clinicId]);
   }
 
   //I wrote the delete function(here and backend), though per discussion with Rao I think we should discuss pop-up confirmation before deletion. I remove the method from html because I dont want us accidentally clicked on it and 

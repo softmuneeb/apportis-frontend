@@ -58,12 +58,16 @@ export class EditClinicComponent implements OnInit {
     this.heading = this.translateOrgSpecific.transform("NewClinic");
     this.getApplicationRole();
     this.getClientAppointmentBook();
-    if (this.route.snapshot.queryParams[''] != null) {
-      this.clinicId = this.route.snapshot.queryParams[''];
-      this.getClinicInfo(this.route.snapshot.queryParams['']);
-      this.heading = this.translateOrgSpecific.transform("EditClinic");
-      this.is_edit = true;
-    }
+
+    this.route.params.subscribe(param => {
+      if (param['clinic-id']) {
+        this.clinicId = param['clinic-id'];
+        this.getClinicInfo(param['clinic-id']);
+        this.heading = this.translateOrgSpecific.transform("EditClinic");
+        this.is_edit = true;
+      }
+    });
+
 
     this.initDone = true;
     this.initializeGooglePlacesAutoComplete();

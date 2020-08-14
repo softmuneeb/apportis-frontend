@@ -38,12 +38,7 @@ export class AnnouncementListComponent implements OnInit {
   }
 
   edit(announcement: AnnouncementInfo) {
-    let params: NavigationExtras = {
-      queryParams: {
-        "": announcement.announcementId
-      }
-    }
-    this.router.navigate(["/app/announcement/editannouncement"], params);
+    this.router.navigate(["/app/announcement/editannouncement",announcement.announcementId]);
   }
 
   delete() {

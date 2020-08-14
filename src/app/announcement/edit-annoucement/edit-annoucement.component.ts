@@ -32,7 +32,7 @@ export class EditAnnoucementComponent implements OnInit {
       'CreateTable', 'CreateLink', '|', 'Undo', 'Redo']
   };
 
-  header: any;
+  header: any=this.translateOrgSpecific.transform("NewAnnouncement");
   clinicList: ClinicInfo[] = [];
 
   announcementInfo: AnnouncementInfo = new AnnouncementInfo();
@@ -51,12 +51,14 @@ export class EditAnnoucementComponent implements OnInit {
     // add a day for end date 
     this.endDate.setDate(this.endDate.getDate() + 1);
 
-    this.header = this.route.snapshot.queryParams[''] == null ? this.translateOrgSpecific.transform("NewAnnouncement") :  this.translateOrgSpecific.transform("EditAnnouncement");
-    if (this.route.snapshot.queryParams[''] != null) {
-      this.getAnnouncement(this.route.snapshot.queryParams['']);
-    }
+    this.route.params.subscribe(param => {
+      if (param['id']) {
+        this.getAnnouncement(param['id']);
+        this.header = this.translateOrgSpecific.transform("EditAnnouncement");
+      }
+    });
 
-    this.getClinicList();
+     this.getClinicList();
 
   }
 
