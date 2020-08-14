@@ -93,12 +93,7 @@ export class UserListComponent implements OnInit {
   }
 
   edit(user: UserInfo) {
-    let params: NavigationExtras = {
-      queryParams: {
-        "": user.apportisUserId,
-      }
-    }
-    this.router.navigate(["/app/user/edituser"], params);
+    this.router.navigate(["/app/user/edituser",user.apportisUserId]);
   }
 
   displayColumn() {
