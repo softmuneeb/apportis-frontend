@@ -272,6 +272,8 @@ export class PatientListComponent implements OnInit {
                 [this.ClinicianLabel]: filter[i].notes[j].clinicianName,
                 'Notes': filter[i].notes[j].note
               }
+              newlist.push(obj);
+
               isSame = true;
             }
             else {
@@ -281,9 +283,9 @@ export class PatientListComponent implements OnInit {
                 [this.ClinicianLabel]: filter[i].notes[j].clinicianName,
                 'Notes': filter[i].notes[j].note
               }
+              newlist.push(obj);
 
             }
-            newlist.push(obj);
           }
           isSame = false;
         }
@@ -291,9 +293,15 @@ export class PatientListComponent implements OnInit {
 
 
         else if (filter[i].casenotes && filter[i].casenotes.length > 0) {
+
           for (let j = 0; j < filter[i].casenotes.length; j++) {
-            if (filter[i].casenotes[j].notesArray && filter[i].casenotes[j].notesArray.length) {
-              if (sameRow == false) {
+            if (sameRow == false) {
+
+
+
+
+              if (filter[i].casenotes[j].notesArray && filter[i].casenotes[j].notesArray.length) {
+
                 for (let k = 0; k < filter[i].casenotes[j].notesArray.length; k++) {
 
                   if (isSame == false) {
@@ -302,13 +310,17 @@ export class PatientListComponent implements OnInit {
                       'First name': filter[i].firstName,
                       'Last name': filter[i].lastName,
                       'Email': filter[i].email,
-                      'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
-                      [this.ClinicianLabel]: filter[i].casenotes[j].notesArray[k].caseManager,
                       'Case Name': filter[i].casenotes[j].issuCgy,
                       'Case Status': filter[i].casenotes[j].caseStatus,
+                      'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
+
+                      [this.ClinicianLabel]: filter[i].casenotes[j].notesArray[k].caseManager,
+
                       'Notes': filter[i].casenotes[j].notesArray[k].notes
                     }
                     isSame = true;
+                    newlist.push(obj);
+
                   }
                   else {
                     let aptDate = new Date(new Date(filter[i].casenotes[j].notesArray[k].noteDate).toLocaleString("en-US") + ' UTC');
@@ -317,13 +329,68 @@ export class PatientListComponent implements OnInit {
                       [this.ClinicianLabel]: filter[i].casenotes[j].notesArray[k].caseManager,
                       'Notes': filter[i].casenotes[j].notesArray[k].notes
                     }
+                    newlist.push(obj);
+
                   }
-                  newlist.push(obj);
 
                 }
+                isSame = false;
               }
               else {
                 obj = {
+                  'First name': filter[i].firstName,
+                  'Last name': filter[i].lastName,
+                  'Email': filter[i].email,
+                  'Case Name': filter[i].casenotes[j].issuCgy,
+                  'Case Status': filter[i].casenotes[j].caseStatus,
+                }
+                newlist.push(obj);
+
+              }
+              sameRow = true;
+            }
+            else {
+
+
+
+
+              if (filter[i].casenotes[j].notesArray && filter[i].casenotes[j].notesArray.length) {
+
+                for (let k = 0; k < filter[i].casenotes[j].notesArray.length; k++) {
+
+                  if (isSame == false) {
+                    let aptDate = new Date(new Date(filter[i].casenotes[j].notesArray[k].noteDate).toLocaleString("en-US") + ' UTC');
+                    obj = {
+
+                      'Case Name': filter[i].casenotes[j].issuCgy,
+                      'Case Status': filter[i].casenotes[j].caseStatus,
+                      'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
+
+                      [this.ClinicianLabel]: filter[i].casenotes[j].notesArray[k].caseManager,
+
+                      'Notes': filter[i].casenotes[j].notesArray[k].notes
+                    }
+                    isSame = true;
+                    newlist.push(obj);
+
+                  }
+                  else {
+                    let aptDate = new Date(new Date(filter[i].casenotes[j].notesArray[k].noteDate).toLocaleString("en-US") + ' UTC');
+                    obj = {
+                      'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
+                      [this.ClinicianLabel]: filter[i].casenotes[j].notesArray[k].caseManager,
+                      'Notes': filter[i].casenotes[j].notesArray[k].notes
+                    }
+                    newlist.push(obj);
+
+                  }
+
+                }
+                isSame = false;
+              }
+              else {
+                obj = {
+
                   'Case Name': filter[i].casenotes[j].issuCgy,
                   'Case Status': filter[i].casenotes[j].caseStatus,
                 }
@@ -331,10 +398,8 @@ export class PatientListComponent implements OnInit {
 
               }
             }
-
-
-            newlist.push(obj);
           }
+          sameRow = false;
         }
         else {
           obj['First name'] = filter[i].firstName;
