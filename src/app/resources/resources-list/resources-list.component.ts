@@ -120,7 +120,7 @@ export class ResourcesListComponent implements OnInit {
     this.county = event.itemData.coutyId;
     this.selectedCounty = event.itemData.name;
     this.selectedagent=this.agencyType[0].agencyTypeId;
-    this.getfoodandsheelterDetails(this.county);
+    this.getfoodandsheelterDetails(this.county,0);
     this.getCountyEmergencyInfo(this.county);
     }
   }
@@ -128,7 +128,7 @@ export class ResourcesListComponent implements OnInit {
   onChangeAgency(event) {
     if(event.itemData != undefined){
       this.selectedagent = event.itemData.agencyTypeId;
-      this.getfoodandsheelterAgencyDetails(this.county,this.selectedagent);
+      this.getfoodandsheelterDetails(this.county,this.selectedagent);
     }
     
     
@@ -136,8 +136,8 @@ export class ResourcesListComponent implements OnInit {
   }
 
   //get food and shelterdetails
-  getfoodandsheelterDetails(cid) {
-    this.resourceService.getFoodandShelterDetails(cid).subscribe(
+  getfoodandsheelterDetails(cid,agencytype_id) {
+    this.resourceService.getFoodandShelterDetails(cid,agencytype_id).subscribe(
       (data: any) => {
         this.foodandshelterList = data;
 
@@ -153,22 +153,6 @@ export class ResourcesListComponent implements OnInit {
       });
   }
 
-  getfoodandsheelterAgencyDetails(cid,agencyid) {
-    this.resourceService.getFoodandShelterDetailsAgency(cid,agencyid).subscribe(
-      (data: any) => {
-        this.foodandshelterList = data;
-
-        var groups = new Set(this.foodandshelterList.map(item => item.agencyType)),
-          results = [];
-        groups.forEach(g =>
-          results.push({
-            name: g,
-            values: this.foodandshelterList.filter(i => i.agencyType === g)
-          }
-          ))
-        this.groupfoodandshelterList = results;
-      });
-  }
 
   //get county-emergency-info
   getCountyEmergencyInfo(cid) {
@@ -185,7 +169,7 @@ export class ResourcesListComponent implements OnInit {
 
         this.county = data[0].coutyId;
         this.selectedCounty = data[0].name;
-        this.getfoodandsheelterDetails(this.county);
+        this.getfoodandsheelterDetails(this.county,0);
         this.getCountyEmergencyInfo(this.county);
       }
     )
@@ -239,10 +223,7 @@ export class ResourcesListComponent implements OnInit {
   }
 
   onSearchChange(searchValue: string): void {  
-    var list=this.foodandshelterList.filter(i => i.agencyType === searchValue )
-    console.log("filter",this.foodandshelterList)
-    console.log(searchValue);
-    
+    var list=this.foodandshelterList.filter(i => i.agencyType === searchValue )   
   }
   
 }

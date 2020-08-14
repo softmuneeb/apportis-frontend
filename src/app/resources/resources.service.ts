@@ -55,8 +55,8 @@ export class ResourcesService {
     return this.http.get(this.baseUrl + '/resources/url?docurl=' + fileurl);
   }
 
-  getFoodandShelterDetails(c_id) {
-    return this.http.get(this.baseUrl + "/resources/foodandshelters?c_id=" + c_id);
+  getFoodandShelterDetails(c_id,agencyTypeId) {
+    return this.http.get(this.baseUrl + "/resources/food/shelters?c_id=" + c_id + "&agency_type_id=" +agencyTypeId);
     
   }
 
@@ -68,8 +68,4 @@ export class ResourcesService {
     return this.http.get(this.baseUrl + "/resources/agencytype");
   }
   
-  getFoodandShelterDetailsAgency(c_id,agencyt_id) {
-    return this.http.get(this.baseUrl + "/resources/agencyfoodandshelters?c_id=" + c_id + "&agencyt_id=" +agencyt_id);
-    
-  }
 }
