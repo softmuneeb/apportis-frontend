@@ -11,6 +11,7 @@ import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { OrgAppointmentService } from 'src/app/org-appointment/org-appointment.service';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { NotifierService } from 'angular-notifier';
 
 
 @Component({
@@ -50,7 +51,8 @@ export class EditClinicComponent implements OnInit {
     , private router: Router
     , private route: ActivatedRoute
     , private apptService: OrgAppointmentService
-    , private translateOrgSpecific: TranslateOrgSpecificPipe) {
+    , private translateOrgSpecific: TranslateOrgSpecificPipe
+    ,private notifier: NotifierService) {
 
   }
 
@@ -176,6 +178,14 @@ export class EditClinicComponent implements OnInit {
 
   saveClinic() {
 
+    if(this.clinicInfo.clinicName=="" || this.clinicInfo.clinicName==undefined){
+      this.notifier.notify('error', "Please enter the clinic name");
+      return;
+    }
+    if(this.addressInfo ==null || this.addressInfo==undefined || this.addressInfo.city==undefined){
+      this.notifier.notify('error', "Please enter the address");
+      return;
+    }
     this.clinicInfo.address = this.addressInfo;
     this.clinicInfo.AppointmentTypes = this.appointmentTypesList;
     this.clinicInfo.isClientAppointmentBook = this.isClientAppointmentBook;
