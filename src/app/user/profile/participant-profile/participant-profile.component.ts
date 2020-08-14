@@ -7,6 +7,7 @@ import { NewCaseComponent } from 'src/app/common/new-case/new-case.component';
 import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
 import { CaseActionComponent } from '../case-action/case-action.component';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-participant-profile',
@@ -39,7 +40,8 @@ export class ParticipantProfileComponent implements OnInit {
     , private modalService: NgbModal
     , private route: ActivatedRoute
     , private userService: UserService
-    , private notifier: NotifierService) { }
+    , private notifier: NotifierService
+    , private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
   ngOnInit() {
     this.route.params.subscribe(params => {
@@ -163,17 +165,17 @@ export class ParticipantProfileComponent implements OnInit {
     this.userService.closeCase(this.caseId).subscribe(
       (data: any) => {
         if(data.status == Constants.Closed){
-          this.notifier.notify('success', 'Case closed successfully');
+          this.notifier.notify('success', this.translateOrgSpecific.transform("CaseClosedSuccessfully"));
           this.caseDetailsList[this.selectedIndex].caseStatus = data.status;
           this.isButtonDisabled = true;
           this.closeConfirm = false;
         }   
         else if(data.status == Constants.ExistsAppointment){
-          this.notifier.notify('error', 'You can not  close this case,since it is already associated with existing appointment(s)!');
+          this.notifier.notify('error', this.translateOrgSpecific.transform("CaseCloseErrMsgFromAppt"));
           this.closeConfirm = false;
         }
         else if(data.status == Constants.ExistsWaitingRoom){
-          this.notifier.notify('error', 'You can not  close this case,since it is already associated with waitng room!');
+          this.notifier.notify('error', this.translateOrgSpecific.transform("CaseCloseErrMsgFromWaiting"));
           this.closeConfirm = false;
         }
       });
@@ -208,7 +210,7 @@ export class ParticipantProfileComponent implements OnInit {
     dialogRef.componentInstance.casedata = { caseName: this.caseName, caseCode: this.caseCode, participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId, countyId:this.countyId};
     dialogRef.result.then((result) => {
       if(result && result.caseActionId){
-        this.notifier.notify('success', 'Action saved successfully');
+        this.notifier.notify('success', this.translateOrgSpecific.transform("AssistanceSavedSuccessfully"));
        // this.refreshCaseList(this.caseId);
        this.getParicipantCaseDetails();  
       }

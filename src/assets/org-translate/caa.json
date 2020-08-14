@@ -376,5 +376,10 @@
     "AppointmentCompletedOn":"Appointment completed on",
     "CaseNoteOn":"Case Note on",
     "AssistanceNoteOn":"Assistance provided on",
-    "CloseCaseConfirmMsg":"Are you sure you want to close this case?"
+    "CloseCaseConfirmMsg":"Are you sure you want to close this case?",
+    "AssistanceAddedOn":"Assistance added on",
+    "CaseClosedSuccessfully":"Case closed successfully",
+    "CaseCloseErrMsgFromAppt":"You can not  close this case,since it is already associated with existing appointment(s)!",
+    "CaseCloseErrMsgFromWaiting":"You can not  close this case,since it is already associated with waitng room!",
+    "AssistanceSavedSuccessfully":"Assistance saved successfully"
 }
