@@ -138,7 +138,6 @@ export class PatientAppointmentListComponent implements OnInit {
         });
       }
       else {
-        console.log(info.appointmentId);
         this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianNotReadyMsg"));
       }
     })

@@ -307,17 +307,11 @@
             </div>
           </div>
           
-          <div style="padding-left: 25px;" *ngIf="isCaseManagement" >
-            <div  style="float: left;padding-right: 60px;">
-              <label class="btnclass " (click)="AddNote()">{{'AddNote' | translateOrgSpecific}}</label>
+          <div style="padding-left: 35%; padding-top: 10px;" *ngIf="isCaseManagement" >
 
-            </div>   
-            <div >
-              <label class="btnclass " (click)="ViewNote()">{{'ViewNote' | translateOrgSpecific}}</label>
+            <a href="app/user/participant-profile/{{patientId}}" title="Participant Profile" target="_blank"> <i class="fas fa-user-alt fa-6x" aria-hidden="true" size="9x"></i> </a> 
 
-            </div>     
-
-   
+        
         </div>
         </div>
 

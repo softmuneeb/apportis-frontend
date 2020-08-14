@@ -20,16 +20,16 @@ export class AppointmentService {
 
   public getAppointmentTypes() {
     return this.http.get(this.baseUrl + '/appointment/types');
-  }   
-  public getAppointmentSlots(date, minutes,clinicianId) {
- 
-    return this.http.get(this.baseUrl + '/appointment/slots?dt=' + date + '&minutes=' + minutes+'&clinicianId='+clinicianId);
+  }
+  public getAppointmentSlots(date, minutes, clinicianId) {
+
+    return this.http.get(this.baseUrl + '/appointment/slots?dt=' + date + '&minutes=' + minutes + '&clinicianId=' + clinicianId);
   }
   public getPatients() {
     return this.http.get(this.baseUrl + '/patient/list');
   }
 
-  public getPatientslookup(){
+  public getPatientslookup() {
     return this.http.get(this.baseUrl + '/patient/lookuplist');
   }
 
@@ -40,7 +40,7 @@ export class AppointmentService {
   public getAppointments() {
     return this.http.get(this.baseUrl + '/appointment/list');
   }
-  
+
   public getCancelledAppointments() {
     return this.http.get(this.baseUrl + '/appointment/cancelledlist');
   }
@@ -53,9 +53,9 @@ export class AppointmentService {
     return this.http.get(this.baseUrl + '/appointment/info?appointmentId=' + appointmentId)
   }
 
-  public cancelAppointment(info){
-  
-    return this.http.put(this.baseUrl + '/appointment/cancel' , info)
+  public cancelAppointment(info) {
+
+    return this.http.put(this.baseUrl + '/appointment/cancel', info)
   }
 
   public completeAppointment(info) {
@@ -66,53 +66,52 @@ export class AppointmentService {
     return this.http.get(this.baseUrl + '/appointment/clinic/types?clinicId=' + clinicId)
   }
 
-  public checkIn(appointmentId,latitude,longitude,ip,browserType) {
+  public checkIn(appointmentId, latitude, longitude, ip, browserType) {
     return this.http.post(this.baseUrl + '/patient/Checkin?appointmentId=' + appointmentId, {
-      Latitude:latitude,
-      Longitude:longitude,
-      Ip:ip,
-      BrowserType:browserType
+      Latitude: latitude,
+      Longitude: longitude,
+      Ip: ip,
+      BrowserType: browserType
     });
   }
 
-  public getClinicianList(clinicId,patientId){
+  public getClinicianList(clinicId, patientId) {
     return this.http.get(this.baseUrl + '/appointment/clinician/list?clinicId=' + clinicId + '&patientId=' + patientId)
-// 
+    // 
     // return this.http.get(this.baseUrl + '/appointment/clinician/list?clinicId=' + clinicId)
 
   }
 
-  getCaseListForPatient(appointmentId,isAll:boolean){
-    return this.http.get(this.baseUrl + '/appointment/Partcipant/caselist?appointmentId=' + appointmentId+'&isAll='+isAll);
+  getCaseListForPatient(appointmentId, isAll: boolean) {
+    return this.http.get(this.baseUrl + '/appointment/Partcipant/caselist?appointmentId=' + appointmentId + '&isAll=' + isAll);
   }
 
   public getCasemgmtAppointments() {
     return this.http.get(this.baseUrl + '/appointment/casemgmtappointment/list');
   }
 
-  getCaseListWithParticipant(appointmentId : number){
-    debugger;
+  getCaseListWithParticipant(appointmentId: number) {
     return this.http.get(this.baseUrl + '/appointment/case/participant/list?id=' + appointmentId);
   }
 
-  public getissueCategoryList(){
+  public getissueCategoryList() {
     return this.http.get(this.baseUrl + '/appointment/issuecategory/list');
   }
 
-  public getCaseCountyList(){
+  public getCaseCountyList() {
     return this.http.get(this.baseUrl + '/appointment/caseCountyList');
   }
 
-  public saveNewCase(data: any){
+  public saveNewCase(data: any) {
     return this.http.post(this.baseUrl + '/appointment/saveNewCase', data);
   }
 
-  public GetNewCaseQuestions(data: any){
+  public GetNewCaseQuestions(data: any) {
     return this.http.post(this.baseUrl + '/appointment/newCaseQuestions', data);
   }
 
-  getSelectedCaseDetails(caseIdList){
-    return this.http.get(this.baseUrl + '/appointment/selectedCases?caseIdList=' + caseIdList );
+  getSelectedCaseDetails(caseIdList) {
+    return this.http.get(this.baseUrl + '/appointment/selectedCases?caseIdList=' + caseIdList);
   }
 
 

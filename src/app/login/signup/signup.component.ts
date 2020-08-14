@@ -62,7 +62,6 @@ export class SignupComponent implements OnInit {
     //Display Logo
     var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
-      console.log("res", res);
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
       this.orgid = res.clinicalOrgId;
       this.GetDefaultQuestionAnswer(this.orgid);
@@ -85,19 +84,11 @@ export class SignupComponent implements OnInit {
     })
   }
   get f() { return this.signupForm.controls; }
-  // GetIssueCategoryList() {
-  //   this.userservice.getNeedAssistanceIssueCategory(this.orgid).subscribe((data: any) => {
-  //     this.IssueCategory = data;
-  //     console.log("issue", this.IssueCategory)
-  //   });
-  // }
 
-  //EligibilityQuestionAnswer
 
   GetDefaultQuestionAnswer(orgid) {
     this.userService.GetDefaultQuestionAnswer(orgid).subscribe((data: any) => {
       this.eligibilityQuestionAnswer = data;
-      console.log("data", data)
       this.no_of_questio = this.eligibilityQuestionAnswer.length;
       this.eligibilityQuestionAnswer.forEach(element => {
         this.questionIds.push(element.issueQuestionId)
@@ -152,7 +143,6 @@ export class SignupComponent implements OnInit {
   }
 
   onChange(event) {
-    debugger;
 
     const qid = event.event.issueQuestionId;
     const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
@@ -165,7 +155,6 @@ export class SignupComponent implements OnInit {
         this.question_answer.push(event.event)
       }
       else if (event.type == Constants.Check) {
-        debugger;
 
         if (event.event.isChecked) {
           this.question_answer.push(event.event)

@@ -30,7 +30,7 @@ noteList:any=[];
  list_availabel:boolean=false;
 
       ngOnInit() {
-debugger;
+
     if(this.data.waitingRoomId && this.data.waitingRoomId > 0 ){
       this.waitingRoomId=this.data.waitingRoomId;
     }
@@ -71,7 +71,7 @@ debugger;
   } 
 
 caseNoteList(){
-  debugger;
+
   let caseIds : any[]=[];
   this.patientService.caseNoteList(this.caseIds,this.appoinmentId,this.waitingRoomId,this.s_id).subscribe((info: any) => {
     if(info){

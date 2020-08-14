@@ -33,7 +33,6 @@ export class SignupCaseQuestionAnswerComponent implements OnInit {
   ngOnInit() {
     var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
-      console.log("res", res);
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
     });
 

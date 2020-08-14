@@ -158,14 +158,13 @@ export class NewCaseComponent implements OnInit {
                   }
                   //Question type CheckBox, answer binding
                   else if (this.newCaseQuestions[0].questiontypeCd == Constants.CheckBoxQuestion) {
-                    debugger;
+
                     var question_id = this.newCaseQuestions[0].issueQuestionId;
                     var other_found = this.question_answer.find(ele => ele.issueQuestionId == question_id && ele.answerText == Constants.Other);
 
                     if (other_found)
                       this.is_others_choice = true;
                     this.othersReason = other_found.remarks;
-                    console.log("otherfound", other_found.remarks);
                   }
 
 
@@ -211,7 +210,6 @@ export class NewCaseComponent implements OnInit {
   getCaseList() {
     this.appointmentService.getissueCategoryList().subscribe(
       (data: any) => {
-        console.log(data, "datacount")
         this.caseList = data;
       }
     )
@@ -228,7 +226,6 @@ export class NewCaseComponent implements OnInit {
 
 
   cardClick(data) {
-    debugger;
 
     //Card select or not(color change)
     const index = this.caseList.indexOf(data);
@@ -328,7 +325,6 @@ export class NewCaseComponent implements OnInit {
 
   }
   next() {
-    debugger;
     let found;
     let index;
     let qid;
@@ -436,7 +432,7 @@ export class NewCaseComponent implements OnInit {
       (data: any) => {
         if (data.status) {
 
-          this.notifier.notify('error', this.transorgpipe.transform('Cases') + " " + this.transorgpipe.transform('For') + " " + data.status +" "+ this.transorgpipe.transform('AlreadyExists'));
+          this.notifier.notify('error', this.transorgpipe.transform('Cases') + " " + this.transorgpipe.transform('For') + " " + data.status + " " + this.transorgpipe.transform('AlreadyExists'));
         }
         else {
           this.notifier.notify('success', this.transorgpipe.transform('Cases') + " " + this.transorgpipe.transform('SavedSuccessfully'));
@@ -455,7 +451,6 @@ export class NewCaseComponent implements OnInit {
 
     const qid = event.event.issueQuestionId;
     const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
-    debugger;
     if (event.type == Constants.Radio) {
 
       if (event.event.answerText != Constants.Other) {
@@ -530,7 +525,6 @@ export class NewCaseComponent implements OnInit {
 
   ///client list popup
   ClientCardClick(data) {
-    debugger;
     const index = this.patients.indexOf(data)
 
     //for single selection

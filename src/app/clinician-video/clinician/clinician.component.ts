@@ -458,38 +458,42 @@ export class ClinicianComponent implements OnInit {
       this.isNotesEmpty = false;
     }
   }
-  AddNote() {
-  var appoinmentId=  this.userService.appointmentId ? this.userService.appointmentId : 0;
-    const notedialogRef = this.modalService.open(AddNotePopupComponent, { size: 'lg', windowClass: 'invitestyle' });
-    notedialogRef.componentInstance.data = { patient_id: this.patientId, appointment_id: appoinmentId, waitingRoomId: this.waitingRoomId, s_id: this.s_id, };
-    notedialogRef.result.then((result) => {
-
-    });
-  }
-  ViewNote() {
-    this.patientService.caseNotebyParticipant(this.patientId).subscribe(
-      (note: any) => {
-        if (note) {
-
-          this.patientNote = note;
-          console.log(this.patientNote)
-          if (this.patientNote.length > 0) {
-            this.patientNote.forEach(element => {
-              element.notesArray.forEach(obj => {
-                var temp = new Date(obj.noteDate).toLocaleString("en-US")
-                obj.noteDate = new Date(temp + ' UTC');
-
-              });
-            });
-
-          }
-
-
-          const ViewNotedialogRef = this.modalService.open(ClinicianPopupComponent, { size: 'lg', windowClass: 'modalstyle' });
-          ViewNotedialogRef.componentInstance.patientNote = this.patientNote;
-        }
-      });
-  }
+ 
 
 
 }
+
+
+// /ADDnote and view note methods currently not using , 
+ // AddNote() {
+  // var appoinmentId=  this.userService.appointmentId ? this.userService.appointmentId : 0;
+  //   const notedialogRef = this.modalService.open(AddNotePopupComponent, { size: 'lg', windowClass: 'invitestyle' });
+  //   notedialogRef.componentInstance.data = { patient_id: this.patientId, appointment_id: appoinmentId, waitingRoomId: this.waitingRoomId, s_id: this.s_id, };
+  //   notedialogRef.result.then((result) => {
+
+  //   });
+  // }
+  // ViewNote() {
+  //   this.patientService.caseNotebyParticipant(this.patientId).subscribe(
+  //     (note: any) => {
+  //       if (note) {
+
+  //         this.patientNote = note;
+  //         console.log(this.patientNote)
+  //         if (this.patientNote.length > 0) {
+  //           this.patientNote.forEach(element => {
+  //             element.notesArray.forEach(obj => {
+  //               var temp = new Date(obj.noteDate).toLocaleString("en-US")
+  //               obj.noteDate = new Date(temp + ' UTC');
+
+  //             });
+  //           });
+
+  //         }
+
+
+  //         const ViewNotedialogRef = this.modalService.open(ClinicianPopupComponent, { size: 'lg', windowClass: 'modalstyle' });
+  //         ViewNotedialogRef.componentInstance.patientNote = this.patientNote;
+  //       }
+  //     });
+  // }

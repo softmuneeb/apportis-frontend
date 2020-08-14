@@ -29,10 +29,10 @@ export class AppointmentListComponent implements OnInit {
   public noPastAppointment: boolean;
   public cancelledapptList: any[];
   public noCancelAppointment: boolean;
-  public is_case_mgmt: boolean=false;
-  public CaseMgmtApptList:any=[];
-  public is_case_manger: boolean=false;
-  public scroll_hidden: boolean=false;
+  public is_case_mgmt: boolean = false;
+  public CaseMgmtApptList: any = [];
+  public is_case_manger: boolean = false;
+  public scroll_hidden: boolean = false;
 
   modalOption: NgbModalOptions = {};
 
@@ -50,35 +50,35 @@ export class AppointmentListComponent implements OnInit {
 
   ngOnInit() {
     this.getAppointmentList();
-this.getCancelledAppointmentList();
-this.getPastAppointmentList();
+    this.getCancelledAppointmentList();
+    this.getPastAppointmentList();
 
-this.isCaseManagementOrgansation();
-    
-
-   
-// this.casemangementAppoinmentList();
+    this.isCaseManagementOrgansation();
 
 
 
-    
-  
+    // this.casemangementAppoinmentList();
 
 
 
- 
+
+
+
+
+
+
   }
-  isCaseManagementOrgansation(){
+  isCaseManagementOrgansation() {
     if (this.userService.CurrentUser) {
-      if (this.userService.CurrentUser.isCaseManagement ) 
-        this.is_case_mgmt=true;
+      if (this.userService.CurrentUser.isCaseManagement)
+        this.is_case_mgmt = true;
 
     }
     else {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.isCaseManagement) 
-            this.is_case_mgmt=true;
+          if (this.userService.CurrentUser.isCaseManagement)
+            this.is_case_mgmt = true;
           userLoaded.unsubscribe();
         }
       })
@@ -87,7 +87,7 @@ this.isCaseManagementOrgansation();
   }
 
 
-  
+
   // casemangementAppoinmentList(){
   //   this.appointmentService.getCasemgmtAppointments().subscribe(
   //     (data: any) => {
@@ -105,8 +105,8 @@ this.isCaseManagementOrgansation();
 
         data.forEach(element => {
           element.source = this.translateOrgSpecific.transform(element.source)
-      });
-      this.apptList.length == 0 ? this.noAvailAppointment = true : this.noAvailAppointment = false;
+        });
+        this.apptList.length == 0 ? this.noAvailAppointment = true : this.noAvailAppointment = false;
       }
     )
   }
@@ -117,17 +117,17 @@ this.isCaseManagementOrgansation();
         this.cancelledapptList = data;
         data.forEach(element => {
           element.source = this.translateOrgSpecific.transform(element.source)
-      });
+        });
         this.cancelledapptList.length == 0 ? this.noCancelAppointment = true : this.noCancelAppointment = false;
       }
     )
   }
-  getPastAppointmentList(){
+  getPastAppointmentList() {
     this.appointmentService.getPastAppointmentList().subscribe(
       (data: any) => {
         data.forEach(element => {
           element.source = this.translateOrgSpecific.transform(element.source)
-      });
+        });
         this.pastApptList = data;
         this.pastApptList.length == 0 ? this.noPastAppointment = true : this.noPastAppointment = false;
       }
@@ -173,33 +173,32 @@ this.isCaseManagementOrgansation();
       });
   }
   cancelAppointment(element) {
-    debugger;
     this.deleteConfirm = true;
     this.itemTobeDeleted = element;
   }
   cancelDelete() {
     this.deleteConfirm = false;
   }
-  addAppoinment(){
-    this.scroll_hidden=true;
+  addAppoinment() {
+    this.scroll_hidden = true;
 
-    if(this.is_case_mgmt){
+    if (this.is_case_mgmt) {
       this.modalOption.backdrop = 'static';
       this.modalOption.keyboard = false;
-      this.modalOption.size='lg'
-      $('#appt-csmg').css('overflow','hidden')
-        const dialogRef = this.modalService.open(CasemanagerCasePopupComponent,this.modalOption);
-        dialogRef.componentInstance.data = { appointmentId: 0, caseIds:"" };
+      this.modalOption.size = 'lg'
+      $('#appt-csmg').css('overflow', 'hidden')
+      const dialogRef = this.modalService.open(CasemanagerCasePopupComponent, this.modalOption);
+      dialogRef.componentInstance.data = { appointmentId: 0, caseIds: "" };
 
-        dialogRef.result.then((result) => {
-          this.scroll_hidden=false;
+      dialogRef.result.then((result) => {
+        this.scroll_hidden = false;
 
-        });
+      });
     }
-else{
-  this.router.navigate(['/app/appointment']);
+    else {
+      this.router.navigate(['/app/appointment']);
 
-}
+    }
 
   }
 
