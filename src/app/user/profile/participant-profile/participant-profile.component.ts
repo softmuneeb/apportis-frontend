@@ -32,7 +32,8 @@ export class ParticipantProfileComponent implements OnInit {
   closeConfirm: boolean = false;
   caseTobeClosed: any;
   isButtonDisabled: boolean = false;
-caseQuestionAndAnswer:any[]=[];
+  caseQuestionAndAnswer:any[]=[];
+  assistanceHistory: any[] = [];
 
   constructor(private router: Router
     , private modalService: NgbModal
@@ -70,6 +71,14 @@ caseQuestionAndAnswer:any[]=[];
         this.caseDetailsList.forEach(element => {
           var temp = new Date(element.create_ts).toLocaleString("en-US")
           element.create_ts = new Date(temp + ' UTC');
+          element.assistanceHistory.forEach(element => {
+            var temp = new Date(element.createTs).toLocaleString("en-US")
+            element.createTs = new Date(temp + ' UTC');
+          });
+          element.notesArray.forEach(element => {
+            var temp = new Date(element.noteDate).toLocaleString("en-US")
+            element.noteDate = new Date(temp + ' UTC');
+          });
         });
         this.initialTabData(this.selectedIndex)
       }
@@ -81,10 +90,9 @@ caseQuestionAndAnswer:any[]=[];
     this.caseCode = this.caseDetailsList[i].case_number;
     this.caseName = this.caseDetailsList[i].issueCategoryName;
     this.caseNotes = this.caseDetailsList[i].notesArray;
-    this.caseNotes.forEach(element => {
-      var temp = new Date(element.noteDate).toLocaleString("en-US")
-      element.noteDate = new Date(temp + ' UTC');
-    });
+    if(this.caseDetailsList[i].assistanceHistory.length > 0){
+      this.assistanceHistory = this.caseDetailsList[i].assistanceHistory;
+    }
     this.caseId = this.caseDetailsList[i].case_id;
     this.countyId = this.caseDetailsList[i].county_id;
     this.isButtonDisabled = this.caseDetailsList[i].caseStatus == Constants.Closed ? true : false
@@ -97,6 +105,7 @@ caseQuestionAndAnswer:any[]=[];
       this.caseCode = data.case_number;
       this.caseName = data.issueCategoryName;
       this.caseNotes = data.notesArray;
+      this.assistanceHistory = data.assistanceHistory;
       this.caseId = data.case_id;
       this.countyId = data.county_id;
     }
@@ -195,7 +204,8 @@ caseQuestionAndAnswer:any[]=[];
     dialogRef.result.then((result) => {
       if(result && result.caseActionId){
         this.notifier.notify('success', 'Action saved successfully');
-        this.refreshCaseList(this.caseId);
+       // this.refreshCaseList(this.caseId);
+       this.getParicipantCaseDetails();  
       }
     });
   }

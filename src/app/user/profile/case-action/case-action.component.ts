@@ -43,7 +43,7 @@ export class CaseActionComponent implements OnInit {
   private loadActionTypes() {
     this.userService.getActionTypeList(this.casedata.caseId).subscribe((actionType: any) => {
       this.actionTypeList = actionType;
-      if(this.actionTypeList){
+      if(this.actionTypeList.length > 0){
         this.actionTypeId = this.actionTypeList[0].actionTypeId;
       }
     });
@@ -61,6 +61,8 @@ export class CaseActionComponent implements OnInit {
       if(this.actionTypeOptions){
         this.actionId =  this.actionTypeOptions[0].actionId;
       }
+      this.othersReason = null;
+      this.agencyReferredId = 0;
     
     })
   }

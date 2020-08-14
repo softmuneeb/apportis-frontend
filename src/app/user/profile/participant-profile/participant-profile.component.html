@@ -88,7 +88,10 @@
         <a class="nav-link heading" id="notes-tab" data-toggle="tab" href="#note" role="tab" aria-controls="note"
           aria-selected="false">{{'Notes' | translateOrgSpecific}}</a>
       </li>
-
+      <li class="nav-item">
+        <a class="nav-link heading" id="assistance-tab" data-toggle="tab" href="#assistance" role="tab" aria-controls="assistance"
+          aria-selected="false">{{'Assistance' | translateOrgSpecific}}</a>
+      </li>
     </ul>
     <div class="tab-content" id="myTabContent">
       <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
@@ -149,6 +152,19 @@
         </div>
 
       </div>
+
+      <div class="tab-pane fade" id="assistance" role="tabpanel" aria-labelledby="assistance-tab">
+        
+        <div *ngFor="let data of assistanceHistory; index as i" style="margin-top: 15px;">
+          <label>Assistance added on : {{data.createTs | date:'MMMM dd, yyyy hh:mm a'}}</label><br>
+          <label >{{'Category' | translateOrgSpecific}} : {{data.actionTypeName}}</label><br>
+          <label> {{'Assistance' | translateOrgSpecific}} : {{data.actionName}}</label>
+          <br>
+          
+        </div>
+
+      </div>
+
     </div>
   </div>
 </div>
