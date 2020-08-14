@@ -70,7 +70,6 @@ export class ParticipantProfileComponent implements OnInit {
     this.userService.getParicipantCaseDetails(this.patientId).subscribe((result: any) => {
       if (result.length != 0) {
         this.caseDetailsList = result;
-        console.log("result",result);
         this.caseDetailsList.forEach(element => {
           var temp = new Date(element.create_ts).toLocaleString("en-US")
           element.create_ts = new Date(temp + ' UTC');
@@ -120,7 +119,7 @@ export class ParticipantProfileComponent implements OnInit {
   }
 
   onClose() {
-    this.router.navigate(['app/appointment/list']);
+    this.router.navigate(['app/patient/list']);
   }
 
   addNotes() {
@@ -144,6 +143,7 @@ export class ParticipantProfileComponent implements OnInit {
     const dialogRef = this.modalService.open(NewCaseComponent, this.modalOption);
     dialogRef.componentInstance.data = { participantId: this.patientId,caseId:0 };
     dialogRef.result.then((result) => {
+      this.selectedIndex = 0;
       this.getParicipantCaseDetails();    
     });
   }
