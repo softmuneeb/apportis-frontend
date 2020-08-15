@@ -376,5 +376,6 @@
     "CaseClosedSuccessfully": "Case closed successfully",
     "CaseCloseErrMsgFromAppt": "You can not  close this case,since it is already associated with existing appointment(s)!",
     "CaseCloseErrMsgFromWaiting": "You can not  close this case,since it is already associated with waitng room!",
-    "AssistanceSavedSuccessfully": "Assistance saved successfully"
+    "AssistanceSavedSuccessfully": "Assistance saved successfully",
+    "AssistanceHistory": "Assistance History"
 }
