@@ -255,8 +255,6 @@ export class PatientListComponent implements OnInit {
     let sameRow: boolean = false;
     this.patientService.getExportData(this.patientName, this.clinicId).subscribe((data: any) => {
       exportpatients = data;
-      debugger;
-      console.log("data", data);
       filter = exportpatients;
       for (let i = 0; i < filter.length; i++) {
         let obj: any = {};

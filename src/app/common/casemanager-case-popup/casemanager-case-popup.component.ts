@@ -21,7 +21,7 @@ export class CasemanagerCasePopupComponent implements OnInit {
   savedCaseIds: string = "";
   appoinmentId: any;
   returnIds: string = "";
-
+  participantId: number = 0;
   constructor(public activeModal: NgbActiveModal,
     private appointmentService: AppointmentService
     , private modalService: NgbModal
@@ -37,14 +37,14 @@ export class CasemanagerCasePopupComponent implements OnInit {
     this.appid = this.data.appointmentId ? this.data.appointmentId : 0
 
     this.savedCaseIds = this.data.caseIds ? this.data.caseIds : "";
-
+    this.participantId = this.data.participantId ? this.data.participantId : 0;
     this.getCaseListWithParticipant();
 
   }
   //closePopup
   closeModal() {
     this.activeModal.close();
-    $('#appt-csmg').css('overflow','auto');
+    $('#appt-csmg').css('overflow', 'auto');
   }
 
 
@@ -52,8 +52,11 @@ export class CasemanagerCasePopupComponent implements OnInit {
   getCaseListWithParticipant(type: string = "") {
     this.appointmentService.getCaseListWithParticipant(this.appid).subscribe(
       (data: any) => {
-
         this.participantlist = data;
+        if (this.appid > 0 && this.participantId > 0) {
+          this.participantlist = data.filter(obj => (obj.participantId == this.participantId))
+        }
+
 
         var ids = [];
 
@@ -137,6 +140,8 @@ export class CasemanagerCasePopupComponent implements OnInit {
     this.modalOption.keyboard = false;
     this.modalOption.size = 'lg';
     const dialogRef = this.modalService.open(NewCaseComponent, this.modalOption);
+    dialogRef.componentInstance.data = { AppoinmentId: this.appid, EditAppoinmentPatientId: this.participantId };
+
     dialogRef.result.then((result) => {
 
 

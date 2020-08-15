@@ -59,11 +59,15 @@ export class NewCaseComponent implements OnInit {
   caseId: number = 0;
   question_count = 0;
   is_other_case: boolean = false;
+  AppoinmentId: number = 0;
   ngOnInit() {
 
     if (this.data) {
       this.participantId = this.data.participantId;
       this.caseId = this.data.caseId;
+      this.AppoinmentId = this.data.AppoinmentId ? this.data.AppoinmentId : 0;
+
+
     }
     this.getUserRole();
 
@@ -80,12 +84,19 @@ export class NewCaseComponent implements OnInit {
 
     this.userService.getUserInfo().subscribe(
       (info: any) => {
+
         this.role = info.roles[0];
         if (this.role == this.transorgpipe.transform('Clinician')) {
           this.is_casemanager = true;
           this.loadPatients();
           if (this.participantId > 0) {
             this.signup_form_block.style.display = 'block';
+          }
+          else if (this.AppoinmentId > 0) {
+            this.signup_form_block.style.display = 'block';
+            this.client_list_block.style.display = 'none';
+            this.participantId = this.data.EditAppoinmentPatientId ? this.data.EditAppoinmentPatientId : 0;
+
           }
           else if (this.caseId > 0) {
             this.heading = this.transorgpipe.transform('EditCase')

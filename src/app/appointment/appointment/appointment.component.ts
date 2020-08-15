@@ -36,7 +36,7 @@ export class AppointmentComponent implements OnInit {
   public dateSaved: CalendarDate;
   public time: string;
   is_caa_edit: boolean = true;
-
+  public participantId: number = 0;
   private dialogRef;
   clinicianlist: any = [];
   //Variables for setting appointmentType on a clinic level
@@ -56,7 +56,7 @@ export class AppointmentComponent implements OnInit {
   caseIdList: any;
   selectedCases: any;
   modalOption: NgbModalOptions = {};
-clinicLabelPlaceHolder=this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
+  clinicLabelPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
 
   constructor(private appointmentService: AppointmentService
     , private router: Router
@@ -108,9 +108,9 @@ clinicLabelPlaceHolder=this.translateOrgSpecific.transform("Select") + " " + thi
         if (this.userService.CurrentUser) {
           if (this.userService.CurrentUser.isCaseManagement)
             this.isCaseManagement = true;
-            if (this.isCaseManagement && this.caseIdList) {
-              this.getSelectedCaseDetails(this.caseIdList)
-            }
+          if (this.isCaseManagement && this.caseIdList) {
+            this.getSelectedCaseDetails(this.caseIdList)
+          }
           userLoaded.unsubscribe();
         }
       })
@@ -123,6 +123,9 @@ clinicLabelPlaceHolder=this.translateOrgSpecific.transform("Select") + " " + thi
       if (!this.is_client && !this.is_admin) {
         if (this.selectedCases.length > 0) {
           if (this.is_caa_edit) {
+
+            this.participantId = this.selectedCases[0].client_id;
+
             this.patientChange(this.selectedCases[0].client_id)
             this.is_caa_edit = false;
           }
@@ -420,7 +423,7 @@ clinicLabelPlaceHolder=this.translateOrgSpecific.transform("Select") + " " + thi
     }
     else {
       const dialogRef = this.modalService.open(CasemanagerCasePopupComponent, this.modalOption);
-      dialogRef.componentInstance.data = { appointmentId: this.appointmentId, caseIds: this.caseIdList };
+      dialogRef.componentInstance.data = { appointmentId: this.appointmentId, caseIds: this.caseIdList, participantId: this.participantId };
 
       dialogRef.result.then((result) => {
         if (result) {
