@@ -19,7 +19,7 @@ export class UserListComponent implements OnInit {
 
 
   userList: UserInfo[] = [];
-  roleList: RoleInfo[] = [];
+  // roleList: RoleInfo[] = [];
 
   firstName: string = '';
   lastName: string = '';
@@ -33,7 +33,7 @@ export class UserListComponent implements OnInit {
   itemTobeDeleted: UserInfo;
   resendInvitationConfirm: boolean = false;
   userData: any = null;
-
+  roleList :any[];
   constructor(
     private userService: UserService
     , private adminService: AdminService
@@ -57,7 +57,7 @@ export class UserListComponent implements OnInit {
 
 
   getUserList() {
-    if (this.role == null || this.role == undefined) {
+    if (this.role == null || this.role == undefined || this.role == '0') {
       this.role = '';
     }
     this.adminService.getUserList(this.firstName, this.lastName, this.role).subscribe(
@@ -69,27 +69,30 @@ export class UserListComponent implements OnInit {
   }
 
   getApplicationRole() {
-    var emptyRole: RoleInfo = new RoleInfo();
-    emptyRole.role_name = Constants.All;
-    emptyRole.application_role_id = "";
+    var emptyRole =    { 'role_name':Constants.All, 'application_role_id': 0 };
+ 
     this.adminService.getApplicationRole().subscribe(
       (data: any) => {
-
-        data.forEach(element => {
-            element.role_name = this.orgSpecificPipe.transform(element.role_name)
-        });
-        this.roleList = data;
-
+                this.roleList = data;
+        this.roleList.forEach(element => {
+          element.role_name = this.orgSpecificPipe.transform(element.role_name)
+      });
         if (this.app_user_role != Constants.sysadmin) {
           this.roleList.push(emptyRole);
+          this.role = this.roleList[0].application_role_id;
         }
         else {
           this.role = this.roleList[0].application_role_id;
         }
 
 
+      
+
+  
+
+
       }
-    )
+    );
   }
 
   edit(user: UserInfo) {
