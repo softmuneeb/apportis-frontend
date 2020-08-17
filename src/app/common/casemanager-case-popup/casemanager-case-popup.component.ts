@@ -146,6 +146,10 @@ export class CasemanagerCasePopupComponent implements OnInit {
 
 this.client_selected=true;
     }
+    else{
+      this.client_selected=false;
+
+    }
     const dialogRef = this.modalService.open(NewCaseComponent, this.modalOption);
     dialogRef.componentInstance.data = { AppoinmentId: this.appid, EditAppoinmentPatientId: this.participantId,clientSelected:this.client_selected, };
 
