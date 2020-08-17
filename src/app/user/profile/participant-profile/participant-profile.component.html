@@ -103,7 +103,7 @@
             <div class="btnAlign">
              
               <button class="btn btn-apportis-primary-theme " style="margin-left: 5px;" (click)="closeCase()" [disabled]="isButtonDisabled || caseId == 0">{{'Close' | translateOrgSpecific}}</button>
-              <button class="btn btn-apportis-primary-theme " style="margin-left: 5px;" (click)="EditCase(caseCode)" [disabled]="isButtonDisabled || caseId == 0">{{'EditCase' | translateOrgSpecific}}</button>   
+              <button class="btn btn-apportis-primary-theme " style="margin-left: 5px;" (click)="EditCase(caseCode)" [disabled]="isButtonDisabled || caseId == 0 || caseDetails.length == 0">{{'EditCase' | translateOrgSpecific}}</button>   
             </div>    
           </div>
 
@@ -187,7 +187,7 @@
             </div>
 
           </div>
-          <div class="row">
+          <div class="row" *ngIf="data.actionName">
             <div class="col-md-4">
               <label>{{'Assistance' | translateOrgSpecific}}</label>
             </div>

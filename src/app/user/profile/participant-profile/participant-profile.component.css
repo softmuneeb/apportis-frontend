@@ -78,6 +78,7 @@
     padding-left: 15px;
     font-weight: bold;
     color: var(--background-primary);
+    margin-top: 10px;
   }
 
   .answer{
