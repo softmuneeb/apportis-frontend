@@ -36,14 +36,13 @@
   <textarea class="form-control" rows="5" [(ngModel)]="notes"></textarea>
 </div>
 
-<div class="row">
-  <div class="col-md-6" class="caseData" *ngIf="casedata">
+
+  <div class="caseDataAlign" *ngIf="casedata" >
     <label>{{casedata.caseName}}, {{casedata.participantname}} {{casedata.age}} {{casedata.gender}}</label>
   </div>
-  <div class="col-md-6" style="text-align: right;">
+  <div style="text-align: right;margin-right: 15px;">
     <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit" (click)="onCancel()">{{ 'Cancel' | translateOrgSpecific }}</button>
     <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="saveAction()"
       [disabled]="!notes || ((isOther && othersReason == null) || (isAgency && agencyReferredId == 0)) || actionTypeId == 0">{{ 'Save' | translateOrgSpecific }}</button>
   </div>
 
-</div>

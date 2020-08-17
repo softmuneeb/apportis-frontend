@@ -90,26 +90,18 @@
       </li>
       <li class="nav-item">
         <a class="nav-link heading" id="assistance-tab" data-toggle="tab" href="#assistance" role="tab" aria-controls="assistance"
-          aria-selected="false">{{'AssistanceHistory' | translateOrgSpecific}}</a>
+          aria-selected="false">{{'Assistance' | translateOrgSpecific}}</a>
       </li>
     </ul>
     <div class="tab-content" id="myTabContent">
       <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
         <div class="row" style="margin-top:10px">
-          <!-- <div class="col-xs-5 col-sm-3 col-lg-3">
-            <label class="caseHeading">{{caseName}}</label>
-          </div>
-
-          <div class="col-xs-7 col-sm-9 col-lg-9" style="text-align: right;">
-            <button class="btn btn-apportis-primary-theme" (click)="addAction()" [disabled]="isButtonDisabled || caseId == 0">{{'Assistance' | translateOrgSpecific}}</button>&nbsp;
-            <button class="btn btn-apportis-primary-theme"  (click)="closeCase()" [disabled]="isButtonDisabled || caseId == 0">{{'Close' | translateOrgSpecific}}</button>&nbsp;
-            <button class="btn btn-apportis-primary-theme" (click)="EditCase(caseCode)" [disabled]="isButtonDisabled || caseId == 0">{{'EditCase' | translateOrgSpecific}}</button>&nbsp;
-          </div> -->
+         
 
           <div class="col-md-12">
             <div class="caseHeading"><label>{{caseName}}</label></div>
             <div class="btnAlign">
-              <button class="btn btn-apportis-primary-theme " style="margin-left: 5px;" (click)="addAction()" [disabled]="isButtonDisabled || caseId == 0">{{'Assistance' | translateOrgSpecific}}</button>                      
+             
               <button class="btn btn-apportis-primary-theme " style="margin-left: 5px;" (click)="closeCase()" [disabled]="isButtonDisabled || caseId == 0">{{'Close' | translateOrgSpecific}}</button>
               <button class="btn btn-apportis-primary-theme " style="margin-left: 5px;" (click)="EditCase(caseCode)" [disabled]="isButtonDisabled || caseId == 0">{{'EditCase' | translateOrgSpecific}}</button>   
             </div>    
@@ -164,13 +156,67 @@
       </div>
 
       <div class="tab-pane fade" id="assistance" role="tabpanel" aria-labelledby="assistance-tab">
-        
+        <div class="addNotesBtn">
+          <button class="btn btn-apportis-primary-theme " style="margin-left: 5px;" (click)="addAction()" [disabled]="isButtonDisabled || caseId == 0">{{'Assistance' | translateOrgSpecific}}</button> 
+        </div>
         <div *ngFor="let data of assistanceHistory; index as i" style="margin-top: 15px;">
-          <label>{{'AssistanceAddedOn' | translateOrgSpecific}} : {{data.createTs | date:'MMMM dd, yyyy hh:mm a'}}</label><br>
-          <label >{{'Category' | translateOrgSpecific}} : {{data.actionTypeName}}</label><br>
-          <label> {{'Assistance' | translateOrgSpecific}} : {{data.actionName}}</label>
-          <br>
-          
+          <div class="row">
+            <div class="col-md-4">
+              <label>{{'AssistanceAddedOn' | translateOrgSpecific}}</label>
+            </div>
+            <div class="col-md-8">
+              <label>: {{data.createTs | date:'MMMM dd, yyyy hh:mm a'}}</label>
+            </div>
+
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              <label>{{'AssistanceAddedBy' | translateOrgSpecific}}</label>
+            </div>
+            <div class="col-md-8">
+              <label>: {{data.username}}</label>
+            </div>
+
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              <label >{{'Category' | translateOrgSpecific}}</label>
+            </div>
+            <div class="col-md-8">
+              <label>: {{data.actionTypeName}}</label>
+            </div>
+
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              <label>{{'Assistance' | translateOrgSpecific}}</label>
+            </div>
+            <div class="col-md-8">
+              <label>: {{data.actionName}}</label>
+              <div><label *ngIf="data.remarks" style="padding-left: 5px;"> {{data.remarks}}</label></div>
+              
+            </div>
+
+          </div>
+          <div class="row" *ngIf="data.agencyname">
+            <div class="col-md-4">
+
+            </div>
+            <div class="col-md-8">
+              <label style="padding-left: 5px;">{{data.agencyname}}</label>
+            </div>
+
+          </div>
+          <div class="row" *ngIf="data.notes">
+            <div class="col-md-4">
+              <label>Note</label>
+            </div>
+            <div class="col-md-8">
+              <label style="padding-left: 5px;">{{data.notes}}</label>
+            </div>
+
+          </div>
+         
         </div>
 
       </div>

@@ -58,7 +58,7 @@ export class CaseActionComponent implements OnInit {
   actionTypeChange(actionTypeId){
     this.userService.getActionTypeOptions(actionTypeId).subscribe((actionTypeOptions: any) => {
       this.actionTypeOptions = actionTypeOptions;
-      if(this.actionTypeOptions){
+      if(this.actionTypeOptions.length > 0){
         this.actionId =  this.actionTypeOptions[0].actionId;
       }
       this.othersReason = null;
@@ -94,7 +94,7 @@ export class CaseActionComponent implements OnInit {
    
       this.caseAction.caseActionId = this.caseActionId;
       this.caseAction.actionTypeId = this.actionTypeId;
-      this.caseAction.actionId = this.actionId;
+      this.caseAction.actionId = this.actionId ? this.actionId : 0;
       this.caseAction.notes = this.notes;
       this.caseAction.caseId = this.casedata.caseId;
       this.caseAction.agencyId = this.agencyReferredId;

@@ -3,10 +3,11 @@
     margin-bottom: 20px;
 }
 
-.caseData{
+.caseDataAlign{
     padding-left: 30px;
     font-size: 13px;
     margin-bottom: 20px;
+    float: left;
   }
 
   .actions{

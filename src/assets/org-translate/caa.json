@@ -366,7 +366,7 @@
     "ClientProfile": "Participant Profile",
     "Years": "Years",
     "RegisteredBy": "Registered by",
-    "CaseDetails": "Case details",
+    "CaseDetails": "Case Details",
     "Assistance": "Assistance",
     "AddNotes": "Add Notes",
     "AppointmentCompletedOn": "Appointment completed on",
@@ -378,5 +378,6 @@
     "CaseCloseErrMsgFromAppt": "You can not  close this case,since it is already associated with existing appointment(s)!",
     "CaseCloseErrMsgFromWaiting": "You can not  close this case,since it is already associated with waitng room!",
     "AssistanceSavedSuccessfully": "Assistance saved successfully",
-    "AssistanceHistory": "Assistance History"
+    "AssistanceHistory": "Assistance History",
+    "AssistanceAddedBy": "Assistance added by"
 }
