@@ -137,7 +137,6 @@ export class CasemanagerCasePopupComponent implements OnInit {
   }
 
   newcase() {
-    debugger;
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     this.modalOption.size = 'lg';
