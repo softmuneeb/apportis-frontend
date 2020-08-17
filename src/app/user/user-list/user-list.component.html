@@ -51,7 +51,7 @@
       <tr *ngFor="let ulObj of userList; index as i">
         <td> {{ulObj.firstName}} {{ulObj.lastName}} </td>
         <td> {{ulObj.email}} </td>
-        <td> {{ulObj.roleName}} </td>
+        <td> {{ulObj.roleName | translateOrgSpecific}} </td>
         <td> {{ulObj.isActive?"Active":"Inactive"}} </td>
         <td>
           <a title="Edit" class="grid-link">

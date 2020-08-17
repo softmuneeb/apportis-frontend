@@ -274,6 +274,9 @@ export class OrganizationComponent implements OnInit {
     }
     getWaitingRoomLevelType() {
         this.orgService.getWaitingRoomLevelType().subscribe((list: any) => {
+             list.forEach(element => {
+          element.value = this.translateOrgSpecific.transform(element.value)
+        });
             this.waitingRoomleveltype = list;
 
 

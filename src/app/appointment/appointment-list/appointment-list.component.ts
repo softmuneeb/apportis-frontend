@@ -102,10 +102,11 @@ export class AppointmentListComponent implements OnInit {
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
         this.apptList = data;
+        
 
-        data.forEach(element => {
-          element.source = this.translateOrgSpecific.transform(element.source)
-        });
+        // data.forEach(element => {
+        //   element.source = this.translateOrgSpecific.transform(element.source)
+        // });
         this.apptList.length == 0 ? this.noAvailAppointment = true : this.noAvailAppointment = false;
       }
     )
@@ -115,9 +116,9 @@ export class AppointmentListComponent implements OnInit {
     this.appointmentService.getCancelledAppointments().subscribe(
       (data: any) => {
         this.cancelledapptList = data;
-        data.forEach(element => {
-          element.source = this.translateOrgSpecific.transform(element.source)
-        });
+        // data.forEach(element => {
+        //   element.source = this.translateOrgSpecific.transform(element.source)
+        // });
         this.cancelledapptList.length == 0 ? this.noCancelAppointment = true : this.noCancelAppointment = false;
       }
     )
@@ -125,9 +126,9 @@ export class AppointmentListComponent implements OnInit {
   getPastAppointmentList() {
     this.appointmentService.getPastAppointmentList().subscribe(
       (data: any) => {
-        data.forEach(element => {
-          element.source = this.translateOrgSpecific.transform(element.source)
-        });
+        // data.forEach(element => {
+        //   element.source = this.translateOrgSpecific.transform(element.source)
+        // });
         this.pastApptList = data;
         this.pastApptList.length == 0 ? this.noPastAppointment = true : this.noPastAppointment = false;
       }

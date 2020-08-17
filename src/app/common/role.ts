@@ -8,5 +8,7 @@ export class Role {
     //CAA
     public static readonly Participants="Participant";
     public static readonly CaseManager="Case Manager";
+    public static readonly LocationAdmin="Location Admin";
+
 }
 

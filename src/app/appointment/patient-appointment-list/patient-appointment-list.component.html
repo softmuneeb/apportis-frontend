@@ -55,7 +55,7 @@
                         </td>
                         <td>{{ appt.clinicName}}</td>
                         <td> {{appt.clinicianName}} </td>
-                        <td> {{appt.source}} </td>
+                        <td> {{appt.source | translateOrgSpecific }} </td>
                         <td>
 
                             <a *ngIf="!checkAppointmentTime(appt)" title="Edit" class="grid-link mr-2">
@@ -107,7 +107,7 @@
                         </td>
                         <td>{{ appt.clinicName}}</td>
                         <td>{{ appt.clinicianName}}</td>
-                        <td> {{appt.source}}</td>
+                        <td> {{appt.source | translateOrgSpecific}}</td>
                         <td>{{appt.isCompleted?"Completed":"Scheduled"}}</td>
 
                     </tr>
@@ -144,7 +144,7 @@
                         <td>{{ appt.clinicName}}</td>
                         <td> {{appt.clinicianName}} </td>
 
-                        <td>{{appt.source}}</td>
+                        <td>{{appt.source | translateOrgSpecific}}</td>
 
 
                     </tr>
@@ -277,7 +277,7 @@
                         </td>
                         <td>{{ appt.clinicName}}</td>
                         <td>{{ appt.clinicianName}}</td>
-                        <td> {{appt.source}}</td>
+                        <td> {{appt.source | translateOrgSpecific}}</td>
                         <td>{{appt.isCompleted?"Completed":"Scheduled"}}</td>
 
                     </tr>
@@ -334,7 +334,7 @@
                         <td>{{ appt.clinicName}}</td>
                         <td> {{appt.clinicianName}} </td>
 
-                        <td>{{appt.source}}</td>
+                        <td>{{appt.source | translateOrgSpecific}}</td>
 
 
                     </tr>

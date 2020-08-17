@@ -85,13 +85,18 @@ export class TopMenuComponent implements OnInit {
 
           this.username = this.username.substring(0, 55);
         }
-        this.orgName = info.orgName;
         this.role = info.roles[0];
+
+        this.orgName = info.orgName;
         if (info.isCaseManagement == undefined) {
               info.isCaseManagement = false;
               this.is_CaseManagement=false;
+
         }else{
           this.is_CaseManagement=info.isCaseManagement;
+          if(info.roles[0] == Role.ClinicAdmin){
+            this.role=Role.LocationAdmin;
+          }
         }
         //reading Json
         this.readingJson(this.orgName, info);

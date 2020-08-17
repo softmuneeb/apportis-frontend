@@ -65,7 +65,7 @@
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
                         <td>{{ appt.isPatientCheckedIn ? 'Yes':'No'}}</td>
-                        <td> {{appt.source}}</td>
+                        <td> {{appt.source | translateOrgSpecific}}</td>
                         <td>
                             <!-- <span  class="padright">
                             <button *ngIf="!appt.isPatientCheckedIn" class="btn btn-apportis-tertiary btn-sm  grid-btn"
@@ -137,7 +137,7 @@
                         <td>{{ appt.patientName}}</td>
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
-                        <td> {{appt.source}}</td>
+                        <td> {{appt.source | translateOrgSpecific}}</td>
                         <td>{{appt.isCompleted?"Completed":"Scheduled"}}</td>
 
                     </tr>
@@ -179,7 +179,7 @@
                         <td>{{ appt.patientName}}</td>
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
-                        <td> {{appt.source}}</td>
+                        <td> {{appt.source | translateOrgSpecific}}</td>
 
 
                     </tr>
@@ -250,7 +250,7 @@
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
                         <td>{{ appt.isPatientCheckedIn ? 'Yes':'No'}}</td>
-                        <td> {{appt.source}}</td>
+                        <td> {{appt.source | translateOrgSpecific}}</td>
                         <td>
 
                             <a *ngIf="!appt.isPatientCheckedIn && appt.isActive" title="Edit" class="grid-link mr-2">
@@ -323,7 +323,7 @@
 
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
-                        <td> {{appt.source}}</td>
+                        <td> {{appt.source | translateOrgSpecific}}</td>
                         <td>{{appt.isCompleted?"Completed":"Scheduled"}}</td>
 
                     </tr>
@@ -380,7 +380,7 @@
 
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
-                        <td> {{appt.source}}</td>
+                        <td> {{appt.source | translateOrgSpecific}}</td>
 
 
                     </tr>

@@ -207,9 +207,10 @@
     "LicenseNo ": "License No.",
     "ClientAppointment": "Client Appointment",
     "Clinic Admin": "Clinic Admin",
-    "Organization Admin": "Organization Admin",
     "System Admin": "System Admin",
+    "Participant":"Client",
     "All": "All",
+    "None":"None",
     "EmergencyContact": "Emergency Contact",
     "Relation": "Relation",
     "EmergencyPhone": "Emergency Phone",
@@ -310,7 +311,8 @@
     "Ready": "Ready?",
     "RemoveCase": "Remove Case",
     "EditCase": "Edit Case",
-    "Patient": "Patient",
+    "Patient": "Client",
+    "Organization Admin": "Organization Admin",
     "ChooseCase": "Choose Case",
     "NewCase": "New Case",
     "CreateAppointment": "Create Appointment",
@@ -377,5 +379,6 @@
     "CaseCloseErrMsgFromAppt": "You can not  close this case,since it is already associated with existing appointment(s)!",
     "CaseCloseErrMsgFromWaiting": "You can not  close this case,since it is already associated with waitng room!",
     "AssistanceSavedSuccessfully": "Assistance saved successfully",
-    "Zip":"Zip"
+    "Zip":"Zip",
+    "Case Manager":"Clinician"
 }
