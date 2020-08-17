@@ -93,7 +93,7 @@
 
   </div>
   <div class="col-md-3 nopadding" id="navInfo">
-    <div class="row">
+    <div class="row" style="height: 70%;">
       <div class="col-md-12">
         <div class="back-color align">
           <span id="rightslide">
@@ -217,9 +217,19 @@
               <div class="card-body" style="height: 140px;padding-top:10px!important;padding-bottom:10px!important;">
                 <span>
                   {{patientdetails.displayName}}<br>
-                  {{patientdetails.address1}},{{patientdetails.address2}}<br>
-                  {{patientdetails.city}},{{patientdetails.state}}-{{patientdetails.zipCode}}<br>
-                  {{patientdetails.email}}<br>
+                <label>
+                  <label *ngIf="patientdetails.address1 != '' ">  {{patientdetails.address1}} </label>
+                  <label *ngIf="patientdetails.address2 != '' ">  ,{{patientdetails.address2}} </label>
+
+                </label> <br>
+              
+                <label>
+                  <label *ngIf="patientdetails.city != '' ">  {{patientdetails.city}} </label>
+                  <label *ngIf="patientdetails.state != '' ">  ,{{patientdetails.state}} </label>
+                  <label *ngIf="patientdetails.zipCode != '' ">  ,{{patientdetails.zipCode}} </label>
+
+                </label> <br>
+                  {{patientdetails.email}}<br>                  
                   {{patientdetails.phone | tel}}<br>
                 </span>
                 <span *ngIf="!patientdetails">
@@ -307,15 +317,26 @@
             </div>
           </div>
           
-          <div style="padding-left: 35%; padding-top: 10px;" *ngIf="isCaseManagement" >
+          <!-- <div style="padding-left: 35%; padding-top: 10px;" *ngIf="isCaseManagement" >
 
             <a href="app/user/participant-profile/{{patientId}}" title="Participant Profile" target="_blank"> <i class="fas fa-user-alt fa-6x" aria-hidden="true" size="9x"></i> </a> 
 
         
-        </div>
+        </div> -->
         </div>
 
       </div>
+
     </div>
+    <div style="padding-left: 60%; padding-top: 60px;" *ngIf="isCaseManagement" >
+      <a href="app/user/participant-profile/{{patientId}}" title="Participant Profile" target="_blank"> 
+
+        <img src="../../assets/Profile-view.png" alt="image"  style="height: 100px;"/> 
+
+      </a> 
+  
+    </div>
+  
   </div>
 </div>
+gbsabghagbs

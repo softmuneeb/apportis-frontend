@@ -218,6 +218,7 @@
     "City": "City",
     "State": "State",
     "Zipcode": "Zipcode",
+    "Zip":"Zip",
     "YourInformationHasBeenSaved": "Your information has been saved!.",
     "License": "License",
     "LicenseNumber": "License Number",
