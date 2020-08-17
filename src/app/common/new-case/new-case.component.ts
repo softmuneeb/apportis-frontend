@@ -19,7 +19,7 @@ export class NewCaseComponent implements OnInit {
   public array: any[] = [];
   public caseList: any[] = [];
   public county: number = 0;
-  heading: string = this.transorgpipe.transform('NewCase')
+  heading: string ;
   caseCountyList: any[];
   selectedCases: any[] = [];
   newCase = new NewCase();
@@ -60,12 +60,14 @@ export class NewCaseComponent implements OnInit {
   question_count = 0;
   is_other_case: boolean = false;
   AppoinmentId: number = 0;
+  clientSelected:boolean=false;
   ngOnInit() {
 
     if (this.data) {
       this.participantId = this.data.participantId;
       this.caseId = this.data.caseId;
       this.AppoinmentId = this.data.AppoinmentId ? this.data.AppoinmentId : 0;
+this.clientSelected=this.data.clientSelected ? this.data.clientSelected : false;
 
 
     }
@@ -88,11 +90,13 @@ export class NewCaseComponent implements OnInit {
         this.role = info.roles[0];
         if (this.role == this.transorgpipe.transform('Clinician')) {
           this.is_casemanager = true;
+          this.heading = this.transorgpipe.transform('NewCase')
+
           this.loadPatients();
           if (this.participantId > 0) {
             this.signup_form_block.style.display = 'block';
           }
-          else if (this.AppoinmentId > 0) {
+          else if (this.AppoinmentId > 0 || this.clientSelected ) {
             this.signup_form_block.style.display = 'block';
             this.client_list_block.style.display = 'none';
             this.participantId = this.data.EditAppoinmentPatientId ? this.data.EditAppoinmentPatientId : 0;

@@ -22,6 +22,7 @@ export class CasemanagerCasePopupComponent implements OnInit {
   appoinmentId: any;
   returnIds: string = "";
   participantId: number = 0;
+  client_selected:boolean = false;
   constructor(public activeModal: NgbActiveModal,
     private appointmentService: AppointmentService
     , private modalService: NgbModal
@@ -136,11 +137,18 @@ export class CasemanagerCasePopupComponent implements OnInit {
   }
 
   newcase() {
+    debugger;
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     this.modalOption.size = 'lg';
+    if(this.selectedCases.length > 0){
+      this.participantId =    this.selectedCases[0].participantId;
+      
+
+this.client_selected=true;
+    }
     const dialogRef = this.modalService.open(NewCaseComponent, this.modalOption);
-    dialogRef.componentInstance.data = { AppoinmentId: this.appid, EditAppoinmentPatientId: this.participantId };
+    dialogRef.componentInstance.data = { AppoinmentId: this.appid, EditAppoinmentPatientId: this.participantId,clientSelected:this.client_selected, };
 
     dialogRef.result.then((result) => {
 
