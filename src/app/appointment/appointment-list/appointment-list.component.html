@@ -214,7 +214,7 @@
                         <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
                         <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
                         <th scope="col">{{'Ready' | translateOrgSpecific}}</th>
-                        <th scope="col">{{'Source' | translateOrgSpecific}}</th>
+                        <!-- <th scope="col">{{'Source' | translateOrgSpecific}}</th> -->
 
                         <th scope="col">
                             <span></span></th>
@@ -244,13 +244,13 @@
                                 {{ appt.county}}
                             </div>
                         </td>
-                        <td> <a href="app/user/participant-profile/{{appt.patientId}}" target="_blank" style="text-decoration: underline;" class="grid-link mr-2">
+                        <td> <a href="app/user/participant-profile/{{appt.patientId}}" style="text-decoration: underline;" class="grid-link mr-2">
                                 {{ appt.patientName}} </a></td>
 
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
                         <td>{{ appt.isPatientCheckedIn ? 'Yes':'No'}}</td>
-                        <td> {{appt.source | translateOrgSpecific}}</td>
+                        <!-- <td> {{appt.source | translateOrgSpecific}}</td> -->
                         <td>
 
                             <a *ngIf="!appt.isPatientCheckedIn && appt.isActive" title="Edit" class="grid-link mr-2">
@@ -295,7 +295,7 @@
                         <th scope="col">{{'Client' | translateOrgSpecific}}</th>
                         <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
                         <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
-                        <th scope="col">{{'Source' | translateOrgSpecific}}</th>
+                        <!-- <th scope="col">{{'Source' | translateOrgSpecific}}</th> -->
                         <th scope="col">{{'Status' | translateOrgSpecific}}</th>
 
                     </tr>
@@ -319,11 +319,11 @@
                             <div [ngbTooltip]="CountytoolTip" style="width: 80px;" class="wrap-text"> {{ appt.county}}
                             </div>
                         </td>
-                        <td>{{ appt.patientName}}</td>
-
+                        <td> <a href="app/user/participant-profile/{{appt.patientId}}" style="text-decoration: underline;" class="grid-link mr-2">
+                            {{ appt.patientName}} </a></td>
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
-                        <td> {{appt.source | translateOrgSpecific}}</td>
+                        <!-- <td> {{appt.source | translateOrgSpecific}}</td> -->
                         <td>{{appt.isCompleted?"Completed":"Scheduled"}}</td>
 
                     </tr>
@@ -352,7 +352,7 @@
                         <th scope="col">{{'Client' | translateOrgSpecific}}</th>
                         <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
                         <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
-                        <th scope="col">{{'Source' | translateOrgSpecific}}</th>
+                        <!-- <th scope="col">{{'Source' | translateOrgSpecific}}</th> -->
 
 
                     </tr>
@@ -376,11 +376,11 @@
                             <div [ngbTooltip]="CountytoolTip" style="width: 100px;" class="wrap-text"> {{ appt.county}}
                             </div>
                         </td>
-                        <td>{{ appt.patientName}}</td>
-
+                        <td> <a href="app/user/participant-profile/{{appt.patientId}}" style="text-decoration: underline;" class="grid-link mr-2">
+                            {{ appt.patientName}} </a></td>
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
-                        <td> {{appt.source | translateOrgSpecific}}</td>
+                        <!-- <td> {{appt.source | translateOrgSpecific}}</td> -->
 
 
                     </tr>

@@ -12,11 +12,25 @@
   <div class="row">
     <div class="col-md-6" style="padding-left:16px;">
       <div *ngIf="patientDetails">
-        <label for="name"><b>{{patientDetails.displayName}}</b></label><br />
-        <label for="address">{{patientDetails.address1}},</label><br />
-        <label for="">{{patientDetails.city}},{{patientDetails.state}} {{patientDetails.zipCode}}</label><br />
-        <label for="email">{{patientDetails.email}}</label><br />
-        <label for="phone">{{patientDetails.phone | tel}}</label>
+        <label for="name" *ngIf="patientDetails.displayName !='' "><b>{{patientDetails.displayName}}</b></label><br />
+        <label for="address" *ngIf="patientDetails.address1 !='' ">{{patientDetails.address1}},</label><br />
+        <label for="" >
+          <label *ngIf="patientDetails.city !='' ">
+            {{patientDetails.city}},
+
+          </label>
+          <label *ngIf="patientDetails.state !='' ">
+            {{patientDetails.state}},
+
+          </label>
+          <label *ngIf="patientDetails.zipCode !='' ">
+            {{patientDetails.zipCode}},
+
+          </label>
+       </label><br />
+
+        <label for="email" *ngIf="patientDetails.email !='' ">{{patientDetails.email}}</label><br />
+        <label for="phone" *ngIf="patientDetails.phone !='' ">{{patientDetails.phone | tel}}</label>
       </div>
     </div>
     <div class="col-md-6">

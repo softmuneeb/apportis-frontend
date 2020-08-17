@@ -39,7 +39,10 @@
   </div>
 </nav>
 <div id="home">
-  <div class="border border-color container-fluid video-info-margin" id="videoInfo">
+  <div class="border border-color container-fluid video-info-margin " [ngClass]="{'videoInfo':!isCaseManagement,'videoInfoFullView':isCaseManagement}" >
+
+    <!-- <div class="border border-color container-fluid video-info-margin " #videoInfo> -->
+
     <div class="row" style="height: 30px;border-bottom: 1px solid #cfcfcf;">
       <div class="col-md-4">
         <span class="title-color fontstyle" style="padding-left:1rem!important;float: left;">
@@ -50,15 +53,24 @@
         </span>
 
       </div>
+      <div class="col-md-2" *ngIf="isCaseManagement" >
+        <a href="app/user/participant-profile/{{patientId}}" title="Participant Profile" target="_blank"> 
+         <label class="btnclass">
+          {{'ViewProfile' | translateOrgSpecific}}
+         </label> 
+  
+        </a> 
+    
+      </div>
 
-
-      <div class="col-md-7 nopadding" style="padding-top: 0.25rem;text-align: right;font-size: 14px;">
+      <div class="col-md-5 nopadding" style="padding-top: 0.25rem;text-align: right;font-size: 14px;">
 
         <label *ngIf="patientId==0"
           style="margin-left: 2rem; font-weight: bold;color: red;float: left; padding-top: 4px!important;">{{'RequestCode' | translateOrgSpecific}} : {{secretCode}}</label>
 
         <!-- <a class="btnclass" *ngIf="patientId==0" routerLink="editannouncement">Register</a> -->
         <!-- <a class="btnclass" *ngIf="patientdetails && patientId>0">Book an Appointment</a> -->
+
         <span>
           <label class="btnclass" *ngIf="patientId==0" (click)="onRegister()">{{'Register' | translateOrgSpecific}}</label>
           <label class="btnclass" *ngIf="appointmentDt == null && patientId>0" (click)="onBookAppointment()">{{'BookAnAppointment' | translateOrgSpecific}}</label>
@@ -92,7 +104,7 @@
     </div>
 
   </div>
-  <div class="col-md-3 nopadding" id="navInfo">
+  <div class="col-md-3 nopadding" id="navInfo" *ngIf="!isCaseManagement">
     <div class="row" style="height: 70%;">
       <div class="col-md-12">
         <div class="back-color align">
@@ -165,7 +177,7 @@
 
             </div>
 
-          <div class="card">
+          <div class="card" *ngIf="!isCaseManagement">
             <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
               href="#collapseFive">
               <a class="card-back-color">
@@ -203,7 +215,7 @@
             </div>
           </div>
           
-          <div class="card" *ngIf="patientdetails && patientId>0">    
+          <div class="card" *ngIf="patientdetails && patientId>0" >    
             <div class="card-link card-header card-back-color" style="cursor: pointer; " data-toggle="collapse"
               href="#collapseThree">
               <a class="card-back-color">
@@ -239,7 +251,7 @@
             </div>
           </div>
 
-          <div class="card" style="position: relative;" *ngIf="!isCaseManagement">
+          <div class="card" style="position: relative;">
             <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
               href="#collapseFour">
               <a class="card-back-color">
@@ -316,27 +328,13 @@
 
             </div>
           </div>
-          
-          <!-- <div style="padding-left: 35%; padding-top: 10px;" *ngIf="isCaseManagement" >
-
-            <a href="app/user/participant-profile/{{patientId}}" title="Participant Profile" target="_blank"> <i class="fas fa-user-alt fa-6x" aria-hidden="true" size="9x"></i> </a> 
-
-        
-        </div> -->
+   
         </div>
 
       </div>
 
     </div>
-    <div style="padding-left: 60%; padding-top: 60px;" *ngIf="isCaseManagement" >
-      <a href="app/user/participant-profile/{{patientId}}" title="Participant Profile" target="_blank"> 
-
-        <img src="../../assets/Profile-view.png" alt="image"  style="height: 100px;"/> 
-
-      </a> 
-  
-    </div>
+ 
   
   </div>
 </div>
-gbsabghagbs

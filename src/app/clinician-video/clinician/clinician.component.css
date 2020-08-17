@@ -108,7 +108,7 @@ a:hover{
 #navInfo:hover{
   overflow-y: auto;
 }
-#videoInfo {
+.videoInfo {
   width: 75%;
   /* margin-top: 65px; */
   height: calc(100vh - 65px);
@@ -117,6 +117,28 @@ a:hover{
   padding-left: 0px;
   padding-right: 0px;
 }
+
+
+
+.videoInfoFullView{
+width: 100%;
+/* margin-top: 65px; */
+height: calc(100vh - 65px);
+position: absolute;
+transition: all 0.5s;
+padding-left: 0px;
+padding-right: 0px;
+}
+/* 
+#videoInfoo{
+  width: 100%;
+  height: calc(100vh - 65px);
+  position: absolute;
+  transition: all 0.5s;
+  padding-left: 0px;
+  padding-right: 0px;
+} */
+
 .timer-alignment{
   float: right;
 }
