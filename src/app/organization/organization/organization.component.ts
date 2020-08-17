@@ -127,63 +127,70 @@ export class OrganizationComponent implements OnInit {
     }
 
     getDetails() {
-        if (this.route.snapshot.queryParams[""] != null || this.role == "Organization Admin") {
-            this.orgService.getOrganizationDetails(this.route.snapshot.queryParams[""]).subscribe(
-                (data: any) => {
-                    if (data) {
 
+        this.route.params.subscribe(param => {
+
+            if (param["org-id"] != null || this.role == "Organization Admin") {
+
+                this.orgService.getOrganizationDetails(param["org-id"]).subscribe(
+                    (data: any) => {
+                        if (data) {
+    
+                            this.orgId = data.clinicalOrgId;
+                            this.showAppointmentTypes = false;
+                            this.clinicOrgName = data.clinicalOrgName;
+                            this.waitingRoomlevelId = data.waitingRoomlevelId;
+                            this.organizationTypeId = data.organizationTypeId;
+                            this.isClientAppointmentBook = data.isClientAppointmentBook;
+                            this.isEnableClientMap = data.isEnableClientMap
+                            this.showDetails = true;
+                        }
+    
+                        if (data.themeId == null) {
+                            if (this.themeList.length > 0) {
+                                this.themId = this.themeList[0].id;
+                                var theme = this.themeList.filter(
+                                    t => t.id === this.themId)[0].name;
+                                this.themService.setActiveThem(theme);
+                            }
+                        }
+                        else {
+                            this.themId = data.themeId;
+                            var theme = this.themeList.filter(
+                                t => t.id === this.themId)[0].name;
+    
+                            if (this.role == "System Admin")
+                                this.themService.setActiveThem(Constants.Default);
+                            else
+                                this.themService.setActiveThem(theme);
+                        }
+    
+                        if (data["orgLogoUrl"] != "")
+                            this.profileImageUrl = data["orgLogoUrl"];
+                        this.themService.orgLogoImageUrl.next(this.profileImageUrl);
+    
+                    }
+                );
+            }
+            else if (param["org-id"] == null) {
+                this.orgService.getCurrentOrganizationDetails().subscribe(
+                    (data: any) => {
+    
                         this.orgId = data.clinicalOrgId;
-                        this.showAppointmentTypes = false;
+                        this.showAppointmentTypes = true;
                         this.clinicOrgName = data.clinicalOrgName;
+                        this.showDetails = true;
                         this.waitingRoomlevelId = data.waitingRoomlevelId;
                         this.organizationTypeId = data.organizationTypeId;
                         this.isClientAppointmentBook = data.isClientAppointmentBook;
                         this.isEnableClientMap = data.isEnableClientMap
-                        this.showDetails = true;
+    
                     }
+                )
+            }
 
-                    if (data.themeId == null) {
-                        if (this.themeList.length > 0) {
-                            this.themId = this.themeList[0].id;
-                            var theme = this.themeList.filter(
-                                t => t.id === this.themId)[0].name;
-                            this.themService.setActiveThem(theme);
-                        }
-                    }
-                    else {
-                        this.themId = data.themeId;
-                        var theme = this.themeList.filter(
-                            t => t.id === this.themId)[0].name;
 
-                        if (this.role == "System Admin")
-                            this.themService.setActiveThem(Constants.Default);
-                        else
-                            this.themService.setActiveThem(theme);
-                    }
-
-                    if (data["orgLogoUrl"] != "")
-                        this.profileImageUrl = data["orgLogoUrl"];
-                    this.themService.orgLogoImageUrl.next(this.profileImageUrl);
-
-                }
-            );
-        }
-        else if (this.route.snapshot.queryParams[""] == null) {
-            this.orgService.getCurrentOrganizationDetails().subscribe(
-                (data: any) => {
-
-                    this.orgId = data.clinicalOrgId;
-                    this.showAppointmentTypes = true;
-                    this.clinicOrgName = data.clinicalOrgName;
-                    this.showDetails = true;
-                    this.waitingRoomlevelId = data.waitingRoomlevelId;
-                    this.organizationTypeId = data.organizationTypeId;
-                    this.isClientAppointmentBook = data.isClientAppointmentBook;
-                    this.isEnableClientMap = data.isEnableClientMap
-
-                }
-            )
-        }
+        });
     }
     onChange() {
         this.clinicOrgName = this.clinicOrgName.trim();

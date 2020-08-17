@@ -38,12 +38,7 @@ export class OrgListComponent implements OnInit {
         )
     }
     editOrganization(clinicalOrgId: any) {
-        let params: NavigationExtras = {
-            queryParams: {
-                "": clinicalOrgId,
-            }
-        }
-        this.router.navigate(["/app/organization/info"], params);
+        this.router.navigate(["/app/organization/info",clinicalOrgId]);
         //this.orgService.orgId = element.clinicalOrgId;
         // this.router.navigate(['/app/organization/info', element.clinicalOrgId]);
     }

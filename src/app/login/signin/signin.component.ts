@@ -63,7 +63,6 @@ export class SigninComponent implements OnInit {
     this.themService.setActiveThem(Constants.Default);
     var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
-      console.log("res",res);
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
       this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
       this.orgName = res.clinicalOrgName;
