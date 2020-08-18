@@ -35,7 +35,7 @@ export class Constants {
     public static CaseManager="Case Manager";
 
     //CAA ORGS
-    public static LancasterFairfieldCAA="Lancaster-Fairfield Community Action Alliance";
+    public static LancasterFairfieldCAA="Lancaster-Fairfield Community Action Agency";
     
     //constant for resource file
     public static CAA="caa";
