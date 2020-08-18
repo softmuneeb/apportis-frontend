@@ -66,7 +66,7 @@ export class ClinicianComponent implements OnInit {
   ClinicianLabel: string = this.translateOrgSpecific.transform("Clinician");
   isNotesEmpty: boolean = true;
   @ViewChild('videocall') videocall: CommonTokboxViewerComponent;
-  isCaseManagement: boolean = false;
+  isCaseManagement: boolean = true;
   constructor(private userService: UserService,
     private modalService: NgbModal,
     private orgService: OrgService,
@@ -86,9 +86,15 @@ export class ClinicianComponent implements OnInit {
   ngOnInit() {
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
-      if (info.isCaseManagement)
-
+      if (info.isCaseManagement){
         this.isCaseManagement = true;
+
+      }
+      else{
+        this.isCaseManagement = false;
+
+      }
+
 
       if (this.username.length > 55) {
 

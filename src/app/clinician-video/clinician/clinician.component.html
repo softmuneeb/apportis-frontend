@@ -53,17 +53,9 @@
         </span>
 
       </div>
-      <div class="col-md-2" *ngIf="isCaseManagement" >
-        <a href="app/user/participant-profile/{{patientId}}" title="Participant Profile" target="_blank"> 
-         <label class="btnclass">
-          {{'ViewProfile' | translateOrgSpecific}}
-         </label> 
   
-        </a> 
-    
-      </div>
 
-      <div class="col-md-5 nopadding" style="padding-top: 0.25rem;text-align: right;font-size: 14px;">
+      <div class="col-md-7 nopadding" style="padding-top: 0.25rem;text-align: right;font-size: 14px;">
 
         <label *ngIf="patientId==0"
           style="margin-left: 2rem; font-weight: bold;color: red;float: left; padding-top: 4px!important;">{{'RequestCode' | translateOrgSpecific}} : {{secretCode}}</label>
@@ -73,15 +65,21 @@
 
         <span>
           <label class="btnclass" *ngIf="patientId==0" (click)="onRegister()">{{'Register' | translateOrgSpecific}}</label>
-          <label class="btnclass" *ngIf="appointmentDt == null && patientId>0" (click)="onBookAppointment()">{{'BookAnAppointment' | translateOrgSpecific}}</label>
-
+          <label class="btnclass" *ngIf="appointmentDt == null && patientId>0 && !isCaseManagement" (click)="onBookAppointment()">{{'BookAnAppointment' | translateOrgSpecific}}</label>
+          
+          <a *ngIf="isCaseManagement" href="app/user/participant-profile/{{patientId}}" title="Participant Profile" target="_blank"> 
+            <label class="btnclass">
+             {{'ViewProfile' | translateOrgSpecific}}
+            </label> 
+     
+           </a> 
 
         </span>
 
-        <span class="nextlbl" *ngIf="appointmentDt">{{'NextAppointment' | translateOrgSpecific}}
+        <span class="nextlbl" *ngIf="appointmentDt && !isCaseManagement">{{'NextAppointment' | translateOrgSpecific}}
           {{patientdetails.appointmentDt | date:'d MMM yyyy'}} {{patientdetails.startTime}} {{'To' | translateOrgSpecific}}
           {{patientdetails.endTime}}</span>&nbsp;
-        <a class="grid-link mr-2" *ngIf="appointmentDt">
+        <a class="grid-link mr-2" *ngIf="appointmentDt && !isCaseManagement">
           <span class="grid-icon"><i class="fas fa-edit" aria-hidden="true" (click)="onBookAppointment()"></i></span>
         </a>
         <!-- | <countup-timer [countUpTimerConfig]="timerConfig" style="padding-left: 0.2rem ;float: right;"></countup-timer> -->
