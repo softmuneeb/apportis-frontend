@@ -31,7 +31,7 @@
 <hr>
 <div class="modal-body">
 
-
+<div *ngIf="participantlist.length  == 0"> <label>{{'NoCasesFound' | translateOrgSpecific}}</label></div>
 
   <div class="card-data d-flex" style="height: 200px;overflow: auto;">
     <div *ngFor="let ele of participantlist   | caseSearchfilter:searchText" class="case-list">
@@ -58,7 +58,7 @@
               </div>
               <div style="margin-left: 60px;">
                 <label style="font-weight: bold;">{{ele.participantName}}</label> <br>
-                <label style="font-size: 14px;"> Case: {{ele.issueCategoryName }}</label>
+                <label style="font-size: 14px;">{{'Case' | translateOrgSpecific}} : {{ele.issueCategoryName }}</label>
               </div>
             </div>
 
@@ -67,10 +67,7 @@
 
       </div>
 
-      <div *ngIf="participantlist && participantlist.length == 0" class="case-list">
-        {{'NoCasesFound' | translateOrgSpecific}}
-
-      </div>
+   
     </div>
 
 

@@ -13,7 +13,7 @@ declare var $: any;
   styleUrls: ['./casemanager-case-popup.component.css']
 })
 export class CasemanagerCasePopupComponent implements OnInit {
-  participantlist: any = [];
+  participantlist: any[] = [];
   searchText: any;
   selectedCases: any[] = [];
   modalOption: NgbModalOptions = {};
