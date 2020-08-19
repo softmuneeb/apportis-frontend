@@ -383,6 +383,9 @@
     "Zip":"Zip",
     "Case Manager":"Clinician",
     "ExternalLink":"External Link",
-    "NoAssistance": "No assistance available "
+    "NoAssistance": "No assistance available ",
+    "Pregnent": "Pregnent",
+    "CaseType": "Case Type",
+    "NoOfPeople" : "No of people"
   
 }

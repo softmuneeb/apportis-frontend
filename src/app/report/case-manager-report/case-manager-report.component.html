@@ -21,7 +21,7 @@
       </div>
     </div>
     <div class="col-md-3 form-group">
-      <div style="float: left;padding-right: 10px;"><label class="control-label labels">{{'To' | translateOrgSpecific}}</label>
+      <div style="float: left;padding-right: 10px;"><label class="control-label labels">To</label>
       </div>
       <div class="input-group">
         <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
@@ -43,8 +43,9 @@
     </div>
 
     <div class="col-md-2 form-group export">
-      <!-- <label class="control-label"></label> -->
-      <div><a>Export <i class="fas fa-file-excel"></i></a></div>
+      <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="button" (click)="exportXL()" style="padding-left:10px;">
+            <i class="fas fa-file-excel" style="color: #ffffff;"></i> {{'Export' | translateOrgSpecific}}</button>
+      <!-- <div><a>Export <i class="fas fa-file-excel"></i></a></div> -->
 
     </div>
 
@@ -70,8 +71,8 @@
 
     <div class="col-md-2 form-group">
       <label class="control-label labels">{{'Pregnent' | translateOrgSpecific }}</label>
-      <ejs-dropdownlist required #preg="ngModel" name="preg" [dataSource]='pregnentList'
-        [fields]="{text: 'codeValue', value: 'codeValue'}" [(ngModel)]="pregnent" placeholder="Select"
+      <ejs-dropdownlist required #preg="ngModel" name="preg" [dataSource]='pregnentOptList'
+        [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="pregnentOptionId" placeholder="Select"
         style="font-size: 12px;"></ejs-dropdownlist>
     </div>
 
@@ -111,7 +112,7 @@
   </div>
 
   <div class="resultHeading">
-    <label class="labels">Number of people who have age 14 and 17 from may 2020 to june 2020</label>
+    <!-- <label class="labels">Number of people who have age 14 and 17 from may 2020 to june 2020</label> -->
   </div>
 
   <div style="margin:15px; overflow-x:auto;">
@@ -128,15 +129,19 @@
 
             <tr *ngFor="let rl of reportList; index as i">
                 <td> {{rl.countyName}} </td>
-                <td> {{rl.count}} </td>
                 <td> {{rl.age}} </td>
+                <td> {{rl.count}} </td>
                
             </tr>
+           
         </tbody>
     </table>
 </div>
+<div *ngIf="totalCount" style="margin:15px;font-weight: bold;">
+  <label>Total Count : {{totalCount}}</label>
+</div>
 
-<div *ngIf="reportList.length == 0">
+<div *ngIf="reportList.length == 0" style="margin:15px;">
   <label>No results found</label>
 </div>
 

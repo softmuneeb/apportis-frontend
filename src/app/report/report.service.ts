@@ -38,5 +38,9 @@ export class ReportService {
 getReportList(data){
   return this.http.post(this.reportApiUrl + '/reportlist',data);
 }
+
+getPregnentOptions(){
+  return this.http.get(this.reportApiUrl + '/pregnentOptionslist');
+}
   
 }
