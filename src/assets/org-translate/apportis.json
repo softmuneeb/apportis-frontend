@@ -381,5 +381,7 @@
     "CaseCloseErrMsgFromWaiting": "You can not  close this case,since it is already associated with waitng room!",
     "AssistanceSavedSuccessfully": "Assistance saved successfully",
     "Zip":"Zip",
-    "Case Manager":"Clinician"
+    "Case Manager":"Clinician",
+    "ExternalLink":"External Link"
+
 }

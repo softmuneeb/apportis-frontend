@@ -6,7 +6,10 @@ export class docinfo {
     categoryCd:number;
     createTs:Date;
     clinicId:number[];
-    resourceFile:File;
+    resourceFile?:File;
     targetTypeId: number;
     clinicsNotinAppuser?: number[]; 
+    externalLink:string;
+    type:number;
+    
 }

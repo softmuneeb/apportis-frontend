@@ -21,7 +21,7 @@ export class ResourcesListComponent implements OnInit {
   caseManagement: boolean = false;
   //check for app user details
   role: string;
-  is_Org_or_Cli_admin: boolean = false;
+  is_Org_or_Cli_admin: boolean = true;
 
   //Check and item for delete
   deleteConfirm: boolean = false;
@@ -38,6 +38,7 @@ export class ResourcesListComponent implements OnInit {
   selectedCounty: any;
   isvisible:boolean=false;
   ishidden:boolean=false;
+  externalLinkList: any[] = [];
 
 
   constructor(private router: Router,
@@ -54,6 +55,8 @@ export class ResourcesListComponent implements OnInit {
 
     this.userinfo();
     this.getResourceList();
+    this.ExternalLinkList();
+
 
     // if(!this.is_Org_or_Cli_admin && this.caseManagement){
     //   this.getCaseCountyList();
@@ -93,6 +96,10 @@ export class ResourcesListComponent implements OnInit {
         if (this.role == Constants.Orgadmin || this.role == Constants.Cliadmin) {
           this.is_Org_or_Cli_admin = true;
         }
+        else{
+          this.is_Org_or_Cli_admin = false;
+
+        }
       });
   }
 
@@ -102,8 +109,11 @@ export class ResourcesListComponent implements OnInit {
     modalRef.componentInstance.id = id;
     modalRef.result.then((result) => {
       this.getResourceList();
+      this.ExternalLinkList();
+
     }).catch((error) => {
       this.getResourceList();
+      this.ExternalLinkList();
     });
   }
 
@@ -115,6 +125,16 @@ export class ResourcesListComponent implements OnInit {
       }
     });
   }
+
+  ExternalLinkList() {
+    this.resourceService.ExternalLinkList().subscribe((list: any) => {
+      if (list) {
+        this.externalLinkList = list;
+      }
+    });
+  }
+
+  
   onChangeCounty(event) {
     if(event.itemData != undefined){
     this.county = event.itemData.coutyId;
@@ -166,8 +186,10 @@ export class ResourcesListComponent implements OnInit {
     this.appointmentService.getCaseCountyList().subscribe(
       (data: any) => {
         this.caseCountyList = data;
+      if( data[0].coutyId > 0){
+    this.county = data[0].coutyId;
 
-        this.county = data[0].coutyId;
+    }
         this.selectedCounty = data[0].name;
         this.getfoodandsheelterDetails(this.county,0);
         this.getCountyEmergencyInfo(this.county);
@@ -197,6 +219,8 @@ export class ResourcesListComponent implements OnInit {
     this.resourceService.deleteresources(this.itemTobeDeleted.resourceId, this.itemTobeDeleted.docUrl).subscribe(
       (data: any) => {
         this.getResourceList();
+        this.ExternalLinkList();
+
         this.notifier.notify('success', this.orgSpecificPipe.transform("ResourcedeletedSuccessmessage"))
 
         this.deleteConfirm = false;

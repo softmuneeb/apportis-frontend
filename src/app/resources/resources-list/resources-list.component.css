@@ -32,11 +32,22 @@
     width: 80%;
     padding-left: 1rem;
 }
-/* .cut-text { 
 
-    width: 200px; 
-    overflow: hidden;
-    } */
+    .cut-text { 
+
+        white-space: nowrap; 
+        width: 200px; 
+        overflow: hidden;
+        text-overflow: ellipsis; 
+        }
+
+        .cut-text-link { 
+
+            white-space: nowrap; 
+            width: 290px; 
+            overflow: hidden;
+            text-overflow: ellipsis; 
+            }
     .search-txtbox{
         border: 1px solid #CCCCCC; 
         border-radius: 25px; 

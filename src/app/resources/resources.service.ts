@@ -13,6 +13,12 @@ export class ResourcesService {
     return this.http.get(this.baseUrl + "/resources/list");
   }
 
+  
+  ExternalLinkList() {
+    return this.http.get(this.baseUrl + "/resources/externalLink/list");
+  }
+
+
   getCategoryList() {
     return this.http.get(this.baseUrl + "/resources/categorylist");
   }
@@ -30,6 +36,10 @@ export class ResourcesService {
     details.append('resourceFile', resourceInfo.resourceFile);
     details.append('categoryCd', resourceInfo.categoryCd);
     details.append('targetTypeId', resourceInfo.targetTypeId);
+    details.append('type', resourceInfo.type);
+    details.append('externalLink', resourceInfo.externalLink);
+
+
     resourceInfo.clinicId.forEach(element => {
       details.append('clinicId', JSON.stringify(element));
     });
@@ -68,4 +78,11 @@ export class ResourcesService {
     return this.http.get(this.baseUrl + "/resources/agencytype");
   }
   
+
+
+  getResourceType(){
+    return this.http.get(this.baseUrl + "/resources/type");
+
+
+  }
 }

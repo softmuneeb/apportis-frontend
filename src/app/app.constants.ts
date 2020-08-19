@@ -25,6 +25,8 @@ export class Constants {
     public static AgencyReferredTo = "Agency referred to";
     public static  CheckBoxQuestion="Check Boxes";
     public static RadioButtonType = "Radio Buttons";
+    public static Document = "Document";
+    public static Link = "Link";
 
     
 

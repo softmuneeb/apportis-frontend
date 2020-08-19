@@ -61,7 +61,19 @@
         </ejs-dropdownlist>
       </div>
     </div>
-    <div class="row " *ngIf="!is_edit">
+    <div class="row ">
+      <div class="col-md-4 form-group  required">
+        <label class="control-label label-page">{{ 'Type' | translateOrgSpecific }}</label>
+
+      </div>
+      <div class="col-md-8 form-group">
+        <ejs-dropdownlist required name="timeZone" [dataSource]='resourceTypeList' (change)="onTypeChange($event)"
+          [fields]="{text: 'value', value: 'codeId'}" placeholder="Select" #type="ngModel"
+          name="type" required [(ngModel)]="resourceInfo.type">
+        </ejs-dropdownlist>
+      </div>
+    </div>
+    <div class="row " *ngIf="!is_edit && !is_externalLink">
       <div class="col-md-4 form-group  required">
         <label class="control-label label-page">{{ 'File' | translateOrgSpecific }}</label>
 
@@ -70,6 +82,16 @@
         <input type="file" id="profileFile" #file (change)="fileChanged(file.files,$event)" #file="ngModel" name="file"
           required [(ngModel)]="resourceInfo.docUrl">
       </div>
+
+    </div>
+    <div class="row " *ngIf=" is_externalLink">
+      <div class="col-md-4 form-group  required">
+        <label class="control-label label-page">{{ 'ExternalLink' | translateOrgSpecific }}</label>
+
+      </div>
+      <div class="col-md-8 form-group">
+        <input type="text" class="form-control" #externallink="ngModel" name="externallink" required
+          [(ngModel)]="resourceInfo.externalLink"></div>
 
     </div>
   </form>

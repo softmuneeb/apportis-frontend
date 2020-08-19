@@ -6,6 +6,7 @@ import { ResourcesService } from '../resources.service';
 import { docinfo } from '../docinfo';
 import { ResourceCategoryListService } from 'src/app/resource-category-list/resource-category-list.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
   selector: 'app-add-resources',
@@ -22,6 +23,7 @@ export class AddResourcesComponent implements OnInit {
   resourceDetails: any;
   resourceDetailsById: any = [];
   resourceTargetList: any = [];
+  resourceTypeList: any[] = [];
 
   constructor(private modalService: NgbModal,
     private router: Router,
@@ -36,6 +38,7 @@ export class AddResourcesComponent implements OnInit {
   fileUrl: string = "";
   isFileSet: boolean = false;
   is_edit: boolean = false;
+  is_externalLink:boolean=false;
   public _resourceFileUrl: string;
 
   get resourceFileUrl(): any {
@@ -58,10 +61,13 @@ export class AddResourcesComponent implements OnInit {
       this.initilize();
     }
 
+
+
   }
 
   initilize() {
     this.getClinicList();
+    this.getResourceType();
   }
   //closePopup
   closeModal() {
@@ -78,6 +84,29 @@ export class AddResourcesComponent implements OnInit {
       });
   }
 
+
+  getResourceType(){
+
+    this.resourceService.getResourceType().subscribe((list: any) => {
+      this.resourceTypeList=list;
+      if(!this.is_edit){
+        var a=  this.resourceTypeList.find(e => e.value == Constants.Document)
+        this.resourceInfo.type = a.codeId;
+      }
+
+});
+  }
+
+  onTypeChange(e){
+  if(e.element.textContent == Constants.Document){
+this.is_externalLink=false;
+  }
+else if (e.element.textContent == Constants.Link){
+  this.is_externalLink=true;
+
+}
+    
+  }
   //to get list of target
   getTargetList() {
     this.resourceService.getTargetList().subscribe((list: any) => {
@@ -117,6 +146,7 @@ export class AddResourcesComponent implements OnInit {
       });
     }
     else {
+      debugger;
       this.resourceInfo.resourceFile = this.selectedFile;
       this.resourceService.saveResource(this.resourceInfo).subscribe((list: any) => {
         this.resourceDetails = list;
@@ -156,6 +186,11 @@ export class AddResourcesComponent implements OnInit {
         this.resourceInfo.categoryCd = details.categoryCd;
         this.resourceInfo.targetTypeId = details.targetTypeId;
         this.resourceInfo.clinicsNotinAppuser = details.clinicsNotinAppuser;
+        this.resourceInfo.type = details.type;
+        this.resourceInfo.externalLink = details.externalLink;
+
+        
+
       }
 
 
