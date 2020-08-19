@@ -56,7 +56,6 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         let date = this.appointmentService.AppointmentInfo.date;
         appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
         appt.caseIdList = this.data.caseIdList;
-        this.dialogRef.close();
         if (this.appointmentService.AppointmentInfo.role == this.translateOrgSpecific.transform(Constants.Clinician)) {
             this.appointmentService.createAppointment(appt).subscribe(() => {
                 this.router.navigate(['app/appointment/list']);
@@ -75,6 +74,8 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
                 this.router.navigate(['app/appointment/clinicadminlist']);
             })
         }
+        
+        this.dialogRef.close();
 
     }
 }
