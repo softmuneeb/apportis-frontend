@@ -67,6 +67,8 @@ export class DashboardComponent implements OnInit {
       else {
         this.themService.setActiveThem(Constants.Default);
       }
+    },err=>{
+      this.themService.setActiveThem(Constants.Default);
     });
   }
   reDirectRoute() {
