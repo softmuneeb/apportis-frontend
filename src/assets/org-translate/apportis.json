@@ -382,6 +382,7 @@
     "AssistanceSavedSuccessfully": "Assistance saved successfully",
     "Zip":"Zip",
     "Case Manager":"Clinician",
-    "ExternalLink":"External Link"
-
+    "ExternalLink":"External Link",
+    "NoAssistance": "No assistance available "
+  
 }

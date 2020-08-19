@@ -12,14 +12,17 @@
           <div *ngIf="is_client">
             <div name="obj.id">
               <div class="row">
-                <div class="col-md-2">
+               <div class="col-md-12">
+                <div style="float: left ; padding-right:15px;">
                   <i class="fa fa-check-circle" aria-hidden="true"
                     style="font-size:20px;margin-top: 15px; margin-left: 6px;"></i>
                 </div>
-                <div class="col-md-10">
+                <div >
                   {{obj.issueCategoryName}}<br>
                   <label>{{obj.countyName}} {{obj.create_ts | date: 'MMMM dd, yyyy'}}</label>
                 </div>
+               </div>
+               
 
               </div>
             </div>

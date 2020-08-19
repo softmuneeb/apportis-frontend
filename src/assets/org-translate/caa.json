@@ -384,5 +384,9 @@
     "AssistanceSavedSuccessfully": "Assistance saved successfully",
     "AssistanceHistory": "Assistance History",
     "AssistanceAddedBy": "Assistance provided by",
-    "ExternalLink":"External Link"
+    "ExternalLink":"External Link",
+    "NoAssistance": "No Assistance available ",
+    "InvitationResendConfirmation": "Are you sure that you want to resend invitation?"
+
+
 }

@@ -135,7 +135,12 @@
     .col4{
         display:none;
     }
-    
+    .ph-width{
+        width: 12%;
+     } 
+     table.table tr td {
+        padding: 10px 2px 5px 5px;   
+     }
    
 }
 
@@ -166,7 +171,9 @@ and (orientation : portrait) {
 
 
 } */
-
+.ph-width{
+   width: 12%;
+}
 @media screen and (max-width: 1024px) and (min-width: 767px) {
     table.table tr th {
 
@@ -174,8 +181,13 @@ and (orientation : portrait) {
         font-size: 12px;
 
 }
+.ph-width{
+    width: 18%;
+ }
 th,td{
     padding-left:5px !important;
+    padding-right:7px !important;
+
 }
 .col6{
     padding-right: 0px !important;

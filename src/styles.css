@@ -638,3 +638,18 @@ height: 20px;
      
     }
 
+
+    @media screen and (min-width: 250px) and (max-width: 500px){
+
+        .notifier__notification--material .notifier__notification-message {
+            display: inline-block;
+            margin-top: 0;
+            margin-bottom: 0;
+            vertical-align: top;
+            line-height: 32px;
+            font-size: 10px !important;
+        }
+        
+        }
+    
+    
