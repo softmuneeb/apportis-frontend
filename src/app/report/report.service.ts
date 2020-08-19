@@ -27,5 +27,16 @@ export class ReportService {
     return this.http.post(this.reportApiUrl + '/clientsreport',info);
   }
 
+  getcategoryList(idList){
+    return this.http.get(this.reportApiUrl + '/categorylist?caseIdList=' + idList);
+  }
+
+  getAssistanceList(idList){
+  return this.http.get(this.reportApiUrl + '/assistancelist?idList=' + idList);
+}
+
+getReportList(data){
+  return this.http.post(this.reportApiUrl + '/reportlist',data);
+}
   
 }

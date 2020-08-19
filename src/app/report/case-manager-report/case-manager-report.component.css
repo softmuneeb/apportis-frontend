@@ -1,0 +1,42 @@
+.input-group {
+    width: 65% !important;
+}
+
+.report{
+    width: 50%;
+    display: flex;
+    padding-left: 10px;
+}
+
+.export{
+    text-align: right;
+}
+
+@media screen and (max-width: 768px)
+{
+    .input-group {
+        width: 100% !important;
+    }
+
+    .report{
+        width: 100%;
+        display: flex;
+        padding-left: 0px;
+    }
+
+    .export{
+        text-align: right;
+        margin-top: 35px;
+    }
+}
+
+.labels{
+    color: var(--background-primary);
+    /* font-weight: bold; */
+    font-weight: 500;
+}
+
+.resultHeading{
+    margin-top: 10px;
+    margin-bottom: 10px;
+}

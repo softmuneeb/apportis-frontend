@@ -7,6 +7,7 @@ import { ApportisCommonModule } from '../common';
 import { FormsModule } from '@angular/forms';
 import { ChartsModule } from 'ng2-charts';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { CaseManagerReportComponent } from './case-manager-report/case-manager-report.component';
 
 @NgModule({
   imports: [
@@ -17,6 +18,6 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
     ChartsModule,
     BsDatepickerModule.forRoot(),
   ],
-  declarations: [ReportComponent]
+  declarations: [ReportComponent, CaseManagerReportComponent]
 })
 export class ReportModule { }

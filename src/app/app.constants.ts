@@ -44,7 +44,9 @@ export class Constants {
     public static Apportis="apportis";
 
     public static OrgSpecificResource="OrgSpecificResource";
-
+    public static ByAge="By Age";
+    public static ByCounty = "By County";
+    public static ByBoth = "By Age and County"
 
 
 

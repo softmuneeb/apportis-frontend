@@ -386,7 +386,10 @@
     "AssistanceAddedBy": "Assistance provided by",
     "ExternalLink":"External Link",
     "NoAssistance": "No Assistance available ",
-    "InvitationResendConfirmation": "Are you sure that you want to resend invitation?"
+    "InvitationResendConfirmation": "Are you sure that you want to resend invitation?",
+    "Pregnent": "Pregnent",
+    "CaseType": "Case Type",
+    "NoOfPeople" : "No of people"
 
 
 }
