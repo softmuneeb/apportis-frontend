@@ -138,10 +138,9 @@
     .ph-width{
         width: 12%;
      } 
-     table.table tr td {
-        padding: 10px 2px 5px 5px;   
+     table.table tr td th {
+        padding: 10px 3px 5px 5px;   
      }
-   
 }
 
 

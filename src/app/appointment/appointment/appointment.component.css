@@ -21,7 +21,11 @@
     height: 19px;
     width: 18px;
 }
+.changereason-btn{
+    margin-top: 10px;
 
+
+}
 @media (max-width: 768px ) {
     /* below media querry for schedules padding fix (iphone view)  */
     .marginbottom{
@@ -31,6 +35,17 @@
 
 
 }
+@media (max-width: 500px ) {
+    /* below media querry for schedules padding fix (iphone view)  */
+        .changereason-btn{
+            margin-top: 10px;
+        margin-left: 10px; 
+        
+        }
+
+
+}
+
 @media screen and (min-width: 720px) and (max-width: 768px){
 
 label{
