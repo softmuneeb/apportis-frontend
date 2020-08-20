@@ -1,7 +1,11 @@
 .cal-day-view .cal-hour-rows{
     overflow: hidden !important;
+    /* float: right; */
 }
+    /* .cal-event-actions {
+        float: right !important;
 
+    } */
 .chk-box{
     /* font-size: 13px; */
     margin-right: 2px;

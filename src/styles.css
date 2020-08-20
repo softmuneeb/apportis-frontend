@@ -225,12 +225,18 @@ a, a:hover {
     background-color: green;
 }
 
-.cal-week-view .cal-event-actions{
+.cal-week-view  .cal-event-actions{
     float: right;
 }
 
-.cal-day-view .cal-hour-rows{
+.cal-day-view .cal-hour-rows {
     overflow: hidden !important;
+}
+
+/* popup edit and close icon issue */
+.cal-day-view .cal-event-actions{
+    float: right;
+  
 }
 .mat-tab-group.mat-primary .mat-ink-bar, .mat-tab-nav-bar.mat-primary .mat-ink-bar{
     background-color:var(--btn-apportis-secondary);
@@ -617,7 +623,9 @@ height: 20px;
    
 }
 
+/* cal-event-actions ng-star-inserted{ */
 
+/* } */
 /* .bs-datepicker-body table.days span {
     width: 30px !important;
 } */

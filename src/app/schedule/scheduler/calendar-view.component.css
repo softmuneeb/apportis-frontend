@@ -59,3 +59,6 @@ width: 80px;
 overflow: hidden;
 text-overflow: ellipsis; 
 }
+/* .cal-week-view .cal-event-actions {
+  float: right;
+} */
