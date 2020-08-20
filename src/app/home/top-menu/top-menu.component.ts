@@ -77,7 +77,8 @@ export class TopMenuComponent implements OnInit {
     , private waitingroomService: WaitingRoomService) { }
 
   ngOnInit() {
-    if (this.userService.isHelpFromSignin == undefined || !this.userService.isHelpFromSignin) {
+    if (this.userService.isHelpFromSignin == undefined || !this.userService.isHelpFromSignin) {      
+      if(this.userService.getAuthToken()){
       this.userService.getUserInfo().subscribe((info: any) => {
 
         this.username = info.firstName + ' ' + info.lastName;
@@ -124,6 +125,7 @@ export class TopMenuComponent implements OnInit {
           this.orgLogoImageUrl = logo;
         });
       });
+    }
     }
     let connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {

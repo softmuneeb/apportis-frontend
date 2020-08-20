@@ -6,6 +6,7 @@ import { Subscription } from 'rxjs';
 import { Constants } from '../app.constants';
 import { OrgService } from '../organization/org.service';
 import { UserService } from '../user/user.service';
+import { ActivatedRoute } from '@angular/router';
 
 @Directive({
   selector: '[appTheme]'
@@ -18,7 +19,8 @@ export class ThemeDirective implements OnInit, OnDestroy {
     @Inject(DOCUMENT) private document: any,
     private themService: ThemeService
     , private orgService: OrgService
-    , private userService: UserService) { }
+    , private userService: UserService
+    ,private route: ActivatedRoute) { }
 
   ngOnInit() {
     if(this.userService.getAuthToken()){
