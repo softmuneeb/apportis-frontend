@@ -282,6 +282,7 @@
     "ResourcedeletedSuccessmessage": "Resource information has been deleted.",
     "Resources": "Resources",
     "Resource": "Resource",
+    "NoResource": " No resources found!",
     "ResourceCategory": "Resource Category",
     "Category": "Category",
     "Description": "Description",

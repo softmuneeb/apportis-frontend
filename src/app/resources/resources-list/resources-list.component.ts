@@ -17,7 +17,7 @@ import { AppointmentService } from 'src/app/appointment/appointment.service';
 })
 export class ResourcesListComponent implements OnInit {
 
-  resourceList: any = [];
+  resourceList: any[] = [];
   caseManagement: boolean = false;
   //check for app user details
   role: string;

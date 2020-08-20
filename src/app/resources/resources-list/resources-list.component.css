@@ -75,8 +75,8 @@
      font-style: normal!important;
     }
     .search-box-align{
-        padding-top: 0.3rem;
-        padding-right: 1.8rem;
+        padding-top: 0.8rem;
+        padding-right: 1rem;
         text-align: right;
     }
     .form-control{
@@ -90,6 +90,9 @@
     .cardpadding{
         padding: 0px;
     }   
+
+
+    
 @media screen and (max-width: 550px){
 
     .border-left{
@@ -131,7 +134,9 @@
     padding-right: 10px;
 }
 @media screen and (max-width: 565px) and (min-width: 300px) {
-  
+    .icon-padding{
+        padding: 6px !important;
+    }
     .col4{
         display:none;
     }
@@ -141,6 +146,16 @@
      table.table tr td th {
         padding: 10px 3px 5px 5px;   
      }
+}
+@media screen and (max-width: 800px) and (min-width: 700px) {
+    .icon-padding{
+        padding: 7px !important;
+    }
+}
+@media screen and (max-width: 1200px) and (min-width: 1024px) {
+    .icon-padding{
+        padding: 7px !important;
+    }
 }
 
 
@@ -200,16 +215,7 @@ th,td{
     /* overflow-y: hidden; */
 }
 
-/* @media screen and (min-width: 1024px){
-    table.table tr th {
 
-        font-size: 12px;
-
+.icon-padding{
+    padding: 10px ;
 }
-th,td{
-    padding-left:5px !important;
-    font-size:12px;
-}
-
-} */
-
