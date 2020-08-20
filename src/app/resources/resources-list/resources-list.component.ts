@@ -34,7 +34,7 @@ export class ResourcesListComponent implements OnInit {
   agencyType: any[]=[];
   public selectedagent: number ;
   searchText: any;
-  caseCountyList: any[];
+  caseCountyList: any[]=[];
   selectedCounty: any;
   isvisible:boolean=false;
   ishidden:boolean=false;
@@ -58,10 +58,6 @@ export class ResourcesListComponent implements OnInit {
     this.ExternalLinkList();
 
 
-    // if(!this.is_Org_or_Cli_admin && this.caseManagement){
-    //   this.getCaseCountyList();
-    //   this.getagencyTypeList();
-    // }
     this.getCaseCountyList();
     this.getagencyTypeList();
   
@@ -186,11 +182,12 @@ export class ResourcesListComponent implements OnInit {
     this.appointmentService.getCaseCountyList().subscribe(
       (data: any) => {
         this.caseCountyList = data;
-      if( data[0].coutyId > 0){
+     if(this.caseCountyList.length >0)
+    {
     this.county = data[0].coutyId;
+    this.selectedCounty = data[0].name;
 
     }
-        this.selectedCounty = data[0].name;
         this.getfoodandsheelterDetails(this.county,0);
         this.getCountyEmergencyInfo(this.county);
       }
