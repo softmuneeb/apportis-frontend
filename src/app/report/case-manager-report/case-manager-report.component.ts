@@ -21,13 +21,14 @@ export class CaseManagerReportComponent implements OnInit {
   pregnentOptList: any[] = []
   categorylist: any[] = [];
   assistanceList: any[] = [];
-  isAgeFilter: boolean = false;
-  isCountyFilter: boolean = false;
-  isBothFilter: boolean = true;
-  reportList: any[] =[];
+  isAgeFilter: boolean = true;
+  isCountyFilter: boolean = true;
+  //isBothFilter: boolean = true;
+  reportList: any[] = [];
+  reportDisplayList: any[] = [];
   fromDate: any = new Date();
   toDate: any = new Date();
-  reportType: number = 3;
+  reportType: string = Constants.ByBoth;
   countyIds: any;
   ages: any;
   pregnentOptionId: number;
@@ -44,8 +45,7 @@ export class CaseManagerReportComponent implements OnInit {
 
   ngOnInit() {
     this.fromDate = new Date(this.fromDate.setDate(this.fromDate.getDate() - 1));
-   // console.log(new Date(this.toDate.setDate(this.toDate.getDate() - 1)),'this.fromDate.setMonth(this.fromDate.getDate() - 1);')
-    for (let i = 1; i < 100; i++) {
+    for (let i = 14; i < 25; i++) {
       this.ageList.push(i);
     }
     this.getCaseCountyList();
@@ -62,11 +62,11 @@ export class CaseManagerReportComponent implements OnInit {
     )
   }
 
-  getPregnentOptions(){
+  getPregnentOptions() {
     this.reportService.getPregnentOptions().subscribe(
       (data: any) => {
         this.pregnentOptList = data
-        })
+      })
   }
 
   getCaseList() {
@@ -96,51 +96,55 @@ export class CaseManagerReportComponent implements OnInit {
     this.assistanceList = [];
     this.assistance = null;
     if (event.value && event.value.length > 0) {
-    this.reportService.getAssistanceList(event.value).subscribe(
-      (data: any) => {
-        this.assistanceList = data;
-      })
+      this.reportService.getAssistanceList(event.value).subscribe(
+        (data: any) => {
+          this.assistanceList = data;
+        })
     }
   }
 
-  onTextChange(event){
+  onTextChange(event) {
     this.countyIds = null;
     this.ages = null;
-    if(event.itemData.codeValue == Constants.ByAge){
+    this.reportDisplayList = [];
+    this.totalCount = 0;
+    if (event == Constants.ByAge) {
       this.isAgeFilter = true;
-      this.isBothFilter = false;
       this.isCountyFilter = false;
+
     }
-    else if(event.itemData.codeValue == Constants.ByCounty){
+    else if (event == Constants.ByCounty) {
       this.isAgeFilter = false;
-      this.isBothFilter = false;
       this.isCountyFilter = true;
     }
-    else{
-      this.isAgeFilter = false;
-      this.isBothFilter = true;
-      this.isCountyFilter = false;
+    else {
+      this.isAgeFilter = true;
+      this.isCountyFilter = true;
     }
   }
 
-  getReportList(){
+  getReportList() {
     const reportParams = {
       fromDate: this.datepipe.transform(this.fromDate, 'yyyy-MM-dd'),
       toDate: this.datepipe.transform(this.toDate, 'yyyy-MM-dd'),
-      countyIds : this.countyIds,
-      ages : this.ages,
-      pregnentOptionId : this.pregnentOptionId,
-      casetypeIds : this.casetype,
-      categoryIds : this.category,
-      assistanceIds : this.assistance
+      countyIds: this.countyIds,
+      ages: this.ages,
+      pregnentOptionId: this.pregnentOptionId,
+      casetypeIds: this.casetype,
+      categoryIds: this.category,
+      assistanceIds: this.assistance
     }
     this.reportService.getReportList(reportParams).subscribe(
       (data: any) => {
-        this.totalCount = 0;
-        this.reportList = data;
-        this.reportList.forEach(ele => {
-          this.totalCount += ele.count;
-        })
+        if (data) {
+          this.totalCount = 0;
+          this.reportList = data;
+          this.reportDisplayList = data;
+          this.reportDisplayList.forEach(ele => {
+            this.totalCount += ele.count;
+          })
+          this.getFilteredList(data, this.reportType);
+        }
       }
     )
   }
@@ -149,17 +153,75 @@ export class CaseManagerReportComponent implements OnInit {
   exportXL(): void {
     let obj: any = {};
     var newlist: any[] = [];
-    if (this.reportList) {
-      for (let i = 0; i < this.reportList.length; i++) {
-        obj = {
-          'County Name': this.reportList[i].countyName,
-          'Age': this.reportList[i].age,
-          'Count': this.reportList[i].count
+    if (this.reportDisplayList) {
+      for (let i = 0; i < this.reportDisplayList.length; i++) {
+        if (this.reportType == Constants.ByCounty) {
+          obj = {
+            'County Name': this.reportDisplayList[i].countyName,
+            'Count': this.reportDisplayList[i].count
+          }
+        }
+        else if (this.reportType == Constants.ByAge) {
+          obj = {
+            'Age': this.reportDisplayList[i].age,
+            'Count': this.reportDisplayList[i].count
+          }
+        }
+        else {
+          obj = {
+            'County Name': this.reportDisplayList[i].countyName,
+            'Age': this.reportDisplayList[i].age,
+            'Count': this.reportDisplayList[i].count
+          }
         }
         newlist.push(obj);
       }
       this.exportService.exportAsExcelFile(newlist, 'Report');
     }
   }
+
+
+  getFilteredList(list, reportType) {
+    var prev = null;
+    var filter: any[] = [];
+    var newArray: any[] = list;
+    let index = 0;
+    if (reportType == Constants.ByCounty) {
+      for (let i = 0; i < newArray.length; i++) {
+        if (newArray[i].countyName == prev) {
+          filter[index].count += newArray[i].count;
+        }
+        else {
+          filter.push(newArray[i]);
+          index = i;
+        }
+        prev = newArray[i].countyName;
+      }
+      this.reportDisplayList = filter;
+    }
+
+    else if (reportType == Constants.ByAge) {
+      list.sort((a, b) => {
+        return <any>b.age - <any>a.age;
+      });
+      for (let i = 0; i < newArray.length; i++) {
+        if (newArray[i].age == prev) {
+          filter[index].count += newArray[i].count;
+        }
+        else {
+          filter.push(newArray[i]);
+          index = i;
+        }
+        prev = newArray[i].age;
+      }
+      this.reportDisplayList = filter;
+    }
+
+  }
+
+
+
+
+
 
 }

@@ -10,6 +10,12 @@
 
 .export{
     text-align: right;
+    padding-right: 0px!important;
+}
+
+.gobtn{
+    margin-top: 35px;
+    padding-right: 20px;
 }
 
 @media screen and (max-width: 768px)
@@ -28,6 +34,10 @@
         text-align: right;
         margin-top: 35px;
     }
+    .gobtn{
+        margin-top: 35px;
+        padding-right: 2px;
+    }
 }
 
 .labels{
@@ -40,3 +50,9 @@
     margin-top: 10px;
     margin-bottom: 10px;
 }
+
+/* table.table tr td {
+
+    padding: 5px 5px !important;
+    text-align: center !important;
+} */
