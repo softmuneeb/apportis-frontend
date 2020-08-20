@@ -559,11 +559,11 @@ table.table tr th{
     color: var(--foreground-color-secondary) !important;    
     font-weight: bold;
     font-size: 14px;
-    padding: 10px 12px 5px 15px;
+    padding: 10px 15px 5px 15px;
 }
 
 table.table tr td{
-    padding: 10px 12px 5px 15px;
+    padding: 10px 15px 5px 15px;
 }
 .cal-icon{
     padding-top: 5px;
