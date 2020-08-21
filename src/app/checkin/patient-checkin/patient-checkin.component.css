@@ -5,7 +5,9 @@
 th,td{
     padding-left:10px !important;
 }
-
+.chg-reason-btn{
+margin-top: 10px;  
+}
 
 @media (max-width: 520px ) {
     /* below media querry for schedules padding fix (iphone view)  */
@@ -17,7 +19,11 @@ th,td{
     padding-left:5px !important;
 }
 
-
+.chg-reason-btn{
+    margin-top: 10px;  
+    margin-left: 15px; 
+    }
+    
 }
 
 .card-data {

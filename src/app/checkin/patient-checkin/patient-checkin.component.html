@@ -11,15 +11,19 @@
       <div *ngFor="let anList of selectedCases; index as i" class="cls-width">   
           <div  name="anList.id">
             <div class="row">
-              <div class="col-md-2">
+           <div class="col-md-12">
+
+
+              <div style="float: left; padding-right: 10px;">
                 <i class="fa fa-check-circle" aria-hidden="true"
                   style="font-size:20px;margin-top: 15px; margin-left: 6px;"></i>
               </div>
-              <div class="col-md-10">
+              <div >
                 {{anList.issueCategoryName}}<br>
                 <label>{{anList.countyName}} {{anList.create_ts | date: 'MMMM dd, yyyy'}}</label>
               </div>
     
+            </div>
             </div>
           </div>  
      </div>
@@ -27,7 +31,7 @@
     
     </div>
   </div>
-  <div class="col-md-2" style="margin-top: 10px;" *ngIf="isCaseManagement && !is_availabel_checkininfo">
+  <div class="col-md-2 chg-reason-btn"  *ngIf="isCaseManagement && !is_availabel_checkininfo">
       <button (click)="changeReason()" class="btn btn-sm btn-apportis-tertiary"
       type="submit">{{'ChangeReason' | translateOrgSpecific}}</button>
   </div>
