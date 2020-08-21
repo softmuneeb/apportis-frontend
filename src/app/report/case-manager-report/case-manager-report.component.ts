@@ -109,6 +109,7 @@ export class CaseManagerReportComponent implements OnInit {
     this.ages = null;
     this.reportDisplayList = [];
     this.totalCount = 0;
+    this.reportType = event;
     if (event == Constants.ByAge) {
       this.isAgeFilter = true;
       this.isCountyFilter = false;
@@ -134,7 +135,8 @@ export class CaseManagerReportComponent implements OnInit {
       pregnentOptionId: this.pregnentOptionId,
       casetypeIds: this.casetype,
       categoryIds: this.category,
-      assistanceIds: this.assistance
+      assistanceIds: this.assistance,
+      filterType: this.reportType
     }
     this.reportService.getReportList(reportParams).subscribe(
       (data: any) => {
@@ -145,7 +147,6 @@ export class CaseManagerReportComponent implements OnInit {
           data.forEach(ele => {
             this.totalCount += ele.count;
           })
-          this.getFilteredList(data, this.reportType);
         }
       }
     )
@@ -181,49 +182,5 @@ export class CaseManagerReportComponent implements OnInit {
       this.exportService.exportAsExcelFile(newlist, 'Report');
     }
   }
-
-
-  getFilteredList(list, reportType) {
-    var prev = null;
-    var filter: any[] = [];
-    var newArray: any[] = list;
-    let index = 0;
-    if (reportType == Constants.ByCounty) {
-      for (let i = 0; i < newArray.length; i++) {
-        if (newArray[i].countyName == prev) {
-          filter[index].count += newArray[i].count;
-        }
-        else {
-          filter.push(newArray[i]);
-          index = i;
-        }
-        prev = newArray[i].countyName;
-      }
-      this.reportDisplayList = filter;
-    }
-
-    else if (reportType == Constants.ByAge) {
-      list.sort((a, b) => {
-        return <any>b.age - <any>a.age;
-      });
-      for (let i = 0; i < newArray.length; i++) {
-        if (newArray[i].age == prev) {
-          filter[index].count += newArray[i].count;
-        }
-        else {
-          filter.push(newArray[i]);
-          index = i;
-        }
-        prev = newArray[i].age;
-      }
-      this.reportDisplayList = filter;
-    }
-
-  }
-
-
-
-
-
 
 }
