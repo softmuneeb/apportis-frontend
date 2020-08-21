@@ -336,7 +336,7 @@
     "SavedSuccessfully": "saved successfully",
     "ChooseClient": "Choose Participant",
     "Noclient": "No Participant(s) found!",
-    "ErrorMessageForcreateNewcase": "You can not create new case(s) , since participant has already associated with  ",
+    "ErrorMessageForcreateNewcase": "You cannot create new case(s), since participant has already associated with ",
     "GetHelp": "GET HELP NOW!",
     "EnterInformation": "Enter information",
     "WhoToCallMessage": "Who would you like to call?",

@@ -447,7 +447,9 @@ this.clientSelected=this.data.clientSelected ? this.data.clientSelected : false;
       (data: any) => {
         if (data.status) {
 
-          this.notifier.notify('error', this.transorgpipe.transform('Cases') + " " + this.transorgpipe.transform('For') + " " + data.status + " " + this.transorgpipe.transform('AlreadyExists'));
+          // this.notifier.notify('error', this.transorgpipe.transform('Cases') + " " + this.transorgpipe.transform('For') + " " + data.status + " " + this.transorgpipe.transform('AlreadyExists'));
+          this.notifier.notify('error', this.transorgpipe.transform('ErrorMessageForcreateNewcase') +" "+ data.status + " " + this.transorgpipe.transform('Cases'));
+
         }
         else {
           this.notifier.notify('success', this.transorgpipe.transform('Cases') + " " + this.transorgpipe.transform('SavedSuccessfully'));
