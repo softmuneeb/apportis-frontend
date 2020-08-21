@@ -13,6 +13,11 @@
     padding-right: 0px!important;
 }
 
+.exportBtn{
+    padding-left:10px;
+    margin-top: 4px;
+}
+
 .gobtn{
     margin-top: 35px;
     padding-right: 20px;
@@ -38,12 +43,18 @@
         margin-top: 35px;
         padding-right: 2px;
     }
+
+    .exportBtn{
+        padding-left:10px;
+        margin-top: 7px;
+    }
 }
 
 .labels{
     color: var(--background-primary);
     /* font-weight: bold; */
     font-weight: 500;
+    margin-top: 6px;
 }
 
 .resultHeading{
@@ -56,3 +67,8 @@
     padding: 5px 5px !important;
     text-align: center !important;
 } */
+
+hr{
+    margin-bottom: 0px !important;
+    margin-top: 0px !important;
+}

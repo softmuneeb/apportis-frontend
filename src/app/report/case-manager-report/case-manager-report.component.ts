@@ -65,7 +65,8 @@ export class CaseManagerReportComponent implements OnInit {
   getPregnentOptions() {
     this.reportService.getPregnentOptions().subscribe(
       (data: any) => {
-        this.pregnentOptList = data
+        this.pregnentOptList = data;
+        this.pregnentOptList.push({codeId: 0, value:'All'});
       })
   }
 
@@ -121,6 +122,7 @@ export class CaseManagerReportComponent implements OnInit {
       this.isAgeFilter = true;
       this.isCountyFilter = true;
     }
+    this.getReportList();
   }
 
   getReportList() {
@@ -157,21 +159,21 @@ export class CaseManagerReportComponent implements OnInit {
       for (let i = 0; i < this.reportDisplayList.length; i++) {
         if (this.reportType == Constants.ByCounty) {
           obj = {
-            'County Name': this.reportDisplayList[i].countyName,
-            'Count': this.reportDisplayList[i].count
+            'County': this.reportDisplayList[i].countyName,
+            'No. of people': this.reportDisplayList[i].count
           }
         }
         else if (this.reportType == Constants.ByAge) {
           obj = {
             'Age': this.reportDisplayList[i].age,
-            'Count': this.reportDisplayList[i].count
+            'No. of people': this.reportDisplayList[i].count
           }
         }
         else {
           obj = {
-            'County Name': this.reportDisplayList[i].countyName,
+            'County': this.reportDisplayList[i].countyName,
             'Age': this.reportDisplayList[i].age,
-            'Count': this.reportDisplayList[i].count
+            'No. of people': this.reportDisplayList[i].count
           }
         }
         newlist.push(obj);

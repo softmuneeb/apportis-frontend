@@ -43,7 +43,7 @@
     </div>
 
     <div class="col-md-2 form-group export">
-      <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="button" (click)="exportXL()" style="padding-left:10px;">
+      <button class="btn btn-sm btn-apportis-tertiary btn-cancel exportBtn" type="button" (click)="exportXL()">
             <i class="fas fa-file-excel" style="color: #ffffff;"></i> {{'Export' | translateOrgSpecific}}</button>
       <!-- <div><a>Export <i class="fas fa-file-excel"></i></a></div> -->
 
@@ -111,11 +111,11 @@
     </div>
   </div>
 
-  <div class="resultHeading">
-    <!-- <label class="labels">Number of people who have age 14 and 17 from may 2020 to june 2020</label> -->
-  </div>
+  <!-- <div class="resultHeading">
+    <label class="labels">Number of people who have age 14 and 17 from may 2020 to june 2020</label>
+  </div> -->
 
-  <div style="margin:15px; overflow-x:auto;">
+  <div style="overflow-x:auto;">
     <table class="table table-striped table-sm ">
         <thead>
             <tr>
