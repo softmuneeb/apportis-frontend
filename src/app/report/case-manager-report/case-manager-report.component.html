@@ -11,7 +11,7 @@
           class="control-label labels">{{'From' | translateOrgSpecific}}</label></div>
 
       <div class="input-group">
-        <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ded="bsDatepicker" (bsValueChange)="onDateChange($event)"
+        <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ded="bsDatepicker" 
           [(ngModel)]="fromDate" [ngModelOptions]="{standalone: true}" [maxDate]="currentDate">
 
         <div class="input-group-append cal-icon">
@@ -24,7 +24,7 @@
       <div style="float: left;padding-right: 10px;"><label class="control-label labels">To</label>
       </div>
       <div class="input-group">
-        <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker" (bsValueChange)="onToDateChange($event)"
+        <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker" 
           [(ngModel)]="toDate" [ngModelOptions]="{standalone: true}" [maxDate]="currentDate">
         <div class="input-group-append cal-icon">
           <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()" type="button">
@@ -33,13 +33,17 @@
     </div>
     <div class="col-md-4 form-group">
       <div style="float: left;"><label class="control-label labels">{{'Report' | translateOrgSpecific }}</label></div>
-      <div class="report">
+      <div class="report" style="float: left;">
         <ejs-dropdownlist (change)="onTextChange($event.itemData.codeValue)" required #report="ngModel" name="report"
           [dataSource]='reportTypeList' [fields]="{text: 'codeValue', value: 'codeValue'}" [(ngModel)]="reportType"
           placeholder="Select" [class.is-invalid]="report.invalid && report.touched" 
-          style="font-size: 12px;"></ejs-dropdownlist>
+          style="font-size: 12px;"></ejs-dropdownlist>     
+          <div style="float: right;">
+            <button class="btn btn-sm btn-apportis-tertiary " type="button" style="margin-left: 20px;margin-top: 3px;"
+              (click)="getReportList()">{{ 'Submit' | translateOrgSpecific  |titlecase}}</button>
+          </div>    
       </div>
-
+      
     </div>
 
     <div class="col-md-2 form-group export">
@@ -105,7 +109,7 @@
 
     <div class="col-md-4 gobtn" align='right'>
       <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
-        (click)="getReportList()">{{ 'Go' | translateOrgSpecific  |titlecase}}</button>
+        (click)="getReportList()">{{ 'Filter' | translateOrgSpecific  |titlecase}}</button>
     </div>
   </div>
 

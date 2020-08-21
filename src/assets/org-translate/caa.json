@@ -392,6 +392,7 @@
     "CaseType": "Case Type",
     "NoOfPeople" : "No. of people",
     "ExternalLinks":"External Links",
-    "ToDateMustBeGreater": "To date should be greater than from date"
+    "ToDateMustBeGreater": "To date should be greater than from date",
+    "Filter": "Filter"
 
 }

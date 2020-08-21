@@ -98,17 +98,19 @@ export class CaseManagerReportComponent implements OnInit {
 
   }
 
-  onDateChange(event) {
-   // this.fromDate = event;
-    this.getReportList();
+  // onDateChange(event) {
+  //  // this.fromDate = event;
+  //   this.getReportList();
 
-  }
+  // }
 
-  onToDateChange(event) {
-   // this.toDate = event;
-    this.getReportList();
+  // onToDateChange(event) {
+  //   console.log(event,'event')
+  //   console.log(this.toDate,'tooo')
+  //  // this.toDate = event;
+  //   this.getReportList();
 
-  }
+  // }
 
   onCategoryChange(event) {
     this.assistanceList = [];
@@ -122,8 +124,8 @@ export class CaseManagerReportComponent implements OnInit {
   }
 
   onTextChange(event) {
-    this.reportDisplayList = [];
-    this.totalCount = 0;
+   // this.reportDisplayList = [];
+  //  this.totalCount = 0;
     this.reportType = event;
     if (event == Constants.ByAge) {
       this.isAgeFilter = true;
@@ -138,14 +140,14 @@ export class CaseManagerReportComponent implements OnInit {
       this.isAgeFilter = true;
       this.isCountyFilter = true;
     }
-    this.getReportList();
+   // this.getReportList();
   }
 
   getReportList() {
-    // if (this.fromDate > this.toDate) {
-    //   this.notifier.notify('error', this.orgSpecificPipe.transform("ToDateMustBeGreater"));
-    // }
-    // else {
+    if (this.fromDate > this.toDate) {
+      this.notifier.notify('error', this.orgSpecificPipe.transform("ToDateMustBeGreater"));
+    }
+    else {
       const reportParams = {
         fromDate: this.datepipe.transform(this.fromDate, 'yyyy-MM-dd'),
         toDate: this.datepipe.transform(this.toDate, 'yyyy-MM-dd'),
@@ -169,7 +171,7 @@ export class CaseManagerReportComponent implements OnInit {
           }
         }
       )
-  //  }
+    }
 
   }
 
