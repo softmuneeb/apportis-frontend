@@ -1,5 +1,5 @@
 .input-group {
-    width: 65% !important;
+    width: 80% !important;
 }
 
 .report{
@@ -8,19 +8,24 @@
     padding-left: 10px;
 }
 
-.export{
+/* .export{
     text-align: right;
     padding-right: 0px!important;
-}
+} */
 
-.exportBtn{
+/* .exportBtn{
     padding-left:10px;
     margin-top: 4px;
-}
+} */
 
 .gobtn{
     margin-top: 44px;
-    padding-right: 14px;
+    /* padding-right: 14px; */
+}
+
+.submitBtn{
+    text-align: right;
+    margin-top: 3px;
 }
 
 @media screen and (max-width: 768px)
@@ -35,18 +40,23 @@
         padding-left: 0px;
     }
 
-    .export{
+    /* .export{
         text-align: right;
         margin-top: 35px;
-    }
+    } */
     .gobtn{
-        margin-top: 35px;
-        padding-right: 2px;
+        margin-top: 40px;
+        /* padding-right: 2px; */
     }
 
-    .exportBtn{
+    /* .exportBtn{
         padding-left:10px;
         margin-top: 7px;
+    } */
+
+    .submitBtn{
+        text-align: right;
+        margin-top: 40px;
     }
 }
 
@@ -62,11 +72,7 @@
     margin-bottom: 10px;
 }
 
-/* table.table tr td {
 
-    padding: 5px 5px !important;
-    text-align: center !important;
-} */
 
 hr{
     margin-bottom: 0px !important;

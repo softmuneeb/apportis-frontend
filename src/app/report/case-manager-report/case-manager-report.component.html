@@ -1,10 +1,14 @@
 <div class="row page-header">
-  <div class="col-md-9">
+  <div class="col-md-5">
     <span>{{'Reports' | translateOrgSpecific}}</span>
+  </div>
+  <div class="col-md-7 " align='right'>
+    <button class="btn btn-sm float-right btn-apportis-tertiary" style="width: 100px;" type="button" (click)="exportXL()">
+      <i class="fas fa-file-excel" style="color: #ffffff;"></i> {{'Export' | translateOrgSpecific}}</button>
   </div>
 </div>
 
-<div class="container mt-4">
+<div style="margin:15px;">
   <div class="row">
     <div class="col-md-3 form-group">
       <div style="float: left;padding-right: 10px;"> <label
@@ -37,19 +41,18 @@
         <ejs-dropdownlist (change)="onTextChange($event.itemData.codeValue)" required #report="ngModel" name="report"
           [dataSource]='reportTypeList' [fields]="{text: 'codeValue', value: 'codeValue'}" [(ngModel)]="reportType"
           placeholder="Select" [class.is-invalid]="report.invalid && report.touched" 
-          style="font-size: 12px;"></ejs-dropdownlist>     
-          <div style="float: right;">
-            <button class="btn btn-sm btn-apportis-tertiary " type="button" style="margin-left: 20px;margin-top: 3px;"
-              (click)="getReportList()">{{ 'Submit' | translateOrgSpecific  |titlecase}}</button>
-          </div>    
+          style="font-size: 12px;width: 100%;"></ejs-dropdownlist>     
+         
       </div>
       
     </div>
 
-    <div class="col-md-2 form-group export">
-      <button class="btn btn-sm btn-apportis-tertiary btn-cancel exportBtn" type="button" (click)="exportXL()">
-            <i class="fas fa-file-excel" style="color: #ffffff;"></i> {{'Export' | translateOrgSpecific}}</button>
+    <div class="col-md-2 form-group submitBtn">
+      <button class="btn btn-sm btn-apportis-tertiary " type="button" style="width: 100px;"
+        (click)="getReportList()">{{ 'Submit' | translateOrgSpecific  |titlecase}}</button>
     </div>
+
+   
 
   </div>
 
