@@ -142,7 +142,7 @@ export class CaseManagerReportComponent implements OnInit {
           this.totalCount = 0;
           this.reportList = data;
           this.reportDisplayList = data;
-          this.reportDisplayList.forEach(ele => {
+          data.forEach(ele => {
             this.totalCount += ele.count;
           })
           this.getFilteredList(data, this.reportType);
