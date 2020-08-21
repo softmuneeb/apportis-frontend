@@ -390,6 +390,7 @@
     "InvitationResendConfirmation": "Are you sure that you want to resend invitation?",
     "Pregnant": "Pregnant",
     "CaseType": "Case Type",
-    "NoOfPeople" : "No of people"
+    "NoOfPeople" : "No of people",
+    "ExternalLinks":"External Links"
 
 }
