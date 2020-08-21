@@ -11,8 +11,8 @@
           class="control-label labels">{{'From' | translateOrgSpecific}}</label></div>
 
       <div class="input-group">
-        <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ded="bsDatepicker"
-          [(ngModel)]="fromDate" [ngModelOptions]="{standalone: true}" tabindex="4">
+        <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ded="bsDatepicker" (bsValueChange)="onDateChange($event)"
+          [(ngModel)]="fromDate" [ngModelOptions]="{standalone: true}" [maxDate]="currentDate">
 
         <div class="input-group-append cal-icon">
           <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="ded.toggle()" type="button">
@@ -24,8 +24,8 @@
       <div style="float: left;padding-right: 10px;"><label class="control-label labels">To</label>
       </div>
       <div class="input-group">
-        <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
-          [(ngModel)]="toDate" [ngModelOptions]="{standalone: true}" tabindex="3">
+        <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker" (bsValueChange)="onToDateChange($event)"
+          [(ngModel)]="toDate" [ngModelOptions]="{standalone: true}" [maxDate]="currentDate">
         <div class="input-group-append cal-icon">
           <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()" type="button">
         </div>
@@ -36,7 +36,7 @@
       <div class="report">
         <ejs-dropdownlist (change)="onTextChange($event.itemData.codeValue)" required #report="ngModel" name="report"
           [dataSource]='reportTypeList' [fields]="{text: 'codeValue', value: 'codeValue'}" [(ngModel)]="reportType"
-          placeholder="Select" [class.is-invalid]="report.invalid && report.touched" tabindex="1"
+          placeholder="Select" [class.is-invalid]="report.invalid && report.touched" 
           style="font-size: 12px;"></ejs-dropdownlist>
       </div>
 
@@ -45,8 +45,6 @@
     <div class="col-md-2 form-group export">
       <button class="btn btn-sm btn-apportis-tertiary btn-cancel exportBtn" type="button" (click)="exportXL()">
             <i class="fas fa-file-excel" style="color: #ffffff;"></i> {{'Export' | translateOrgSpecific}}</button>
-      <!-- <div><a>Export <i class="fas fa-file-excel"></i></a></div> -->
-
     </div>
 
   </div>

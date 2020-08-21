@@ -4,6 +4,8 @@ import { ReportService } from '../report.service';
 import { Constants } from 'src/app/app.constants';
 import { DatePipe } from '@angular/common';
 import { ExportService } from 'src/app/export.service';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-case-manager-report',
@@ -23,11 +25,11 @@ export class CaseManagerReportComponent implements OnInit {
   assistanceList: any[] = [];
   isAgeFilter: boolean = true;
   isCountyFilter: boolean = true;
-  //isBothFilter: boolean = true;
   reportList: any[] = [];
   reportDisplayList: any[] = [];
   fromDate: any = new Date();
   toDate: any = new Date();
+  currentDate: Date = new Date();
   reportType: string = Constants.ByBoth;
   countyIds: any;
   ages: any;
@@ -41,7 +43,10 @@ export class CaseManagerReportComponent implements OnInit {
   constructor(private appointmentService: AppointmentService
     , private reportService: ReportService
     , private exportService: ExportService
-    , public datepipe: DatePipe) { }
+    , public datepipe: DatePipe
+    , private orgSpecificPipe: TranslateOrgSpecificPipe
+    , private notifier: NotifierService
+  ) { }
 
   ngOnInit() {
     this.fromDate = new Date(this.fromDate.setDate(this.fromDate.getDate() - 1));
@@ -66,7 +71,7 @@ export class CaseManagerReportComponent implements OnInit {
     this.reportService.getPregnentOptions().subscribe(
       (data: any) => {
         this.pregnentOptList = data;
-        this.pregnentOptList.push({codeId: 0, value:'All'});
+        this.pregnentOptList.push({ codeId: 0, value: 'All' });
       })
   }
 
@@ -93,6 +98,18 @@ export class CaseManagerReportComponent implements OnInit {
 
   }
 
+  onDateChange(event) {
+   // this.fromDate = event;
+    this.getReportList();
+
+  }
+
+  onToDateChange(event) {
+   // this.toDate = event;
+    this.getReportList();
+
+  }
+
   onCategoryChange(event) {
     this.assistanceList = [];
     this.assistance = null;
@@ -105,8 +122,6 @@ export class CaseManagerReportComponent implements OnInit {
   }
 
   onTextChange(event) {
-    this.countyIds = null;
-    this.ages = null;
     this.reportDisplayList = [];
     this.totalCount = 0;
     this.reportType = event;
@@ -127,29 +142,35 @@ export class CaseManagerReportComponent implements OnInit {
   }
 
   getReportList() {
-    const reportParams = {
-      fromDate: this.datepipe.transform(this.fromDate, 'yyyy-MM-dd'),
-      toDate: this.datepipe.transform(this.toDate, 'yyyy-MM-dd'),
-      countyIds: this.countyIds,
-      ages: this.ages,
-      pregnentOptionId: this.pregnentOptionId,
-      casetypeIds: this.casetype,
-      categoryIds: this.category,
-      assistanceIds: this.assistance,
-      filterType: this.reportType
-    }
-    this.reportService.getReportList(reportParams).subscribe(
-      (data: any) => {
-        if (data) {
-          this.totalCount = 0;
-          this.reportList = data;
-          this.reportDisplayList = data;
-          data.forEach(ele => {
-            this.totalCount += ele.count;
-          })
-        }
+    // if (this.fromDate > this.toDate) {
+    //   this.notifier.notify('error', this.orgSpecificPipe.transform("ToDateMustBeGreater"));
+    // }
+    // else {
+      const reportParams = {
+        fromDate: this.datepipe.transform(this.fromDate, 'yyyy-MM-dd'),
+        toDate: this.datepipe.transform(this.toDate, 'yyyy-MM-dd'),
+        countyIds: this.isCountyFilter ? this.countyIds : null,
+        ages: this.isAgeFilter ? this.ages : null,
+        pregnentOptionId: this.pregnentOptionId,
+        casetypeIds: this.casetype,
+        categoryIds: this.category,
+        assistanceIds: this.assistance,
+        filterType: this.reportType
       }
-    )
+      this.reportService.getReportList(reportParams).subscribe(
+        (data: any) => {
+          if (data) {
+            this.totalCount = 0;
+            this.reportList = data;
+            this.reportDisplayList = data;
+            data.forEach(ele => {
+              this.totalCount += ele.count;
+            })
+          }
+        }
+      )
+  //  }
+
   }
 
 

@@ -388,6 +388,7 @@
     "NoAssistance": "No assistance available ",
     "Pregnant": "Pregnant",
     "CaseType": "Case Type",
-    "NoOfPeople" : "No. of people"
+    "NoOfPeople" : "No. of people",
+    "ToDateMustBeGreater": "To date should be greater than from date"
   
 }
