@@ -38,7 +38,7 @@
     <div class="col-md-4 form-group">
       <div style="float: left;"><label class="control-label labels">{{'Report' | translateOrgSpecific }}</label></div>
       <div class="report" style="float: left;">
-        <ejs-dropdownlist (change)="onTextChange($event.itemData.codeValue)" required #report="ngModel" name="report"
+        <ejs-dropdownlist  required #report="ngModel" name="report"
           [dataSource]='reportTypeList' [fields]="{text: 'codeValue', value: 'codeValue'}" [(ngModel)]="reportType"
           placeholder="Select" [class.is-invalid]="report.invalid && report.touched" 
           style="font-size: 12px;width: 100%;"></ejs-dropdownlist>     
