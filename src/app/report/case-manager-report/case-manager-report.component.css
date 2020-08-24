@@ -18,6 +18,33 @@
     margin-top: 4px;
 } */
 
+
+.toLabel{
+    float: left;
+    padding-right: 10px;
+}
+@media screen and (min-width: 769px) and (max-width: 1300px){
+    .toLabel{
+        float: left;
+        padding-right: 30px;
+    }
+    .submitBtn{
+        text-align: right;
+        margin-top: 45px !important;
+    }
+    
+
+}
+
+@media screen and (min-width: 769px) and (max-width: 1200px){
+
+    .submitBtn{
+        text-align: right;
+        margin-top: 45px !important;
+    }
+    
+
+}
 .gobtn{
     margin-top: 44px;
     /* padding-right: 14px; */
@@ -25,7 +52,7 @@
 
 .submitBtn{
     text-align: right;
-    margin-top: 3px;
+    margin-top: 7px;
 }
 
 @media screen and (max-width: 768px)
