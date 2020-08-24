@@ -42,7 +42,9 @@
     text-align: right;
     margin-top: 7px;
 }
-
+::ng-deep .e-popup.e-ddl .e-dropdownbase{
+    max-height: 210px!important;
+}
 @media screen and (max-width: 768px)
 {
     .input-group {
