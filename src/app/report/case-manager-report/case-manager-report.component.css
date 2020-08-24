@@ -8,15 +8,7 @@
     padding-left: 10px;
 }
 
-/* .export{
-    text-align: right;
-    padding-right: 0px!important;
-} */
 
-/* .exportBtn{
-    padding-left:10px;
-    margin-top: 4px;
-} */
 
 
 .toLabel{
@@ -40,18 +32,10 @@
 
 }
 
-@media screen and (min-width: 769px) and (max-width: 1200px){
 
-    .submitBtn{
-        text-align: right;
-        margin-top: 45px !important;
-    }
-    
 
-}
 .gobtn{
     margin-top: 44px;
-    /* padding-right: 14px; */
 }
 
 .submitBtn{
@@ -71,19 +55,12 @@
         padding-left: 0px;
     }
 
-    /* .export{
-        text-align: right;
-        margin-top: 35px;
-    } */
+    
     .gobtn{
         margin-top: 40px;
-        /* padding-right: 2px; */
     }
 
-    /* .exportBtn{
-        padding-left:10px;
-        margin-top: 7px;
-    } */
+  
 
     .submitBtn{
         text-align: right;
