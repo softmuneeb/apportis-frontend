@@ -29,7 +29,7 @@
     <div class="col-md-5" style="padding-left: 55px;">
       <div class="row">
         <div class="col-md-4">
-          <span style="font-size: 13px;">{{'County' | translateOrgSpecific}}</span><br>
+          <span style="font-size: 13px;" *ngIf="patientDetails.county">{{'County' | translateOrgSpecific}}</span><br>
           <span style="color: var(--background-primary)"><b>{{patientDetails.county}}</b></span>
         </div>
         <div class="col-md-8" style="margin-top: 10px;text-align: right;">
