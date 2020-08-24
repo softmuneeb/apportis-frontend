@@ -118,7 +118,7 @@
               <tr>
                 <th scope="col">{{'Case' | translateOrgSpecific}}</th>
                 <th scope="col">{{'County' | translateOrgSpecific}}</th>
-                <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
+                <th scope="col" *ngIf="!isCaseManagement">{{'Clinic' | translateOrgSpecific}}</th>
                 <th scope="col" *ngIf="is_clinician_level_waiting_room"> {{ 'Clinician' | translateOrgSpecific }} </th>
                 <th scope="col">{{'Status' | translateOrgSpecific}} </th>
                 <th scope="col"> {{'Position' | translateOrgSpecific}}</th>
@@ -146,7 +146,7 @@
                   {{ usercheckininfo.countyNames}}
                 </div>
               </td>
-              <td > {{usercheckininfo.clinicName}} </td>
+              <td *ngIf="!isCaseManagement"> {{usercheckininfo.clinicName}} </td>
               <td *ngIf="is_clinician_level_waiting_room"> {{usercheckininfo.clinicianName}} </td>
               <td> {{usercheckininfo.status}} </td>
               <td>{{usercheckininfo.position}} </td>

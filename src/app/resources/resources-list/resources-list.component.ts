@@ -118,6 +118,7 @@ export class ResourcesListComponent implements OnInit {
     this.resourceService.getResourceList().subscribe((list: any) => {
       if (list) {
         this.resourceList = list;
+        console.log("ssss",this.resourceList);
       }
     });
   }
@@ -166,6 +167,7 @@ export class ResourcesListComponent implements OnInit {
           }
           ))
         this.groupfoodandshelterList = results;
+        console.log("good",this.groupfoodandshelterList);
       });
   }
 
