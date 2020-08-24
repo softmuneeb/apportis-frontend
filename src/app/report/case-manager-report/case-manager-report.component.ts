@@ -6,6 +6,7 @@ import { DatePipe } from '@angular/common';
 import { ExportService } from 'src/app/export.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { NotifierService } from 'angular-notifier';
+declare var $: any;
 
 @Component({
   selector: 'app-case-manager-report',
@@ -38,7 +39,7 @@ export class CaseManagerReportComponent implements OnInit {
   category: any;
   assistance: any;
   totalCount: number = 0;
-
+  view: boolean = false;
 
   constructor(private appointmentService: AppointmentService
     , private reportService: ReportService
@@ -57,6 +58,7 @@ export class CaseManagerReportComponent implements OnInit {
     this.getCaseList();
     this.getReportList();
     this.getPregnentOptions();
+    this.expandCollapse();
   }
 
   getCaseCountyList() {
@@ -187,6 +189,49 @@ export class CaseManagerReportComponent implements OnInit {
       }
       this.exportService.exportAsExcelFile(newlist, 'Report');
     }
+  }
+
+  expandCollapse() {
+    $(document).ready(function () {
+      // $('#leftslide').hide();
+
+
+      // Toggle plus minus icon on show hide of collapse element
+      $(".collapse").on('show.bs.collapse', function () {
+        $(this).prev(".card-header").find(".fa").removeClass("fa-plus").addClass("fa-minus");
+      }).on('hide.bs.collapse', function () {
+        $(this).prev(".card-header").find(".fa").removeClass("fa-minus").addClass("fa-plus");
+      });
+      // Add minus icon for collapse element which is open by default
+      $(".collapse.show").each(function () {
+        $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
+      });
+
+      $('#leftslide').click(function () {
+        $("#videoInfo").css("width", "75%");
+        $("#navInfo").css("width", "25%");
+        // $("#navInfo").css("margin-right", "-260px");
+        // $("#navInfo").css("right", "260px");
+        $('#leftslide').hide();
+        $(".timer-alignment").css("float", "right");
+      });
+      $('#rightslide').click(function () {
+        $("#navInfo").css("width", "0");
+        // $("#navInfo").css("margin-right", "0");
+        // $("#navInfo").css("right", "0");
+        $("#videoInfo").css("width", "100%");
+        $(".timer-alignment").css("float", "left");
+
+        $('#leftslide').show();
+      });
+
+
+    });
+  }
+
+
+  onExpandHide(){
+    this.view = !this.view;
   }
 
 }

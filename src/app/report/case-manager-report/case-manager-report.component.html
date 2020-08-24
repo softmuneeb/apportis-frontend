@@ -56,71 +56,94 @@
 
   </div>
 
-  <hr>
+  <!-- <hr> -->
 
-  <div class="row">
-    <div class="col-md-3 form-group" *ngIf="isCountyFilter">
-      <label class="control-label labels">{{'County' | translateOrgSpecific }}</label>
-      <multi-select-dropdown MultiSelectRequired #county="ngModel" name="county" [textField]="'name'"
-        [valueField]="'coutyId'" [dataSource]="countyList" [showSelectAll]="true" placeholder="Select"
-        [(ngModel)]="countyIds">
-      </multi-select-dropdown>
+  <div id="accordion">
+    <div class="card">
+      <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
+        href="#collapseOne" (click)="onExpandHide()">
+       
+        <i class="fa fa-plus" style="float: right;margin-top: 5px;" aria-hidden="true" data-toggle="collapse"
+          href="#collapseOne"></i>
+          <a class="card-back-color" data-toggle="collapse" style="float: right;margin-right: 10px;">
+            <label *ngIf="!view" data-toggle="collapse" href="#collapseOne">View Filter</label>
+            <label *ngIf="view" data-toggle="collapse"  href="#collapseOne">Hide Filter</label>
+           </a>
+      </div>
+
+      <div id="collapseOne" class="collapse" data-parent="#accordion">
+        <div class="card-body" >
+          <span >
+            <div class="row">
+              <div class="col-md-3 form-group" *ngIf="isCountyFilter">
+                <label class="control-label labels">{{'County' | translateOrgSpecific }}</label>
+                <multi-select-dropdown MultiSelectRequired #county="ngModel" name="county" [textField]="'name'"
+                  [valueField]="'coutyId'" [dataSource]="countyList" [showSelectAll]="true" placeholder="Select"
+                  [(ngModel)]="countyIds">
+                </multi-select-dropdown>
+              </div>
+          
+              <div class="col-md-3 form-group" *ngIf="isAgeFilter">
+                <label class="control-label labels">{{'Age' | translateOrgSpecific }}</label>
+                <multi-select-dropdown MultiSelectRequired #age="ngModel" name="age" [textField]="'codeValue'"
+                  [valueField]="'codeId'" [dataSource]="ageList" [showSelectAll]="true" placeholder="Select" [(ngModel)]="ages">
+                </multi-select-dropdown>
+              </div>
+          
+              <div class="col-md-2 form-group">
+                <label class="control-label labels">{{'Pregnant' | translateOrgSpecific }}</label>
+                <ejs-dropdownlist required #preg="ngModel" name="preg" [dataSource]='pregnentOptList'
+                  [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="pregnentOptionId" placeholder="Select"
+                  style="font-size: 12px;"></ejs-dropdownlist>
+              </div>
+          
+              <div class="col-md-4 form-group">
+                <label class="control-label labels">{{'CaseType' | translateOrgSpecific }}</label>
+                <multi-select-dropdown MultiSelectRequired #case="ngModel" name="case" [textField]="'issueCategoryName'"
+                  [valueField]="'issueCategoryId'" [dataSource]="caseTypeList" [showSelectAll]="true" placeholder="Select"
+                  [(ngModel)]="casetype" (CheckChange)="onChange($event)">
+                </multi-select-dropdown>
+              </div>
+          
+          
+          
+            </div>
+          
+            <div class="row">
+              <div class="col-md-4 form-group">
+                <label class="control-label labels">{{'Category' | translateOrgSpecific }}</label>
+                <multi-select-dropdown MultiSelectRequired #cat="ngModel" name="cat" [textField]="'actionTypeName'"
+                  [valueField]="'actionTypeId'" [dataSource]="categorylist" [showSelectAll]="true" placeholder="Select"
+                  [(ngModel)]="category" (CheckChange)="onCategoryChange($event)">
+                </multi-select-dropdown>
+              </div>
+          
+              <div class="col-md-4 form-group">
+                <label class="control-label labels">{{'Assistance' | translateOrgSpecific }}</label>
+                <multi-select-dropdown MultiSelectRequired #asst="ngModel" name="asst" [textField]="'actionName'"
+                  [valueField]="'actionId'" [dataSource]="assistanceList" [showSelectAll]="true" placeholder="Select"
+                  [(ngModel)]="assistance">
+                </multi-select-dropdown>
+              </div>
+          
+              <div class="col-md-4 gobtn" align='right'>
+                <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
+                  (click)="getReportList()">{{ 'Filter' | translateOrgSpecific  |titlecase}}</button>
+              </div>
+            </div>
+          </span>
+        
+        </div>
+
+      </div>
     </div>
-
-    <div class="col-md-3 form-group" *ngIf="isAgeFilter">
-      <label class="control-label labels">{{'Age' | translateOrgSpecific }}</label>
-      <multi-select-dropdown MultiSelectRequired #age="ngModel" name="age" [textField]="'codeValue'"
-        [valueField]="'codeId'" [dataSource]="ageList" [showSelectAll]="true" placeholder="Select" [(ngModel)]="ages">
-      </multi-select-dropdown>
-    </div>
-
-    <div class="col-md-2 form-group">
-      <label class="control-label labels">{{'Pregnant' | translateOrgSpecific }}</label>
-      <ejs-dropdownlist required #preg="ngModel" name="preg" [dataSource]='pregnentOptList'
-        [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="pregnentOptionId" placeholder="Select"
-        style="font-size: 12px;"></ejs-dropdownlist>
-    </div>
-
-    <div class="col-md-4 form-group">
-      <label class="control-label labels">{{'CaseType' | translateOrgSpecific }}</label>
-      <multi-select-dropdown MultiSelectRequired #case="ngModel" name="case" [textField]="'issueCategoryName'"
-        [valueField]="'issueCategoryId'" [dataSource]="caseTypeList" [showSelectAll]="true" placeholder="Select"
-        [(ngModel)]="casetype" (CheckChange)="onChange($event)">
-      </multi-select-dropdown>
-    </div>
-
-
+      
 
   </div>
 
-  <div class="row">
-    <div class="col-md-4 form-group">
-      <label class="control-label labels">{{'Category' | translateOrgSpecific }}</label>
-      <multi-select-dropdown MultiSelectRequired #cat="ngModel" name="cat" [textField]="'actionTypeName'"
-        [valueField]="'actionTypeId'" [dataSource]="categorylist" [showSelectAll]="true" placeholder="Select"
-        [(ngModel)]="category" (CheckChange)="onCategoryChange($event)">
-      </multi-select-dropdown>
-    </div>
+  
 
-    <div class="col-md-4 form-group">
-      <label class="control-label labels">{{'Assistance' | translateOrgSpecific }}</label>
-      <multi-select-dropdown MultiSelectRequired #asst="ngModel" name="asst" [textField]="'actionName'"
-        [valueField]="'actionId'" [dataSource]="assistanceList" [showSelectAll]="true" placeholder="Select"
-        [(ngModel)]="assistance">
-      </multi-select-dropdown>
-    </div>
-
-    <div class="col-md-4 gobtn" align='right'>
-      <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
-        (click)="getReportList()">{{ 'Filter' | translateOrgSpecific  |titlecase}}</button>
-    </div>
-  </div>
-
-  <!-- <div class="resultHeading">
-    <label class="labels">Number of people who have age 14 and 17 from may 2020 to june 2020</label>
-  </div> -->
-
-  <div style="overflow-x:auto;">
+  <div style="overflow-x:auto;margin-top: 10px;">
     <table class="table table-striped table-sm ">
         <thead>
             <tr>

@@ -109,3 +109,7 @@ hr{
     margin-bottom: 0px !important;
     margin-top: 0px !important;
 }
+
+.card-header{
+    padding: 0.3rem 0.3rem 0rem 0rem !important;
+}
