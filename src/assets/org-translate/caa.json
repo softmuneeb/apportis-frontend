@@ -394,5 +394,14 @@
     "ExternalLinks":"External Links",
     "ToDateMustBeGreater": "To date should be greater than from date",
     "Filter": "Filter"
+    "EmailConfiguration":"Email Configuration",
+    "AddConfiguration":"Add Configuration",
+    "FromName":"From Name",
+    "FromEmailAddress":"From Email Address",
+    "EditConfiguration":"Edit Configuration",
+    "SMTPPort":"SMTP Port",
+    "SMTPServer":"SMTP Server",
+    "DeleteEmailConfigMessage":"Are you sure delete this details?",
+    "DeleteEmailConfigSuccess":"Email configuration details deleted!"
 
 }
