@@ -393,7 +393,7 @@
     "NoOfPeople" : "No. of people",
     "ExternalLinks":"External Links",
     "ToDateMustBeGreater": "To date should be greater than from date",
-    "Filter": "Filter"
+    "Filter": "Filter",
     "EmailConfiguration":"Email Configuration",
     "AddConfiguration":"Add Configuration",
     "FromName":"From Name",

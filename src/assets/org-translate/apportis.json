@@ -390,7 +390,7 @@
     "CaseType": "Case Type",
     "NoOfPeople" : "No. of people",
     "ToDateMustBeGreater": "To date should be greater than from date",
-    "Filter": "Filter"
+    "Filter": "Filter",
     "EmailConfiguration":"Email Configuration",
     "AddConfiguration":"Add Configuration",
     "FromName":"From Name",
