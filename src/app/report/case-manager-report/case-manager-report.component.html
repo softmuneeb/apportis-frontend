@@ -1,3 +1,5 @@
+<div>
+
 <div class="row page-header">
   <div class="col-md-5">
     <span>{{'Reports' | translateOrgSpecific}}</span>
@@ -11,7 +13,7 @@
 <div style="margin:15px;">
   <div class="row">
     <div class="col-md-3 form-group">
-      <div style="float: left;padding-right: 10px;"> <label
+      <div class="lblFrom"> <label
           class="control-label labels">{{'From' | translateOrgSpecific}}</label></div>
 
       <div class="input-group">
@@ -36,7 +38,7 @@
       </div>
     </div>
     <div class="col-md-4 form-group">
-      <div style="float: left;"><label class="control-label labels">{{'Report' | translateOrgSpecific }}</label></div>
+      <div class="lblNoOfPeople"><label class="control-label labels">{{'NoOfPeople' | translateOrgSpecific }}</label></div>
       <div class="report" >
         <ejs-dropdownlist  required #report="ngModel" name="report"
           [dataSource]='reportTypeList' [fields]="{text: 'codeValue', value: 'codeValue'}" [(ngModel)]="reportType"
@@ -61,13 +63,12 @@
   <div id="accordion">
     <div class="card">
       <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
-        href="#collapseOne" (click)="onExpandHide()">
+        href="#collapseOne">
        
         <i class="fa fa-plus" style="float: right;margin-top: 5px;" aria-hidden="true" data-toggle="collapse"
           href="#collapseOne"></i>
           <a class="card-back-color" data-toggle="collapse" style="float: right;margin-right: 10px;">
-            <label *ngIf="!view" data-toggle="collapse" href="#collapseOne">View Filter</label>
-            <label *ngIf="view" data-toggle="collapse"  href="#collapseOne">Hide Filter</label>
+            <label id="header" data-toggle="collapse" href="#collapseOne">View Filter</label>
            </a>
       </div>
 
@@ -149,7 +150,7 @@
             <tr>
                 <th scope="col" *ngIf="isCountyFilter"> {{'County' | translateOrgSpecific}}</th>
                 <th scope="col" *ngIf="isAgeFilter">{{'Age' | translateOrgSpecific}}</th>
-                <th scope="col">{{'NoOfPeople' | translateOrgSpecific}}</th>
+                <th scope="col">{{'NoOfPeople' | translateOrgSpecific}} ({{peopleCountBy}})</th>
                
             </tr>
         </thead>
@@ -173,4 +174,6 @@
   <label>No results found</label>
 </div>
 
+</div>
+  
 </div>

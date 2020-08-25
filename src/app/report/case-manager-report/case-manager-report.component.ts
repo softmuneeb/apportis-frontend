@@ -39,7 +39,7 @@ export class CaseManagerReportComponent implements OnInit {
   category: any;
   assistance: any;
   totalCount: number = 0;
-  view: boolean = false;
+  peopleCountBy: string = Constants.ByBoth;
 
   constructor(private appointmentService: AppointmentService
     , private reportService: ReportService
@@ -133,6 +133,7 @@ export class CaseManagerReportComponent implements OnInit {
         this.isAgeFilter = true;
         this.isCountyFilter = true;
       }
+      this.peopleCountBy = this.reportType;
       const reportParams = {
         fromDate: this.datepipe.transform(this.fromDate, 'yyyy-MM-dd'),
         toDate: this.datepipe.transform(this.toDate, 'yyyy-MM-dd'),
@@ -169,20 +170,20 @@ export class CaseManagerReportComponent implements OnInit {
         if (this.reportType == Constants.ByCounty) {
           obj = {
             'County': this.reportDisplayList[i].countyName,
-            'No. of people': this.reportDisplayList[i].count
+            'No. of people(By County)': this.reportDisplayList[i].count
           }
         }
         else if (this.reportType == Constants.ByAge) {
           obj = {
             'Age': this.reportDisplayList[i].age,
-            'No. of people': this.reportDisplayList[i].count
+            'No. of people(By Age)': this.reportDisplayList[i].count
           }
         }
         else {
           obj = {
             'County': this.reportDisplayList[i].countyName,
             'Age': this.reportDisplayList[i].age,
-            'No. of people': this.reportDisplayList[i].count
+            'No. of people(By Age and County)': this.reportDisplayList[i].count
           }
         }
         newlist.push(obj);
@@ -193,20 +194,20 @@ export class CaseManagerReportComponent implements OnInit {
 
   expandCollapse() {
     $(document).ready(function () {
-      // $('#leftslide').hide();
-
-
       // Toggle plus minus icon on show hide of collapse element
       $(".collapse").on('show.bs.collapse', function () {
         $(this).prev(".card-header").find(".fa").removeClass("fa-plus").addClass("fa-minus");
+        $("#header").text("Hide Filter");
       }).on('hide.bs.collapse', function () {
         $(this).prev(".card-header").find(".fa").removeClass("fa-minus").addClass("fa-plus");
+        $("#header").text("View Filter");
       });
       // Add minus icon for collapse element which is open by default
       $(".collapse.show").each(function () {
         $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
+        $("#header").text("View Filter");
       });
-
+ 
       $('#leftslide').click(function () {
         $("#videoInfo").css("width", "75%");
         $("#navInfo").css("width", "25%");
@@ -221,17 +222,11 @@ export class CaseManagerReportComponent implements OnInit {
         // $("#navInfo").css("right", "0");
         $("#videoInfo").css("width", "100%");
         $(".timer-alignment").css("float", "left");
-
+ 
         $('#leftslide').show();
       });
-
-
+ 
     });
-  }
-
-
-  onExpandHide(){
-    this.view = !this.view;
   }
 
 }

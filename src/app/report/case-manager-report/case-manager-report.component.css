@@ -3,30 +3,33 @@
 }
 
 .report{
-    width: 85%;
+    width: 70%;
     display: flex;
     padding-left: 10px;
 }
 
-
-
-
 .toLabel{
+    width: 36px;
     float: left;
-    padding-right: 10px;
 }
-@media screen and (min-width: 769px) and (max-width: 1337px){
+
+@media screen and (min-width: 769px) and (max-width: 1300px){
+
+    .input-group {
+        width: 90% !important;
+    }
+
     .toLabel{
         float: left;
         padding-right: 30px;
     }
+
     .submitBtn{
         text-align: right;
         margin-top: 45px !important;
     }
-
-    .report{
-
+    
+    .report{       
         padding-left: 0px;
     }
 
@@ -42,6 +45,7 @@
     text-align: right;
     margin-top: 7px;
 }
+
 ::ng-deep .e-popup.e-ddl .e-dropdownbase{
     max-height: 170px!important;
 }
@@ -58,12 +62,10 @@
         padding-left: 0px;
     }
 
-
+    
     .gobtn{
         margin-top: 40px;
-    }
-
-
+    }  
 
     .submitBtn{
         text-align: right;
@@ -73,7 +75,6 @@
 
 .labels{
     color: var(--background-primary);
-    /* font-weight: bold; */
     font-weight: 500;
     margin-top: 6px;
 }
@@ -92,4 +93,32 @@ hr{
 
 .card-header{
     padding: 0.3rem 0.3rem 0rem 0rem !important;
+}
+
+.card-body{
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+
+@media screen and (min-width: 1301px) and (max-width: 1500px){
+    .input-group {
+        width: 75% !important;
+    }
+ 
+    .report{
+        width: 65%;
+      
+    }
+}
+
+.lblFrom{
+    float: left;
+    margin-right: 10px;
+    width: 45px;
+}
+
+.lblNoOfPeople{
+    float: left;
+    margin-right: 10px;
+    width: 100px;
 }
