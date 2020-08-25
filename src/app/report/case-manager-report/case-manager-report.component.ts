@@ -167,13 +167,13 @@ export class CaseManagerReportComponent implements OnInit {
     var newlist: any[] = [];
     if (this.reportDisplayList) {
       for (let i = 0; i < this.reportDisplayList.length; i++) {
-        if (this.reportType == Constants.ByCounty) {
+        if (this.peopleCountBy == Constants.ByCounty) {
           obj = {
             'County': this.reportDisplayList[i].countyName,
             'No. of people(By County)': this.reportDisplayList[i].count
           }
         }
-        else if (this.reportType == Constants.ByAge) {
+        else if (this.peopleCountBy == Constants.ByAge) {
           obj = {
             'Age': this.reportDisplayList[i].age,
             'No. of people(By Age)': this.reportDisplayList[i].count
