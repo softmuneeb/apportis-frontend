@@ -76,12 +76,14 @@
     <div class="row " *ngIf="!is_edit && !is_externalLink">
       <div class="col-md-4 form-group  required">
         <label class="control-label label-page">{{ 'File' | translateOrgSpecific }}</label>
-
       </div>
       <div class="col-md-8 form-group">
         <input type="file" id="profileFile" #file (change)="fileChanged(file.files,$event)" #file="ngModel" name="file"
-          required [(ngModel)]="resourceInfo.docUrl">
+          required [(ngModel)]="resourceInfo.docUrl"  accept=".doc,.docx,.xlx,.xlsx,.ppt,.pptx,.pdf,.jpeg,.png,.mp4,.jpg">
+      <div style="color: red; font-size: 10px;margin-top: 10px;" >
+        ** Files  allowed ( images : .jpeg, .png, .jpg <br> media : .doc, .docx, .xlx, .xlsx, ppt, .pptx, .pdf <br> video : .mp4 )
       </div>
+        </div>
 
     </div>
     <div class="row " *ngIf=" is_externalLink">

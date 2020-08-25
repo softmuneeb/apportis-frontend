@@ -28,8 +28,9 @@ import { AvatarModule } from 'ngx-avatar';
 import { NgxTimerModule } from 'ngx-timer';
 import { PatientService } from './patient/patient.service';
 import { TokboxService } from './video/tokbox/tokbox-viewer/tokbox.service';
-import { PatientCheckinComponent } from './checkin/patient-checkin/patient-checkin.component';
-import { CaseSearchfilterPipe } from './common/pipes/case-searchfilter.pipe';
+import { DocumentViewComponent } from './document-view/document-view.component';
+import { NgxDocViewerModule } from 'ngx-doc-viewer';
+import { ImageViewerModule } from "ngx-image-viewer";
 
 
 const customNotifierOptions: NotifierOptions = {
@@ -78,8 +79,8 @@ const customNotifierOptions: NotifierOptions = {
   declarations: [
     AppComponent,
     LandingScreenComponent,
-    
-    
+    DocumentViewComponent,
+
  
   ],
   imports: [
@@ -109,7 +110,11 @@ const customNotifierOptions: NotifierOptions = {
     NotifierModule.withConfig(customNotifierOptions),
     ThemeModule,
     MatFormFieldModule,
-    AvatarModule
+    AvatarModule,
+    NgxDocViewerModule,
+    ImageViewerModule.forRoot()
+
+    
     
   ],
   providers: [

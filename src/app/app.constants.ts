@@ -27,6 +27,7 @@ export class Constants {
     public static RadioButtonType = "Radio Buttons";
     public static Document = "Document";
     public static Link = "Link";
+    public static pdfType = "pdf";
 
     
 

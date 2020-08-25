@@ -8,9 +8,11 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import {NgxPaginationModule} from 'ngx-pagination';
+import { AppModule } from '../app.module';
 
 @NgModule({
   imports: [
+    // AppModule,
     CommonModule,
     NgbModule,
     ApportisCommonModule,
@@ -18,7 +20,8 @@ import {NgxPaginationModule} from 'ngx-pagination';
     FormsModule,
     ReactiveFormsModule,
     Ng2SearchPipeModule,
-    NgxPaginationModule
+    NgxPaginationModule,
+    
   ],
   declarations: [
     AddResourcesComponent,

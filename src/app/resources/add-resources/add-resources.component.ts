@@ -24,6 +24,7 @@ export class AddResourcesComponent implements OnInit {
   resourceDetailsById: any = [];
   resourceTargetList: any = [];
   resourceTypeList: any[] = [];
+ filetypes : string[] = ['doc', 'docx', 'xlx', 'xlsx', 'ppt', 'pptx','jpg', 'jpeg', 'png','mp4'];
 
   constructor(private modalService: NgbModal,
     private router: Router,
@@ -146,7 +147,6 @@ else if (e.element.textContent == Constants.Link){
       });
     }
     else {
-      debugger;
       this.resourceInfo.resourceFile = this.selectedFile;
       this.resourceService.saveResource(this.resourceInfo).subscribe((list: any) => {
         this.resourceDetails = list;
@@ -160,7 +160,14 @@ else if (e.element.textContent == Constants.Link){
   // file event: for convert  file to  url format
   fileChanged(files, e) {
     var _the = this;
+
+     var fileName, fileExtension;
+
     if (files && files[0]) {
+
+      fileName = files[0].name;
+      fileExtension = fileName.replace(/^.*\./, '');
+     if( this.filetypes.find(ele => ele == fileExtension)){
       var reader = new FileReader();
       reader.onload = function (e: any) {
         _the.fileUrl = e.target.result;
@@ -171,8 +178,14 @@ else if (e.element.textContent == Constants.Link){
       reader.onload = (_event) => {
         this.resourceFileUrl = reader.result;
       }
-    }
+     }
+     else{
+      this.resourceInfo.docUrl='';
 
+     }
+
+
+    }
   }
   getDetails(r_id) {
 

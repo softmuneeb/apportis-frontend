@@ -118,7 +118,6 @@ export class ResourcesListComponent implements OnInit {
     this.resourceService.getResourceList().subscribe((list: any) => {
       if (list) {
         this.resourceList = list;
-        console.log("ssss",this.resourceList);
       }
     });
   }
@@ -167,7 +166,6 @@ export class ResourcesListComponent implements OnInit {
           }
           ))
         this.groupfoodandshelterList = results;
-        console.log("good",this.groupfoodandshelterList);
       });
   }
 
@@ -235,9 +233,10 @@ export class ResourcesListComponent implements OnInit {
 
   // To download uploaded file from cloud, Access clinic admin ,org admin, clinician and patient  
   downloadFile(fileUrl) {
-    this.resourceService.getUrl(fileUrl).subscribe(data => {
-      window.open(data["fileUrl"], "_blank");
-    });
+    // this.resourceService.getUrl(fileUrl).subscribe(data => {
+    //   window.open(data["fileUrl"], "_blank");
+    // });
+    // this.router.navigate
   }
 
   editResource(id) {
