@@ -47,7 +47,7 @@
 }
 
 ::ng-deep .e-popup.e-ddl .e-dropdownbase{
-    max-height: 170px!important;
+    max-height: 165px!important;
 }
 
 @media screen and (max-width: 768px)
