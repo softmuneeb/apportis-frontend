@@ -14,41 +14,34 @@ export class EmailConfigPopupComponent implements OnInit {
   @Input() public id;
   Heading: string = this.orgSpecificPipe.transform("AddConfiguration");
   public emailInfo = new EmailConfigDto;
-  selectedOrg:any;
+  selectedOrg: any;
   orgList: any[] = [];
-  is_edit:boolean=false;
+  is_edit: boolean = false;
 
-  constructor(public emailconfigService:EmailConfigService,private orgSpecificPipe: TranslateOrgSpecificPipe,public activeModal: NgbActiveModal,private orgService: OrgService) { }
+  constructor(public emailconfigService: EmailConfigService, private orgSpecificPipe: TranslateOrgSpecificPipe, public activeModal: NgbActiveModal, private orgService: OrgService) { }
 
   ngOnInit() {
-    
-
-    if (this.id >0) {
+    if (this.id > 0) {
       this.Heading = this.orgSpecificPipe.transform("EditConfiguration");
       this.is_edit = true;
-      this.getOrganizationList();
-      this.getEmailConfigList(this.id);
-      
-    }
-    else {
-      this.getOrganizationList();
-    }
 
-    
+    }
+    this.getOrganizationList();
+
+
+
+
   }
-getEmailConfigList(id) {
+  getEmailConfigList(id) {
+    debugger;
     this.emailconfigService.getEmailConfig(id).subscribe(
       (data: any) => {
-       
-        if(data.clinicalOrgId>0){
-          this.getOrganizationList();
+        if (data.clinicalOrgId > 0) {
           this.emailInfo = data;
-            }
-            else{
-              this.emailInfo.clinicalOrgId=id;
-            }
-        
-        console.log("test",this.emailInfo)
+        }
+        else {
+          this.emailInfo.clinicalOrgId = id;
+        }
       });
   }
   closeModal() {
@@ -57,20 +50,27 @@ getEmailConfigList(id) {
 
   getOrganizationList() {
     this.orgService.getOrganizationList().subscribe(
-        (data: any) => {
-            this.orgList = data;
-        }
-    )
-}
-
-onsubmit(){
-
-  if(this.emailInfo!=null){
-    this.emailconfigService.updateEmailConfig(this.emailInfo.clinicalOrgId,this.emailInfo).subscribe(
       (data: any) => {
-        this.closeModal();
+        this.orgList = data;
+
+        if (this.is_edit) {
+
+          this.getEmailConfigList(this.id);
+
+        }
       }
-  ) 
+    )
+
   }
-}
+
+  onsubmit() {
+
+    if (this.emailInfo != null) {
+      this.emailconfigService.updateEmailConfig(this.emailInfo.clinicalOrgId, this.emailInfo).subscribe(
+        (data: any) => {
+          this.closeModal();
+        }
+      )
+    }
+  }
 }

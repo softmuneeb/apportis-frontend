@@ -1,7 +1,8 @@
 <div class="modal-header" >
   <h4 class="modal-title">{{Heading}} </h4>
-  <a><i class="fas fa-times closebtn" (click)="activeModal.dismiss()"></i></a>
+  <a><i class="fas fa-times closebtn" (click)="activeModal.dismiss()" style="cursor: pointer;"></i></a>
 </div>
+
 <div class="modal-body" >
   <form style="position: relative;" #emailForm="ngForm" (ngSubmit)="emailForm.form.valid" >
 
