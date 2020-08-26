@@ -400,8 +400,8 @@
     "SMTPPort":"SMTP Port",
     "SMTPServer":"SMTP Server",
     "DeleteEmailConfigMessage":"Are you sure delete this details?",
-    "DeleteEmailConfigSuccess":"Email configuration details deleted!"
-
+    "DeleteEmailConfigSuccess":"Email configuration details deleted!",
+    "No Resource Found":"No Resource Found"
     
    
 }
