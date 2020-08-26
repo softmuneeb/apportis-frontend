@@ -79,9 +79,9 @@
       </div>
       <div class="col-md-8 form-group">
         <input type="file" id="profileFile" #file (change)="fileChanged(file.files,$event)" #file="ngModel" name="file"
-          required [(ngModel)]="resourceInfo.docUrl"  accept=".doc,.docx,.xlx,.xlsx,.ppt,.pptx,.pdf,.jpeg,.png,.mp4,.jpg">
+          required [(ngModel)]="resourceInfo.docUrl"  accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.pdf,.jpeg,.png,.jpg,.mp4">
       <div style="color: red; font-size: 10px;margin-top: 10px;" >
-        ** Files  allowed ( images : .jpeg, .png, .jpg <br> media : .doc, .docx, .xlx, .xlsx, ppt, .pptx, .pdf <br> video : .mp4 )
+        ** Files  allowed ( images : .jpeg, .png, .jpg <br> media : .doc, .docx, .xls, .xlsx, ppt, .pptx, .pdf <br> video : .mp4 )
       </div>
         </div>
 

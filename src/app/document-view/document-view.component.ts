@@ -20,7 +20,7 @@ export class DocumentViewComponent implements OnInit {
   invalid:boolean=false;
   imageTypes: string[] = ['jpg', 'jpeg', 'png'];
   videoTypes: string[] = ['mp4'];
-  wordDocTypes: string[] = ['doc', 'docx', 'xlx', 'xlsx', 'ppt', 'pptx'];
+  wordDocTypes: string[] = ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx'];
   pdfType = Constants.pdfType;
   ngOnInit() {
     var fileName, fileExtension;
@@ -28,7 +28,6 @@ export class DocumentViewComponent implements OnInit {
       if (param['fileUrl']) {
         fileName = param['fileUrl'];
         fileExtension = fileName.replace(/^.*\./, '');
-        var found = this.imageTypes.find(ele => ele == fileExtension);
         if (this.imageTypes.find(ele => ele == fileExtension)) {
           this.is_pdf = false;
           this.is_word_doc = false;

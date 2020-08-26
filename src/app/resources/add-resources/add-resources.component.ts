@@ -24,7 +24,7 @@ export class AddResourcesComponent implements OnInit {
   resourceDetailsById: any = [];
   resourceTargetList: any = [];
   resourceTypeList: any[] = [];
- filetypes : string[] = ['doc', 'docx', 'xlx', 'xlsx', 'ppt', 'pptx','jpg', 'jpeg', 'png','pdf','mp4'];
+ filetypes : string[] = ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx','jpg', 'jpeg', 'png','pdf','mp4'];
 
   constructor(private modalService: NgbModal,
     private router: Router,
