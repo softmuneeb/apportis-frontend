@@ -24,16 +24,12 @@ export class EmailConfigPopupComponent implements OnInit {
     if (this.id > 0) {
       this.Heading = this.orgSpecificPipe.transform("EditConfiguration");
       this.is_edit = true;
-
     }
     this.getOrganizationList();
-
-
-
-
   }
+
+  
   getEmailConfigList(id) {
-    debugger;
     this.emailconfigService.getEmailConfig(id).subscribe(
       (data: any) => {
         if (data.clinicalOrgId > 0) {
@@ -44,27 +40,30 @@ export class EmailConfigPopupComponent implements OnInit {
         }
       });
   }
+
   closeModal() {
     this.activeModal.close('Modal Closed');
   }
 
   getOrganizationList() {
-    this.orgService.getOrganizationList().subscribe(
-      (data: any) => {
-        this.orgList = data;
-
-        if (this.is_edit) {
-
-          this.getEmailConfigList(this.id);
-
-        }
-      }
-    )
-
+    if(this.id){
+      this.orgService.getOrganizationList().subscribe(
+        (data: any) => {
+          this.orgList = data;  
+          if (this.is_edit) {  
+            this.getEmailConfigList(this.id);  
+          }
+        })
+    }
+    else{
+      this.emailconfigService.getemailOrganizationList().subscribe(
+        (data: any) => {
+            this.orgList = data;
+        })
+    }
   }
 
   onsubmit() {
-
     if (this.emailInfo != null) {
       this.emailconfigService.updateEmailConfig(this.emailInfo.clinicalOrgId, this.emailInfo).subscribe(
         (data: any) => {
