@@ -4,6 +4,7 @@ import { EmailConfigDto } from '../email-configDto';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { OrgService } from 'src/app/organization/org.service';
 import { EmailConfigService } from '../email-config.service';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-email-config-popup',
@@ -18,7 +19,10 @@ export class EmailConfigPopupComponent implements OnInit {
   orgList: any[] = [];
   is_edit: boolean = false;
 
-  constructor(public emailconfigService: EmailConfigService, private orgSpecificPipe: TranslateOrgSpecificPipe, public activeModal: NgbActiveModal, private orgService: OrgService) { }
+  constructor(public emailconfigService: EmailConfigService, private orgSpecificPipe: TranslateOrgSpecificPipe,
+     public activeModal: NgbActiveModal, private orgService: OrgService  
+     , private notifier: NotifierService
+     ) { }
 
   ngOnInit() {
     if (this.id > 0) {
@@ -67,7 +71,18 @@ export class EmailConfigPopupComponent implements OnInit {
     if (this.emailInfo != null) {
       this.emailconfigService.updateEmailConfig(this.emailInfo.clinicalOrgId, this.emailInfo).subscribe(
         (data: any) => {
-          this.closeModal();
+if(data.status){
+
+  this.notifier.notify("error", this.orgSpecificPipe.transform("InvalidEmailConfiguration"));
+
+}
+else{
+  this.notifier.notify("success", this.orgSpecificPipe.transform("SuccessEmailConfiguration"));
+
+  this.closeModal();
+
+}
+
         }
       )
     }

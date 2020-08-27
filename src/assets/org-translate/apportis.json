@@ -401,7 +401,9 @@
     "SMTPServer":"SMTP Server",
     "DeleteEmailConfigMessage":"Are you sure delete this details?",
     "DeleteEmailConfigSuccess":"Email configuration details deleted!",
-    "No Resource Found":"No Resource Found"
-    
+    "No Resource Found":"No Resource Found",
+    "InvalidEmailConfiguration":"Invalid Email configuration.",
+    "SuccessEmailConfiguration":"Email configuration is success."
+
    
 }

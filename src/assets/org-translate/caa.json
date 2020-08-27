@@ -403,6 +403,8 @@
     "SMTPPort":"SMTP Port",
     "SMTPServer":"SMTP Server",
     "DeleteEmailConfigMessage":"Are you sure delete this details?",
-    "DeleteEmailConfigSuccess":"Email configuration details deleted!"
+    "DeleteEmailConfigSuccess":"Email configuration details deleted!",
+    "InvalidEmailConfiguration":"Invalid Email configuration. Please check.",
+    "SuccessEmailConfiguration":"Email configuration is success."
 
 }
