@@ -399,7 +399,7 @@
     "EditConfiguration":"Edit Configuration",
     "SMTPPort":"SMTP Port",
     "SMTPServer":"SMTP Server",
-    "DeleteEmailConfigMessage":"Are you sure delete this details?",
+    "DeleteEmailConfigMessage":"Are you sure you want to delete this configuration?",
     "DeleteEmailConfigSuccess":"Email configuration details deleted!",
     "No Resource Found":"No Resource Found",
     "InvalidEmailConfiguration":"Invalid Email configuration.",
