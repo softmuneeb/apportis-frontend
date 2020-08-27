@@ -27,7 +27,6 @@ export class EmailConfigComponent implements OnInit {
     this.emailconfigService.getEmailList().subscribe(
       (data: any) => {
         this.emailConfigList = data;
-        console.log(this.emailConfigList)
       });
   }
 

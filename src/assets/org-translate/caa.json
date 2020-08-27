@@ -405,6 +405,7 @@
     "DeleteEmailConfigMessage":"Are you sure delete this details?",
     "DeleteEmailConfigSuccess":"Email configuration details deleted!",
     "InvalidEmailConfiguration":"Invalid Email configuration. Please check.",
+    "NoEmailConfigListFound": "No email configurations found",
     "SuccessEmailConfiguration":"Email configuration is success."
 
 }
