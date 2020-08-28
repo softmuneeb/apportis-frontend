@@ -28,6 +28,41 @@ export const themes = {
       '--btn-apportis-color': '#FF0266',
       '--btn-apportis-secondary': '#616161',
       '--btn-close-color': '#903737',
-    }
+    },
+
+
+    Cyan: {
+      '--background-primary' : '#156734',
+      '--background-secondary' : '#eecb14',
+      '--background-tertiary' : '#156734',
+      '--foreground-color-primary':'#777777',
+      '--foreground-color-secondary':'#156734', 
+      '--btn-apportis-color': '#9D7D35',
+      '--btn-apportis-secondary': '#156734', 
+      '--btn-close-color': '#903737',
+    },
+
+
+    Strong_Red: {
+      '--background-primary' : '#cc0033', 
+      '--background-secondary' : '#c9c9c9',
+      '--background-tertiary' : '#666666 ',
+      '--foreground-color-primary':'#777777',
+      '--foreground-color-secondary':'#cc0033', 
+      '--btn-apportis-color': '#666666',
+      '--btn-apportis-secondary': '#cc0033',
+      '--btn-close-color': '#903737',
+    },
+    Dark_Red: {
+      '--background-primary' : '#800000',
+      '--background-secondary' : '#b38600',
+      '--background-tertiary' : '#d7b740',
+      '--foreground-color-primary':'#777777',
+      '--foreground-color-secondary':'#800000', 
+      '--btn-apportis-color': '#d7b740',
+      '--btn-apportis-secondary': '#800000',  
+      '--btn-close-color': '#903737',
+    },
+    
   };
   
