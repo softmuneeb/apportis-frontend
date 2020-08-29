@@ -6,12 +6,16 @@
     background-color: #E7F4F1;
 
 }
-
+.Action-css{
+     min-width: 10%;
+    }
 
 @media screen and (min-width: 767px) and (max-width: 1024px){
     table.table tr td {
         padding:  .3rem;
     }
 
-
+    .Action-css{
+        min-width: 15%;
+       }
 }

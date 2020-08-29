@@ -72,6 +72,17 @@ export class ReportComponent implements OnInit {
        this.reportService.getAppoinmentDetailReport(data).subscribe(
       (data: any) => {
         this.reportData = data;
+    
+        if(this.reportData.chartLabels.length > 2){
+          for(let i=0; i< this.reportData.chartLabels.length;i++){
+            debugger
+        if  (this.reportData.chartLabels[i].length > 25) {
+  
+          this.reportData.chartLabels[i] = this.reportData.chartLabels[i].substring(0, 25) + ".....";
+        }
+          }
+        }
+
         this.barChartData = this.reportData.data;
         this.barChartLabels = this.reportData.chartLabels;
       })
@@ -91,6 +102,15 @@ export class ReportComponent implements OnInit {
     this.reportService.getClientReport(data).subscribe(
       (data: any) => {
         this.reportData = data;
+        if(this.reportData.chartLabels.length > 2){
+          for(let i=0; i< this.reportData.chartLabels.length;i++){
+            debugger
+        if  (this.reportData.chartLabels[i].length > 25) {
+  
+          this.reportData.chartLabels[i] = this.reportData.chartLabels[i].substring(0, 25) + ".....";
+        }
+          }
+        }
         this.barChartData = this.reportData.data;
         this.barChartLabels = this.reportData.chartLabels;
       })

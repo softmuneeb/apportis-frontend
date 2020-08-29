@@ -177,6 +177,7 @@ export class EditClinicComponent implements OnInit {
   }
 
   saveClinic() {
+     debugger;
 
     if(this.clinicInfo.clinicName=="" || this.clinicInfo.clinicName==undefined){
       this.notifier.notify('error', "Please enter the clinic name");
@@ -211,6 +212,7 @@ export class EditClinicComponent implements OnInit {
         this.clinicInfo.clinicName = data.clinic.clinicName;
         this.clinicInfo.clinicId = data.clinic.clinicId;
         this.clinicInfo.address_id = data.clinic.addressId;
+        debugger;
         this.isClientAppointmentBook = data.clinic.isClientAppointmentBook;
         if (data.clinic.address.address1 != "") {
           this.currentAddress = data.clinic.address.address1;
