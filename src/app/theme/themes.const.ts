@@ -43,7 +43,7 @@ export const themes = {
     },
 
 
-    Strong_Red: {
+    StrongRed: {
       '--background-primary' : '#cc0033', 
       '--background-secondary' : '#c9c9c9',
       '--background-tertiary' : '#666666 ',
@@ -53,7 +53,7 @@ export const themes = {
       '--btn-apportis-secondary': '#cc0033',
       '--btn-close-color': '#903737',
     },
-    Dark_Red: {
+    DarkRed: {
       '--background-primary' : '#800000',
       '--background-secondary' : '#b38600',
       '--background-tertiary' : '#d7b740',

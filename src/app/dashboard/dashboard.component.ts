@@ -56,9 +56,17 @@ export class DashboardComponent implements OnInit {
   }
   setTheme() {
     this.orgService.getOrganizationTheme().subscribe((theme: any) => {
+      var themeName=Constants.Default;
       if (theme != null && theme != "") {
         if (theme.name != null && theme.name != "") {
-          this.themService.setActiveThem(theme.name);
+          if (theme.name == Constants.StrongRedFromDB)
+          themeName = Constants.StrongRed;
+        else if (theme.name == Constants.DarkRedFromDB)
+          themeName = Constants.DarkRed;
+        else
+          themeName = theme.name;
+
+          this.themService.setActiveThem(themeName);
         }
         else {
           this.themService.setActiveThem(Constants.Default);

@@ -255,7 +255,8 @@ export class OrganizationComponent implements OnInit {
             (data: any) => {
                 this.themeList = data;
                 if (this.themeList.length > 0) {
-                    this.themId = this.themeList[0].id;
+                    var defaultTheme=this.themeList.filter(x=>x.name==Constants.Default)
+                    this.themId = defaultTheme[0].id;
                 }
             }
         )

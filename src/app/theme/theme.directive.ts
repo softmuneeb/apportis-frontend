@@ -20,14 +20,19 @@ export class ThemeDirective implements OnInit, OnDestroy {
     private themService: ThemeService
     , private orgService: OrgService
     , private userService: UserService
-    ,private route: ActivatedRoute) { }
+    , private route: ActivatedRoute) { }
 
   ngOnInit() {
-    if(this.userService.getAuthToken()){
+    if (this.userService.getAuthToken()) {
       this.orgService.getOrganizationTheme().subscribe((theme: any) => {
         if (theme != null && theme != "") {
           if (theme.name != null && theme.name != "") {
-            this.themeName = theme.name;
+            if (theme.name == Constants.StrongRedFromDB)
+              this.themeName = Constants.StrongRed;
+            else if (theme.name == Constants.DarkRedFromDB)
+              this.themeName = Constants.DarkRed;
+            else
+              this.themeName = theme.name;
           }
         }
         this.updateTheme(this.themeName);
@@ -38,7 +43,7 @@ export class ThemeDirective implements OnInit, OnDestroy {
           });
       });
     }
-    else{
+    else {
       this.updateTheme(this.themeName);
       this.themService.getActiveTheme()
         .subscribe(themeName => {

@@ -1,5 +1,9 @@
 export class Constants {
     public static Default = "Default";
+    public static StrongRed = "StrongRed";
+    public static DarkRed = "DarkRed";
+    public static StrongRedFromDB = "Strong Red";
+    public static DarkRedFromDB = "Dark Red";
     public static Orgadmin="Organization Admin";
     public static Cliadmin="Clinic Admin";
     public static Patient="Patient";
