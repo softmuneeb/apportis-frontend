@@ -59,18 +59,7 @@ export class EditClinicComponent implements OnInit {
   ngOnInit() {
     this.heading = this.translateOrgSpecific.transform("NewClinic");
     this.getApplicationRole();
-    this.getClientAppointmentBook();
-
-    this.route.params.subscribe(param => {
-      if (param['clinic-id']) {
-        this.clinicId = param['clinic-id'];
-        this.getClinicInfo(param['clinic-id']);
-        this.heading = this.translateOrgSpecific.transform("EditClinic");
-        this.is_edit = true;
-      }
-    });
-
-
+    this.InitializeData();
     this.initDone = true;
     this.initializeGooglePlacesAutoComplete();
 
@@ -107,13 +96,25 @@ export class EditClinicComponent implements OnInit {
   }
 
 
-  getClientAppointmentBook() {
-    this.adminService.getClientAppointmentBook().subscribe(
+    InitializeData() {
+     this.adminService.getClientAppointmentBook().subscribe(
       (data: any) => {
+        var isAppointment=false;
         if (data && data.isClientAppointmentBook == true) {
-          this.isClientAppointmentBook = true;
+          isAppointment = true;
           this.showClientBook = true;
         }
+        this.route.params.subscribe(param => {
+          if (param['clinic-id']) {
+            this.clinicId = param['clinic-id'];
+            this.getClinicInfo(param['clinic-id']);
+            this.heading = this.translateOrgSpecific.transform("EditClinic");
+            this.is_edit = true;
+          }
+          else{
+            this.isClientAppointmentBook=isAppointment;
+          }
+        });
       }
     )
   }
@@ -177,8 +178,6 @@ export class EditClinicComponent implements OnInit {
   }
 
   saveClinic() {
-     debugger;
-
     if(this.clinicInfo.clinicName=="" || this.clinicInfo.clinicName==undefined){
       this.notifier.notify('error', "Please enter the clinic name");
       return;
@@ -212,7 +211,6 @@ export class EditClinicComponent implements OnInit {
         this.clinicInfo.clinicName = data.clinic.clinicName;
         this.clinicInfo.clinicId = data.clinic.clinicId;
         this.clinicInfo.address_id = data.clinic.addressId;
-        debugger;
         this.isClientAppointmentBook = data.clinic.isClientAppointmentBook;
         if (data.clinic.address.address1 != "") {
           this.currentAddress = data.clinic.address.address1;
