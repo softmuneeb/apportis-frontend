@@ -17,11 +17,11 @@
       <div><span style="margin-left: 0.5rem;" *ngIf="age">{{age}} {{'Years' | translateOrgSpecific}}</span></div>
       <div class="row" style="position: absolute;bottom: 0px;padding-left: 0.5rem;">
         <div class="col-xs-6 col-sm-6 col-lg-6">
-          <span style="font-size: 13px;">{{'PhoneNumber' | translateOrgSpecific}}</span> <br>
+          <span style="font-size: 12.5px;">{{'PhoneNumber' | translateOrgSpecific}}</span> <br>
           <span>{{patientDetails.phoneNumber | tel}}</span>
         </div>
         <div class="col-xs-6 col-sm-6 col-lg-6">
-          <span style="font-size: 13px;">{{'Email' | translateOrgSpecific}}</span> <br>
+          <span style="font-size: 12.5px;">{{'Email' | translateOrgSpecific}}</span> <br>
           <span>{{patientDetails.email}}</span>
         </div>
       </div>
@@ -29,28 +29,26 @@
     <div class="col-md-5" style="padding-left: 55px;">
       <div class="row">
         <div class="col-md-4">
-          <span style="font-size: 13px;" *ngIf="patientDetails.county">{{'County' | translateOrgSpecific}}</span><br>
+          <span style="font-size: 12px;" *ngIf="patientDetails.county">{{'County' | translateOrgSpecific}}</span><br>
           <span style="color: var(--background-primary)"><b>{{patientDetails.county}}</b></span>
         </div>
         <div class="col-md-8" style="margin-top: 10px;text-align: right;">
-          <!-- <div style="margin-right: 10px;">
-            <a style="cursor: pointer;"><i class="fas fa-times closebtn" (click)="onClose()"></i></a>
-          </div> -->
-
         </div>
       </div>
       <div style="margin-top: 10px;width: 65%;" *ngFor="let data of patientDetails.questionAndAnswer; index as i">
-        <span style="font-size: 13px;">{{data.questiontext}}</span><br>
+        <span style="font-size: 12px;">{{data.questiontext}}</span><br>
         <div >
           
-            <ng-template #CategorytoolTip>
+            <ng-template  #CategorytoolTip >
                 <div>           {{data.joinedAnswer}}
                 </div>
             </ng-template>
-            <div [ngbTooltip]="CategorytoolTip" class="wrap-text answer">
+            <div [ngbTooltip]="CategorytoolTip" *ngIf="data.joinedAnswer !='Yes' && data.joinedAnswer !='No'" class="wrap-text answer">
               {{data.joinedAnswer}}
             </div>
-      
+            <div *ngIf="data.joinedAnswer =='Yes' || data.joinedAnswer =='No'" class="wrap-text answer">
+              {{data.joinedAnswer}}
+            </div>
 
         </div>
         <!-- <span><b>{{data.answerText}}</b></span> -->
