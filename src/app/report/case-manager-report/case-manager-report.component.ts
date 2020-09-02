@@ -116,7 +116,15 @@ export class CaseManagerReportComponent implements OnInit {
   
 
   getReportList() {
-    if (this.fromDate > this.toDate) {
+    console.log(this.toDate);
+    console.log(this.fromDate);
+    if(this.fromDate==null){
+      this.notifier.notify('error', this.orgSpecificPipe.transform("EnterFromDate"));
+    }
+    else if(this.toDate==null){
+      this.notifier.notify('error', this.orgSpecificPipe.transform("EnterToDate"));
+    }
+   else if (this.fromDate > this.toDate) {
       this.notifier.notify('error', this.orgSpecificPipe.transform("ToDateMustBeGreater"));
     }
     else {

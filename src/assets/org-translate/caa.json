@@ -405,6 +405,8 @@
     "DeleteEmailConfigSuccess":"Email configuration details deleted!",
     "InvalidEmailConfiguration":"Invalid Email configuration. Please check.",
     "NoEmailConfigListFound": "No email configurations found",
-    "SuccessEmailConfiguration":"Email configuration is success."
+    "SuccessEmailConfiguration":"Email configuration is success.",
+    "EnterFromDate":"Please enter the from date.",
+    "EnterToDate":"Please enter the to date."
 
 }
