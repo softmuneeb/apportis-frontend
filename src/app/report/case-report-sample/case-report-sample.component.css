@@ -1,0 +1,196 @@
+.input-group {
+    width: 80% !important;
+}
+
+.report{
+    width: 70%;
+    display: flex;
+    padding-left: 10px;
+}
+
+.toLabel{
+    width: 36px;
+    float: left;
+}
+
+@media screen and (min-width: 769px) and (max-width: 1300px){
+
+    .input-group {
+        width: 90% !important;
+    }
+
+    .toLabel{
+        float: left;
+        padding-right: 30px;
+    }
+
+    .submitBtn{
+        text-align: right;
+        margin-top: 45px !important;
+    }
+    
+    .report{       
+        padding-left: 0px;
+    }
+
+}
+
+
+
+.gobtn{
+    margin-top: 44px;
+}
+
+.submitBtn{
+    text-align: right;
+    margin-top: 7px;
+}
+
+::ng-deep .e-popup.e-ddl .e-dropdownbase{
+    max-height: 165px!important;
+}
+
+@media screen and (max-width: 768px)
+{
+    .input-group {
+        width: 100% !important;
+    }
+
+    .report{
+        width: 100%;
+        display: flex;
+        padding-left: 0px;
+    }
+
+    
+    .gobtn{
+        margin-top: 40px;
+    }  
+
+    .submitBtn{
+        text-align: right;
+        margin-top: 40px;
+    }
+}
+
+.labels{
+    color: var(--background-primary);
+    font-weight: 500;
+    margin-top: 6px;
+}
+
+.resultHeading{
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+
+
+hr{
+    margin-bottom: 0px !important;
+    margin-top: 0px !important;
+}
+
+.card-header{
+    padding: 0.3rem 0.3rem 0rem 0rem !important;
+}
+
+.card-body{
+    padding-top: 0px;
+    padding-bottom: 0px;
+}
+
+@media screen and (min-width: 1301px) and (max-width: 1500px){
+    .input-group {
+        width: 75% !important;
+    }
+ 
+    .report{
+        width: 65%;
+      
+    }
+}
+
+.lblFrom{
+    float: left;
+    margin-right: 10px;
+    width: 45px;
+}
+
+.lblNoOfPeople{
+    float: left;
+    margin-right: 10px;
+    width: 100px;
+}
+
+
+.nopadding{
+    padding-right: 0px!important;
+    padding-left: 0px!important;
+}
+
+#navInfo{
+    z-index: 999;
+    position: fixed;
+    right: 260px;
+    width: 25%;
+    top: 65px;
+    height: calc(100vh - 65px);
+    margin-right: -260px;
+    overflow-y: hidden;
+    overflow-x: hidden;
+    -moz-transition: all 0.5s;
+    -webkit-transition: all 0.5s;
+    transition: all 0.5s;
+  }
+  #navInfo:hover{
+    overflow-y: auto;
+  }
+
+  .back-color{
+    background-color: var(--background-primary)
+  }
+
+  .align{
+    padding: 0 4px; 
+    vertical-align: middle;
+    color:#ffffff;
+    font-size: 17px;
+    padding-top: 5px!important;
+}
+
+#home {
+    display: flex;
+    width: 100%;
+    padding-left: 0;
+    -moz-transition: all 0.5s;
+    -webkit-transition: all 0.5s;
+    transition: all 0.5s;
+  }
+
+  .video-info-margin{
+    margin-top: 65px;
+  }
+
+  .videoInfo {
+    width: 70%;
+    height: calc(100vh - 65px);
+    position: absolute;
+    transition: all 0.5s;
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+
+  .timer-alignment{
+    float: left;
+  }
+
+  .videoInfoFullView{
+    width: 100%;
+    /* margin-top: 65px; */
+    height: calc(100vh - 65px);
+    position: absolute;
+    transition: all 0.5s;
+    padding-left: 0px;
+    padding-right: 0px;
+    }
