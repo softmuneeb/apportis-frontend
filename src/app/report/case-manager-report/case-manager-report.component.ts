@@ -116,8 +116,6 @@ export class CaseManagerReportComponent implements OnInit {
   
 
   getReportList() {
-    console.log(this.toDate);
-    console.log(this.fromDate);
     if(this.fromDate==null){
       this.notifier.notify('error', this.orgSpecificPipe.transform("EnterFromDate"));
     }
