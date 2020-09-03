@@ -199,9 +199,6 @@ export class CaseReportSampleComponent implements OnInit {
 
   expandCollapse() {
     $(document).ready(function () {
-      // $('#leftslide').hide();
-
-
       // Toggle plus minus icon on show hide of collapse element
       $(".collapse").on('show.bs.collapse', function () {
         $(this).prev(".card-header").find(".fa").removeClass("fa-plus").addClass("fa-minus");
@@ -212,21 +209,22 @@ export class CaseReportSampleComponent implements OnInit {
       $(".collapse.show").each(function () {
         $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
       });
-
+ 
       $('#leftslide').click(function () {
-        $("#videoInfo").css("width", "70%");
+        $("#videoInfo").css("width", "75%");
         $("#navInfo").css("width", "25%");
         $('#leftslide').hide();
+        $("#navInfo").show()
         $(".submitInnerDiv").css("margin-left", "11px");
       });
       $('#rightslide').click(function () {
-        $("#navInfo").css("width", "0");
+        $("#navInfo").css("width", "0%");
         $("#videoInfo").css("width", "100%");
         $(".submitInnerDiv").css("margin-left", "4rem");
         $('#leftslide').show();
+        $("#navInfo").hide()
       });
-
-
+ 
     });
   }
 

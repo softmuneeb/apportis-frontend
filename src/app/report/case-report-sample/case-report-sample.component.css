@@ -128,27 +128,28 @@ hr{
 }
 
 #navInfo{
-    z-index: 999;
-    position: fixed;
-    right: 260px;
-    width: 25%;
-    top: 65px;
-    height: calc(100vh - 65px);
+    /* right: 260px; */
+    width: 0%;
+    position: relative; 
+    /* height: calc(100vh - 65px); */
     margin-right: -260px;
-    overflow-y: hidden;
-    overflow-x: hidden;
     -moz-transition: all 0.5s;
     -webkit-transition: all 0.5s;
     transition: all 0.5s;
   }
-  #navInfo:hover{
-    overflow-y: auto;
-  }
-
   .back-color{
     background-color: var(--background-primary)
   }
-
+.nav-header{
+    background-color: var(--background-primary);
+    color: #ffffff;
+    font-size: 16px;
+    padding-top: 0.5rem;
+    padding-right: 1rem;
+    padding-bottom: 10px;
+    padding-left: 1rem;
+    height: 100%;
+}
   .align{
     padding: 12px 4px; 
     vertical-align: middle;
@@ -158,7 +159,6 @@ hr{
 }
 
 #home {
-    display: flex;
     width: 100%;
     padding-left: 0;
     -moz-transition: all 0.5s;
@@ -171,9 +171,9 @@ hr{
   }
 
   .videoInfo {
-    width: 70%;
-    height: calc(100vh - 65px);
-    position: absolute;
+    width: 100%;
+    /* height: calc(100vh - 65px); */
+     position: relative; 
     transition: all 0.5s;
     padding-left: 0px;
     padding-right: 0px;
@@ -182,16 +182,6 @@ hr{
   .timer-alignment{
     float: left;
   }
-
-  .videoInfoFullView{
-    width: 100%;
-    /* margin-top: 65px; */
-    height: calc(100vh - 65px);
-    position: absolute;
-    transition: all 0.5s;
-    padding-left: 0px;
-    padding-right: 0px;
-    }
 
     .submitInnerDiv{
         /* margin-left: 0rem; */
