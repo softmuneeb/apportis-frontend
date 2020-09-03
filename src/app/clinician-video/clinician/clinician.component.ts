@@ -88,16 +88,12 @@ export class ClinicianComponent implements OnInit {
       this.username = info.firstName + ' ' + info.lastName;
       if (info.isCaseManagement){
         this.isCaseManagement = true;
-
       }
       else{
         this.isCaseManagement = false;
-
       }
-
-
+      this.expandCollapse();
       if (this.username.length > 55) {
-
         this.username = this.username.substring(0, 55);
       }
       this.role = info.roles[0];
@@ -158,7 +154,6 @@ export class ClinicianComponent implements OnInit {
             this.patientTitle = this.translateOrgSpecific.transform("AnonymousPatient");
           }
           else {
-            debugger;
             this.patientId = params['patientId'];
             var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
             var appointmentId = this.userService.appointmentId ? this.userService.appointmentId : 0;
@@ -296,9 +291,6 @@ export class ClinicianComponent implements OnInit {
 
   expandCollapse() {
     $(document).ready(function () {
-      // $('#leftslide').hide();
-
-
       // Toggle plus minus icon on show hide of collapse element
       $(".collapse").on('show.bs.collapse', function () {
         $(this).prev(".card-header").find(".fa").removeClass("fa-plus").addClass("fa-minus");
@@ -310,22 +302,22 @@ export class ClinicianComponent implements OnInit {
         $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
       });
 
-      $('#leftslide').click(function () {
+      $('#leftslide1').click(function () {
         $("#videoInfo").css("width", "75%");
         $("#navInfo").css("width", "25%");
         // $("#navInfo").css("margin-right", "-260px");
         // $("#navInfo").css("right", "260px");
-        $('#leftslide').hide();
+        $('#leftslide1').hide();
         $(".timer-alignment").css("float", "right");
       });
-      $('#rightslide').click(function () {
+      $('#rightslide1').click(function () {
         $("#navInfo").css("width", "0");
         // $("#navInfo").css("margin-right", "0");
         // $("#navInfo").css("right", "0");
         $("#videoInfo").css("width", "100%");
         $(".timer-alignment").css("float", "left");
 
-        $('#leftslide').show();
+        $('#leftslide1').show();
       });
 
 
