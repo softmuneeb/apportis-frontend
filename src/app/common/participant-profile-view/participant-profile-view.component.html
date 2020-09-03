@@ -1,0 +1,238 @@
+<div>
+
+  <div style="margin-top: 10px; margin-left: 6px;">
+    <div class="row" style="border-bottom: 1px solid rgb(241, 240, 240);" *ngIf="patientDetails">
+      <div class="col-md-2" *ngIf="!patientDetails.profileUrl">
+        <img src="../../assets/user_profile_default.png" class="profileImg">
+      </div>
+      <div class="col-md-3" *ngIf="patientDetails.profileUrl">
+        <img src="{{patientDetails.profileUrl}}" class="profileImg">
+      </div>
+      <div class="col-md-9 county-ans-class">
+        <div class="row">
+          <div class="col-md-3 county-pc-class">
+            <span style="font-size: 13px;" *ngIf="patientDetails.county">{{'County' | translateOrgSpecific}}</span><br>
+            <span style="color: var(--background-primary)"><b>{{patientDetails.county}}</b></span>
+
+          </div>
+          <div class="col-md-9">
+            <div class="county-ipad-class">
+              <span style="font-size: 13px;"
+                *ngIf="patientDetails.county">{{'County' | translateOrgSpecific}}</span><br>
+              <span style="color: var(--background-primary)"><b>{{patientDetails.county}}</b></span>
+
+            </div>
+            <div class="default-case-question" *ngFor="let data of patientDetails.questionAndAnswer; index as i">
+              <span style="font-size: 13px;">{{data.questiontext}}</span><br>
+              <div>
+
+                <ng-template #CategorytoolTip>
+                  <div> {{data.joinedAnswer}}
+                  </div>
+                </ng-template>
+                <div [ngbTooltip]="CategorytoolTip" class="wrap-text answer">
+                  {{data.joinedAnswer}}
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="row email-ph-pc" style="margin-top:8%;">
+          <div class="col-xs-3 col-sm-3 col-lg-3">
+            <span style="font-size: 13px;">{{'PhoneNumber' | translateOrgSpecific}}</span> <br>
+            <span>{{patientDetails.phoneNumber | tel}}</span>
+          </div>
+          <div class="col-xs-3 col-sm-3 col-lg-3 ">
+            <span style="font-size: 13px;">{{'Email' | translateOrgSpecific}}</span> <br>
+            <span>{{patientDetails.email}}</span>
+          </div>
+        </div>
+
+        <div class="row email-ph-ipad" style="margin-top:8%;">
+          <div class="col-xs-6 col-sm-6 col-lg-6">
+            <span style="font-size: 13px;">{{'PhoneNumber' | translateOrgSpecific}}</span> <br>
+            <span>{{patientDetails.phoneNumber | tel}}</span>
+          </div>
+          <div class="col-xs-6 col-sm-6 col-lg-6">
+            <span style="font-size: 13px;">{{'Email' | translateOrgSpecific}}</span> <br>
+            <span>{{patientDetails.email}}</span>
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+  </div>
+  <div class="row" style="margin-top: 10px; " *ngIf="caseDetailsList">
+    <div class="col-xs-6 col-sm-6 col-lg-4" style="border-right: 1px solid rgb(241, 240, 240);">
+      <div style="margin-bottom: 10px;">
+        <label class="caselistHead">Cases</label>
+      </div>
+
+
+      <div class="caseDisp" *ngFor="let list of caseDetailsList; index as i" (click)="onClick(i,list)"
+        [ngClass]="{'highlight': selectedIndex === i}">
+        <div style="width: 90%;"><span>{{list.issueCategoryName}}</span></div>
+        <span style="font-size: 12px;">{{'RegisteredBy' | translateOrgSpecific}} {{list.createUserName}}</span>
+        <span style="float: right;" [ngClass]="list.caseStatus">{{list.caseStatus}}</span><br>
+        <span style="font-size: 12px;">{{'on' | translateOrgSpecific}}
+          {{list.create_ts | date:'MMMM dd, yyyy hh:mm a'}}</span>
+      </div>
+
+
+    </div>
+    <div class="col-xs-6 col-sm-6 col-lg-8">
+      <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item">
+          <a class="nav-link active heading" id="home-tab" data-toggle="tab" href="#home" role="tab"
+            aria-controls="home" aria-selected="true">{{'CaseDetails' | translateOrgSpecific}}</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link heading" id="notes-tab" data-toggle="tab" href="#note" role="tab" aria-controls="note"
+            aria-selected="false">{{'Notes' | translateOrgSpecific}}</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link heading" id="assistance-tab" data-toggle="tab" href="#assistance" role="tab"
+            aria-controls="assistance" aria-selected="false">{{'Assistance' | translateOrgSpecific}}</a>
+        </li>
+      </ul>
+      <div class="tab-content" id="myTabContent">
+        <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab"
+          style="font-size: 14px !important ;">
+          <div class="row" style="margin-top:10px">
+
+
+            <div class="col-md-12">
+              <div class="caseHeading"><label>{{caseName}}</label></div>
+
+            </div>
+
+          </div>
+
+          <div class="row" style="margin-top: 10px;">
+            <div class="col-md-6">
+              <div *ngFor="let data of caseDetails; index as i">
+                <div *ngIf="i%2==0" style="margin-bottom: 10px;">
+                  <span style="font-size: 12px;">{{data.questiontext}}</span><br>
+                  <div *ngFor="let obj of data.answerList">
+                    {{obj}}
+
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div *ngFor="let data of caseDetails; index as i">
+                <div *ngIf="i%2!=0" style="margin-bottom: 10px;">
+                  <span style="font-size: 12px;">{{data.questiontext}}</span><br>
+
+                  <div *ngFor="let obj of data.answerList">
+                    {{obj}}
+
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="note" role="tabpanel" aria-labelledby="notes-tab"
+          style="font-size: 14px !important ;">
+
+          <div *ngIf="caseNotes.length == 0">
+            {{'NoNotesAvailable' | translateOrgSpecific}}
+          </div>
+          <div *ngFor="let data of caseNotes; index as i" style="margin-top: 5px;">
+            <label *ngIf="data.isAppoinment">{{'AppointmentCompletedOn' | translateOrgSpecific}}
+              {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
+            <label *ngIf="!data.isAppoinment && !data.caseactionId">{{'CaseNoteOn' | translateOrgSpecific}}
+              {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
+            <label *ngIf="data.caseactionId > 0">{{'AssistanceNoteOn' | translateOrgSpecific}}
+              {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
+            <div>
+              <label> {{'CreateBy' | translateOrgSpecific}}: {{data.firstName}} {{data.lastName}}</label>
+            </div>
+
+            <div>
+              <label>{{'Notes' | translateOrgSpecific}} : {{data.notes}}</label>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="tab-pane fade" id="assistance" role="tabpanel" aria-labelledby="assistance-tab"
+          style="font-size: 14px !important ;">
+
+          <div *ngIf="assistanceHistory.length == 0">
+            {{'NoAssistance' | translateOrgSpecific}}
+          </div>
+          <div *ngFor="let data of assistanceHistory; index as i" style="margin-top: 15px;">
+            <div class="row">
+              <div class="col-md-4">
+                <label>{{'AssistanceNoteOn' | translateOrgSpecific}}</label>
+              </div>
+              <div class="col-md-8">
+                <label>: {{data.createTs | date:'MMMM dd, yyyy hh:mm a'}}</label>
+              </div>
+
+            </div>
+            <div class="row">
+              <div class="col-md-4">
+                <label>{{'AssistanceAddedBy' | translateOrgSpecific}}</label>
+              </div>
+              <div class="col-md-8">
+                <label>: {{data.username}}</label>
+              </div>
+
+            </div>
+            <div class="row">
+              <div class="col-md-4">
+                <label>{{'Category' | translateOrgSpecific}}</label>
+              </div>
+              <div class="col-md-8">
+                <label>: {{data.actionTypeName}}</label>
+              </div>
+
+            </div>
+            <div class="row" *ngIf="data.actionName">
+              <div class="col-md-4">
+                <label>{{'Assistance' | translateOrgSpecific}}</label>
+              </div>
+              <div class="col-md-8">
+                <label>: {{data.actionName}}</label>
+                <div><label *ngIf="data.remarks" style="padding-left: 5px;"> {{data.remarks}}</label></div>
+
+              </div>
+
+            </div>
+            <div class="row" *ngIf="data.agencyname">
+              <div class="col-md-4">
+
+              </div>
+              <div class="col-md-8">
+                <label style="padding-left: 5px;">{{data.agencyname}}</label>
+              </div>
+
+            </div>
+            <div class="row" *ngIf="data.notes">
+              <div class="col-md-4">
+                <label>Note</label>
+              </div>
+              <div class="col-md-8">
+                <label style="padding-left: 5px;">{{data.notes}}</label>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>

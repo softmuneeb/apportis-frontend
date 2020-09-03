@@ -224,7 +224,14 @@ export class TopMenuComponent implements OnInit {
               _this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
                 if (data) {
                   const name = data.firstName + " " + data.lastName;
-                  _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county, name]);
+                  if(_this.is_CaseManagement){
+                  _this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county, name]);
+
+                  }
+                  else{
+                    _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county, name]);
+
+                  }
 
 
                 }

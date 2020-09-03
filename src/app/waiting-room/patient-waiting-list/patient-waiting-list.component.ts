@@ -118,7 +118,15 @@ export class PatientWaitingListComponent implements OnInit {
         this.userService.getUserLicenceNumberandName(this.clinicianId).subscribe((data) => {
           if (data) {
             this.name = data.firstName + " " + data.lastName
-            this.router.navigate(['/clinicianvideo/show', info.sessionId, element.patientId, element.waitingRoomId, this.name]);
+            if(this.isCaseManagement){
+              this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, element.patientId, element.waitingRoomId, this.name]);
+
+            }
+            else{
+              this.router.navigate(['/clinicianvideo/show', info.sessionId, element.patientId, element.waitingRoomId, this.name]);
+
+            }
+
           }
         });
       }

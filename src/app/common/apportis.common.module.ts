@@ -32,6 +32,7 @@ import { ClientListPopupComponent } from './client-list-popup/client-list-popup.
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { AddNotePopupComponent } from './add-note-popup/add-note-popup.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { ParticipantProfileViewComponent } from './participant-profile-view/participant-profile-view.component';
 
 @NgModule({
     declarations: [
@@ -58,7 +59,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
         CasemanagerCasePopupComponent,
         CaseSearchfilterPipe,
         ClientListPopupComponent,
-        AddNotePopupComponent
+        AddNotePopupComponent,
+        ParticipantProfileViewComponent
     ],
     imports: [
         CommonModule,
@@ -91,7 +93,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
         OptionControlComponent,
         ResourceSearchfilterPipe,
         CaseSearchfilterPipe,
-        FoodShelterSearchfilterPipe
+        FoodShelterSearchfilterPipe,
+        ParticipantProfileViewComponent
     ],
     providers: [TelPipe,
         TranslateOrgSpecificPipe,

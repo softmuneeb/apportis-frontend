@@ -1,0 +1,145 @@
+.profileImg{
+    height: 140px;
+    width: 180px;
+}
+
+
+@media  (max-width: 1400px){
+    .profileImg{
+        height: 188px;
+        width: 124px;
+    }
+   
+}
+
+
+
+
+
+
+.county-ans-class{
+
+  padding-left: 2%; 
+  font-size: 13px;
+}
+.default-case-question{
+  width: 50%; 
+  float: left;
+}
+/* .nameLabel{
+    color: #635e5e;
+    font-size: 18px;
+    padding-top: 1rem;
+    padding-left: 0.5rem;
+    font-weight: bold;
+} */
+
+.caseHeading{
+  font-weight: bold;
+  float: left;
+  width: 50%;
+}
+
+.btnAlign{
+  text-align: right;
+  padding-right: 5px;
+}
+.email-ph-ipad{
+  display:none;
+
+}
+.county-ipad-class{
+  display:none;
+ 
+}
+
+@media  (max-width:1000px){
+  
+
+    .profileImg{
+        height: 188px;
+        width: 125px;
+    }
+
+
+  .caseHeading{
+    width: 30%;
+  }
+  .county-ans-class{
+
+    padding-left: 11%; 
+    font-size: 12px;
+  }
+  .default-case-question{
+    width: auto; 
+    float: none;
+  }
+  .email-ph-ipad{
+    display: flex;
+  
+  }
+  .email-ph-pc{
+    display:none;
+  
+  }
+  .county-ipad-class{
+    display:block;
+   
+  }
+  .county-pc-class{
+    display:none;
+
+  }
+}
+
+
+.Open{
+    color:rgb(226, 10, 10) !important;
+}
+
+.Closed{
+    color: green;
+}
+
+::ng-deep .invitestyle .modal-lg{
+    /* max-width: calc(100vw - 500px); */
+    width: 600px!important;
+  }
+
+  .addNotesBtn{
+    text-align: right;
+    margin-right: 10px;
+    margin-top: 10px;
+  }
+
+  .highlight {
+    background-color: rgb(205, 208, 214);
+    /* color: #ffffff; */
+  }
+
+  .caseDisp:hover {
+    background-color: rgb(205, 208, 214);
+}
+
+  .caseDisp{
+    padding-left: 15px; 
+    cursor: pointer;
+    /* margin-top: 10px; */
+    padding-right: 10px;
+    border-bottom: 1px solid rgb(241, 240, 240);
+    padding-bottom: 15px;
+  }
+
+
+  .caselistHead{
+    padding-left: 15px;
+    font-weight: bold;
+    color: var(--background-primary);
+    margin-top: 10px;
+  }
+
+  .answer{
+    width: 140px;
+    color: var(--background-primary);
+    font-weight: bold;
+  }

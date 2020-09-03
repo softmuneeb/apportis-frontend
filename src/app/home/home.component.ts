@@ -98,6 +98,43 @@ export class HomeComponent implements OnInit {
     this.waiting_room_CheckIn = false;
 
   }
+  userInfoLoaded(userInfo) {
+    this.userService.CurrentUser = userInfo;
+    if (userInfo.orgName == Constants.LancasterFairfieldCAA) {
+      this.ClientLabel = Constants.Participants;
+      this.ClinicianLabel = Constants.CaseManager;
+      this.is_caa = true;
+    }
+    this.isMenu = true;
+    var obj = this.userService.getSessionItem(Constants.OrgSpecificResource);
+    this.initializeMenu();
+    this.roleMenuitems = this.allMenuItems.filter(function (item) {
+      // if ((item.menu == "Clients") && (userInfo.orgName == Constants.LancasterFairfieldCAA)) {
+      //   item.menu = "Participants"
+
+      // }
+      if (item.role == '')
+        return item;
+      for (let i = 0; i < userInfo.roles.length; i++) {
+        if (item.role.indexOf(userInfo.roles[i]) > -1) {
+          if (item.menu == "Waiting Room") {
+            if (userInfo.orgType == Constants.Hospital_org && userInfo.waitingRoomType != Constants.None) {
+
+              return item;
+            }
+
+          }
+          else if (userInfo.roles[i] == Constants.Cliadmin && item.menu == "Appointments" && userInfo.isCaseManagement) {
+           return null
+          }
+          else {
+            return item;
+          }
+        }
+
+      }
+    });
+  }
   public confirmCheckIn() {
     this.showCheckIn = false;
     var _this = this;
@@ -137,7 +174,16 @@ export class HomeComponent implements OnInit {
         _this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
           if (data) {
             const name = data.firstName + " " + data.lastName;
-            _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name]);
+            debugger;
+            console.log("name",name)
+            if(_this.is_caa){
+              _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name]);
+
+            }
+            else{
+              _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name]);
+
+            }
 
           }
         });
@@ -150,43 +196,7 @@ export class HomeComponent implements OnInit {
     this.isSidenavActive = !this.isSidenavActive;
   }
 
-  userInfoLoaded(userInfo) {
-    this.userService.CurrentUser = userInfo;
-    if (userInfo.orgName == Constants.LancasterFairfieldCAA) {
-      this.ClientLabel = Constants.Participants;
-      this.ClinicianLabel = Constants.CaseManager;
-      this.is_caa = true;
-    }
-    this.isMenu = true;
-    var obj = this.userService.getSessionItem(Constants.OrgSpecificResource);
-    this.initializeMenu();
-    this.roleMenuitems = this.allMenuItems.filter(function (item) {
-      // if ((item.menu == "Clients") && (userInfo.orgName == Constants.LancasterFairfieldCAA)) {
-      //   item.menu = "Participants"
 
-      // }
-      if (item.role == '')
-        return item;
-      for (let i = 0; i < userInfo.roles.length; i++) {
-        if (item.role.indexOf(userInfo.roles[i]) > -1) {
-          if (item.menu == "Waiting Room") {
-            if (userInfo.orgType == Constants.Hospital_org && userInfo.waitingRoomType != Constants.None) {
-
-              return item;
-            }
-
-          }
-          else if (userInfo.roles[i] == Constants.Cliadmin && item.menu == "Appointments" && userInfo.isCaseManagement) {
-           return null
-          }
-          else {
-            return item;
-          }
-        }
-
-      }
-    });
-  }
   ClinicainCheckInWaitingRoomConfirm() {
     this.isclinicianCheckInWaitingRoom = false;
     //get county and zip

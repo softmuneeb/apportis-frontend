@@ -142,7 +142,14 @@ export class AppointmentListComponent implements OnInit {
         this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
           if (data) {
             const name = data.firstName + " " + data.lastName;
-            this.router.navigate(['/clinicianvideo/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
+            if(this.is_case_mgmt){
+              this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
+
+            }
+            else{
+              this.router.navigate(['/clinicianvideo/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
+
+            }
           }
         });
       }
