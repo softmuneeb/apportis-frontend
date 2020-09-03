@@ -215,12 +215,12 @@ export class CaseReportSampleComponent implements OnInit {
         $("#navInfo").css("width", "25%");
         $('#leftslide').hide();
         $("#navInfo").show()
-        $(".submitInnerDiv").css("margin-left", "11px");
+        $(".submitInnerDiv").css("margin-left", "0px");
       });
       $('#rightslide').click(function () {
         $("#navInfo").css("width", "0%");
         $("#videoInfo").css("width", "100%");
-        $(".submitInnerDiv").css("margin-left", "4rem");
+        $(".submitInnerDiv").css("margin-left", "0px");
         $('#leftslide').show();
         $("#navInfo").hide()
       });

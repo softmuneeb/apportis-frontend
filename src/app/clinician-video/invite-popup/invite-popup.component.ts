@@ -53,13 +53,14 @@ export class InvitePopupComponent implements OnInit {
   }
 
   invite(email) {
+if((email == undefined || email == null || email == "") && (this.name == undefined || this.name == null || this.name == "" )){
+  this.notifier.notify('error', this.translateOrgSpecific.transform("PleaseEnterEmailAndName"));
 
-    if (email == undefined || email == null || email == "") {
-      this.notifier.getConfig().behaviour.autoHide = 5000;
+}
+   else if (email == undefined || email == null || email == "") {
       this.notifier.notify('error', this.translateOrgSpecific.transform("PleaseEnterValidEmailMsg"));
     }
     else if (this.name == undefined || this.name == null || this.name == "") {
-      this.notifier.getConfig().behaviour.autoHide = 5000;
       this.notifier.notify('error', this.translateOrgSpecific.transform("PleaseEnterNameMsg"));
 
     }

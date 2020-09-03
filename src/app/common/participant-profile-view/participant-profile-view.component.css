@@ -2,7 +2,9 @@
     height: 140px;
     width: 180px;
 }
-
+.tool-tip-class{
+margin-top: 8%;
+}
 
 @media  (max-width: 1400px){
     .profileImg{
@@ -67,7 +69,7 @@
   }
   .county-ans-class{
 
-    padding-left: 11%; 
+    padding-left: 12%; 
     font-size: 12px;
   }
   .default-case-question{
@@ -90,6 +92,11 @@
     display:none;
 
   }
+  .tool-tip-class{
+    margin-top: 55px;
+    
+   
+    }
 }
 
 

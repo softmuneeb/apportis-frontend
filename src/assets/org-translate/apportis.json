@@ -406,7 +406,7 @@
     "SuccessEmailConfiguration":"Email configuration is success.",
      "EnterFromDate":"Please enter the from date.",
     "AssistanceAddedBy": "Assistance provided by",
-     "EnterToDate":"Please enter the to date."
-
+     "EnterToDate":"Please enter the to date.",
+     "PleaseEnterEmailAndName":"Please enter name and email."
    
 }
