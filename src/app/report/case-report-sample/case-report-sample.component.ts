@@ -214,16 +214,15 @@ export class CaseReportSampleComponent implements OnInit {
       });
 
       $('#leftslide').click(function () {
-        $("#videoInfo").css("width", "75%");
+        $("#videoInfo").css("width", "70%");
         $("#navInfo").css("width", "25%");
         $('#leftslide').hide();
-        $(".timer-alignment").css("float", "right");
+        $(".submitInnerDiv").css("margin-left", "11px");
       });
       $('#rightslide').click(function () {
         $("#navInfo").css("width", "0");
         $("#videoInfo").css("width", "100%");
-        $(".timer-alignment").css("float", "left");
-
+        $(".submitInnerDiv").css("margin-left", "4rem");
         $('#leftslide').show();
       });
 

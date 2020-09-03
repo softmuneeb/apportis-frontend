@@ -1,11 +1,11 @@
 .input-group {
-    width: 80% !important;
+    width: 95% !important;
 }
 
 .report{
-    width: 70%;
+    width: 100%;
     display: flex;
-    padding-left: 10px;
+    /* padding-left: 10px; */
 }
 
 .toLabel{
@@ -13,7 +13,7 @@
     float: left;
 }
 
-@media screen and (min-width: 769px) and (max-width: 1300px){
+/* @media screen and (min-width: 769px) and (max-width: 1300px){
 
     .input-group {
         width: 90% !important;
@@ -25,7 +25,6 @@
     }
 
     .submitBtn{
-        text-align: right;
         margin-top: 45px !important;
     }
     
@@ -33,7 +32,7 @@
         padding-left: 0px;
     }
 
-}
+} */
 
 
 
@@ -42,15 +41,15 @@
 }
 
 .submitBtn{
-    text-align: right;
-    margin-top: 7px;
+    /* text-align: right; */
+    margin-top: 35px;
 }
 
 ::ng-deep .e-popup.e-ddl .e-dropdownbase{
     max-height: 165px!important;
 }
 
-@media screen and (max-width: 768px)
+/* @media screen and (max-width: 768px)
 {
     .input-group {
         width: 100% !important;
@@ -68,10 +67,9 @@
     }  
 
     .submitBtn{
-        text-align: right;
         margin-top: 40px;
     }
-}
+} */
 
 .labels{
     color: var(--background-primary);
@@ -99,17 +97,17 @@ hr{
     padding-top: 0px;
     padding-bottom: 0px;
 }
-
+/* 
 @media screen and (min-width: 1301px) and (max-width: 1500px){
     .input-group {
-        width: 75% !important;
+        width: 100% !important;
     }
  
     .report{
-        width: 65%;
+        width: 100%;
       
     }
-}
+} */
 
 .lblFrom{
     float: left;
@@ -152,7 +150,7 @@ hr{
   }
 
   .align{
-    padding: 0 4px; 
+    padding: 12px 4px; 
     vertical-align: middle;
     color:#ffffff;
     font-size: 17px;
@@ -193,4 +191,9 @@ hr{
     transition: all 0.5s;
     padding-left: 0px;
     padding-right: 0px;
+    }
+
+    .submitInnerDiv{
+        /* margin-left: 0rem; */
+        margin-left: 11px;
     }

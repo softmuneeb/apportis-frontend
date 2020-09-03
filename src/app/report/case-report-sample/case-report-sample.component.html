@@ -1,106 +1,104 @@
-<div  id="home">
+<div id="home">
 
-  <div class="container-fluid videoInfo" id="videoInfo" >
+  <div class="container-fluid videoInfo" id="videoInfo">
 
-  <div class="row page-header">
-    <div class="col-md-5">
-      <span>{{'Reports' | translateOrgSpecific}}</span>
+    <div class="row page-header">
+      <div class="col-md-5">
+        <span>{{'Reports' | translateOrgSpecific}}</span>
+      </div>
+      <div class="col-md-6" align='right' style="padding-right: 0px!important;">
+        <button class="btn btn-sm float-right btn-apportis-tertiary" style="width: 100px;" type="button"
+          (click)="exportXL()">
+          <i class="fas fa-file-excel" style="color: #ffffff;"></i> {{'Export' | translateOrgSpecific}}</button>
+      </div>
+      <div class="col-md-1" id="leftslide" style="display: none;font-size:18px;cursor: pointer;">
+        <i class="fas fa-angle-double-left title-color" style="float: right;padding-top: 8px;"
+          (click)="infoclick()"></i>
+      </div>
     </div>
-    <div class="col-md-6 " align='right'>
-      <button class="btn btn-sm float-right btn-apportis-tertiary" style="width: 100px;" type="button" (click)="exportXL()">
-        <i class="fas fa-file-excel" style="color: #ffffff;"></i> {{'Export' | translateOrgSpecific}}</button>
-    </div>
-    <div class="col-md-1" id="leftslide" style="display: none;font-size:18px;cursor: pointer;">
-      <i class="fas fa-angle-double-left title-color" style="float: right;padding-top: 8px;"
-        (click)="infoclick()"></i>
-    </div>
-  </div>
-  
-  <div style="margin:15px;">
-    <div class="row">
-      <div class="col-md-3 form-group">
-        <div class="lblFrom"> <label
-            class="control-label labels">{{'From' | translateOrgSpecific}}</label></div>
-  
-        <div class="input-group">
-          <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ded="bsDatepicker" 
-            [(ngModel)]="fromDate" [ngModelOptions]="{standalone: true}" [maxDate]="currentDate">
-  
-          <div class="input-group-append cal-icon">
-            <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="ded.toggle()" type="button">
-  
+
+    <div style="margin:15px;">
+
+      <div class="row">
+        <div class="col-md-3 form-group">
+          <div> <label class="control-label">{{'From' | translateOrgSpecific}}</label></div>
+
+          <div class="input-group">
+            <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ded="bsDatepicker"
+              [(ngModel)]="fromDate" [ngModelOptions]="{standalone: true}" [maxDate]="currentDate">
+
+            <div class="input-group-append cal-icon">
+              <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="ded.toggle()"
+                type="button">
+
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 form-group">
+          <div><label class="control-label">{{'ToDateLabel' | translateOrgSpecific }}</label>
+          </div>
+          <div class="input-group">
+            <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
+              [(ngModel)]="toDate" [ngModelOptions]="{standalone: true}" [maxDate]="currentDate">
+            <div class="input-group-append cal-icon">
+              <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()" type="button">
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 form-group">
+          <div><label class="control-label">{{'NoOfPeople' | translateOrgSpecific }}</label></div>
+          <div class="report">
+            <ejs-dropdownlist required #report="ngModel" name="report" [dataSource]='reportTypeList'
+              [fields]="{text: 'codeValue', value: 'codeValue'}" [(ngModel)]="reportType" placeholder="Select"
+              [class.is-invalid]="report.invalid && report.touched" style="font-size: 12px;width: 100%;">
+            </ejs-dropdownlist>
+
+          </div>
+
+        </div>
+
+        <div class="col-md-3 form-group submitBtn">
+          <div class="submitInnerDiv">
+            <button class="btn btn-sm btn-apportis-tertiary " type="button" style="width: 100px;"
+              (click)="getReportList()">{{ 'Submit' | translateOrgSpecific  |titlecase}}</button>
           </div>
         </div>
       </div>
-      <div class="col-md-3 form-group">
-        <div class="toLabel"><label class="control-label labels">{{'ToDateLabel' | translateOrgSpecific }}</label>
-        </div>
-        <div class="input-group">
-          <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker" 
-            [(ngModel)]="toDate" [ngModelOptions]="{standalone: true}" [maxDate]="currentDate">
-          <div class="input-group-append cal-icon">
-            <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()" type="button">
-          </div>
-        </div>
-      </div>
-      <div class="col-md-4 form-group">
-        <div class="lblNoOfPeople"><label class="control-label labels">{{'NoOfPeople' | translateOrgSpecific }}</label></div>
-        <div class="report" >
-          <ejs-dropdownlist  required #report="ngModel" name="report"
-            [dataSource]='reportTypeList' [fields]="{text: 'codeValue', value: 'codeValue'}" [(ngModel)]="reportType"
-            placeholder="Select" [class.is-invalid]="report.invalid && report.touched" 
-            style="font-size: 12px;width: 100%;"></ejs-dropdownlist>     
-           
-        </div>
-        
-      </div>
-  
-      <div class="col-md-2 form-group submitBtn">
-        <button class="btn btn-sm btn-apportis-tertiary " type="button" style="width: 100px;"
-          (click)="getReportList()">{{ 'Submit' | translateOrgSpecific  |titlecase}}</button>
-      </div>
-  
-     
-  
-    </div>
-  
-  
-  
-    
-  
-    <div style="overflow-x:auto;margin-top: 10px;">
-      <table class="table table-striped table-sm ">
+
+
+      <div style="overflow-x:auto;margin-top: 10px;">
+        <table class="table table-striped table-sm ">
           <thead>
-              <tr>
-                  <th scope="col" *ngIf="isCountyFilter"> {{'County' | translateOrgSpecific}}</th>
-                  <th scope="col" *ngIf="isAgeFilter">{{'Age' | translateOrgSpecific}}</th>
-                  <th scope="col">{{'NoOfPeople' | translateOrgSpecific}} ({{peopleCountBy}})</th>
-                 
-              </tr>
+            <tr>
+              <th scope="col" *ngIf="isCountyFilter"> {{'County' | translateOrgSpecific}}</th>
+              <th scope="col" *ngIf="isAgeFilter">{{'Age' | translateOrgSpecific}}</th>
+              <th scope="col">{{'NoOfPeople' | translateOrgSpecific}} ({{peopleCountBy}})</th>
+
+            </tr>
           </thead>
           <tbody>
-  
-              <tr *ngFor="let rl of reportDisplayList; index as i">
-                  <td *ngIf="isCountyFilter"> {{rl.countyName}} </td>
-                  <td *ngIf="isAgeFilter"> {{rl.age}} </td>
-                  <td style="padding-left: 50px;"> {{rl.count}} </td>
-                 
-              </tr>
-             
-          </tbody>
-      </table>
-  </div>
-  <div *ngIf="totalCount" style="margin:15px;font-weight: bold;">
-    <label>Total Count : {{totalCount}}</label>
-  </div>
-  
-  <div *ngIf="reportDisplayList.length == 0" style="margin:15px;">
-    <label>No results found</label>
-  </div>
-  
-  </div>
 
-</div>
+            <tr *ngFor="let rl of reportDisplayList; index as i">
+              <td *ngIf="isCountyFilter"> {{rl.countyName}} </td>
+              <td *ngIf="isAgeFilter"> {{rl.age}} </td>
+              <td style="padding-left: 50px;"> {{rl.count}} </td>
+
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+      <div *ngIf="totalCount" style="margin:15px;font-weight: bold;">
+        <label>Total Count : {{totalCount}}</label>
+      </div>
+
+      <div *ngIf="reportDisplayList.length == 0" style="margin:15px;">
+        <label>No results found</label>
+      </div>
+
+    </div>
+
+  </div>
 
 
   <div class="col-md-3 nopadding" id="navInfo">
@@ -112,61 +110,65 @@
           </span>
           {{'Filter' | translateOrgSpecific}}
         </div>
+        <div>
+          <div class="col-md-12 form-group" *ngIf="isCountyFilter">
+            <label class="control-label labels">{{'County' | translateOrgSpecific }}</label>
+            <multi-select-dropdown MultiSelectRequired #county="ngModel" name="county" [textField]="'name'"
+              [valueField]="'coutyId'" [dataSource]="countyList" [showSelectAll]="true" placeholder="Select"
+              [(ngModel)]="countyIds">
+            </multi-select-dropdown>
+          </div>
 
-        <div class="col-md-12 form-group" *ngIf="isCountyFilter">
-          <label class="control-label labels">{{'County' | translateOrgSpecific }}</label>
-          <multi-select-dropdown MultiSelectRequired #county="ngModel" name="county" [textField]="'name'"
-            [valueField]="'coutyId'" [dataSource]="countyList" [showSelectAll]="true" placeholder="Select"
-            [(ngModel)]="countyIds">
-          </multi-select-dropdown>
+          <div class="col-md-12 form-group" *ngIf="isAgeFilter">
+            <label class="control-label labels">{{'Age' | translateOrgSpecific }}</label>
+            <multi-select-dropdown MultiSelectRequired #age="ngModel" name="age" [textField]="'codeValue'"
+              [valueField]="'codeId'" [dataSource]="ageList" [showSelectAll]="true" placeholder="Select"
+              [(ngModel)]="ages">
+            </multi-select-dropdown>
+          </div>
+
+          <div class="col-md-12 form-group">
+            <label class="control-label labels">{{'Pregnant' | translateOrgSpecific }}</label>
+            <ejs-dropdownlist required #preg="ngModel" name="preg" [dataSource]='pregnentOptList'
+              [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="pregnentOptionId" placeholder="Select"
+              style="font-size: 12px;"></ejs-dropdownlist>
+          </div>
+
+          <div class="col-md-12 form-group">
+            <label class="control-label labels">{{'CaseType' | translateOrgSpecific }}</label>
+            <multi-select-dropdown MultiSelectRequired #case="ngModel" name="case" [textField]="'issueCategoryName'"
+              [valueField]="'issueCategoryId'" [dataSource]="caseTypeList" [showSelectAll]="true" placeholder="Select"
+              [(ngModel)]="casetype" (CheckChange)="onChange($event)">
+            </multi-select-dropdown>
+          </div>
+
+          <div class="col-md-12 form-group">
+            <label class="control-label labels">{{'Category' | translateOrgSpecific }}</label>
+            <multi-select-dropdown MultiSelectRequired #cat="ngModel" name="cat" [textField]="'actionTypeName'"
+              [valueField]="'actionTypeId'" [dataSource]="categorylist" [showSelectAll]="true" placeholder="Select"
+              [(ngModel)]="category" (CheckChange)="onCategoryChange($event)">
+            </multi-select-dropdown>
+          </div>
+
+          <div class="col-md-12 form-group">
+            <label class="control-label labels">{{'Assistance' | translateOrgSpecific }}</label>
+            <multi-select-dropdown MultiSelectRequired #asst="ngModel" name="asst" [textField]="'actionName'"
+              [valueField]="'actionId'" [dataSource]="assistanceList" [showSelectAll]="true" placeholder="Select"
+              [(ngModel)]="assistance">
+            </multi-select-dropdown>
+          </div>
+
+          <div class="col-md-12 gobtn">
+            <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
+              (click)="getReportList()">{{ 'Filter' | translateOrgSpecific  |titlecase}}</button>
+          </div>
+
         </div>
 
-        <div class="col-md-12 form-group" *ngIf="isAgeFilter">
-          <label class="control-label labels">{{'Age' | translateOrgSpecific }}</label>
-          <multi-select-dropdown MultiSelectRequired #age="ngModel" name="age" [textField]="'codeValue'"
-            [valueField]="'codeId'" [dataSource]="ageList" [showSelectAll]="true" placeholder="Select" [(ngModel)]="ages">
-          </multi-select-dropdown>
-        </div>
-    
-        <div class="col-md-12 form-group">
-          <label class="control-label labels">{{'Pregnant' | translateOrgSpecific }}</label>
-          <ejs-dropdownlist required #preg="ngModel" name="preg" [dataSource]='pregnentOptList'
-            [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="pregnentOptionId" placeholder="Select"
-            style="font-size: 12px;"></ejs-dropdownlist>
-        </div>
-    
-        <div class="col-md-12 form-group">
-          <label class="control-label labels">{{'CaseType' | translateOrgSpecific }}</label>
-          <multi-select-dropdown MultiSelectRequired #case="ngModel" name="case" [textField]="'issueCategoryName'"
-            [valueField]="'issueCategoryId'" [dataSource]="caseTypeList" [showSelectAll]="true" placeholder="Select"
-            [(ngModel)]="casetype" (CheckChange)="onChange($event)">
-          </multi-select-dropdown>
-        </div>
-
-        <div class="col-md-12 form-group">
-          <label class="control-label labels">{{'Category' | translateOrgSpecific }}</label>
-          <multi-select-dropdown MultiSelectRequired #cat="ngModel" name="cat" [textField]="'actionTypeName'"
-            [valueField]="'actionTypeId'" [dataSource]="categorylist" [showSelectAll]="true" placeholder="Select"
-            [(ngModel)]="category" (CheckChange)="onCategoryChange($event)">
-          </multi-select-dropdown>
-        </div>
-    
-        <div class="col-md-12 form-group">
-          <label class="control-label labels">{{'Assistance' | translateOrgSpecific }}</label>
-          <multi-select-dropdown MultiSelectRequired #asst="ngModel" name="asst" [textField]="'actionName'"
-            [valueField]="'actionId'" [dataSource]="assistanceList" [showSelectAll]="true" placeholder="Select"
-            [(ngModel)]="assistance">
-          </multi-select-dropdown>
-        </div>
-    
-        <div class="col-md-12 gobtn">
-          <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
-            (click)="getReportList()">{{ 'Filter' | translateOrgSpecific  |titlecase}}</button>
-        </div>
       </div>
- 
+
     </div>
   </div>
 
-    
-  </div>
+
+</div>
