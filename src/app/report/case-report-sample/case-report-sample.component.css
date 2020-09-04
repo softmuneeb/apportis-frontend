@@ -101,9 +101,10 @@ hr{
 
 #navInfo{
     width: 0%;
+    right: 260px;
     position: relative; 
     /* height: calc(100vh - 65px); */
-    margin-right: -260px;
+    margin-right: -260px; 
     -moz-transition: all 0.5s;
     -webkit-transition: all 0.5s;
     transition: all 0.5s;

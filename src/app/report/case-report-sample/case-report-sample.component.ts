@@ -209,20 +209,22 @@ export class CaseReportSampleComponent implements OnInit {
       $(".collapse.show").each(function () {
         $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
       });
- 
+      
+ //default
+
       $('#leftslide').click(function () {
-        $("#videoInfo").css("width", "75%");
         $("#navInfo").css("width", "25%");
+        $("#videoInfo").css("width", "75%"); 
         $('#leftslide').hide();
-        $("#navInfo").show()
-        $(".submitInnerDiv").css("margin-left", "0px");
+        $("#rowbody").css("display","block")
+        $("#rowheader").css("display","block")
       });
       $('#rightslide').click(function () {
         $("#navInfo").css("width", "0%");
         $("#videoInfo").css("width", "100%");
-        $(".submitInnerDiv").css("margin-left", "0px");
         $('#leftslide').show();
-        $("#navInfo").hide()
+        $("#rowheader").css("display","none")
+        $("#rowbody").css("display","none")
       });
  
     });
