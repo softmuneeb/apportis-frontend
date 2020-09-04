@@ -26,7 +26,7 @@
     max-height: 165px!important;
 }
 
- @media screen and (max-width: 768px)
+ @media screen and (max-width: 869px)
 {
     .col-md-3{
     flex: 0 0 96% !important;

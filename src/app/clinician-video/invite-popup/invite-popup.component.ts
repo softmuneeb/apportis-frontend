@@ -3,6 +3,8 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { PatientService } from 'src/app/patient/patient.service';
 import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { FormBuilder, FormGroup, FormControl, Validators } from '@angular/forms';
+import { InviteInfo } from './InviteInfo';
 
 @Component({
   selector: 'app-invite-popup',
@@ -18,11 +20,15 @@ export class InvitePopupComponent implements OnInit {
   uniqueId: any;
   invitedclientslist: any = [];
   valueAvailaabel: boolean = false;
+  inviteinfo: InviteInfo = new InviteInfo();
+  inviteForm: FormGroup;
 
   constructor(public activeModal: NgbActiveModal,
     public patientService: PatientService,
     private notifier: NotifierService,
-    private translateOrgSpecific: TranslateOrgSpecificPipe
+    private translateOrgSpecific: TranslateOrgSpecificPipe,
+    private fb: FormBuilder
+
   ) { }
 
   ngOnInit() {
@@ -33,7 +39,19 @@ export class InvitePopupComponent implements OnInit {
     else
       this.uniqueId = 0;
     this.getInvitedPatientsList();
+
+    //Formbuilder Init Form
+    this.inviteForm = this.fb.group({
+      'name': new FormControl(this.inviteinfo.name, [Validators.required]),
+      'email': new FormControl(this.inviteinfo.email, [Validators.required, Validators.email]),
+      
+
+
+    })
   }
+  get f() { return this.inviteForm.controls; }
+
+  
 
 
 
@@ -52,12 +70,14 @@ export class InvitePopupComponent implements OnInit {
 
   }
 
-  invite(email) {
-if((email == undefined || email == null || email == "") && (this.name == undefined || this.name == null || this.name == "" )){
+  invite() {
+    debugger;
+    this.inviteinfo;
+if((this.email == undefined || this.email == null || this.email == "") && (this.name == undefined || this.name == null || this.name == "" )){
   this.notifier.notify('error', this.translateOrgSpecific.transform("PleaseEnterEmailAndName"));
 
 }
-   else if (email == undefined || email == null || email == "") {
+   else if (this.email == undefined || this.email == null || this.email == "") {
       this.notifier.notify('error', this.translateOrgSpecific.transform("PleaseEnterValidEmailMsg"));
     }
     else if (this.name == undefined || this.name == null || this.name == "") {
