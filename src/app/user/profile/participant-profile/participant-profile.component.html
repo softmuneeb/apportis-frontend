@@ -43,10 +43,10 @@
                 <div>           {{data.joinedAnswer}}
                 </div>
             </ng-template>
-            <div [ngbTooltip]="CategorytoolTip" *ngIf="data.joinedAnswer !='Yes' && data.joinedAnswer !='No'" class="wrap-text answer">
+            <div [ngbTooltip]="CategorytoolTip" class="wrap-text answer" *ngIf="data.joinedAnswer.length>15">
               {{data.joinedAnswer}}
             </div>
-            <div *ngIf="data.joinedAnswer =='Yes' || data.joinedAnswer =='No'" class="wrap-text answer">
+            <div class="wrap-text answer" *ngIf='data.joinedAnswer.length<=15'>
               {{data.joinedAnswer}}
             </div>
 
