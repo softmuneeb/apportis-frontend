@@ -71,7 +71,6 @@ export class InvitePopupComponent implements OnInit {
   }
 
   invite() {
-    debugger;
     this.inviteinfo;
 if((this.email == undefined || this.email == null || this.email == "") && (this.name == undefined || this.name == null || this.name == "" )){
   this.notifier.notify('error', this.translateOrgSpecific.transform("PleaseEnterEmailAndName"));
