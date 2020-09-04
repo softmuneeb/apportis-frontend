@@ -121,7 +121,13 @@ export class CaseReportSampleComponent implements OnInit {
   
 
   getReportList() {
-    if (this.fromDate > this.toDate) {
+    if(this.fromDate==null){
+      this.notifier.notify('error', this.orgSpecificPipe.transform("EnterFromDate"));
+    }
+    else if(this.toDate==null){
+      this.notifier.notify('error', this.orgSpecificPipe.transform("EnterToDate"));
+    }
+   else if (this.fromDate > this.toDate) {
       this.notifier.notify('error', this.orgSpecificPipe.transform("ToDateMustBeGreater"));
     }
     else {

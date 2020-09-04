@@ -26,7 +26,7 @@
     max-height: 165px!important;
 }
 
- @media screen and (max-width: 869px)
+ @media screen and (max-width: 900px)
 {
     .col-md-3{
     flex: 0 0 96% !important;
@@ -40,6 +40,7 @@
         width: 95%;
    
     }
+
     .export-ipad{
         flex: 0 0 91.666% !important;
         max-width: 91.666% !important  
@@ -48,7 +49,9 @@
 padding-top: 24px;
     }   
   
-
+    .input-group {
+        width: 95% !important;
+    }
 
 } 
 
@@ -116,12 +119,19 @@ hr{
     background-color: var(--background-primary);
     color: #ffffff;
     font-size: 16px;
-    padding-top: 0.5rem;
+    padding-top: 8px;
     padding-right: 1rem;
     padding-bottom: 10px;
     padding-left: 1rem;
     height: 100%;
 }
+@-moz-document url-prefix() {
+    .nav-header{
+    
+        padding-top: 0.4rem !important;
+        
+    }
+  }  
   .align{
     padding: 12px 4px; 
     vertical-align: middle;
