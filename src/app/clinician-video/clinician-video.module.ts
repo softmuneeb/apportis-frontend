@@ -18,13 +18,14 @@ import { AppointmentService } from '../appointment/appointment.service';
 import { MultipartyVideoModule } from '../multiparty-video/multiparty-video.module';
 import { InvitePopupComponent } from './invite-popup/invite-popup.component';
 import { CaseManagementVideoComponent } from './case-management-video/case-management-video.component';
+import { CaseManagementVideoCollapseComponent } from './case-management-video-collapse/case-management-video-collapse.component';
 
 
 
 
 
 @NgModule({
-  declarations: [ClinicianComponent, PatientRegistrationComponent, BookAppointmentComponent, InvitePopupComponent, CaseManagementVideoComponent
+  declarations: [ClinicianComponent, PatientRegistrationComponent, BookAppointmentComponent, InvitePopupComponent, CaseManagementVideoComponent, CaseManagementVideoCollapseComponent
   ],
   imports: [
     CommonModule,

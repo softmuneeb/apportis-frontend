@@ -1,4 +1,3 @@
-
 import { Component, OnInit, ViewEncapsulation, ViewChild } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { UserInfo } from 'src/app/user/UserInfo';
@@ -18,9 +17,7 @@ import { NotifierService } from 'angular-notifier';
 import { CommonTokboxViewerComponent } from 'src/app/common/common-tokbox/common-tokbox-viewer/common-tokbox-viewer.component';
 import { InvitePopupComponent } from '../invite-popup/invite-popup.component';
 import { DatePipe } from '@angular/common';
-import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-import { AddNotePopupComponent } from 'src/app/common/add-note-popup/add-note-popup.component';
 declare var $: any;
 
 
@@ -82,9 +79,7 @@ export class CaseManagementVideoComponent implements OnInit {
     private apportisHubservice: ApportisHubService,
     private datepipe: DatePipe,
     private translateOrgSpecific: TranslateOrgSpecificPipe) { }
-
-
-  ngOnInit() {
+ ngOnInit() {
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
       if (info.isCaseManagement) {
