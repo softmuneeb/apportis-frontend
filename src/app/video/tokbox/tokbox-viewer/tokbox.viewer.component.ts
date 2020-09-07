@@ -188,6 +188,17 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                 _this.redirect();
                             }, 3000);
                         });
+                        this.session.on({
+                            sessionReconnecting: function(event) {
+                                _this.notifier.notify('error', 'Disconnected from the session. Attempting to reconnect...');
+                            },
+                            sessionReconnected: function(event) {
+                                _this.notifier.notify('success', 'Reconnected to the session.');
+                            },
+                            sessionDisconnected: function(event) {
+                                _this.notifier.notify('warning', 'Disconnected from the session.');
+                            },
+                        });
                         // this.session.on("connectionDestroyed ", function (event) {
                         //     _this.publisher.disconnect();
                         //     setTimeout(() => {
