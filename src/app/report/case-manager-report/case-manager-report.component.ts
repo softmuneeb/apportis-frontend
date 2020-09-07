@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { ReportService } from '../report.service';
 import { Constants } from 'src/app/app.constants';
@@ -41,12 +41,17 @@ export class CaseManagerReportComponent implements OnInit {
   totalCount: number = 0;
   peopleCountBy: string = Constants.ByBoth;
 
+  layout;
+  clTimeout;
+
+
   constructor(private appointmentService: AppointmentService
     , private reportService: ReportService
     , private exportService: ExportService
     , public datepipe: DatePipe
     , private orgSpecificPipe: TranslateOrgSpecificPipe
     , private notifier: NotifierService
+    , private changeDetectorRef: ChangeDetectorRef
   ) { }
 
   ngOnInit() {
@@ -100,7 +105,7 @@ export class CaseManagerReportComponent implements OnInit {
 
   }
 
- 
+
 
   onCategoryChange(event) {
     this.assistanceList = [];
@@ -113,23 +118,23 @@ export class CaseManagerReportComponent implements OnInit {
     }
   }
 
-  
+
 
   getReportList() {
-    if(this.fromDate==null){
+    if (this.fromDate == null) {
       this.notifier.notify('error', this.orgSpecificPipe.transform("EnterFromDate"));
     }
-    else if(this.toDate==null){
+    else if (this.toDate == null) {
       this.notifier.notify('error', this.orgSpecificPipe.transform("EnterToDate"));
     }
-   else if (this.fromDate > this.toDate) {
+    else if (this.fromDate > this.toDate) {
       this.notifier.notify('error', this.orgSpecificPipe.transform("ToDateMustBeGreater"));
     }
     else {
       if (this.reportType == Constants.ByAge) {
         this.isAgeFilter = true;
         this.isCountyFilter = false;
-  
+
       }
       else if (this.reportType == Constants.ByCounty) {
         this.isAgeFilter = false;
@@ -203,36 +208,44 @@ export class CaseManagerReportComponent implements OnInit {
       // Toggle plus minus icon on show hide of collapse element
       $(".collapse").on('show.bs.collapse', function () {
         $(this).prev(".card-header").find(".fa").removeClass("fa-plus").addClass("fa-minus");
-        $("#header").text("Hide Filter");
       }).on('hide.bs.collapse', function () {
         $(this).prev(".card-header").find(".fa").removeClass("fa-minus").addClass("fa-plus");
-        $("#header").text("View Filter");
       });
       // Add minus icon for collapse element which is open by default
       $(".collapse.show").each(function () {
         $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
-        $("#header").text("View Filter");
       });
- 
+
+      //default
+
       $('#leftslide').click(function () {
-        $("#videoInfo").css("width", "75%");
         $("#navInfo").css("width", "25%");
-        // $("#navInfo").css("margin-right", "-260px");
-        // $("#navInfo").css("right", "260px");
+        $("#videoInfo").css("width", "75%");
         $('#leftslide').hide();
-        $(".timer-alignment").css("float", "right");
+        $("#rowbody").css("display", "block")
+        $("#rowheader").css("display", "block")
       });
       $('#rightslide').click(function () {
-        $("#navInfo").css("width", "0");
-        // $("#navInfo").css("margin-right", "0");
-        // $("#navInfo").css("right", "0");
+        $("#navInfo").css("width", "0%");
         $("#videoInfo").css("width", "100%");
-        $(".timer-alignment").css("float", "left");
- 
         $('#leftslide').show();
+        $("#rowheader").css("display", "none")
+        $("#rowbody").css("display", "none")
       });
- 
+
     });
+  }
+
+  infoclick() {
+    var _this = this;
+    ///window.dispatchEvent(new Event('resize'));
+    clearTimeout(_this.clTimeout);
+    _this.clTimeout = setTimeout(function () {
+      if (_this.layout != undefined) {
+        _this.layout();
+        _this.changeDetectorRef.detectChanges();
+      }
+    }, 1000);
   }
 
 }

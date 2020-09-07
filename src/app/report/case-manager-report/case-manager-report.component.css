@@ -1,11 +1,11 @@
+
 .input-group {
-    width: 80% !important;
+    width: 95% !important;
 }
 
 .report{
-    width: 70%;
+    width: 100%;
     display: flex;
-    padding-left: 10px;
 }
 
 .toLabel{
@@ -13,69 +13,52 @@
     float: left;
 }
 
-@media screen and (min-width: 769px) and (max-width: 1300px){
-
-    .input-group {
-        width: 90% !important;
-    }
-
-    .toLabel{
-        float: left;
-        padding-right: 30px;
-    }
-
-    .submitBtn{
-        text-align: right;
-        margin-top: 45px !important;
-    }
-    
-    .report{       
-        padding-left: 0px;
-    }
-
-}
-
-
 
 .gobtn{
     margin-top: 44px;
 }
 
 .submitBtn{
-    text-align: right;
-    margin-top: 7px;
+     text-align: end;
+    margin-top: 35px;
 }
 
 ::ng-deep .e-popup.e-ddl .e-dropdownbase{
     max-height: 165px!important;
 }
 
-@media screen and (max-width: 768px)
+ @media screen and (max-width: 900px)
 {
-    .input-group {
-        width: 100% !important;
+    .col-md-3{
+    flex: 0 0 96% !important;
+    max-width: 96% !important
     }
-
-    .report{
-        width: 100%;
-        display: flex;
-        padding-left: 0px;
-    }
-
-    
-    .gobtn{
-        margin-top: 40px;
-    }  
-
     .submitBtn{
-        text-align: right;
-        margin-top: 40px;
+        flex: 0 0 91.666% !important;
+        max-width: 91.666% !important  
     }
-}
+    .report{
+        width: 95%;
+   
+    }
+
+    .export-ipad{
+        flex: 0 0 91.666% !important;
+        max-width: 91.666% !important  
+    }
+    .open-filter     {
+padding-top: 24px;
+    }   
+  
+    .input-group {
+        width: 95% !important;
+    }
+
+} 
 
 .labels{
     color: var(--background-primary);
-    /* font-weight: 500; */
+    font-weight: 500;
     margin-top: 6px;
 }
 
@@ -100,16 +83,6 @@ hr{
     padding-bottom: 0px;
 }
 
-@media screen and (min-width: 1301px) and (max-width: 1500px){
-    .input-group {
-        width: 75% !important;
-    }
- 
-    .report{
-        width: 65%;
-      
-    }
-}
 
 .lblFrom{
     float: left;
@@ -122,3 +95,76 @@ hr{
     margin-right: 10px;
     width: 100px;
 }
+.filter-border{
+    border-left: solid;
+    border-left-color: var(--background-primary);
+    border-left-width: 2px;
+}
+
+.nopadding{
+    float: left;
+    padding-right: 0px!important;
+    padding-left: 0px!important;
+}
+
+#navInfo{
+    width: 0%;
+    right: 260px;
+    position: relative; 
+    margin-right: -260px; 
+    -moz-transition: all 0.5s;
+    -webkit-transition: all 0.5s;
+    transition: all 0.5s;
+  }
+  .back-color{
+    background-color: var(--background-primary)
+  }
+.nav-header{
+    background-color: var(--background-primary);
+    color: #ffffff;
+    font-size: 16px;
+    padding-top: 8px;
+    padding-right: 1rem;
+    padding-bottom: 10px;
+    height: 100%;
+}
+@-moz-document url-prefix() {
+    .nav-header{
+    
+        padding-top: 0.4rem !important;
+        
+    }
+  }  
+  .align{
+    padding: 12px 4px; 
+    vertical-align: middle;
+    color:#ffffff;
+    font-size: 17px;
+    padding-top: 5px!important;
+}
+
+#home {
+    width: 100%;
+    padding-left: 0;
+    -moz-transition: all 0.5s;
+    -webkit-transition: all 0.5s;
+    transition: all 0.5s;
+  }
+
+  .video-info-margin{
+    margin-top: 65px;
+  }
+
+  .videoInfo {
+    width: 100%;
+     position: relative; 
+    transition: all 0.5s;
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+
+  .timer-alignment{
+    float: left;
+  }
+
+ 
