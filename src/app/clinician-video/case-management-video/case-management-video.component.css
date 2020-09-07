@@ -115,13 +115,14 @@ a:hover{
 }
 
 .videoInfo {
-  width: 50%;
+  width: 100%;
   /* margin-top: 65px; */
   height: calc(100vh - 65px);
   position: absolute;
   transition: all 0.5s;
   padding-left: 0px;
   padding-right: 0px;
+  overflow-y: hidden;
 }
 
 

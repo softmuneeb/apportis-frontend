@@ -274,14 +274,18 @@ export class CaseManagementVideoComponent implements OnInit {
           });
     
           $('#leftslide1').click(function () {
+            debugger;
             $("#videoInfo").css("width", "50%");
             $("#profileInfo").css("width", "50%"); 
             // $("#navInfo").css("margin-right", "-260px");
             // $("#navInfo").css("right", "260px");
             $('#leftslide1').hide();
             $(".timer-alignment").css("float", "right");
+            $("#profileInfo").css("display","block")
+            // $("#rowheader").css("display","block")
           });
           $('#rightslide1').click(function () {
+            debugger
             $("#profileInfo").css("width", "0");
             // $("#navInfo").css("margin-right", "0");
             // $("#navInfo").css("right", "0");
@@ -290,6 +294,7 @@ export class CaseManagementVideoComponent implements OnInit {
     
             $('#leftslide1').show();
           });
+          
     
     
         });

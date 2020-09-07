@@ -35,7 +35,7 @@
   </div>
 </nav>
 <div id="home">
-  <div class="border border-color container-fluid video-info-margin " id="videoInfo" [ngClass]="{'videoInfo':!isCaseManagement,'videoInfoFullView':isCaseManagement}" >
+  <div class="border border-color container-fluid video-info-margin videoInfo " id="videoInfo" >
 
     <!-- <div class="border border-color container-fluid video-info-margin " #videoInfo> -->
 
@@ -76,7 +76,7 @@
 
       </div>
 
-      <div class="col-md-1" id="leftslide1" style="display: none;font-size:18px;cursor: pointer;">
+      <div class="col-md-1" id="leftslide1" style="font-size:18px;cursor: pointer;">
         <i class="fas fa-angle-double-left title-color" style="float: right;padding-top: 8px;"
           (click)="infoclick()"></i>
       </div>
@@ -92,7 +92,7 @@
     </div>
 
   </div>
-  <div class="col-md-6 nopadding" id="profileInfo">
+  <div class="col-md-6 nopadding" id="profileInfo" style="display: none;">
     <div class="row" style="height: 70%;">
       <div class="col-md-12">
         <div class="back-color align">

@@ -20,7 +20,10 @@ export class NewPasswordComponent implements OnInit {
   newPassword: string;
   confirmPassword: string;
   submitted: boolean = false;
-
+  showpwd: boolean = false;
+  confshowpwd: boolean = false;
+  type = "password";
+  confirmtype="password";
   userToken: UserToken = new UserToken();
   tokenIsValid: boolean=true;
   orgUrl: string = null;
@@ -75,6 +78,25 @@ export class NewPasswordComponent implements OnInit {
       this.notifier.notify('error', this.translateOrgSpecific.transform("PasswordsNotMatch"));
       //window.alert("Your passwords did not match. Pleas try again!")
     }
+  }
+  showPassword() {
+    this.showpwd = true;
+    this.type = "input"
+
+  }
+  hidePassword() {
+    this.showpwd = false;
+
+    this.type = "password"
+
+  }
+  confirmHidePassword(){
+    this.confshowpwd = false;
+    this.confirmtype = "password"
+  }
+  confirmShowPassword(){
+    this.confshowpwd = true;
+    this.confirmtype = "input"
   }
 }
 

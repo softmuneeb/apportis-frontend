@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -32,7 +32,7 @@ export class SigninComponent implements OnInit {
   signinInfo: SignInInfo = new SignInInfo();
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   private subConnection;
-
+  type = "password";
   submitted = false;
   ipAddress: any;
   secretCode: string;
@@ -42,7 +42,8 @@ export class SigninComponent implements OnInit {
   ClinicianLabel: string = Constants.Clinician;
   orgId: number = 0;
   orgName: string = null;
-  Is_Caa: boolean=false;
+  Is_Caa: boolean = false;
+  showpwd: boolean = false;
   constructor(private userService: UserService
     , private fb: FormBuilder
     , private router: Router
@@ -50,6 +51,8 @@ export class SigninComponent implements OnInit {
     , private apportisHubService: ApportisHubService
     , private patientService: PatientService
     , private themService: ThemeService,
+    private elementRef: ElementRef,
+
     public dialog: MatDialog,
     private http: HttpClient,
     private orgservice: OrgService) {
@@ -192,7 +195,7 @@ export class SigninComponent implements OnInit {
     }
   }
   public alert(msg, title?, okFn?) {
- 
+
     this.dialog.open(MsgBoxPopupComponent, {
       disableClose: true,
       data: {
@@ -283,10 +286,21 @@ export class SigninComponent implements OnInit {
     var json = Constants.Apportis;
     if (orgName == Constants.LancasterFairfieldCAA) {
       json = Constants.CAA;
-      this.Is_Caa=true;
+      this.Is_Caa = true;
     }
     this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
       this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
     });
   }
+  // showPassword() {
+  //   this.showpwd = true;
+  //   this.type = "input"
+
+  // }
+  // hidePassword() {
+  //   this.showpwd = false;
+
+  //   this.type = "password"
+
+  // }
 }

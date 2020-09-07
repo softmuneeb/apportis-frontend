@@ -92,9 +92,14 @@ export class PatientCheckinComponent implements OnInit {
         }
       })
     }
+    if(this.clinicList.length>0){
+      this.patientCheckinData.clinicId=this.clinicList[0].clinicId;
+
+    }
     if (this.isCaseManagement && !this.is_availabel_checkininfo) {
       this.changeReason();
     }
+    
   }
 
   getSelectedCaseDetails(caseIDlist) {
@@ -168,6 +173,8 @@ export class PatientCheckinComponent implements OnInit {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
         this.clinicList = data;
+
+   
       });
   }
 
@@ -185,6 +192,7 @@ export class PatientCheckinComponent implements OnInit {
     this.patientCheckinData.waitingRoomType = this.orgDetails.waitingRoomlevel;
     if (this.isCaseManagement) {
       this.patientCheckinData.caseIdList = this.selectedCases;
+      
     }
     if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
       if ((this.patientCheckinData.clinicId != null && this.patientCheckinData.clinicId != undefined) && (this.patientCheckinData.clinicianId != null && this.patientCheckinData.clinicianId != undefined)) {
