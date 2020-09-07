@@ -79,365 +79,356 @@ export class CaseManagementVideoComponent implements OnInit {
     private apportisHubservice: ApportisHubService,
     private datepipe: DatePipe,
     private translateOrgSpecific: TranslateOrgSpecificPipe) { }
- ngOnInit() {
-    this.userService.getUserInfo().subscribe((info: any) => {
-      this.username = info.firstName + ' ' + info.lastName;
-      if (info.isCaseManagement) {
-        this.isCaseManagement = true;
-
-      }
-      else {
-        this.isCaseManagement = false;
-
-      }
-
-
-      if (this.username.length > 55) {
-
-        this.username = this.username.substring(0, 55);
-      }
-      this.role = info.roles[0];
-      this.profileImageUrl = info.profileImageUrl;
-
-
-      this.userService.CurrentUser = info;
-    });
-    this.getOrganizationLogo();
-    this.themeService.orgLogoImageUrl.subscribe(logo => {
-      this.orgLogoImageUrl = logo;
-    });
-    this.route.params.subscribe(params => {
-      if (params['sessionId']) {
-        if (params['name'] != 'undefined' && params['name'] != undefined) {
-          this.name = params['name'];
-
-        }
-        else {
-          this.name = "";
-        }
-
-        if (params['s_id'] != 'undefined' && params['s_id'] != undefined) {
-          this.s_id = params['s_id']
-        } else {
-          this.s_id = 0;
-        }
-
-        if (params['secretCode'] != 'undefined' && params['secretCode'] != undefined) {
-          if (params['uniqueId'] != 'undefined' && params['uniqueId'] != undefined) {
-            this.patientService.sendSecretCode(params['secretCode'], params['uniqueId']).subscribe(x => {
-            })
-          }
-          this.secretCode = params['secretCode']
-        }
-        this.sessionId = params['sessionId'];
-        if (params['uniqueId'] != 'undefined' && params['uniqueId'] != undefined) {
-          this.uniqueId = params['uniqueId']
-        }
-        if (params['waiting_room_id'] != 'undefined' && params['waiting_room_id'] != undefined) {
-          this.waitingRoomId = params['waiting_room_id']
-        } else {
-          this.waitingRoomId = 0;
-        }
-        if (params['zipcode'] != 'undefined' && params['zipcode'] != undefined && params['patientId'] != 'undefined' && params['patientId'] != undefined) {
-
-          this.zipcode = params['zipcode'];
-          this.patientId = params['patientId'];
-        }
-        if (params['county'] != 'undefined' && params['county'] != undefined) {
-          this.county = params['county'];
-        } else {
-          this.county = "";
-        }
-
-        if (params['patientId'] != 'undefined' && params['patientId'] != undefined) {
-          if (this.patientId == 0) {
-            this.patientTitle = this.translateOrgSpecific.transform("AnonymousPatient");
+     ngOnInit() {
+        this.userService.getUserInfo().subscribe((info: any) => {
+          this.username = info.firstName + ' ' + info.lastName;
+          if (info.isCaseManagement) {
+            this.isCaseManagement = true;
           }
           else {
-            debugger;
-            this.patientId = params['patientId'];
-            var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-            var appointmentId = this.userService.appointmentId ? this.userService.appointmentId : 0;
-            this.patientService.getPatientInfo(this.patientId, date, appointmentId).subscribe((patientinfo: any) => {
-             
-              this.patientTitle = patientinfo.displayName + ", "+patientinfo.age;
-              this.patientdetails = patientinfo;
-              this.appointmentDt = patientinfo.appointmentDt;
-              this.expandCollapse();
-            });
+            this.isCaseManagement = false;
           }
+          this.expandCollapse();
+          if (this.username.length > 55) {
+            this.username = this.username.substring(0, 55);
+          }
+          this.role = info.roles[0];
+          this.profileImageUrl = info.profileImageUrl;
+    
+    
+          this.userService.CurrentUser = info;
+        });
+        this.getOrganizationLogo();
+        this.themeService.orgLogoImageUrl.subscribe(logo => {
+          this.orgLogoImageUrl = logo;
+        });
+        this.route.params.subscribe(params => {
+          if (params['sessionId']) {
+            if (params['name'] != 'undefined' && params['name'] != undefined) {
+              this.name = params['name'];
+    
+            }
+            else {
+              this.name = "";
+            }
+    
+            if (params['s_id'] != 'undefined' && params['s_id'] != undefined) {
+              this.s_id = params['s_id']
+            } else {
+              this.s_id = 0;
+            }
+    
+            if (params['secretCode'] != 'undefined' && params['secretCode'] != undefined) {
+              if (params['uniqueId'] != 'undefined' && params['uniqueId'] != undefined) {
+                this.patientService.sendSecretCode(params['secretCode'], params['uniqueId']).subscribe(x => {
+                })
+              }
+              this.secretCode = params['secretCode']
+            }
+            this.sessionId = params['sessionId'];
+            if (params['uniqueId'] != 'undefined' && params['uniqueId'] != undefined) {
+              this.uniqueId = params['uniqueId']
+            }
+            if (params['waiting_room_id'] != 'undefined' && params['waiting_room_id'] != undefined) {
+              this.waitingRoomId = params['waiting_room_id']
+            } else {
+              this.waitingRoomId = 0;
+            }
+            if (params['zipcode'] != 'undefined' && params['zipcode'] != undefined && params['patientId'] != 'undefined' && params['patientId'] != undefined) {
+    
+              this.zipcode = params['zipcode'];
+              this.patientId = params['patientId'];
+            }
+            if (params['county'] != 'undefined' && params['county'] != undefined) {
+              this.county = params['county'];
+            } else {
+              this.county = "";
+            }
+    
+            if (params['patientId'] != 'undefined' && params['patientId'] != undefined) {
+              if (this.patientId == 0) {
+                this.patientTitle = this.translateOrgSpecific.transform("AnonymousPatient");
+              }
+              else {
+                this.patientId = params['patientId'];
+                var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+                var appointmentId = this.userService.appointmentId ? this.userService.appointmentId : 0;
+                this.patientService.getPatientInfo(this.patientId, date, appointmentId).subscribe((patientinfo: any) => {
+                  this.patientTitle = patientinfo.displayName + ", "+patientinfo.age;
+                  this.patientdetails = patientinfo;
+                  this.appointmentDt = patientinfo.appointmentDt;
+                  this.expandCollapse();
+                });
+              }
+            }
+            if (params['zipcode'] != 'undefined' && params['zipcode'] != undefined) {
+              this.patientService.getUserContactInfo(this.zipcode, this.county).subscribe((info: any) => {
+                this.locationdetails = info;
+              })
+            }
+            this.patientService.getPatientNote(this.s_id).subscribe(
+              (note: any) => {
+                this.getNotes(note);
+              }
+            );
+    
+            let connected = this.apportisHubservice.connected.subscribe((status) => {
+              if (status && this.apportisHubservice.connection) {
+                this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any, sessionId: any) => {
+                  if (county != 'undefined' && county != undefined && county != null) {
+                    this.county = county;
+                  } else {
+                    this.county = "";
+                  }
+                  this.s_id = sessionId;
+                  this.patientService.getPatientNote(this.s_id).subscribe(
+                    (note: any) => {
+                      this.getNotes(note);
+                    }
+                  );
+                  if (zipcode != 'undefined' && zipcode != undefined && zipcode != null) {
+                    this.zipcode = zipcode
+                    this.patientService.getUserContactInfo(this.zipcode, this.county).subscribe((info: any) => {
+                      this.locationdetails = info;
+                    })
+                  }
+    
+                });
+    
+                this.apportisHubservice.connection.on('patientDeclinedAppointment', (obj: any) => {
+                  if (obj) {
+                    this.notifier.getConfig().behaviour.autoHide = 5000;
+                    this.notifier.notify('error', this.translateOrgSpecific.transform("ClientDeclinedTheCall"));
+                    setTimeout(() => {
+                      this.router.navigate(['/app/dashboard']);
+                    }, 1000);
+                  }
+    
+                });
+    
+              }
+            });
+    
+          }
+          else {
+            this.router.navigate(['/app/dashboard']);
+          }
+    
+        });
+    
+        this.timerConfig = new countUpTimerConfigModel();
+        this.timerConfig.timerClass = 'timer_class';
+        this.timerConfig.timerTexts = new timerTexts();
+        this.timerConfig.timerTexts.hourText = ":";
+        this.timerConfig.timerTexts.minuteText = ":";
+        this.timerConfig.timerTexts.secondsText = " ";
+        this.stopTimer();
+        this.countupTimerService.startTimer();
+        this.expandCollapse();
+    
+    
+      }
+    
+    
+    
+    
+      getOrganizationLogo() {
+        this.orgService.getCurrentOrganizationDetails().subscribe(
+          (data: any) => {
+            if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
+              this.themeService.orgLogoImageUrl.next(data.orgLogoUrl);
+              this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;
+            }
+            else {
+              //setting this as a default image for now. We will need to replace University_Hospital with a generic placeholder image if the organization doesn't have a logo.
+              this.themeService.orgLogoImageUrl.next('../../assets/logo.png')
+              this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;
+            }
+          }
+        )
+      }
+    
+      signOut() {
+        this.stopTimer();
+        this.apportisService.closeConenction();
+        this.userService.CurrentUser = null;
+        localStorage.clear();
+      }
+    
+    
+      stopTimer = () => {
+        this.countupTimerService.stopTimer();
+      }
+    
+      expandCollapse() {
+        $(document).ready(function () {
+          // Toggle plus minus icon on show hide of collapse element
+          $(".collapse").on('show.bs.collapse', function () {
+            $(this).prev(".card-header").find(".fa").removeClass("fa-plus").addClass("fa-minus");
+          }).on('hide.bs.collapse', function () {
+            $(this).prev(".card-header").find(".fa").removeClass("fa-minus").addClass("fa-plus");
+          });
+          // Add minus icon for collapse element which is open by default
+          $(".collapse.show").each(function () {
+            $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
+          });
+    
+          $('#leftslide1').click(function () {
+            $("#videoInfo").css("width", "50%");
+            $("#profileInfo").css("width", "50%"); 
+            // $("#navInfo").css("margin-right", "-260px");
+            // $("#navInfo").css("right", "260px");
+            $('#leftslide1').hide();
+            $(".timer-alignment").css("float", "right");
+          });
+          $('#rightslide1').click(function () {
+            $("#profileInfo").css("width", "0");
+            // $("#navInfo").css("margin-right", "0");
+            // $("#navInfo").css("right", "0");
+            $("#videoInfo").css("width", "100%");
+            $(".timer-alignment").css("float", "left");
+    
+            $('#leftslide1').show();
+          });
+    
+    
+        });
+      }
+    
+      openModelNotes() {
+        const dialogRef = this.modalService.open(ClinicianPopupComponent);
+        dialogRef.componentInstance.patientNote = this.patientNote;
+    
+      }
+    
+      saveNotes() {
+        this.toeditNotes = this.notes;
+    
+        var notesdetails = {
+          sessionID: this.s_id,
+          notes: this.notes,
+          createUserId: 0,
+          createdTs: "",
+          updateUserId: 0,
+          updatedTs: ""
         }
-        if (params['zipcode'] != 'undefined' && params['zipcode'] != undefined) {
-          this.patientService.getUserContactInfo(this.zipcode, this.county).subscribe((info: any) => {
-            this.locationdetails = info;
+    
+        if (!this.enableEdit) {
+          this.patientService.insertNotes(notesdetails).subscribe((res: any) => {
+            this.enableEdit = true;
+            this.isReadonly = true;
+            this.isNotesEmpty = true;
+            this.notes = "";
+            this.patientService.getPatientNote(this.s_id).subscribe(
+              (note: any) => {
+                this.getNotes(note);
+              }
+            );
+    
           })
         }
-        this.patientService.getPatientNote(this.s_id).subscribe(
-          (note: any) => {
-            this.getNotes(note);
-          }
-        );
-
-        let connected = this.apportisHubservice.connected.subscribe((status) => {
-          if (status && this.apportisHubservice.connection) {
-            this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any, sessionId: any) => {
-              if (county != 'undefined' && county != undefined && county != null) {
-                this.county = county;
-              } else {
-                this.county = "";
+        else {
+          this.patientService.updateNotes(notesdetails).subscribe((res: any) => {
+            this.isReadonly = true;
+            this.enableEdit = true;
+            this.isNotesEmpty = true;
+            this.notes = "";
+            this.patientService.getPatientNote(this.s_id).subscribe(
+              (note: any) => {
+                this.getNotes(note);
               }
-              this.s_id = sessionId;
+            );
+    
+          })
+        }
+    
+      }
+    
+      editNotes() {
+        this.isReadonly = false;
+        this.isNotesEmpty = false;
+        this.notes = this.toeditNotes;
+      }
+    
+      onRegister(): void {
+        const modalRef = this.modalService.open(PatientRegistrationComponent);
+        modalRef.result.then((result) => {
+          if (result) {
+            this.patientId = result.apportisUserId;
+            var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+            this.patientService.getPatientInfo(this.patientId, date, 0).subscribe((patientinfo: any) => {
+              this.patientTitle = patientinfo.displayName;
+              this.patientdetails = patientinfo;
+              this.appointmentDt = patientinfo.appointmentDt;
+            });
+            //update patientid
+            var details = {
+              secretCode: this.secretCode,
+              patientId: this.patientId
+            }
+            this.patientService.updateNotesAfterRegister(details).subscribe((res: any) => {
               this.patientService.getPatientNote(this.s_id).subscribe(
                 (note: any) => {
                   this.getNotes(note);
                 }
               );
-              ///getlocation
-              if (zipcode != 'undefined' && zipcode != undefined && zipcode != null) {
-                this.zipcode = zipcode
-                this.patientService.getUserContactInfo(this.zipcode, this.county).subscribe((info: any) => {
-                  this.locationdetails = info;
-                })
-              }
-
-            });
-
-            this.apportisHubservice.connection.on('patientDeclinedAppointment', (obj: any) => {
-              if (obj) {
-                this.notifier.getConfig().behaviour.autoHide = 5000;
-                this.notifier.notify('error', this.translateOrgSpecific.transform("ClientDeclinedTheCall"));
-                setTimeout(() => {
-                  this.router.navigate(['/app/dashboard']);
-                }, 1000);
-              }
-
-            });
-
+    
+            })
           }
-        });
-
-      }
-      else {
-        this.router.navigate(['/app/dashboard']);
-      }
-
-    });
-
-    this.timerConfig = new countUpTimerConfigModel();
-    this.timerConfig.timerClass = 'timer_class';
-    this.timerConfig.timerTexts = new timerTexts();
-    this.timerConfig.timerTexts.hourText = ":";
-    this.timerConfig.timerTexts.minuteText = ":";
-    this.timerConfig.timerTexts.secondsText = " ";
-    this.stopTimer();
-    this.countupTimerService.startTimer();
-    this.expandCollapse();
-
-
-    // this.getOrgisCAAorNot();
-  }
-
-
-  getOrganizationLogo() {
-    this.orgService.getCurrentOrganizationDetails().subscribe(
-      (data: any) => {
-        if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
-          this.themeService.orgLogoImageUrl.next(data.orgLogoUrl);
-          this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;
-        }
-        else {
-          //setting this as a default image for now. We will need to replace University_Hospital with a generic placeholder image if the organization doesn't have a logo.
-          this.themeService.orgLogoImageUrl.next('../../assets/logo.png')
-          this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;
-        }
-      }
-    )
-  }
-
-  signOut() {
-    this.stopTimer();
-    this.apportisService.closeConenction();
-    this.userService.CurrentUser = null;
-    localStorage.clear();
-  }
-
-
-  stopTimer = () => {
-    this.countupTimerService.stopTimer();
-  }
-
-  expandCollapse() {
-    $(document).ready(function () {
-      // $('#leftslide').hide();
-
-
-      // Toggle plus minus icon on show hide of collapse element
-      $(".collapse").on('show.bs.collapse', function () {
-        $(this).prev(".card-header").find(".fa").removeClass("fa-plus").addClass("fa-minus");
-      }).on('hide.bs.collapse', function () {
-        $(this).prev(".card-header").find(".fa").removeClass("fa-minus").addClass("fa-plus");
-      });
-      // Add minus icon for collapse element which is open by default
-      $(".collapse.show").each(function () {
-        $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
-      });
-
-      $('#leftslide').click(function () {
-        $("#videoInfo").css("width", "75%");
-        $("#navInfo").css("width", "25%");
-        // $("#navInfo").css("margin-right", "-260px");
-        // $("#navInfo").css("right", "260px");
-        $('#leftslide').hide();
-        $(".timer-alignment").css("float", "right");
-      });
-      $('#rightslide').click(function () {
-        $("#navInfo").css("width", "0");
-        // $("#navInfo").css("margin-right", "0");
-        // $("#navInfo").css("right", "0");
-        $("#videoInfo").css("width", "100%");
-        $(".timer-alignment").css("float", "left");
-
-        $('#leftslide').show();
-      });
-
-
-    });
-  }
-
-  openModelNotes() {
-    const dialogRef = this.modalService.open(ClinicianPopupComponent);
-    dialogRef.componentInstance.patientNote = this.patientNote;
-
-  }
-
-  saveNotes() {
-    this.toeditNotes = this.notes;
-
-    var notesdetails = {
-      sessionID: this.s_id,
-      notes: this.notes,
-      createUserId: 0,
-      createdTs: "",
-      updateUserId: 0,
-      updatedTs: ""
-    }
-
-    if (!this.enableEdit) {
-      this.patientService.insertNotes(notesdetails).subscribe((res: any) => {
-        this.enableEdit = true;
-        this.isReadonly = true;
-        this.isNotesEmpty = true;
-        this.notes = "";
-        this.patientService.getPatientNote(this.s_id).subscribe(
-          (note: any) => {
-            this.getNotes(note);
-          }
-        );
-
-      })
-    }
-    else {
-      this.patientService.updateNotes(notesdetails).subscribe((res: any) => {
-        this.isReadonly = true;
-        this.enableEdit = true;
-        this.isNotesEmpty = true;
-        this.notes = "";
-        this.patientService.getPatientNote(this.s_id).subscribe(
-          (note: any) => {
-            this.getNotes(note);
-          }
-        );
-
-      })
-    }
-
-  }
-
-  editNotes() {
-    this.isReadonly = false;
-    this.isNotesEmpty = false;
-    this.notes = this.toeditNotes;
-  }
-
-  onRegister(): void {
-    const modalRef = this.modalService.open(PatientRegistrationComponent);
-    modalRef.result.then((result) => {
-      if (result) {
-        this.patientId = result.apportisUserId;
-        var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-        this.patientService.getPatientInfo(this.patientId, date, 0).subscribe((patientinfo: any) => {
-          this.patientTitle = patientinfo.displayName;
-          this.patientdetails = patientinfo;
-          this.appointmentDt = patientinfo.appointmentDt;
-        });
-        //update patientid
-        var details = {
-          secretCode: this.secretCode,
-          patientId: this.patientId
-        }
-        this.patientService.updateNotesAfterRegister(details).subscribe((res: any) => {
-          this.patientService.getPatientNote(this.s_id).subscribe(
-            (note: any) => {
-              this.getNotes(note);
-            }
-          );
-
         })
       }
-    })
-  }
-
-  onBookAppointment() {
-    const dialogRef = this.modalService.open(BookAppointmentComponent, { size: 'lg', windowClass: 'modalstyle' });
-    dialogRef.componentInstance.data = { patient_id: this.patientId, appointment_id: this.patientdetails.appointmentId };
-    dialogRef.result.then((result) => {
-      var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-      var appointmentId = this.userService.appointmentId ? this.userService.appointmentId : 0;
-      this.patientService.getPatientInfo(this.patientId, date, appointmentId).subscribe((patientinfo: any) => {
-        this.patientTitle = patientinfo.displayName;
-        this.patientdetails = patientinfo;
-        this.appointmentDt = patientinfo.appointmentDt;
-      });
-    })
-
-  }
-
-  invitepopup() {
-    const dialogRef = this.modalService.open(InvitePopupComponent, { size: 'lg', windowClass: 'invitestyle' });
-    dialogRef.componentInstance.data = { sessionId: this.sessionId, s_id: this.s_id, uniqueId: this.uniqueId };
-    dialogRef.result.then((result) => {
-
-    });
-
-  }
-
-
-
-  infoclick() {
-    this.videocall.flexlayout();
-  }
-
-  getNotes(notes) {
-    this.patientNote = notes;
-    if (this.patientNote.length > 0) {
-      this.patientNote.forEach(element => {
-        var temp = new Date(element.appointmentDate).toLocaleString("en-US")
-        element.appointmentDate = new Date(temp + ' UTC');
-      });
+    
+      onBookAppointment() {
+        const dialogRef = this.modalService.open(BookAppointmentComponent, { size: 'lg', windowClass: 'modalstyle' });
+        dialogRef.componentInstance.data = { patient_id: this.patientId, appointment_id: this.patientdetails.appointmentId };
+        dialogRef.result.then((result) => {
+          var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+          var appointmentId = this.userService.appointmentId ? this.userService.appointmentId : 0;
+          this.patientService.getPatientInfo(this.patientId, date, appointmentId).subscribe((patientinfo: any) => {
+            this.patientTitle = patientinfo.displayName;
+            this.patientdetails = patientinfo;
+            this.appointmentDt = patientinfo.appointmentDt;
+          });
+        })
+    
+      }
+    
+      invitepopup() {
+        const dialogRef = this.modalService.open(InvitePopupComponent, { size: 'lg', windowClass: 'invitestyle' });
+        dialogRef.componentInstance.data = { sessionId: this.sessionId, s_id: this.s_id, uniqueId: this.uniqueId };
+        dialogRef.result.then((result) => {
+    
+        });
+    
+      }
+    
+    
+    
+      infoclick() {
+        this.videocall.flexlayout();
+      }
+    
+      getNotes(notes) {
+        this.patientNote = notes;
+        if (this.patientNote.length > 0) {
+          this.patientNote.forEach(element => {
+            var temp = new Date(element.appointmentDate).toLocaleString("en-US")
+            element.appointmentDate = new Date(temp + ' UTC');
+          });
+        }
+        this.filternotes = this.patientNote.slice(0, 2);
+      }
+    
+      textAreaEmpty() {
+        if (this.notes.trim() == '') {
+          this.isNotesEmpty = true;
+        }
+        else {
+          this.isNotesEmpty = false;
+        }
+      }
+    
+    
+    
     }
-    this.filternotes = this.patientNote.slice(0, 2);
-  }
-
-  textAreaEmpty() {
-    if (this.notes.trim() == '') {
-      this.isNotesEmpty = true;
-    }
-    else {
-      this.isNotesEmpty = false;
-    }
-  }
-
-
-
-}
-
+    
