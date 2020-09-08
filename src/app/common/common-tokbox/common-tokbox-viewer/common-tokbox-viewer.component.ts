@@ -94,20 +94,20 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                   alert(err.message);
                 }
               });
-            this.layout();
-            this.changeDetectorRef.detectChanges();
-            this.is_Patient = false;
-            //notification for subscriber
-            
+
+            ////notification for subscriber
             this.subscriber.on({
               disconnected: function(event) {
                 _this.notifier.notify('error', 'Stream has been disconnected unexpectedly. Attempting to automatically reconnect...');
               },
               connected: function(event) {
-                _this.notifier.notify('error', 'Stream has been connected');
+                //_this.notifier.notify('error', 'Stream has been connected');
               }
             });
-
+            ///
+            this.layout();
+            this.changeDetectorRef.detectChanges();
+            this.is_Patient = false;
           });
           // this.session.on("sessionDisconnected", function (event) {
           //   _this.session.unpublish(this.publisher);

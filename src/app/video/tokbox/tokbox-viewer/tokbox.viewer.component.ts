@@ -179,8 +179,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                     alert(err.message);
                                 }
                             });
-                            this.layout();
-                            this.changeDetectorRef.detectChanges();
                             //           //notification for subscriber
 
                             this.subscriber.on({
@@ -188,9 +186,11 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                     _this.notifier.notify('error', 'Stream has been disconnected unexpectedly. Attempting to automatically reconnect...');
                                 },
                                 connected: function (event) {
-                                 //   _this.notifier.notify('error', 'Stream has been connected');
+                                    //   _this.notifier.notify('error', 'Stream has been connected');
                                 }
                             });
+                            this.layout();
+                            this.changeDetectorRef.detectChanges();
                         });
                         this.session.on("sessionDisconnected", (event) => {
                             _this.publisher.disconnect();
