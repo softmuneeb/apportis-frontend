@@ -181,14 +181,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             });
                             //           //notification for subscriber
 
-                            this.subscriber.on({
-                                disconnected: function (event) {
-                                    _this.notifier.notify('error', 'Stream has been disconnected unexpectedly. Attempting to automatically reconnect...');
-                                },
-                                connected: function (event) {
-                                    //   _this.notifier.notify('error', 'Stream has been connected');
-                                }
-                            });
+                            // this.subscriber.on({
+                            //     disconnected: function (event) {
+                            //         _this.notifier.notify('error', 'Stream has been disconnected unexpectedly. Attempting to automatically reconnect...');
+                            //     },
+                            //     connected: function (event) {
+                            //         //   _this.notifier.notify('error', 'Stream has been connected');
+                            //     }
+                            // });
                             this.layout();
                             this.changeDetectorRef.detectChanges();
                         });
@@ -216,22 +216,17 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         //     }, 3000);
                         // });
                         this.session.on('streamDestroyed', (event) => {
-                            // setTimeout(() => {
-                            //this.ngZone.run(() => {
-                            if (event.reason === 'networkDisconnected') {
-                                event.preventDefault();
-                                var subscribers = session.getSubscribersForStream(event.stream);
-                                if (subscribers.length > 0) {
-                                    var subscriber = document.getElementById(subscribers[0].id);
-                                    // Display error message inside the Subscriber
-                                    subscriber.innerHTML = 'Other party lost their connection.';
-                                    event.preventDefault();   // Prevent the Subscriber from being removed
-                                }
-                            }
-                            console.log(event.reason);
+                            // if (event.reason === 'networkDisconnected') {
+                            //     event.preventDefault();
+                            //     var subscribers = session.getSubscribersForStream(event.stream);
+                            //     if (subscribers.length > 0) {
+                            //         var subscriber = document.getElementById(subscribers[0].id);
+                            //         // Display error message inside the Subscriber
+                            //         subscriber.innerHTML = 'Other party lost their connection.';
+                            //         event.preventDefault();   // Prevent the Subscriber from being removed
+                            //     }
+                            // }
                             _this.flexlayout();
-                            //});
-                            //}, 3000);
                         });
                     })
                         .then(() => this.tokboxService.connect().then(() => {
