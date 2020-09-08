@@ -57,6 +57,7 @@ export class UserListComponent implements OnInit {
 
 
   getUserList() {
+    debugger;
     if (this.role == null || this.role == undefined || this.role == '0') {
       this.role = '';
     }
@@ -74,12 +75,16 @@ export class UserListComponent implements OnInit {
     this.adminService.getApplicationRole().subscribe(
       (data: any) => {
                 this.roleList = data;
+                console.log("data",data);
         this.roleList.forEach(element => {
           element.role_name = this.orgSpecificPipe.transform(element.role_name)
       });
         if (this.app_user_role != Constants.sysadmin) {
           this.roleList.push(emptyRole);
-          this.role = this.roleList[0].application_role_id;
+          debugger;
+          var index = this.roleList.indexOf(emptyRole)
+
+          this.role = this.roleList[index].application_role_id;
         }
         else {
           this.role = this.roleList[0].application_role_id;
@@ -106,9 +111,11 @@ export class UserListComponent implements OnInit {
   delete() {
     this.userService.deleteUser(this.itemTobeDeleted.apportisUserId).subscribe(
       (data: any) => {
-        this.getUserList();
         if (data.status == Constants.Success) {
-          this.notifier.notify('success', this.orgSpecificPipe.transform("UserHasBeenDeleted"))
+          debugger;
+          this.notifier.notify('success', this.orgSpecificPipe.transform("UserHasBeenDeleted"));
+          this.getUserList();
+
         }
         else if (data.status == Constants.Exists) {
           this.notifier.notify('error', this.orgSpecificPipe.transform("DeleteUserErrorMessageRelatedAppoinment"))
