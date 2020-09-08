@@ -97,6 +97,17 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.layout();
             this.changeDetectorRef.detectChanges();
             this.is_Patient = false;
+            //notification for subscriber
+            
+            this.subscriber.on({
+              disconnected: function(event) {
+                _this.notifier.notify('error', 'Stream has been disconnected unexpectedly. Attempting to automatically reconnect...');
+              },
+              connected: function(event) {
+                _this.notifier.notify('error', 'Stream has been connected');
+              }
+            });
+
           });
           // this.session.on("sessionDisconnected", function (event) {
           //   _this.session.unpublish(this.publisher);
@@ -108,6 +119,21 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             sessionReconnected: function(event) {
                 _this.notifier.notify('success', 'Reconnected to the session.');
             },
+            // signal: function(event) {
+            //   if (event.from == session.connection) {
+            //     var fromStr = 'from you'
+            //   } else {
+            //     fromStr = 'from another client'
+            //   }
+            //   var msg="";
+            //   var timeStamp = new Date().toLocaleString()
+            //   timeStamp = timeStamp.substring(timeStamp.indexOf(',') + 2);
+            //   msg = timeStamp
+            //     + ' - Signal received ' + fromStr + '.<br>' 
+            //     + msg;
+            //     _this.notifier.notify('warning', msg);
+            //     console.log(msg);
+            // }
             // sessionDisconnected: function(event) {
             //     _this.notifier.notify('warning', 'Disconnected from the session.');
             // },

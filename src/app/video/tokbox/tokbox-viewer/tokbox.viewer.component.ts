@@ -181,6 +181,16 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             });
                             this.layout();
                             this.changeDetectorRef.detectChanges();
+                            //           //notification for subscriber
+
+                            this.subscriber.on({
+                                disconnected: function (event) {
+                                    _this.notifier.notify('error', 'Stream has been disconnected unexpectedly. Attempting to automatically reconnect...');
+                                },
+                                connected: function (event) {
+                                 //   _this.notifier.notify('error', 'Stream has been connected');
+                                }
+                            });
                         });
                         this.session.on("sessionDisconnected", (event) => {
                             _this.publisher.disconnect();
@@ -189,15 +199,15 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             }, 3000);
                         });
                         this.session.on({
-                            sessionReconnecting: function(event) {
+                            sessionReconnecting: function (event) {
                                 _this.notifier.notify('error', 'Disconnected from the session. Attempting to reconnect...');
                             },
-                            sessionReconnected: function(event) {
+                            sessionReconnected: function (event) {
                                 _this.notifier.notify('success', 'Reconnected to the session.');
                             },
-                            sessionDisconnected: function(event) {
-                                _this.notifier.notify('warning', 'Disconnected from the session.');
-                            },
+                            // sessionDisconnected: function (event) {
+                            //     _this.notifier.notify('warning', 'Disconnected from the session.');
+                            // },
                         });
                         // this.session.on("connectionDestroyed ", function (event) {
                         //     _this.publisher.disconnect();
@@ -206,10 +216,10 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         //     }, 3000);
                         // });
                         this.session.on('streamDestroyed', (event) => {
-                           // setTimeout(() => {
-                                //this.ngZone.run(() => {
-                                    _this.flexlayout();
-                                //});
+                            // setTimeout(() => {
+                            //this.ngZone.run(() => {
+                            _this.flexlayout();
+                            //});
                             //}, 3000);
                         });
                     })
