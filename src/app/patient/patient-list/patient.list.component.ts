@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit ,ChangeDetectorRef } from '@angular/core';
 import { PatientService } from '../patient.service';
 import { Router } from '@angular/router';
 import { AdminService } from 'src/app/user/admin.service';
@@ -13,7 +13,7 @@ import { Role } from 'src/app/common';
 import { DatePipe } from '@angular/common';
 import { ExportService } from 'src/app/export.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-
+declare var $: any;
 
 @Component({
   selector: 'app-patient.list',
@@ -21,11 +21,13 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
   styleUrls: ['./patient.list.component.css']
 })
 export class PatientListComponent implements OnInit {
-  public clinicList: any[] = null;
+  public clinicList: any[] = [];
   public patients: any[];
   public patientName: string = '';
   public clinicId: number = 0;
   public patientNote: any = [];
+  layout;
+  clTimeout;
 
   //Check and item for delete
   deleteConfirm: boolean = false;
@@ -49,7 +51,8 @@ export class PatientListComponent implements OnInit {
     , private userService: UserService
     , private exportService: ExportService
     , private translateOrgSpecific: TranslateOrgSpecificPipe
-    , public datepipe: DatePipe) { }
+    , public datepipe: DatePipe,
+     private changeDetectorRef: ChangeDetectorRef) { }
 
   ngOnInit(): void {
 
@@ -57,6 +60,7 @@ export class PatientListComponent implements OnInit {
     this.loadClinics();
     this.loadPatients();
     this.getOrgisCAAorNot();
+    this.expandCollapse();
 
 
 
@@ -82,29 +86,45 @@ export class PatientListComponent implements OnInit {
   }
 
 
-  public patientNameChanged() {
-    this.loadPatients();
-  }
+  // public patientNameChanged() {
+  //   this.loadPatients();
+  // }
 
   private loadPatients() {
-    this.patientService.getPatients(this.patientName, this.clinicId).subscribe((data: any) => {
+debugger
+    
+    this.patientService.getPatients(this.patientName, this.clinicId!=-1  ?this.clinicId:0).subscribe((data: any) => {
       this.patients = data;
     });
   }
 
-  public clinicChanged() {
-    setTimeout(() => {
-      this.loadPatients();
-    });
-  }
+  // public clinicChanged() {
+  //   setTimeout(() => {
+  //     this.loadPatients();
+  //   });
+  // }
 
   public editUser(element) {
     this.router.navigate(['/app/patient/info', element.patientId]);
   }
   loadClinics() {
+    debugger;
+    var allClinics =    { 'clinicName':Constants.All, 'clinicId': -1 };
     this.adminService.getClinicList().subscribe(
       (data: any) => {
-        this.clinicList = data;
+        if(data){
+          this.clinicList = data;
+          console.log("cliniclist",this.clinicList)
+          this.clinicList.push(allClinics);
+          var index = this.clinicList.indexOf(allClinics)
+        this.clinicId=this.clinicList[index].clinicId;
+          
+        }
+
+
+ 
+    
+         
       }
     )
   }
@@ -411,6 +431,57 @@ export class PatientListComponent implements OnInit {
     });
 
   }
+  infoclick() {
+    var _this = this;
+    ///window.dispatchEvent(new Event('resize'));
+    clearTimeout(_this.clTimeout);
+    _this.clTimeout = setTimeout(function () {
+      if (_this.layout != undefined) {
+        _this.layout();
+        _this.changeDetectorRef.detectChanges();
+      }
+    }, 1000);
+  }
 
+  expandCollapse() {
+    $(document).ready(function () {
+      debugger;
+      // Toggle plus minus icon on show hide of collapse element
+      $(".collapse").on('show.bs.collapse', function () {
+        $(this).prev(".card-header").find(".fa").removeClass("fa-plus").addClass("fa-minus");
+      }).on('hide.bs.collapse', function () {
+        $(this).prev(".card-header").find(".fa").removeClass("fa-minus").addClass("fa-plus");
+      });
+      // Add minus icon for collapse element which is open by default
+      $(".collapse.show").each(function () {
+        $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
+      });
+
+      //default
+
+      $('#leftslide').click(function () {
+        $("#navInfo").css("display","block")
+        $("#videoInfo").css("width", "75%");
+        $("#navInfo").css("width", "25%");
+        $('#leftslide').hide();
+        // $("#videoInfo").addClass("rightSlideborder")
+
+      });
+      $('#rightslide').click(function () {
+        $("#navInfo").css("width", "0%");
+        $("#navInfo").css("display","none")
+        $("#videoInfo").css("width", "100%");
+        $('#leftslide').show();
+        // $("#videoInfo").removeClass("rightSlideborder")
+
+      });
+
+    });
+  }
+
+  getpatientList(){
+    this.loadPatients();
+
+  }
 
 }
