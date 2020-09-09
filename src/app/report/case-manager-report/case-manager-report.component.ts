@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { ReportService } from '../report.service';
 import { Constants } from 'src/app/app.constants';
@@ -41,9 +41,6 @@ export class CaseManagerReportComponent implements OnInit {
   totalCount: number = 0;
   peopleCountBy: string = Constants.ByBoth;
 
-  layout;
-  clTimeout;
-
 
   constructor(private appointmentService: AppointmentService
     , private reportService: ReportService
@@ -51,7 +48,6 @@ export class CaseManagerReportComponent implements OnInit {
     , public datepipe: DatePipe
     , private orgSpecificPipe: TranslateOrgSpecificPipe
     , private notifier: NotifierService
-    , private changeDetectorRef: ChangeDetectorRef
   ) { }
 
   ngOnInit() {
@@ -236,16 +232,6 @@ export class CaseManagerReportComponent implements OnInit {
     });
   }
 
-  infoclick() {
-    var _this = this;
-    ///window.dispatchEvent(new Event('resize'));
-    clearTimeout(_this.clTimeout);
-    _this.clTimeout = setTimeout(function () {
-      if (_this.layout != undefined) {
-        _this.layout();
-        _this.changeDetectorRef.detectChanges();
-      }
-    }, 1000);
-  }
+ 
 
 }
