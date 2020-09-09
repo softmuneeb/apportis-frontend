@@ -8,6 +8,7 @@ import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Role } from 'src/app/common';
+declare var $: any;
 
 @Component({
   selector: 'app-user-list',
@@ -24,7 +25,7 @@ export class UserListComponent implements OnInit {
   firstName: string = '';
   lastName: string = '';
   role: string = '';
-
+  status: string = '';
   disColumn: boolean;
 
   app_user_role: string;
@@ -34,17 +35,21 @@ export class UserListComponent implements OnInit {
   resendInvitationConfirm: boolean = false;
   userData: any = null;
   roleList :any[];
+  statusList: any[]=[{id:1,value:'Active'},{id:2,value:'Inactive'},{id:3, value:'All'}];
+  showCol: boolean = true;
+
   constructor(
     private userService: UserService
     , private adminService: AdminService
     , private router: Router
-    , private notifier: NotifierService,
-    private orgSpecificPipe: TranslateOrgSpecificPipe,
+    , private notifier: NotifierService
+    , private orgSpecificPipe: TranslateOrgSpecificPipe
   ) { }
 
   ngOnInit() {
     this.userinfo();
     this.getUserList();
+    this.expandCollapse();
   }
   //  To get Appuser Role
   userinfo() {
@@ -61,7 +66,7 @@ export class UserListComponent implements OnInit {
     if (this.role == null || this.role == undefined || this.role == '0') {
       this.role = '';
     }
-    this.adminService.getUserList(this.firstName, this.lastName, this.role).subscribe(
+    this.adminService.getUserList(this.firstName, this.lastName, this.role, this.status).subscribe(
       (data: any) => {
         this.userList = data;
         this.displayColumn();
@@ -157,4 +162,38 @@ export class UserListComponent implements OnInit {
       }
     )
   }
+
+
+
+  expandCollapse() {
+    $(document).ready(function () {
+     
+
+      $('#leftslide').click(function () {
+        $("#navInfo").css("width", "25%");
+        $("#videoInfo").css("width", "75%");
+        $('#leftslide').hide();
+        $("#rowbody").css("display", "block")
+        $("#rowheader").css("display", "block")
+       // $("#videoInfo").addClass("rightSlideborder")
+        
+      });
+      $('#rightslide').click(function () {
+        $("#navInfo").css("width", "0%");
+        $("#videoInfo").css("width", "100%");
+        $('#leftslide').show();
+        $("#rowheader").css("display", "none")
+        $("#rowbody").css("display", "none")
+       // $("#videoInfo").removeClass("rightSlideborder")
+       
+      });
+
+    });
+  }
+
+
+  onClickRight(){
+    this.showCol = !this.showCol;
+  }
+
 }

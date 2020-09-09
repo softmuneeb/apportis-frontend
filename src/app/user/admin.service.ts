@@ -44,11 +44,12 @@ export class AdminService {
     return this.http.get(this.orgApiUrl + "/clinic/" + id);
   }
 
-  getUserList(firstname: string, lastname: string, role: string) {
+  getUserList(firstname: string, lastname: string, role: string, status: string) {
     let formdata = new FormData();
     formdata.append('firstname', firstname);
     formdata.append('lastname', lastname);
     formdata.append('role', role.toString());
+    formdata.append('status', status);
     return this.http.post(this.userApiUrl + "/list", formdata);
   }
 

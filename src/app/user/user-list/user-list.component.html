@@ -1,77 +1,110 @@
-<div class="row page-header">
-  <div class="col-md-3">
-    <span>{{ 'Users' | translateOrgSpecific }}</span>
-  </div>
+<div id="home">
+  <div class="videoInfo" id="videoInfo" style="float:left">
+    <div class="row page-header">
+      <div class="col-md-3">
+        <span>{{ 'Users' | translateOrgSpecific }}</span>
+      </div>
 
-  <div class="text-center col-md-9" align="left">
-    <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="edituser">
-      <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
-      {{ 'User' | translateOrgSpecific }}</button>
-  </div>
-</div>
+      <div class="text-center col-md-8" align="left">
+        <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="edituser">
+          <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+          {{ 'User' | translateOrgSpecific }}</button>
+      </div>
 
-<div class="container mt-4 overflow-x:auto">
-  <div class="row">
-    <div class="col-md-4">
-      <label for="firstName" class="control-label label-page">{{ 'FirstName' | translateOrgSpecific }}</label>
-      <input name="firstName" type="text" class="form-control" id="firstName" [(ngModel)]="firstName">
+      <div class="col-md-1 " id="leftslide" style="font-size:18px;cursor: pointer;padding-top: 8px">
+        <img src="../../assets/filter.png" width="20px" height="20px" type="button" (click)="onClickRight()"
+          style="float: right;">
+
+      </div>
+
+
     </div>
-    <div class="col-md-4">
-      <label for="address" class="control-label label-page">{{ 'LastName' | translateOrgSpecific }}</label>
-      <input name="address" type="text" class="form-control" id="address" [(ngModel)]="lastName">
+
+     <div style="margin:15px; overflow-x:auto;" *ngIf="disColumn">
+
+
+      <table class="table table-striped table-sm ">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Name' | translateOrgSpecific }}</th>
+            <th scope="col">{{ 'Email' | translateOrgSpecific }}</th>
+            <th scope="col" *ngIf="showCol">{{ 'Role' | translateOrgSpecific }}</th>
+            <th scope="col" *ngIf="showCol">{{ 'Status' | translateOrgSpecific }}</th>
+            <th scope="col" class="Action-css">{{ 'Action' | translateOrgSpecific }}</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr *ngFor="let ulObj of userList; index as i">
+            <td> {{ulObj.firstName}} {{ulObj.lastName}} </td>
+            <td> {{ulObj.email}} </td>
+            <td *ngIf="showCol"> {{ulObj.roleName | translateOrgSpecific}} </td>
+            <td *ngIf="showCol"> {{ulObj.isActive?"Active":"Inactive"}} </td>
+            <td>
+              <a title="Edit" class="grid-link">
+                <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true" (click)="edit(ulObj)"></i></span>
+              </a>
+              <a title="Delete" class="grid-link">
+                <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
+                    (click)="confirmDelete(ulObj)"></i></span>
+              </a>&nbsp;
+              <a title="Resend Invite" class="grid-link" *ngIf="!ulObj.isActive">
+                <span class="grid-icon">
+                  <i class="fas fa-redo-alt" aria-hidden="true" (click)="resendInvitation(ulObj)"></i>
+                </span>
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+
     </div>
-    <div class="col-md-4">
-      <label for="role" class="control-label label-page">{{ 'Roles' | translateOrgSpecific }}</label>
-      <ejs-dropdownlist [dataSource]='roleList' [fields]="{text: 'role_name', value: 'application_role_id'}"
-        [(ngModel)]="role" [placeholder]="'Select'"></ejs-dropdownlist>
-    </div>
+
+
   </div>
 
-  <div class="pt-3 pb-3" align="right">
-    <button (click)="getUserList()" class="btn btn-sm btn-apportis-tertiary"
-      type="submit">{{ 'Apply' | translateOrgSpecific }}</button>
+  <div class="nopadding" id="navInfo" style="float: right;">
+    <div class="row nav-header" id="rowheader" style="display:none;">
+      <div class="col-md-12">
+        <span id="rightslide">
+          <img src="../../assets/filter.png" width="20px" height="20px" type="button" (click)="onClickRight()">
+        </span>
+        {{'Filter' | translateOrgSpecific}}
+      </div>
+    </div>
+    <div class="row  filter-border" id="rowbody" style="display:none;">
+      <div>
+
+        <div class="col-md-12 form-group">
+          <label for="firstName" class="control-label label-page">{{ 'FirstName' | translateOrgSpecific }}</label>
+          <input name="firstName" type="text" class="form-control" id="firstName" [(ngModel)]="firstName">
+        </div>
+
+        <div class="col-md-12 form-group">
+          <label for="address" class="control-label label-page">{{ 'LastName' | translateOrgSpecific }}</label>
+          <input name="address" type="text" class="form-control" id="address" [(ngModel)]="lastName">
+        </div>
+        <div class="col-md-12 form-group">
+          <label for="role" class="control-label label-page">{{ 'Roles' | translateOrgSpecific }}</label>
+          <ejs-dropdownlist [dataSource]='roleList' [fields]="{text: 'role_name', value: 'application_role_id'}"
+            [(ngModel)]="role" [placeholder]="'Select'"></ejs-dropdownlist>
+        </div>
+        <div class="col-md-12 form-group">
+          <label for="role" class="control-label label-page">{{ 'Status' | translateOrgSpecific }}</label>
+          <ejs-dropdownlist [dataSource]='statusList' [fields]="{text: 'value', value: 'value'}" [(ngModel)]="status"
+            [placeholder]="'Select'"></ejs-dropdownlist>
+        </div>
+
+        <div class="col-md-12 gobtn">
+          <button style="width:85px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
+            (click)="getUserList()">{{ 'Filter' | translateOrgSpecific  |titlecase}}</button>
+        </div>
+
+      </div>
+
+    </div>
   </div>
-</div>
-
-<div style="margin:15px; overflow-x:auto;" *ngIf="disColumn">
-
-
-  <table class="table table-striped table-sm ">
-    <thead>
-      <tr>
-        <th scope="col">{{ 'Name' | translateOrgSpecific }}</th>
-        <th scope="col">{{ 'Email' | translateOrgSpecific }}</th>
-        <th scope="col">{{ 'Role' | translateOrgSpecific }}</th>
-        <th scope="col">{{ 'Status' | translateOrgSpecific }}</th>
-        <th scope="col" class="Action-css">{{ 'Action' | translateOrgSpecific }}</th>
-      </tr>
-    </thead>
-    <tbody>
-
-      <tr *ngFor="let ulObj of userList; index as i">
-        <td> {{ulObj.firstName}} {{ulObj.lastName}} </td>
-        <td> {{ulObj.email}} </td>
-        <td> {{ulObj.roleName | translateOrgSpecific}} </td>
-        <td> {{ulObj.isActive?"Active":"Inactive"}} </td>
-        <td>
-          <a title="Edit" class="grid-link">
-            <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true" (click)="edit(ulObj)"></i></span>
-          </a>
-          <a title="Delete" class="grid-link">
-            <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
-                (click)="confirmDelete(ulObj)"></i></span>
-          </a>&nbsp;
-          <a title="Resend Invite" class="grid-link" *ngIf="!ulObj.isActive">
-            <span class="grid-icon">
-              <!-- <i class="fa fa-paper-plane" aria-hidden="true"></i> -->
-              <i class="fas fa-redo-alt" aria-hidden="true" (click)="resendInvitation(ulObj)"></i>
-            </span>
-          </a>
-        </td>
-      </tr>
-    </tbody>
-  </table>
-
 
 </div>
 
