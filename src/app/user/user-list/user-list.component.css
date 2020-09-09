@@ -20,7 +20,13 @@
        }
 }
 
-
+@media  (max-width: 767px)
+{
+  .nav-header
+{
+  padding-top: 32px !important;
+}
+}
 
 
 /* filter based css */
