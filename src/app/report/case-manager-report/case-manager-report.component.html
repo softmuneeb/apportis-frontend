@@ -120,7 +120,7 @@
         {{'Filter' | translateOrgSpecific}}
       </div>
     </div>
-    <div class="row filter-border" id="rowbody" style="display:none; ">
+    <div class="row " id="rowbody" style="display:none; ">
       <div class="col-md-12 form-group" *ngIf="isCountyFilter">
         <label class="control-label labels">{{'County' | translateOrgSpecific }}</label>
         <multi-select-dropdown MultiSelectRequired #county="ngModel" name="county" [textField]="'name'"

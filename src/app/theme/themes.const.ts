@@ -63,6 +63,20 @@ export const themes = {
       '--btn-apportis-secondary': '#800000',  
       '--btn-close-color': '#903737',
     },
+
+    Pearson: {
+      '--background-primary' : '#2d803a',
+      '--background-secondary' : '#be9539',
+      '--background-tertiary' : '#1a1a18',
+      '--foreground-color-primary':'#777777',
+      '--foreground-color-secondary':'#2d803a', 
+      '--btn-apportis-color': '#1a1a18',
+      '--btn-apportis-secondary': '#2d803a',  
+      '--btn-close-color': '#903737',
+      '--btn-hover-color':'#be9539'
+    },
+
+    
     
   };
   

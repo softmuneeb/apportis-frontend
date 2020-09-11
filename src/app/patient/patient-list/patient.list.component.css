@@ -70,11 +70,6 @@
   padding-top: 24px;
       }  
 
-.filter-border{
-   border-left: solid;
-   border-left-color: var(--background-primary);
-   border-left-width: 2px;
-}
 
  .gobtn{
    margin-top: 40px;

@@ -86,6 +86,10 @@ body {
 .btn-apportis-tertiary {
     background-color: var(--btn-apportis-color);
     color: #ffffff;
+
+}
+.btn-apportis-tertiary:hover{
+ color:    var(--btn-hover-color);
 }
 
 .btn-apportis-outline-primary-theme{
