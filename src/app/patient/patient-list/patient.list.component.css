@@ -6,7 +6,7 @@
 {
   .nav-header
 {
-  padding-top: 32px !important;
+  padding-top: 38px !important;
 }
 }
 
@@ -15,6 +15,10 @@
   .col3
 {
   display: none;
+}
+.nav-header
+{
+  padding-bottom: 8px !important;
 }
 }
 /* //filterCss */
@@ -55,14 +59,15 @@
   background-color: var(--background-primary);
   color: #ffffff;
   font-size: 16px;
-  padding-top: 8px;
+  padding-top: 14px;
   padding-right: 1rem;
-  padding-bottom: 10px;
+  padding-bottom: 4px;
   height: 100%;
 }
 @-moz-document url-prefix() {
-  .nav-header{    
-      padding-top: 0.4rem !important;        
+  .page-header{    
+    padding-bottom: 4px !important;
+
   }
 }  
 
