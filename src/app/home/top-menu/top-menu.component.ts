@@ -64,6 +64,9 @@ export class TopMenuComponent implements OnInit {
   PatientLabel: string = Constants.Patient;
   is_Caa: boolean = false;
   is_CaseManagement: boolean = true;
+  logoHeight: any = 50;
+  logoWidth: any = 130;
+
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
     , private router: Router
@@ -574,6 +577,12 @@ export class TopMenuComponent implements OnInit {
         if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
           this.themeService.orgLogoImageUrl.next(data.orgLogoUrl);
           this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;
+          if(data.appLogoHeight){
+            this.logoHeight = data.appLogoHeight;
+          }
+          if(data.appLogoWidth){
+            this.logoWidth = data.appLogoWidth;
+          }
         }
         else {
           //setting this as a default image for now. We will need to replace University_Hospital with a generic placeholder image if the organization doesn't have a logo.

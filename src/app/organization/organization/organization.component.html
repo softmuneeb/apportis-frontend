@@ -98,6 +98,58 @@
 
         </div>
     </div>
+
+
+
+    <div class="row" *ngIf="showDetails && isImageSet">
+        <div class="col-md-3 form-group dimension">
+            <label class="control-label label-page">Application Logo</label>
+        </div>
+        <div class="col-md-8 form-group">
+            <div class="row">
+            <div class="col-md-4 form-group">
+                <label class="control-label label-page">Height (in pixels)</label>
+                <input name="ht" #ht="ngModel" style="width: 100%; " type="number" max="50" (input)="onChangeDimension()"
+                [(ngModel)]="appLogoheight" class="form-control-theme textbox-height-class " >
+                <span class="control-label label-page" *ngIf="applogoHeightError" style="color: red;">* Height should not exceed 50px </span>
+            </div>
+            <div class="col-md-4 form-group">
+                <label class="control-label label-page">Width (in pixels)</label>
+                <input name="wt" #ht="ngModel" style="width: 100%; " type="number" max="130" (input)="onChangeDimension()"
+                [(ngModel)]="appLogowidth" class="form-control-theme textbox-height-class " >
+                <span class="control-label label-page" *ngIf="appLogoWidthError" style="color: red;">* Width should not exceed 130px </span>
+            </div>
+        </div>
+        </div>
+    </div>
+
+
+
+    <div class="row" *ngIf="showDetails && isImageSet">
+        <div class="col-md-3 form-group dimension">
+            <label class="control-label label-page">Sign in Logo</label>
+        </div>
+        <div class="col-md-8 form-group">
+            <div class="row">
+            <div class="col-md-4 form-group">
+                <label class="control-label label-page">Height (in pixels)</label>
+                <input name="s_ht" #s_ht="ngModel" style="width: 100%; " type="number" max="120" (input)="onChangeDimension()"
+                [(ngModel)]="loginLogoHeight" class="form-control-theme textbox-height-class " >
+                <span class="control-label label-page" *ngIf="loginLogoHeightError" style="color: red;">* Height should not exceed 80px </span>
+            </div>
+            <div class="col-md-4 form-group">
+                <label class="control-label label-page">Width (in pixels)</label>
+                <input name="s_wt" #s_ht="ngModel" style="width: 100%; " type="number" max="180" (input)="onChangeDimension()"
+                [(ngModel)]="loginLogoWidth" class="form-control-theme textbox-height-class " >
+                <span class="control-label label-page" *ngIf="loginLogoWidthError" style="color: red;">* Width should not exceed 190px </span>
+            </div>
+        </div>
+        </div>
+    </div>
+
+
+
+
     <br><br>
     <div class="row" *ngIf="role == 'System Admin' && showDetails">
 
@@ -106,9 +158,10 @@
                 <button (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary btn-cancel">{{'Cancel' | translateOrgSpecific}}</button>
 
                 <button
-                    [disabled]="!clinicOrgName || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId )|| !organizationTypeId"
+                    [disabled]="!clinicOrgName || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId )|| !organizationTypeId || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
                     (click)="onOrgSave()" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
 
+                   
             </div>
         </div>
     </div>
@@ -116,7 +169,7 @@
 
     <div class="row" *ngIf="role == 'Organization Admin' && showDetails">
         <div class="col-md-9" align='right'>
-            <button [disabled]="!clinicOrgName" (click)="onOrgSave()" style="width:100px;"
+            <button [disabled]="!clinicOrgName || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError" (click)="onOrgSave()" style="width:100px;"
                 class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
         </div>
     </div>

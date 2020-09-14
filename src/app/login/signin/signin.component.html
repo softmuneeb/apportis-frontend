@@ -3,7 +3,9 @@
 
         <div class="pt-5 pl-5 pr-5 bg-apportis-secondary" style="margin-top: 5%">
             <div class="text-center mb-4">
-                <img *ngIf="orgUrl" src={{orgUrl}} alt="logo-dark" style="width:50%;height:50%">
+                <!-- <img *ngIf="orgUrl" src={{orgUrl}} alt="logo-dark" style="width:190px;height:80px"> -->
+                <img class="height-width-img" *ngIf="orgUrl" src={{orgUrl}} alt="logo-dark" [ngStyle]="{'width': logoWidth+'px', 'height': logoHeight+'px'}">
+                
             </div>
 
             <form [formGroup]="signinForm" autocomplete="off">

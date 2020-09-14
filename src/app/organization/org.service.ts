@@ -19,7 +19,7 @@ export class OrgService {
   getOrganizationDetails(orgId) {
     return this.http.get(this.orgApiUrl + "/organizationdetails/?organizationId=" + orgId);
   }
-  saveOrganization(orgName: string, orgId, logoImage: any, appointmentTypesList: number[], themeId: string, organizationTypeId, waitingRoomlevelId, isClientAppointmentBook, isEnableClientMap) {
+  saveOrganization(orgName: string, orgId, logoImage: any, appointmentTypesList: number[], themeId: string, organizationTypeId, waitingRoomlevelId, isClientAppointmentBook, isEnableClientMap,appLogoheight,appLogowidth,loginLogoHeight,loginLogoWidth) {
     const details = new FormData();
     details.append('ClinicalOrgId', orgId);
     details.append('ClinicalOrgName', orgName);
@@ -29,7 +29,10 @@ export class OrgService {
     details.append('WaitingRoomlevelId', waitingRoomlevelId);
     details.append('IsClientAppointmentBook', isClientAppointmentBook);
     details.append('IsEnableClientMap', isEnableClientMap);
-
+    details.append('AppLogoHeight', appLogoheight);
+    details.append('AppLogoWidth', appLogowidth);
+    details.append('LoginLogoHeight', loginLogoHeight);
+    details.append('LoginLogoWidth', loginLogoWidth);
 
     appointmentTypesList.forEach(element => {
       details.append('AppointmentTypes', JSON.stringify(element));

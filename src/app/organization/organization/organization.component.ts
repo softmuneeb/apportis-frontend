@@ -45,6 +45,15 @@ export class OrganizationComponent implements OnInit {
     isClientAppointmentBook: boolean = true;
     isEnableClientMap: boolean = false;
 
+    appLogoheight: any;
+    appLogowidth: any;
+    loginLogoHeight: any;
+    loginLogoWidth: any;
+    applogoHeightError: boolean = false;
+    appLogoWidthError: boolean = false;
+    loginLogoHeightError: boolean =false;
+    loginLogoWidthError: boolean = false;
+
     get profileImageUrl(): any {
         return this._profileImageUrl;
     }
@@ -144,6 +153,10 @@ export class OrganizationComponent implements OnInit {
                             this.isClientAppointmentBook = data.isClientAppointmentBook;
                             this.isEnableClientMap = data.isEnableClientMap
                             this.showDetails = true;
+                            this.appLogoheight = data.appLogoHeight;
+                            this.appLogowidth = data.appLogoWidth;
+                            this.loginLogoHeight = data.loginLogoHeight;
+                            this.loginLogoWidth = data.loginLogoWidth;
                         }
     
                         if (data.themeId == null) {
@@ -183,7 +196,11 @@ export class OrganizationComponent implements OnInit {
                         this.waitingRoomlevelId = data.waitingRoomlevelId;
                         this.organizationTypeId = data.organizationTypeId;
                         this.isClientAppointmentBook = data.isClientAppointmentBook;
-                        this.isEnableClientMap = data.isEnableClientMap
+                        this.isEnableClientMap = data.isEnableClientMap;
+                        this.appLogoheight = data.appLogoHeight;
+                        this.appLogowidth = data.appLogoWidth;
+                        this.loginLogoHeight = data.loginLogoHeight;
+                        this.loginLogoWidth = data.loginLogoWidth;
     
                     }
                 )
@@ -220,30 +237,30 @@ export class OrganizationComponent implements OnInit {
     }
     onOrgSave() {
         this.isPageLoad = false;
-        if (this.clinicOrgName) {
-            this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList, this.themId.toString(), this.organizationTypeId, this.waitingRoomlevelId, this.isClientAppointmentBook, this.isEnableClientMap).subscribe((data: HttpResponse<any>) => {
-                this.orgService.orgListLoad = true;
-                //only navigate to organization list if user role is System admin.
-                //Otherwise, stay in the current routes
-                if (this.role == 'System Admin') {
-                    this.router.navigate(['/app/organization/list']);
-                } else {
-                    this.notifier.getConfig().behaviour.autoHide = 5000;
-                    this.notifier.notify('success', this.translateOrgSpecific.transform("YourInformationHasBeenSaved"));
-                    //set theme
-                    var theme = this.themeList.filter(
-                        t => t.id === this.themId)[0].name;
-                    this.getDetails();
-                    location.reload();
-                }
-                // location.reload();
+            if (this.clinicOrgName) {
+                this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList, this.themId.toString(), this.organizationTypeId, this.waitingRoomlevelId, this.isClientAppointmentBook, this.isEnableClientMap, this.appLogoheight, this.appLogowidth, this.loginLogoHeight, this.loginLogoWidth).subscribe((data: HttpResponse<any>) => {
+                    this.orgService.orgListLoad = true;
+                    //only navigate to organization list if user role is System admin.
+                    //Otherwise, stay in the current routes
+                    if (this.role == 'System Admin') {
+                        this.router.navigate(['/app/organization/list']);
+                    } else {
+                        this.notifier.getConfig().behaviour.autoHide = 5000;
+                        this.notifier.notify('success', this.translateOrgSpecific.transform("YourInformationHasBeenSaved"));
+                        //set theme
+                        var theme = this.themeList.filter(
+                            t => t.id === this.themId)[0].name;
+                        this.getDetails();
+                        location.reload();
+                    }
+                    // location.reload();
 
-            },
-                ((err: HttpErrorResponse) => {
+                },
+                    ((err: HttpErrorResponse) => {
 
-                })
-            )
-        }
+                    })
+                )
+            }
     }
 
     onCancel() {
@@ -283,6 +300,34 @@ export class OrganizationComponent implements OnInit {
 
             this.getDetails();
         });
+    }
+
+
+    onChangeDimension(){
+        if(this.appLogoheight && this.appLogoheight > 50){
+            this.applogoHeightError = true;
+        }
+        else{
+            this.applogoHeightError = false;
+        }
+        if(this.appLogowidth && this.appLogowidth > 130){
+            this.appLogoWidthError = true
+        }
+        else{
+            this.appLogoWidthError = false;
+        }
+        if(this.loginLogoHeight && this.loginLogoHeight > 120){
+            this.loginLogoHeightError = true;
+        }
+        else{
+            this.loginLogoHeightError = false;
+        }
+        if(this.loginLogoWidth && this.loginLogoWidth > 180){
+            this.loginLogoWidthError = true
+        }
+        else{
+            this.loginLogoWidthError = false;
+        }
     }
 
 }

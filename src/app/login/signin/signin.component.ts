@@ -44,6 +44,9 @@ export class SigninComponent implements OnInit {
   orgName: string = null;
   Is_Caa: boolean = false;
   showpwd: boolean = false;
+  logoHeight: any ;
+  logoWidth: any;
+
   constructor(private userService: UserService
     , private fb: FormBuilder
     , private router: Router
@@ -62,11 +65,17 @@ export class SigninComponent implements OnInit {
   }
 
   ngOnInit() {
-
+    
     this.themService.setActiveThem(Constants.Default);
     var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
+      if(res.loginLogoHeight){
+        this.logoHeight = res.loginLogoHeight;
+      }
+      if(res.loginLogoWidth){
+        this.logoWidth = res.loginLogoWidth;
+      }
       this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
       this.orgName = res.clinicalOrgName;
       this.userService.OrgName.next(this.orgName);

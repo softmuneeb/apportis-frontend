@@ -50,3 +50,16 @@
   height: 20px; 
   margin-top: 12px
 }
+
+
+.dimension {
+  margin-top: 3%;
+}
+
+
+@media (max-width: 1024px) {
+  .dimension {
+    margin-top: 4%;
+  }
+  
+}

@@ -3,3 +3,16 @@
     display: inline-block;
     width: 100%; 
 }
+
+
+@media (max-width: 768px) {
+.height-width-img{
+    height: 50% !important;
+    width: 50% !important;
+}
+}
+
+.height-width-img{
+    height: 120px;
+    width: 180px;
+}
