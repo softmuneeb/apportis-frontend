@@ -409,5 +409,13 @@
     "EnterFromDate": "Please enter the from date.",
     "EnterToDate": "Please enter the to date.",
     "PleaseEnterEmailAndName": "Please enter name and email.",
-    "InviteNotPossible": "You cannot invite anyone now since the client is not connected yet "
+    "InviteNotPossible": "You cannot invite anyone now since the client is not connected yet ",
+    "ApplicationLogo":"Application Logo",
+    "HeightInPixels":"Height (in pixels)",
+    "WidthIinPixels":"Width (in pixels)",
+    "AppLogoHeightErr":"Height should not exceed 50px",
+    "AppLogoWidthtErr":"Width should not exceed 130px",
+    "SignInLogo":"Sign in Logo",
+    "SignInHeightErr":"Height should not exceed 120px",
+    "SignInWidthErr":"Width should not exceed 180px"
 }
