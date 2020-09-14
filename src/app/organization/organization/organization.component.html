@@ -109,13 +109,13 @@
             <div class="row">
             <div class="col-md-4 form-group">
                 <label class="control-label label-page">{{'HeightInPixels' | translateOrgSpecific}}</label>
-                <input name="ht" #ht="ngModel" style="width: 100%; " type="number" max="50" (input)="onChangeDimension()"
+                <input name="ht" #ht="ngModel" style="width: 100%; " type="number" (input)="onChangeDimension()"
                 [(ngModel)]="appLogoheight" class="form-control-theme textbox-height-class " >
                 <span class="control-label label-page" *ngIf="applogoHeightError" style="color: red;">* {{'AppLogoHeightErr' | translateOrgSpecific}} </span>
             </div>
             <div class="col-md-4 form-group">
                 <label class="control-label label-page">{{'WidthIinPixels' | translateOrgSpecific}}</label>
-                <input name="wt" #ht="ngModel" style="width: 100%; " type="number" max="130" (input)="onChangeDimension()"
+                <input name="wt" #ht="ngModel" style="width: 100%; " type="number" (input)="onChangeDimension()"
                 [(ngModel)]="appLogowidth" class="form-control-theme textbox-height-class " >
                 <span class="control-label label-page" *ngIf="appLogoWidthError" style="color: red;">* {{'AppLogoWidthtErr' | translateOrgSpecific}} </span>
             </div>
