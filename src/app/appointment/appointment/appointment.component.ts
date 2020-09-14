@@ -15,6 +15,7 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.component';
 import { CasemanagerCasePopupComponent } from 'src/app/common/casemanager-case-popup/casemanager-case-popup.component';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-appointment',
@@ -23,7 +24,7 @@ import { CasemanagerCasePopupComponent } from 'src/app/common/casemanager-case-p
 })
 export class AppointmentComponent implements OnInit {
 
-  public patients: any[];
+  public patients: any[]=[];
   public clinician: number = 0;
   public patientId: number;
   public selectedDate = new Date();
@@ -66,7 +67,9 @@ export class AppointmentComponent implements OnInit {
     , private userService: UserService
     , public datepipe: DatePipe
     , private translateOrgSpecific: TranslateOrgSpecificPipe
-    , private modalService: NgbModal
+    , private modalService: NgbModal,
+    private notifier: NotifierService,
+
   ) { }
 
   ngOnInit() {
@@ -178,12 +181,21 @@ export class AppointmentComponent implements OnInit {
   }
 
   private loadPatients() {
+    debugger;
     this.appointmentService.getPatientslookup().subscribe((patients: any) => {
       this.patients = patients;
-      if (this.is_client)
+      if(this.isCaseManagement  && this.patients.length == 0){
+        this.notifier.notify('error',"Participants are not listed,please change participant visibility " );
+
+
+      }
+      else{
+        if (this.is_client)
         this.getClinicList();
       else
         this.loadAppointmentTypes();
+      }
+     
     })
   }
 
@@ -268,6 +280,7 @@ export class AppointmentComponent implements OnInit {
   }
 
   public bookNow(schedule) {
+    debugger;
     let _the = this;
     if (this.role == Constants.Patient || this.role == Constants.Participants) {
       _the.patientId = this.appUserId;

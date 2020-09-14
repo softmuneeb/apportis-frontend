@@ -91,7 +91,6 @@ export class PatientListComponent implements OnInit {
   // }
 
   private loadPatients() {
-debugger
     
     this.patientService.getPatients(this.patientName, this.clinicId!=-1  ?this.clinicId:0).subscribe((data: any) => {
       this.patients = data;
