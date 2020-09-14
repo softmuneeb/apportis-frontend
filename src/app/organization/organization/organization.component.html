@@ -107,18 +107,19 @@
         </div>
         <div class="col-md-8 form-group">
             <div class="row">
+                <div class="col-md-4 form-group">
+                    <label class="control-label label-page">{{'WidthIinPixels' | translateOrgSpecific}}</label>
+                    <input name="wt" #wt="ngModel" style="width: 100%; " type="number" (input)="onChangeDimension()"
+                    [(ngModel)]="appLogowidth" class="form-control-theme textbox-height-class " >
+                    <span class="control-label label-page" *ngIf="appLogoWidthError" style="color: red;">* {{'AppLogoWidthtErr' | translateOrgSpecific}} </span>
+                </div>
             <div class="col-md-4 form-group">
                 <label class="control-label label-page">{{'HeightInPixels' | translateOrgSpecific}}</label>
                 <input name="ht" #ht="ngModel" style="width: 100%; " type="number" (input)="onChangeDimension()"
                 [(ngModel)]="appLogoheight" class="form-control-theme textbox-height-class " >
                 <span class="control-label label-page" *ngIf="applogoHeightError" style="color: red;">* {{'AppLogoHeightErr' | translateOrgSpecific}} </span>
             </div>
-            <div class="col-md-4 form-group">
-                <label class="control-label label-page">{{'WidthIinPixels' | translateOrgSpecific}}</label>
-                <input name="wt" #ht="ngModel" style="width: 100%; " type="number" (input)="onChangeDimension()"
-                [(ngModel)]="appLogowidth" class="form-control-theme textbox-height-class " >
-                <span class="control-label label-page" *ngIf="appLogoWidthError" style="color: red;">* {{'AppLogoWidthtErr' | translateOrgSpecific}} </span>
-            </div>
+            
         </div>
         </div>
     </div>
@@ -131,18 +132,19 @@
         </div>
         <div class="col-md-8 form-group">
             <div class="row">
+                <div class="col-md-4 form-group">
+                    <label class="control-label label-page">{{'WidthIinPixels' | translateOrgSpecific}}</label>
+                    <input name="s_wt" #s_wt="ngModel" style="width: 100%; " type="number" (input)="onChangeDimension()"
+                    [(ngModel)]="loginLogoWidth" class="form-control-theme textbox-height-class " >
+                    <span class="control-label label-page" *ngIf="loginLogoWidthError" style="color: red;">* {{'SignInWidthErr' | translateOrgSpecific}} </span>
+                </div>
             <div class="col-md-4 form-group">
                 <label class="control-label label-page">{{'HeightInPixels' | translateOrgSpecific}}</label>
                 <input name="s_ht" #s_ht="ngModel" style="width: 100%; " type="number" (input)="onChangeDimension()"
                 [(ngModel)]="loginLogoHeight" class="form-control-theme textbox-height-class " >
                 <span class="control-label label-page" *ngIf="loginLogoHeightError" style="color: red;">* {{'SignInHeightErr' | translateOrgSpecific}} </span>
             </div>
-            <div class="col-md-4 form-group">
-                <label class="control-label label-page">{{'WidthIinPixels' | translateOrgSpecific}}</label>
-                <input name="s_wt" #s_ht="ngModel" style="width: 100%; " type="number" (input)="onChangeDimension()"
-                [(ngModel)]="loginLogoWidth" class="form-control-theme textbox-height-class " >
-                <span class="control-label label-page" *ngIf="loginLogoWidthError" style="color: red;">* {{'SignInWidthErr' | translateOrgSpecific}} </span>
-            </div>
+            
         </div>
         </div>
     </div>

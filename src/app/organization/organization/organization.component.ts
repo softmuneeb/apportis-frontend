@@ -316,13 +316,13 @@ export class OrganizationComponent implements OnInit {
         else{
             this.appLogoWidthError = false;
         }
-        if(this.loginLogoHeight && this.loginLogoHeight > 120){
+        if(this.loginLogoHeight && this.loginLogoHeight > 300){
             this.loginLogoHeightError = true;
         }
         else{
             this.loginLogoHeightError = false;
         }
-        if(this.loginLogoWidth && this.loginLogoWidth > 180){
+        if(this.loginLogoWidth && this.loginLogoWidth > 300){
             this.loginLogoWidthError = true
         }
         else{

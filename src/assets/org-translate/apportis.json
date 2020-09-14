@@ -409,14 +409,14 @@
     "EnterToDate": "Please enter the to date.",
     "PleaseEnterEmailAndName": "Please enter name and email.",
     "InviteNotPossible": "You cannot invite anyone now, since the client is not connected yet ",
-    "ApplicationLogo":"Application Logo",
+    "ApplicationLogo":"Header Logo Size",
     "HeightInPixels":"Height (in pixels)",
     "Summary":"Summary",
     "ParticipantVisibilityerror":"Participants are not listed,please change participant visibility",
     "WidthIinPixels":"Width (in pixels)",
     "AppLogoHeightErr":"Height should not exceed 50px",
     "AppLogoWidthtErr":"Width should not exceed 130px",
-    "SignInLogo":"Sign in Logo",
-    "SignInHeightErr":"Height should not exceed 120px",
-    "SignInWidthErr":"Width should not exceed 180px"
+    "SignInLogo":"Sign-in Page Logo Size",
+    "SignInHeightErr":"Height should not exceed 300px",
+    "SignInWidthErr":"Width should not exceed 300px"
 }
