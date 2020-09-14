@@ -411,6 +411,8 @@
     "InviteNotPossible": "You cannot invite anyone now, since the client is not connected yet ",
     "ApplicationLogo":"Application Logo",
     "HeightInPixels":"Height (in pixels)",
+    "Summary":"Summary",
+    "ParticipantVisibilityerror":"Participants are not listed,please change participant visibility",
     "WidthIinPixels":"Width (in pixels)",
     "AppLogoHeightErr":"Height should not exceed 50px",
     "AppLogoWidthtErr":"Width should not exceed 130px",

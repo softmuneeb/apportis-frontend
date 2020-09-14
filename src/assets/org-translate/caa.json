@@ -414,6 +414,8 @@
     "HeightInPixels":"Height (in pixels)",
     "WidthIinPixels":"Width (in pixels)",
     "AppLogoHeightErr":"Height should not exceed 50px",
+    "Summary":"Summary",
+    "ParticipantVisibilityerror":"Participants are not listed,please change participant visibility",
     "AppLogoWidthtErr":"Width should not exceed 130px",
     "SignInLogo":"Sign in Logo",
     "SignInHeightErr":"Height should not exceed 120px",
