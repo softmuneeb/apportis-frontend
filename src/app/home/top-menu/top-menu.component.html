@@ -3,17 +3,22 @@
   <button type="button" class="btn btn-apportis-outline-primary-theme mr-3" (click)="onToggleSidebar()">
     <i class="fas fa-bars"></i>
   </button>
-  <a class="navbar-brand mr-auto" style="padding-top: 0.2rem; padding-bottom: .2rem;">
-    <img *ngIf="role == 'System Admin'" src="../../assets/apportis-new-logo.png" alt="logo-dark"
-      style="max-width:180px;max-height:50px">
+  <div class="navbar-brand mr-auto" style="padding-top: 0.2rem; padding-bottom: .2rem;max-width:180px;height:54px;">
+    <!-- <img *ngIf="role == 'System Admin'" src="../../assets/apportis-new-logo.png" alt="logo-dark"
+      style="max-width:180px;max-height:50px"> -->
+      <img *ngIf="role == 'System Admin'" src="../../assets/apportis-new-logo.png" alt="logo-dark"
+      style="max-width: 100%;max-height: 100%;">
     <!-- <img
       *ngIf="role == 'Patient' || role ==  PatientLabel || role == ClinicianLabel  || role == 'Organization Admin' || role == 'Clinic Admin'"
       src={{orgLogoImageUrl}} alt="logo-dark" style="width:160px;height:50px"> -->
 
+      <!-- <img
+      *ngIf="role == 'Patient' || role ==  PatientLabel || role == ClinicianLabel  || role == 'Organization Admin' || role == 'Clinic Admin'"
+      src={{orgLogoImageUrl}} alt="logo-dark" [ngStyle]="{'width': logoWidth+'px', 'height': logoHeight+'px'}"> -->
       <img
       *ngIf="role == 'Patient' || role ==  PatientLabel || role == ClinicianLabel  || role == 'Organization Admin' || role == 'Clinic Admin'"
-      src={{orgLogoImageUrl}} alt="logo-dark" [ngStyle]="{'width': logoWidth+'px', 'height': logoHeight+'px'}">
-  </a>
+      src={{orgLogoImageUrl}} alt="logo-dark" style="max-width: 100%;max-height: 100%;">
+    </div>
 
   <button class="navbar-toggler btn" type="button" data-toggle="collapse" data-target="#topMenuContent"
     aria-controls="topMenuContent" aria-expanded="false" aria-label="Toggle navigation">
