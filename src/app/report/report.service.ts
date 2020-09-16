@@ -42,5 +42,13 @@ getReportList(data){
 getPregnentOptions(){
   return this.http.get(this.reportApiUrl + '/pregnentOptionslist');
 }
+
+getCaseStatusList(){
+  return this.http.get(this.reportApiUrl + '/caseStatus');
+}
+
+getCaseReportList(data){
+  return this.http.post(this.reportApiUrl + '/caseReportlist',data);
+}
   
 }

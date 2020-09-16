@@ -421,4 +421,8 @@
     "SignInWidthErr":"Width should not exceed 300px",
     "Reconnectsessionexpired": "Session  expired ",
     "VideoCallCloseConfirmation": "Are you sure , you want to leave this call ?"
+    "DateOpen":"Date Open",
+    "DateClosed":"Date Closed",
+    "CaseStatus":"Case Status",
+    "Ageing":"Ageing"
 }
