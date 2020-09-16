@@ -418,7 +418,7 @@
     "AppLogoWidthtErr": "Width should not exceed 130px",
     "SignInLogo":"Sign-in Page Logo Size",
     "SignInHeightErr":"Height should not exceed 300px",
-    "SignInWidthErr":"Width should not exceed 300px"
+    "SignInWidthErr":"Width should not exceed 300px",
     "Reconnectsessionexpired": "Session  expired ",
     "VideoCallCloseConfirmation": "Are you sure , you want to leave this call ?"
 }
