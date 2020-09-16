@@ -411,13 +411,15 @@
     "PleaseEnterEmailAndName": "Please enter name and email.",
     "InviteNotPossible": "You cannot invite anyone now since the client is not connected yet ",
     "ApplicationLogo":"Header Logo Size",
-    "HeightInPixels":"Height (in pixels)",
-    "WidthIinPixels":"Width (in pixels)",
-    "AppLogoHeightErr":"Height should not exceed 50px",
-    "Summary":"Summary",
-    "ParticipantVisibilityerror":"Participants are not listed,please change participant visibility",
-    "AppLogoWidthtErr":"Width should not exceed 130px",
+    "HeightInPixels": "Height (in pixels)",
+    "WidthIinPixels": "Width (in pixels)",
+    "AppLogoHeightErr": "Height should not exceed 50px",
+    "Summary": "Summary",
+    "ParticipantVisibilityerror": "Participants are not listed,please change participant visibility",
+    "AppLogoWidthtErr": "Width should not exceed 130px",
     "SignInLogo":"Sign-in Page Logo Size",
-    "SignInHeightErr":"Height should not exceed 120px",
-    "SignInWidthErr":"Width should not exceed 180px"
+    "SignInHeightErr": "Height should not exceed 120px",
+    "SignInWidthErr": "Width should not exceed 180px",
+    "Reconnectsessionexpired": "Session  expired ",
+    "VideoCallCloseConfirmation": "Are you sure , you want to leave this call ?"
 }

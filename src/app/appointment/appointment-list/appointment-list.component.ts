@@ -102,7 +102,7 @@ export class AppointmentListComponent implements OnInit {
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
         this.apptList = data;
-        
+        console.log(this.apptList, "sddd");
 
         // data.forEach(element => {
         //   element.source = this.translateOrgSpecific.transform(element.source)
@@ -111,6 +111,42 @@ export class AppointmentListComponent implements OnInit {
       }
     )
   }
+
+  //Reconect Video
+  Reconnect(element) {
+    debugger;
+    this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
+      if (data) {
+        const name = data.firstName + " " + data.lastName;
+        this.userService.getSessionIdForReconnect(0, element.appointmentId).subscribe((data) => {
+          if (data) {
+            debugger;
+            const sessionId = data.sessionId;
+            if (sessionId == "") {
+              this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
+              this.getAppointmentList();
+            }
+            else {
+
+              if (this.is_case_mgmt) {
+                this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
+
+              }
+              else {
+                this.router.navigate(['/clinicianvideo/show', sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
+
+              }
+            }
+          }
+        });
+
+      }
+    });
+
+
+  }
+
+
 
   getCancelledAppointmentList() {
     this.appointmentService.getCancelledAppointments().subscribe(
@@ -135,6 +171,7 @@ export class AppointmentListComponent implements OnInit {
     )
   }
   public connect(element) {
+    debugger;
     this.userService.appointmentId = element.appointmentId;
 
     this.patientService.connectPatient(element).subscribe((info: any) => {
@@ -142,11 +179,11 @@ export class AppointmentListComponent implements OnInit {
         this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
           if (data) {
             const name = data.firstName + " " + data.lastName;
-            if(this.is_case_mgmt){
+            if (this.is_case_mgmt) {
               this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
 
             }
-            else{
+            else {
               this.router.navigate(['/clinicianvideo/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
 
             }

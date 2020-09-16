@@ -682,3 +682,9 @@ height: 20px;
         .notifier__notification-message {
            max-width:  94% !important;
             }
+
+/* Reconnect */
+.reconnect-icon{
+    color: #5CB85C;
+font-size: 17px;
+}

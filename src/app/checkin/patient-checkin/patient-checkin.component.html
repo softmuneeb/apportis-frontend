@@ -7,32 +7,32 @@
 
 <div class="row" *ngIf="isCaseManagement && !is_availabel_checkininfo">
   <div class="col-md-10">
-    <div class="card-data" style="margin-top: 10px;" >
-      <div *ngFor="let anList of selectedCases; index as i" class="cls-width">   
-          <div  name="anList.id">
-            <div class="row">
-           <div class="col-md-12">
+    <div class="card-data" style="margin-top: 10px;">
+      <div *ngFor="let anList of selectedCases; index as i" class="cls-width">
+        <div name="anList.id">
+          <div class="row">
+            <div class="col-md-12">
 
 
               <div style="float: left; padding-right: 10px;">
                 <i class="fa fa-check-circle" aria-hidden="true"
                   style="font-size:20px;margin-top: 15px; margin-left: 6px;"></i>
               </div>
-              <div >
+              <div>
                 {{anList.issueCategoryName}}<br>
                 <label>{{anList.countyName}} {{anList.create_ts | date: 'MMMM dd, yyyy'}}</label>
               </div>
-    
+
             </div>
-            </div>
-          </div>  
-     </div>
-     
-    
+          </div>
+        </div>
+      </div>
+
+
     </div>
   </div>
-  <div class="col-md-2 chg-reason-btn"  *ngIf="isCaseManagement && !is_availabel_checkininfo">
-      <button (click)="changeReason()" class="btn btn-sm btn-apportis-tertiary"
+  <div class="col-md-2 chg-reason-btn" *ngIf="isCaseManagement && !is_availabel_checkininfo">
+    <button (click)="changeReason()" class="btn btn-sm btn-apportis-tertiary"
       type="submit">{{'ChangeReason' | translateOrgSpecific}}</button>
   </div>
 </div>
@@ -46,18 +46,21 @@
       <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="patientCheckinData.clinicId"
         [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]=clinicLabelPlaceHolder
         (select)="getClinicianList($event)"></ejs-dropdownlist>
-      <label class="error-label" *ngIf="is_error && !patientCheckinData.clinicId">* {{'PleaseChooseClinic' | translateOrgSpecific}} </label>
+      <label class="error-label" *ngIf="is_error && !patientCheckinData.clinicId">*
+        {{'PleaseChooseClinic' | translateOrgSpecific}} </label>
     </div>
     <div class="col-md-3" *ngIf="is_clinician_level_waiting_room">
       <label>{{ 'Clinician' | translateOrgSpecific }}:</label>
       <ejs-dropdownlist [dataSource]='clinicianlist' [(ngModel)]="patientCheckinData.clinicianId"
         [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [placeholder]=clinicianPlaceHolder>
       </ejs-dropdownlist>
-      <label class="error-label" *ngIf="is_error && ! patientCheckinData.clinicianId">* {{'PleaseChooseClinician' | translateOrgSpecific}} </label>
+      <label class="error-label" *ngIf="is_error && ! patientCheckinData.clinicianId">*
+        {{'PleaseChooseClinician' | translateOrgSpecific}} </label>
     </div>
     <div class="col-md-3">
       <div style="padding-top: 35px;">
-        <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="checkIn();" type="reset">{{'CheckIn' | translateOrgSpecific}}</button>
+        <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="checkIn();"
+          type="reset">{{'CheckIn' | translateOrgSpecific}}</button>
       </div>
 
     </div>
@@ -65,115 +68,125 @@
   </div>
 
 
-  
-
-    <div class="row" *ngIf="is_availabel_checkininfo && !isCaseManagement">
-
-      <div class="col-md-12">
-
-        <div  style="padding-top: 15px; overflow-x:auto;">
-          <table class="table table-striped table-sm">
-            <thead>
-              <tr>
-                <th scope="col" *ngIf="!isCaseManagement">{{'Clinic' | translateOrgSpecific}}</th>
-                <th scope="col" *ngIf="is_clinician_level_waiting_room"> {{ 'Clinician' | translateOrgSpecific }} </th>
-                <th scope="col">{{'Status' | translateOrgSpecific}} </th>
-                <!-- <th scope="col">Queue Size</th> -->
-                <th scope="col"> {{'Position' | translateOrgSpecific}}</th>
-                <th scope="col">{{'Action' | translateOrgSpecific}}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <td style="padding-left: 10px;"> {{usercheckininfo.clinicName}} </td>
-              <td *ngIf="is_clinician_level_waiting_room"> {{usercheckininfo.clinicianName}} </td>
-              <td> {{usercheckininfo.status}} </td>
-              <!-- <td>{{usercheckininfo.queueSize}}</td> -->
-              <td>{{usercheckininfo.position}} </td>
-              <td> <span class="padright">
-                  <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
-                </span> </td>
-            </tbody>
-          </table>
-          <div style="text-align: center;" *ngIf="!is_availabel_checkininfo">
-            <label> {{'WaitingRoomIsEmpty' | translateOrgSpecific}}</label>
-          </div>
-        </div>
-
-   
 
 
+  <div class="row" *ngIf="is_availabel_checkininfo && !isCaseManagement">
 
-      </div>
-    </div>
+    <div class="col-md-12">
 
-
-
-    <div class="row" *ngIf="is_availabel_checkininfo && isCaseManagement">
-
-      <div class="col-md-12">
-
-        <div  style="padding-top: 15px; overflow-x:auto;">
-          <table class="table table-striped table-sm">
-            <thead>
-              <tr>
-                <th scope="col">{{'Case' | translateOrgSpecific}}</th>
-                <th scope="col">{{'County' | translateOrgSpecific}}</th>
-                <th scope="col" *ngIf="!isCaseManagement">{{'Clinic' | translateOrgSpecific}}</th>
-                <th scope="col" *ngIf="is_clinician_level_waiting_room"> {{ 'Clinician' | translateOrgSpecific }} </th>
-                <th scope="col">{{'Status' | translateOrgSpecific}} </th>
-                <th scope="col"> {{'Position' | translateOrgSpecific}}</th>
-                <th scope="col">{{'Action' | translateOrgSpecific}}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <td>
-                <ng-template #toolTipContent>
-                  <div> {{ usercheckininfo.issueCgy}}</div>
-                 </ng-template>
-
-                <div style="cursor: pointer;width: 200px"  class="wrap-text"
-                  [ngbTooltip]="toolTipContent">
-                  {{ usercheckininfo.issueCgy}}
-                </div>
-              </td>
-              <td>
-                <ng-template #toolTipCounty>
-                  <div> {{ usercheckininfo.countyNames}}</div>
-                 </ng-template>
-
-                <div style="cursor: pointer;width: 100px;"  class="wrap-text"
-                  [ngbTooltip]="toolTipCounty">
-                  {{ usercheckininfo.countyNames}}
-                </div>
-              </td>
-              <td *ngIf="!isCaseManagement"> {{usercheckininfo.clinicName}} </td>
-              <td *ngIf="is_clinician_level_waiting_room"> {{usercheckininfo.clinicianName}} </td>
-              <td> {{usercheckininfo.status}} </td>
-              <td>{{usercheckininfo.position}} </td>
-              <td> <span class="padright">
-                  <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
-                </span> </td>
-            </tbody>
-          </table>
-          <div style="text-align: center;" *ngIf="!is_availabel_checkininfo">
-            <label> {{'WaitingRoomIsEmpty' | translateOrgSpecific}}</label>
-          </div>
+      <div style="padding-top: 15px; overflow-x:auto;">
+        <table class="table table-striped table-sm">
+          <thead>
+            <tr>
+              <th scope="col" *ngIf="!isCaseManagement">{{'Clinic' | translateOrgSpecific}}</th>
+              <th scope="col" *ngIf="is_clinician_level_waiting_room"> {{ 'Clinician' | translateOrgSpecific }} </th>
+              <th scope="col">{{'Status' | translateOrgSpecific}} </th>
+              <!-- <th scope="col">Queue Size</th> -->
+              <th scope="col"> {{'Position' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Action' | translateOrgSpecific}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <td style="padding-left: 10px;"> {{usercheckininfo.clinicName}} </td>
+            <td *ngIf="is_clinician_level_waiting_room"> {{usercheckininfo.clinicianName}} </td>
+            <td> {{usercheckininfo.status}} </td>
+            <!-- <td>{{usercheckininfo.queueSize}}</td> -->
+            <td>{{usercheckininfo.position}} </td>
+            <td> <span class="padright">
+                <button *ngIf="!usercheckininfo.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                  (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
+                <a *ngIf="usercheckininfo.reconnect" title="ReConnect" class="grid-link mr-2">
+                  <span class="reconnect-icon"><i class="fas fa-video 7x" aria-hidden="true"
+                      (click)="reconnect(usercheckininfo)"></i></span>
+                </a>
+              </span> </td>
+          </tbody>
+        </table>
+        <div style="text-align: center;" *ngIf="!is_availabel_checkininfo">
+          <label> {{'WaitingRoomIsEmpty' | translateOrgSpecific}}</label>
         </div>
       </div>
+
+
+
+
+
     </div>
-  
+  </div>
+
+
+
+  <div class="row" *ngIf="is_availabel_checkininfo && isCaseManagement">
+
+    <div class="col-md-12">
+
+      <div style="padding-top: 15px; overflow-x:auto;">
+        <table class="table table-striped table-sm">
+          <thead>
+            <tr>
+              <th scope="col">{{'Case' | translateOrgSpecific}}</th>
+              <th scope="col">{{'County' | translateOrgSpecific}}</th>
+              <th scope="col" *ngIf="!isCaseManagement">{{'Clinic' | translateOrgSpecific}}</th>
+              <th scope="col" *ngIf="is_clinician_level_waiting_room"> {{ 'Clinician' | translateOrgSpecific }} </th>
+              <th scope="col">{{'Status' | translateOrgSpecific}} </th>
+              <th scope="col"> {{'Position' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Action' | translateOrgSpecific}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <td>
+              <ng-template #toolTipContent>
+                <div> {{ usercheckininfo.issueCgy}}</div>
+              </ng-template>
+
+              <div style="cursor: pointer;width: 200px" class="wrap-text" [ngbTooltip]="toolTipContent">
+                {{ usercheckininfo.issueCgy}}
+              </div>
+            </td>
+            <td>
+              <ng-template #toolTipCounty>
+                <div> {{ usercheckininfo.countyNames}}</div>
+              </ng-template>
+
+              <div style="cursor: pointer;width: 100px;" class="wrap-text" [ngbTooltip]="toolTipCounty">
+                {{ usercheckininfo.countyNames}}
+              </div>
+            </td>
+            <td *ngIf="!isCaseManagement"> {{usercheckininfo.clinicName}} </td>
+            <td *ngIf="is_clinician_level_waiting_room"> {{usercheckininfo.clinicianName}} </td>
+            <td> {{usercheckininfo.status}} </td>
+            <td>{{usercheckininfo.position}} </td>
+            <td> <span class="padright">
+                <button *ngIf="!usercheckininfo.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                  (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
+              </span>
+              <a *ngIf="usercheckininfo.reconnect" title="ReConnect" class="grid-link mr-2">
+                <span class="reconnect-icon"><i class="fas fa-video 7x" aria-hidden="true"
+                    (click)="reconnect(usercheckininfo)"></i></span>
+              </a>
+            </td>
+          </tbody>
+        </table>
+        <div style="text-align: center;" *ngIf="!is_availabel_checkininfo">
+          <label> {{'WaitingRoomIsEmpty' | translateOrgSpecific}}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
 </div>
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
-    <div style="margin:12px;">
-        <div style="margin-left:10px;">
-            <div>{{'LeaveWaitingRoomConfirmMsg' | translateOrgSpecific}}</div>
-        </div>
-        <div style="margin-top: 10px;margin-left: 10px;">
-            <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block" (click)="leaveConfirm()">{{'Confirm' | translateOrgSpecific}}</button>
-            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelLeave()">{{'Cancel' | translateOrgSpecific}}</button>
-        </div>
+  <div style="margin:12px;">
+    <div style="margin-left:10px;">
+      <div>{{'LeaveWaitingRoomConfirmMsg' | translateOrgSpecific}}</div>
     </div>
+    <div style="margin-top: 10px;margin-left: 10px;">
+      <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
+        (click)="leaveConfirm()">{{'Confirm' | translateOrgSpecific}}</button>
+      <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+        class="btn btn-apportis-primary-theme btn-block" appTeme
+        (click)="cancelLeave()">{{'Cancel' | translateOrgSpecific}}</button>
+    </div>
+  </div>
 </div>

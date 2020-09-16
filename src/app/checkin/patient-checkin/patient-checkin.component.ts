@@ -42,7 +42,7 @@ export class PatientCheckinComponent implements OnInit {
   modalOption: NgbModalOptions = {};
   selectedCases: any;
   caseIdList: any;
-  clinicLabelPlaceHolder=this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
+  clinicLabelPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
 
 
   constructor(private router: Router,
@@ -92,14 +92,14 @@ export class PatientCheckinComponent implements OnInit {
         }
       })
     }
-    if(this.clinicList.length>0){
-      this.patientCheckinData.clinicId=this.clinicList[0].clinicId;
+    if (this.clinicList.length > 0) {
+      this.patientCheckinData.clinicId = this.clinicList[0].clinicId;
 
     }
     if (this.isCaseManagement && !this.is_availabel_checkininfo) {
       this.changeReason();
     }
-    
+
   }
 
   getSelectedCaseDetails(caseIDlist) {
@@ -155,6 +155,7 @@ export class PatientCheckinComponent implements OnInit {
 
     this.checkinService.getCheckInInfo(patientId, waitingroomlevel).subscribe((info: any) => {
       this.usercheckininfo = info;
+
       this.clinicianid = info.clinicianId;
       this.clinicId = info.clinicId;
 
@@ -174,7 +175,7 @@ export class PatientCheckinComponent implements OnInit {
       (data: any) => {
         this.clinicList = data;
 
-   
+
       });
   }
 
@@ -192,7 +193,7 @@ export class PatientCheckinComponent implements OnInit {
     this.patientCheckinData.waitingRoomType = this.orgDetails.waitingRoomlevel;
     if (this.isCaseManagement) {
       this.patientCheckinData.caseIdList = this.selectedCases;
-      
+
     }
     if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
       if ((this.patientCheckinData.clinicId != null && this.patientCheckinData.clinicId != undefined) && (this.patientCheckinData.clinicianId != null && this.patientCheckinData.clinicianId != undefined)) {
@@ -254,7 +255,7 @@ export class PatientCheckinComponent implements OnInit {
       if (data) {
         this.deleteConfirm = false;
         this.caseIdList = "";
-        this.selectedCases=null;
+        this.selectedCases = null;
         this.getOrganisationDetails();
         this.is_availabel_checkininfo = false;
 
@@ -275,7 +276,26 @@ export class PatientCheckinComponent implements OnInit {
     this.deleteConfirm = false;
   }
 
+  reconnect(element) {
+    this.userService.getUsername(0).subscribe((data) => {
+      if (data) {
+        const name = data.name;
+        this.userService.getSessionIdForReconnectWaitingRoom(element.waitingRoomId).subscribe((data) => {
+          if (data) {
+            const sessionId = data.sessionId;
+            if (sessionId == "") {
+              this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
+            }
+            else {
 
+              this.router.navigate(['/app/clientvideo/show', sessionId, name]);
+            }
+          }
+        });
+
+      }
+    });
+  }
 
 
 

@@ -204,6 +204,8 @@ public OrgName=new BehaviorSubject<string>(null);
   public getUsername(clientId): any {
     return this.http.get(this.userApiUrl + "/clientName?clientId="+ clientId);
   }
+
+  
  
   public getRelationList(): any {
     return this.http.get(this.userApiUrl + "/relations");
@@ -307,5 +309,16 @@ closeCase(caseId){
 getSavedActionData(caseId){
   return this.http.get(this.caseApiUrl + '/caseActionInfo?caseId='+ caseId );
 }
+
+
+//Reconnect
+public   getSessionIdForReconnect(clinicianId,appoinmentID): any {
+  return this.http.get(this.userApiUrl + "/getsessionId?clinicianId="+ clinicianId +"&appoinmentID="+appoinmentID);
+}
+
+public   getSessionIdForReconnectWaitingRoom(waitingRoomId): any {
+  return this.http.get(this.userApiUrl + "/getsessionIdReconnectwaitingroom?waitingRoomId="+ waitingRoomId);
+}
+
 
 }

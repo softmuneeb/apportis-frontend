@@ -125,7 +125,7 @@ export class HomeComponent implements OnInit {
 
           }
           else if (userInfo.roles[i] == Constants.Cliadmin && item.menu == "Appointments" && userInfo.isCaseManagement) {
-           return null
+            return null
           }
           else {
             return item;
@@ -175,12 +175,12 @@ export class HomeComponent implements OnInit {
           if (data) {
             const name = data.firstName + " " + data.lastName;
             debugger;
-            console.log("name",name)
-            if(_this.is_caa){
+            console.log("name", name)
+            if (_this.is_caa) {
               _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name]);
 
             }
-            else{
+            else {
               _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name]);
 
             }
@@ -229,7 +229,8 @@ export class HomeComponent implements OnInit {
         ipAddress: _this.userService.getIpaddress(),
         browserType: _this.userService.getBrowserType(),
         secretCode: null,
-        uniqueId: 0
+        uniqueId: 0,
+        waitingroomId: _this.waitingRoomId
       }
 
 
@@ -315,10 +316,10 @@ export class HomeComponent implements OnInit {
       { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("ResourceCategories"), route: '/app/resourcescategory', role: Role.OrgAdmin },
       { icon: 'fas fa-envelope', menu: this.translateOrgSpecific.transform("EmailConfiguration"), route: '/app/emailConfig/list', role: Role.SysAdmin },
     ];
-    if(this.is_caa){
-      this.allMenuItems.push({ icon: 'fas fa-chart-bar', menu: this.translateOrgSpecific.transform("Reports"), route: '/app/report/caaReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin  })
+    if (this.is_caa) {
+      this.allMenuItems.push({ icon: 'fas fa-chart-bar', menu: this.translateOrgSpecific.transform("Reports"), route: '/app/report/caaReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin })
     }
-    else{
+    else {
       this.allMenuItems.push({ icon: 'fas fa-chart-bar', menu: this.translateOrgSpecific.transform("Reports"), route: '/app/report/list', role: Role.OrgAdmin + Role.ClinicAdmin })
     }
   }

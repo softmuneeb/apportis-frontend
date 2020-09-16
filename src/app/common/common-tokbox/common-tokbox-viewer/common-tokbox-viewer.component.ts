@@ -59,6 +59,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   subscriber: OT.Subscriber;
   layout;
   clTimeout;
+  VideoCallCloseConfirm: boolean = false;
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: CommonTokboxService
     , private userService: UserService
@@ -113,11 +114,11 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           //   _this.session.unpublish(this.publisher);
           // });
           this.session.on({
-            sessionReconnecting: function(event) {
-                _this.notifier.notify('error', 'Disconnected from the session. Attempting to reconnect...');
+            sessionReconnecting: function (event) {
+              _this.notifier.notify('error', 'Disconnected from the session. Attempting to reconnect...');
             },
-            sessionReconnected: function(event) {
-                _this.notifier.notify('success', 'Reconnected to the session.');
+            sessionReconnected: function (event) {
+              _this.notifier.notify('success', 'Reconnected to the session.');
             },
             // signal: function(event) {
             //   if (event.from == session.connection) {
@@ -137,7 +138,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             // sessionDisconnected: function(event) {
             //     _this.notifier.notify('warning', 'Disconnected from the session.');
             // },
-        });
+          });
           this.session.on('streamDestroyed', (event) => {
             this.ngZone.run(() => {
               // if (event.reason === 'networkDisconnected') {
@@ -207,28 +208,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     }, 1000);
   }
   public closeVideo() {
-    var _this = this;
-    // Update invite user table for  (UserSessiontoExpired) 
-    this.patientservice.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
-    });
-        
-    // Update session table for  (session end bool) 
-    this.patientservice.updateSessiontoCompleted(this.s_id).subscribe((info: any) => {
-    });
-    this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
-    })
-    if (this.waitingRoomId > 0) {
-      this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
-      })
-    }
-    //this.ngZone.run(() => {
-      //_this.publisher.disconnect();
-      _this.session.disconnect();
-      _this.session = null;
-      setTimeout(() => {
-        _this.redirect();
-      }, 3000);
-    //});
+    this.VideoCallCloseConfirm = true;
   }
 
   private redirect() {
@@ -250,5 +230,39 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     }
     else
       this.router.navigate(['/signin']);
+  }
+
+
+  cancelCloseVideo() {
+    this.VideoCallCloseConfirm = false;
+  }
+
+  ConfirmClose() {
+    this.VideoCallCloseConfirm = false;
+
+    var _this = this;
+    // Update invite user table for  (UserSessiontoExpired) 
+    this.patientservice.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
+    });
+
+    // Update session table for  (session end bool) 
+    this.patientservice.updateSessiontoCompleted(this.s_id).subscribe((info: any) => {
+    });
+    this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
+    })
+    if (this.waitingRoomId > 0) {
+      this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
+      })
+    }
+    //this.ngZone.run(() => {
+    //_this.publisher.disconnect();
+    _this.session.disconnect();
+    _this.session = null;
+    setTimeout(() => {
+      _this.redirect();
+    }, 3000);
+    //});
+
+
   }
 }

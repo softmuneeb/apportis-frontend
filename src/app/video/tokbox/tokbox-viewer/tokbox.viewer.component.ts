@@ -62,6 +62,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
     isPatient: boolean = false;
     isAnonymous: boolean = false;
     clTimeout;
+    VideoCallCloseConfirm: boolean = false;
+
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -260,24 +262,9 @@ export class TokboxComponent implements OnInit, OnDestroy {
         //  this.session = null;
     }
     public closeVideo() {
-        var _this = this;
-        _this.unsubscribe();
-        _this.publisher.unPublish();
-        _this.changeDetectorRef.detectChanges();
-        if (this.invitation) {
-            this.patientService.updateInviteUserSessiontoExpired(this.tokenId).subscribe((info: any) => {
-            });
-        }
-        else if (this.isPatient) {
-            this.patientService.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
-            });
-        }
-        setTimeout(() => {
-            if (_this.isAnonymous) {
-                _this.apportisHubService.closeConenction();
-            }
-            _this.redirect();
-        }, 2000);
+        debugger;
+        this.VideoCallCloseConfirm = true;
+
 
 
     }
@@ -328,6 +315,31 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 _this.changeDetectorRef.detectChanges();
             }
         }, 1000);
+    }
+    cancelCloseVideo() {
+        this.VideoCallCloseConfirm = false;
+    }
+    ConfirmClose() {
+        this.VideoCallCloseConfirm = false;
+
+        var _this = this;
+        _this.unsubscribe();
+        _this.publisher.unPublish();
+        _this.changeDetectorRef.detectChanges();
+        if (this.invitation) {
+            this.patientService.updateInviteUserSessiontoExpired(this.tokenId).subscribe((info: any) => {
+            });
+        }
+        else if (this.isPatient) {
+            this.patientService.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
+            });
+        }
+        setTimeout(() => {
+            if (_this.isAnonymous) {
+                _this.apportisHubService.closeConenction();
+            }
+            _this.redirect();
+        }, 2000);
     }
 }
 

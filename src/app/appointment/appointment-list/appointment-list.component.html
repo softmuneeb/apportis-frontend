@@ -78,18 +78,22 @@
                             <button class="btn btn-apportis-tertiary btn-sm  grid-btn margintop "
                                 (click)="cancelAppointment(appt);">Cancel</button>
                         </span> -->
-                            <a *ngIf="!appt.isPatientCheckedIn && appt.isActive" title="Edit" class="grid-link mr-2">
+                            <a *ngIf="!appt.isPatientCheckedIn && appt.isActive && !appt.reconnect" title="Edit" class="grid-link mr-2">
                                 <span class="grid-icon"><i class="fas fa-calendar-check 7x" aria-hidden="true"
                                         (click)="editAppointment(appt);"></i></span>
                             </a>
-                            <a *ngIf="appt.isPatientCheckedIn" title="Connect" class="grid-link mr-2">
+                            <a *ngIf="appt.isPatientCheckedIn && !appt.reconnect" title="Connect" class="grid-link mr-2">
                                 <span class="grid-icon"><i class="fas fa-video 7x" aria-hidden="true"
                                         (click)="connect(appt);"></i></span>
                             </a>
-                            <a *ngIf="!appt.isPatientCheckedIn" title="Cancel" class="grid-link mr-2">
+                            <a *ngIf="!appt.isPatientCheckedIn && !appt.reconnect" title="Cancel" class="grid-link mr-2">
                                 <span class="grid-icon"><i class="fas fa-calendar-times 7x" aria-hidden="true"
                                         (click)="cancelAppointment(appt)"></i></span>
 
+                            </a>
+                            <a *ngIf="appt.reconnect" title="ReConnect" class="grid-link mr-2">
+                                <span class="reconnect-icon"><i class="fas fa-video 7x" aria-hidden="true"
+                                        (click)="Reconnect(appt);"></i></span>
                             </a>
                         </td>
                     </tr>
@@ -253,20 +257,23 @@
                         <!-- <td> {{appt.source | translateOrgSpecific}}</td> -->
                         <td>
 
-                            <a *ngIf="!appt.isPatientCheckedIn && appt.isActive" title="Edit" class="grid-link mr-2">
+                            <a *ngIf="!appt.isPatientCheckedIn && appt.isActive && !appt.reconnect" title="Edit" class="grid-link mr-2">
                                 <span class="grid-icon"><i class="fas fa-calendar-check 7x" aria-hidden="true"
                                         (click)="editAppointment(appt);"></i></span>
                             </a>
-                            <a *ngIf="appt.isPatientCheckedIn" title="Connect" class="grid-link mr-2">
+                            <a *ngIf="appt.isPatientCheckedIn && !appt.reconnect" title="Connect" class="grid-link mr-2">
                                 <span class="grid-icon"><i class="fas fa-video 7x" aria-hidden="true"
                                         (click)="connect(appt);"></i></span>
                             </a>
-                            <a *ngIf="!appt.isPatientCheckedIn" title="Cancel" class="grid-link mr-2">
+                            <a *ngIf="!appt.isPatientCheckedIn  && !appt.reconnect" title="Cancel" class="grid-link mr-2">
                                 <span class="grid-icon"><i class="fas fa-calendar-times 7x" aria-hidden="true"
                                         (click)="cancelAppointment(appt)"></i></span>
 
                             </a>
-
+                            <a *ngIf="appt.reconnect" title="ReConnect" class="grid-link mr-2">
+                                <span class="reconnect-icon"><i class="fas fa-video 7x" aria-hidden="true"
+                                        (click)="Reconnect(appt);"></i></span>
+                            </a>
 
 
                         </td>

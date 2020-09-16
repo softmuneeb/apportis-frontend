@@ -96,6 +96,8 @@ export class PatientAppointmentListComponent implements OnInit {
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
         this.apptList = data;
+        console.log("appoinments",data);
+        
         this.apptList.length == 0 ? this.noAvailAppointment = true : this.noAvailAppointment = false;
       }
     )
@@ -116,6 +118,29 @@ export class PatientAppointmentListComponent implements OnInit {
     // this.apportisHubService.sendMessage('Checkin', element.appointmentId);
 
   }
+  Reconnect(element){
+    debugger;
+    this.userService.getUsername(0).subscribe((data) => {
+      if (data) {
+        const name = data.name; 
+        this.userService.getSessionIdForReconnect(element.clinicianId,element.appointmentId).subscribe((data) => {
+          if (data) {
+            debugger;
+            const sessionId = data.sessionId; 
+          if (sessionId == "") {
+            this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
+            this.getAppointmentList();
+          }
+          else {
+
+            this.router.navigate(['/app/clientvideo/show', sessionId, name]);
+          }
+          }
+        });
+
+      }
+    });
+  }
   private sendConnect(position) {
     //getting browser type and ipaddress
     this.browserType = this.getBrowserType();
@@ -131,7 +156,7 @@ export class PatientAppointmentListComponent implements OnInit {
 
         this.userService.getUsername(0).subscribe((data) => {
           if (data) {
-            const name = data.name;
+            const name = data.name; 
             this.router.navigate(['/app/clientvideo/show', info.sessionId, name]);
 
           }

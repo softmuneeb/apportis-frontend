@@ -16,3 +16,17 @@
 
 
 </div>
+<div class="info-popup" style="width:315px; z-index: 20000; " *ngIf="VideoCallCloseConfirm">
+    <div style="margin:12px;">
+      <div style="margin-left:10px;">
+        <div>{{ 'VideoCallCloseConfirmation' | translateOrgSpecific }}</div>
+      </div>
+      <div style="margin-top: 10px;margin-left: 10px;">
+        <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
+          (click)="ConfirmClose()"> {{ 'Confirm' | translateOrgSpecific }}</button>
+        <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+          class="btn btn-apportis-primary-theme btn-block"
+          (click)="cancelCloseVideo()">{{ 'Cancel' | translateOrgSpecific }}</button>
+      </div>
+    </div>
+  </div>

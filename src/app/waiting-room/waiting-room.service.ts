@@ -31,5 +31,13 @@ export class WaitingRoomService {
     });
   }
 
+  //Reconnect
+
+  GetHoldingCalls(){
+    return this.http.get(this.baseUrl + "/waitingRoom/holdingCall");
+
+
+  }
+
 
 }

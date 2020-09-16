@@ -31,7 +31,8 @@
                                     <div> {{pList.issueCgy}}</div>
                                 </ng-template>
 
-                                <div style="cursor: pointer; width: 200px;" class="wrap-text" [ngbTooltip]="CategorytoolTip">
+                                <div style="cursor: pointer; width: 200px;" class="wrap-text"
+                                    [ngbTooltip]="CategorytoolTip">
                                     {{ pList.issueCgy}}
                                 </div>
 
@@ -41,7 +42,8 @@
                                     <div> {{pList.countyNames}}</div>
                                 </ng-template>
 
-                                <div style="cursor: pointer; width: 100px;" class="wrap-text" [ngbTooltip]="CountyTooltip">
+                                <div style="cursor: pointer; width: 100px;" class="wrap-text"
+                                    [ngbTooltip]="CountyTooltip">
                                     {{pList.countyNames}}
                                 </div>
                             </td>
@@ -49,8 +51,10 @@
 
                             <td>
                                 <div *ngIf="!isCaseManagement"> {{pList.patientName}} </div>
-                                
-                                <div *ngIf="isCaseManagement"> <a href="app/user/participant-profile/{{pList.patientId}}"  style="text-decoration: underline;" class="grid-link mr-2">
+
+                                <div *ngIf="isCaseManagement"> <a
+                                        href="app/user/participant-profile/{{pList.patientId}}"
+                                        style="text-decoration: underline;" class="grid-link mr-2">
                                         {{pList.patientName}} </a>
 
                                 </div>
@@ -60,9 +64,14 @@
                             <td>
                                 <span class="padright">
 
-                                    <button class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                    <button *ngIf="!pList.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
                                         (click)="connect(pList);">{{ 'Connect' | translateOrgSpecific }}</button>
+
                                 </span>
+                                <a *ngIf="pList.reconnect" title="ReConnect" class="grid-link mr-2">
+                                    <span class="reconnect-icon"><i class="fas fa-video 7x" aria-hidden="true"
+                                            (click)="Reconnect(pList)"></i></span>
+                                </a>
 
 
                             </td>
