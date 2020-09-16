@@ -84,12 +84,13 @@ export class ClinicianComponent implements OnInit {
 
 
   ngOnInit() {
+
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
-      if (info.isCaseManagement){
+      if (info.isCaseManagement) {
         this.isCaseManagement = true;
       }
-      else{
+      else {
         this.isCaseManagement = false;
       }
       this.expandCollapse();
@@ -98,7 +99,7 @@ export class ClinicianComponent implements OnInit {
       }
       this.role = info.roles[0];
       this.profileImageUrl = info.profileImageUrl;
-    
+
 
       this.userService.CurrentUser = info;
     });
@@ -107,6 +108,7 @@ export class ClinicianComponent implements OnInit {
       this.orgLogoImageUrl = logo;
     });
     this.route.params.subscribe(params => {
+
       if (params['sessionId']) {
         if (params['name'] != 'undefined' && params['name'] != undefined) {
           this.name = params['name'];
@@ -423,13 +425,13 @@ export class ClinicianComponent implements OnInit {
   }
 
   invitepopup() {
-    if(this.s_id){
+    if (this.s_id) {
       const dialogRef = this.modalService.open(InvitePopupComponent, { size: 'lg', windowClass: 'invitestyle' });
       dialogRef.componentInstance.data = { sessionId: this.sessionId, s_id: this.s_id, uniqueId: this.uniqueId };
-      dialogRef.result.then((result) => {  
+      dialogRef.result.then((result) => {
       });
     }
-    else{
+    else {
       this.notifier.notify('error', this.translateOrgSpecific.transform("InviteNotPossible"));
     }
   }
@@ -459,7 +461,7 @@ export class ClinicianComponent implements OnInit {
       this.isNotesEmpty = false;
     }
   }
- 
+
 
 
 }

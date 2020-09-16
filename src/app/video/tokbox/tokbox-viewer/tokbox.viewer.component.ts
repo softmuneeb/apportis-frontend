@@ -262,7 +262,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
         //  this.session = null;
     }
     public closeVideo() {
-        debugger;
         this.VideoCallCloseConfirm = true;
 
 

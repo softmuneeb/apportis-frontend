@@ -277,14 +277,18 @@ export class PatientCheckinComponent implements OnInit {
   }
 
   reconnect(element) {
-    this.userService.getUsername(0).subscribe((data) => {
-      if (data) {
-        const name = data.name;
+    this.userService.getUsername(0).subscribe((namedata) => {
+      if (namedata) {
+        const name = namedata.name;
         this.userService.getSessionIdForReconnectWaitingRoom(element.waitingRoomId).subscribe((data) => {
           if (data) {
-            const sessionId = data.sessionId;
-            if (sessionId == "") {
+        const sessionId = data.videoSessionId;
+        var sid=data.sessionId;
+        // const county= data.county != "" ? data.county : 0 ;
+        // const zip=data.zipcode != "" ? data.zipcode : 0 ;
+        if ( !data.isvalidSession) {
               this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
+              this.checkInInfo();
             }
             else {
 

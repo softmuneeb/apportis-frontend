@@ -103,6 +103,7 @@ export class CaseManagementVideoComponent implements OnInit {
           this.orgLogoImageUrl = logo;
         });
         this.route.params.subscribe(params => {
+     
           if (params['sessionId']) {
             if (params['name'] != 'undefined' && params['name'] != undefined) {
               this.name = params['name'];
@@ -274,7 +275,7 @@ export class CaseManagementVideoComponent implements OnInit {
           });
     
           $('#leftslide1').click(function () {
-            debugger;
+  
             $("#videoInfo").css("width", "50%");
             $("#profileInfo").css("width", "50%"); 
             // $("#navInfo").css("margin-right", "-260px");
@@ -285,7 +286,7 @@ export class CaseManagementVideoComponent implements OnInit {
             // $("#rowheader").css("display","block")
           });
           $('#rightslide1').click(function () {
-            debugger
+       
             $("#profileInfo").css("width", "0");
             // $("#navInfo").css("margin-right", "0");
             // $("#navInfo").css("right", "0");

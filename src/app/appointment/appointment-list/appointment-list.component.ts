@@ -114,26 +114,32 @@ export class AppointmentListComponent implements OnInit {
 
   //Reconect Video
   Reconnect(element) {
-    debugger;
-    this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
-      if (data) {
-        const name = data.firstName + " " + data.lastName;
+    this.userService.appointmentId = element.appointmentId;
+
+    this.userService.getUserLicenceNumberandName(0).subscribe((namedata) => {
+      if (namedata) {
+        const name = namedata.firstName + " " + namedata.lastName;
         this.userService.getSessionIdForReconnect(0, element.appointmentId).subscribe((data) => {
           if (data) {
-            debugger;
-            const sessionId = data.sessionId;
-            if (sessionId == "") {
+            const sessionId = data.videoSessionId;
+            const sid=data.sessionId;
+            const county= data.county != "" ? data.county : 0 ;
+            const zip=data.zipcode != "" ? data.zipcode : 0 ;
+
+            
+
+            if ( !data.isvalidSession) {
               this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
               this.getAppointmentList();
             }
             else {
 
               if (this.is_case_mgmt) {
-                this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
+                this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, 0, sid, 0, element.patientId, zip,county, name]);
 
               }
               else {
-                this.router.navigate(['/clinicianvideo/show', sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
+                this.router.navigate(['/clinicianvideo/show', sessionId, 0, sid, 0, element.patientId, zip,county, name]);
 
               }
             }
@@ -171,7 +177,6 @@ export class AppointmentListComponent implements OnInit {
     )
   }
   public connect(element) {
-    debugger;
     this.userService.appointmentId = element.appointmentId;
 
     this.patientService.connectPatient(element).subscribe((info: any) => {

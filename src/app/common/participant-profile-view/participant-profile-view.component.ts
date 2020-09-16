@@ -36,7 +36,6 @@ export class ParticipantProfileViewComponent implements OnInit {
   ngOnInit() {
 
     if (this.patientId == 0 || this.patientId == null || this.patientId == undefined) {
-      debugger;
       this.patientId = this.participantId;
     }
 

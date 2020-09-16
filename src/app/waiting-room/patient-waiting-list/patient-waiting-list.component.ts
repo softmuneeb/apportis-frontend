@@ -55,7 +55,7 @@ export class PatientWaitingListComponent implements OnInit {
         if (connected)
           connected.unsubscribe();
       }
-      this.getpatientList();
+      // this.getpatientList();
 
     });
 
@@ -123,18 +123,17 @@ export class PatientWaitingListComponent implements OnInit {
   }
   connect(element) {
 
-
     this.patientService.connectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId).subscribe((info: any) => {
       if (info) {
         this.userService.getUserLicenceNumberandName(this.clinicianId).subscribe((data) => {
           if (data) {
             this.name = data.firstName + " " + data.lastName
             if (this.isCaseManagement) {
-              this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, element.patientId, element.waitingRoomId, this.name]);
+              this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, element.patientId, element.waitingRoomId, this.name,0]);
 
             }
             else {
-              this.router.navigate(['/clinicianvideo/show', info.sessionId, element.patientId, element.waitingRoomId, this.name]);
+              this.router.navigate(['/clinicianvideo/show', info.sessionId, element.patientId, element.waitingRoomId, this.name,0]);
 
             }
 
@@ -147,27 +146,28 @@ export class PatientWaitingListComponent implements OnInit {
     });
   }
 
-//Reconnect  Video
+  //Reconnect  Video
   Reconnect(element) {
-    this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
-      if (data) {
-        const name = data.firstName + " " + data.lastName;
+    this.userService.getUserLicenceNumberandName(0).subscribe((name_data) => {
+      if (name_data) {
+        const name = name_data.firstName + " " + name_data.lastName;
         this.userService.getSessionIdForReconnectWaitingRoom(element.waitingRoomId).subscribe((data) => {
           if (data) {
-            const sessionId = data.sessionId;
-            if (sessionId == "") {
+  const sessionId = data.videoSessionId;
+  var sid= data.sessionId;
+  if ( !data.isvalidSession) {
               this.notifier.notify("error", this.orgSpecific.transform("Reconnectsessionexpired"));
               this.getpatientList();
             }
             else {
 
               if (this.isCaseManagement) {
-                this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
-
+                this.router.navigate(['/clinicianvideo/casemanagement/show',sessionId, element.patientId, element.waitingRoomId, name,sid]);
+  
               }
               else {
-                this.router.navigate(['/clinicianvideo/show', sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
-
+                this.router.navigate(['/clinicianvideo/show', sessionId, element.patientId, element.waitingRoomId, name,sid]);
+  
               }
             }
           }

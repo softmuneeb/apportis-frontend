@@ -11,9 +11,9 @@ import { CaseManagementVideoComponent } from './case-management-video/case-manag
 
 const routes: Routes = [
     { path: 'show/:sessionId/:uniqueId/:s_id/:secretCode/:patientId/:zipcode/:county/:name', component: ClinicianComponent},
-    { path: 'show/:sessionId/:patientId/:waiting_room_id/:name', component: ClinicianComponent},
+    { path: 'show/:sessionId/:patientId/:waiting_room_id/:name/:s_id', component: ClinicianComponent},
     { path: 'casemanagement/show/:sessionId/:uniqueId/:s_id/:secretCode/:patientId/:zipcode/:county/:name', component: CaseManagementVideoComponent},
-    { path: 'casemanagement/show/:sessionId/:patientId/:waiting_room_id/:name', component: CaseManagementVideoComponent},
+    { path: 'casemanagement/show/:sessionId/:patientId/:waiting_room_id/:name/:s_id', component: CaseManagementVideoComponent},
 ]
 export const routing: ModuleWithProviders = RouterModule.forChild(routes);
 
