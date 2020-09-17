@@ -421,7 +421,7 @@
     "SignInHeightErr": "Height should not exceed 120px",
     "SignInWidthErr": "Width should not exceed 180px",
     "Reconnectsessionexpired": "Session  expired ",
-    "VideoCallCloseConfirmation": "Are you sure that , you want to leave this call ?"
+    "VideoCallCloseConfirmation": "Are you sure that , you want to leave this call ?",
     "DateOpen":"Date Open",
     "DateClosed":"Date Closed",
     "CaseStatus":"Case Status",
