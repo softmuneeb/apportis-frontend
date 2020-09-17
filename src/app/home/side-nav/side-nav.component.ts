@@ -13,13 +13,19 @@ export class SideNavComponent implements OnInit {
 
   constructor() { }
   isSubmenuActive: boolean = false;
+  isVisibleMenu: boolean = false
   ngOnInit() {
-    var $this=this;
+    var $this = this;
     $(document).ready(function () {
       $('.childmenu').removeClass("active");
-      var isVisible=$('li.submenu').hasClass('active');
-      if(isVisible)
-        $this.isSubmenuActive = isVisible;
+      $this.isVisibleMenu = $('li.submenu').hasClass('active');
+      if ($this.isVisibleMenu){
+         $this.isSubmenuActive = $this.isVisibleMenu;
+         $('.submenulink').show('fast')
+      }
+      else{
+        $('.submenulink').hide(); 
+      }
     });
   }
 
@@ -29,15 +35,28 @@ export class SideNavComponent implements OnInit {
     if (target.is("li.submenu.active")) {
       isSubmenu = true;
     }
+    //remove active 
+    $('.childmenu').removeClass("active");
+
     if (children != null && children.length > 0 && !isSubmenu) {
       this.isSubmenuActive = !this.isSubmenuActive;
-      if(this.isSubmenuActive)
+      this.isVisibleMenu = $('li.submenu').hasClass('active');
+      if (this.isVisibleMenu && !this.isSubmenuActive)
+        $('.childmenu').addClass("active");      
+
+      if (this.isSubmenuActive){
         $('.icon-cls').removeClass("fas fa-angle-down").addClass("fas fa-angle-up");
-        else
+        $('.submenulink').show('fast')
+      }
+      else{
         $(".icon-cls").removeClass("fas fa-angle-up").addClass("fas fa-angle-down");
+        $('.submenulink').hide('fast'); 
+      }
     }
-    if (isSubmenu)
+    if (isSubmenu) {
       this.isSubmenuActive = true;
+      $('.childmenu').removeClass("active");
+    }
   }
   // If window window width is less than 992px toggle the sidebar after every click on the menuitem.
   @HostListener('click', ['$event'])

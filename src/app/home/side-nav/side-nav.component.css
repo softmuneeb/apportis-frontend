@@ -29,11 +29,25 @@ ul li:focus{
     cursor: pointer;
 }
 .show{
-    display: block;
+    cursor: pointer;
+    /* display: block; */
+    /* -webkit-animation: fadeIn 0s;
+    animation: fadeIn 0s; */
 }
 .hide{
-    display: none;
+    cursor: pointer;
+    /* display: none; */
+    /* -webkit-animation: fadeIn 0s;
+    animation: fadeIn 0s; */
 }
 .childmenu {
     cursor: pointer;
+}
+@-webkit-keyframes fadeIn {
+    from { opacity: 0; }
+      to { opacity: 1; }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+      to { opacity: 1; }
 }
