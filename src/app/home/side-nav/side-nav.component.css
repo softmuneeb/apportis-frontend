@@ -12,11 +12,28 @@ ul li{
 
 }
   
-ul li:hover, ul li.active{
+ul li.active{
     background-color: var(--background-secondary);
     cursor: pointer;
 }
 
 ul li:focus{
     outline: none;
+}
+.menuItem:hover{
+    background-color: var(--background-secondary);
+    cursor: pointer;
+}
+.submenu:hover{
+    background-color: var(--background-secondary);
+    cursor: pointer;
+}
+.show{
+    display: block;
+}
+.hide{
+    display: none;
+}
+.childmenu {
+    cursor: pointer;
 }

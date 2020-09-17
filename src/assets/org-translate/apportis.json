@@ -424,5 +424,7 @@
     "DateOpen":"Date Open",
     "DateClosed":"Date Closed",
     "CaseStatus":"Case Status",
-    "Ageing":"Ageing"
+    "Ageing":"Ageing",
+    "CasesReport": "Cases",
+    "PeoplesAgeandCounty":"Peoples Age and County"
 }

@@ -321,9 +321,9 @@ export class HomeComponent implements OnInit {
       this.allMenuItems.push({ icon: 'fas fa-chart-bar', menu: this.translateOrgSpecific.transform("Reports"),  role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin  
       ,children: [
         {
-          icon: 'fas fa-chart-bar', menu: 'Case report', route: '/app/report/caaCaseReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin  
+          icon: 'fas fa-list-alt ', menu: 'Cases', route: '/app/report/caaCaseReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin  
         },
-        {icon: 'fas fa-chart-bar', menu: 'People age and county', route: '/app/report/caaReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin  }
+        {icon: 'fas fa-address-card', menu: 'Peoples Age and County', route: '/app/report/caaReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin  }
         ] 
     })
     }
