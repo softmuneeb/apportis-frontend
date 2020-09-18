@@ -1,10 +1,10 @@
 <nav class="navbar navbar-expand fixed-top px-3"
   style="padding:5px; box-shadow: 0 1px 1px 0px #ddd; background-color: #fff;">
-  <a class="navbar-brand mr-auto" style="padding-top: 0.2rem; padding-bottom: .2rem;">
+  <a class="navbar-brand mr-auto" style="padding-top: 0.2rem; padding-bottom: .2rem;max-width:180px;height:54px;">
     <img *ngIf="role == 'Patient' || role == 'System Admin' || role == 'ClientLabel'" src="../../assets/apportis-new-logo.png" alt="logo-dark"
-      style="max-width:180px;max-height:50px">
+      style="max-width: 100%;max-height: 100%;">
     <img *ngIf="role == ClinicianLabel || role == 'Organization Admin' || role == 'Clinic Admin' " src={{orgLogoImageUrl}}
-      alt="logo-dark" style="width:180px;height:50px">
+      alt="logo-dark" style="max-width: 100%;max-height: 100%;">
   </a>
   <div id="topMenuContent" class="navbar-collapse collapse">
 
