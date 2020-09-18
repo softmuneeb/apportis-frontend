@@ -18,6 +18,8 @@
       <tr>
         <th scope="col" class="col1">{{'Name' | translateOrgSpecific }}</th>
         <th scope="col" class="col2">{{'Description' | translateOrgSpecific }}</th>
+        <th scope="col" class="col2" *ngIf="isCaseManagement">{{'Type' | translateOrgSpecific }}</th>
+
         <th scope="col" class="col6">{{'Action' | translateOrgSpecific }}</th>
       </tr>
     </thead>
@@ -25,6 +27,7 @@
       <tr *ngFor="let element of resourceCategoryList; let i = index">
         <td class="col1"> {{element.categoryName}} </td>
         <td class=" col2"> {{element.description}}</td>
+        <td class=" col2"> {{element.documentType}}</td>
 
 
         <td style="min-width: 25%; padding-right: 5px;" class="col6">
@@ -76,6 +79,16 @@
                     [(ngModel)]="description" name="desc" #desc="ngModel" [ngClass]="{'not-valid': !description && (desc.touched)}">
             </div>
         </div>
+        <div class="row form-group required" *ngIf="isCaseManagement">
+          <div class="col-md-5 form-group ">
+              <label class="control-label label-page"> {{'Type' | translateOrgSpecific }} </label>
+          </div>
+          <div class="col-md-7 form-group">
+              <ejs-dropdownlist required   #type="ngModel"  name="type" [dataSource]='resourceCategoryTypes'
+                [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="Type"
+                [ngClass]="{'not-valid': !Type && (type.touched)}" placeholder="Select"></ejs-dropdownlist>
+            </div>
+      </div>
            </div>
       </form>
   </div>
@@ -87,7 +100,7 @@
               type="submit">{{'Cancel' | translateOrgSpecific }}</button>
 
           <button type="button" style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="onSave()"
-              [disabled]="!categoryName  || !description">{{'Save' | translateOrgSpecific }}</button>
+              [disabled]="!categoryName  || !description || !Type">{{'Save' | translateOrgSpecific }}</button>
       </div>
 
   </div>
@@ -126,6 +139,16 @@
                     [(ngModel)]="description" name="desc" #desc="ngModel" [ngClass]="{'not-valid': !description && (desc.touched)}">
             </div>
         </div>
+        <div class="row form-group required">
+          <div class="col-md-5 form-group ">
+              <label class="control-label label-page"> {{'Type' | translateOrgSpecific }}hhhhhh </label>
+          </div>
+          <div class="col-md-7 form-group">
+            <ejs-dropdownlist required   #type="ngModel"  name="type" [dataSource]='resourceCategoryTypes'
+              [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="Type"
+              [ngClass]="{'not-valid': !Type && (type.touched)}" placeholder="Select"></ejs-dropdownlist>
+          </div>
+      </div>
            </div>
       </form>
   </div>

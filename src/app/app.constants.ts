@@ -32,7 +32,9 @@ export class Constants {
     public static Document = "Document";
     public static Link = "Link";
     public static pdfType = "pdf";
+    public static InternalDocType = "Internal";
 
+    
     
 
     

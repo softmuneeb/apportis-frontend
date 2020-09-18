@@ -35,4 +35,9 @@ export class ResourceCategoryListService {
         return this.http.get(this.baseUrl + "/resources/categorydetails/" + r_id);
     }
 
+    getResourceCategoryTypeList() {
+        return this.http.get(this.baseUrl + "/resources/category/type");
+    }
+    
+
 }

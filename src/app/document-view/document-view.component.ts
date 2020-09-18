@@ -56,6 +56,7 @@ this.invalid=true;
 
 
         this.resourceService.getUrl(param['fileUrl']).subscribe(data => {
+          debugger;
           if (data) {
             var link = data["fileUrl"];
             this.Fileurl = link;

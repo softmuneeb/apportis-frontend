@@ -71,6 +71,7 @@
             <!-- <a routerLink="/app/user/profile" class="dropdown-item">My Profile</a> -->
             <a *ngIf="!isClinician" routerLink="/app/user/profile" class="dropdown-item">{{'MyProfile' | translateOrgSpecific}}</a>
             <a *ngIf="isClinician" routerLink="/app/user/clinician-profile" class="dropdown-item">{{'MyProfile' | translateOrgSpecific}}</a>
+            <a *ngIf="is_client || is_CaseManagement " routerLink="/app/resources/addLibraryDocs" class="dropdown-item">{{'MyLibrary' | translateOrgSpecific}}</a>
             <a href="" class="dropdown-item" (click)="switchToSysAdmin();false" *ngIf="isOrgSwitched">{{'ExitOrg' | translateOrgSpecific}}</a>
             <a routerLink="/signin" class="dropdown-item" (click)="signOut()">{{'SignOut' | translateOrgSpecific}}</a>
           </div>

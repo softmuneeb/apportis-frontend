@@ -29,6 +29,7 @@ export class TopMenuComponent implements OnInit {
   username: string;
   role: string;
   orgName: string;
+  is_client: boolean = false;
   public isOrgSwitched: boolean = false;
   public isReadyForEmergency: boolean = false;
   public showHelp: boolean = false;
@@ -47,6 +48,7 @@ export class TopMenuComponent implements OnInit {
   profileImageUrl: any;
   orgLogoImageUrl: string;
   public isHelpNowRequested: boolean = false;
+
 
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
@@ -80,55 +82,61 @@ export class TopMenuComponent implements OnInit {
     , private waitingroomService: WaitingRoomService) { }
 
   ngOnInit() {
-    if (this.userService.isHelpFromSignin == undefined || !this.userService.isHelpFromSignin) {      
-      if(this.userService.getAuthToken()){
-      this.userService.getUserInfo().subscribe((info: any) => {
+    if (this.userService.isHelpFromSignin == undefined || !this.userService.isHelpFromSignin) {
+      if (this.userService.getAuthToken()) {
+        this.userService.getUserInfo().subscribe((info: any) => {
+          if (info) {
+            debugger;
+            this.username = info.firstName + ' ' + info.lastName;
+            if (this.username.length > 55) {
 
-        this.username = info.firstName + ' ' + info.lastName;
-        if (this.username.length > 55) {
+              this.username = this.username.substring(0, 55);
+            }
+            this.role = info.roles[0];
+            this.is_client = this.role == this.PatientLabel ? true : false;
 
-          this.username = this.username.substring(0, 55);
-        }
-        this.role = info.roles[0];
+            this.orgName = info.orgName;
+            if (info.isCaseManagement == undefined) {
+              this.is_CaseManagement = false;
 
-        this.orgName = info.orgName;
-        if (info.isCaseManagement == undefined) {
-              info.isCaseManagement = false;
-              this.is_CaseManagement=false;
+            } else {
+              debugger;
+              this.is_CaseManagement = info.isCaseManagement;
+              console.log(this.is_CaseManagement, "sddsd")
+              console.log(this.is_client, "sddsd")
 
-        }else{
-          this.is_CaseManagement=info.isCaseManagement;
-          if(info.roles[0] == Role.ClinicAdmin){
-            this.role=Role.LocationAdmin;
+              if (info.roles[0] == Role.ClinicAdmin) {
+                this.role = Role.LocationAdmin;
+              }
+            }
+            //reading Json
+            this.readingJson(this.orgName, info);
+            // CAA labels
+            if (this.orgName == Constants.LancasterFairfieldCAA) {
+              this.ClientLabel = Constants.Participants;
+              this.PatientLabel = Constants.Participants;
+              this.ClinicianLabel = Constants.CaseManager;
+              this.is_Caa = true;
+            }
+            this.isClinician = this.role == this.ClinicianLabel ? true : false;
+
+            this.profileImageUrl = info.profileImageUrl;
+
+            this.userService.CurrentUser = info;
+
+
+
+
+
+            this.isOrgSwitched = this.userService.CurrentUser.isOrgSwitched;
+            // this.userInfoLoaded.emit(info);
+            this.getOrganizationLogo();
+            this.themeService.orgLogoImageUrl.subscribe(logo => {
+              this.orgLogoImageUrl = logo;
+            });
           }
-        }
-        //reading Json
-        this.readingJson(this.orgName, info);
-        // CAA labels
-        if (this.orgName == Constants.LancasterFairfieldCAA) {
-          this.ClientLabel = Constants.Participants;
-          this.PatientLabel = Constants.Participants;
-          this.ClinicianLabel = Constants.CaseManager;
-          this.is_Caa = true;
-        }
-        this.isClinician = this.role == this.ClinicianLabel ? true : false;
-
-        this.profileImageUrl = info.profileImageUrl;
-
-        this.userService.CurrentUser = info;
-
-
-
-
-
-        this.isOrgSwitched = this.userService.CurrentUser.isOrgSwitched;
-        // this.userInfoLoaded.emit(info);
-        this.getOrganizationLogo();
-        this.themeService.orgLogoImageUrl.subscribe(logo => {
-          this.orgLogoImageUrl = logo;
         });
-      });
-    }
+      }
     }
     let connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
@@ -227,11 +235,11 @@ export class TopMenuComponent implements OnInit {
               _this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
                 if (data) {
                   const name = data.firstName + " " + data.lastName;
-                  if(_this.is_CaseManagement){
-                  _this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county, name]);
+                  if (_this.is_CaseManagement) {
+                    _this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county, name]);
 
                   }
-                  else{
+                  else {
                     _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county, name]);
 
                   }
@@ -577,10 +585,10 @@ export class TopMenuComponent implements OnInit {
         if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
           this.themeService.orgLogoImageUrl.next(data.orgLogoUrl);
           this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;
-          if(data.appLogoHeight){
+          if (data.appLogoHeight) {
             this.logoHeight = data.appLogoHeight;
           }
-          if(data.appLogoWidth){
+          if (data.appLogoWidth) {
             this.logoWidth = data.appLogoWidth;
           }
         }

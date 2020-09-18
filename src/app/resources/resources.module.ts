@@ -9,6 +9,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import {NgxPaginationModule} from 'ngx-pagination';
 import { AppModule } from '../app.module';
+import { ParticipantLibraryComponent } from './participant-library/participant-library.component';
+import { ParticipantLibraryAddDocsComponent } from './participant-library-add-docs/participant-library-add-docs.component';
 
 @NgModule({
   imports: [
@@ -26,10 +28,12 @@ import { AppModule } from '../app.module';
   declarations: [
     AddResourcesComponent,
     ResourcesListComponent,
+    ParticipantLibraryComponent,
+    ParticipantLibraryAddDocsComponent,
   ],
   bootstrap: [ResourcesListComponent,],
 
-  entryComponents: [ AddResourcesComponent,]
+  entryComponents: [ AddResourcesComponent,ParticipantLibraryAddDocsComponent]
 
 })
 export class ResourcesModule { };

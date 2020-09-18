@@ -1,0 +1,71 @@
+<div class="modal-header">
+  <h4 class="modal-title">{{Heading}} </h4>
+  <a><i class="fas fa-times closebtn" (click)="activeModal.dismiss()"></i></a>
+</div>
+<div class="modal-body">
+  <form style="position: relative;" #resourceUploadForm="ngForm" (ngSubmit)="resourceUploadForm.form.valid">
+
+    <div class="row ">
+      <div class="col-md-4 form-group  required">
+        <label class="control-label label-page" for="title">{{ 'Title' | translateOrgSpecific }}</label>
+      </div>
+
+      <div class="col-md-8 form-group">
+        <input type="text" class="form-control" #documentTitle="ngModel" name="documentTitle" required
+          [(ngModel)]="resourceInfo.documentTitle"></div>
+    </div>
+    <div class="row ">
+      <div class="col-md-4 form-group  required">
+        <label class="control-label label-page">{{ 'FileDescription' | translateOrgSpecific }}</label>
+
+      </div>
+      <div class="col-md-8 form-group">
+        <input type="text" class="form-control" #fileDescription="ngModel" name="fileDescription" required
+          [(ngModel)]="resourceInfo.description"></div>
+
+    </div>
+
+
+
+
+    <div class="row ">
+      <div class="col-md-4 form-group  required">
+        <label class="control-label label-page">{{ 'Category' | translateOrgSpecific }}</label>
+
+      </div>
+      <div class="col-md-8 form-group">
+        <ejs-dropdownlist required name="timeZone" [dataSource]='categoryList'
+          [fields]="{text: 'categoryName', value: 'resourceCategoryId'}" placeholder="Select" #category="ngModel"
+          name="category" required [(ngModel)]="resourceInfo.categoryCd">
+        </ejs-dropdownlist>
+      </div>
+    </div>
+
+    <div class="row " *ngIf="!is_edit && !is_externalLink">
+      <div class="col-md-4 form-group  required">
+        <label class="control-label label-page">{{ 'File' | translateOrgSpecific }}</label>
+      </div>
+      <div class="col-md-8 form-group">
+        <input type="file" id="profileFile" #file (change)="fileChanged(file.files,$event)" #file="ngModel" name="file"
+          required [(ngModel)]="resourceInfo.docUrl"  accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.pdf,.jpeg,.png,.jpg,.mp4">
+      <!-- <div style="color: red; font-size: 10px;margin-top: 10px;" >
+        <label>
+          ** Files Supported Formats: .jpeg, .png, .jpg, .doc, .docx, .xls, .xlsx, ppt, .pptx, .pdf, .mp4 .
+          <br>Maximum File Size: 5 MB 
+        </label>     </div> -->
+        </div>
+
+    </div>
+
+  </form>
+  <div class="modal-footer">
+    <div>
+      <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
+        type="submit">{{ 'Cancel' | translateOrgSpecific }}</button>
+
+      <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " [disabled]="!resourceUploadForm.form.valid"
+        type="submit"
+        (click)="saveResources(resourceDetailsById.clientDocumentId); ">{{ 'Save' | translateOrgSpecific }}</button>
+    </div>
+
+  </div>

@@ -126,8 +126,9 @@ else if (e.element.textContent == Constants.Link){
 
   //to get list of category 
   getCategoryList() {
-    this.resourceCategory.getResourcecategoryList().subscribe((list: any) => {
+    this.resourceService.getInternalResourcecategory().subscribe((list: any) => {
       this.categoryList = list;
+      console.log(" this.categoryList", this.categoryList)
       if (this.id > 0) {
         this.getDetails(this.id);
       }

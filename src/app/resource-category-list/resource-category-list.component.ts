@@ -4,6 +4,9 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { ResourceCategoryDto } from './resource-categoryDto';
 import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { UserService } from '../user/user.service';
+import { constants } from 'os';
+import { Constants } from '../app.constants';
 
 @Component({
   selector: 'app-resource-category-list',
@@ -16,21 +19,65 @@ export class ResourceCategoryListComponent implements OnInit {
   categoryName: string;
   description: string;
   resource_id: number;
+  Type:number;
   deleteConfirm: boolean = false;
   nameExist: boolean = false;
   itemTobeDeleted: any;
+  resourceCategoryTypes:any[]=[];
+  isCaseManagement:boolean=false;
   public categoryInfo = new ResourceCategoryDto;
 
-  constructor(private resourceCategory: ResourceCategoryListService, private modalService: NgbModal, private notifier: NotifierService,private translateOrgSpecific: TranslateOrgSpecificPipe) { }
+  constructor(private resourceCategory: ResourceCategoryListService,
+     private modalService: NgbModal,
+      private notifier: NotifierService,
+      private translateOrgSpecific: TranslateOrgSpecificPipe,
+      private userService : UserService) { }
 
   ngOnInit() {
+    this.checkCaseManagementOrgansation();
     this.getResourceCategoryList();
-  }
 
+  }
+  checkCaseManagementOrgansation() {
+    if (this.userService.CurrentUser) {
+      if (this.userService.CurrentUser.isCaseManagement){
+        this.isCaseManagement = true
+        this.getResourceCategoryTypeList();
+
+      }
+    
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.isCaseManagement)
+            this.isCaseManagement = true
+          userLoaded.unsubscribe();
+        }
+        this.getResourceCategoryTypeList();
+
+      })
+
+    }
+
+  }
   getResourceCategoryList() {
     this.resourceCategory.getResourcecategoryList().subscribe((list: any) => {
       if (list) {
         this.resourceCategoryList = list;
+      }
+    });
+  }
+  getResourceCategoryTypeList() {
+    this.resourceCategory.getResourceCategoryTypeList().subscribe((list: any) => {
+      if (list) {
+
+        this.resourceCategoryTypes = list;
+        let found = this.resourceCategoryTypes.find(ele => ele.value ==  Constants.InternalDocType);
+        if(!this.isCaseManagement){
+          // this.Type=found.codeId;
+
+        }
       }
     });
   }
@@ -39,6 +86,7 @@ export class ResourceCategoryListComponent implements OnInit {
   open(content) {
     this.categoryName = "";
     this.description = "";
+    this.Type=undefined;
     this.resource_id = 0;
     this.nameExist = false;
     const modalRef = this.modalService.open(content, { centered: true }).result.then((result) => {
@@ -51,9 +99,11 @@ export class ResourceCategoryListComponent implements OnInit {
   }
 
   onEdit(content, info: any, index: number) {
+    debugger;
     this.resource_id = info.resourceCategoryId;
     this.categoryName = info.categoryName;
     this.description = info.description;
+    this.Type=info.type;
     this.nameExist = false;
     this.modalService.open(content, { centered: true }).result.then((result) => {
 
@@ -73,6 +123,7 @@ export class ResourceCategoryListComponent implements OnInit {
     this.categoryInfo.categoryName = this.categoryName;
     this.categoryInfo.description = this.description;
     this.categoryInfo.resourceCategoryId = this.resource_id;
+    this.categoryInfo.type =  this.Type;
     this.resourceCategory.checkCategoryNameExist(this.categoryInfo).subscribe((res: any) => {
 
       if (res == true) {

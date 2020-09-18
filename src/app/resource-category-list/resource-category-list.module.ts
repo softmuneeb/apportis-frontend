@@ -4,6 +4,7 @@ import { ResourceCategoryListComponent } from './resource-category-list.componen
 import { routing } from './resource-category-list.routing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ApportisCommonModule } from '../common';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
   imports: [
@@ -11,7 +12,8 @@ import { ApportisCommonModule } from '../common';
     ApportisCommonModule,
     FormsModule,
     ReactiveFormsModule,
-    routing
+    routing,
+    NgbModule,
   ],
   declarations: [
     ResourceCategoryListComponent

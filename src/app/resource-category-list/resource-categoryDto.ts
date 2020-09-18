@@ -8,5 +8,6 @@ export class ResourceCategoryDto{
     createTs:Date;
     updateUserId:number;
     updateTs:Date;
+    type:number;
 
 }

@@ -78,11 +78,47 @@ export class ResourcesService {
     return this.http.get(this.baseUrl + "/resources/agencytype");
   }
   
-
+// Client-Library 
 
   getResourceType(){
     return this.http.get(this.baseUrl + "/resources/type");
 
+
+  }
+
+  getInternalResourcecategory() {
+    return this.http.get(this.baseUrl + "/resources/category/internal");
+}
+
+getExternalResourcecategory() {
+  return this.http.get(this.baseUrl + "/resources/category/external");
+}
+
+getLibraryDocsList() {
+  return this.http.get(this.baseUrl + "/resources/library/doclist");
+}
+
+
+saveParticipantDocs(resourceInfo) {
+
+  //convert Formdata format
+  const details = new FormData();
+  details.append('documentTitle', resourceInfo.documentTitle);
+  details.append('description', resourceInfo.description);
+  details.append('resourceFile', resourceInfo.resourceFile);
+  details.append('categoryCd', resourceInfo.categoryCd);
+  return this.http.post(this.baseUrl + "/resources/library/save", details);
+
+}
+
+updateParticipantDocs(rid, resourceInfo) {
+    return this.http.put(this.baseUrl + "/resources/library/update/" + rid, resourceInfo);
+
+  }
+
+  editClientDoc(r_id) {
+
+    return this.http.get(this.baseUrl + "/resources/library/details/" + r_id);
 
   }
 }

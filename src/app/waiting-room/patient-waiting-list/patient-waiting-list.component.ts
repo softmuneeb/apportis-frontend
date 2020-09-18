@@ -114,7 +114,20 @@ export class PatientWaitingListComponent implements OnInit {
       this.waitingroomservice.GetHoldingCalls().subscribe(
         (data: any) => {
           if (data.reconnect) {
-            this.patientList.unshift(data);
+            this.is_patient_availabel = true;
+
+            debugger;
+            if(this.patientList.length >0 ){
+              this.patientList.unshift(data);
+              console.log(this.patientList);
+
+            }
+            else{
+              this.patientList.push(data);
+              console.log(this.patientList);
+
+
+            }
 
           }
         });
