@@ -28,6 +28,15 @@ ul li:focus{
     background-color: var(--background-secondary);
     cursor: pointer;
 }
+.submenuhover:hover{
+    background-color: var(--background-secondary);
+    cursor: pointer;
+}
+
+.submenuleft:hover{
+    background-color: var(--background-tertiary);
+    cursor: pointer;
+}
 .show{
     cursor: pointer;
     /* display: block; */

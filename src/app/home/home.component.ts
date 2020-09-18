@@ -323,7 +323,7 @@ export class HomeComponent implements OnInit {
         {
           icon: 'fas fa-list-alt ', menu: 'Cases', route: '/app/report/caaCaseReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin  
         },
-        {icon: 'fas fa-address-card', menu: 'Peoples Age and County', route: '/app/report/caaReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin  }
+        {icon: 'fas fa-address-card', menu: 'Age & County', route: '/app/report/caaReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin  }
         ] 
     })
     }

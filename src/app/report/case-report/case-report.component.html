@@ -69,29 +69,23 @@
           <thead>
             <tr>
               <th scope="col">{{'Client' | translateOrgSpecific}}</th>
-              <th scope="col">{{'County' | translateOrgSpecific}}</th>
               <th scope="col">{{'Age' | translateOrgSpecific}}</th>
-              <th scope="col">{{'Status' | translateOrgSpecific}}</th>
+              <th scope="col">{{'CaseType' | translateOrgSpecific}}</th>
               <th scope="col">{{'DateOpen' | translateOrgSpecific}}</th>
               <th scope="col">{{'DateClosed' | translateOrgSpecific}}</th>
-              <th scope="col">{{'CaseType' | translateOrgSpecific}}</th>
-              <th scope="col">{{'Category' | translateOrgSpecific}}</th>
-              <th scope="col">{{'Assistance' | translateOrgSpecific}}</th>
-              <th scope="col">{{'Ageing' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Status' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Aging' | translateOrgSpecific}}</th>
             </tr>
           </thead>
           <tbody>
 
             <tr *ngFor="let rl of reportList; index as i">
               <td>{{rl.participantname}}</td>
-              <td> {{rl.countyName}} </td>
               <td> {{rl.age}} </td>
-              <td>{{rl.status}}</td>
+              <td>{{rl.caseType}}</td>
               <td>{{rl.openDate}}</td>
               <td>{{rl.closedDate}}</td>
-              <td>{{rl.caseType}}</td>
-              <td>{{rl.category}}</td>
-              <td>{{rl.assistance}}</td>
+              <td>{{rl.status}}</td>
               <td>{{rl.ageing ? rl.ageing : 0}}</td>
             </tr>
 

@@ -186,15 +186,12 @@ export class CaseReportComponent implements OnInit {
       for (let i = 0; i < this.reportList.length; i++) {
         obj = {
           'Participant Name' : this.reportList[i].participantname,
-          'County': this.reportList[i].countyName,
           'Age' : this.reportList[i].age,
-          'Status':this.reportList[i].status,
+          'Case Type': this.reportList[i].caseType,
           'Date Open': this.reportList[i].openDate,
           'Date Closed': this.reportList[i].closedDate,
-          'Case Type': this.reportList[i].caseType,
-          'Category': this.reportList[i].category,
-          'Assistance': this.reportList[i].assistance,
-          'Ageing': this.reportList[i].ageing ? this.reportList[i].ageing : 0
+          'Status':this.reportList[i].status,
+          'Aging': this.reportList[i].ageing ? this.reportList[i].ageing : 0
         }
         newlist.push(obj);
       }
