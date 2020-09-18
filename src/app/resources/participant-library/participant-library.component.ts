@@ -68,7 +68,7 @@ this.getLibraryDocsList();
     });
   }
   delete() {
-    this.resourceService.deleteresources(this.itemTobeDeleted.clientDocumentId, this.itemTobeDeleted.docUrl).subscribe(
+    this.resourceService.deleteLibraryResources(this.itemTobeDeleted.clientDocumentId, this.itemTobeDeleted.docUrl).subscribe(
       (data: any) => {
         this.getLibraryDocsList();
 

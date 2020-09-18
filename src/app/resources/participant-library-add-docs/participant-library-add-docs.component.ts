@@ -19,7 +19,7 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
   selectedFile: File = null;
   clinicList: any;
   categoryList: any;
-  Heading: string = this.orgSpecificPipe.transform("AddResource");
+  Heading: string = this.orgSpecificPipe.transform("AddDoc");
   public resourceInfo = new participantdocinfo;
   resourceDetails: any;
   resourceDetailsById: any = [];
@@ -54,7 +54,7 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
   ngOnInit() {
 
     if (this.id != null) {
-      this.Heading = this.orgSpecificPipe.transform("EditResource");
+      this.Heading = this.orgSpecificPipe.transform("EditDoc");
       this.is_edit = true;
       this.initilize();
     }

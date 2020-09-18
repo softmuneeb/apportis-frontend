@@ -121,4 +121,8 @@ updateParticipantDocs(rid, resourceInfo) {
     return this.http.get(this.baseUrl + "/resources/library/details/" + r_id);
 
   }
+  deleteLibraryResources(resourceId, docUrl) {
+    return this.http.delete(this.baseUrl + '/resources/library/delete?resourceId=' + resourceId + "&docUrl=" + docUrl);
+  }
+  
 }

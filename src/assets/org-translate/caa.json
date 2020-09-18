@@ -429,6 +429,7 @@
     "CasesReport": "Cases",
     "AgeandCounty":"Age & County",
     "MyLibrary":"My Library",
-    "AddDocs": "Add Docs"
+    "AddDoc": "Add Documents",
+    "EditDoc":"Edit Documents"
 
 }
