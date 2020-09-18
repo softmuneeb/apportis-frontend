@@ -87,14 +87,16 @@ export class TopMenuComponent implements OnInit {
         this.userService.getUserInfo().subscribe((info: any) => {
           if (info) {
             debugger;
+            console.log("info",info)
             this.username = info.firstName + ' ' + info.lastName;
             if (this.username.length > 55) {
 
               this.username = this.username.substring(0, 55);
             }
             this.role = info.roles[0];
-            this.is_client = this.role == this.PatientLabel ? true : false;
-
+             if(this.role == Role.Participants || this.role == Role.Patient) {
+               this.is_client=true;
+             }
             this.orgName = info.orgName;
             if (info.isCaseManagement == undefined) {
               this.is_CaseManagement = false;
@@ -102,8 +104,7 @@ export class TopMenuComponent implements OnInit {
             } else {
               debugger;
               this.is_CaseManagement = info.isCaseManagement;
-              console.log(this.is_CaseManagement, "sddsd")
-              console.log(this.is_client, "sddsd")
+      
 
               if (info.roles[0] == Role.ClinicAdmin) {
                 this.role = Role.LocationAdmin;
