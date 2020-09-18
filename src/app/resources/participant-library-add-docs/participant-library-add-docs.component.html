@@ -47,13 +47,14 @@
       </div>
       <div class="col-md-8 form-group">
         <input type="file" id="profileFile" #file (change)="fileChanged(file.files,$event)" #file="ngModel" name="file"
-          required [(ngModel)]="resourceInfo.docUrl"  accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.pdf,.jpeg,.png,.jpg,.mp4">
-      <!-- <div style="color: red; font-size: 10px;margin-top: 10px;" >
+          required [(ngModel)]="resourceInfo.docUrl"
+          accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.pdf,.jpeg,.png,.jpg,.mp4">
+        <!-- <div style="color: red; font-size: 10px;margin-top: 10px;" >
         <label>
           ** Files Supported Formats: .jpeg, .png, .jpg, .doc, .docx, .xls, .xlsx, ppt, .pptx, .pdf, .mp4 .
           <br>Maximum File Size: 5 MB 
         </label>     </div> -->
-        </div>
+      </div>
 
     </div>
 

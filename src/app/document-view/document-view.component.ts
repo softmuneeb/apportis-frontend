@@ -22,6 +22,7 @@ export class DocumentViewComponent implements OnInit {
   videoTypes: string[] = ['mp4'];
   wordDocTypes: string[] = ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx'];
   pdfType = Constants.pdfType;
+  Doc_view_source:string;
   ngOnInit() {
     var fileName, fileExtension;
     this.route.params.subscribe(param => {
@@ -53,10 +54,15 @@ export class DocumentViewComponent implements OnInit {
 
 this.invalid=true;
         }
+        if (param['source']) {
+          this.Doc_view_source=  param['source'];
+        }
+        else{
+          this.Doc_view_source= "";
 
+        }
 
-        this.resourceService.getUrl(param['fileUrl']).subscribe(data => {
-          debugger;
+        this.resourceService.getUrl(param['fileUrl'], this.Doc_view_source).subscribe(data => {
           if (data) {
             var link = data["fileUrl"];
             this.Fileurl = link;

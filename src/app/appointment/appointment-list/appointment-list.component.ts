@@ -102,7 +102,6 @@ export class AppointmentListComponent implements OnInit {
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
         this.apptList = data;
-        console.log(this.apptList, "sddd");
 
         // data.forEach(element => {
         //   element.source = this.translateOrgSpecific.transform(element.source)
@@ -122,24 +121,24 @@ export class AppointmentListComponent implements OnInit {
         this.userService.getSessionIdForReconnect(0, element.appointmentId).subscribe((data) => {
           if (data) {
             const sessionId = data.videoSessionId;
-            const sid=data.sessionId;
-            const county= data.county != "" ? data.county : 0 ;
-            const zip=data.zipcode != "" ? data.zipcode : 0 ;
+            const sid = data.sessionId;
+            const county = data.county != "" ? data.county : 0;
+            const zip = data.zipcode != "" ? data.zipcode : 0;
 
-            
 
-            if ( !data.isvalidSession) {
+
+            if (!data.isvalidSession) {
               this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
               this.getAppointmentList();
             }
             else {
 
               if (this.is_case_mgmt) {
-                this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, 0, sid, 0, element.patientId, zip,county, name]);
+                this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, 0, sid, 0, element.patientId, zip, county, name]);
 
               }
               else {
-                this.router.navigate(['/clinicianvideo/show', sessionId, 0, sid, 0, element.patientId, zip,county, name]);
+                this.router.navigate(['/clinicianvideo/show', sessionId, 0, sid, 0, element.patientId, zip, county, name]);
 
               }
             }

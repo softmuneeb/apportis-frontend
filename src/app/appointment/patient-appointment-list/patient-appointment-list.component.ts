@@ -54,16 +54,16 @@ export class PatientAppointmentListComponent implements OnInit {
     this.getCancelledAppointmentList();
   }
 
-  checkCaseManagementOrgansation(){
+  checkCaseManagementOrgansation() {
     if (this.userService.CurrentUser) {
-      if (this.userService.CurrentUser.isCaseManagement ) 
+      if (this.userService.CurrentUser.isCaseManagement)
         this.caseManagement = true;
 
     }
     else {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.isCaseManagement) 
+          if (this.userService.CurrentUser.isCaseManagement)
             this.caseManagement = true;
           userLoaded.unsubscribe();
         }
@@ -82,7 +82,7 @@ export class PatientAppointmentListComponent implements OnInit {
               let d = data.filter(obj => (obj.isClientAppointmentBook == true))
               if (d.length) {
                 this.showAppointmentBtn = true;
-              } 
+              }
             }
           )
         }
@@ -96,8 +96,7 @@ export class PatientAppointmentListComponent implements OnInit {
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
         this.apptList = data;
-        console.log("appoinments",data);
-        
+
         this.apptList.length == 0 ? this.noAvailAppointment = true : this.noAvailAppointment = false;
       }
     )
@@ -118,29 +117,29 @@ export class PatientAppointmentListComponent implements OnInit {
     // this.apportisHubService.sendMessage('Checkin', element.appointmentId);
 
   }
-  Reconnect(element){
+  Reconnect(element) {
     this.userService.appointmentId = element.appointmentId;
 
     this.userService.getUsername(0).subscribe((namedata) => {
       if (namedata) {
-        const name = namedata.name; 
-        this.userService.getSessionIdForReconnect(element.clinicianId,element.appointmentId).subscribe((data) => {
+        const name = namedata.name;
+        this.userService.getSessionIdForReconnect(element.clinicianId, element.appointmentId).subscribe((data) => {
           if (data) {
-              const sessionId = data.videoSessionId;
-              const sid=data.sessionId;
-              // const county= data.county != "" ? data.county : 0 ;
-              // const zip=data.zipcode != "" ? data.zipcode : 0 ;
-  
-              
-  
-              if ( !data.isvalidSession) {
-            this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
-            this.getAppointmentList();
-          }
-          else {
+            const sessionId = data.videoSessionId;
+            const sid = data.sessionId;
+            // const county= data.county != "" ? data.county : 0 ;
+            // const zip=data.zipcode != "" ? data.zipcode : 0 ;
 
-            this.router.navigate(['/app/clientvideo/show', sessionId, name]);
-          }
+
+
+            if (!data.isvalidSession) {
+              this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
+              this.getAppointmentList();
+            }
+            else {
+
+              this.router.navigate(['/app/clientvideo/show', sessionId, name]);
+            }
           }
         });
 
@@ -162,7 +161,7 @@ export class PatientAppointmentListComponent implements OnInit {
 
         this.userService.getUsername(0).subscribe((data) => {
           if (data) {
-            const name = data.name; 
+            const name = data.name;
             this.router.navigate(['/app/clientvideo/show', info.sessionId, name]);
 
           }
@@ -241,7 +240,7 @@ export class PatientAppointmentListComponent implements OnInit {
     )
   }
 
-  getPastAppointmentList(){
+  getPastAppointmentList() {
     this.appointmentService.getPastAppointmentList().subscribe(
       (data: any) => {
         this.pastApptList = data;
@@ -250,15 +249,15 @@ export class PatientAppointmentListComponent implements OnInit {
     )
   }
 
-  addAppointment(){
+  addAppointment() {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
-    this.modalOption.size='lg'
-    $('#app-ptnt').css('overflow','hidden')
-      const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
-      dialogRef.result.then((result) => {
-  
-      });
+    this.modalOption.size = 'lg'
+    $('#app-ptnt').css('overflow', 'hidden')
+    const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
+    dialogRef.result.then((result) => {
+
+    });
   }
 
 }

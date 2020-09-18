@@ -430,6 +430,8 @@
     "AgeandCounty":"Age & County",
     "MyLibrary":"My Library",
     "AddDoc": "Add Documents",
-    "EditDoc":"Edit Documents"
+    "EditDoc":"Edit Documents",
+    "LibraryDocsDeleteed": " Document has been deleted."
+
 
 }

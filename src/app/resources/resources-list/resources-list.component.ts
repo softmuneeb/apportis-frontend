@@ -119,7 +119,6 @@ export class ResourcesListComponent implements OnInit {
       if (list) {
         this.resourceList = list;
 
-        console.log("dsdsdsd", this.resourceList)
       }
     });
   }

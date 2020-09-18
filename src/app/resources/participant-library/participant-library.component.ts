@@ -23,17 +23,16 @@ export class ParticipantLibraryComponent implements OnInit {
     private orgSpecificPipe: TranslateOrgSpecificPipe,
     private notifier: NotifierService) { }
 
-    resourceList:any[]=[];
-    deleteConfirm: boolean = false;
-    itemTobeDeleted: any;
+  resourceList: any[] = [];
+  deleteConfirm: boolean = false;
+  itemTobeDeleted: any;
   ngOnInit() {
-this.getLibraryDocsList();
+    this.getLibraryDocsList();
   }
 
   getLibraryDocsList() {
     this.resourceService.getLibraryDocsList().subscribe((list: any) => {
       if (list) {
-        console.log("list",list)
         this.resourceList = list;
       }
     });
@@ -73,10 +72,12 @@ this.getLibraryDocsList();
         this.getLibraryDocsList();
 
 
-        this.notifier.notify('success', this.orgSpecificPipe.transform("ResourcedeletedSuccessmessage"))
+        this.notifier.notify('success', this.orgSpecificPipe.transform("LibraryDocsDeleteed"))
+        this.getLibraryDocsList();
 
-        this.deleteConfirm = false;
       });
+    this.deleteConfirm = false;
+
   }
   confirmDelete(deleteData) {
     this.deleteConfirm = true;

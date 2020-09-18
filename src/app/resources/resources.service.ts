@@ -61,8 +61,8 @@ export class ResourcesService {
     return this.http.put(this.baseUrl + "/resources/update/" + rid, resourceInfo);
 
   }
-  getUrl(fileurl) {
-    return this.http.get(this.baseUrl + '/resources/url?docurl=' + fileurl);
+  getUrl(fileurl,type) {
+    return this.http.get(this.baseUrl + '/resources/url?docurl=' + fileurl + "&type=" + type);
   }
 
   getFoodandShelterDetails(c_id,agencyTypeId) {
@@ -122,7 +122,7 @@ updateParticipantDocs(rid, resourceInfo) {
 
   }
   deleteLibraryResources(resourceId, docUrl) {
-    return this.http.delete(this.baseUrl + '/resources/library/delete?resourceId=' + resourceId + "&docUrl=" + docUrl);
+    return this.http.delete(this.baseUrl + '/resources/library/delete?docId=' + resourceId + "&docUrl=" + docUrl);
   }
   
 }

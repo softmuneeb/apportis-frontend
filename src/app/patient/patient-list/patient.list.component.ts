@@ -107,13 +107,11 @@ export class PatientListComponent implements OnInit {
     this.router.navigate(['/app/patient/info', element.patientId]);
   }
   loadClinics() {
-    debugger;
     var allClinics =    { 'clinicName':Constants.All, 'clinicId': -1 };
     this.adminService.getClinicList().subscribe(
       (data: any) => {
         if(data){
           this.clinicList = data;
-          console.log("cliniclist",this.clinicList)
           this.clinicList.push(allClinics);
           var index = this.clinicList.indexOf(allClinics)
         this.clinicId=this.clinicList[index].clinicId;
@@ -444,7 +442,6 @@ export class PatientListComponent implements OnInit {
 
   expandCollapse() {
     $(document).ready(function () {
-      debugger;
       // Toggle plus minus icon on show hide of collapse element
       $(".collapse").on('show.bs.collapse', function () {
         $(this).prev(".card-header").find(".fa").removeClass("fa-plus").addClass("fa-minus");

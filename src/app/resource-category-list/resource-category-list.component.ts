@@ -99,7 +99,6 @@ export class ResourceCategoryListComponent implements OnInit {
   }
 
   onEdit(content, info: any, index: number) {
-    debugger;
     this.resource_id = info.resourceCategoryId;
     this.categoryName = info.categoryName;
     this.description = info.description;

@@ -181,7 +181,6 @@ export class AppointmentComponent implements OnInit {
   }
 
   private loadPatients() {
-    debugger;
     this.appointmentService.getPatientslookup().subscribe((patients: any) => {
       this.patients = patients;
       if(this.isCaseManagement  && this.patients.length == 0){
@@ -280,7 +279,6 @@ export class AppointmentComponent implements OnInit {
   }
 
   public bookNow(schedule) {
-    debugger;
     let _the = this;
     if (this.role == Constants.Patient || this.role == Constants.Participants) {
       _the.patientId = this.appUserId;

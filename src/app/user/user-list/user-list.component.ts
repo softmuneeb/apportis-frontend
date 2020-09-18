@@ -34,8 +34,8 @@ export class UserListComponent implements OnInit {
   itemTobeDeleted: UserInfo;
   resendInvitationConfirm: boolean = false;
   userData: any = null;
-  roleList :any[];
-  statusList: any[]=[{id:1,value:'Active'},{id:2,value:'Inactive'},{id:3, value:'All'}];
+  roleList: any[];
+  statusList: any[] = [{ id: 1, value: 'Active' }, { id: 2, value: 'Inactive' }, { id: 3, value: 'All' }];
   showCol: boolean = true;
 
   constructor(
@@ -62,7 +62,6 @@ export class UserListComponent implements OnInit {
 
 
   getUserList() {
-    debugger;
     if (this.role == null || this.role == undefined || this.role == '0') {
       this.role = '';
     }
@@ -75,18 +74,16 @@ export class UserListComponent implements OnInit {
   }
 
   getApplicationRole() {
-    var emptyRole =    { 'role_name':Constants.All, 'application_role_id': 0 };
- 
+    var emptyRole = { 'role_name': Constants.All, 'application_role_id': 0 };
+
     this.adminService.getApplicationRole().subscribe(
       (data: any) => {
-                this.roleList = data;
-                console.log("data",data);
+        this.roleList = data;
         this.roleList.forEach(element => {
           element.role_name = this.orgSpecificPipe.transform(element.role_name)
-      });
+        });
         if (this.app_user_role != Constants.sysadmin) {
           this.roleList.push(emptyRole);
-          debugger;
           var index = this.roleList.indexOf(emptyRole)
 
           this.role = this.roleList[index].application_role_id;
@@ -96,9 +93,9 @@ export class UserListComponent implements OnInit {
         }
 
 
-      
 
-  
+
+
 
 
       }
@@ -106,7 +103,7 @@ export class UserListComponent implements OnInit {
   }
 
   edit(user: UserInfo) {
-    this.router.navigate(["/app/user/edituser",user.apportisUserId]);
+    this.router.navigate(["/app/user/edituser", user.apportisUserId]);
   }
 
   displayColumn() {
@@ -117,7 +114,6 @@ export class UserListComponent implements OnInit {
     this.userService.deleteUser(this.itemTobeDeleted.apportisUserId).subscribe(
       (data: any) => {
         if (data.status == Constants.Success) {
-          debugger;
           this.notifier.notify('success', this.orgSpecificPipe.transform("UserHasBeenDeleted"));
           this.getUserList();
 
@@ -167,7 +163,7 @@ export class UserListComponent implements OnInit {
 
   expandCollapse() {
     $(document).ready(function () {
-     
+
 
       $('#leftslide').click(function () {
         $("#navInfo").css("width", "25%");
@@ -175,8 +171,8 @@ export class UserListComponent implements OnInit {
         $('#leftslide').hide();
         $("#rowbody").css("display", "block")
         $("#rowheader").css("display", "block")
-       // $("#videoInfo").addClass("rightSlideborder")
-        
+        // $("#videoInfo").addClass("rightSlideborder")
+
       });
       $('#rightslide').click(function () {
         $("#navInfo").css("width", "0%");
@@ -184,15 +180,15 @@ export class UserListComponent implements OnInit {
         $('#leftslide').show();
         $("#rowheader").css("display", "none")
         $("#rowbody").css("display", "none")
-       // $("#videoInfo").removeClass("rightSlideborder")
-       
+        // $("#videoInfo").removeClass("rightSlideborder")
+
       });
 
     });
   }
 
 
-  onClickRight(){
+  onClickRight() {
     this.showCol = !this.showCol;
   }
 

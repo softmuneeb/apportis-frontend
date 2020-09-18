@@ -24,7 +24,7 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
   resourceDetails: any;
   resourceDetailsById: any = [];
   resourceTypeList: any[] = [];
- filetypes : string[] = ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx','jpg', 'jpeg', 'png','pdf','mp4'];
+  filetypes: string[] = ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'jpg', 'jpeg', 'png', 'pdf', 'mp4'];
 
   constructor(private modalService: NgbModal,
     private router: Router,
@@ -75,18 +75,11 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
     this.activeModal.close('Modal Closed');
   }
 
-  
-
-
-
-
-
 
   //to get list of category 
   getCategoryList() {
     this.resourceService.getExternalResourcecategory().subscribe((list: any) => {
       this.categoryList = list;
-      console.log(" this.categoryList", this.categoryList)
       if (this.id > 0) {
         this.getDetails(this.id);
       }
@@ -96,9 +89,8 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
 
   //submit to api
   saveResources(rid?) {
-    debugger;
     if (rid != null) {
-  
+
       this.resourceService.updateParticipantDocs(rid, this.resourceInfo).subscribe((list: any) => {
         this.resourceDetails = list;
         this.closeModal();
@@ -119,43 +111,42 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
   fileChanged(files, e) {
     var _the = this;
 
-     var fileName, fileExtension;
+    var fileName, fileExtension;
 
     if (files && files[0]) {
 
       fileName = files[0].name;
       fileExtension = fileName.replace(/^.*\./, '');
-     if( this.filetypes.find(ele => ele == fileExtension)){
+      if (this.filetypes.find(ele => ele == fileExtension)) {
         if (files[0].size < 5242880) {
-      var reader = new FileReader();
-      reader.onload = function (e: any) {
-        _the.fileUrl = e.target.result;
+          var reader = new FileReader();
+          reader.onload = function (e: any) {
+            _the.fileUrl = e.target.result;
+          }
+          reader.readAsDataURL(files[0]);
+          this.selectedFile = files[0];
+          this.isFileSet = true;
+          reader.onload = (_event) => {
+            this.resourceFileUrl = reader.result;
+          }
+        }
+        else {
+          this.notifier.notify('error', 'Failed to upload a file . The file maximum size is 5MB !');
+
+          this.resourceInfo.docUrl = '';
+
+        }
       }
-      reader.readAsDataURL(files[0]);
-      this.selectedFile = files[0];
-      this.isFileSet = true;
-      reader.onload = (_event) => {
-        this.resourceFileUrl = reader.result;
+
+      else {
+        this.resourceInfo.docUrl = '';
+
       }
-     }
-     else{
-      this.notifier.notify('error', 'Failed to upload a file . The file maximum size is 5MB !');
-
-      this.resourceInfo.docUrl='';
-
-    }
-    }
- 
-     else{
-      this.resourceInfo.docUrl='';
-
-     }
 
 
     }
   }
   getDetails(r_id) {
-debugger;
     this.resourceService.editClientDoc(r_id).subscribe((details: any) => {
       this.resourceDetailsById = details;
 
@@ -164,7 +155,7 @@ debugger;
         this.resourceInfo.description = details.description;
         this.resourceInfo.categoryCd = details.categoryCd;
 
-        
+
 
       }
 

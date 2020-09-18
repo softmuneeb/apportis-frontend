@@ -174,8 +174,7 @@ export class HomeComponent implements OnInit {
         _this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
           if (data) {
             const name = data.firstName + " " + data.lastName;
-            debugger;
-            console.log("name", name)
+    
             if (_this.is_caa) {
               _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name]);
 

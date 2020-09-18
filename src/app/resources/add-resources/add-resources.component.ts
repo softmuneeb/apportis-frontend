@@ -25,7 +25,7 @@ export class AddResourcesComponent implements OnInit {
   resourceDetailsById: any = [];
   resourceTargetList: any = [];
   resourceTypeList: any[] = [];
- filetypes : string[] = ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx','jpg', 'jpeg', 'png','pdf','mp4'];
+  filetypes: string[] = ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'jpg', 'jpeg', 'png', 'pdf', 'mp4'];
 
   constructor(private modalService: NgbModal,
     private router: Router,
@@ -41,7 +41,7 @@ export class AddResourcesComponent implements OnInit {
   fileUrl: string = "";
   isFileSet: boolean = false;
   is_edit: boolean = false;
-  is_externalLink:boolean=false;
+  is_externalLink: boolean = false;
   public _resourceFileUrl: string;
 
   get resourceFileUrl(): any {
@@ -88,27 +88,27 @@ export class AddResourcesComponent implements OnInit {
   }
 
 
-  getResourceType(){
+  getResourceType() {
 
     this.resourceService.getResourceType().subscribe((list: any) => {
-      this.resourceTypeList=list;
-      if(!this.is_edit){
-        var a=  this.resourceTypeList.find(e => e.value == Constants.Document)
+      this.resourceTypeList = list;
+      if (!this.is_edit) {
+        var a = this.resourceTypeList.find(e => e.value == Constants.Document)
         this.resourceInfo.type = a.codeId;
       }
 
-});
+    });
   }
 
-  onTypeChange(e){
-  if(e.element.textContent == Constants.Document){
-this.is_externalLink=false;
-  }
-else if (e.element.textContent == Constants.Link){
-  this.is_externalLink=true;
+  onTypeChange(e) {
+    if (e.element.textContent == Constants.Document) {
+      this.is_externalLink = false;
+    }
+    else if (e.element.textContent == Constants.Link) {
+      this.is_externalLink = true;
 
-}
-    
+    }
+
   }
   //to get list of target
   getTargetList() {
@@ -128,7 +128,6 @@ else if (e.element.textContent == Constants.Link){
   getCategoryList() {
     this.resourceService.getInternalResourcecategory().subscribe((list: any) => {
       this.categoryList = list;
-      console.log(" this.categoryList", this.categoryList)
       if (this.id > 0) {
         this.getDetails(this.id);
       }
@@ -164,37 +163,37 @@ else if (e.element.textContent == Constants.Link){
   fileChanged(files, e) {
     var _the = this;
 
-     var fileName, fileExtension;
+    var fileName, fileExtension;
 
     if (files && files[0]) {
 
       fileName = files[0].name;
       fileExtension = fileName.replace(/^.*\./, '');
-     if( this.filetypes.find(ele => ele == fileExtension)){
+      if (this.filetypes.find(ele => ele == fileExtension)) {
         if (files[0].size < 5242880) {
-      var reader = new FileReader();
-      reader.onload = function (e: any) {
-        _the.fileUrl = e.target.result;
+          var reader = new FileReader();
+          reader.onload = function (e: any) {
+            _the.fileUrl = e.target.result;
+          }
+          reader.readAsDataURL(files[0]);
+          this.selectedFile = files[0];
+          this.isFileSet = true;
+          reader.onload = (_event) => {
+            this.resourceFileUrl = reader.result;
+          }
+        }
+        else {
+          this.notifier.notify('error', 'Failed to upload a file . The file maximum size is 5MB !');
+
+          this.resourceInfo.docUrl = '';
+
+        }
       }
-      reader.readAsDataURL(files[0]);
-      this.selectedFile = files[0];
-      this.isFileSet = true;
-      reader.onload = (_event) => {
-        this.resourceFileUrl = reader.result;
+
+      else {
+        this.resourceInfo.docUrl = '';
+
       }
-     }
-     else{
-      this.notifier.notify('error', 'Failed to upload a file . The file maximum size is 5MB !');
-
-      this.resourceInfo.docUrl='';
-
-    }
-    }
- 
-     else{
-      this.resourceInfo.docUrl='';
-
-     }
 
 
     }
@@ -214,7 +213,7 @@ else if (e.element.textContent == Constants.Link){
         this.resourceInfo.type = details.type;
         this.resourceInfo.externalLink = details.externalLink;
 
-        
+
 
       }
 

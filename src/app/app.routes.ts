@@ -8,6 +8,8 @@ export const AppRoutes: Routes = [
     { path: '', loadChildren: './login/login.module#LoginModule' },
     { path: 'clinicianvideo', loadChildren: './clinician-video/clinician-video.module#ClinicianVideoModule' },
     { path: 'docview/:fileUrl', component: DocumentViewComponent },
+    { path: 'docview/:fileUrl/:source', component: DocumentViewComponent },
+
 
 ]
 

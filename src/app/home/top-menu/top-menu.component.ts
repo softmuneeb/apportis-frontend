@@ -86,8 +86,7 @@ export class TopMenuComponent implements OnInit {
       if (this.userService.getAuthToken()) {
         this.userService.getUserInfo().subscribe((info: any) => {
           if (info) {
-            debugger;
-            console.log("info",info)
+    
             this.username = info.firstName + ' ' + info.lastName;
             if (this.username.length > 55) {
 
@@ -102,7 +101,6 @@ export class TopMenuComponent implements OnInit {
               this.is_CaseManagement = false;
 
             } else {
-              debugger;
               this.is_CaseManagement = info.isCaseManagement;
       
 
