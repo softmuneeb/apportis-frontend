@@ -94,8 +94,8 @@ getExternalResourcecategory() {
   return this.http.get(this.baseUrl + "/resources/category/external");
 }
 
-getLibraryDocsList() {
-  return this.http.get(this.baseUrl + "/resources/library/doclist");
+getLibraryDocsList(participantId) {
+  return this.http.get(this.baseUrl + "/resources/library/doclist/"+ participantId);
 }
 
 

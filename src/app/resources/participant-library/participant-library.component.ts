@@ -31,7 +31,7 @@ export class ParticipantLibraryComponent implements OnInit {
   }
 
   getLibraryDocsList() {
-    this.resourceService.getLibraryDocsList().subscribe((list: any) => {
+    this.resourceService.getLibraryDocsList(0).subscribe((list: any) => {
       if (list) {
         this.resourceList = list;
       }

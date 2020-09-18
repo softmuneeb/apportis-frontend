@@ -86,3 +86,8 @@
     color: var(--background-primary);
     font-weight: bold;
   }
+
+.NodocumentsDiv{
+  text-align: center;
+    padding-top: 2%;
+}

@@ -431,7 +431,9 @@
     "MyLibrary":"My Library",
     "AddDoc": "Add Documents",
     "EditDoc":"Edit Documents",
-    "LibraryDocsDeleteed": " Document has been deleted."
+    "LibraryDocsDeleteed": " Document has been deleted.",
+    "Nodocuments": "No documents available",
+    "DeleteLibraryDocMessage": "Are you sure that you want to delete this user document?"
 
 
 }

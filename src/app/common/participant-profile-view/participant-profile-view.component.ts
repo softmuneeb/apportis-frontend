@@ -3,6 +3,9 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { UserService } from 'src/app/user/user.service';
 import { CaseActionComponent } from 'src/app/user/profile/case-action/case-action.component';
+import { ResourcesService } from 'src/app/resources/resources.service';
+import { TranslateOrgSpecificPipe } from '../pipes/translate-org-specific.pipe';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-participant-profile-view',
@@ -27,11 +30,17 @@ export class ParticipantProfileViewComponent implements OnInit {
   caseId: number = 0;
   countyId: number;
   assistanceHistory: any[] = [];
-
+  userDoclist:any[]=[];
+  deleteConfirm: boolean = false;
+  itemTobeDeleted: any;
   constructor(private router: Router
     , private route: ActivatedRoute
-    , private userService: UserService
+    , private userService: UserService,
+    private resourceService:ResourcesService
+    , private notifier: NotifierService
+    , private translateOrgSpecific: TranslateOrgSpecificPipe,
   ) { }
+
 
   ngOnInit() {
 
@@ -41,8 +50,15 @@ export class ParticipantProfileViewComponent implements OnInit {
 
     this.getParicipantDetails();
     this.getParicipantCaseDetails();
+    this.getLibraryDocsList();
   }
-
+  getLibraryDocsList() {
+    this.resourceService.getLibraryDocsList(this.patientId).subscribe((list: any) => {
+      if (list) {
+        this.userDoclist = list;
+      }
+    });
+  }
   getParicipantDetails() {
     this.userService.getParicipantDetails(this.patientId).subscribe((result: any) => {
       if (result) {
@@ -108,7 +124,26 @@ export class ParticipantProfileViewComponent implements OnInit {
     }
   }
 
+  delete() {
+    this.resourceService.deleteLibraryResources(this.itemTobeDeleted.clientDocumentId, this.itemTobeDeleted.docUrl).subscribe(
+      (data: any) => {
+        this.getLibraryDocsList();
 
+
+        this.notifier.notify('success', this.translateOrgSpecific.transform("LibraryDocsDeleteed"))
+        this.getLibraryDocsList();
+
+      });
+    this.deleteConfirm = false;
+
+  }
+  confirmDelete(deleteData) {
+    this.deleteConfirm = true;
+    this.itemTobeDeleted = deleteData;
+  }
+  cancelDelete() {
+    this.deleteConfirm = false;
+  }
 
 
 
