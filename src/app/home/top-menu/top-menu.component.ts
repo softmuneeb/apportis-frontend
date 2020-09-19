@@ -54,7 +54,7 @@ export class TopMenuComponent implements OnInit {
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   userOrganizationType: string;
-  is_hospital_organisation: boolean;
+  is_hospital_organisation: boolean=true;
   count: any;
   is_count_available: boolean = false;
   waitingRoomlevel: string;
@@ -580,6 +580,9 @@ export class TopMenuComponent implements OnInit {
           this.getPatientCount();
         if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (hospital)//
           this.is_hospital_organisation = true;
+        }
+        else{
+          this.is_hospital_organisation = false;
         }
         if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
           this.themeService.orgLogoImageUrl.next(data.orgLogoUrl);
