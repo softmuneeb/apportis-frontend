@@ -44,11 +44,11 @@
                 <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                     (click)="confirmDelete(ulObj)"></i></span>
               </a>&nbsp;
-              <!-- <a title="Resend Invite" class="grid-link" *ngIf="!ulObj.isActive">
+              <a title="Resend Invite" class="grid-link" *ngIf="!ulObj.isActive">
                 <span class="grid-icon">
                   <i class="fas fa-redo-alt" aria-hidden="true" (click)="resendInvitation(ulObj)"></i>
                 </span>
-              </a> -->
+              </a>
             </td>
           </tr>
         </tbody>
@@ -106,6 +106,21 @@
       <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
         class="btn btn-apportis-primary-theme btn-block"
         (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
+    </div>
+  </div>
+</div>
+
+<div class="info-popup" style="width:315px;" *ngIf="resendInvitationConfirm">
+  <div style="margin:12px;">
+    <div style="margin-left:10px;">
+      <div>{{ 'InvitationResendConfirmation' | translateOrgSpecific }}</div>
+    </div>
+    <div style="margin-top: 10px;margin-left: 10px;">
+      <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
+        (click)="resend()"> {{ 'Resend' | translateOrgSpecific }}</button>
+      <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+        class="btn btn-apportis-primary-theme btn-block"
+        (click)="cancelResend()">{{ 'Cancel' | translateOrgSpecific }}</button>
     </div>
   </div>
 </div>

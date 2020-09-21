@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { UserService } from 'src/app/user/user.service';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { FamilyService } from '../family.service';
 declare var $: any;
@@ -19,11 +20,14 @@ export class FamilyListComponent implements OnInit {
   familyList: any[] = []; 
   deleteConfirm: boolean = false;
   itemTobeDeleted: UserInfo;
+  resendInvitationConfirm: boolean = false;
+  userData: any = null;
 
   constructor(private orgSpecificPipe: TranslateOrgSpecificPipe
     , private router: Router
     , private familyService: FamilyService
     , private notifier: NotifierService
+    , private userService: UserService
     ) { }
 
   ngOnInit() {
@@ -100,5 +104,27 @@ export class FamilyListComponent implements OnInit {
     this.deleteConfirm = false;
   }
 
+
+  resendInvitation(data) {
+    this.resendInvitationConfirm = true;
+    this.userData = data;
+  }
+
+  cancelResend() {
+    this.resendInvitationConfirm = false;
+  }
+
+  resend() {
+
+    this.userService.resendInvitation(this.userData).subscribe(
+      (data: any) => {
+        this.getFamilyList();
+        if (data.status) {
+          this.notifier.notify('success', this.orgSpecificPipe.transform("InvitationResendSuccessMessage"))
+        }
+        this.resendInvitationConfirm = false;
+      }
+    )
+  }
 
 }
