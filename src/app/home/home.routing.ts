@@ -26,7 +26,8 @@ export const routes: Routes = [
             {path:'waitingroom', loadChildren: '../waiting-room/waiting-room.module#WaitingRoomModule'},
             {path:'checkin', loadChildren: '../checkin/checkin.module#CheckinModule'},
             {path:'report', loadChildren: '../report/report.module#ReportModule'},
-            {path:'emailConfig',loadChildren:'../email-config/email-config.module#EmailConfigModule'}
+            {path:'emailConfig',loadChildren:'../email-config/email-config.module#EmailConfigModule'},
+            { path:'family', loadChildren: '../family/family.module#FamilyModule' }
         ]
         
     }
