@@ -1,3 +1,96 @@
-<p>
-  family works!
-</p>
+<div class="row page-header">
+  <div class="col-md-7">
+    <label>
+      {{title}}
+    </label>
+  </div>
+</div>
+
+<div class="container-fluid mt-3">
+  <form #familyForm="ngForm">
+    <div class="form-group required">
+      <div class="row">
+        <div class="col-md-2 form-group required">
+          <label class="control-label label-page " for="firstName">{{ 'FirstName' | translateOrgSpecific }}</label>
+        </div>
+        <div class="col-md-5 form-group">
+          <input name="firstName" type="text" required #firstName="ngModel"
+            class="form-control-theme textbox-height-class" id="firstName" [(ngModel)]="familyInfo.firstName"
+            [class.is-invalid]="firstName.invalid && firstName.touched" style="width: 100%;">
+        </div>
+
+      </div>
+      <div class="row">
+        <div class="col-md-2 form-group required">
+          <label class="control-label label-page" for="lastName">{{ 'LastName' | translateOrgSpecific }}</label>
+        </div>
+        <div class="col-md-5 form-group">
+          <input name="lastName" type="text" required #lastName="ngModel"
+            class="form-control-theme textbox-height-class" id="lastName" [(ngModel)]="familyInfo.lastName"
+            [class.is-invalid]="lastName.invalid && lastName.touched" style="width: 100%;">
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-2 form-group required">
+          <label class="control-label label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label>
+        </div>
+        <div class="col-md-5 form-group">
+          <input name="email" type="email" required #email="ngModel" class="form-control-theme textbox-height-class"
+            id="email" [(ngModel)]="familyInfo.email" [pattern]="emailPattern"
+            [class.is-invalid]="email.invalid && email.touched" style="width: 100%;">
+        </div>
+      </div>
+    
+
+
+      <div *ngFor="let details of clientRelation; let i = index;">
+        <div class="row">
+          <div class="col-md-2 form-group required">
+            <label class="control-label label-page" *ngIf="i == 0">Family Members</label>
+          </div>
+          <div class="col-md-10 form-group">   
+            <div class="row">
+              <div class="col-md-3">
+                <label class="control-label label-page">Clients</label>
+                <multi-select-dropdown MultiSelectRequired #client_{{details.id}}="ngModel" name="{{i}}" id="client_{{details.id}}" [ngModelOptions]="{standalone: true}" [textField]="'displayName'"
+              [valueField]="'patientId'" [dataSource]="clientList" [(ngModel)]="details.client"
+               [showSelectAll]="true"></multi-select-dropdown>
+              </div>
+              <div class="col-md-3">
+                <label class="control-label label-page">Relation</label>
+                <ejs-dropdownlist required #rel_{{details.id}}="ngModel" name="rel_{{details.relation}}" id="rel_{{details.id}}" [dataSource]='relationList' [ngModelOptions]="{standalone: true}"
+              [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="details.relation"
+              ></ejs-dropdownlist>
+              </div>
+              <div class="col-md-1" style="margin-top: 45px;">
+                <span (click)="removeAddress(i)"><i class="fas fa-times closebtn"></i></span>
+              </div>
+              <div class="col-md-2" *ngIf="i == 0">
+                <span (click)="addClientRelation(i)"><i class="fa fa-plus cursor" aria-hidden="true"></i></span>
+              </div>
+            </div>     
+          </div>
+        </div>
+      </div>
+
+
+
+
+
+      <div class="row rowaddo">
+        <div class="col-md-7 " align='right'>
+          <div>
+            <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
+              routerLink="/app/family/list">{{ 'Cancel' | translateOrgSpecific }}</button>
+
+            <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="saveFamily()"
+              [disabled]="!familyForm.form.valid">{{ 'Save' | translateOrgSpecific }}</button>
+          </div>
+        </div>
+
+      </div>
+
+
+    </div>
+  </form>
+</div>

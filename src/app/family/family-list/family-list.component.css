@@ -1,0 +1,93 @@
+.Action-css{
+    min-width: 10%;
+   }
+
+   @media screen and (min-width: 767px) and (max-width: 1024px){
+    table.table tr td {
+        padding:  .3rem;
+    }
+
+    .Action-css{
+        min-width: 15%;
+       }
+}
+
+@media  (max-width: 767px)
+{
+  .nav-header
+{
+  padding-top: 42px !important;
+}
+@-moz-document url-prefix() {
+  .nav-header{
+  
+      padding-top: 40px !important;
+      
+  }
+}
+
+}
+
+/* filter based css */
+
+#home {
+    width: 100%;
+    padding-left: 0;
+    -moz-transition: all 0.5s;
+    -webkit-transition: all 0.5s;
+    transition: all 0.5s;
+  }
+
+  .videoInfo {
+    width: 100%;
+     position: relative; 
+    transition: all 0.5s;
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+
+  .nopadding{
+    float: left;
+    padding-right: 0px!important;
+    padding-left: 0px!important;
+}
+#navInfo{
+    width: 0%;
+    right: 260px;
+    position: relative; 
+    margin-right: -260px; 
+    -moz-transition: all 0.5s;
+    -webkit-transition: all 0.5s;
+    transition: all 0.5s;
+  }
+  .nav-header{
+    background-color: var(--background-primary);
+    color: #ffffff;
+    font-size: 16px;
+    padding-top: 18px;
+    padding-right: 1rem;
+    padding-bottom: 0px;
+    height: 100%;
+}
+@-moz-document url-prefix() {
+  .nav-header{
+  
+      padding-top: 1.1rem !important;
+      
+  }
+}
+  .open-filter     {
+    padding-top: 24px;
+        }  
+
+
+
+   .gobtn{
+     margin-top: 40px;
+   }
+
+   .rightSlideborder{
+    border-right: solid;
+    border-right-color: var(--background-primary);
+    border-right-width: 2px;
+ }

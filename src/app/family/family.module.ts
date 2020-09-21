@@ -1,14 +1,19 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
-import { FamilyRoutingModule } from './family-routing.module';
 import { FamilyComponent } from './family/family.component';
 import { FamilyListComponent } from './family-list/family-list.component';
+import { FamilyRouting } from './family-routing.module';
+import { FormsModule } from '@angular/forms';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { ApportisCommonModule } from '../common';
 
 @NgModule({
   imports: [
     CommonModule,
-    FamilyRoutingModule
+    FamilyRouting,
+    FormsModule,
+    ApportisCommonModule,
+    NgbModule
   ],
   declarations: [FamilyComponent, FamilyListComponent]
 })

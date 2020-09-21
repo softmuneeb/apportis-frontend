@@ -433,7 +433,12 @@
     "EditDoc":"Edit Documents",
     "LibraryDocsDeleteed": " Document has been deleted.",
     "Nodocuments": "No documents available",
-    "DeleteLibraryDocMessage": "Are you sure that you want to delete this user document?"
+    "DeleteLibraryDocMessage": "Are you sure that you want to delete this user document?",
+    "Family": "Family",
+    "NewFamily": "New Family",
+    "FamilyInformationSavedMessage": "Family Information has been saved!.",
+    "FamilyUserHasBeenDeleted": "Family user has been deleted.",
+    "EditFamily": "Edit Family"
 
 
 }

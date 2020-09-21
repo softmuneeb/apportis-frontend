@@ -1,3 +1,4 @@
+import { RelationDetail } from "../family/relationDetail";
 import { AddressInfo } from "./AddressInfo";
 
 export class UserInfo {
@@ -35,4 +36,7 @@ export class UserInfo {
     clinicId:number[];
     dob: any;
     cliniciansNotInAppUser?: number[]; 
+
+     // family
+     relationDetail: RelationDetail[];
 }

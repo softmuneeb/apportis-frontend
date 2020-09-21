@@ -1,3 +1,111 @@
-<p>
-  family-list works!
-</p>
+<div id="home">
+  <div class="videoInfo" id="videoInfo" style="float:left">
+    <div class="row page-header">
+      <div class="col-md-3">
+        <span>{{ 'Family' | translateOrgSpecific }}</span>
+      </div>
+
+      <div class="text-center col-md-8" align="left">
+        <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addFamily()">
+          <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+          {{ 'Family' | translateOrgSpecific }}</button>
+      </div>
+
+      <div class="col-md-1 " id="leftslide" style="font-size:18px;cursor: pointer;padding-top: 8px">
+        <img src="../../assets/filter.png" width="20px" height="20px" type="button"
+          style="float: right;">
+
+      </div>
+
+
+    </div>
+
+     <div style="margin:15px; overflow-x:auto;">
+      <table class="table table-striped table-sm ">
+        <thead>
+          <tr>
+            <th scope="col">{{ 'Name' | translateOrgSpecific }}</th>
+            <th scope="col">{{ 'Email' | translateOrgSpecific }}</th>
+            <th scope="col">{{ 'Clients' | translateOrgSpecific }}</th>
+            <th scope="col" class="Action-css">{{ 'Action' | translateOrgSpecific }}</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <tr *ngFor="let ulObj of familyList; index as i">
+            <td> {{ulObj.firstName}} {{ulObj.lastName}} </td>
+            <td> {{ulObj.email}} </td>
+            <td> {{ulObj.familyMembers}} </td>
+            <td>
+              <a title="Edit" class="grid-link">
+                <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true" (click)="editFamily(ulObj)"></i></span>
+              </a>
+              <a title="Delete" class="grid-link">
+                <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
+                    (click)="confirmDelete(ulObj)"></i></span>
+              </a>&nbsp;
+              <!-- <a title="Resend Invite" class="grid-link" *ngIf="!ulObj.isActive">
+                <span class="grid-icon">
+                  <i class="fas fa-redo-alt" aria-hidden="true" (click)="resendInvitation(ulObj)"></i>
+                </span>
+              </a> -->
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+
+    </div>
+
+
+  </div>
+
+  <div class="nopadding" id="navInfo" style="float: right;">
+    <div class="row nav-header" id="rowheader" style="display:none;">
+      <div class="col-md-12">
+        <span id="rightslide">
+          <!-- <img src="../../assets/filter.png" width="20px" height="20px" type="button" (click)="onClickRight()"> -->
+          <i class="fas fa-times closebtn" style="font-size: 20px;"></i>
+
+        </span>
+      </div>
+    </div>
+    <div class="row  " id="rowbody" style="display:none;padding-bottom: 10px;padding-right: 10px; ">
+      <div>
+
+        <div class="col-md-12 form-group">
+          <label for="firstName" class="control-label label-page">{{ 'FirstName' | translateOrgSpecific }}</label>
+          <input name="firstName" type="text" class="form-control" id="firstName" [(ngModel)]="firstName">
+        </div>
+
+        <div class="col-md-12 form-group">
+          <label for="address" class="control-label label-page">{{ 'LastName' | translateOrgSpecific }}</label>
+          <input name="address" type="text" class="form-control" id="address" [(ngModel)]="lastName">
+        </div>
+       
+        <div class="col-md-12 gobtn">
+          <button style="width:85px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
+            (click)="getFamilyList()">{{ 'Filter' | translateOrgSpecific  |titlecase}}</button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
+  <div style="margin:12px;">
+    <div style="margin-left:10px;">
+      <div>{{ 'DeleteUserConfirmMessage' | translateOrgSpecific }}</div>
+    </div>
+    <div style="margin-top: 10px;margin-left: 10px;">
+      <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
+        (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
+      <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+        class="btn btn-apportis-primary-theme btn-block"
+        (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
+    </div>
+  </div>
+</div>

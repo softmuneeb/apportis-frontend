@@ -43,6 +43,8 @@ export class HomeComponent implements OnInit {
   ClientLabel: string = Constants.Client;
   ClinicianLabel: string = Constants.Clinician;
   is_caa: boolean = false;
+  isUniversity: boolean = false;
+
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
     , private patientService: PatientService
@@ -104,6 +106,9 @@ export class HomeComponent implements OnInit {
       this.ClientLabel = Constants.Participants;
       this.ClinicianLabel = Constants.CaseManager;
       this.is_caa = true;
+    }
+    if(userInfo.orgType == Constants.University){
+      this.isUniversity = true;
     }
     this.isMenu = true;
     var obj = this.userService.getSessionItem(Constants.OrgSpecificResource);
@@ -311,7 +316,7 @@ export class HomeComponent implements OnInit {
       { icon: 'fas fa fa-bullhorn', menu: this.translateOrgSpecific.transform("Announcements"), route: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
       { icon: 'fas fa-map-marker', menu: this.translateOrgSpecific.transform("AppointmentTypes"), route: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
       { icon: 'fas fa-user-check', menu: this.translateOrgSpecific.transform("WaitingRoom"), route: '/app/checkin', role: Role.Patient + Role.Participants },
-      { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("Resources"), route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants },
+      { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("Resources"), route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family},
       { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("ResourceCategories"), route: '/app/resourcescategory', role: Role.OrgAdmin },
       { icon: 'fas fa-envelope', menu: this.translateOrgSpecific.transform("EmailConfiguration"), route: '/app/emailConfig/list', role: Role.SysAdmin },
     ];
@@ -328,6 +333,9 @@ export class HomeComponent implements OnInit {
     }
     else {
       this.allMenuItems.push({ icon: 'fas fa-chart-bar', menu: this.translateOrgSpecific.transform("Reports"), route: '/app/report/list', role: Role.OrgAdmin + Role.ClinicAdmin })
+    }
+    if(this.isUniversity){
+      this.allMenuItems.push({ icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Family"), route: '/app/family/list',  role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin  })
     }
   }
 

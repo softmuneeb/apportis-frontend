@@ -1,4 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { NotifierService } from 'angular-notifier';
+import { Constants } from 'src/app/app.constants';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { UserInfo } from 'src/app/user/UserInfo';
+import { FamilyService } from '../family.service';
+declare var $: any;
 
 @Component({
   selector: 'app-family-list',
@@ -7,9 +14,91 @@ import { Component, OnInit } from '@angular/core';
 })
 export class FamilyListComponent implements OnInit {
 
-  constructor() { }
+  firstName: string = '';
+  lastName: string = '';
+  familyList: any[] = []; 
+  deleteConfirm: boolean = false;
+  itemTobeDeleted: UserInfo;
+
+  constructor(private orgSpecificPipe: TranslateOrgSpecificPipe
+    , private router: Router
+    , private familyService: FamilyService
+    , private notifier: NotifierService
+    ) { }
 
   ngOnInit() {
+    this.expandCollapse();
+    this.getFamilyList()
   }
+
+  expandCollapse() {
+    $(document).ready(function () {
+     
+
+      $('#leftslide').click(function () {
+        $("#navInfo").css("width", "25%");
+        $("#videoInfo").css("width", "75%");
+        $('#leftslide').hide();
+        $("#rowbody").css("display", "block")
+        $("#rowheader").css("display", "block")
+       // $("#videoInfo").addClass("rightSlideborder")
+        
+      });
+      $('#rightslide').click(function () {
+        $("#navInfo").css("width", "0%");
+        $("#videoInfo").css("width", "100%");
+        $('#leftslide').show();
+        $("#rowheader").css("display", "none")
+        $("#rowbody").css("display", "none")
+       // $("#videoInfo").removeClass("rightSlideborder")
+       
+      });
+
+    });
+  }
+
+
+  getFamilyList(){
+    this.familyService.getFamilyList(this.firstName, this.lastName).subscribe(
+      (data: any) => {
+        this.familyList = data;
+        console.log(this.familyList,'familylist')
+      }
+    )
+  }
+
+  addFamily() {
+    this.router.navigate(["/app/family/family"]);
+  }
+
+  editFamily(obj){
+    console.log(obj,'obj')
+    this.router.navigate(["/app/family/editFamily", obj.apportisUserId]);
+  }
+
+  
+
+  delete() {
+    this.familyService.deleteFamilyUser(this.itemTobeDeleted.apportisUserId).subscribe(
+      (data: any) => {
+        if (data.status == Constants.Success) {
+          this.notifier.notify('success', this.orgSpecificPipe.transform("FamilyUserHasBeenDeleted"));
+          this.getFamilyList();
+
+        }
+        this.deleteConfirm = false;
+      }
+    )
+  }
+
+  confirmDelete(user: UserInfo) {
+    this.deleteConfirm = true;
+    this.itemTobeDeleted = user;
+  }
+
+  cancelDelete() {
+    this.deleteConfirm = false;
+  }
+
 
 }

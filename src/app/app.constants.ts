@@ -53,8 +53,8 @@ export class Constants {
     public static OrgSpecificResource="OrgSpecificResource";
     public static ByAge="By Age";
     public static ByCounty = "By County";
-    public static ByBoth = "By Age and County"
-
+    public static ByBoth = "By Age and County";
+    public static University = "University";
 
 
     
