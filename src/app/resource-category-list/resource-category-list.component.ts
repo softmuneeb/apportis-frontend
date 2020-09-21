@@ -19,19 +19,19 @@ export class ResourceCategoryListComponent implements OnInit {
   categoryName: string;
   description: string;
   resource_id: number;
-  Type:number;
+  Type: number;
   deleteConfirm: boolean = false;
   nameExist: boolean = false;
   itemTobeDeleted: any;
-  resourceCategoryTypes:any[]=[];
-  isCaseManagement:boolean=false;
+  resourceCategoryTypes: any[] = [];
+  isCaseManagement: boolean = false;
   public categoryInfo = new ResourceCategoryDto;
 
   constructor(private resourceCategory: ResourceCategoryListService,
-     private modalService: NgbModal,
-      private notifier: NotifierService,
-      private translateOrgSpecific: TranslateOrgSpecificPipe,
-      private userService : UserService) { }
+    private modalService: NgbModal,
+    private notifier: NotifierService,
+    private translateOrgSpecific: TranslateOrgSpecificPipe,
+    private userService: UserService) { }
 
   ngOnInit() {
     this.checkCaseManagementOrgansation();
@@ -40,12 +40,12 @@ export class ResourceCategoryListComponent implements OnInit {
   }
   checkCaseManagementOrgansation() {
     if (this.userService.CurrentUser) {
-      if (this.userService.CurrentUser.isCaseManagement){
+      if (this.userService.CurrentUser.isCaseManagement) {
         this.isCaseManagement = true
         this.getResourceCategoryTypeList();
 
       }
-    
+
     }
     else {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
@@ -73,10 +73,9 @@ export class ResourceCategoryListComponent implements OnInit {
       if (list) {
 
         this.resourceCategoryTypes = list;
-        debugger;
-        let found = this.resourceCategoryTypes.find(ele => ele.value ==  Constants.InternalDocType);
-        if(!this.isCaseManagement){
-          this.Type=found.codeId;
+        let found = this.resourceCategoryTypes.find(ele => ele.value == Constants.InternalDocType);
+        if (!this.isCaseManagement) {
+          this.Type = found.codeId;
 
         }
       }
@@ -87,8 +86,8 @@ export class ResourceCategoryListComponent implements OnInit {
   open(content) {
     this.categoryName = "";
     this.description = "";
-    if(this.isCaseManagement){
-    this.Type=undefined;
+    if (this.isCaseManagement) {
+      this.Type = undefined;
 
     }
     this.resource_id = 0;
@@ -106,7 +105,7 @@ export class ResourceCategoryListComponent implements OnInit {
     this.resource_id = info.resourceCategoryId;
     this.categoryName = info.categoryName;
     this.description = info.description;
-    this.Type=info.type;
+    this.Type = info.type;
     this.nameExist = false;
     this.modalService.open(content, { centered: true }).result.then((result) => {
 
@@ -122,12 +121,11 @@ export class ResourceCategoryListComponent implements OnInit {
   }
 
   onSave() {
-    debugger;
 
     this.categoryInfo.categoryName = this.categoryName;
     this.categoryInfo.description = this.description;
     this.categoryInfo.resourceCategoryId = this.resource_id;
-    this.categoryInfo.type =  this.Type;
+    this.categoryInfo.type = this.Type;
     this.resourceCategory.checkCategoryNameExist(this.categoryInfo).subscribe((res: any) => {
 
       if (res == true) {
@@ -152,13 +150,12 @@ export class ResourceCategoryListComponent implements OnInit {
 
 
   onUpdate() {
-    debugger;
 
     if (this.resource_id > 0) {
       this.categoryInfo.resourceCategoryId = this.resource_id;
       this.categoryInfo.categoryName = this.categoryName;
       this.categoryInfo.description = this.description
-      this.categoryInfo.type=this.Type;
+      this.categoryInfo.type = this.Type;
       this.resourceCategory.checkCategoryNameExist(this.categoryInfo).subscribe((res: any) => {
         if (res == true) {
           this.nameExist = true;

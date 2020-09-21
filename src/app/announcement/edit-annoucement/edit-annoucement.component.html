@@ -11,16 +11,18 @@
     <div class="form-group required">
       <div class="row" style="padding: 10px;">
         <div class="col-md-6" style="padding-bottom: 10px;">
-          <label class="control-label" for="title" style="padding-bottom: 5px;">{{'Title' | translateOrgSpecific}}</label>
+          <label class="control-label" for="title"
+            style="padding-bottom: 5px;">{{'Title' | translateOrgSpecific}}</label>
           <input name="title" type="text" class="form-control textbox-add-css" id="title"
             [(ngModel)]="announcementInfo.title" required #title="ngModel"
             [class.is-invalid]="title.invalid && title.touched" tabindex="1">
         </div>
 
         <div class="col-md-6" style="padding-bottom: 10px;">
-          <label class="control-label" for="role" style="padding-bottom: 5px;">{{'Target' | translateOrgSpecific }}</label>
+          <label class="control-label" for="role"
+            style="padding-bottom: 5px;">{{'Target' | translateOrgSpecific }}</label>
           <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='announcementTarget'
-            [fields]="{text: 'name', value: 'targetId'}" [(ngModel)]="announcementInfo.targetType"
+            [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="announcementInfo.targetType"
             [class.is-invalid]="role.invalid && role.touched" tabindex="2" placeholder="Select"></ejs-dropdownlist>
         </div>
       </div>
@@ -64,7 +66,8 @@
       </div>
 
       <div class="col-md-6 form-group required clinic-padding">
-        <label class="control-label" for="role" style="margin-bottom: 14px;">{{'Clinics' | translateOrgSpecific}}</label>
+        <label class="control-label" for="role"
+          style="margin-bottom: 14px;">{{'Clinics' | translateOrgSpecific}}</label>
         <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
           [valueField]="'clinicId'" [dataSource]="clinicList" [showSelectAll]="true"
           [(ngModel)]="announcementInfo.clinics" [class.is-invalid]="clinics.invalid && clinics.touched" tabindex="5">

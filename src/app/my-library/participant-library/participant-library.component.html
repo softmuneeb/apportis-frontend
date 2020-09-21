@@ -1,13 +1,17 @@
 <div class="row page-header">
-  <div class="col-md-9">
-    <span>{{ 'MyLibrary' | translateOrgSpecific }}</span>
-  </div>
+  <div class="col-md-12">
+    <div style="float: left;">
+      <span>{{ 'MyLibrary' | translateOrgSpecific }}</span>
 
-  <div class="col-md-3 text-center">
+    </div>
 
-    <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addDoc()">
-      <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
-      {{ 'AddDoc' | translateOrgSpecific }}</button>
+
+    <div class=" text-center">
+
+      <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addDoc()">
+        <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+        {{ 'AddDoc' | translateOrgSpecific }}</button>
+    </div>
   </div>
 </div>
 

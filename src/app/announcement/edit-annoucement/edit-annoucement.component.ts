@@ -12,6 +12,7 @@ import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { OrgService } from 'src/app/organization/org.service';
+import { ResourcesService } from 'src/app/resources/resources.service';
 
 @Component({
   selector: 'app-edit-annoucement',
@@ -33,17 +34,18 @@ export class EditAnnoucementComponent implements OnInit {
       'CreateTable', 'CreateLink', '|', 'Undo', 'Redo']
   };
 
-  header: any=this.translateOrgSpecific.transform("NewAnnouncement");
+  header: any = this.translateOrgSpecific.transform("NewAnnouncement");
   clinicList: ClinicInfo[] = [];
 
   announcementInfo: AnnouncementInfo = new AnnouncementInfo();
-  announcementTarget = [];
-  is_university:boolean=false;
+  announcementTarget: any[] = [];
+  is_university: boolean = false;
+  anouncementId: number = 0;
   constructor(private announcementService: AnnouncementService,
     private adminService: AdminService, private router: Router,
     private route: ActivatedRoute, private notifier: NotifierService, private userService: UserService,
     public datepipe: DatePipe, private translateOrgSpecific: TranslateOrgSpecificPipe,
-    private orgService : OrgService
+    private orgService: OrgService, private resourceService: ResourcesService
   ) { }
 
   ngOnInit() {
@@ -51,41 +53,63 @@ export class EditAnnoucementComponent implements OnInit {
     this.endDate.setDate(this.endDate.getDate() + 1);
 
     this.route.params.subscribe(param => {
+
       if (param['id']) {
-        this.getAnnouncement(param['id']);
+        this.anouncementId = param['id'];
         this.header = this.translateOrgSpecific.transform("EditAnnouncement");
       }
     });
-
-     this.getClinicList();
-     this.getOrgType();
+    this.getClinicList();
 
   }
-  getOrgType() {
-    this.orgService.getCurrentOrganizationDetails().subscribe(
-      (data: any) => {
-        if(data.organizationType == Constants.University ){
-          this.is_university=true;
-          this.announcementTarget = [
-            { 'name': (this.translateOrgSpecific.transform("Clinician")), 'targetId': "1" },
-            { 'name': (this.translateOrgSpecific.transform("Client")), 'targetId': "2" },
-            { 'name': (this.translateOrgSpecific.transform("Family")), 'targetId': "45" },
-            { 'name': (this.translateOrgSpecific.transform("All")), 'targetId': "46" },
 
-          ];
-        }
-        else{
-          this.announcementTarget = [
-            { 'name': (this.translateOrgSpecific.transform("Clinician")), 'targetId': "1" },
-            { 'name': (this.translateOrgSpecific.transform("Client")), 'targetId': "2" },
-            { 'name': (this.translateOrgSpecific.transform("Both")), 'targetId': "3" },
-          ];
-        }
+  getTargetList() {
+    this.resourceService.getTargetList().subscribe((list: any) => {
+      if (list) {
+        list.forEach(element => {
+          element.value = this.translateOrgSpecific.transform(element.value);
+          if (this.is_university) {
+
+            if (element.value != Constants.Both) {
+              this.announcementTarget.push(element);
+            }
+          }
+          else {
+            if (element.value != Constants.All && element.value != Constants.Family) {
+              this.announcementTarget.push(element);
+            }
+
+
+          }
+
+
+        });
+      }
+
+
 
     });
   }
 
-   saveAnnoucement() {
+  getOrgType() {
+    this.orgService.getCurrentOrganizationDetails().subscribe(
+      (data: any) => {
+        if (data.organizationType == Constants.University) {
+          this.is_university = true;
+        }
+        else {
+
+        }
+        if (this.anouncementId > 0) {
+          this.getAnnouncement(this.anouncementId);
+
+        }
+        this.getTargetList();
+
+      });
+  }
+
+  saveAnnoucement() {
     if (this.startDate > this.endDate) {
       this.notifier.notify('error', this.translateOrgSpecific.transform("EndDateValidationMessage"));
     }
@@ -127,6 +151,8 @@ export class EditAnnoucementComponent implements OnInit {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
         this.clinicList = data;
+        this.getOrgType();
+
       }
     )
   }
