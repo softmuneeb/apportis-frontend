@@ -65,7 +65,10 @@ export class SigninComponent implements OnInit {
   }
 
   ngOnInit() {
-    
+    if (this.userService.getAuthToken()) {
+      this.router.navigate(["/app/dashboard"]);
+    }
+    else{
     this.themService.setActiveThem(Constants.Default);
     var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
@@ -92,6 +95,7 @@ export class SigninComponent implements OnInit {
       'email': new FormControl(this.signinInfo.email, [Validators.required, Validators.email]),
       'password': new FormControl(this.signinInfo.password, [Validators.required])
     })
+  }
 
   }
 
