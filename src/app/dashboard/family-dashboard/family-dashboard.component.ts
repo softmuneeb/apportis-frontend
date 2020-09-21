@@ -17,7 +17,7 @@ export class FamilyDashboardComponent implements OnInit {
   }
 
   ngOnInit() {
- //   this.getAnnouncementList();
+   this.getAnnouncementList();
   }
 
   getAnnouncementList() {
