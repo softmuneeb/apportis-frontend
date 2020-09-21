@@ -1,6 +1,7 @@
 export class RelationDetail {
     id: number;
-    client: number;
+   // client: number;
     relation: number;
-    clientIs: any;
+    family_clients: any;
+
 }

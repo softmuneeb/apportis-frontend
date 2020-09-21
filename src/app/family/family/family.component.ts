@@ -21,7 +21,7 @@ export class FamilyComponent implements OnInit {
   emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
   public clientRelation: any[] = [{
     id: 1,
-    client: '',
+    family_clients: '',
     relation: ''
   }];
   public patientName: string = '';
@@ -64,17 +64,14 @@ export class FamilyComponent implements OnInit {
   }
 
   saveFamily() {
-
-
-    console.log(this.clientRelation, 'relation')
     this.clientRelation.forEach(x => {
-      for (let i = 0; i < x.client.length; i++) {
-        var a = { 'id': x.id, 'client': x.client[i], 'relation': x.relation }
+      for (let i = 0; i < x.family_clients.length; i++) {
+        var a = { 'id': x.id, 'client': x.family_clients[i], 'relation': x.relation }
         this.details.push(a);
       }
     });
     this.familyInfo.relationDetail = this.details;
-
+console.log(this.familyInfo,'to save')
     this.familyService.createFamily(this.familyInfo).subscribe(
       (data: any) => {
         if (data == this.orgSpecificPipe.transform("Success")) {
@@ -90,7 +87,7 @@ export class FamilyComponent implements OnInit {
   addClientRelation(i) {
     this.clientRelation.push({
       id: this.clientRelation.length + 1,
-      client: '',
+      family_clients: '',
       relation: ''
     });
   }
@@ -115,8 +112,8 @@ export class FamilyComponent implements OnInit {
         this.familyInfo.email = data.email;
         this.familyInfo.apportisUserId = data.apportisUserId;
         this.familyInfo.relationDetail = data.relationDetail;
-       // this.clientRelation = [{id: 20, client: [878], relation: 17}, {id: 21, client: [879], relation: 17}, {id: 22, client: [877], relation: 43}]
-        //  this.clientRelation = data.relationDetail;
+       // this.clientRelation = [{id: 20, client: [878,879], relation: 17}, {id: 21, client: [879], relation: 17}, {id: 22, client: [877], relation: 43}]
+          this.clientRelation = data.relationDetail;
       }
     )
   }
