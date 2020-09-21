@@ -74,8 +74,10 @@ export class ApportisHubService {
     }
 
     public closeConenction() {
-        this._isConnected = false;
-        this._connection.stop();
+        if(this._isConnected!=undefined)
+          this._isConnected = false;
+        if(this._connection!=undefined)
+           this._connection.stop();
     }
 
 
