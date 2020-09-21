@@ -73,9 +73,10 @@ export class ResourceCategoryListComponent implements OnInit {
       if (list) {
 
         this.resourceCategoryTypes = list;
+        debugger;
         let found = this.resourceCategoryTypes.find(ele => ele.value ==  Constants.InternalDocType);
         if(!this.isCaseManagement){
-          // this.Type=found.codeId;
+          this.Type=found.codeId;
 
         }
       }
@@ -86,7 +87,10 @@ export class ResourceCategoryListComponent implements OnInit {
   open(content) {
     this.categoryName = "";
     this.description = "";
+    if(this.isCaseManagement){
     this.Type=undefined;
+
+    }
     this.resource_id = 0;
     this.nameExist = false;
     const modalRef = this.modalService.open(content, { centered: true }).result.then((result) => {
@@ -118,6 +122,7 @@ export class ResourceCategoryListComponent implements OnInit {
   }
 
   onSave() {
+    debugger;
 
     this.categoryInfo.categoryName = this.categoryName;
     this.categoryInfo.description = this.description;
@@ -147,11 +152,13 @@ export class ResourceCategoryListComponent implements OnInit {
 
 
   onUpdate() {
+    debugger;
 
     if (this.resource_id > 0) {
       this.categoryInfo.resourceCategoryId = this.resource_id;
       this.categoryInfo.categoryName = this.categoryName;
       this.categoryInfo.description = this.description
+      this.categoryInfo.type=this.Type;
       this.resourceCategory.checkCategoryNameExist(this.categoryInfo).subscribe((res: any) => {
         if (res == true) {
           this.nameExist = true;

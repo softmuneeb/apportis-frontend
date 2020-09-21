@@ -27,7 +27,9 @@ export const routes: Routes = [
             {path:'checkin', loadChildren: '../checkin/checkin.module#CheckinModule'},
             {path:'report', loadChildren: '../report/report.module#ReportModule'},
             {path:'emailConfig',loadChildren:'../email-config/email-config.module#EmailConfigModule'},
-            { path:'family', loadChildren: '../family/family.module#FamilyModule' }
+            { path:'family', loadChildren: '../family/family.module#FamilyModule' },
+            {path:'mylibrary',loadChildren:'../my-library/my-library.module#MyLibraryModule'}
+
         ]
         
     }

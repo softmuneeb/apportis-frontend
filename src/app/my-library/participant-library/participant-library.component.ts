@@ -5,9 +5,8 @@ import { NotifierService } from 'angular-notifier';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { UserService } from 'src/app/user/user.service';
+import { MyLibraryService } from '../my-library.service';
 import { ParticipantLibraryAddDocsComponent } from '../participant-library-add-docs/participant-library-add-docs.component';
-import { ResourcesService } from '../resources.service';
-
 @Component({
   selector: 'app-participant-library',
   templateUrl: './participant-library.component.html',
@@ -17,7 +16,7 @@ export class ParticipantLibraryComponent implements OnInit {
 
   constructor(private router: Router,
     private userService: UserService,
-    private resourceService: ResourcesService,
+    private resourceService: MyLibraryService,
     private modalService: NgbModal,
     private appointmentService: AppointmentService,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
@@ -29,6 +28,13 @@ export class ParticipantLibraryComponent implements OnInit {
   ngOnInit() {
     this.getLibraryDocsList();
   }
+
+
+
+
+
+
+
 
   getLibraryDocsList() {
     this.resourceService.getLibraryDocsList(0).subscribe((list: any) => {

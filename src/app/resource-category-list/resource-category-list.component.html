@@ -82,8 +82,9 @@
         <div class="row form-group required" *ngIf="isCaseManagement">
           <div class="col-md-5 form-group ">
               <label class="control-label label-page"> {{'Type' | translateOrgSpecific }} </label>
+              
           </div>
-          <div class="col-md-7 form-group">
+          <div class="col-md-7 form-group" *ngIf="isCaseManagement">
               <ejs-dropdownlist required   #type="ngModel"  name="type" [dataSource]='resourceCategoryTypes'
                 [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="Type"
                 [ngClass]="{'not-valid': !Type && (type.touched)}" placeholder="Select"></ejs-dropdownlist>
@@ -139,9 +140,9 @@
                     [(ngModel)]="description" name="desc" #desc="ngModel" [ngClass]="{'not-valid': !description && (desc.touched)}">
             </div>
         </div>
-        <div class="row form-group required">
-          <div class="col-md-5 form-group ">
-              <label class="control-label label-page"> {{'Type' | translateOrgSpecific }}hhhhhh </label>
+        <div class="row form-group required" *ngIf="isCaseManagement">
+          <div class="col-md-5 form-group " >
+              <label class="control-label label-page"> {{'Type' | translateOrgSpecific }}</label>
           </div>
           <div class="col-md-7 form-group">
             <ejs-dropdownlist required   #type="ngModel"  name="type" [dataSource]='resourceCategoryTypes'

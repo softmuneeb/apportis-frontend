@@ -2,17 +2,18 @@ import { Component, OnInit, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AdminService } from 'src/app/user/admin.service';
-import { ResourcesService } from '../resources.service';
 import { ResourceCategoryListService } from 'src/app/resource-category-list/resource-category-list.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { NotifierService } from 'angular-notifier';
 import { participantdocinfo } from '../participantdocinfo';
+import { MyLibraryService } from '../my-library.service';
 
 @Component({
   selector: 'app-participant-library-add-docs',
   templateUrl: './participant-library-add-docs.component.html',
   styleUrls: ['./participant-library-add-docs.component.css']
 })
+
 export class ParticipantLibraryAddDocsComponent implements OnInit {
 
   @Input() public id;
@@ -30,7 +31,7 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
     private router: Router,
     public activeModal: NgbActiveModal,
     public adminService: AdminService,
-    private resourceService: ResourcesService,
+    private resourceService: MyLibraryService,
     private resourceCategory: ResourceCategoryListService,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
     private notifier: NotifierService
@@ -166,4 +167,5 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
 
 
 }
+
 
