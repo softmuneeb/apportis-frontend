@@ -11,6 +11,7 @@ import { FormsModule } from '@angular/forms';
 import { AnnouncementDisplayComponent } from './announcement-display/announcement-display.component';
 import { ClinicAdminDashboardComponent } from './clinic-admin-dashboard/clinic-admin-dashboard.component';
 import { ThemeModule } from '../theme/theme.module';
+import { FamilyDashboardComponent } from './family-dashboard/family-dashboard.component';
 
 
 
@@ -21,7 +22,8 @@ import { ThemeModule } from '../theme/theme.module';
         PatientDashboardComponent, 
         OrganizationAdminDashboardComponent,
         AnnouncementDisplayComponent,
-        ClinicAdminDashboardComponent
+        ClinicAdminDashboardComponent,
+        FamilyDashboardComponent
     ],
     imports: [
         CommonModule,
