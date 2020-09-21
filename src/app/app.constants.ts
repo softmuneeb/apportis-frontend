@@ -55,6 +55,8 @@ export class Constants {
     public static ByCounty = "By County";
     public static ByBoth = "By Age and County";
     public static University = "University";
+    public static Both = "Both";
+    public static Family = "Family";
 
 
     

@@ -85,6 +85,7 @@ export class ResourceCategoryListComponent implements OnInit {
 
 
   open(content) {
+    debugger;
     this.categoryName = "";
     this.description = "";
     if(this.isCaseManagement){

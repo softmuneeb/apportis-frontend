@@ -8,6 +8,7 @@ import { ResourceCategoryListService } from 'src/app/resource-category-list/reso
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Constants } from 'src/app/app.constants';
 import { NotifierService } from 'angular-notifier';
+import { OrgService } from 'src/app/organization/org.service';
 
 @Component({
   selector: 'app-add-resources',
@@ -23,7 +24,7 @@ export class AddResourcesComponent implements OnInit {
   public resourceInfo = new docinfo;
   resourceDetails: any;
   resourceDetailsById: any = [];
-  resourceTargetList: any = [];
+  resourceTargetList: any[] = [];
   resourceTypeList: any[] = [];
   filetypes: string[] = ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'jpg', 'jpeg', 'png', 'pdf', 'mp4'];
 
@@ -32,9 +33,10 @@ export class AddResourcesComponent implements OnInit {
     public activeModal: NgbActiveModal,
     public adminService: AdminService,
     private resourceService: ResourcesService,
-    private resourceCategory: ResourceCategoryListService,
+    private orgService: OrgService,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
     private notifier: NotifierService
+
   ) { }
 
   // below code for file upload  
@@ -43,7 +45,7 @@ export class AddResourcesComponent implements OnInit {
   is_edit: boolean = false;
   is_externalLink: boolean = false;
   public _resourceFileUrl: string;
-
+  is_university: boolean = false;
   get resourceFileUrl(): any {
     return this._resourceFileUrl;
   }
@@ -67,10 +69,22 @@ export class AddResourcesComponent implements OnInit {
 
 
   }
+  GetOrgType() {
+    this.orgService.getCurrentOrganizationDetails().subscribe(
+      (data: any) => {
+        if (data.organizationType == Constants.University) {
+          this.is_university = true;
+
+        }
+        this.getTargetList();
+
+      });
+  }
 
   initilize() {
     this.getClinicList();
     this.getResourceType();
+    this.GetOrgType();
   }
   //closePopup
   closeModal() {
@@ -83,7 +97,7 @@ export class AddResourcesComponent implements OnInit {
       (data: any) => {
         this.clinicList = data;
         //load target
-        this.getTargetList();
+
       });
   }
 
@@ -117,10 +131,35 @@ export class AddResourcesComponent implements OnInit {
 
         element.value = this.orgSpecificPipe.transform(element.value);
       });
-      this.resourceTargetList = list;
+
+      
+      if (this.is_university) {
+
+        // this.resourceTargetList = list;
+        list.forEach(element => {
+
+          if (element.value != Constants.Both) {
+            this.resourceTargetList.push(element);
+          }
+
+
+        });
+
+      }
+      else {
+        list.forEach(element => {
+
+          if (element.value != Constants.All && element.value != Constants.Family) {
+            this.resourceTargetList.push(element);
+          }
+          // this.resourceTargetList = list;
+
+        });
+      }
+
       //load category
       this.getCategoryList();
-    });
+      });
 
   }
 

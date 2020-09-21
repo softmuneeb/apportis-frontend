@@ -11,6 +11,7 @@ import { Constants } from 'src/app/app.constants';
 import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { OrgService } from 'src/app/organization/org.service';
 
 @Component({
   selector: 'app-edit-annoucement',
@@ -36,15 +37,13 @@ export class EditAnnoucementComponent implements OnInit {
   clinicList: ClinicInfo[] = [];
 
   announcementInfo: AnnouncementInfo = new AnnouncementInfo();
-  announcementTarget = [
-    { 'name': (this.translateOrgSpecific.transform("Clinician")), 'targetId': "1" },
-    { 'name': (this.translateOrgSpecific.transform("Client")), 'targetId': "2" },
-    { 'name': (this.translateOrgSpecific.transform("Both")), 'targetId': "3" },
-  ];
+  announcementTarget = [];
+  is_university:boolean=false;
   constructor(private announcementService: AnnouncementService,
     private adminService: AdminService, private router: Router,
     private route: ActivatedRoute, private notifier: NotifierService, private userService: UserService,
-    public datepipe: DatePipe, private translateOrgSpecific: TranslateOrgSpecificPipe
+    public datepipe: DatePipe, private translateOrgSpecific: TranslateOrgSpecificPipe,
+    private orgService : OrgService
   ) { }
 
   ngOnInit() {
@@ -59,7 +58,31 @@ export class EditAnnoucementComponent implements OnInit {
     });
 
      this.getClinicList();
+     this.getOrgType();
 
+  }
+  getOrgType() {
+    this.orgService.getCurrentOrganizationDetails().subscribe(
+      (data: any) => {
+        if(data.organizationType == Constants.University ){
+          this.is_university=true;
+          this.announcementTarget = [
+            { 'name': (this.translateOrgSpecific.transform("Clinician")), 'targetId': "1" },
+            { 'name': (this.translateOrgSpecific.transform("Client")), 'targetId': "2" },
+            { 'name': (this.translateOrgSpecific.transform("Family")), 'targetId': "45" },
+            { 'name': (this.translateOrgSpecific.transform("All")), 'targetId': "46" },
+
+          ];
+        }
+        else{
+          this.announcementTarget = [
+            { 'name': (this.translateOrgSpecific.transform("Clinician")), 'targetId': "1" },
+            { 'name': (this.translateOrgSpecific.transform("Client")), 'targetId': "2" },
+            { 'name': (this.translateOrgSpecific.transform("Both")), 'targetId': "3" },
+          ];
+        }
+
+    });
   }
 
    saveAnnoucement() {
