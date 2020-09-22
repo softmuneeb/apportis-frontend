@@ -26,17 +26,18 @@
               <span style="font-size: 13px;">{{data.questiontext}}</span><br>
               <div>
 
-                <ng-template #CategorytoolTip  >
-                  <div  > {{data.joinedAnswer}}
+                <ng-template #CategorytoolTip>
+                  <div> {{data.joinedAnswer}}
                   </div>
                 </ng-template>
-                <div [ngbTooltip]="CategorytoolTip" class="wrap-text answer" *ngIf="data.joinedAnswer.length>15" placement="bottom">
+                <div [ngbTooltip]="CategorytoolTip" class="wrap-text answer" *ngIf="data.joinedAnswer.length>15"
+                  placement="bottom">
                   {{data.joinedAnswer}}
                 </div>
-                <div  class="wrap-text answer" *ngIf="16>data.joinedAnswer.length" >
+                <div class="wrap-text answer" *ngIf="16>data.joinedAnswer.length">
                   {{data.joinedAnswer}}
                 </div>
-                
+
 
               </div>
             </div>
@@ -55,7 +56,7 @@
           </div>
         </div>
 
-        <div class="row email-ph-ipad" >
+        <div class="row email-ph-ipad">
           <div class="col-md-12">
             <span style="font-size: 13px;">{{'PhoneNumber' | translateOrgSpecific}}</span> <br>
             <span>{{patientDetails.phoneNumber | tel}}</span>
@@ -110,7 +111,7 @@
       </ul>
       <div class="tab-content" id="myTabContent">
         <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab"
-          style="font-size: 14px !important ;">
+          style="font-size: 13px !important ;">
           <div class="row" style="margin-top:10px">
 
 
@@ -149,12 +150,12 @@
         </div>
 
         <div class="tab-pane fade" id="note" role="tabpanel" aria-labelledby="notes-tab"
-          style="font-size: 14px !important ;">
+          style="font-size: 12px !important ;">
 
-          <div *ngIf="caseNotes.length == 0">
+          <div *ngIf="caseNotes.length == 0" style="padding-top: 10px;">
             {{'NoNotesAvailable' | translateOrgSpecific}}
           </div>
-          <div *ngFor="let data of caseNotes; index as i" style="margin-top: 5px;">
+          <div *ngFor="let data of caseNotes; index as i" style="margin-top: 15px;">
             <label *ngIf="data.isAppoinment">{{'AppointmentCompletedOn' | translateOrgSpecific}}
               {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
             <label *ngIf="!data.isAppoinment && !data.caseactionId">{{'CaseNoteOn' | translateOrgSpecific}}
@@ -173,9 +174,9 @@
         </div>
 
         <div class="tab-pane fade" id="assistance" role="tabpanel" aria-labelledby="assistance-tab"
-          style="font-size: 14px !important ;">
+          style="font-size: 12px !important ;">
 
-          <div *ngIf="assistanceHistory.length == 0">
+          <div *ngIf="assistanceHistory.length == 0" style="padding-top: 10px;"> 
             {{'NoAssistance' | translateOrgSpecific}}
           </div>
           <div *ngFor="let data of assistanceHistory; index as i" style="margin-top: 15px;">
@@ -230,8 +231,8 @@
               <div class="col-md-4">
                 <label>{{'Note' | translateOrgSpecific}}</label>
               </div>
-              <div class="col-md-8"> 
-                <label >: {{data.notes}}</label>
+              <div class="col-md-8">
+                <label>: {{data.notes}}</label>
               </div>
 
             </div>
@@ -239,67 +240,67 @@
           </div>
 
         </div>
-         <!-- //Document Tab -->
-      <div class="tab-pane fade" id="documents" role="tabpanel" aria-labelledby="documents-tab">
-        <div *ngIf="userDoclist.length == 0" class="NodocumentsDiv" >
-          {{'Nodocuments' | translateOrgSpecific}}
-        </div>
-        <div class="table-responsive" style="padding:15px;" *ngIf="userDoclist.length>0">
-          <table class="table table-striped table-sm ">
-            <thead>
-              <tr>
-                <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
-                <th scope="col" class="col2">{{ 'Description' | translateOrgSpecific }}</th>
-                <th scope="col" class="col3">{{ 'Category' | translateOrgSpecific }}</th>
-                <th scope="col" class="col6">{{'Action' | translateOrgSpecific }}</th>
-              </tr>
-            </thead>
-            <tbody>
-             
-              <tr *ngFor="let element of userDoclist; let i = index">
-                <td class="col1"> {{element.documentTitle}} </td>
-                <td class=" col2"> {{element.description}}</td>
-                <td class=" col3"> {{element.category}}</td>
+        <!-- //Document Tab -->
+        <div class="tab-pane fade" id="documents" role="tabpanel" aria-labelledby="documents-tab">
+          <div *ngIf="userDoclist.length == 0" class="NodocumentsDiv">
+            {{'Nodocuments' | translateOrgSpecific}}
+          </div>
+          <div class="table-responsive" style="padding:2px;" *ngIf="userDoclist.length>0">
+            <table class="table table-striped table-sm ">
+              <thead>
+                <tr>
+                  <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
+                  <th scope="col" class="col3">{{ 'Description' | translateOrgSpecific }}</th>
+                  <th scope="col" class="col2">{{ 'Category' | translateOrgSpecific }}</th>
+                  <th scope="col" class="col6">{{'Action' | translateOrgSpecific }}</th>
+                </tr>
+              </thead>
+              <tbody>
+
+                <tr *ngFor="let element of userDoclist; let i = index">
+                  <td class="col1"> {{element.documentTitle}} </td>
+                  <td class=" col3"> {{element.description}}</td>
+                  <td class=" col2"> {{element.category}}</td>
 
 
 
-                <td style="min-width: 15%; " class="col6">
-                  <a title="View" class="grid-link " target="_blank" routerLink="/docview/{{element.docUrl}}/clientDoc"
-                    style="padding-right: 10px;">
-                    <span class="grid-icon"><i class="far fa-eye " aria-hidden="true"></i></span>
+                  <td style="min-width: 20%; " class="col6">
+                    <a title="View" class="grid-link " target="_blank"
+                      routerLink="/docview/{{element.docUrl}}/clientDoc" style="padding-right: 6px;">
+                      <span class="grid-icon"><i class="far fa-eye " aria-hidden="true"></i></span>
 
-                  </a>
+                    </a>
 
-                  <a title="Delete" class="grid-link" style="padding-left: 8px;">
-                    <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
-                        (click)="confirmDelete(element)"></i></span>
-                  </a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+                    <a title="Delete" class="grid-link" style="padding-left: 5px;">
+                      <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
+                          (click)="confirmDelete(element)"></i></span>
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
 
 
-        <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
-          <div style="margin:12px;">
-            <div style="margin-left:10px;">
-              <div>{{ 'DeleteLibraryDocMessage' | translateOrgSpecific }}</div>
-            </div>
-            <div style="margin-top: 10px;margin-left: 10px;">
-              <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
-              <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block" appTeme
-                (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
+          <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
+            <div style="margin:12px;">
+              <div style="margin-left:10px;">
+                <div>{{ 'DeleteLibraryDocMessage' | translateOrgSpecific }}</div>
+              </div>
+              <div style="margin-top: 10px;margin-left: 10px;">
+                <button style="width:100px;display: inline-block;margin-top:0px;"
+                  class="btn btn-apportis-primary-theme btn-block"
+                  (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
+                <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+                  class="btn btn-apportis-primary-theme btn-block" appTeme
+                  (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
 
-      <!-- //Document tab end -->
+        <!-- //Document tab end -->
 
       </div>
     </div>

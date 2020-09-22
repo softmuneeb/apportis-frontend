@@ -5,6 +5,9 @@
 .tool-tip-class{
 margin-top: 8%;
 }
+.grid-icon {
+  font-size: 14px !important
+}
 
 @media  (max-width: 1400px){
     .profileImg{
@@ -13,6 +16,8 @@ margin-top: 8%;
     }
    
 }
+
+
 
 
 
@@ -55,14 +60,16 @@ margin-top: 8%;
  
 }
 
-@media  (max-width:1000px){
+@media  (max-width:1026px){
   
 
     .profileImg{
         height: 188px;
         width: 125px;
     }
-
+.col2{
+  display: none !important;
+}
 
   .caseHeading{
     width: 30%;
@@ -97,6 +104,10 @@ margin-top: 8%;
     
    
     }
+
+    .grid-icon {
+      font-size: 12px !important
+  }
 }
 
 
@@ -149,4 +160,16 @@ margin-top: 8%;
     width: 140px;
     color: var(--background-primary);
     font-weight: bold;
+  }
+
+  table.table tr td{
+    font-size:12px !important;
+    padding: 5px 5px 5px 7px !important;
+}
+  
+
+  table.table tr th {
+    font-size:13px !important;
+    padding: 5px 5px 5px 7px !important;
+  
   }

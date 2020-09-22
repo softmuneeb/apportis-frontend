@@ -8,6 +8,21 @@
         height: 188px;
         width: 120px;
     }
+    .col3
+{display: none;}
+
+table.table tr td{
+  font-size:12px !important;
+}
+
+
+table.table tr th {
+  font-size:12px !important;
+
+}
+
+
+
 }
 
 .nameLabel{
@@ -90,4 +105,13 @@
 .NodocumentsDiv{
   text-align: center;
     padding-top: 2%;
+}
+table.table tr td{
+  padding: 5px 5px 5px 7px !important;
+}
+
+
+table.table tr th {
+  padding: 5px 5px 5px 7px !important;
+
 }
