@@ -17,13 +17,11 @@ export class FamilyService {
     let formdata = new FormData();
     formdata.append('firstname', firstname);
     formdata.append('lastname', lastname);
-    console.log(this.familyApiUrl,'url')
     return this.http.post(this.familyApiUrl + "/familylist", formdata);
   }
 
 
   createFamily(familyInfo: UserInfo) {
-    console.log(familyInfo,'familyInfo')
     return this.http.post(this.familyApiUrl + "/savefamily", familyInfo);
   }
 

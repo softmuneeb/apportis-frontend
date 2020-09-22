@@ -66,7 +66,6 @@ export class FamilyListComponent implements OnInit {
     this.familyService.getFamilyList(this.firstName, this.lastName).subscribe(
       (data: any) => {
         this.familyList = data;
-        console.log(this.familyList,'familylist')
       }
     )
   }
@@ -76,7 +75,6 @@ export class FamilyListComponent implements OnInit {
   }
 
   editFamily(obj){
-    console.log(obj,'obj')
     this.router.navigate(["/app/family/editFamily", obj.apportisUserId]);
   }
 
