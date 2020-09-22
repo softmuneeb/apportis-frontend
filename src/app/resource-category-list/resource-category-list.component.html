@@ -27,7 +27,7 @@
       <tr *ngFor="let element of resourceCategoryList; let i = index">
         <td class="col1"> {{element.categoryName}} </td>
         <td class=" col2"> {{element.description}}</td>
-        <td class=" col2"> {{element.documentType}}</td>
+        <td class=" col2" *ngIf="isCaseManagement"> {{element.documentType}}</td>
 
 
         <td style="min-width: 25%; padding-right: 5px;" class="col6">
