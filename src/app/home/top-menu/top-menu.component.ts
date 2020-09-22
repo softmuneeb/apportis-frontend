@@ -48,7 +48,7 @@ export class TopMenuComponent implements OnInit {
   profileImageUrl: any;
   orgLogoImageUrl: string;
   public isHelpNowRequested: boolean = false;
-
+  is_university:boolean=false;
 
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
@@ -580,6 +580,12 @@ export class TopMenuComponent implements OnInit {
           this.getPatientCount();
         if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (hospital)//
           this.is_hospital_organisation = true;
+          this.is_university=false;
+        }
+        else if(this.userOrganizationType == Constants.University){
+          this.is_hospital_organisation = false;
+          this.is_university=true;
+
         }
         else{
           this.is_hospital_organisation = false;

@@ -27,13 +27,13 @@
 
   <div id="topMenuContent" class="navbar-collapse collapse">
     <div class="ml-auto">
-      <button [disabled]="isHelpNowRequested" *ngIf="role == PatientLabel && !is_hospital_organisation && profileImageUrl "
+      <button [disabled]="isHelpNowRequested" *ngIf="role == PatientLabel && !is_hospital_organisation && profileImageUrl && !is_university "
         class="btn btn-apportis-primary-theme btn-block help-now-btn" (click)="helpNow()">
         <span>{{'HelpNow' | translateOrgSpecific}}</span>
         <span *ngIf="isHelpNowRequested" style="padding-left:2px;">
           <i class="fas fa-spinner fa-spin"></i>
         </span> </button>
-        <button [disabled]="isHelpNowRequested" *ngIf="role == PatientLabel && !is_hospital_organisation && !profileImageUrl "
+        <button [disabled]="isHelpNowRequested" *ngIf="role == PatientLabel && !is_hospital_organisation && !profileImageUrl && !is_university "
         class="btn btn-apportis-primary-theme btn-block help-now-btn-no-img" (click)="helpNow()">
         <span>{{'HelpNow' | translateOrgSpecific}}</span>
         <span *ngIf="isHelpNowRequested" style="padding-left:2px;">
