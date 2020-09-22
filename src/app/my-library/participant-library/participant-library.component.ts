@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
-import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { UserService } from 'src/app/user/user.service';
 import { MyLibraryService } from '../my-library.service';
@@ -18,7 +17,6 @@ export class ParticipantLibraryComponent implements OnInit {
     private userService: UserService,
     private resourceService: MyLibraryService,
     private modalService: NgbModal,
-    private appointmentService: AppointmentService,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
     private notifier: NotifierService) { }
 
@@ -28,13 +26,6 @@ export class ParticipantLibraryComponent implements OnInit {
   ngOnInit() {
     this.getLibraryDocsList();
   }
-
-
-
-
-
-
-
 
   getLibraryDocsList() {
     this.resourceService.getLibraryDocsList(0).subscribe((list: any) => {

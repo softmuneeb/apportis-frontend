@@ -13,42 +13,19 @@ export class MyLibraryService {
 
   constructor(private http: HttpClient) { }
 
-
-  
-
-
   getCategoryList() {
     return this.http.get(this.baseUrl + "/resources/categorylist");
   }
-
-
-
-
-
 
   getUrl(fileurl,type) {
     return this.http.get(this.baseUrl + '/resources/url?docurl=' + fileurl + "&type=" + type);
   }
 
-  getFoodandShelterDetails(c_id,agencyTypeId) {
-    return this.http.get(this.baseUrl + "/resources/food/shelters?c_id=" + c_id + "&agency_type_id=" +agencyTypeId);
-    
-  }
-
-  getCountyEmergencyInfo(c_id) {
-    return this.http.get(this.baseUrl + "/resources/countyemergencyinfo?c_id=" + c_id);
-  }
-
-  getagencyTypelist() {
-    return this.http.get(this.baseUrl + "/resources/agencytype");
-  }
   
 // Client-Library 
 
   getResourceType(){
     return this.http.get(this.baseUrl + "/resources/type");
-
-
   }
 
   getInternalResourcecategory() {

@@ -124,42 +124,33 @@ export class AddResourcesComponent implements OnInit {
     }
 
   }
-  //to get list of target
+
   getTargetList() {
     this.resourceService.getTargetList().subscribe((list: any) => {
-      list.forEach(element => {
-
-        element.value = this.orgSpecificPipe.transform(element.value);
-      });
-
-      
-      if (this.is_university) {
-
-        // this.resourceTargetList = list;
+      if (list) {
         list.forEach(element => {
 
-          if (element.value != Constants.Both) {
-            this.resourceTargetList.push(element);
-          }
+          element.value = this.orgSpecificPipe.transform(element.value);
+          if (this.is_university) {
 
+            if (element.value != Constants.Both) {
+              this.resourceTargetList.push(element);
+            }
+          }
+          else {
+            if (element.value != Constants.All && element.value != Constants.Family) {
+              this.resourceTargetList.push(element);
+            }
+
+
+          }
 
         });
 
       }
-      else {
-        list.forEach(element => {
-
-          if (element.value != Constants.All && element.value != Constants.Family) {
-            this.resourceTargetList.push(element);
-          }
-          // this.resourceTargetList = list;
-
-        });
-      }
-
       //load category
       this.getCategoryList();
-      });
+    });
 
   }
 

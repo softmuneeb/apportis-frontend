@@ -88,15 +88,7 @@ export class AppointmentListComponent implements OnInit {
 
 
 
-  // casemangementAppoinmentList(){
-  //   this.appointmentService.getCasemgmtAppointments().subscribe(
-  //     (data: any) => {
-  //       this.CaseMgmtApptList = data;
-  //       console.log("hai",this.CaseMgmtApptList)
-  //     }
-  //   );
 
-  // }
 
   getAppointmentList() {
     this.appointmentService.getAppointments().subscribe(
