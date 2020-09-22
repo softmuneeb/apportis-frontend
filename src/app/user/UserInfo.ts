@@ -38,5 +38,7 @@ export class UserInfo {
     cliniciansNotInAppUser?: number[]; 
 
      // family
-     relationDetail: RelationDetail[];
+     relationDetail: any[];
+     family_clients: any;
+     relation: any;
 }

@@ -16,3 +16,20 @@
  height: 20px; 
  margin-top: 12px
 }
+
+.addbtn {
+  margin-top: 50px;
+}
+
+.familyMemberLbl {
+  margin-top: 40px;
+}
+
+@media (max-width: 1024px) {
+  .addbtn {
+    margin-top: 45px;
+  }
+  .familyMemberLbl {
+    margin-top: 40px;
+  }
+}

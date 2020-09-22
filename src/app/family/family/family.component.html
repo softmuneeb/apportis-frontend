@@ -36,14 +36,70 @@
         </div>
         <div class="col-md-5 form-group">
           <input name="email" type="email" required #email="ngModel" class="form-control-theme textbox-height-class"
-            id="email" [(ngModel)]="familyInfo.email" [pattern]="emailPattern"
+            id="email" [(ngModel)]="familyInfo.email" [pattern]="emailPattern" [disabled]="isEdit"
             [class.is-invalid]="email.invalid && email.touched" style="width: 100%;">
+        </div>
+      </div>
+
+
+
+
+      <div class="row">
+        <div class="col-md-2 form-group required familyMemberLbl">
+          <label class="control-label label-page">Family Members</label>
+        </div>
+        <div class="col-md-10 form-group">   
+          <div class="row">
+            <div class="col-md-4">
+              <label class="control-label label-page">Clients</label>
+              <multi-select-dropdown MultiSelectRequired #client="ngModel" name="client" id="client" [ngModelOptions]="{standalone: true}" [textField]="'displayName'"
+            [valueField]="'patientId'" [dataSource]="clientList" [(ngModel)]="familyInfo.family_clients" 
+             [showSelectAll]="true"></multi-select-dropdown>
+            </div>
+            <div class="col-md-4">
+              <label class="control-label label-page">Relation</label>
+              <ejs-dropdownlist required #rel="ngModel" name="rel" id="rel" [dataSource]='relationList' [ngModelOptions]="{standalone: true}"
+            [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="familyInfo.relation"
+            ></ejs-dropdownlist>
+            </div>
+           
+            <div class="col-md-2 addbtn">
+              <!-- <span (click)="addClientRelation(i)"><i class="fa fa-plus cursor" aria-hidden="true"></i></span> -->
+              <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addClientRelation()" [disabled]="familyInfo.relation == null || familyInfo.family_clients == null">
+                <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+                Add</button>
+            </div>
+          </div>     
         </div>
       </div>
     
 
 
-      <div *ngFor="let details of clientRelation; let i = index;">
+
+      <div style="margin:15px; overflow-x:auto;" *ngIf="clientRelation.length">
+        <table class="table table-striped table-sm ">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'Clients' | translateOrgSpecific }}</th>
+              <th scope="col">Relation</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+  
+            <tr *ngFor="let ulObj of clientRelation; index as i">
+              <td> {{ulObj.userName}}</td>
+              <td> {{ulObj.relationName}} </td>
+              <td> <span class="grid-icon" (click)="removeRelation(i)"><i class="fas fa-times closebtn"></i></span> </td>
+            </tr>
+          </tbody>
+        </table>
+  
+  
+      </div>
+
+
+      <!-- <div *ngFor="let details of clientRelation; let i = index;">
         <div class="row">
           <div class="col-md-2 form-group required">
             <label class="control-label label-page" *ngIf="i == 0">Family Members</label>
@@ -71,7 +127,7 @@
             </div>     
           </div>
         </div>
-      </div>
+      </div> -->
 
 
 
@@ -84,7 +140,7 @@
               routerLink="/app/family/list">{{ 'Cancel' | translateOrgSpecific }}</button>
 
             <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="saveFamily()"
-              [disabled]="!familyForm.form.valid">{{ 'Save' | translateOrgSpecific }}</button>
+              [disabled]="!familyForm.form.valid || clientRelation.length == 0">{{ 'Save' | translateOrgSpecific }}</button>
           </div>
         </div>
 
