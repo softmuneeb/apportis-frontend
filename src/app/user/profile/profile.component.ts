@@ -30,6 +30,8 @@ export class ProfileComponent implements OnInit {
   relationList: any = [];
   isClientAppointmentBook: boolean = false;
   showIsClientBook: boolean = false;
+  familyRelationList: any = [];
+
   constructor(
     private userService: UserService,
     private fb: FormBuilder,
@@ -51,6 +53,7 @@ export class ProfileComponent implements OnInit {
       result.userInfo.emergencyPhone = this.tel.transform(result.userInfo.emergencyPhone);
 
       this.userInfo = result.userInfo;
+      this.familyRelationList = this.userInfo.relationDetail;
       this.isClinician = this.userInfo.roleName == Role.CaseManager ? true : false || this.userInfo.roleName == Role.Clinician ? true : false;  //return true Clinician or Case manger Role
       this.isPatient = this.userInfo.roleName == Role.Patient ? true : false || this.userInfo.roleName == Role.Participants ? true : false; //return true Patient or ParticipantRole Role
       this.addressInfo = result.addressInfo;
