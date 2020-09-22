@@ -63,7 +63,6 @@ export const themes = {
       '--btn-apportis-secondary': '#800000',  
       '--btn-close-color': '#903737',
     },
-
     Pearson: {
       '--background-primary' : '#2d803a',
       '--background-secondary' : '#be9539',
@@ -75,7 +74,17 @@ export const themes = {
       '--btn-close-color': '#903737',
       '--btn-hover-color':'#be9539'
     },
-
+    OhioUniversity: {
+      '--background-primary' : '#00694E',
+      '--background-secondary' : '#21b173',
+      '--background-tertiary' : '#00694E',
+      '--foreground-color-primary':'#777777',
+      '--foreground-color-secondary':'#00694E', 
+      '--btn-apportis-color': '#93a89e',
+      '--btn-apportis-secondary': '#00694E',  
+      '--btn-close-color': '#903737',
+      '--btn-hover-color':'#00694E'
+    },
     
     
   };

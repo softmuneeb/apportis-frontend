@@ -31,6 +31,8 @@ export class ThemeDirective implements OnInit, OnDestroy {
               this.themeName = Constants.StrongRed;
             else if (theme.name == Constants.DarkRedFromDB)
               this.themeName = Constants.DarkRed;
+            else if (theme.name == Constants.OhioUniversityFromDB)
+              this.themeName = Constants.OhioUniversity;
             else
               this.themeName = theme.name;
           }

@@ -38,7 +38,7 @@ export class DashboardComponent implements OnInit {
   }
 
   getUserRole() {
-    
+
     if (this.userService.CurrentUser.roles.indexOf(Role.SysAdmin) > -1)
       this.userRole = Role.SysAdmin;
     else if (this.userService.CurrentUser.roles.indexOf(Role.OrgAdmin) > -1)
@@ -58,15 +58,17 @@ export class DashboardComponent implements OnInit {
   }
   setTheme() {
     this.orgService.getOrganizationTheme().subscribe((theme: any) => {
-      var themeName=Constants.Default;
+      var themeName = Constants.Default;
       if (theme != null && theme != "") {
         if (theme.name != null && theme.name != "") {
           if (theme.name == Constants.StrongRedFromDB)
-          themeName = Constants.StrongRed;
-        else if (theme.name == Constants.DarkRedFromDB)
-          themeName = Constants.DarkRed;
-        else
-          themeName = theme.name;
+            themeName = Constants.StrongRed;
+          else if (theme.name == Constants.DarkRedFromDB)
+            themeName = Constants.DarkRed;
+          else if (theme.name == Constants.OhioUniversityFromDB)
+            themeName = Constants.OhioUniversity;
+          else
+            themeName = theme.name;
 
           this.themService.setActiveThem(themeName);
         }
@@ -77,7 +79,7 @@ export class DashboardComponent implements OnInit {
       else {
         this.themService.setActiveThem(Constants.Default);
       }
-    },err=>{
+    }, err => {
       this.themService.setActiveThem(Constants.Default);
     });
   }
@@ -85,7 +87,7 @@ export class DashboardComponent implements OnInit {
     // if (this.userRole == Role.Patient){
     //   this.router.navigate(["/app/appointment/patientlist"]);
     // }
-    if (this.userRole == Role.Patient || this.userRole == Role.Participants ) {
+    if (this.userRole == Role.Patient || this.userRole == Role.Participants) {
       this.router.navigate(["/app/dashboard/patient"]);
     }
     else if (this.userRole == Role.Clinician || this.userRole == Role.CaseManager) {
