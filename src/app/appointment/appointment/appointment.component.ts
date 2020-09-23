@@ -57,6 +57,7 @@ export class AppointmentComponent implements OnInit {
   caseIdList: any;
   selectedCases: any;
   modalOption: NgbModalOptions = {};
+  heading: string = this.translateOrgSpecific.transform("NewAppointment");
   clinicLabelPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
 
   constructor(private appointmentService: AppointmentService
@@ -83,6 +84,7 @@ export class AppointmentComponent implements OnInit {
     this.time = null;
     this.route.params.subscribe(params => {
       if (params['id']) {
+        this.heading = this.translateOrgSpecific.transform("EditAppointment");
         this.appointmentId = params['id'];
         this.getUserRole();
       }

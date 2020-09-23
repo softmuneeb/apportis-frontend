@@ -440,6 +440,12 @@
     "EditFamily": "Edit Family",
     "DuplicateClientRelationErr":"Relation already added for ",
     "FamilyMembers": "Family Members",
-    "Families": "Families"
+    "Families": "Families",
+    "NewClient": "New Client",
+    "EditClient": "Edit Client",
+    "NewAppointmentType": "New Appointment Type",
+    "EditAppointmentType": "Edit Appointment Type",
+    "EditAppointment":"Edit Appointment",
+    "NewAppointment":"New Appointment"
 
 }

@@ -43,6 +43,8 @@ export class PatientComponent implements OnInit {
     isEnableClientMap: boolean = true;
     ClientLabel:string = Constants.Client;
     ClinicianLabel:string = Constants.Clinician;
+    heading: string = this.translateOrgSpecific.transform("NewClient");
+
     constructor(private userService: UserService
         , private adminService: AdminService
         , private fb: FormBuilder
@@ -69,6 +71,7 @@ export class PatientComponent implements OnInit {
         });
         this.route.params.subscribe(param => {
             if (param['id']) {
+                this.heading = this.translateOrgSpecific.transform("EditClient");
                 this.userId = param['id'];
                 this.userService.getUserTimezone().subscribe(
                     (data: any) => {

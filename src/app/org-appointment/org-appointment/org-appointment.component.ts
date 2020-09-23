@@ -44,7 +44,7 @@ export class OrgAppointmentComponent implements OnInit {
     isCharged: boolean = false;
     is_clinic_admin: boolean = true; //  for view permision of fee row
     is_paid_appoinment: boolean = false;
-
+    heading: string =this.translateOrgSpecific.transform("NewAppointmentType");
     apptInfo = new AppointmentInfo();
     role: string;
     clinicList: any[];
@@ -61,6 +61,11 @@ export class OrgAppointmentComponent implements OnInit {
     }
 
     ngOnInit() {
+        this.route.params.subscribe(params => {
+            if (params['apptId']) {
+                this.heading = this.translateOrgSpecific.transform("EditAppointmentType");
+            }
+        });
         this.userService.getUserInfo().subscribe(
             (info: any) => {
                 this.role = info.roles[0];
