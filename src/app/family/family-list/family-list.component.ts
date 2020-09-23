@@ -22,6 +22,7 @@ export class FamilyListComponent implements OnInit {
   itemTobeDeleted: UserInfo;
   resendInvitationConfirm: boolean = false;
   userData: any = null;
+  public noAvailFamilyList: boolean;
 
   constructor(private orgSpecificPipe: TranslateOrgSpecificPipe
     , private router: Router
@@ -66,6 +67,7 @@ export class FamilyListComponent implements OnInit {
     this.familyService.getFamilyList(this.firstName, this.lastName).subscribe(
       (data: any) => {
         this.familyList = data;
+        this.noAvailFamilyList = this.familyList.length == 0 ? true : false;
       }
     )
   }

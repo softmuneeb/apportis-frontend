@@ -447,7 +447,8 @@
     "NewAppointmentType": "New Appointment Type",
     "EditAppointmentType": "Edit Appointment Type",
     "EditAppointment":"Edit Appointment",
-    "NewAppointment":"New Appointment"
+    "NewAppointment":"New Appointment",
+    "NoFamilyListMsg": "No families found."
 
 
 }
