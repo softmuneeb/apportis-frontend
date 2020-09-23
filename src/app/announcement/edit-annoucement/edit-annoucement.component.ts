@@ -59,7 +59,7 @@ export class EditAnnoucementComponent implements OnInit {
         this.header = this.translateOrgSpecific.transform("EditAnnouncement");
       }
     });
-    this.getClinicList();
+    this.getOrgType();
 
   }
 
@@ -85,6 +85,7 @@ export class EditAnnoucementComponent implements OnInit {
 
         });
       }
+      this.getClinicList();
 
 
 
@@ -98,12 +99,9 @@ export class EditAnnoucementComponent implements OnInit {
           this.is_university = true;
         }
         else {
-
+          this.is_university = false;
         }
-        if (this.anouncementId > 0) {
-          this.getAnnouncement(this.anouncementId);
 
-        }
         this.getTargetList();
 
       });
@@ -137,7 +135,7 @@ export class EditAnnoucementComponent implements OnInit {
         this.announcementInfo.announcementId = data.announcementId;
         this.announcementInfo.announcementText = data.announcementText;
         this.announcementInfo.title = data.title;
-        this.announcementInfo.targetType = data.targetType.toString();
+        this.announcementInfo.targetType = data.targetType;
         this.announcementInfo.startDate = data.startDate;
         this.startDate = new Date(data.startDate);
         this.endDate = new Date(data.endDate);
@@ -151,10 +149,12 @@ export class EditAnnoucementComponent implements OnInit {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
         this.clinicList = data;
-        this.getOrgType();
+        if (this.anouncementId > 0) {
+          this.getAnnouncement(this.anouncementId);
 
+        }
       }
-    )
+    );
   }
 
 }
