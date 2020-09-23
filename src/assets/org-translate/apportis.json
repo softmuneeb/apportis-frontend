@@ -438,6 +438,8 @@
     "FamilyInformationSavedMessage": "Family Information has been saved!.",
     "FamilyUserHasBeenDeleted": "Family user has been deleted.",
     "EditFamily": "Edit Family",
-    "DuplicateClientRelationErr":"Relation already added for "
+    "DuplicateClientRelationErr":"Relation already added for ",
+    "FamilyMembers": "Family Members",
+    "Families": "Families"
 
 }

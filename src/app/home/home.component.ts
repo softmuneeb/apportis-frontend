@@ -319,7 +319,7 @@ export class HomeComponent implements OnInit {
       { icon: 'fas fa fa-calendar-check', menu: this.translateOrgSpecific.transform("Appointments"), route: '/app/appointment/clinicadminlist', role: Role.ClinicAdmin },
       { icon: 'fas fa fa-calendar', menu: this.translateOrgSpecific.transform("Appointments"), route: '/app/appointment/patientlist', role: Role.Patient + Role.Participants },
       { icon: 'fas fa-user-friends', menu: this.translateOrgSpecific.transform("WaitingRoom"), route: '/app/waitingroom', role: Role.Clinician + Role.CaseManager },
-      { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Family"), route: '/app/family/list',  role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin  },
+      { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Families"), route: '/app/family/list',  role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin  },
       { icon: 'fas fa-users', menu: this.translateOrgSpecific.transform("Clients"), route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager },
       { icon: 'fas fa fa-bullhorn', menu: this.translateOrgSpecific.transform("Announcements"), route: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
       { icon: 'fas fa-map-marker', menu: this.translateOrgSpecific.transform("AppointmentTypes"), route: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },

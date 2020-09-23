@@ -41,9 +41,6 @@
         </div>
       </div>
 
-
-
-
       <div class="row">
         <div class="col-md-2 form-group required familyMemberLbl">
           <label class="control-label label-page">Family Members</label>
@@ -64,7 +61,6 @@
             </div>
            
             <div class="col-md-2 addbtn">
-              <!-- <span (click)="addClientRelation(i)"><i class="fa fa-plus cursor" aria-hidden="true"></i></span> -->
               <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addClientRelation()" [disabled]="familyInfo.relation == null || familyInfo.family_clients == null">
                 <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
                 Add</button>
@@ -72,11 +68,8 @@
           </div>     
         </div>
       </div>
-    
 
-
-
-      <div style="margin:15px; overflow-x:auto;" *ngIf="clientRelation.length">
+      <div style="margin-bottom: 15px;overflow-x:auto;" *ngIf="clientRelation.length">
         <table class="table table-striped table-sm ">
           <thead>
             <tr>
@@ -85,67 +78,32 @@
               <th></th>
             </tr>
           </thead>
-          <tbody>
-  
+          <tbody>  
             <tr *ngFor="let ulObj of clientRelation; index as i">
               <td> {{ulObj.userName}}</td>
               <td> {{ulObj.relationName}} </td>
               <td> <span class="grid-icon" (click)="removeRelation(i)"><i class="fas fa-times closebtn"></i></span> </td>
             </tr>
           </tbody>
-        </table>
-  
-  
+        </table>  
       </div>
-
-
-      <!-- <div *ngFor="let details of clientRelation; let i = index;">
-        <div class="row">
-          <div class="col-md-2 form-group required">
-            <label class="control-label label-page" *ngIf="i == 0">Family Members</label>
-          </div>
-          <div class="col-md-10 form-group">   
-            <div class="row">
-              <div class="col-md-3">
-                <label class="control-label label-page">Clients</label>
-                <multi-select-dropdown MultiSelectRequired #client_{{i}}="ngModel" name="{{i}}" id="client_{{i}}" [ngModelOptions]="{standalone: true}" [textField]="'displayName'"
-              [valueField]="'patientId'" [dataSource]="clientList" [(ngModel)]="details.family_clients"
-               [showSelectAll]="true"></multi-select-dropdown>
-              </div>
-              <div class="col-md-3">
-                <label class="control-label label-page">Relation</label>
-                <ejs-dropdownlist required #rel_{{i}}="ngModel" name="rel_{{details.relation}}" id="rel_{{i}}" [dataSource]='relationList' [ngModelOptions]="{standalone: true}"
-              [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="details.relation"
-              ></ejs-dropdownlist>
-              </div>
-              <div class="col-md-1" style="margin-top: 45px;">
-                <span (click)="removeAddress(i)"><i class="fas fa-times closebtn"></i></span>
-              </div>
-              <div class="col-md-2" *ngIf="i == 0">
-                <span (click)="addClientRelation(i)"><i class="fa fa-plus cursor" aria-hidden="true"></i></span>
-              </div>
-            </div>     
-          </div>
+    
+      <div class="row">
+        <div class="col-md-2 form-group">
         </div>
-      </div> -->
-
-
-
-
-
-      <div class="row rowaddo">
-        <div class="col-md-7 " align='right'>
-          <div>
-            <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
-              routerLink="/app/family/list">{{ 'Cancel' | translateOrgSpecific }}</button>
-
-            <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="saveFamily()"
-              [disabled]="!familyForm.form.valid || clientRelation.length == 0">{{ 'Save' | translateOrgSpecific }}</button>
-          </div>
+        <div class="col-md-10 form-group">   
+          <div class="row">         
+            <div class="col-md-10" align='right'>
+              <div>
+                <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
+                  routerLink="/app/family/list">{{ 'Cancel' | translateOrgSpecific }}</button>    
+                <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="saveFamily()"
+                  [disabled]="!familyForm.form.valid || clientRelation.length == 0">{{ 'Save' | translateOrgSpecific }}</button>
+              </div>
+            </div>
+          </div>     
         </div>
-
       </div>
-
 
     </div>
   </form>
