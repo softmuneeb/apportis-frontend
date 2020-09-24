@@ -33,3 +33,7 @@
     margin-top: 40px;
   }
 }
+
+::ng-deep .e-popup.e-ddl .e-dropdownbase{
+  max-height: 165px!important;
+}
