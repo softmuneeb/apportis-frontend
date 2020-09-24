@@ -26,7 +26,7 @@ export class AppointmentComponent implements OnInit {
 
   public patients: any[]=[];
   public clinician: number = 0;
-  public patientId: number;
+  public patientId: number=0;
   public selectedDate = new Date();
   public schedules: any[] = [];
   public appointmentTypes: any[];
@@ -42,7 +42,7 @@ export class AppointmentComponent implements OnInit {
   clinicianlist: any = [];
   //Variables for setting appointmentType on a clinic level
   clinicList: any[];
-  clinicId: number;
+  clinicId: number=0;
   appointmentTypeList: any[];
   role: string;
   is_client: boolean = false;
@@ -146,12 +146,15 @@ export class AppointmentComponent implements OnInit {
         this.appUserId = info.apportisUserId;
         if (this.role == Constants.Patient || this.role == Constants.Participants) {
           this.is_client = true
+            this.patientId = this.appUserId;
+          
         }
         else if (this.role == Constants.Cliadmin) {
           this.is_admin = true
         }
         else {
           this.is_client = false
+          this.clinician = this.appUserId
         }
         this.loadPatients();
       }
@@ -170,8 +173,12 @@ export class AppointmentComponent implements OnInit {
       this.dateSaved = d;
       this.selectedDate = new Date(info.appointmentDt);
       this.time = info.startTime + ' - ' + info.endTime;
+      if(info.patientId > 0)
       this.patientId = info.patientId;
+
+      if(info.clinicId > 0)
       this.clinicId = info.clinicId;
+
       this.typeId = info.typeId;
       this.typeChanged();
       this.slotSizeId = info.slotId;

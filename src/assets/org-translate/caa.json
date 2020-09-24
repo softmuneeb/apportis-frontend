@@ -441,6 +441,7 @@
     "EditFamily": "Edit Family",
     "DuplicateClientRelationErr":"Relation already added for ",
     "FamilyMembers": "Family Members",
+    "PleaseFillAppoinmentdetails":"Please fill the details to schedule an appointment",
     "Families": "Families",
     "NewClient": "New Participant",
     "EditClient": "Edit Participant",

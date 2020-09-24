@@ -127,9 +127,16 @@
             </a>
           </div>
         </div>
-        <div *ngIf="schedules.length==0 || ( typeId ==0  || slotSizeId == null || typeId == null )" class="schedule">
+        <div *ngIf="schedules.length==0 && clinicId > 0 && typeId > 0 && slotSizeId  >0   " class="schedule">
           <span>{{'NoSchedulesAvailable' | translateOrgSpecific}}</span>
+      
         </div>
+        <div  *ngIf="  (clinicId==0 || clinicId == null || patientId == null   || clinician ==0 || clinician ==null  || ( typeId ==0 || typeId == null) || slotSizeId == null)" class="schedule">
+          <span>{{'PleaseFillAppoinmentdetails' | translateOrgSpecific}}</span>
+
+
+        </div>
+        
       </div>
     </div>
   </div>
@@ -211,8 +218,15 @@
             </a>
           </div>
         </div>
-        <div *ngIf="schedules.length==0 || ( typeId ==0  || slotSizeId == null || typeId == null )" class="schedule">
+
+        <div *ngIf="schedules.length==0 && clinicId > 0 && typeId > 0 && slotSizeId  >0   " class="schedule">
           <span>{{'NoSchedulesAvailable' | translateOrgSpecific}}</span>
+      
+        </div>
+        <div  *ngIf="  (clinicId ==0 || clinicId == null || patientId == null   || clinician ==0 || clinician ==null  || ( typeId ==0 || typeId == null) || slotSizeId == null)" class="schedule">
+          <span>{{'PleaseFillAppoinmentdetails' | translateOrgSpecific}}</span>
+
+
         </div>
       </div>
     </div>

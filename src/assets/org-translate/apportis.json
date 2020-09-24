@@ -440,6 +440,7 @@
     "EditFamily": "Edit Family",
     "DuplicateClientRelationErr":"Relation already added for ",
     "FamilyMembers": "Family Members",
+"PleaseFillAppoinmentdetails":"Please fill the details to schedule an appointment",
     "Families": "Families",
     "NewClient": "New Client",
     "EditClient": "Edit Client",
@@ -448,5 +449,4 @@
     "EditAppointment":"Edit Appointment",
     "NewAppointment":"New Appointment",
     "NoFamilyListMsg": "No families found."
-
 }
