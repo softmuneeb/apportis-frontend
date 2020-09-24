@@ -18,6 +18,7 @@ import { AppointmentService } from '../appointment/appointment.service';
 import { MultipartyVideoModule } from '../multiparty-video/multiparty-video.module';
 import { InvitePopupComponent } from './invite-popup/invite-popup.component';
 import { CaseManagementVideoComponent } from './case-management-video/case-management-video.component';
+import { UserModule } from '../user/user.module';
 
 
 
@@ -35,6 +36,8 @@ import { CaseManagementVideoComponent } from './case-management-video/case-manag
     MatRadioModule,
     routing,
     ApportisCommonModule,
+    UserModule,
+
     MatFormFieldModule,
     AvatarModule,
     MatDividerModule,

@@ -38,7 +38,7 @@ import { CaseActionComponent } from './profile/case-action/case-action.component
         NgbModule,
 
     ],
-    exports: [],
+    exports: [ParticipantProfileComponent],
     providers: [],
     entryComponents: [
         LicenseComponent,

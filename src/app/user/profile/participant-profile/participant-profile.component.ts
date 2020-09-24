@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { AddNotesPopupComponent } from '../add-notes-popup/add-notes-popup.component';
 import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
@@ -17,10 +17,11 @@ import { Console } from 'console';
   styleUrls: ['./participant-profile.component.css']
 })
 export class ParticipantProfileComponent implements OnInit {
+  @Input() participantId: number;
 
   modalOption: NgbModalOptions = {};
   selectedIndex: number = 0;
-  patientId: number;
+  patientId: number=0;
   patientDetails: any;
   fullName: string;
   age: number;
@@ -51,10 +52,18 @@ export class ParticipantProfileComponent implements OnInit {
   ngOnInit() {
     this.route.params.subscribe(params => {
       this.patientId = params['id'];
+      if(this.patientId == 0 || this.patientId == undefined || this.patientId == null ){
+        if(this.participantId > 0)
+        this.patientId=this.participantId;
+      }
+      this.getParicipantDetails();
+      this.getParicipantCaseDetails();
+      this.getLibraryDocsList();
+  
     })
-    this.getParicipantDetails();
-    this.getParicipantCaseDetails();
-    this.getLibraryDocsList();
+
+  
+
 
   }
 
