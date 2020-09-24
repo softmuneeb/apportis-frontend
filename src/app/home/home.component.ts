@@ -130,10 +130,10 @@ export class HomeComponent implements OnInit {
             }
 
           }
-          else if (item.menu == "Family" && _this.isUniversity==true){
+          else if (item.menu == _this.translateOrgSpecific.transform("Families") && _this.isUniversity==true){
             return item
           }
-          else if (item.menu == "Family" && _this.isUniversity==false){
+          else if (item.menu == _this.translateOrgSpecific.transform("Families") && _this.isUniversity==false){
             return null
           }
           else if (userInfo.roles[i] == Constants.Cliadmin && item.menu == "Appointments" && userInfo.isCaseManagement) {
