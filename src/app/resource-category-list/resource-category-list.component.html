@@ -32,15 +32,16 @@
 
         <td style="min-width: 25%; padding-right: 5px;" class="col6">
        
-          <span  class="padright">
-            <button class="btn btn-apportis-tertiary btn-sm  grid-btn marginbottom" (click)="onEdit(edit,element,i)">{{'Edit' | translateOrgSpecific }}</button>
-          </span>
 
-          <span>
-
-            <button class="btn btn-apportis-tertiary btn-sm  grid-btn "
-            (click)="confirmDelete(element)" >{{'Delete' | translateOrgSpecific }}</button>
-          </span>
+          <a title="Edit" class="grid-link" (click)="onEdit(edit,element,i)"
+          >
+          <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
+      </a>
+      <a title="Delete" class="grid-link"
+          style="padding-left: 8px;">
+          <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
+            (click)="confirmDelete(element)"></i></span>
+      </a>
         </td>
       </tr>
     </tbody>
