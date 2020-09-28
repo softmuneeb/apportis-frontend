@@ -69,8 +69,8 @@ export class PatientCheckinComponent implements OnInit {
               this.checkInInfo();
             }
           });
-          this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any) => {
-            if (objResult) {
+          this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any,isAppointment:any) => {
+            if (objResult&&!isAppointment) {
               this.caseIdList = "";
               this.selectedCases = null;
               this.getOrganisationDetails();

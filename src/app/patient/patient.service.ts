@@ -232,11 +232,11 @@ export class PatientService {
         return this.http.get(this.baseUrl + '/patient/caseNotebyParticipant?patientId=' + patient_id  );
     }
     
-    public clinicianDisconnected(patient_id:number) {
-        return this.http.get(this.baseUrl + '/patient/clinician/disconnect?patientId=' + patient_id  );
+    public clinicianDisconnected(patient_id:number,isAppointment:boolean=false) {
+        return this.http.get(this.baseUrl + '/patient/clinician/disconnect?patientId=' + patient_id + '&isAppointment=' + isAppointment );
     }
-    public clientDisconnected(clinicianId:number) {
-        return this.http.get(this.baseUrl + '/patient/client/disconnect?clinicianId=' + clinicianId  );
+    public clientDisconnected(clinicianId:number,isAppointment:boolean=false) {
+        return this.http.get(this.baseUrl + '/patient/client/disconnect?clinicianId=' + clinicianId + '&isAppointment=' + isAppointment );
     }
     
 }
