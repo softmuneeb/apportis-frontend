@@ -1,0 +1,181 @@
+<div class="row page-header">
+  <div class="col-md-7">
+    <label>
+      Edit Profile
+    </label>
+  </div>
+</div>
+
+
+<div>
+  <ul class="nav nav-tabs" id="myTab" role="tablist">
+    <li class="nav-item">
+      <a class="nav-link active heading" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home"
+        aria-selected="true">Basic Info</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link heading" id="notes-tab" data-toggle="tab" href="#note" role="tab" aria-controls="note"
+        aria-selected="false">General Question</a>
+    </li>
+   
+  </ul>
+  <div class="tab-content" id="myTabContent">
+    <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+    
+      <div class="container-fluid mt-3">
+        <form #userForm="ngForm">
+          <div class="form-group required">
+            <div class="row">
+              <div class="col-md-2 form-group required">
+                <label class="control-label label-page " for="firstName">{{ 'FirstName' | translateOrgSpecific }}</label>
+              </div>
+              <div class="col-md-5 form-group">
+                <input name="firstName" type="text" required #firstName="ngModel"
+                  class="form-control-theme textbox-height-class" id="firstName" [(ngModel)]="userInfo.firstName"
+                  [class.is-invalid]="firstName.invalid && firstName.touched" style="width: 100%;">
+              </div>
+      
+            </div>
+            <div class="row">
+              <div class="col-md-2 form-group required">
+                <label class="control-label label-page" for="lastName">{{ 'LastName' | translateOrgSpecific }}</label>
+              </div>
+              <div class="col-md-5 form-group">
+                <input name="lastName" type="text" required #lastName="ngModel"
+                  class="form-control-theme textbox-height-class" id="lastName" [(ngModel)]="userInfo.lastName"
+                  [class.is-invalid]="lastName.invalid && lastName.touched" style="width: 100%;">
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-2 form-group required">
+                <label class="control-label label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label>
+              </div>
+              <div class="col-md-5 form-group">
+                <input name="email" type="email" required #email="ngModel" class="form-control-theme textbox-height-class"
+                  id="email" [(ngModel)]="userInfo.email" [class.is-invalid]="email.invalid && email.touched"  style="width: 100%;">
+              </div>
+            </div>
+      
+            <div class="row">
+              <div class="col-md-2 form-group required">
+                <label class="control-label label-page">{{ 'PhoneNumber' | translateOrgSpecific }}</label>
+              </div>
+              <div class="col-md-5 form-group">
+                <input name="phone" type="text" required #phone="ngModel"
+                  class="form-control-theme textbox-height-class" id="phone" [(ngModel)]="userInfo.phone"
+                  pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" [class.is-invalid]="phone.invalid && phone.touched" style="width: 100%;">
+              </div>
+            </div>      
+      
+            <div class="row">
+              <div class="col-md-2 form-group required">
+                <label class="control-label label-page">{{ 'DateOfBirth' | translateOrgSpecific }}</label>
+              </div>
+              <div class="col-md-5 form-group">
+              <div class="input-group">
+                <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
+                  [(ngModel)]="userInfo.dob" [ngModelOptions]="{standalone: true}">
+                <div class="input-group-append cal-icon">
+                  <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()"
+                    type="button">
+                </div>
+              </div>
+            </div>
+          </div>  
+          
+          <div class="row">
+            <div class="col-md-2 form-group required">
+              <label class="control-label label-page" for="email">County</label>
+            </div>
+            <div class="col-md-5 form-group">
+              <ejs-dropdownlist required #county="ngModel" name="county" [dataSource]='countylist'
+              [fields]="{text: 'name', value: 'countyId'}" [(ngModel)]="userInfo.countyId"
+              [class.is-invalid]="county.invalid && county.touched"></ejs-dropdownlist>
+            </div>
+          </div>
+
+          <!-- <div *ngFor="let ans of eligibilityQuestionAnswer;">
+            <div *ngIf="ans.displaySeq !='1'">
+              <label class="question-label"> {{ans.questionText}}</label>
+              <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd"
+                (RadioChange)="onChange($event)">
+              </app-option-control>
+            </div>
+          </div> -->
+      
+            <div class="row rowaddo ">
+              <div class="col-md-7 " align='right'>
+                <div>
+                  <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
+                    routerLink="/app/user">{{ 'Cancel' | translateOrgSpecific }}</button>
+                  <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" 
+                    [disabled]="!userForm.form.valid">{{ 'Save' | translateOrgSpecific }}</button>
+                </div>
+              </div>      
+            </div>      
+          </div>
+        </form>
+      </div>  
+    </div>
+
+    <div class="tab-pane fade" id="note" role="tabpanel" aria-labelledby="notes-tab">
+     
+    
+     
+
+    </div>
+
+ 
+
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

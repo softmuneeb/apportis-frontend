@@ -6,6 +6,7 @@ import { UserListComponent } from './user-list/user-list.component';
 import { EditUserComponent } from './edit-user/edit-user.component';
 import { ClinicianProfileComponent } from './profile/clinician-profile/clinician-profile.component';
 import { ParticipantProfileComponent } from './profile/participant-profile/participant-profile.component';
+import { EditProfileComponent } from './profile/edit-profile/edit-profile.component';
 
 const routes: Routes = [
     { path: '', component: UserListComponent},
@@ -13,7 +14,8 @@ const routes: Routes = [
     { path: 'edituser', component: EditUserComponent},
     { path: 'profile', component: ProfileComponent},
     { path: 'clinician-profile', component: ClinicianProfileComponent},
-    { path: 'participant-profile/:id', component: ParticipantProfileComponent}
+    { path: 'participant-profile/:id', component: ParticipantProfileComponent},
+    { path: 'edit-profile/:id', component: EditProfileComponent}
 ]
 
 export const userRouting: ModuleWithProviders = RouterModule.forChild(routes);

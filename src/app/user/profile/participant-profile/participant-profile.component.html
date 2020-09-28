@@ -26,7 +26,7 @@
         </div>
       </div>
     </div>
-    <div class="col-md-5" style="padding-left: 55px;">
+    <div class="col-md-4" style="padding-left: 55px;">
       <div class="row">
         <div class="col-md-4">
           <span style="font-size: 12px;" *ngIf="patientDetails.county">{{'County' | translateOrgSpecific}}</span><br>
@@ -54,6 +54,11 @@
         <!-- <span><b>{{data.answerText}}</b></span> -->
       </div>
 
+    </div>
+    <div class="col-md-1">
+      <a title="Edit" class="grid-link" (click)="editProfile()">
+        <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true"></i></span>
+    </a>
     </div>
   </div>
 </div>

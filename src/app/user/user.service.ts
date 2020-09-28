@@ -259,6 +259,10 @@ public getcountyDetails(orgid) {
 
 }   
 
+public getcountyList() {
+  return this.http.get(this.userApiUrl + '/CountyList/' );
+} 
+
 public SignupUser(userInfo: SignUpInfo) {
   return this.http.post(this.userApiUrl  + '/signup/', userInfo);
 }

@@ -14,6 +14,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ParticipantProfileComponent } from './profile/participant-profile/participant-profile.component';
 import { AddNotesPopupComponent } from './profile/add-notes-popup/add-notes-popup.component';
 import { CaseActionComponent } from './profile/case-action/case-action.component';
+import { EditProfileComponent } from './profile/edit-profile/edit-profile.component';
+import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 
 @NgModule({
     declarations: [
@@ -25,7 +27,8 @@ import { CaseActionComponent } from './profile/case-action/case-action.component
         LicenseComponent,
         ParticipantProfileComponent,
         AddNotesPopupComponent,
-        CaseActionComponent
+        CaseActionComponent,
+        EditProfileComponent
     ],
     imports: [
         CommonModule,
@@ -36,7 +39,7 @@ import { CaseActionComponent } from './profile/case-action/case-action.component
         MatCheckboxModule,
         ApportisCommonModule,
         NgbModule,
-
+        BsDatepickerModule.forRoot()
     ],
     exports: [ParticipantProfileComponent],
     providers: [],

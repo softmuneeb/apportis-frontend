@@ -41,4 +41,8 @@ export class UserInfo {
      relationDetail: any[];
      family_clients: any;
      relation: any;
+
+     //profile
+
+     countyId: number;
 }
