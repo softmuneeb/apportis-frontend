@@ -51,6 +51,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   @ViewChild('publisher') publisher: CommonPublisherComponent;
   @Input("sessionId") sessionId: string;
   @Input("s_id") s_id: number;
+  @Input("patientId") patientId: number;
   @Input("waitingRoomId") waitingRoomId: number;
   @Input("name") name: string;
 
@@ -239,17 +240,24 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
 
   ConfirmClose() {
     this.VideoCallCloseConfirm = false;
-
     var _this = this;
-    // Update invite user table for  (UserSessiontoExpired) 
-    this.patientservice.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
-    });
+    if (this.s_id > 0) {
+      // Update invite user table for  (UserSessiontoExpired) 
+      this.patientservice.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
+      });
 
-    // Update session table for  (session end bool) 
-    this.patientservice.updateSessiontoCompleted(this.s_id).subscribe((info: any) => {
-    });
-    this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
-    })
+      // Update session table for  (session end bool) 
+      this.patientservice.updateSessiontoCompleted(this.s_id).subscribe((info: any) => {
+      });
+      this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
+      })
+    }
+    else {
+      if (this.patientId > 0) {
+        this.patientservice.clinicianDisconnected(this.patientId).subscribe((info: any) => {
+        })
+      }
+    }
     if (this.waitingRoomId > 0) {
       this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
       })

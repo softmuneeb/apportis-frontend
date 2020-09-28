@@ -36,7 +36,7 @@ export class PatientAppointmentListComponent implements OnInit {
   showAppointmentBtn: boolean = false;
   modalOption: NgbModalOptions = {};
   caseManagement: boolean = false;
-
+  clinicianId: number = 0;
   constructor(private userService: UserService
     , private appointmentService: AppointmentService
     , private router: Router
@@ -105,7 +105,7 @@ export class PatientAppointmentListComponent implements OnInit {
 
   public connect(element: any) {
     this.userService.appointmentId = element.appointmentId;
-
+    this.clinicianId = element.clinicianId;
     if (this.apportisService.isConnected) {
       navigator.geolocation.getCurrentPosition(this.sendConnect.bind(this), () => {
         this.sendConnect(null);
@@ -162,7 +162,7 @@ export class PatientAppointmentListComponent implements OnInit {
         this.userService.getUsername(0).subscribe((data) => {
           if (data) {
             const name = data.name;
-            this.router.navigate(['/app/clientvideo/show', info.sessionId, name]);
+            this.router.navigate(['/app/clientvideo/show', info.sessionId, name, this.clinicianId]);
 
           }
         });

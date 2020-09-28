@@ -13,6 +13,7 @@ import { WaitingRoomService } from '../waiting-room/waiting-room.service';
 import { CheckinService } from '../checkin/checkin.service';
 import { DatePipe } from '@angular/common';
 import { TranslateOrgSpecificPipe } from '../common/pipes/translate-org-specific.pipe';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-home',
@@ -53,6 +54,7 @@ export class HomeComponent implements OnInit {
     , private checkinService: CheckinService
     , public datepipe: DatePipe
     , private translateOrgSpecific: TranslateOrgSpecificPipe
+    ,private notifier: NotifierService
   ) { }
 
   ngOnInit() {
@@ -84,6 +86,24 @@ export class HomeComponent implements OnInit {
           }
         });
         //
+        ///clinician disconnected
+        this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any) => {
+          if(objResult){
+            if(this.isclinicianCheckInWaitingRoom){
+              this.isclinicianCheckInWaitingRoom=false;
+              this.notifier.notify('error',"Your call is being disconnected. Please hang up and try your call again.");
+            }
+          }
+        });
+      ///client disconnected
+      this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any) => {
+        if(objResult){
+          if(this.showCheckIn){
+            this.showCheckIn = false;
+            this.notifier.notify('error',"Your call is being disconnected. Please hang up and reconnect again.");
+          }
+        }
+      });
         this.clinicianCheckedInWaitingRoom()
         if (connected)
           connected.unsubscribe();

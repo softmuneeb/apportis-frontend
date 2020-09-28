@@ -63,7 +63,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     isAnonymous: boolean = false;
     clTimeout;
     VideoCallCloseConfirm: boolean = false;
-
+    clinicainId:number=0;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -82,7 +82,9 @@ export class TokboxComponent implements OnInit, OnDestroy {
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
                 this.session_id = params['sessionId'];
-
+                if (params['clinicianId'] != 'undefined' && params['clinicianId'] != undefined) {
+                    this.clinicainId = params['clinicianId'];
+                }
                 ///get secretcode
                 if (this.apportisHubService.isConnected) {
                     this.apportisHubService.connection.on('helpNowSecretCode', (code: any) => {
@@ -331,6 +333,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
         }
         else if (this.isPatient) {
             this.patientService.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
+            });
+            this.patientService.clientDisconnected(this.clinicainId).subscribe((info: any) => {
             });
         }
         setTimeout(() => {

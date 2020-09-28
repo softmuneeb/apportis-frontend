@@ -229,11 +229,14 @@ export class PatientService {
 
     } 
     caseNotebyParticipant(patient_id:number,){
-        
-       
         return this.http.get(this.baseUrl + '/patient/caseNotebyParticipant?patientId=' + patient_id  );
     }
     
-    
+    public clinicianDisconnected(patient_id:number) {
+        return this.http.get(this.baseUrl + '/patient/clinician/disconnect?patientId=' + patient_id  );
+    }
+    public clientDisconnected(clinicianId:number) {
+        return this.http.get(this.baseUrl + '/patient/client/disconnect?clinicianId=' + clinicianId  );
+    }
     
 }

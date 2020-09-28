@@ -67,7 +67,14 @@ export class PatientCheckinComponent implements OnInit {
           this.apportisHubservice.connection.on('patientnotify', (objAppt: any) => {
             if (objAppt) {
               this.checkInInfo();
-
+            }
+          });
+          this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any) => {
+            if (objResult) {
+              this.caseIdList = "";
+              this.selectedCases = null;
+              this.getOrganisationDetails();
+              this.is_availabel_checkininfo = false;
             }
           });
         }
@@ -152,7 +159,6 @@ export class PatientCheckinComponent implements OnInit {
   checkInInfo() {
     const waitingroomlevel = this.orgDetails.waitingRoomlevel
     const patientId = this.appUserdata.apportisUserId;
-
     this.checkinService.getCheckInInfo(patientId, waitingroomlevel).subscribe((info: any) => {
       this.usercheckininfo = info;
 

@@ -48,13 +48,13 @@ export class TopMenuComponent implements OnInit {
   profileImageUrl: any;
   orgLogoImageUrl: string;
   public isHelpNowRequested: boolean = false;
-  is_university:boolean=false;
+  is_university: boolean = false;
 
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   userOrganizationType: string;
-  is_hospital_organisation: boolean=true;
+  is_hospital_organisation: boolean = true;
   count: any;
   is_count_available: boolean = false;
   waitingRoomlevel: string;
@@ -86,23 +86,23 @@ export class TopMenuComponent implements OnInit {
       if (this.userService.getAuthToken()) {
         this.userService.getUserInfo().subscribe((info: any) => {
           if (info) {
-    
+
             this.username = info.firstName + ' ' + info.lastName;
             if (this.username.length > 55) {
 
               this.username = this.username.substring(0, 55);
             }
             this.role = info.roles[0];
-             if(this.role == Role.Participants || this.role == Role.Patient) {
-               this.is_client=true;
-             }
+            if (this.role == Role.Participants || this.role == Role.Patient) {
+              this.is_client = true;
+            }
             this.orgName = info.orgName;
             if (info.isCaseManagement == undefined) {
               this.is_CaseManagement = false;
 
             } else {
               this.is_CaseManagement = info.isCaseManagement;
-      
+
 
               if (info.roles[0] == Role.ClinicAdmin) {
                 this.role = Role.LocationAdmin;
@@ -144,6 +144,15 @@ export class TopMenuComponent implements OnInit {
           this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any, is_updation: any) => {
             if (objAppt) {
               this.getPatientCount();
+            }
+          });
+          ///clinician disconnected
+          this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any) => {
+            if (objResult) {
+              if (this.isclinicianCheckIn) {
+                this.isclinicianCheckIn = false;
+                this.notifier.notify('error', "Your call is being disconnected. Please hang up and reconnect again.");
+              }
             }
           });
         }
@@ -580,14 +589,14 @@ export class TopMenuComponent implements OnInit {
           this.getPatientCount();
         if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (hospital)//
           this.is_hospital_organisation = true;
-          this.is_university=false;
+          this.is_university = false;
         }
-        else if(this.userOrganizationType == Constants.University){
+        else if (this.userOrganizationType == Constants.University) {
           this.is_hospital_organisation = false;
-          this.is_university=true;
+          this.is_university = true;
 
         }
-        else{
+        else {
           this.is_hospital_organisation = false;
         }
         if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
