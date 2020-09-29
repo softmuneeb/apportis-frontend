@@ -259,7 +259,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
         })
       }
     }
-    if (this.waitingRoomId > 0) {
+    if (this.waitingRoomId > 0 && this.s_id > 0) {
       this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
       })
     }

@@ -106,6 +106,9 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.invitation = true;
                             this.isPatient = false;
                             this.isAnonymous = false;
+
+                            
+
                             this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'], params['sessionId']).subscribe(data => {
 
                             })
@@ -147,6 +150,12 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             }, 1000);
                         }
                     });
+
+                    this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any) => {
+                        if (objResult) {
+                            this.notifier.notify('error', this.orgSpecific.transform("ClinicianDisconnected"));
+                        }
+                      });
                 }
                 this.tokboxService.getToken(params['sessionId']).subscribe((info: any) => {
                     this.tokboxService.initSession(info.token).then((session: OT.Session) => {

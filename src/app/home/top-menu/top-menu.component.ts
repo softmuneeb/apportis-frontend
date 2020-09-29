@@ -151,7 +151,7 @@ export class TopMenuComponent implements OnInit {
             if (objResult) {
               if (this.isclinicianCheckIn) {
                 this.isclinicianCheckIn = false;
-                this.notifier.notify('error', "Your call is being disconnected. Please hang up and reconnect again.");
+                this.notifier.notify('error', "Your call is being disconnected by the "+ this.ClinicianLabel+". Please reconnect again.");
               }
             }
           });

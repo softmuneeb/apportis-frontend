@@ -449,7 +449,8 @@
     "EditAppointmentType": "Edit Appointment Type",
     "EditAppointment":"Edit Appointment",
     "NewAppointment":"New Appointment",
-    "NoFamilyListMsg": "No families found."
+    "NoFamilyListMsg": "No families found.",
+    "ClinicianDisconnected":"Case Manager has disconnected the call."
 
 
 }

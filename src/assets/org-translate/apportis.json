@@ -448,5 +448,6 @@
     "EditAppointmentType": "Edit Appointment Type",
     "EditAppointment":"Edit Appointment",
     "NewAppointment":"New Appointment",
-    "NoFamilyListMsg": "No families found."
+    "NoFamilyListMsg": "No families found.",
+    "ClinicianDisconnected":"Clinician has disconnected the call."
 }

@@ -91,7 +91,7 @@ export class HomeComponent implements OnInit {
           if(objResult){
             if(this.isclinicianCheckInWaitingRoom){
               this.isclinicianCheckInWaitingRoom=false;
-              this.notifier.notify('error',"Your call is being disconnected. Please hang up and try your call again.");
+              this.notifier.notify('error',"Your call is being disconnected, "+this.ClinicianLabel+" will again try to reach you after sometimes.");
             }
           }
         });
@@ -100,7 +100,7 @@ export class HomeComponent implements OnInit {
         if(objResult){
           if(this.showCheckIn){
             this.showCheckIn = false;
-            this.notifier.notify('error',"Your call is being disconnected. Please hang up and reconnect again.");
+            this.notifier.notify('error',"Your call is being disconnected by the "+this.ClientLabel+". Please reconnect again.");
           }
         }
       });
