@@ -59,6 +59,7 @@ export class EditProfileComponent implements OnInit {
     , private userService: UserService,
     private notifier: NotifierService,
     private tel: TelPipe,
+    private router: Router,
 
     private translateOrgSpecific: TranslateOrgSpecificPipe,) { }
 
@@ -76,8 +77,11 @@ export class EditProfileComponent implements OnInit {
 
 
   }
+  cancel(){
 
+    this.router.navigate(["/app/user/participant-profile", this.userId]);
 
+  }
 
   getParicipantDetails() {
     this.userService.getParicipantDetails(this.userId).subscribe((result: any) => {

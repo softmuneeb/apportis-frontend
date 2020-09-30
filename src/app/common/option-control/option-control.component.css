@@ -21,4 +21,11 @@
     margin-bottom: 20px;  
 }
 
+.color-checked{
 
+    color:var(--background-primary);
+}
+.color-unChecked{
+
+    font-size: larger;
+}

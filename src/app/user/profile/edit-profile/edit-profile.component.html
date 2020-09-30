@@ -137,7 +137,7 @@
               <div class="col-md-10 " align='right'>
                 <div>
                   <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
-                    routerLink="/app/user">{{ 'Cancel' | translateOrgSpecific }}</button>
+                     (click)=cancel()>{{ 'Cancel' | translateOrgSpecific }}</button>
                   <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
                     [disabled]="!userForm.form.valid ||  (is_others_choice  && !othersReason)"
                     (click)="submit()">{{'Save' | translateOrgSpecific}}</button>
@@ -200,7 +200,7 @@
           <div class="col-md-7 " align='right'>
             <div>
               <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
-                routerLink="/app/user">{{ 'Cancel' | translateOrgSpecific }}</button>
+              (click)=cancel()>{{ 'Cancel' | translateOrgSpecific }}</button>
               <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
                 [disabled]="!userForm.form.valid ||  (is_others_choice  && !othersReason)"
                 (click)="submitGeneralquestions()">{{'Save' | translateOrgSpecific}}</button>

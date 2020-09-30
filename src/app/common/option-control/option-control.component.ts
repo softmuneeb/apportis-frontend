@@ -41,6 +41,7 @@ export class OptionControlComponent implements OnInit {
 
     }
 
+
     var values = {
       event, type
     }
