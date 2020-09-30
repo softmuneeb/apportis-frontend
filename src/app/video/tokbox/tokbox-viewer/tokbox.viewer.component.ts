@@ -111,10 +111,9 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.invitation = true;
                             this.isPatient = false;
                             this.isAnonymous = false;
-                            setTimeout(() => {
-                                //if (this.apportisHubService.connection && this.apportisHubService.isConnected) {
-                                    this.apportisHubService.sendMessage('GetConnectionId');
-                                    if (this.apportisHubService.connection){
+                            let connected = this.apportisHubService.connected.subscribe((status) => {
+                                if (status && this.apportisHubService.connection) {
+                                if (this.apportisHubService.connection && this.apportisHubService.isConnected) {
                                     this.apportisHubService.connection.on('ConnectionId', (id) => {
                                         this.apportisHubService.connection.off('ConnectionId');
                                         this.patientService.updateInvitation(id, params['token']).subscribe(data => {
@@ -129,12 +128,9 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                         })
                                     });
                                 }
-                                //}
-                            }, 2500);
+                            }
 
-                            // this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'], params['sessionId']).subscribe(data => {
-
-                            // })
+                            });
                         },
                             (err: HttpErrorResponse) => {
                                 // this.router.navigate(['/error']);
