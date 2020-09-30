@@ -128,7 +128,13 @@ export class PatientService {
     }
 
 
-
+    public updateInvitation(connectionId: string, tokenId: string) {
+        let info: any = {
+            connectionId: connectionId,
+            token_id: tokenId
+        };
+        return this.http.post(this.baseUrl + '/patient/update-invitation', info);
+    }
 
     public getanonymousId(code: string) {
         return this.http.get(this.baseUrl + '/patient/anonymousid/?code=' + code);
@@ -238,5 +244,7 @@ export class PatientService {
     public clientDisconnected(clinicianId:number,isAppointment:boolean=false) {
         return this.http.get(this.baseUrl + '/patient/client/disconnect?clinicianId=' + clinicianId + '&isAppointment=' + isAppointment );
     }
-    
+    public meetingDisconnected(s_id:number,patient_id:number) {
+        return this.http.get(this.baseUrl + '/patient/meeting/disconnect?sessionId=' + s_id + '&clientId=' + patient_id );
+    }
 }

@@ -63,7 +63,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     isAnonymous: boolean = false;
     clTimeout;
     VideoCallCloseConfirm: boolean = false;
-    clinicainId:number=0;
+    clinicainId: number = 0;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -106,12 +106,31 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.invitation = true;
                             this.isPatient = false;
                             this.isAnonymous = false;
+                            if (!this.apportisHubService.isConnected) {
+                                this.apportisHubService.iniitializeHub(false);
+                            }
+                            setTimeout(() => {
+                                if (this.apportisHubService.connection && this.apportisHubService.isConnected) {
+                                    this.apportisHubService.sendMessage('GetConnectionId');
+                                    this.apportisHubService.connection.on('ConnectionId', (id) => {
+                                        this.apportisHubService.connection.off('ConnectionId');
+                                        this.patientService.updateInvitation(id, params['token']).subscribe(data => {
+                                            //notify for meeting disconnecting
+                                            this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any,host:any) => {
+                                                if (objResult) {
+                                                    this.notifier.notify('error', host+" has disconnected the call.");
+                                                    this.ConfirmClose();
+                                                }
+                                            });
 
-                            
+                                        })
+                                    });
+                                }
+                            }, 2000);
 
-                            this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'], params['sessionId']).subscribe(data => {
+                            // this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'], params['sessionId']).subscribe(data => {
 
-                            })
+                            // })
                         },
                             (err: HttpErrorResponse) => {
                                 // this.router.navigate(['/error']);
@@ -151,11 +170,12 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         }
                     });
 
-                    this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any) => {
+                    this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any,host:any) => {
                         if (objResult) {
-                            this.notifier.notify('error', this.orgSpecific.transform("ClinicianDisconnected"));
+                            this.notifier.notify('error', host+" has disconnected the call.");
+                            this.ConfirmClose();
                         }
-                      });
+                    });
                 }
                 this.tokboxService.getToken(params['sessionId']).subscribe((info: any) => {
                     this.tokboxService.initSession(info.token).then((session: OT.Session) => {
@@ -192,16 +212,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                     alert(err.message);
                                 }
                             });
-                            //           //notification for subscriber
-
-                            // this.subscriber.on({
-                            //     disconnected: function (event) {
-                            //         _this.notifier.notify('error', 'Stream has been disconnected unexpectedly. Attempting to automatically reconnect...');
-                            //     },
-                            //     connected: function (event) {
-                            //         //   _this.notifier.notify('error', 'Stream has been connected');
-                            //     }
-                            // });
+ 
                             this.layout();
                             this.changeDetectorRef.detectChanges();
                         });
@@ -222,12 +233,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             //     _this.notifier.notify('warning', 'Disconnected from the session.');
                             // },
                         });
-                        // this.session.on("connectionDestroyed ", function (event) {
-                        //     _this.publisher.disconnect();
-                        //     setTimeout(() => {
-                        //         _this.redirect();
-                        //     }, 3000);
-                        // });
                         this.session.on('streamDestroyed', (event) => {
                             // if (event.reason === 'networkDisconnected') {
                             //     event.preventDefault();
@@ -347,7 +352,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
             });
         }
         setTimeout(() => {
-            if (_this.isAnonymous) {
+            if (_this.isAnonymous || _this.invitation) {
                 _this.apportisHubService.closeConenction();
             }
             _this.redirect();

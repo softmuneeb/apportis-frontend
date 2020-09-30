@@ -251,6 +251,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       });
       this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
       })
+
+      this.patientservice.meetingDisconnected(this.s_id,this.patientId).subscribe((info: any) => {
+      })
     }
     else {
       if (this.patientId > 0) {
