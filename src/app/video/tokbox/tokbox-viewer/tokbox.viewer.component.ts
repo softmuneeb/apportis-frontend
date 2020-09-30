@@ -121,7 +121,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                             //notify for meeting disconnecting
                                             this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any,host:any) => {
                                                 if (objResult) {
-                                                    this.notifier.notify('error', host+" has disconnected the call.");
+                                                    this.notifier.notify('error',"Call is completed by the "+ host+".");
                                                     this.ConfirmClose();
                                                 }
                                             });
@@ -173,7 +173,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
                     this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any,host:any) => {
                         if (objResult) {
-                            this.notifier.notify('error', host+" has disconnected the call.");
+                            this.notifier.notify('error',"Call is completed by the "+ host+".");
                             this.ConfirmClose();
                         }
                     });
