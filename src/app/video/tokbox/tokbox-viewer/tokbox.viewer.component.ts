@@ -82,6 +82,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
                 this.session_id = params['sessionId'];
+                
                 if (params['clinicianId'] != 'undefined' && params['clinicianId'] != undefined) {
                     this.clinicainId = params['clinicianId'];
                 }
@@ -100,18 +101,20 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.name = "";
                 }
                 if (params['invitation'] != undefined && params['invitation']) {
+                    //connected to signlar for invited user
+                    if (!this.apportisHubService.isConnected) {
+                        this.apportisHubService.iniitializeHub(false);
+                    }
                     if (params['token'] != undefined && params['token']) {
                         this.tokenId = params['token'];
                         this.patientService.validatetoken(params['token']).subscribe(data => {
                             this.invitation = true;
                             this.isPatient = false;
                             this.isAnonymous = false;
-                            if (!this.apportisHubService.isConnected) {
-                                this.apportisHubService.iniitializeHub(false);
-                            }
                             setTimeout(() => {
-                                if (this.apportisHubService.connection && this.apportisHubService.isConnected) {
+                                //if (this.apportisHubService.connection && this.apportisHubService.isConnected) {
                                     this.apportisHubService.sendMessage('GetConnectionId');
+                                    if (this.apportisHubService.connection){
                                     this.apportisHubService.connection.on('ConnectionId', (id) => {
                                         this.apportisHubService.connection.off('ConnectionId');
                                         this.patientService.updateInvitation(id, params['token']).subscribe(data => {
@@ -126,7 +129,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                         })
                                     });
                                 }
-                            }, 2000);
+                                //}
+                            }, 2500);
 
                             // this.patientService.connectToClinician(params['clinicianId'], params['uniqueId'], params['sessionId']).subscribe(data => {
 
