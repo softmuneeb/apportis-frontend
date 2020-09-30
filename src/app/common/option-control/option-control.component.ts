@@ -1,4 +1,5 @@
 import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
+import { Constants } from 'src/app/app.constants';
 import { ControlOption } from '../control-option';
 
 @Component({
@@ -7,12 +8,16 @@ import { ControlOption } from '../control-option';
   styleUrls: ['./option-control.component.css']
 })
 export class OptionControlComponent implements OnInit {
-  @Output() public RadioChange=new EventEmitter<any>();
+  @Output() public RadioChange = new EventEmitter<any>();
   @Input() type: string;
   @Input() options: ControlOption[] = Array<ControlOption>();
   @Input() anstext: string;
   @Input() answeroptionid: number;
-  @Input() public nme:string;
+  @Input() public nme: string;
+  is_sublevel: boolean = false;
+  test: any;
+  is_display: boolean = false;
+
   constructor() { }
 
   ngOnInit() {
@@ -20,10 +25,24 @@ export class OptionControlComponent implements OnInit {
   }
 
 
-  public onChange(event:any,type:string)
-  {
-    var values={
-      event,type
+  public onChange(event: any, type: string) {
+    if (event.isSublevel) {
+      if (event.isChecked && type == Constants.Check) {
+        event.isShow = true;
+      }
+      else if (type == Constants.Radio) {
+        event.isShow = true;
+
+      }
+      else {
+        event.isShow = false;
+
+      }
+
+    }
+
+    var values = {
+      event, type
     }
     this.RadioChange.emit(values);
   }

@@ -15,6 +15,7 @@ const routes: Routes = [
     { path: 'profile', component: ProfileComponent},
     { path: 'clinician-profile', component: ClinicianProfileComponent},
     { path: 'participant-profile/:id', component: ParticipantProfileComponent},
+
     { path: 'edit-profile/:id', component: EditProfileComponent}
 ]
 

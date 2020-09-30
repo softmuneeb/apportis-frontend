@@ -450,7 +450,10 @@
     "EditAppointment":"Edit Appointment",
     "NewAppointment":"New Appointment",
     "NoFamilyListMsg": "No families found.",
-    "ClinicianDisconnected":"Case Manager has disconnected the call."
+    "ClinicianDisconnected":"Case Manager has disconnected the call.",
+    "ProfileUpdateSuccess":"Participant Profile Updated.",
+    "EditProfile":" Edit Profile"
+
 
 
 }

@@ -1,46 +1,53 @@
 <div class="row page-header">
   <div class="col-md-7">
     <label>
-      Edit Profile
+      {{'EditProfile' | translateOrgSpecific}}
     </label>
   </div>
 </div>
 
 
 <div>
-  <ul class="nav nav-tabs" id="myTab" role="tablist">
+  <ul class="nav nav-tabs" id="myTab" role="tablist" style="cursor: pointer !important;">
     <li class="nav-item">
-      <a class="nav-link active heading" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home"
-        aria-selected="true">Basic Info</a>
+      <a class="nav-link active heading" id="personalInfo-tab" data-toggle="tab" href="#personalInfo" role="tab"
+        aria-controls="personalInfo" aria-selected="true">Basic Info</a>
     </li>
     <li class="nav-item">
-      <a class="nav-link heading" id="notes-tab" data-toggle="tab" href="#note" role="tab" aria-controls="note"
-        aria-selected="false">General Question</a>
+      <a class="nav-link heading" id="generalQuestion-tab" data-toggle="tab" href="#generalQuestion" role="tab"
+        aria-controls="generalQuestion" aria-selected="false">General Question</a>
     </li>
-   
+    <li class="nav-item">
+      <a class="nav-link heading" id="documents-tab" data-toggle="tab" href="#documents" role="tab"
+        aria-controls="documents" aria-selected="false">{{'Documents' | translateOrgSpecific}}</a>
+    </li>
+
+
   </ul>
   <div class="tab-content" id="myTabContent">
-    <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-    
-      <div class="container-fluid mt-3">
-        <form #userForm="ngForm">
+    <div class="tab-pane fade show active" id="personalInfo" role="tabpanel" aria-labelledby="personalInfo-tab">
+
+      <div class="container-fluid mt-3 row">
+        <form #userForm="ngForm" class="col-md-7">
+
           <div class="form-group required">
             <div class="row">
               <div class="col-md-2 form-group required">
-                <label class="control-label label-page " for="firstName">{{ 'FirstName' | translateOrgSpecific }}</label>
+                <label class="control-label label-page "
+                  for="firstName">{{ 'FirstName' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-5 form-group">
+              <div class="col-md-8 form-group">
                 <input name="firstName" type="text" required #firstName="ngModel"
                   class="form-control-theme textbox-height-class" id="firstName" [(ngModel)]="userInfo.firstName"
                   [class.is-invalid]="firstName.invalid && firstName.touched" style="width: 100%;">
               </div>
-      
+
             </div>
             <div class="row">
               <div class="col-md-2 form-group required">
                 <label class="control-label label-page" for="lastName">{{ 'LastName' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-5 form-group">
+              <div class="col-md-8 form-group">
                 <input name="lastName" type="text" required #lastName="ngModel"
                   class="form-control-theme textbox-height-class" id="lastName" [(ngModel)]="userInfo.lastName"
                   [class.is-invalid]="lastName.invalid && lastName.touched" style="width: 100%;">
@@ -50,132 +57,222 @@
               <div class="col-md-2 form-group required">
                 <label class="control-label label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-5 form-group">
-                <input name="email" type="email" required #email="ngModel" class="form-control-theme textbox-height-class"
-                  id="email" [(ngModel)]="userInfo.email" [class.is-invalid]="email.invalid && email.touched"  style="width: 100%;">
+              <div class="col-md-8 form-group">
+                <input name="email" type="email" required #email="ngModel"
+                  class="form-control-theme textbox-height-class" id="email" [(ngModel)]="userInfo.email" disabled
+                  [class.is-invalid]="email.invalid && email.touched" style="width: 100%;">
               </div>
             </div>
-      
+
             <div class="row">
-              <div class="col-md-2 form-group required">
-                <label class="control-label label-page">{{ 'PhoneNumber' | translateOrgSpecific }}</label>
+              <div class="col-md-2 form-group ">
+                <label class=" label-page">{{ 'PhoneNumber' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-5 form-group">
-                <input name="phone" type="text" required #phone="ngModel"
-                  class="form-control-theme textbox-height-class" id="phone" [(ngModel)]="userInfo.phone"
-                  pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" [class.is-invalid]="phone.invalid && phone.touched" style="width: 100%;">
+              <div class="col-md-8 form-group">
+                <input name="phone" type="text" #phone="ngModel" class="form-control-theme textbox-height-class"
+                  id="phone" [(ngModel)]="userInfo.phone " [class.is-invalid]="phone.invalid && phone.touched"
+                  style="width: 100%;" maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                  [value]="userInfo.phone | tel">
               </div>
-            </div>      
-      
+            </div>
+
             <div class="row">
               <div class="col-md-2 form-group required">
                 <label class="control-label label-page">{{ 'DateOfBirth' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-5 form-group">
-              <div class="input-group">
-                <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
-                  [(ngModel)]="userInfo.dob" [ngModelOptions]="{standalone: true}">
-                <div class="input-group-append cal-icon">
-                  <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()"
-                    type="button">
+              <div class="col-md-8 form-group">
+                <div class="input-group">
+                  <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
+                    [(ngModel)]="userInfo.dob" [ngModelOptions]="{standalone: true}">
+                  <div class="input-group-append cal-icon">
+                    <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()"
+                      type="button">
+                  </div>
                 </div>
               </div>
             </div>
-          </div>  
-          
-          <div class="row">
-            <div class="col-md-2 form-group required">
-              <label class="control-label label-page" for="email">County</label>
-            </div>
-            <div class="col-md-5 form-group">
-              <ejs-dropdownlist required #county="ngModel" name="county" [dataSource]='countylist'
-              [fields]="{text: 'name', value: 'countyId'}" [(ngModel)]="userInfo.countyId"
-              [class.is-invalid]="county.invalid && county.touched"></ejs-dropdownlist>
-            </div>
-          </div>
 
-          <!-- <div *ngFor="let ans of eligibilityQuestionAnswer;">
-            <div *ngIf="ans.displaySeq !='1'">
-              <label class="question-label"> {{ans.questionText}}</label>
-              <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd"
-                (RadioChange)="onChange($event)">
-              </app-option-control>
+            <div class="row">
+              <div class="col-md-2 form-group required">
+                <label class="control-label label-page">{{ 'County' | translateOrgSpecific }}</label>
+
+              </div>
+              <div class="col-md-8 form-group required">
+                <ejs-dropdownlist required #cou="ngModel" name="cou" [dataSource]='countylist'
+                  [fields]="{text: 'name', value: 'coutyId'}" [(ngModel)]="userInfo.countyId"
+                  [class.is-invalid]="cou.invalid && cou.touched" placeholder="Select"></ejs-dropdownlist>
+              </div>
             </div>
-          </div> -->
-      
+            <!-- Quetion -->
+
+            <div *ngFor="let ans of newCaseQuestions; let last=last ">
+
+
+
+              <div class="row">
+                <div class="col-md-2">
+
+                </div>
+                <div class="col-md-10">
+                  <label class="question-label" style="font-weight: bold;"> {{ans.questionText}}</label>
+
+
+                  <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd"
+                    [answeroptionid]=ans.answer (RadioChange)="onChange($event)">
+                  </app-option-control>
+                  <div class="col-md-10" style="padding-left:30px; padding-bottom: 10px; padding-right: 30px;"
+                    *ngIf="ans.otherChoiceAvailable && is_others_choice">
+                    <input type="text" name="othersReason" class="form-control" [(ngModel)]="othersReason"
+                      [ngModelOptions]="{standalone: true}">
+                  </div>
+                </div>
+
+
+
+              </div>
+
+            </div>
+            <!-- ///     -->
             <div class="row rowaddo ">
-              <div class="col-md-7 " align='right'>
+              <div class="col-md-10 " align='right'>
                 <div>
                   <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
                     routerLink="/app/user">{{ 'Cancel' | translateOrgSpecific }}</button>
-                  <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" 
-                    [disabled]="!userForm.form.valid">{{ 'Save' | translateOrgSpecific }}</button>
+                  <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
+                    [disabled]="!userForm.form.valid ||  (is_others_choice  && !othersReason)"
+                    (click)="submit()">{{'Save' | translateOrgSpecific}}</button>
+
                 </div>
-              </div>      
-            </div>      
+              </div>
+            </div>
           </div>
         </form>
-      </div>  
+        <div class="col-md-5 pimg-class">
+          <img id="img2" src={{profileimgurl}} class="img-fluid" style="height:160px" *ngIf="is_image_available">
+          <img id="img2" src={{defaultImageUrl}} class="img-fluid" style="height:160px" *ngIf="!is_image_available">
+
+        </div>
+      </div>
+
+
     </div>
 
-    <div class="tab-pane fade" id="note" role="tabpanel" aria-labelledby="notes-tab">
-     
-    
-     
+    <div class="tab-pane fade" id="generalQuestion" role="tabpanel" aria-labelledby="generalQuestion-tab">
+      <!-- <div class="row rowaddo " style="padding: 10px;" *ngIf="is_general_answered">
+        <div class="col-md-12 " align='right'>
+            <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
+              routerLink="/app/user">{{ 'Cancel' | translateOrgSpecific }}</button>
+            <button style="width:100px;"  class="btn btn-sm btn-apportis-tertiary " type="submit"
+             
+              (click)="AddGeneralQuestion()">{{'Add' | translateOrgSpecific}}</button>
+
+        </div>
+      
+      </div> -->
+      <div class="container" style="padding-top: 45px;">
+        <div *ngFor="let ans of GeneralQuestions; let last=last ">
+
+
+
+          <div class="row">
+
+            <div class="col-md-12">
+              <label class="question-label" style="font-weight: bold;"> {{ans.questionText}}</label>
+
+
+              <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd" [answeroptionid]=ans.answer
+                (RadioChange)="GenonChange($event,ans)">
+              </app-option-control>
+              <div class="col-md-5" style="padding-left:30px; padding-bottom: 10px; padding-right: 30px;"
+                *ngIf="ans.otherChoiceAvailable && is_gen_others_choice && ans.otherTextBoxclicked">
+                <input type="text" name="GenothersReason" class="form-control" [(ngModel)]="GenothersReason"
+                  [ngModelOptions]="{standalone: true}">
+
+              </div>
+            </div>
+
+
+
+          </div>
+
+        </div>
+        <div class="row rowaddo ">
+          <div class="col-md-7 " align='right'>
+            <div>
+              <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
+                routerLink="/app/user">{{ 'Cancel' | translateOrgSpecific }}</button>
+              <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
+                [disabled]="!userForm.form.valid ||  (is_others_choice  && !othersReason)"
+                (click)="submitGeneralquestions()">{{'Save' | translateOrgSpecific}}</button>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+
 
     </div>
+    <div class="tab-pane fade" id="documents" role="tabpanel" aria-labelledby="documents-tab">
+      <div *ngIf="userDoclist.length == 0" class="NodocumentsDiv">
+        {{'Nodocuments' | translateOrgSpecific}}
+      </div>
+      <div class="table-responsive" style="padding:15px;" *ngIf="userDoclist.length>0">
+        <table class="table table-striped table-sm ">
+          <thead>
+            <tr>
+              <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
+              <th scope="col" class="col2">{{ 'Description' | translateOrgSpecific }}</th>
+              <th scope="col" class="col3">{{ 'Category' | translateOrgSpecific }}</th>
+              <th scope="col" class="col6">{{'Action' | translateOrgSpecific }}</th>
+            </tr>
+          </thead>
+          <tbody>
 
- 
+            <tr *ngFor="let element of userDoclist; let i = index">
+              <td class="col1"> {{element.documentTitle}} </td>
+              <td class=" col2"> {{element.description}}</td>
+              <td class=" col3"> {{element.category}}</td>
+
+
+
+              <td style="min-width: 15%; " class="col6">
+                <a title="View" class="grid-link " target="_blank" routerLink="/docview/{{element.docUrl}}/clientDoc"
+                  style="padding-right: 10px;">
+                  <span class="grid-icon"><i class="far fa-eye " aria-hidden="true"></i></span>
+
+                </a>
+
+
+                <a title="Delete" class="grid-link" style="padding-left: 8px;">
+                  <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
+                      (click)="confirmDelete(element)"></i></span>
+                </a>
+
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+
+      <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
+        <div style="margin:12px;">
+          <div style="margin-left:10px;">
+            <div>{{ 'DeleteLibraryDocMessage' | translateOrgSpecific }}</div>
+          </div>
+          <div style="margin-top: 10px;margin-left: 10px;">
+            <button style="width:100px;display: inline-block;margin-top:0px;"
+              class="btn btn-apportis-primary-theme btn-block"
+              (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
+            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+              class="btn btn-apportis-primary-theme btn-block" appTeme
+              (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
 
   </div>
 </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

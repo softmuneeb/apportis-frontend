@@ -21,7 +21,7 @@ export class ParticipantProfileComponent implements OnInit {
 
   modalOption: NgbModalOptions = {};
   selectedIndex: number = 0;
-  patientId: number=0;
+  patientId: number = 0;
   patientDetails: any;
   fullName: string;
   age: number;
@@ -38,9 +38,7 @@ export class ParticipantProfileComponent implements OnInit {
   isButtonDisabled: boolean = false;
   caseQuestionAndAnswer: any[] = [];
   assistanceHistory: any[] = [];
-  userDoclist: any[] = [];
-  deleteConfirm: boolean = false;
-  itemTobeDeleted: any;
+
   constructor(private router: Router
     , private modalService: NgbModal
     , private route: ActivatedRoute
@@ -52,17 +50,16 @@ export class ParticipantProfileComponent implements OnInit {
   ngOnInit() {
     this.route.params.subscribe(params => {
       this.patientId = params['id'];
-      if(this.patientId == 0 || this.patientId == undefined || this.patientId == null ){
-        if(this.participantId > 0)
-        this.patientId=this.participantId;
+      if (this.patientId == 0 || this.patientId == undefined || this.patientId == null) {
+        if (this.participantId > 0)
+          this.patientId = this.participantId;
       }
       this.getParicipantDetails();
       this.getParicipantCaseDetails();
-      this.getLibraryDocsList();
-  
+
     })
 
-  
+
 
 
   }
@@ -235,41 +232,10 @@ export class ParticipantProfileComponent implements OnInit {
       }
     });
   }
-  //Document Tab 
-  getLibraryDocsList() {
-    this.resourceService.getLibraryDocsList(this.patientId).subscribe((list: any) => {
-      if (list) {
-        this.userDoclist = list;
-      }
-    });
-  }
-
-  delete() {
-    this.resourceService.deleteLibraryResources(this.itemTobeDeleted.clientDocumentId, this.itemTobeDeleted.docUrl).subscribe(
-      (data: any) => {
-        this.getLibraryDocsList();
-
-
-        this.notifier.notify('success', this.translateOrgSpecific.transform("LibraryDocsDeleteed"))
-        this.getLibraryDocsList();
-
-      });
-    this.deleteConfirm = false;
-
-  }
-  confirmDelete(deleteData) {
-    this.deleteConfirm = true;
-    this.itemTobeDeleted = deleteData;
-  }
-  cancelDelete() {
-    this.deleteConfirm = false;
-  }
-  //Document tab end
 
 
 
-  editProfile(){
-    console.log('edit', this.patientId)
+  editProfile() {
     this.router.navigate(["/app/user/edit-profile", this.patientId]);
   }
 

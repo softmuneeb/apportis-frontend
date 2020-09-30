@@ -1,3 +1,4 @@
+import { NewCase } from "../common/new-case/new-case";
 import { RelationDetail } from "../family/relationDetail";
 import { AddressInfo } from "./AddressInfo";
 
@@ -45,4 +46,6 @@ export class UserInfo {
      //profile
 
      countyId: number;
+     newCase = new NewCase();
+
 }

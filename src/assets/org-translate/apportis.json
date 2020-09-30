@@ -449,5 +449,7 @@
     "EditAppointment":"Edit Appointment",
     "NewAppointment":"New Appointment",
     "NoFamilyListMsg": "No families found.",
-    "ClinicianDisconnected":"Clinician has disconnected the call."
+    "ClinicianDisconnected":"Clinician has disconnected the call.",
+    "ProfileUpdateSuccess":"Participant Profile Updated.",
+    "EditProfile":" Edit Profile"
 }

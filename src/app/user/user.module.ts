@@ -16,6 +16,7 @@ import { AddNotesPopupComponent } from './profile/add-notes-popup/add-notes-popu
 import { CaseActionComponent } from './profile/case-action/case-action.component';
 import { EditProfileComponent } from './profile/edit-profile/edit-profile.component';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { AddGeneralQuestionComponent } from './add-general-question/add-general-question.component';
 
 @NgModule({
     declarations: [
@@ -28,7 +29,8 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
         ParticipantProfileComponent,
         AddNotesPopupComponent,
         CaseActionComponent,
-        EditProfileComponent
+        EditProfileComponent,
+        AddGeneralQuestionComponent
     ],
     imports: [
         CommonModule,
@@ -41,12 +43,13 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
         NgbModule,
         BsDatepickerModule.forRoot()
     ],
-    exports: [ParticipantProfileComponent],
+    exports: [ParticipantProfileComponent,AddGeneralQuestionComponent],
     providers: [],
     entryComponents: [
         LicenseComponent,
         AddNotesPopupComponent,
-        CaseActionComponent
+        CaseActionComponent,
+        AddGeneralQuestionComponent
     ],
 })
 export class UserModule { }

@@ -324,5 +324,34 @@ public   getSessionIdForReconnectWaitingRoom(waitingRoomId): any {
   return this.http.get(this.userApiUrl + "/getsessionIdReconnectwaitingroom?waitingRoomId="+ waitingRoomId);
 }
 
+//edit profile
 
+DefaultCaseAnswerAndQuestion(caseid: number){
+  return this.http.get(this.caseApiUrl + '/DefaultCaseAnswerAndQuestion?caseid='+ caseid );
+}
+
+
+Updateprofile(userinfo: UserInfo) {
+  return this.http.post(this.caseApiUrl + "/update/profile", userinfo);
+}
+
+
+getGeneralquestions(){
+  return this.http.get(this.caseApiUrl + '/getGeneralquestions' );
+}
+
+
+public saveGeneralCase(data: any) {
+  return this.http.post(this.caseApiUrl + '/saveGeneralCase', data);
+}
+
+
+
+
+
+
+getGeneralQuestionAndAnswer(clientId: number){
+  return this.http.get(this.caseApiUrl + '/getGeneralQuestionAndAnswer?clientId='+ clientId );
+}
+//
 }

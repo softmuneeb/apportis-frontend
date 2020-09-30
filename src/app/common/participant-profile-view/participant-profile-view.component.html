@@ -8,7 +8,7 @@
       <div class="col-md-3" *ngIf="patientDetails.profileUrl">
         <img src="{{patientDetails.profileUrl}}" class="profileImg">
       </div>
-      <div class="col-md-9 county-ans-class">
+      <div class="col-md-8 county-ans-class">
         <div class="row">
           <div class="col-md-3 county-pc-class">
             <span style="font-size: 13px;" *ngIf="patientDetails.county">{{'County' | translateOrgSpecific}}</span><br>
@@ -70,6 +70,15 @@
 
 
       </div>
+      <div class="col-md-1">
+
+        <a href="app/user/edit-profile/{{patientId}}" title="Edit Profile" target="_blank">
+
+          <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true"></i></span>
+
+        </a>
+
+      </div>
     </div>
   </div>
   <div class="row" style="margin-top: 10px; " *ngIf="caseDetailsList">
@@ -79,25 +88,26 @@
         <button class="btn btn-apportis-primary-theme" (click)="openCase()"
           style="float: right;">{{ 'AddCase' | translateOrgSpecific }}</button>
       </div>
-  
-  
+
+
       <div class="caseDisp" *ngFor="let list of caseDetailsList; index as i" (click)="onClick(i,list)"
         [ngClass]="{'highlight': selectedIndex === i}">
         <div style="width: 90%; font-size: 13px !important;"><span>{{list.issueCategoryName}}</span></div>
-        <span style="font-size: 12px !important;">{{'RegisteredBy' | translateOrgSpecific}} {{list.createUserName}}</span>
+        <span style="font-size: 12px !important;">{{'RegisteredBy' | translateOrgSpecific}}
+          {{list.createUserName}}</span>
         <span style="float: right;font-size: 13px !important" [ngClass]="list.caseStatus">{{list.caseStatus}}</span><br>
         <span style="font-size: 12px !important;">{{'on' | translateOrgSpecific}}
           {{list.create_ts | date:'MMMM dd, yyyy hh:mm a'}}</span>
         <!-- <hr> -->
       </div>
-  
-  
+
+
     </div>
     <div class="col-xs-6 col-sm-6 col-lg-8">
       <ul class="nav nav-tabs" id="myTab" role="tablist">
         <li class="nav-item">
           <a class="nav-link heading active" id="test-tab" data-toggle="tab" href="#test" role="tab"
-            aria-controls="documents" aria-selected="false">{{'CaseDetails' | translateOrgSpecific}}</a>
+            aria-controls="test" aria-selected="false">{{'CaseDetails' | translateOrgSpecific}}</a>
         </li>
         <li class="nav-item">
           <a class="nav-link  heading" id="notes-tab" data-toggle="tab" href="#note" role="tab" aria-controls="note"
@@ -107,33 +117,30 @@
           <a class="nav-link heading" id="assistance-tab" data-toggle="tab" href="#assistance" role="tab"
             aria-controls="assistance" aria-selected="false">{{'Assistance' | translateOrgSpecific}}</a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link heading" id="documents-tab" data-toggle="tab" href="#documents" role="tab"
-            aria-controls="documents" aria-selected="false">{{'Documents' | translateOrgSpecific}}</a>
-        </li>
 
-  
+
+
       </ul>
       <div class="tab-content" id="myTabContent" style="font-size: 13px !important;">
 
 
-       <div class="tab-pane fade show active" id="test" role="tabpanel" aria-labelledby="test-tab">
+        <div class="tab-pane fade show active" id="test" role="tabpanel" aria-labelledby="test-tab">
           <div class="row" style="margin-top:10px">
-  
-  
+
+
             <div class="col-md-12">
               <div class="caseHeading"><label>{{caseName}}</label></div>
               <div class="btnAlign">
-  
+
                 <button class="btn btn-apportis-primary-theme " style="margin-left: 5px;" (click)="closeCase()"
                   [disabled]="isButtonDisabled || caseId == 0">{{'Close' | translateOrgSpecific}}</button>
                 <button class="btn btn-apportis-primary-theme " style="margin-left: 5px;" (click)="EditCase(caseCode)"
                   [disabled]="isButtonDisabled || caseId == 0 || caseDetails.length == 0">{{'EditCase' | translateOrgSpecific}}</button>
               </div>
             </div>
-  
+
           </div>
-  
+
           <div class="row" style="margin-top: 10px;">
             <div class="col-md-6">
               <div *ngFor="let data of caseDetails; index as i">
@@ -141,7 +148,7 @@
                   <span style="font-size: 13px;">{{data.questiontext}}</span><br>
                   <div *ngFor="let obj of data.answerList">
                     {{obj}}
-  
+
                   </div>
                 </div>
               </div>
@@ -150,10 +157,10 @@
               <div *ngFor="let data of caseDetails; index as i">
                 <div *ngIf="i%2!=0" style="margin-bottom: 10px;">
                   <span style="font-size: 13px;">{{data.questiontext}}</span><br>
-  
+
                   <div *ngFor="let obj of data.answerList">
                     {{obj}}
-  
+
                   </div>
                 </div>
               </div>
@@ -162,7 +169,7 @@
         </div>
 
 
-        <div  class="tab-pane fade "  id="note" role="tabpanel" aria-labelledby="notes-tab" style="font-size: 13px;">
+        <div class="tab-pane fade " id="note" role="tabpanel" aria-labelledby="notes-tab" style="font-size: 13px;">
           <div class="addNotesBtn">
             <button class="btn btn-apportis-primary-theme" (click)="addNotes()"
               [disabled]="isButtonDisabled || caseId == 0">{{'AddNotes' | translateOrgSpecific}}</button>
@@ -180,20 +187,21 @@
             <div>
               <label> {{'CreateBy' | translateOrgSpecific}}: {{data.firstName}} {{data.lastName}}</label>
             </div>
-  
+
             <div>
               <label>{{'Notes' | translateOrgSpecific}} : {{data.notes}}</label>
             </div>
           </div>
-  
+
         </div>
-  
-        <div class="tab-pane fade" id="assistance" role="tabpanel" aria-labelledby="assistance-tab" style="font-size: 13px !important;">
+
+        <div class="tab-pane fade" id="assistance" role="tabpanel" aria-labelledby="assistance-tab"
+          style="font-size: 13px !important;">
           <div class="addNotesBtn">
             <button class="btn btn-apportis-primary-theme " style="margin-left: 5px;" (click)="addAction()"
               [disabled]="isButtonDisabled || caseId == 0">{{'Assistance' | translateOrgSpecific}}</button>
           </div>
-  
+
           <div *ngIf="assistanceHistory.length == 0">
             {{'NoAssistance' | translateOrgSpecific}}
           </div>
@@ -205,7 +213,7 @@
               <div class="col-md-8">
                 <label>: {{data.createTs | date:'MMMM dd, yyyy hh:mm a'}}</label>
               </div>
-  
+
             </div>
             <div class="row">
               <div class="col-md-4">
@@ -214,7 +222,7 @@
               <div class="col-md-8">
                 <label>: {{data.username}}</label>
               </div>
-  
+
             </div>
             <div class="row">
               <div class="col-md-4">
@@ -223,7 +231,7 @@
               <div class="col-md-8">
                 <label>: {{data.actionTypeName}}</label>
               </div>
-  
+
             </div>
             <div class="row" *ngIf="data.actionName">
               <div class="col-md-4">
@@ -232,18 +240,18 @@
               <div class="col-md-8">
                 <label>: {{data.actionName}}</label>
                 <div><label *ngIf="data.remarks" style="padding-left: 5px;"> {{data.remarks}}</label></div>
-  
+
               </div>
-  
+
             </div>
             <div class="row" *ngIf="data.agencyname">
               <div class="col-md-4">
-  
+
               </div>
               <div class="col-md-8">
                 <label style="padding-left: 5px;">{{data.agencyname}}</label>
               </div>
-  
+
             </div>
             <div class="row" *ngIf="data.notes">
               <div class="col-md-4">
@@ -252,14 +260,14 @@
               <div class="col-md-8">
                 <label style="padding-left: 5px;">{{data.notes}}</label>
               </div>
-  
+
             </div>
-  
+
           </div>
-  
+
         </div>
         <!-- //Document Tab -->
-        <div class="tab-pane fade" id="documents" role="tabpanel" aria-labelledby="documents-tab">
+        <!-- <div class="tab-pane fade" id="documents" role="tabpanel" aria-labelledby="documents-tab">
           <div *ngIf="userDoclist.length == 0" class="NodocumentsDiv" >
             {{'Nodocuments' | translateOrgSpecific}}
           </div>
@@ -289,11 +297,11 @@
   
                     </a>
   
-  <!-- 
+  
                     <a title="Delete" class="grid-link" style="padding-left: 8px;">
                       <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                           (click)="confirmDelete(element)"></i></span>
-                    </a> -->
+                    </a>
                   </td>
                 </tr>
               </tbody>
@@ -316,11 +324,11 @@
               </div>
             </div>
           </div>
-        </div>
-  
-  
+        </div> -->
+
+
         <!-- //Document tab end -->
-  
+
       </div>
     </div>
   </div>
@@ -331,7 +339,8 @@
         <div>{{'CloseCaseConfirmMsg' | translateOrgSpecific}}</div>
       </div>
       <div style="margin-top: 10px;margin-left: 10px;">
-        <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
+        <button style="width:100px;display: inline-block;margin-top:0px;"
+          class="btn btn-apportis-primary-theme btn-block"
           (click)="close()">{{'Confirm' | translateOrgSpecific}}</button>
         <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
           class="btn btn-apportis-primary-theme btn-block" appTeme
