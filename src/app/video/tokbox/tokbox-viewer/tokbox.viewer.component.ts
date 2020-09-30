@@ -114,6 +114,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             let connected = this.apportisHubService.connected.subscribe((status) => {
                                 if (status && this.apportisHubService.connection) {
                                 if (this.apportisHubService.connection && this.apportisHubService.isConnected) {
+                                    this.apportisHubService.sendMessage('GetConnectionId');
                                     this.apportisHubService.connection.on('ConnectionId', (id) => {
                                         this.apportisHubService.connection.off('ConnectionId');
                                         this.patientService.updateInvitation(id, params['token']).subscribe(data => {
