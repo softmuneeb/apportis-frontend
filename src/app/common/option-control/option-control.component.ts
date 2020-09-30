@@ -10,7 +10,7 @@ import { ControlOption } from '../control-option';
 export class OptionControlComponent implements OnInit {
   @Output() public RadioChange = new EventEmitter<any>();
   @Input() type: string;
-  @Input() options: ControlOption[] = Array<ControlOption>();
+  @Input() options :any= [];
   @Input() anstext: string;
   @Input() answeroptionid: number;
   @Input() public nme: string;
@@ -26,6 +26,12 @@ export class OptionControlComponent implements OnInit {
 
 
   public onChange(event: any, type: string) {
+    if (type == Constants.Radio) {
+      this.options.forEach(element => {
+        if(element.isShow)
+          element.isShow=false;
+      });
+    }
     if (event.isSublevel) {
       if (event.isChecked && type == Constants.Check) {
         event.isShow = true;
