@@ -452,7 +452,11 @@
     "NoFamilyListMsg": "No families found.",
     "ClinicianDisconnected":"Case Manager has disconnected the call.",
     "ProfileUpdateSuccess":"Participant Profile Updated.",
-    "EditProfile":" Edit Profile"
+    "EditProfile":" Edit Profile",
+    "BasicInfo":"Basic Info",
+    "GeneralQuestion":"General Question"
+
+
 
 
 

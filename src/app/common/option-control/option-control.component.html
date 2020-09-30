@@ -20,7 +20,7 @@
 
           <label style="font-size: 16px; padding-bottom: .3rem;" [ngClass]="{'color-checked':option.subAnswerText ==ans.nestedAnswerChoiceId}">
             <input type="radio" name="{{ans.answerHeadId}}" [(ngModel)]="option.subAnswerText"
-              (change)="onChange(ans,'Submenu')" value="{{ans.nestedAnswerChoiceId}}"> {{ans.answerText}}
+              (change)="onChange(ans,'Submenu')" value="{{ans.nestedAnswerChoiceId}}" > {{ans.answerText}}
           </label> <br>
         </div>
       </div>
@@ -42,7 +42,7 @@
 
           <label style="font-size: 16px; padding-bottom: .3rem;" [ngClass]="{'color-checked':option.subAnswerText ==ans.nestedAnswerChoiceId}">
             <input type="radio" name="{{ans.answerHeadId}}" (change)="onChange(ans,'Submenu')"
-              [(ngModel)]="option.subAnswerText" value="{{ans.nestedAnswerChoiceId}}"> {{ans.answerText}}
+              [(ngModel)]="option.subAnswerText" value="{{ans.nestedAnswerChoiceId}}" > {{ans.answerText}}
 
           </label> <br>
         </div>

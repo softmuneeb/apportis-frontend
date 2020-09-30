@@ -26,6 +26,7 @@ export class OptionControlComponent implements OnInit {
 
 
   public onChange(event: any, type: string) {
+   
     if (type == Constants.Radio) {
       this.options.forEach(element => {
         if(element.isShow)
@@ -33,21 +34,27 @@ export class OptionControlComponent implements OnInit {
       });
     }
     if (event.isSublevel) {
+     
+     //Default check dropDown
+      if(event.subAnswerText=="" && event.subAnswerList.length>0 ){
+        event.subAnswerId= event.subAnswerList[0].nestedAnswerChoiceId;
+        event.subAnswerText=event.subAnswerId.toString();
+      }
+
+      // Hide/Show Sublevel Answers
       if (event.isChecked && type == Constants.Check) {
         event.isShow = true;
       }
       else if (type == Constants.Radio) {
         event.isShow = true;
-
       }
       else {
         event.isShow = false;
-
       }
 
     }
 
-
+//Emitevent onchange
     var values = {
       event, type
     }

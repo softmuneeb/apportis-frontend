@@ -11,11 +11,11 @@
   <ul class="nav nav-tabs" id="myTab" role="tablist" style="cursor: pointer !important;">
     <li class="nav-item">
       <a class="nav-link active heading" id="personalInfo-tab" data-toggle="tab" href="#personalInfo" role="tab"
-        aria-controls="personalInfo" aria-selected="true">Basic Info</a>
+        aria-controls="personalInfo" aria-selected="true">{{'BasicInfo' | translateOrgSpecific}}</a>
     </li>
     <li class="nav-item">
       <a class="nav-link heading" id="generalQuestion-tab" data-toggle="tab" href="#generalQuestion" role="tab"
-        aria-controls="generalQuestion" aria-selected="false">General Question</a>
+        aria-controls="generalQuestion" aria-selected="false"> {{'GeneralQuestion' | translateOrgSpecific}}</a>
     </li>
     <li class="nav-item">
       <a class="nav-link heading" id="documents-tab" data-toggle="tab" href="#documents" role="tab"
@@ -28,15 +28,15 @@
     <div class="tab-pane fade show active" id="personalInfo" role="tabpanel" aria-labelledby="personalInfo-tab">
 
       <div class="container-fluid mt-3 row">
-        <form #userForm="ngForm" class="col-md-7">
+        <form #userForm="ngForm" class="col-md-8">
 
           <div class="form-group required">
             <div class="row">
-              <div class="col-md-2 form-group required">
+              <div class="col-md-3 form-group required">
                 <label class="control-label label-page "
                   for="firstName">{{ 'FirstName' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-8 form-group">
+              <div class="col-md-7 form-group">
                 <input name="firstName" type="text" required #firstName="ngModel"
                   class="form-control-theme textbox-height-class" id="firstName" [(ngModel)]="userInfo.firstName"
                   [class.is-invalid]="firstName.invalid && firstName.touched" style="width: 100%;">
@@ -44,20 +44,20 @@
 
             </div>
             <div class="row">
-              <div class="col-md-2 form-group required">
+              <div class="col-md-3 form-group required">
                 <label class="control-label label-page" for="lastName">{{ 'LastName' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-8 form-group">
+              <div class="col-md-7 form-group">
                 <input name="lastName" type="text" required #lastName="ngModel"
                   class="form-control-theme textbox-height-class" id="lastName" [(ngModel)]="userInfo.lastName"
                   [class.is-invalid]="lastName.invalid && lastName.touched" style="width: 100%;">
               </div>
             </div>
             <div class="row">
-              <div class="col-md-2 form-group required">
+              <div class="col-md-3 form-group required">
                 <label class="control-label label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-8 form-group">
+              <div class="col-md-7 form-group">
                 <input name="email" type="email" required #email="ngModel"
                   class="form-control-theme textbox-height-class" id="email" [(ngModel)]="userInfo.email" disabled
                   [class.is-invalid]="email.invalid && email.touched" style="width: 100%;">
@@ -65,10 +65,10 @@
             </div>
 
             <div class="row">
-              <div class="col-md-2 form-group ">
+              <div class="col-md-3 form-group ">
                 <label class=" label-page">{{ 'PhoneNumber' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-8 form-group">
+              <div class="col-md-7 form-group">
                 <input name="phone" type="text" #phone="ngModel" class="form-control-theme textbox-height-class"
                   id="phone" [(ngModel)]="userInfo.phone " [class.is-invalid]="phone.invalid && phone.touched"
                   style="width: 100%;" maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
@@ -77,10 +77,10 @@
             </div>
 
             <div class="row">
-              <div class="col-md-2 form-group required">
+              <div class="col-md-3 form-group required">
                 <label class="control-label label-page">{{ 'DateOfBirth' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-8 form-group">
+              <div class="col-md-7 form-group">
                 <div class="input-group">
                   <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
                     [(ngModel)]="userInfo.dob" [ngModelOptions]="{standalone: true}">
@@ -93,11 +93,11 @@
             </div>
 
             <div class="row">
-              <div class="col-md-2 form-group required">
+              <div class="col-md-3 form-group required">
                 <label class="control-label label-page">{{ 'County' | translateOrgSpecific }}</label>
 
               </div>
-              <div class="col-md-8 form-group required">
+              <div class="col-md-7 form-group required">
                 <ejs-dropdownlist required #cou="ngModel" name="cou" [dataSource]='countylist'
                   [fields]="{text: 'name', value: 'coutyId'}" [(ngModel)]="userInfo.countyId"
                   [class.is-invalid]="cou.invalid && cou.touched" placeholder="Select"></ejs-dropdownlist>
@@ -110,17 +110,17 @@
 
 
               <div class="row">
-                <div class="col-md-2">
+                <div class="col-md-3">
 
                 </div>
-                <div class="col-md-10">
+                <div class="col-md-9">
                   <label class="question-label" style="font-weight: bold;"> {{ans.questionText}}</label>
 
 
                   <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd"
                     [answeroptionid]=ans.answer (RadioChange)="onChange($event)">
                   </app-option-control>
-                  <div class="col-md-10" style="padding-left:30px; padding-bottom: 10px; padding-right: 30px;"
+                  <div class="col-md-11" style="padding-left:30px; padding-bottom: 10px; "
                     *ngIf="ans.otherChoiceAvailable && is_others_choice">
                     <input type="text" name="othersReason" class="form-control" [(ngModel)]="othersReason"
                       [ngModelOptions]="{standalone: true}">
@@ -132,9 +132,9 @@
               </div>
 
             </div>
-            <!-- ///     -->
+            <!--     -->
             <div class="row rowaddo ">
-              <div class="col-md-10 " align='right'>
+              <div class="col-md-11 " align='right'>
                 <div>
                   <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
                      (click)=cancel()>{{ 'Cancel' | translateOrgSpecific }}</button>
@@ -147,7 +147,7 @@
             </div>
           </div>
         </form>
-        <div class="col-md-5 pimg-class">
+        <div class="col-md-4 pimg-class">
           <img id="img2" src={{profileimgurl}} class="img-fluid" style="height:160px" *ngIf="is_image_available">
           <img id="img2" src={{defaultImageUrl}} class="img-fluid" style="height:160px" *ngIf="!is_image_available">
 
@@ -185,7 +185,7 @@
               </app-option-control>
               <div class="col-md-5" style="padding-left:30px; padding-bottom: 10px; padding-right: 30px;"
                 *ngIf="ans.otherChoiceAvailable && is_gen_others_choice && ans.otherTextBoxclicked">
-                <input type="text" name="GenothersReason" class="form-control" [(ngModel)]="GenothersReason"
+                <input type="text" name="GenothersReason" class="form-control" [(ngModel)]="ans.remarks"
                   [ngModelOptions]="{standalone: true}">
 
               </div>

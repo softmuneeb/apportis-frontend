@@ -77,7 +77,7 @@ export class EditProfileComponent implements OnInit {
 
 
   }
-  cancel(){
+  cancel() {
 
     this.router.navigate(["/app/user/participant-profile", this.userId]);
 
@@ -356,7 +356,6 @@ export class EditProfileComponent implements OnInit {
     this.userService.getGeneralQuestionAndAnswer(this.userId).subscribe((data: any) => {
       if (data) {
         this.GeneralQuestions = data;
-
         if (this.newCaseQuestions.length > 0) {
           this.is_general_answered = true;
         }
@@ -469,6 +468,13 @@ export class EditProfileComponent implements OnInit {
 
   GenonChange(event, test) {
 
+    // if (this.is_others_choice) {
+    //   const found = this.question_answer.find(ele => ele.answerText == Constants.Other);
+    //   const index = this.question_answer.indexOf(found)
+    //   this.question_answer[index].remarks = this.othersReason
+    // }
+
+
     if (event.event.answerText == Constants.Other) {
       this.is_gen_others_choice = true;
       test.otherTextBoxclicked = true;
@@ -541,15 +547,21 @@ export class EditProfileComponent implements OnInit {
 
   //
   submitGeneralquestions() {
+    debugger;
 
-    if (this.is_gen_others_choice) {
-      const found = this.general_question_answer.find(ele => ele.answerText == Constants.Other);
-      const index = this.general_question_answer.indexOf(found)
-      this.general_question_answer[index].remarks = this.othersReason
-    }
     this.GeneralCase.client_id = this.userId;
-    this.GeneralCase.questionAndAnswer = this.general_question_answer;
+    this.GeneralQuestions.forEach(element => {
+      if (element.remarks != "") {
+        const found = this.general_question_answer.find(ele => ele.answerText == Constants.Other && ele.issueQuestionId == element.issueQuestionId);
+        if (found) {
+          const index = this.general_question_answer.indexOf(found)
+          this.general_question_answer[index].remarks = element.remarks;
+        }
 
+      }
+
+    });
+    this.GeneralCase.questionAndAnswer = this.general_question_answer;
 
     this.userService.saveGeneralCase(this.GeneralCase).subscribe(
       (data: any) => {
