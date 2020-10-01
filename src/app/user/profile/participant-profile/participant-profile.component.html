@@ -40,10 +40,10 @@
         <div>
 
           <ng-template #CategorytoolTip>
-            <div> {{data.joinedAnswer}}
+            <div   style="z-index: 25000;"> {{data.joinedAnswer}}
             </div>
           </ng-template>
-          <div [ngbTooltip]="CategorytoolTip" class="wrap-text answer" *ngIf="data.joinedAnswer.length>15">
+          <div [ngbTooltip]="CategorytoolTip" placement="bottom" class="wrap-text answer" *ngIf="data.joinedAnswer.length>15">
             {{data.joinedAnswer}}
           </div>
           <div class="wrap-text answer" *ngIf='data.joinedAnswer.length<=15'>

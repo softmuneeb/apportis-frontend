@@ -207,7 +207,7 @@ export class EditProfileComponent implements OnInit {
 
 
   onChange(event) {
-
+debugger;
     if (event.event.answerText == Constants.Other) {
       this.is_others_choice = true;
     }
@@ -218,8 +218,8 @@ export class EditProfileComponent implements OnInit {
     if (event.type == Constants.Radio) {
 
       if (event.event.answerText != Constants.Other) {
-        this.is_others_choice = false;
-        this.othersReason = "";
+        // this.is_others_choice = false;
+        // this.othersReason = "";
 
       }
       this.is_answered = true;
@@ -547,7 +547,6 @@ export class EditProfileComponent implements OnInit {
 
   //
   submitGeneralquestions() {
-    debugger;
 
     this.GeneralCase.client_id = this.userId;
     this.GeneralQuestions.forEach(element => {
