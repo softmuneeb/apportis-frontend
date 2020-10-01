@@ -184,7 +184,7 @@
                 (RadioChange)="GenonChange($event,ans)">
               </app-option-control>
               <div class="col-md-5" style="padding-left:30px; padding-bottom: 10px; padding-right: 30px;"
-                *ngIf="ans.otherChoiceAvailable && is_gen_others_choice && ans.otherTextBoxclicked">
+                *ngIf="ans.otherChoiceAvailable  && ans.otherTextBoxclicked">
                 <input type="text" name="GenothersReason" class="form-control" [(ngModel)]="ans.remarks"
                   [ngModelOptions]="{standalone: true}">
 

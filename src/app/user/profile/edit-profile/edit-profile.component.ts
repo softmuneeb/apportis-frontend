@@ -471,18 +471,15 @@ export class EditProfileComponent implements OnInit {
 
   //General change event
 
-  GenonChange(event, test) {
+  GenonChange(event, other) {
 
-    // if (this.is_others_choice) {
-    //   const found = this.question_answer.find(ele => ele.answerText == Constants.Other);
-    //   const index = this.question_answer.indexOf(found)
-    //   this.question_answer[index].remarks = this.othersReason
-    // }
+
 
 
     if (event.event.answerText == Constants.Other) {
       this.is_gen_others_choice = true;
-      test.otherTextBoxclicked = true;
+      other.otherTextBoxclicked = true;
+      other.otherChoiceAvailable = true;
     }
 
 
@@ -528,6 +525,11 @@ export class EditProfileComponent implements OnInit {
 
         }
 
+        if (event.event.answerText == Constants.Other) {
+          other.otherTextBoxclicked = false;
+          other.otherChoiceAvailable = false;
+          other.remarks = "";
+        }
 
       }
       var others_answer_found = this.general_question_answer.find(ele => ele.issueQuestionId == event.event.issueQuestionId && ele.answerText == Constants.Other);
@@ -552,7 +554,7 @@ export class EditProfileComponent implements OnInit {
 
   //
   submitGeneralquestions() {
-
+    var count_others = 0;
     this.GeneralCase.client_id = this.userId;
     this.GeneralQuestions.forEach(element => {
       if (element.remarks != "") {
@@ -560,24 +562,44 @@ export class EditProfileComponent implements OnInit {
         if (found) {
           const index = this.general_question_answer.indexOf(found)
           this.general_question_answer[index].remarks = element.remarks;
+          count_others = count_others + 1;
         }
 
       }
 
     });
     this.GeneralCase.questionAndAnswer = this.general_question_answer;
+    var sub_arry = this.general_question_answer.filter(obj => (obj.answerText == Constants.Other))
+    if (sub_arry.length > 0) {
+      if (count_others == sub_arry.length) {
+        this.saveGeneralService();
 
-    this.userService.saveGeneralCase(this.GeneralCase).subscribe(
-      (data: any) => {
-        if (data) {
-
-        }
       }
-    );
+      else {
+        this.notifier.notify('error', this.translateOrgSpecific.transform('OthersTextboxError'));
+
+      }
+
+    }
+    else {
+      this.saveGeneralService();
+    }
+
+
 
   }
 
+  saveGeneralService() {
+    this.userService.saveGeneralCase(this.GeneralCase).subscribe(
+      (data: any) => {
+        if (data) {
+          this.notifier.notify('success', this.translateOrgSpecific.transform("GeneralQuestionUpdated"))
 
+          
+        }
+      }
+    );
+  }
 
 
 }

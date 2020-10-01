@@ -450,12 +450,15 @@
     "NewAppointment":"New Appointment",
     "NoFamilyListMsg": "No families found.",
     "ClinicianDisconnected":"Clinician has disconnected the call.",
-    "ProfileUpdateSuccess":"Participant Profile Updated.",
+    "ProfileUpdateSuccess":"Participant profile Updated.",
     "EditProfile":" Edit Profile",
     "BasicInfo":"Basic Info",
     "GeneralQuestion":"General Questions",
     "ClinicProfile":"Clinic Profile",
     "ClinicAvailability": "Clinic Availability",
     "ClinicScheduleDeleteSuccessMessage": "Clinic schedule has been deleted.",
+    "OthersTextboxError":"Please specify other reason",
+    "GeneralQuestionUpdated":"General-Questions updated ",
+
     "ClinicsAvailability": "Clinic Hours"
 }

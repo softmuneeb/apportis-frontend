@@ -451,12 +451,14 @@
     "NewAppointment":"New Appointment",
     "NoFamilyListMsg": "No families found.",
     "ClinicianDisconnected":"Case Manager has disconnected the call.",
-    "ProfileUpdateSuccess":"Participant Profile Updated.",
+    "ProfileUpdateSuccess":"Participant profile updated.",
     "EditProfile":" Edit Profile",
     "BasicInfo":"Basic Info",
     "GeneralQuestion":"General Questions",
     "ClinicProfile":"Location Profile",
     "ClinicAvailability": "Location Availability",
+    "OthersTextboxError":"Please specify other reason",
+    "GeneralQuestionUpdated":"General-Questions updated ",
     "ClinicScheduleDeleteSuccessMessage": "Location schedule has been deleted.",
     "ClinicsAvailability": "Location Hours"
 
