@@ -105,6 +105,8 @@ export class EditProfileComponent implements OnInit {
   DefaultCaseAnswerAndQuestion() {
     this.userService.DefaultCaseAnswerAndQuestion(this.Defaultcaseid).subscribe((result: any) => {
       if (result) {
+
+
         this.newCaseQuestions = result;
         this.question_array_length = this.newCaseQuestions.length;
         var question_array = [];
@@ -134,7 +136,6 @@ export class EditProfileComponent implements OnInit {
             this.is_answered = true
 
           }
-
 
         });
 
@@ -207,9 +208,11 @@ export class EditProfileComponent implements OnInit {
 
 
   onChange(event) {
-debugger;
+
     if (event.event.answerText == Constants.Other) {
       this.is_others_choice = true;
+      this.othersReason = "";
+
     }
 
 
@@ -245,7 +248,9 @@ debugger;
 
       else {
         var checkbox_datafind = this.question_answer.find(ele => ele.answerChoiceId == event.event.answerChoiceId);
-
+        if (event.event.answerText == Constants.Other) {
+          this.is_others_choice = false;
+        }
 
         this.question_answer.splice(this.question_answer.indexOf(checkbox_datafind), 1);
         var answer_found = this.question_answer.find(ele => ele.issueQuestionId == qid);
