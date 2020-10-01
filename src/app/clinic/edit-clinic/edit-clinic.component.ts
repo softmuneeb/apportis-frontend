@@ -37,7 +37,7 @@ export class EditClinicComponent implements OnInit {
   showClientBook: boolean = false;
   roleList: string[] = [];
   isPageLoad: boolean = true;
-
+  timeZoneList: any = [];
   clinicAppointmentList: any[];
   newclinicAppointmentList: any[];
   associateAppointmentType: any[];
@@ -107,11 +107,21 @@ export class EditClinicComponent implements OnInit {
         this.route.params.subscribe(param => {
           if (param['clinic-id']) {
             this.clinicId = param['clinic-id'];
-            this.getClinicInfo(param['clinic-id']);
+            this.userService.getUserTimezone().subscribe(
+              (data: any) => {
+                  data = Object.entries(data);
+                  for (let timezone of data) {
+                      this.timeZoneList.push({ "fullName": timezone[0], "abbreviation": timezone[1][0] });
+                  }
+                  this.getClinicInfo(param['clinic-id']);
+              }
+          )
+            
             this.heading = this.translateOrgSpecific.transform("EditClinic");
             this.is_edit = true;
           }
           else{
+            this.getUserTimezone();
             this.isClientAppointmentBook=isAppointment;
           }
         });
@@ -186,6 +196,10 @@ export class EditClinicComponent implements OnInit {
       this.notifier.notify('error', "Please enter the address");
       return;
     }
+    if(this.clinicInfo.timeZone=="" || this.clinicInfo.timeZone==undefined){
+      this.notifier.notify('error', "Please select a time zone");
+      return;
+    }
     this.clinicInfo.address = this.addressInfo;
     this.clinicInfo.AppointmentTypes = this.appointmentTypesList;
     this.clinicInfo.isClientAppointmentBook = this.isClientAppointmentBook;
@@ -212,6 +226,7 @@ export class EditClinicComponent implements OnInit {
         this.clinicInfo.clinicId = data.clinic.clinicId;
         this.clinicInfo.address_id = data.clinic.addressId;
         this.isClientAppointmentBook = data.clinic.isClientAppointmentBook;
+        this.clinicInfo.timeZone = data.clinic.timeZone;
         if (data.clinic.address.address1 != "") {
           this.currentAddress = data.clinic.address.address1;
           this.addressInfo.address1 = data.clinic.address.address1;
@@ -273,5 +288,16 @@ export class EditClinicComponent implements OnInit {
 
 
   }
+
+  getUserTimezone() {
+    this.userService.getUserTimezone().subscribe(
+        (data: any) => {
+            data = Object.entries(data);
+            for (let timezone of data) {
+                this.timeZoneList.push({ "fullName": timezone[0], "abbreviation": timezone[1][0] });
+            }
+        }
+    )
+}
 
 }

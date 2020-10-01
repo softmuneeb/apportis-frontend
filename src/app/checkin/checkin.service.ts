@@ -43,4 +43,8 @@ export class CheckinService {
     
   }
 
+  getclinicSchedule(curDate){
+    return this.http.post(this.baseUrl + "/waitingroom/clinicScheduleCheck",curDate);
+  }
+
 }

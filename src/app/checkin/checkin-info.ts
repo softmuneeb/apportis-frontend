@@ -6,4 +6,5 @@ export class checkininfo {
     waitingRoomType:string;
     // waitingRoomLevel: string;
     caseIdList: any;
+    currentDt: any;
 }

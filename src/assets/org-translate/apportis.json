@@ -453,5 +453,9 @@
     "ProfileUpdateSuccess":"Participant Profile Updated.",
     "EditProfile":" Edit Profile",
     "BasicInfo":"Basic Info",
-    "GeneralQuestion":"General Questions"
+    "GeneralQuestion":"General Questions",
+    "ClinicProfile":"Clinic Profile",
+    "ClinicAvailability": "Clinic Availability",
+    "ClinicScheduleDeleteSuccessMessage": "Clinic schedule has been deleted.",
+    "ClinicsAvailability": "Clinic Hours"
 }

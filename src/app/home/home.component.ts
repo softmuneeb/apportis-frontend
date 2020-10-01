@@ -333,6 +333,7 @@ export class HomeComponent implements OnInit {
       { icon: 'fas fa-sitemap', menu: this.translateOrgSpecific.transform("Organizations"), route: '/app/organization/list', role: Role.SysAdmin },
       { icon: 'fas fa-sitemap', menu: this.translateOrgSpecific.transform("MyOrganization"), route: '/app/organization/info', role: Role.OrgAdmin },
       { icon: 'fas fa-map-marker', menu: this.translateOrgSpecific.transform("Clinics"), route: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
+      { icon: 'fas fa fa-calendar-alt', menu: this.translateOrgSpecific.transform("ClinicsAvailability"), route: '/app/clinichour/clinicHours', role: Role.OrgAdmin + Role.ClinicAdmin },
       { icon: 'fas fa-users', menu: this.translateOrgSpecific.transform("Users"), route: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
       { icon: 'fas fa fa-calendar-alt', menu: this.translateOrgSpecific.transform("Availability"), route: '/app/availability', role: Role.Clinician + Role.CaseManager },
       { icon: 'fas fa fa-calendar-check', menu: this.translateOrgSpecific.transform("Appointments"), route: '/app/appointment/list', role: Role.Clinician + Role.CaseManager },

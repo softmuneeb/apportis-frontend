@@ -9,4 +9,6 @@ export class ClinicInfo {
     address: AddressInfo;
     AppointmentTypes: number [];
     isClientAppointmentBook: boolean;
+    timeZone: string;
+    scheduleId: number;
 }

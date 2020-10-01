@@ -1,0 +1,27 @@
+<div class="row page-header">
+  <div class="col-md-3">
+    <span>{{'ClinicsAvailability' | translateOrgSpecific}}</span>
+  </div>
+</div>
+<div>
+  <div>
+    <div class="row clinicDropdown">
+      <div class="col-md-2 form-group">
+        <label class="control-label label-page" for="clinics">{{ 'Clinics' | translateOrgSpecific }}</label>
+      </div>
+      <div class="col-md-4 form-group">
+        <ejs-dropdownlist required #clinics="ngModel" name="clinics" [dataSource]='clinicList'
+          [fields]="{text: 'clinicName', value: 'clinicId'}" [(ngModel)]="clinic"
+          [class.is-invalid]="clinics.invalid && clinics.touched"></ejs-dropdownlist>
+      </div>
+    </div>
+  </div>
+  <mat-tab-group>
+    <mat-tab label="{{ 'Schedule' | translateOrgSpecific }}">
+      <app-clinic-availability [clinic]="clinic"></app-clinic-availability>
+    </mat-tab>
+    <mat-tab label="{{ 'SpecialDays' | translateOrgSpecific }}">
+      <app-clinic-special-day [clinic]="clinic"></app-clinic-special-day>
+    </mat-tab>
+  </mat-tab-group>
+</div>

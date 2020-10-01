@@ -1,5 +1,5 @@
 
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Routes, RouterModule, Router } from '@angular/router';
 import { AdminService } from 'src/app/user/admin.service';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
@@ -14,6 +14,8 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 import { BehaviorSubject } from 'rxjs';
 import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.component';
+import { DatePipe } from '@angular/common';
+import { MsgBoxComponent } from 'src/app/common/msg-box';
 
 
 @Component({
@@ -22,6 +24,9 @@ import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.c
   styleUrls: ['./patient-checkin.component.css']
 })
 export class PatientCheckinComponent implements OnInit {
+
+  @ViewChild('msgbox') msgbox: MsgBoxComponent;
+
   timeLeft: number = 60;
   interval;
   clinicList: any = [];
@@ -43,47 +48,72 @@ export class PatientCheckinComponent implements OnInit {
   selectedCases: any;
   caseIdList: any;
   clinicLabelPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
-
+  currentDt: any = new Date();
+  clinicIdList: any=[];
+  
 
   constructor(private router: Router,
     private adminService: AdminService,
     private appointmentService: AppointmentService,
     private userService: UserService,
     private orgService: OrgService,
+    public datepipe: DatePipe,
     private checkinService: CheckinService,
     private notifier: NotifierService,
     private apportisHubservice: ApportisHubService,
     private translateOrgSpecific: TranslateOrgSpecificPipe,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+   
   ) { }
 
   ngOnInit() {
-    this.clinicianPlaceHolder = this.translateOrgSpecific.transform("SelectClinician");
-    this.getOrganisationDetails();
-    this.getClinicList();
-    let connected = this.apportisHubservice.connected.subscribe((status) => {
-      if (status && this.apportisHubservice.connection) {
-        if (this.apportisHubservice.connection) {
-          this.apportisHubservice.connection.on('patientnotify', (objAppt: any) => {
-            if (objAppt) {
-              this.checkInInfo();
-            }
-          });
-          this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any,isAppointment:any) => {
-            if (objResult&&!isAppointment) {
-              this.caseIdList = "";
-              this.selectedCases = null;
-              this.getOrganisationDetails();
-              this.is_availabel_checkininfo = false;
-            }
-          });
-        }
-        if (connected)
-          connected.unsubscribe();
-      }
-    });
 
+    this.getclinicSchedule();
+
+   }
+
+
+  getclinicSchedule(){
+    this.clinicianPlaceHolder = this.translateOrgSpecific.transform("SelectClinician");
+    this.patientCheckinData.currentDt  = this.datepipe.transform(new Date(), 'yyyy-MM-dd hh:mm:s');
+    this.checkinService.getclinicSchedule(this.patientCheckinData).subscribe((info: any) => {
+      this.clinicIdList = info;
+      if (this.clinicIdList.length > 0) {
+        this.getOrganisationDetails();
+        this.getClinicList();
+        let connected = this.apportisHubservice.connected.subscribe((status) => {
+          if (status && this.apportisHubservice.connection) {
+            if (this.apportisHubservice.connection) {
+              this.apportisHubservice.connection.on('patientnotify', (objAppt: any) => {
+                if (objAppt) {
+                  this.checkInInfo();
+                }
+              });
+              this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any, isAppointment: any) => {
+                if (objResult && !isAppointment) {
+                  this.caseIdList = "";
+                  this.selectedCases = null;
+                  this.getOrganisationDetails();
+                  this.is_availabel_checkininfo = false;
+                }
+              });
+            }
+            if (connected)
+              connected.unsubscribe();
+          }
+        });
+
+      }
+      else{
+        this.msgbox.alert('No clinics available now.','Confirm', ((res)=>{
+          this.router.navigate(['/app/dashboard']);
+        }));
+      }
+    })
   }
+
+
+
 
   checkCaseManagementOrgansation() {
     if (this.userService.CurrentUser) {
@@ -179,9 +209,8 @@ export class PatientCheckinComponent implements OnInit {
   getClinicList() {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
-        this.clinicList = data;
-
-
+       // this.clinicList = data;
+       this.clinicList = data.filter(x=>this.clinicIdList.map(y=>y).includes(x.clinicId));
       });
   }
 

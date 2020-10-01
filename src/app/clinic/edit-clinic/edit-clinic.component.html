@@ -50,6 +50,17 @@
 
       </div>
     </div>
+
+    <div class="row">
+      <div class="col-md-2 form-group required">
+        <label class="control-label label-page" for="timeZone">{{ 'TimeZone' | translateOrgSpecific }}</label>
+      </div>
+      <div class="col-md-4 form-group">
+        <ejs-dropdownlist required #timeZone="ngModel" name="timeZone" [dataSource]='timeZoneList'
+          [fields]="{text: 'fullName', value: 'abbreviation'}" [(ngModel)]="clinicInfo.timeZone"
+          [class.is-invalid]="timeZone.invalid && timeZone.touched"></ejs-dropdownlist>
+      </div>
+    </div>
    
 
 <div class="row " >

@@ -28,7 +28,8 @@ export const routes: Routes = [
             {path:'report', loadChildren: '../report/report.module#ReportModule'},
             {path:'emailConfig',loadChildren:'../email-config/email-config.module#EmailConfigModule'},
             { path:'family', loadChildren: '../family/family.module#FamilyModule' },
-            {path:'mylibrary',loadChildren:'../my-library/my-library.module#MyLibraryModule'}
+            {path:'mylibrary',loadChildren:'../my-library/my-library.module#MyLibraryModule'},
+            { path:'clinichour', loadChildren: '../clinic-hours/clinic-hours.module#ClinicHoursModule' },
 
         ]
         
