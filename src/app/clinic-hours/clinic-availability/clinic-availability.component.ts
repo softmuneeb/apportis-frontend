@@ -21,15 +21,15 @@ declare var jQuery;
 export class ClinicAvailabilityComponent implements OnInit {
 
   @Input('clinic')
-  set clinic(clinic: any) {console.log(clinic,'in availability')
+  set clinic(clinic: any) {
     if (clinic > 0) {
-    this.clinicId = clinic;
-    this.oldScheduleId = 0;
-    this.clearSchedule();
-    this.loadSchedules(this.clinicId);
+      this.clinicId = clinic;
+      this.oldScheduleId = 0;
+      this.clearSchedule();
+      this.loadSchedules(this.clinicId);
     }
   }
-  
+
   clinicId: number;
   public viewDate: Date = new Date('2019/02/04'); //it should be monday
   public events: CalendarEvent[];
@@ -54,7 +54,7 @@ export class ClinicAvailabilityComponent implements OnInit {
   public scheduleDates: any = [];
   public oldName;
 
-  constructor( private modalService: NgbModal
+  constructor(private modalService: NgbModal
     , public datepipe: DatePipe
     , private notifier: NotifierService
     , private clinicHourService: ClinicHoursService
@@ -63,7 +63,7 @@ export class ClinicAvailabilityComponent implements OnInit {
     , private orgSpecificPipe: TranslateOrgSpecificPipe) { }
 
   ngOnInit() {
-    this.endDt.setDate(this.endDt.getDate() + 1);    
+    this.endDt.setDate(this.endDt.getDate() + 1);
     this.events = [];
   }
 
@@ -77,7 +77,6 @@ export class ClinicAvailabilityComponent implements OnInit {
   private loadSchedules(clinicId) {
     this.clinicHourService.getSchedules(clinicId).subscribe((scheduleData: any[]) => {
       this.schedules = scheduleData;
-      console.log(this.schedules,'schedules')
     });
   }
 
@@ -91,7 +90,7 @@ export class ClinicAvailabilityComponent implements OnInit {
     this.scheduleInfo = [];
   }
 
-  public editSchedule(schedule) {    
+  public editSchedule(schedule) {
     this.scheduleId = schedule.scheduleId;
     this.clinicHourService.getSchedule(schedule.scheduleId).subscribe((info: any) => {
       this.scheduleInfo = info;
@@ -212,7 +211,6 @@ export class ClinicAvailabilityComponent implements OnInit {
   }
 
   onDayClick(e) {
-    console.log(this.scheduleInfo,'on day click')
     if (this.scheduleInfo) {
       this.dialogRef = this.modalService.open(ClinicSchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
       this.dialogRef.componentInstance.data = { date: e.date, scheduleHours: this.scheduleInfo.scheduleHours };
@@ -221,7 +219,7 @@ export class ClinicAvailabilityComponent implements OnInit {
   }
 
   private editEvent(date) {
-    this.dialogRef.result.then((data) => {console.log(data,'from popup')
+    this.dialogRef.result.then((data) => {
       if (data) {
         for (let i = 0; i < data.weekdays.length; i++) {
           this.addEvent(data.weekdays[i], data.startTime, data.endTime, date, data.id);
@@ -266,8 +264,8 @@ export class ClinicAvailabilityComponent implements OnInit {
               //   this.notifier.notify('error', this.orgSpecificPipe.transform("ErrorMessageScheduleDeleteRelatedAppoinment"));
               // }
               // else {
-                this.events = this.events.filter(iEvent => iEvent !== event);
-             // }
+              this.events = this.events.filter(iEvent => iEvent !== event);
+              // }
             }
           }
         ]

@@ -22,7 +22,7 @@ export class ClinicHoursComponent implements OnInit {
   getClinicList() {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
-        this.clinicList = data;console.log(this.clinicList,'list')
+        this.clinicList = data;
         this.clinic = this.clinicList[0].clinicId;
       }
     )

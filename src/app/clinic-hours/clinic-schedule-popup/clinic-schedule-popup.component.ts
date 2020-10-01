@@ -29,12 +29,11 @@ export class ClinicSchedulePopupComponent implements OnInit {
   public overlappingMessage: string = '';
   public isSubmitted: boolean = false;
 
-  constructor( public activeModal: NgbActiveModal
+  constructor(public activeModal: NgbActiveModal
     , private orgSpecificPipe: TranslateOrgSpecificPipe
   ) { }
 
   ngOnInit(): void {
-    console.log(this.data, 'data')
     this.isExist = this.data.isExist;
     this.setDay(this.data.date.getDay());
     this.loadTimes();

@@ -34,9 +34,8 @@
 
       <div class="col-md-3" style="padding-bottom: 5px;">
         <div class="input-group">
-          <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker
-            #d="bsDatepicker" [(ngModel)]="startDt" [ngModelOptions]="{standalone: true}" tabindex="2"
-            [disabled]="isExist">
+          <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
+            [(ngModel)]="startDt" [ngModelOptions]="{standalone: true}" tabindex="2" [disabled]="isExist">
           <div class="input-group-append cal-icon">
             <img src="../../assets/calendar-normal.png" class="date-icon-cal" (click)="d.toggle()" type="button">
           </div>
@@ -45,16 +44,15 @@
 
       <div class="col-md-3" style="padding-bottom: 5px;">
         <div class="input-group">
-          <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker
-            #ed="bsDatepicker" [(ngModel)]="endDt" [ngModelOptions]="{standalone: true}" tabindex="3"
-            [disabled]="isExist">
+          <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ed="bsDatepicker"
+            [(ngModel)]="endDt" [ngModelOptions]="{standalone: true}" tabindex="3" [disabled]="isExist">
           <div class="input-group-append cal-icon">
             <img src="../../assets/calendar-normal.png" class="date-icon-cal" (click)="ed.toggle()" type="button">
           </div>
         </div>
       </div>
 
-      <div class="col-md-3" style="padding-left: 7px !important;">       
+      <div class="col-md-3" style="padding-left: 7px !important;">
         <div style="text-align: right; padding-top: 5px;">
           <button class="btn btn-apportis-primary-theme btn-block but" (click)="saveSchedule();"
             [disabled]="(!name||!startDt||!endDt) ">{{ 'Save' | translateOrgSpecific }}
@@ -62,13 +60,13 @@
         </div>
 
       </div>
-     
+
     </div>
 
     <div style="margin-top:10px"></div>
     <div style="font-size:13px !important">
-      <mwl-calendar-week-view [hourSegments]="2" (hourSegmentClicked)="onDayClick($event)"
-        [viewDate]="viewDate" [events]="events" [refresh]="refresh" [dayStartHour]="0" [dayEndHour]="23">
+      <mwl-calendar-week-view [hourSegments]="2" (hourSegmentClicked)="onDayClick($event)" [viewDate]="viewDate"
+        [events]="events" [refresh]="refresh" [dayStartHour]="0" [dayEndHour]="23">
       </mwl-calendar-week-view>
     </div>
 
