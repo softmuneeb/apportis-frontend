@@ -7,4 +7,5 @@ export class checkininfo {
     // waitingRoomLevel: string;
     caseIdList: any;
     currentDt: any;
+    timeZone:any;
 }

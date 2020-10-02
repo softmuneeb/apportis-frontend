@@ -16,7 +16,7 @@ import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.component';
 import { DatePipe } from '@angular/common';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
-
+import * as moment from 'moment-timezone';
 
 @Component({
   selector: 'app-patient-checkin',
@@ -75,6 +75,9 @@ export class PatientCheckinComponent implements OnInit {
 
   getclinicSchedule(){
     this.clinicianPlaceHolder = this.translateOrgSpecific.transform("SelectClinician");
+    var timeZone = this.FindCuurentTimeZone();
+    console.log(timeZone);
+    this.patientCheckinData.timeZone=timeZone;
     this.patientCheckinData.currentDt  = this.datepipe.transform(new Date(), 'yyyy-MM-dd hh:mm:s');
     this.checkinService.getclinicSchedule(this.patientCheckinData).subscribe((info: any) => {
       this.clinicIdList = info;
@@ -112,7 +115,12 @@ export class PatientCheckinComponent implements OnInit {
     })
   }
 
-
+  FindCuurentTimeZone() {
+    var zoneName = moment.tz.guess();
+    var timeZone = moment.tz(this.datepipe.transform(new Date(), 'DD/MM/YYYY hh:mm:s a'), 'DD/MM/YYYY h:mm a', zoneName).format('ha z').split(' ');
+    if (timeZone != undefined)
+      return timeZone[1];
+  }
 
 
   checkCaseManagementOrgansation() {
