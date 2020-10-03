@@ -108,7 +108,7 @@ export class PatientCheckinComponent implements OnInit {
 
       }
       else{
-        this.msgbox.alert('No clinics available now.','Confirm', ((res)=>{
+        this.msgbox.alert('No waiting room available now,Please try again later.','', ((res)=>{
           this.router.navigate(['/app/dashboard']);
         }));
       }
