@@ -1,3 +1,4 @@
+
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
@@ -476,8 +477,7 @@ export class EditProfileComponent implements OnInit {
 
 
 
-    if (event.event.answerText == Constants.Other) {
-      this.is_gen_others_choice = true;
+    if (event.event.answerText == Constants.Other && event.type != Constants.Submenu) {
       other.otherTextBoxclicked = true;
       other.otherChoiceAvailable = true;
     }
@@ -488,8 +488,9 @@ export class EditProfileComponent implements OnInit {
     if (event.type == Constants.Radio) {
 
       if (event.event.answerText != Constants.Other) {
-        this.is_gen_others_choice = false;
-        this.GenothersReason = "";
+        other.otherTextBoxclicked = false;
+        other.otherChoiceAvailable = false;
+        other.remarks = "";
 
       }
       // this.is_answered = true;
@@ -509,7 +510,6 @@ export class EditProfileComponent implements OnInit {
 
       if (event.event.isChecked) {
         this.general_question_answer.push(event.event)
-        // this.is_answered = true;
 
       }
 
@@ -521,7 +521,6 @@ export class EditProfileComponent implements OnInit {
         var answer_found = this.general_question_answer.find(ele => ele.issueQuestionId == qid);
         if (!answer_found) {
 
-          // this.is_answered = false;
 
         }
 
@@ -545,6 +544,10 @@ export class EditProfileComponent implements OnInit {
       if (sub_answer_available) {
         const index = this.general_question_answer.indexOf(sub_answer_available)
         this.general_question_answer[index].subAnswerId = event.event.nestedAnswerChoiceId;
+        this.general_question_answer[index].subAnswerString = event.event.answerText;
+
+
+
       }
     }
 
@@ -554,7 +557,10 @@ export class EditProfileComponent implements OnInit {
 
   //
   submitGeneralquestions() {
+
     var count_others = 0;
+    var sub_other_count = 0;
+    var others_txtbox_filled = false;
     this.GeneralCase.client_id = this.userId;
     this.GeneralQuestions.forEach(element => {
       if (element.remarks != "") {
@@ -562,29 +568,74 @@ export class EditProfileComponent implements OnInit {
         if (found) {
           const index = this.general_question_answer.indexOf(found)
           this.general_question_answer[index].remarks = element.remarks;
-          count_others = count_others + 1;
+          if (element.remarks != undefined && element.remarks != null && element.remarks != "")
+            count_others = count_others + 1;
         }
 
       }
 
+      element.answerChoice.forEach(obj => {
+        if (obj.isSublevel) {
+          obj.subAnswerList.forEach(sub_obj => {
+            if (sub_obj.remarks != "") {
+              const found = this.general_question_answer.find(ele => ele.subAnswerString == Constants.Other && ele.subAnswerId == sub_obj.nestedAnswerChoiceId);
+              if (found) {
+                const index = this.general_question_answer.indexOf(found)
+                this.general_question_answer[index].subAnswerRemarks = sub_obj.remarks;
+                if (sub_obj.remarks != undefined && sub_obj.remarks != null && sub_obj.remarks != "")
+                  sub_other_count = sub_other_count + 1;
+
+              }
+
+            }
+          });
+
+
+        }
+
+      });
+
+
     });
     this.GeneralCase.questionAndAnswer = this.general_question_answer;
     var sub_arry = this.general_question_answer.filter(obj => (obj.answerText == Constants.Other))
+    var sub_other_arry = this.general_question_answer.filter(obj => (obj.subAnswerString == Constants.Other))
+
     if (sub_arry.length > 0) {
       if (count_others == sub_arry.length) {
-        this.saveGeneralService();
-
+        others_txtbox_filled = true;
       }
       else {
-        this.notifier.notify('error', this.translateOrgSpecific.transform('OthersTextboxError'));
-
+        others_txtbox_filled = false;
       }
 
     }
     else {
-      this.saveGeneralService();
+      others_txtbox_filled = true;
+
+    }
+    //
+    if (sub_other_arry.length > 0 && others_txtbox_filled) {
+
+      if (sub_other_count == sub_other_arry.length) {
+        others_txtbox_filled = true;
+
+      }
+      else {
+        others_txtbox_filled = false;
+
+      }
     }
 
+    //
+    if (others_txtbox_filled) {
+      this.saveGeneralService();
+
+    }
+    else {
+      this.notifier.notify('error', this.translateOrgSpecific.transform('OthersTextboxError'));
+
+    }
 
 
   }
@@ -595,7 +646,7 @@ export class EditProfileComponent implements OnInit {
         if (data) {
           this.notifier.notify('success', this.translateOrgSpecific.transform("GeneralQuestionUpdated"))
 
-          
+
         }
       }
     );

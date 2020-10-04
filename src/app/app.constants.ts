@@ -59,8 +59,9 @@ export class Constants {
     public static University = "University";
     public static Both = "Both";
     public static Family = "Family";
+    public static Submenu = "Submenu";
 
-
+    
     
 
 }

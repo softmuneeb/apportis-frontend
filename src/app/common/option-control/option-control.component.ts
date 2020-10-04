@@ -10,7 +10,7 @@ import { ControlOption } from '../control-option';
 export class OptionControlComponent implements OnInit {
   @Output() public RadioChange = new EventEmitter<any>();
   @Input() type: string;
-  @Input() options :any= [];
+  @Input() options: any = [];
   @Input() anstext: string;
   @Input() answeroptionid: number;
   @Input() public nme: string;
@@ -28,16 +28,16 @@ export class OptionControlComponent implements OnInit {
   public onChange(event: any, type: string) {
     if (type == Constants.Radio) {
       this.options.forEach(element => {
-        if(element.isShow)
-          element.isShow=false;
+        if (element.isShow)
+          element.isShow = false;
       });
     }
     if (event.isSublevel) {
-     
-     //Default check dropDown
-      if(event.subAnswerText=="" && event.subAnswerList.length>0 ){
-        event.subAnswerId= event.subAnswerList[0].nestedAnswerChoiceId;
-        event.subAnswerText=event.subAnswerId.toString();
+
+      //Default check dropDown
+      if (event.subAnswerText == "" && event.subAnswerList.length > 0) {
+        event.subAnswerId = event.subAnswerList[0].nestedAnswerChoiceId;
+        event.subAnswerText = event.subAnswerId.toString();
       }
 
       // Hide/Show Sublevel Answers
@@ -52,8 +52,32 @@ export class OptionControlComponent implements OnInit {
       }
 
     }
+    if (type == Constants.Submenu) {
+      if (event.answerText == Constants.Other) {
+        event.subChoiceOtherOption = true;
 
-//Emitevent onchange
+      }
+      else {
+        this.options.forEach(element => {
+          if (element.isSublevel) {
+
+            element.subAnswerList.forEach(ele => {
+              if (ele.subChoiceOtherOption) {
+                ele.subChoiceOtherOption = false;
+                ele.remarks = "";
+              }
+
+            });
+
+
+          }
+        });
+
+      }
+    }
+
+
+    //Emitevent onchange
     var values = {
       event, type
     }

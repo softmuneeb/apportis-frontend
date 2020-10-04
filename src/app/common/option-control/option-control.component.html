@@ -11,17 +11,24 @@
   <div class="radio" *ngSwitchCase="'Radio Buttons'">
     <div *ngFor="let option of options">
 
-      <label style="font-size: 16px; padding-bottom: .3rem;" [ngClass]="{'color-checked':answeroptionid ==option.answerChoiceId}">
-        <input type="radio" name="{{option.issueQuestionId}}" [(ngModel)]="answeroptionid" 
-          (change)="onChange(option,'Radio')" value="{{option.answerChoiceId}}"> {{option.answerText}} 
+      <label style="font-size: 16px; padding-bottom: .3rem;"
+        [ngClass]="{'color-checked':answeroptionid ==option.answerChoiceId}">
+        <input type="radio" name="{{option.issueQuestionId}}" [(ngModel)]="answeroptionid"
+          (change)="onChange(option,'Radio')" value="{{option.answerChoiceId}}"> {{option.answerText}}
       </label> <br>
       <div *ngIf="option.isShow">
         <div *ngFor="let ans of option.subAnswerList" style="padding-left: 10px;">
 
-          <label style="font-size: 16px; padding-bottom: .3rem;" [ngClass]="{'color-checked':option.subAnswerText ==ans.nestedAnswerChoiceId}">
+          <label style="font-size: 16px; padding-bottom: .3rem;"
+            [ngClass]="{'color-checked':option.subAnswerText ==ans.nestedAnswerChoiceId}">
             <input type="radio" name="{{ans.answerHeadId}}" [(ngModel)]="option.subAnswerText"
-              (change)="onChange(ans,'Submenu')" value="{{ans.nestedAnswerChoiceId}}" > {{ans.answerText}}
+              (change)="onChange(ans,'Submenu')" value="{{ans.nestedAnswerChoiceId}}"> {{ans.answerText}}
           </label> <br>
+          <div *ngIf="ans.subChoiceOtherOption" class="col-md-5">
+            <input type="text" [(ngModel)]="ans.remarks" class="form-control">
+
+          </div>
+
         </div>
       </div>
     </div>
@@ -32,7 +39,7 @@
   <div class="check" *ngSwitchCase="'Check Boxes'">
     <div *ngFor="let option of options">
 
-      <label style="font-size: 16px; padding-bottom: .3rem;"  [ngClass]="{'color-checked':option.isChecked}">
+      <label style="font-size: 16px; padding-bottom: .3rem;" [ngClass]="{'color-checked':option.isChecked}">
         <input type="checkbox" name="{{option.issueQuestionId}}" [(ngModel)]="option.isChecked"
           (change)="onChange(option,'Check')"> {{option.answerText}}
       </label> <br>
@@ -40,11 +47,13 @@
 
         <div *ngFor="let ans of option.subAnswerList " style="padding-left: 10px;">
 
-          <label style="font-size: 16px; padding-bottom: .3rem;" [ngClass]="{'color-checked':option.subAnswerText ==ans.nestedAnswerChoiceId}">
+          <label style="font-size: 16px; padding-bottom: .3rem;"
+            [ngClass]="{'color-checked':option.subAnswerText ==ans.nestedAnswerChoiceId}">
             <input type="radio" name="{{ans.answerHeadId}}" (change)="onChange(ans,'Submenu')"
-              [(ngModel)]="option.subAnswerText" value="{{ans.nestedAnswerChoiceId}}" > {{ans.answerText}}
+              [(ngModel)]="option.subAnswerText" value="{{ans.nestedAnswerChoiceId}}"> {{ans.answerText}}
 
           </label> <br>
+
         </div>
       </div>
 
