@@ -1,8 +1,24 @@
 .profileImg{
-    height: 190px;
-    width: 180px;
+    height: 220px;
+    width: 150px;
+}
+.mr-2 {
+  margin-right: 1.0rem!important;
+}
+.ipad-view-class{
+  display: none;
+}
+.edit-icon-class{
+  text-decoration: underline;
+  padding-bottom: 10px;
+  font-size: 14px;
+  cursor: pointer;
 }
 
+.default-questions{
+  margin-top: 10px;
+width: 65%;
+}
 @media  (max-width: 1024px){
     .profileImg{
         height: 188px;
@@ -14,7 +30,12 @@
 table.table tr td{
   font-size:12px !important;
 }
-
+.ipad-view-class{
+  display: block;
+}
+.normal-view{
+  display: none;
+}
 
 table.table tr th {
   font-size:12px !important;
@@ -47,6 +68,12 @@ table.table tr th {
 @media  (max-width: 768px){
   .caseHeading{
     width: 30%;
+  }
+
+
+  .default-questions{
+    margin-top: 10px;
+  width: 100%;
   }
 }
 @media  (max-width: 600px){

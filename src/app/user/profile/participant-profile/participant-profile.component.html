@@ -14,19 +14,29 @@
     </div>
     <div class="col-md-4">
       <div><label class="nameLabel">{{fullName}}</label></div>
-      <div><span style="margin-left: 0.5rem;" *ngIf="age">{{age}} {{'Years' | translateOrgSpecific}}</span></div>
-      <div class="row" style="position: absolute;bottom: 0px;padding-left: 0.5rem;">
+      <div><span style="margin-left: 0.5rem; font-size: 14px;" *ngIf="age">{{age}} {{'Years' | translateOrgSpecific}}</span></div>
+      <div style="padding-left: 8px;" class="ipad-view-class">
+        <span style="font-size: 12.5px;">{{'Email' | translateOrgSpecific}}</span> <br>
+        <span>{{patientDetails.email}}</span>
+        
+      </div>
+      <div style="padding-left: 8px;" class="ipad-view-class">
+        <span style="font-size: 12.5px;">{{'PhoneNumber' | translateOrgSpecific}}</span> <br>
+        <span>{{patientDetails.phoneNumber | tel}}</span>
+      </div>
+
+      <div class="row normal-view" style="position: absolute;bottom: 0px;padding-left: 0.5rem;">
         <div class="col-xs-6 col-sm-6 col-lg-6">
           <span style="font-size: 12.5px;">{{'PhoneNumber' | translateOrgSpecific}}</span> <br>
-          <span>{{patientDetails.phoneNumber | tel}}</span>
+          <span style="font-size: 14px;">{{patientDetails.phoneNumber | tel}}</span>
         </div>
         <div class="col-xs-6 col-sm-6 col-lg-6">
           <span style="font-size: 12.5px;">{{'Email' | translateOrgSpecific}}</span> <br>
-          <span>{{patientDetails.email}}</span>
+          <span style="font-size: 14px;">{{patientDetails.email}}</span>
         </div>
       </div>
     </div>
-    <div class="col-md-4" style="padding-left: 55px;">
+    <div class="col-md-3" style="padding-left: 55px;">
       <div class="row">
         <div class="col-md-4">
           <span style="font-size: 12px;" *ngIf="patientDetails.county">{{'County' | translateOrgSpecific}}</span><br>
@@ -35,7 +45,7 @@
         <div class="col-md-8" style="margin-top: 10px;text-align: right;">
         </div>
       </div>
-      <div style="margin-top: 10px;width: 65%;" *ngFor="let data of patientDetails.questionAndAnswer; index as i">
+      <div class="default-questions" *ngFor="let data of patientDetails.questionAndAnswer; index as i">
         <span style="font-size: 12px;">{{data.questiontext}}</span><br>
         <div>
 
@@ -56,17 +66,54 @@
       </div>
 
     </div>
-    <div class="col-md-2 icons-edit">
-      <a title="Basic Info" class="grid-link" (click)="editProfile('basicInfo')">
-        <span class="grid-icon"><i class=" far fa-address-card mr-2" aria-hidden="true"
-            style="font-size: 20px;"></i></span>
-      </a>
-      <a title="General Question" class="grid-link" (click)="editProfile('generalQuestion')">
-        <span class="grid-icon"><i class="fas fa-qrcode mr-2" aria-hidden="true" style="font-size: 20px;"></i></span>
-      </a>
-      <a title="Documents" class="grid-link" (click)="editProfile('Docs')">
-        <span class="grid-icon"><i class="fas fa-file mr-2" aria-hidden="true" style="font-size: 20px;"></i></span>
-      </a>
+    <div class="col-md-3 icons-edit" style="padding-top: 10px;">
+      <div class="row">
+        <div style="float: left;width: 50px; padding-bottom: 5px;">
+          <a title="Basic Info" class="grid-link" (click)="editProfile('basicInfo')">
+            <span class="grid-icon"><i class=" far fa-address-card mr-2" aria-hidden="true"
+                style="font-size: 20px;"></i></span>
+          </a>
+        </div>
+        <div  class="edit-icon-class"  >
+          <a title="Basic Info" class="grid-link" (click)="editProfile('basicInfo')">
+            {{'BasicInfo' | translateOrgSpecific}}
+
+          </a>
+        </div>
+
+      </div>
+      <div class="row ">
+        <div style="float: left;width: 50px; padding-bottom: 10px;">
+          <a title="General Question" class="grid-link" (click)="editProfile('generalQuestion')">
+            <span class="grid-icon"><i class="fas fa-qrcode mr-2" aria-hidden="true"
+                style="font-size: 20px;"></i></span>
+          </a>
+        </div>
+        <div class="edit-icon-class">
+          <a title="General Question" class="grid-link" (click)="editProfile('generalQuestion')">
+            {{'GeneralQuestion' | translateOrgSpecific}}
+
+          </a>
+        </div>
+
+      </div>
+
+      <div class="row">
+        <div style="float: left; width: 50px; padding-bottom: 10px;">
+          <a title="Documents" class="grid-link" (click)="editProfile('Docs')">
+            <span class="grid-icon"><i class="fas fa-file mr-2" aria-hidden="true" style="font-size: 20px;"></i></span>
+          </a>
+        </div>
+        <div class="edit-icon-class">
+          <a title="Documents" class="grid-link" (click)="editProfile('Docs')">
+            {{'Documents' | translateOrgSpecific}}
+
+          </a>
+        </div>
+
+      </div>
+
+
     </div>
   </div>
 </div>
