@@ -49,6 +49,11 @@ table.table tr th {
     width: 30%;
   }
 }
+@media  (max-width: 600px){
+.icons-edit{
+  display: none;
+}
+}
 
 
 .Open{

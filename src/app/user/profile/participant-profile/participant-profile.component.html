@@ -6,13 +6,13 @@
 </div>
 <div>
   <div class="row" style="border-bottom: 1px solid rgb(241, 240, 240);" *ngIf="patientDetails">
-    <div class="col-md-2" *ngIf="!patientDetails.profileUrl">
+    <div class="col-md-2 " *ngIf="!patientDetails.profileUrl">
       <img src="../../assets/user_profile_default.png" class="profileImg">
     </div>
     <div class="col-md-2" *ngIf="patientDetails.profileUrl">
       <img src="{{patientDetails.profileUrl}}" class="profileImg">
     </div>
-    <div class="col-md-5">
+    <div class="col-md-4">
       <div><label class="nameLabel">{{fullName}}</label></div>
       <div><span style="margin-left: 0.5rem;" *ngIf="age">{{age}} {{'Years' | translateOrgSpecific}}</span></div>
       <div class="row" style="position: absolute;bottom: 0px;padding-left: 0.5rem;">
@@ -40,10 +40,11 @@
         <div>
 
           <ng-template #CategorytoolTip>
-            <div   style="z-index: 25000;"> {{data.joinedAnswer}}
+            <div style="z-index: 25000;"> {{data.joinedAnswer}}
             </div>
           </ng-template>
-          <div [ngbTooltip]="CategorytoolTip" placement="bottom" class="wrap-text answer" *ngIf="data.joinedAnswer.length>15">
+          <div [ngbTooltip]="CategorytoolTip" placement="bottom" class="wrap-text answer"
+            *ngIf="data.joinedAnswer.length>15">
             {{data.joinedAnswer}}
           </div>
           <div class="wrap-text answer" *ngIf='data.joinedAnswer.length<=15'>
@@ -55,9 +56,16 @@
       </div>
 
     </div>
-    <div class="col-md-1">
-      <a title="Edit" class="grid-link" (click)="editProfile()">
-        <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true"></i></span>
+    <div class="col-md-2 icons-edit">
+      <a title="Basic Info" class="grid-link" (click)="editProfile('basicInfo')">
+        <span class="grid-icon"><i class=" far fa-address-card mr-2" aria-hidden="true"
+            style="font-size: 20px;"></i></span>
+      </a>
+      <a title="General Question" class="grid-link" (click)="editProfile('generalQuestion')">
+        <span class="grid-icon"><i class="fas fa-qrcode mr-2" aria-hidden="true" style="font-size: 20px;"></i></span>
+      </a>
+      <a title="Documents" class="grid-link" (click)="editProfile('Docs')">
+        <span class="grid-icon"><i class="fas fa-file mr-2" aria-hidden="true" style="font-size: 20px;"></i></span>
       </a>
     </div>
   </div>
@@ -108,10 +116,12 @@
             <div class="caseHeading"><label>{{caseName}}</label></div>
             <div class="btnAlign">
 
-              <button class="btn btn-apportis-primary-theme " style="margin-left: 5px;" (click)="closeCase()"
+              <button class="btn btn-apportis-primary-theme " style="margin-left: 5px; width: 60px;"
+                (click)="closeCase()"
                 [disabled]="isButtonDisabled || caseId == 0">{{'Close' | translateOrgSpecific}}</button>
-              <button class="btn btn-apportis-primary-theme " style="margin-left: 5px;" (click)="EditCase(caseCode)"
-                [disabled]="isButtonDisabled || caseId == 0 || caseDetails.length == 0">{{'EditCase' | translateOrgSpecific}}</button>
+              <button class="btn btn-apportis-primary-theme " style="margin-left: 5px; width: 60px;"
+                (click)="EditCase(caseCode)"
+                [disabled]="isButtonDisabled || caseId == 0 || caseDetails.length == 0">{{'Edit' | translateOrgSpecific}}</button>
             </div>
           </div>
 

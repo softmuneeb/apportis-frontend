@@ -235,8 +235,8 @@ export class ParticipantProfileComponent implements OnInit {
 
 
 
-  editProfile() {
-    this.router.navigate(["/app/user/edit-profile", this.patientId]);
+  editProfile(tabType) {
+    this.router.navigate(["/app/user/edit-profile/", this.patientId, tabType]);
   }
 
 }

@@ -16,7 +16,9 @@ const routes: Routes = [
     { path: 'clinician-profile', component: ClinicianProfileComponent},
     { path: 'participant-profile/:id', component: ParticipantProfileComponent},
 
-    { path: 'edit-profile/:id', component: EditProfileComponent}
+    // { path: 'edit-profile/:id', component: EditProfileComponent}
+    { path: 'edit-profile/:id/:type', component: EditProfileComponent}
+
 ]
 
 export const userRouting: ModuleWithProviders = RouterModule.forChild(routes);

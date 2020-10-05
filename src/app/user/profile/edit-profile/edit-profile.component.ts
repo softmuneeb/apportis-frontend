@@ -42,7 +42,7 @@ export class EditProfileComponent implements OnInit {
   is_image_available: boolean = false;
   deleteConfirm: boolean = false;
   itemTobeDeleted: any;
-
+  tabType: string;
 
   //general-tab
   general_question_answer: any[] = [];
@@ -51,7 +51,9 @@ export class EditProfileComponent implements OnInit {
   general_is_answered: boolean = false;
   is_gen_others_choice: boolean = false;
   GenothersReason: any;
-
+  generaltabClicked: boolean = false;
+  infotabClicked: boolean = false;
+  doctabClicked: boolean = false;
 
 
   constructor(private resourceService: ResourcesService
@@ -68,11 +70,25 @@ export class EditProfileComponent implements OnInit {
 
     this.route.params.subscribe(param => {
       if (param['id']) {
-        this.userId = param['id'];
-        this.getCountyDetails();
-        this.getLibraryDocsList()
-        this.getGeneralAnswerList()
 
+        if (param['type']) {
+          debugger;
+          this.userId = param['id'];
+          this.tabType = param['type'];
+          this.getCountyDetails();
+          this.getLibraryDocsList()
+          this.getGeneralAnswerList()
+          if (this.tabType == 'generalQuestion')
+            this.generaltabClicked = true;
+          else if (this.tabType == 'basicInfo')
+            this.infotabClicked = true;
+          else if (this.tabType == 'Docs')
+            this.doctabClicked = true;
+
+
+
+
+        }
       }
     });
 

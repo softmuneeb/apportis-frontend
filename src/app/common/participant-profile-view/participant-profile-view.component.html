@@ -72,11 +72,22 @@
       </div>
       <div class="col-md-1">
 
-        <a href="app/user/edit-profile/{{patientId}}" title="Edit Profile" target="_blank">
+        <a href="app/user/edit-profile/{{patientId}}/'basicInfo'" title="Basic Info" target="_blank">
 
-          <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true"></i></span>
+          <span class="grid-icon"><i class="far fa-address-card mr-2" aria-hidden="true" style="font-size: 20px;"></i></span>
 
         </a>
+        <a href="app/user/edit-profile/{{patientId}}/'generalQuestion'" title="General Questions" target="_blank">
+
+          <span class="grid-icon"> <i class="fas fa-qrcode mr-2" style="font-size: 20px;" aria-hidden="true"></i></span>
+        </a>
+        <a href="app/user/edit-profile/{{patientId}}/'Docs'" title="Documents" target="_blank">
+
+          <span class="grid-icon"><i class="fas fa-file mr-2" style="font-size: 20px;" aria-hidden="true"></i></span>
+
+        </a>
+
+
 
       </div>
     </div>
@@ -132,10 +143,10 @@
               <div class="caseHeading"><label>{{caseName}}</label></div>
               <div class="btnAlign">
 
-                <button class="btn btn-apportis-primary-theme " style="margin-left: 5px;" (click)="closeCase()"
+                <button class="btn btn-apportis-primary-theme " style="margin-left: 5px; width: 60px; margin-bottom: 5px;" (click)="closeCase()"
                   [disabled]="isButtonDisabled || caseId == 0">{{'Close' | translateOrgSpecific}}</button>
-                <button class="btn btn-apportis-primary-theme " style="margin-left: 5px;" (click)="EditCase(caseCode)"
-                  [disabled]="isButtonDisabled || caseId == 0 || caseDetails.length == 0">{{'EditCase' | translateOrgSpecific}}</button>
+                <button class="btn btn-apportis-primary-theme " style="margin-left: 5px; width: 60px;" (click)="EditCase(caseCode)"
+                  [disabled]="isButtonDisabled || caseId == 0 || caseDetails.length == 0">{{'Edit' | translateOrgSpecific}}</button>
               </div>
             </div>
 
