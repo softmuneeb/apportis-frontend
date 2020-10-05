@@ -166,5 +166,30 @@
 
         </div>
 
+        <div>
+
+            <div *ngIf="familyRelationList && familyRelationList.length">
+                <label class="control-label label-page"
+                    style="padding-top: 0px !important;">{{'FamilyMembers' | translateOrgSpecific }}</label>
+                <div>
+                    <table class="table table-striped table-sm ">
+                        <thead>
+                            <tr>
+                                <th scope="col">{{ 'Name' | translateOrgSpecific }}</th>
+                                <th scope="col">{{'Relation' | translateOrgSpecific}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let ulObj of userInfo.relationDetail; index as i">
+                                <td> {{ulObj.userName}}</td>
+                                <td> {{ulObj.relationName}} </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        
+        </div>
+
     </form>
 </div>

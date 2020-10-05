@@ -44,6 +44,7 @@ export class PatientComponent implements OnInit {
     ClientLabel:string = Constants.Client;
     ClinicianLabel:string = Constants.Clinician;
     heading: string = this.translateOrgSpecific.transform("NewClient");
+    familyRelationList: any = [];
 
     constructor(private userService: UserService
         , private adminService: AdminService
@@ -114,6 +115,7 @@ export class PatientComponent implements OnInit {
             info.phone = this.tel.transform(info.phone)
             this.userInfo = info;
             this.addressInfo = info.address;
+            this.familyRelationList = this.userInfo.relationDetail;
             if (this.addressInfo.zip != null && this.addressInfo.zip != undefined && this.addressInfo.zip.length > 5) {
                 this.addressInfo.zip = this.addressInfo.zip.substring(0, 5);
               }
