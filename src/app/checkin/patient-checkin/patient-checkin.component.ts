@@ -16,7 +16,7 @@ import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.component';
 import { DatePipe } from '@angular/common';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
-import * as moment from 'moment-timezone';
+
 
 @Component({
   selector: 'app-patient-checkin',
@@ -88,11 +88,6 @@ export class PatientCheckinComponent implements OnInit {
       })
     }
     this.clinicianPlaceHolder = this.translateOrgSpecific.transform("SelectClinician");
-    var timeZone = this.FindCuurentTimeZone();
-    console.log(timeZone);
-    this.patientCheckinData.timeZone=timeZone;
-    this.patientCheckinData.currentDt  = this.datepipe.transform(new Date(), 'yyyy-MM-dd hh:mm:s');
-    console.log(this.patientCheckinData.currentDt);
     this.checkinService.getclinicSchedule(this.patientCheckinData).subscribe((info: any) => {
       this.clinicIdList = info;
       if (this.clinicIdList.length > 0) {
@@ -126,7 +121,7 @@ export class PatientCheckinComponent implements OnInit {
         setTimeout(() => {
           if(this.isCaseManagement)
           message=Constants.CaseManager;
-          this.msgbox.alert('Your request to Connect to a '+ message +' is not successful, please try again later.','', ((res)=>{
+          this.msgbox.alert('Your request to connect to a '+ message +' is not successful, please try again later.','', ((res)=>{
             this.router.navigate(['/app/dashboard']);
           }));
         }, 2000);
@@ -134,14 +129,6 @@ export class PatientCheckinComponent implements OnInit {
       }
     })
   }
-
-  FindCuurentTimeZone() {
-    var zoneName = moment.tz.guess();
-    var timeZone = moment.tz(this.datepipe.transform(new Date(), 'DD/MM/YYYY hh:mm:s a'), 'DD/MM/YYYY h:mm a', zoneName).format('ha z').split(' ');
-    if (timeZone != undefined)
-      return timeZone[1];
-  }
-
 
   checkCaseManagementOrgansation() {
     if (this.userService.CurrentUser) {
