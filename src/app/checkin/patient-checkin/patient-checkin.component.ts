@@ -74,11 +74,25 @@ export class PatientCheckinComponent implements OnInit {
 
 
   getclinicSchedule(){
+    if (this.userService.CurrentUser) {
+      if (this.userService.CurrentUser.isCaseManagement)
+        this.isCaseManagement = true
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.isCaseManagement)
+            this.isCaseManagement = true
+          userLoaded.unsubscribe();
+        }
+      })
+    }
     this.clinicianPlaceHolder = this.translateOrgSpecific.transform("SelectClinician");
     var timeZone = this.FindCuurentTimeZone();
     console.log(timeZone);
     this.patientCheckinData.timeZone=timeZone;
     this.patientCheckinData.currentDt  = this.datepipe.transform(new Date(), 'yyyy-MM-dd hh:mm:s');
+    console.log(this.patientCheckinData.currentDt);
     this.checkinService.getclinicSchedule(this.patientCheckinData).subscribe((info: any) => {
       this.clinicIdList = info;
       if (this.clinicIdList.length > 0) {
@@ -108,9 +122,15 @@ export class PatientCheckinComponent implements OnInit {
 
       }
       else{
-        this.msgbox.alert('No waiting room available now,Please try again later.','', ((res)=>{
-          this.router.navigate(['/app/dashboard']);
-        }));
+        var message=Constants.Clinician;      
+        setTimeout(() => {
+          if(this.isCaseManagement)
+          message=Constants.CaseManager;
+          this.msgbox.alert('Your request to Connect to a '+ message +' is not successful, please try again later.','', ((res)=>{
+            this.router.navigate(['/app/dashboard']);
+          }));
+        }, 2000);
+      
       }
     })
   }
