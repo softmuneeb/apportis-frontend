@@ -43,7 +43,8 @@ export class EditProfileComponent implements OnInit {
   deleteConfirm: boolean = false;
   itemTobeDeleted: any;
   tabType: string;
-
+  last_element_call: boolean = true
+  btn_show: boolean = false;
   //general-tab
   general_question_answer: any[] = [];
 
@@ -72,7 +73,6 @@ export class EditProfileComponent implements OnInit {
       if (param['id']) {
 
         if (param['type']) {
-          debugger;
           this.userId = param['id'];
           this.tabType = param['type'];
           this.getCountyDetails();
@@ -206,6 +206,12 @@ export class EditProfileComponent implements OnInit {
 
     })
 
+  }
+  lastElement() {
+    if (this.last_element_call) {
+      this.btn_show = true;
+    }
+    this.last_element_call = false;
   }
 
 

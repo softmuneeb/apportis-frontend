@@ -155,7 +155,7 @@
     <br><br>
     <div class="row" *ngIf="role == 'System Admin' && showDetails">
 
-        <div class="col-md-9" align='right'>
+        <div class="col-md-9" align='right' style="padding-bottom: 15px;">
             <div>
                 <button (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary btn-cancel">{{'Cancel' | translateOrgSpecific}}</button>
 
@@ -170,7 +170,7 @@
 
 
     <div class="row" *ngIf="role == 'Organization Admin' && showDetails">
-        <div class="col-md-9" align='right'>
+        <div class="col-md-9" align='right' style="padding-bottom: 15px;">
             <button [disabled]="!clinicOrgName || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError" (click)="onOrgSave()" style="width:100px;"
                 class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
         </div>

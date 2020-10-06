@@ -167,17 +167,7 @@
 
     <div class="tab-pane " id="generalQuestion" role="tabpanel" aria-labelledby="generalQuestion-tab"
       [ngClass]="{'show': generaltabClicked,'active': generaltabClicked}">
-      <!-- <div class="row rowaddo " style="padding: 10px;" *ngIf="is_general_answered">
-        <div class="col-md-12 " align='right'>
-            <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
-              routerLink="/app/user">{{ 'Cancel' | translateOrgSpecific }}</button>
-            <button style="width:100px;"  class="btn btn-sm btn-apportis-tertiary " type="submit"
-             
-              (click)="AddGeneralQuestion()">{{'Add' | translateOrgSpecific}}</button>
-
-        </div>
-      
-      </div> -->
+  
       <div class="container-fluid mt-3 row">
 
         <div class="col-md-11">
@@ -205,6 +195,7 @@
 
 
             </div>
+            {{last ? lastElement() : '' }}
 
           </div>
         </div>
@@ -221,7 +212,7 @@
 
       
       </div>
-      <div class="row rowaddo ">
+      <div class="row rowaddo " style="padding-bottom: 20px;padding-top: 10px;" *ngIf="btn_show">
         <div class="col-md-6 " align='right'>
           <div>
             <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
