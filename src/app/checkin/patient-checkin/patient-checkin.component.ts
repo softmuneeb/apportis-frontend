@@ -49,8 +49,8 @@ export class PatientCheckinComponent implements OnInit {
   caseIdList: any;
   clinicLabelPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
   currentDt: any = new Date();
-  clinicIdList: any=[];
-  
+  clinicIdList: any = [];
+
 
   constructor(private router: Router,
     private adminService: AdminService,
@@ -63,30 +63,17 @@ export class PatientCheckinComponent implements OnInit {
     private apportisHubservice: ApportisHubService,
     private translateOrgSpecific: TranslateOrgSpecificPipe,
     private modalService: NgbModal,
-   
+
   ) { }
 
   ngOnInit() {
 
     this.getclinicSchedule();
 
-   }
+  }
 
 
-  getclinicSchedule(){
-    if (this.userService.CurrentUser) {
-      if (this.userService.CurrentUser.isCaseManagement)
-        this.isCaseManagement = true
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-        if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.isCaseManagement)
-            this.isCaseManagement = true
-          userLoaded.unsubscribe();
-        }
-      })
-    }
+  getclinicSchedule() {
     this.clinicianPlaceHolder = this.translateOrgSpecific.transform("SelectClinician");
     this.checkinService.getclinicSchedule(this.patientCheckinData).subscribe((info: any) => {
       this.clinicIdList = info;
@@ -116,20 +103,36 @@ export class PatientCheckinComponent implements OnInit {
         });
 
       }
-      else{
-        var message=Constants.Clinician;      
-        setTimeout(() => {
-          if(this.isCaseManagement)
-          message=Constants.CaseManager;
-          this.msgbox.alert('Your request to connect to a '+ message +' is not successful, please try again later.','', ((res)=>{
-            this.router.navigate(['/app/dashboard']);
-          }));
-        }, 2000);
-      
+      else {
+        this.checkEmptyWaitingRoom();
       }
     })
   }
 
+  checkEmptyWaitingRoom() {
+    var message = Constants.Clinician;
+    if (this.userService.CurrentUser) {
+      if (this.userService.CurrentUser.isCaseManagement)
+        this.isCaseManagement = true;
+      message = Constants.CaseManager;
+      this.msgbox.alert('Your request to connect to a ' + message + ' is not successful, please try again later.', '', ((res) => {
+        this.router.navigate(['/app/dashboard']);
+      }));
+    }
+    else {
+      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+        if (this.userService.CurrentUser) {
+          if (this.userService.CurrentUser.isCaseManagement)
+            this.isCaseManagement = true
+          message = Constants.CaseManager;
+          this.msgbox.alert('Your request to connect to a ' + message + ' is not successful, please try again later.', '', ((res) => {
+            this.router.navigate(['/app/dashboard']);
+          }));
+          userLoaded.unsubscribe();
+        }
+      })
+    }
+  }
   checkCaseManagementOrgansation() {
     if (this.userService.CurrentUser) {
       if (this.userService.CurrentUser.isCaseManagement)
@@ -224,8 +227,8 @@ export class PatientCheckinComponent implements OnInit {
   getClinicList() {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
-       // this.clinicList = data;
-       this.clinicList = data.filter(x=>this.clinicIdList.map(y=>y).includes(x.clinicId));
+        // this.clinicList = data;
+        this.clinicList = data.filter(x => this.clinicIdList.map(y => y).includes(x.clinicId));
       });
   }
 
@@ -332,26 +335,21 @@ export class PatientCheckinComponent implements OnInit {
         const name = namedata.name;
         this.userService.getSessionIdForReconnectWaitingRoom(element.waitingRoomId).subscribe((data) => {
           if (data) {
-        const sessionId = data.videoSessionId;
-        var sid=data.sessionId;
-        // const county= data.county != "" ? data.county : 0 ;
-        // const zip=data.zipcode != "" ? data.zipcode : 0 ;
-        if ( !data.isvalidSession) {
+            const sessionId = data.videoSessionId;
+            var sid = data.sessionId;
+            // const county= data.county != "" ? data.county : 0 ;
+            // const zip=data.zipcode != "" ? data.zipcode : 0 ;
+            if (!data.isvalidSession) {
               this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
               this.checkInInfo();
             }
             else {
-
               this.router.navigate(['/app/clientvideo/show', sessionId, name]);
             }
           }
         });
-
       }
     });
   }
-
-
-
 
 }
