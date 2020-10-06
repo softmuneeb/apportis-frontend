@@ -428,17 +428,7 @@ export class PatientListComponent implements OnInit {
     });
 
   }
-  infoclick() {
-    var _this = this;
-    ///window.dispatchEvent(new Event('resize'));
-    clearTimeout(_this.clTimeout);
-    _this.clTimeout = setTimeout(function () {
-      if (_this.layout != undefined) {
-        _this.layout();
-        _this.changeDetectorRef.detectChanges();
-      }
-    }, 1000);
-  }
+  
 
   expandCollapse() {
     $(document).ready(function () {
@@ -456,18 +446,23 @@ export class PatientListComponent implements OnInit {
       //default
 
       $('#leftslide').click(function () {
-        $("#navInfo").css("display","block")
-        $("#videoInfo").css("width", "75%");
         $("#navInfo").css("width", "25%");
+        $("#navInfo").css("height", "99%");
+        // $("#navInfo").css("display","block")
+        $("#videoInfo").css("width", "75%");       
         $('#leftslide').hide();
+        $("#rowbody").css("display", "block")
+        $("#rowheader").css("display", "block")
         // $("#videoInfo").addClass("rightSlideborder")
 
       });
       $('#rightslide').click(function () {
         $("#navInfo").css("width", "0%");
-        $("#navInfo").css("display","none")
         $("#videoInfo").css("width", "100%");
         $('#leftslide').show();
+        $("#rowheader").css("display", "none")
+        $("#rowbody").css("display", "none")
+        // $("#navInfo").css("display","none")
         // $("#videoInfo").removeClass("rightSlideborder")
 
       });

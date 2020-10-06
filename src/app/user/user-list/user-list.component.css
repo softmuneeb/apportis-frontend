@@ -76,7 +76,7 @@
     padding-top: 18px;
     padding-right: 1rem;
     padding-bottom: 0px;
-    height: 100%;
+    /* height: 100%; */
 }
 @-moz-document url-prefix() {
   .nav-header{
@@ -101,3 +101,13 @@
     border-right-width: 2px;
  }
 
+ .flyout{
+  float: right;
+  background-color: #eae9e9;
+}
+
+.flyoutBody{
+  display:none;
+  padding-bottom: 10px;
+  padding-left: 15px;
+}

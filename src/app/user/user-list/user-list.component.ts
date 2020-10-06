@@ -167,6 +167,7 @@ export class UserListComponent implements OnInit {
 
       $('#leftslide').click(function () {
         $("#navInfo").css("width", "25%");
+        $("#navInfo").css("height", "99%");
         $("#videoInfo").css("width", "75%");
         $('#leftslide').hide();
         $("#rowbody").css("display", "block")

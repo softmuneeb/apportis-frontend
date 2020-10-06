@@ -1,4 +1,4 @@
-<div id="home">
+<div id="home" style="height: 100%;">
   <div class="videoInfo" id="videoInfo" style="float:left">
 
     <div class="row page-header">
@@ -103,7 +103,7 @@
   </div>
 
 
-  <div class="nopadding" id="navInfo" style="float: right;">
+  <div class="nopadding flyout" id="navInfo">
     <div class="row nav-header" id="rowheader" style="display:none;">
       <div class="col-md-12  open-filter">
         <span id="rightslide">
@@ -112,8 +112,8 @@
         </span>
       </div>
     </div>
-    <div class="row " id="rowbody" style="display:none; ">
-      <div class="col-md-12 form-group">
+    <div class="row flyoutBody" id="rowbody">
+      <div class="col-md-11 form-group">
         <label class="control-label labels">{{'County' | translateOrgSpecific }}</label>
         <multi-select-dropdown MultiSelectRequired #county="ngModel" name="county" [textField]="'name'"
           [valueField]="'coutyId'" [dataSource]="countyList" [showSelectAll]="true" placeholder="Select"
@@ -121,28 +121,28 @@
         </multi-select-dropdown>
       </div>
 
-      <div class="col-md-12 form-group">
+      <div class="col-md-11 form-group">
         <label class="control-label labels">{{'Age' | translateOrgSpecific }}</label>
         <multi-select-dropdown MultiSelectRequired #age="ngModel" name="age" [textField]="'codeValue'"
           [valueField]="'codeId'" [dataSource]="ageList" [showSelectAll]="true" placeholder="Select" [(ngModel)]="ages">
         </multi-select-dropdown>
       </div>
 
-      <div class="col-md-12 form-group">
+      <div class="col-md-11 form-group">
         <label class="control-label labels">{{'Pregnant' | translateOrgSpecific }}</label>
         <ejs-dropdownlist required #preg="ngModel" name="preg" [dataSource]='pregnentOptList'
           [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="pregnentOptionId" placeholder="Select"
           style="font-size: 12px;"></ejs-dropdownlist>
       </div>
 
-      <div class="col-md-12 form-group">
+      <div class="col-md-11 form-group">
         <label class="control-label labels">{{'Status' | translateOrgSpecific }}</label>
         <ejs-dropdownlist required #case_status="ngModel" name="case_status" [dataSource]='caseStatusList'
           [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="caseStatusId" placeholder="Select"
           style="font-size: 12px;"></ejs-dropdownlist>
       </div>
 
-      <div class="col-md-12 form-group">
+      <div class="col-md-11 form-group">
         <label class="control-label labels">{{'CaseType' | translateOrgSpecific }}</label>
         <multi-select-dropdown MultiSelectRequired #case="ngModel" name="case" [textField]="'issueCategoryName'"
           [valueField]="'issueCategoryId'" [dataSource]="caseTypeList" [showSelectAll]="true" placeholder="Select"
@@ -150,7 +150,7 @@
         </multi-select-dropdown>
       </div>
 
-      <div class="col-md-12 form-group">
+      <div class="col-md-11 form-group">
         <label class="control-label labels">{{'Category' | translateOrgSpecific }}</label>
         <multi-select-dropdown MultiSelectRequired #cat="ngModel" name="cat" [textField]="'actionTypeName'"
           [valueField]="'actionTypeId'" [dataSource]="categorylist" [showSelectAll]="true" placeholder="Select"
@@ -158,7 +158,7 @@
         </multi-select-dropdown>
       </div>
 
-      <div class="col-md-12 form-group">
+      <div class="col-md-11 form-group">
         <label class="control-label labels">{{'Assistance' | translateOrgSpecific }}</label>
         <multi-select-dropdown MultiSelectRequired #asst="ngModel" name="asst" [textField]="'actionName'"
           [valueField]="'actionId'" [dataSource]="assistanceList" [showSelectAll]="true" placeholder="Select"
