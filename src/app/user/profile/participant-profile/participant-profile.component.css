@@ -9,10 +9,13 @@
   display: none;
 }
 .edit-icon-class{
-  text-decoration: underline;
   padding-bottom: 10px;
   font-size: 14px;
   cursor: pointer;
+}
+.edit-icon-class:hover {
+text-decoration: underline;
+color: var(--background-primary);
 }
 
 .default-questions{
