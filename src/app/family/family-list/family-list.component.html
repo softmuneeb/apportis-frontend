@@ -1,4 +1,4 @@
-<div id="home">
+<div id="home" style="height: 100%;">
   <div class="videoInfo" id="videoInfo" style="float:left">
     <div class="row page-header">
       <div class="col-md-3">
@@ -65,7 +65,7 @@
 
   </div>
 
-  <div class="nopadding" id="navInfo" style="float: right;">
+  <div class="nopadding" id="navInfo" style="float: right;background-color: #eae9e9;">
     <div class="row nav-header" id="rowheader" style="display:none;">
       <div class="col-md-12">
         <span id="rightslide">
@@ -75,20 +75,20 @@
         </span>
       </div>
     </div>
-    <div class="row  " id="rowbody" style="display:none;padding-bottom: 10px;padding-right: 10px; ">
+    <div class="row" id="rowbody" style="display:none;padding-bottom: 10px;padding-left: 15px; ">
       <div>
 
-        <div class="col-md-12 form-group">
+        <div class="col-md-11 form-group">
           <label for="firstName" class="control-label label-page">{{ 'FirstName' | translateOrgSpecific }}</label>
           <input name="firstName" type="text" class="form-control" id="firstName" [(ngModel)]="firstName">
         </div>
 
-        <div class="col-md-12 form-group">
+        <div class="col-md-11 form-group">
           <label for="address" class="control-label label-page">{{ 'LastName' | translateOrgSpecific }}</label>
           <input name="address" type="text" class="form-control" id="address" [(ngModel)]="lastName">
         </div>
        
-        <div class="col-md-12 gobtn">
+        <div class="col-md-11 gobtn">
           <button style="width:85px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
             (click)="getFamilyList()">{{ 'Filter' | translateOrgSpecific  |titlecase}}</button>
         </div>
