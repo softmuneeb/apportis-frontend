@@ -1,6 +1,6 @@
 .profileImg{
-    height: 220px;
-    width: 150px;
+  height: 190px;
+  width: 100%;
 }
 .mr-2 {
   margin-right: 1.0rem!important;
@@ -10,7 +10,7 @@
 }
 .edit-icon-class{
   padding-bottom: 10px;
-  font-size: 14px;
+  font-size: 12px;
   cursor: pointer;
 }
 .edit-icon-class:hover {
@@ -19,14 +19,25 @@ color: var(--background-primary);
 }
 
 .default-questions{
-  margin-top: 10px;
-width: 65%;
+  margin-top: 2px;
 }
+
+.info{
+padding-left: 0px !important;
+}
+@media  (max-width: 767px){
+  .profileImg{
+      height: 188px;
+      width: 190px !important;
+  }
+  .info{
+    padding-left: 15px !important;
+  }
+
+}
+
 @media  (max-width: 1024px){
-    .profileImg{
-        height: 188px;
-        width: 120px;
-    }
+ 
     .col3
 {display: none;}
 
@@ -79,7 +90,7 @@ table.table tr th {
   width: 100%;
   }
 }
-@media  (max-width: 600px){
+@media  (max-width: 700px){
 .icons-edit{
   display: none;
 }

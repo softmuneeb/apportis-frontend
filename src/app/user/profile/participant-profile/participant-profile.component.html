@@ -4,21 +4,22 @@
     <span *ngIf="age">, {{age}}</span><span style="padding-left: 5px;" *ngIf="gender">{{gender}}</span>
   </div>
 </div>
-<div>
+<div >
   <div class="row" style="border-bottom: 1px solid rgb(241, 240, 240);" *ngIf="patientDetails">
-    <div class="col-md-2 " *ngIf="!patientDetails.profileUrl">
+    <div class="col-md-2 " *ngIf="!patientDetails.profileUrl" style="padding-right: 8px !important;">
       <img src="../../assets/user_profile_default.png" class="profileImg">
     </div>
-    <div class="col-md-2" *ngIf="patientDetails.profileUrl">
+    <div class="col-md-2" *ngIf="patientDetails.profileUrl" style="padding-right: 10px !important;">
       <img src="{{patientDetails.profileUrl}}" class="profileImg">
     </div>
-    <div class="col-md-4">
+    <div class="col-md-4  info" >
       <div><label class="nameLabel">{{fullName}}</label></div>
-      <div><span style="margin-left: 0.5rem; font-size: 14px;" *ngIf="age">{{age}} {{'Years' | translateOrgSpecific}}</span></div>
+      <div><span style="margin-left: 0.5rem; font-size: 14px;" *ngIf="age">{{age}}
+          {{'Years' | translateOrgSpecific}}</span></div>
       <div style="padding-left: 8px;" class="ipad-view-class">
         <span style="font-size: 12.5px;">{{'Email' | translateOrgSpecific}}</span> <br>
         <span>{{patientDetails.email}}</span>
-        
+
       </div>
       <div style="padding-left: 8px;" class="ipad-view-class">
         <span style="font-size: 12.5px;">{{'PhoneNumber' | translateOrgSpecific}}</span> <br>
@@ -36,13 +37,13 @@
         </div>
       </div>
     </div>
-    <div class="col-md-3" style="padding-left: 55px;">
+    <div class="col-md-4" style="padding-left: 55px;">
       <div class="row">
         <div class="col-md-4">
           <span style="font-size: 12px;" *ngIf="patientDetails.county">{{'County' | translateOrgSpecific}}</span><br>
           <span style="color: var(--background-primary)"><b>{{patientDetails.county}}</b></span>
         </div>
-        <div class="col-md-8" style="margin-top: 10px;text-align: right;">
+        <div class="col-md-8" style="margin-top: 1px;text-align: right;">
         </div>
       </div>
       <div class="default-questions" *ngFor="let data of patientDetails.questionAndAnswer; index as i">
@@ -66,15 +67,15 @@
       </div>
 
     </div>
-    <div class="col-md-3 icons-edit" style="padding-top: 10px;">
+    <div class="col-md-2 icons-edit" style="padding-top: 10px;">
       <div class="row">
         <div style="float: left;width: 30px; padding-bottom: 10px;">
           <a title="Basic Info" class="grid-link" (click)="editProfile('basicInfo')">
             <span class="grid-icon"><i class=" far fa-address-card mr-2" aria-hidden="true"
-                style="font-size: 19px; transform: scale(1.4,1) !important; "></i></span>
+                style="font-size: 19px; transform: scale(1.1,1.1) !important; "></i></span>
           </a>
         </div>
-        <div  class="edit-icon-class"  >
+        <div class="edit-icon-class">
           <a title="Basic Info" class="grid-link" (click)="editProfile('basicInfo')">
             {{'BasicInfo' | translateOrgSpecific}}
 
@@ -86,7 +87,7 @@
         <div style="float: left;width: 30px; padding-bottom: 10px;">
           <a title="General Question" class="grid-link" (click)="editProfile('generalQuestion')">
             <span class="grid-icon"><i class="fas fa-qrcode mr-2" aria-hidden="true"
-                style="font-size: 21px; transform: scale(1.5,1) !important;"></i></span>
+                style="font-size: 21px; transform: scale(1.2,1) !important;"></i></span>
           </a>
         </div>
         <div class="edit-icon-class">
@@ -101,7 +102,8 @@
       <div class="row">
         <div style="float: left; width: 30px; padding-bottom: 10px;">
           <a title="Documents" class="grid-link" (click)="editProfile('Docs')">
-            <span class="grid-icon"><i class="fas fa-file mr-2" aria-hidden="true" style="font-size: 21px; transform: scale(1.7,1) !important;"></i></span>
+            <span class="grid-icon"><i class="fas fa-file mr-2" aria-hidden="true"
+                style="font-size: 21px; transform: scale(1.4,1) !important;"></i></span>
           </a>
         </div>
         <div class="edit-icon-class">
