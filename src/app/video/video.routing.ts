@@ -6,6 +6,7 @@ import { TokboxComponent } from "./tokbox/tokbox-viewer/tokbox.viewer.component"
 
 const routes: Routes = [
     { path: 'show/:sessionId/:name', component: TokboxComponent },
+    { path: 'show/:sessionId/:name/:s_id/:waitingroomId', component: TokboxComponent },
     { path: 'show/:sessionId/:uniqueId/:clinicianId/:invitation/:name', component: TokboxComponent },
     { path: 'show/:sessionId/:uniqueId/:clinicianId/:invitation/:name/:token', component: TokboxComponent },
     { path: 'show/:sessionId/:name/:clinicianId', component: TokboxComponent },

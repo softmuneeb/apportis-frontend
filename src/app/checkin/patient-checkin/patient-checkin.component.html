@@ -95,7 +95,7 @@
             <td> <span class="padright">
                 <button *ngIf="!usercheckininfo.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
                   (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
-                <a *ngIf="usercheckininfo.reconnect" title="ReConnect" class="grid-link mr-2">
+                <a *ngIf="usercheckininfo.reconnect" title="Re-connect" class="grid-link mr-2">
                   <span class="reconnect-icon"><i class="fas fa-video 7x" aria-hidden="true"
                       (click)="reconnect(usercheckininfo)"></i></span>
                 </a>

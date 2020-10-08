@@ -10,6 +10,7 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { WaitingRoomService } from 'src/app/waiting-room/waiting-room.service';
 const initLayoutContainer = require('opentok-layout-js');
 const options = {
     maxRatio: 3 / 2,             // The narrowest ratio that will be used (default 2x3)
@@ -64,6 +65,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     clTimeout;
     VideoCallCloseConfirm: boolean = false;
     clinicainId: number = 0;
+    waitingRoomId:number=0;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -74,6 +76,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
         , private patientService: PatientService
         , private apportisHubService: ApportisHubService,
         private orgSpecific: TranslateOrgSpecificPipe,
+        private waitingRoomService:WaitingRoomService
     ) {
     }
 
@@ -85,6 +88,12 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 
                 if (params['clinicianId'] != 'undefined' && params['clinicianId'] != undefined) {
                     this.clinicainId = params['clinicianId'];
+                }
+                if (params['waitingroomId'] != 'undefined' && params['waitingroomId'] != undefined) {
+                    if (params['s_id'] != 'undefined' && params['s_id'] != undefined) {
+                    this.s_id = params['s_id'];
+                    }
+                    this.waitingRoomId = params['waitingroomId'];
                 }
                 ///get secretcode
                 if (this.apportisHubService.isConnected) {
@@ -352,6 +361,10 @@ export class TokboxComponent implements OnInit, OnDestroy {
             this.patientService.clientDisconnected(this.clinicainId).subscribe((info: any) => {
             });
         }
+        if (this.waitingRoomId > 0 && this.s_id > 0) {
+            this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
+            })
+          }
         setTimeout(() => {
             if (_this.isAnonymous || _this.invitation) {
                 _this.apportisHubService.closeConenction();

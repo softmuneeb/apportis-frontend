@@ -344,7 +344,7 @@ export class PatientCheckinComponent implements OnInit {
               this.checkInInfo();
             }
             else {
-              this.router.navigate(['/app/clientvideo/show', sessionId, name]);
+              this.router.navigate(['/app/clientvideo/show', sessionId, name,sid,element.waitingRoomId]);
             }
           }
         });

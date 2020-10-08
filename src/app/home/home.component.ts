@@ -273,7 +273,7 @@ export class HomeComponent implements OnInit {
             _this.userService.getUsername(_this.patientId).subscribe((data) => {
               if (data) {
                 const name = data.name;
-                _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name]);
+                _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name,resp.sessionId,_this.waitingRoomId]);
 
               }
             });
