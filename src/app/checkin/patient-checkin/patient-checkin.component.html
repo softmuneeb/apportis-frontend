@@ -160,7 +160,7 @@
                 <button *ngIf="!usercheckininfo.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
                   (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
               </span>
-              <a *ngIf="usercheckininfo.reconnect" title="ReConnect" class="grid-link mr-2">
+              <a *ngIf="usercheckininfo.reconnect" title="Re-onnect" class="grid-link mr-2">
                 <span class="reconnect-icon"><i class="fas fa-video 7x" aria-hidden="true"
                     (click)="reconnect(usercheckininfo)"></i></span>
               </a>
