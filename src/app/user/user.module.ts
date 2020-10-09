@@ -17,6 +17,7 @@ import { CaseActionComponent } from './profile/case-action/case-action.component
 import { EditProfileComponent } from './profile/edit-profile/edit-profile.component';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { AddGeneralQuestionComponent } from './add-general-question/add-general-question.component';
+import { MyLibraryModule } from '../my-library/my-library.module';
 
 @NgModule({
     declarations: [
@@ -41,7 +42,8 @@ import { AddGeneralQuestionComponent } from './add-general-question/add-general-
         MatCheckboxModule,
         ApportisCommonModule,
         NgbModule,
-        BsDatepickerModule.forRoot()
+        BsDatepickerModule.forRoot(),
+        MyLibraryModule
     ],
     exports: [ParticipantProfileComponent,AddGeneralQuestionComponent],
     providers: [],

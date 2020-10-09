@@ -26,7 +26,7 @@ import { MsgBoxComponent } from 'src/app/common/msg-box';
 export class PatientCheckinComponent implements OnInit {
 
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
-
+  is_checkin:boolean=false;
   timeLeft: number = 60;
   interval;
   clinicList: any = [];
@@ -67,7 +67,7 @@ export class PatientCheckinComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-
+debugger;
     this.getclinicSchedule();
 
   }
@@ -160,6 +160,9 @@ export class PatientCheckinComponent implements OnInit {
   getSelectedCaseDetails(caseIDlist) {
     this.appointmentService.getSelectedCaseDetails(caseIDlist).subscribe((info: any) => {
       this.selectedCases = info;
+     if( this.selectedCases.length > 0){
+      this.is_checkin=true;
+     }
     })
   }
 

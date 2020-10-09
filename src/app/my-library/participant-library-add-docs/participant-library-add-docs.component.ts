@@ -17,6 +17,9 @@ import { MyLibraryService } from '../my-library.service';
 export class ParticipantLibraryAddDocsComponent implements OnInit {
 
   @Input() public id;
+  @Input() public userId;
+
+
   selectedFile: File = null;
   clinicList: any;
   categoryList: any;
@@ -26,7 +29,6 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
   resourceDetailsById: any = [];
   resourceTypeList: any[] = [];
   filetypes: string[] = ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'jpg', 'jpeg', 'png', 'pdf', 'mp4'];
-
   constructor(private modalService: NgbModal,
     private router: Router,
     public activeModal: NgbActiveModal,
@@ -54,6 +56,13 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
 
   ngOnInit() {
 
+    if (this.userId) {
+      this.resourceInfo.clientId = Number(this.userId);
+    }
+    else {
+      this.resourceInfo.clientId = 0;
+    }
+
     if (this.id != null) {
       this.Heading = this.orgSpecificPipe.transform("EditDoc");
       this.is_edit = true;
@@ -62,7 +71,6 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
     else {
       this.initilize();
     }
-
 
 
   }
@@ -90,8 +98,9 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
 
   //submit to api
   saveResources(rid?) {
-    if (rid != null) {
 
+
+    if (rid != null) {
       this.resourceService.updateParticipantDocs(rid, this.resourceInfo).subscribe((list: any) => {
         this.resourceDetails = list;
         this.closeModal();

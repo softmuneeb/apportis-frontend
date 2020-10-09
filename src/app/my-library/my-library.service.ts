@@ -17,43 +17,44 @@ export class MyLibraryService {
     return this.http.get(this.baseUrl + "/resources/categorylist");
   }
 
-  getUrl(fileurl,type) {
+  getUrl(fileurl, type) {
     return this.http.get(this.baseUrl + '/resources/url?docurl=' + fileurl + "&type=" + type);
   }
 
-  
-// Client-Library 
 
-  getResourceType(){
+  // Client-Library 
+
+  getResourceType() {
     return this.http.get(this.baseUrl + "/resources/type");
   }
 
   getInternalResourcecategory() {
     return this.http.get(this.baseUrl + "/resources/category/internal");
-}
+  }
 
-getExternalResourcecategory() {
-  return this.http.get(this.baseUrl + "/resources/category/external");
-}
+  getExternalResourcecategory() {
+    return this.http.get(this.baseUrl + "/resources/category/external");
+  }
 
-getLibraryDocsList(participantId) {
-  return this.http.get(this.baseUrl + "/resources/library/doclist/"+ participantId);
-}
+  getLibraryDocsList(participantId) {
+    return this.http.get(this.baseUrl + "/resources/library/doclist/" + participantId);
+  }
 
 
-saveParticipantDocs(resourceInfo) {
+  saveParticipantDocs(resourceInfo) {
 
-  //convert Formdata format
-  const details = new FormData();
-  details.append('documentTitle', resourceInfo.documentTitle);
-  details.append('description', resourceInfo.description);
-  details.append('resourceFile', resourceInfo.resourceFile);
-  details.append('categoryCd', resourceInfo.categoryCd);
-  return this.http.post(this.baseUrl + "/resources/library/save", details);
+    //convert Formdata format
+    const details = new FormData();
+    details.append('documentTitle', resourceInfo.documentTitle);
+    details.append('description', resourceInfo.description);
+    details.append('resourceFile', resourceInfo.resourceFile);
+    details.append('categoryCd', resourceInfo.categoryCd);
+    details.append('clientId', resourceInfo.clientId);
+    return this.http.post(this.baseUrl + "/resources/library/save", details);
 
-}
+  }
 
-updateParticipantDocs(rid, resourceInfo) {
+  updateParticipantDocs(rid, resourceInfo) {
     return this.http.put(this.baseUrl + "/resources/library/update/" + rid, resourceInfo);
 
   }
@@ -66,5 +67,5 @@ updateParticipantDocs(rid, resourceInfo) {
   deleteLibraryResources(resourceId, docUrl) {
     return this.http.delete(this.baseUrl + '/resources/library/delete?docId=' + resourceId + "&docUrl=" + docUrl);
   }
-  
+
 }

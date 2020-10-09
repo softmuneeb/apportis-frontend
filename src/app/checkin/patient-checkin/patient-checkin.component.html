@@ -31,7 +31,7 @@
 
     </div>
   </div>
-  <div class="col-md-2 chg-reason-btn" *ngIf="isCaseManagement && !is_availabel_checkininfo">
+  <div class="col-md-2 chg-reason-btn" *ngIf="isCaseManagement && !is_availabel_checkininfo && is_checkin">
     <button (click)="changeReason()" class="btn btn-sm btn-apportis-tertiary"
       type="submit">{{'ChangeReason' | translateOrgSpecific}}</button>
   </div>

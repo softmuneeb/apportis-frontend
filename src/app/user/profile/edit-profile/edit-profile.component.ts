@@ -7,6 +7,7 @@ import { Constants } from 'src/app/app.constants';
 import { NewCase } from 'src/app/common/new-case/new-case';
 import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { ParticipantLibraryAddDocsComponent } from 'src/app/my-library/participant-library-add-docs/participant-library-add-docs.component';
 import { ResourcesService } from 'src/app/resources/resources.service';
 import { AddGeneralQuestionComponent } from '../../add-general-question/add-general-question.component';
 import { UserService } from '../../user.service';
@@ -22,7 +23,7 @@ export class EditProfileComponent implements OnInit {
   userDoclist: any[] = [];
 
   userInfo: UserInfo = new UserInfo();
-  userId: any;
+  userId: any = 0;
   countylist: any;
   eligibilityQuestionAnswer: any = [];
   county: number;
@@ -55,8 +56,8 @@ export class EditProfileComponent implements OnInit {
   generaltabClicked: boolean = false;
   infotabClicked: boolean = false;
   doctabClicked: boolean = false;
-
-
+  fullName: string;
+  age: string;
   constructor(private resourceService: ResourcesService
     , private modalService: NgbModal
     , private route: ActivatedRoute
@@ -107,6 +108,8 @@ export class EditProfileComponent implements OnInit {
         this.userInfo.lastName = result.lastName;
         this.userInfo.email = result.email;
         this.userInfo.phone = this.tel.transform(result.phoneNumber);
+        this.fullName = result.firstName + " " + result.lastName;
+        this.age = result.age;
         if (result.profileUrl != "") {
           this.is_image_available = true;
           this.profileimgurl = result.profileUrl
@@ -674,5 +677,33 @@ export class EditProfileComponent implements OnInit {
     );
   }
 
+  addDoc(id?) {
+    const modalRef = this.modalService.open(ParticipantLibraryAddDocsComponent);
+    modalRef.componentInstance.id = id;
+    modalRef.componentInstance.userId = this.userId;
 
+    modalRef.result.then((result) => {
+      this.getLibraryDocsList();
+
+    }).catch((error) => {
+      this.getLibraryDocsList();
+    });
+  }
+  editDocs(id) {
+
+    this.open(id);
+  }
+
+  open(id?) {
+    const modalRef = this.modalService.open(ParticipantLibraryAddDocsComponent);
+    modalRef.componentInstance.id = id;
+    modalRef.result.then((result) => {
+      this.getLibraryDocsList();
+
+
+    }).catch((error) => {
+      this.getLibraryDocsList();
+
+    });
+  }
 }

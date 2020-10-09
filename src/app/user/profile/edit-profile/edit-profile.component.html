@@ -1,7 +1,8 @@
 <div class="row page-header">
   <div class="col-md-7">
     <label>
-      {{'EditProfile' | translateOrgSpecific}}
+      {{'EditProfile' | translateOrgSpecific}} - {{fullName | titlecase}}
+
     </label>
   </div>
 </div>
@@ -157,7 +158,8 @@
 
         </div>
         <div class="col-md-1 close-icon" style="cursor: pointer !important; text-align: end;  ">
-          <a><i title="close" class="fas fa-times closebtn" (click)=cancel() style="font-size: 20px;  color: var(--background-primary);"></i></a>
+          <a><i title="close" class="fas fa-times closebtn" (click)=cancel()
+              style="font-size: 20px;  color: var(--background-primary);"></i></a>
 
         </div>
       </div>
@@ -167,7 +169,7 @@
 
     <div class="tab-pane " id="generalQuestion" role="tabpanel" aria-labelledby="generalQuestion-tab"
       [ngClass]="{'show': generaltabClicked,'active': generaltabClicked}">
-  
+
       <div class="container-fluid mt-3 row">
 
         <div class="col-md-11">
@@ -201,7 +203,8 @@
         </div>
         <div class="col-md-1 close-icon" style="text-align: end;">
           <div style="cursor: pointer !important ">
-            <a><i title="close" class="fas fa-times closebtn" (click)=cancel() style="font-size: 20px;  color: var(--background-primary);"></i></a>
+            <a><i title="close" class="fas fa-times closebtn" (click)=cancel()
+                style="font-size: 20px;  color: var(--background-primary);"></i></a>
 
           </div>
         </div>
@@ -210,9 +213,9 @@
 
 
 
-      
+
       </div>
-      <div class="row rowaddo " style="padding-bottom: 20px;padding-top: 10px;" *ngIf="btn_show">
+      <div class="row rowaddo " style="padding-bottom: 20px;padding-top: 10px;">
         <div class="col-md-6 " align='right'>
           <div>
             <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
@@ -235,62 +238,72 @@
           {{'Nodocuments' | translateOrgSpecific}}
         </div>
         <div class="col-md-12 close-icon" style="text-align: end;">
-          <div style="cursor: pointer !important ">
-            <a><i title="close" class="fas fa-times closebtn" (click)=cancel() style="font-size: 20px;  color: var(--background-primary);"></i></a>
+          <div style="cursor: pointer !important ; float: right;">
+            <a><i title="close" class="fas fa-times closebtn" (click)=cancel()
+                style="font-size: 25px;padding-top: 3px;  color: var(--background-primary);"></i></a>
 
           </div>
+          <div>
+            <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addDoc()"
+              style="margin-right: 25px;">
+              <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+              {{ 'AddDoc' | translateOrgSpecific }}</button>
+          </div>
+
         </div>
 
-          <div class="col-md-12" *ngIf="userDoclist.length>0 ">
+        <div class="col-md-12" *ngIf="userDoclist.length>0 ">
 
 
 
-            <div class="table-responsive" style="padding:15px;">
-              <table class="table table-striped table-sm ">
-                <thead>
-                  <tr>
-                    <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
-                    <th scope="col" class="col2">{{ 'Description' | translateOrgSpecific }}</th>
-                    <th scope="col" class="col3">{{ 'Category' | translateOrgSpecific }}</th>
-                    <th scope="col" class="col6">{{'Action' | translateOrgSpecific }}</th>
+          <div class="table-responsive" style="padding:15px;">
+            <table class="table table-striped table-sm ">
+              <thead>
+                <tr>
+                  <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
+                  <th scope="col" class="col2">{{ 'Description' | translateOrgSpecific }}</th>
+                  <th scope="col" class="col3">{{ 'Category' | translateOrgSpecific }}</th>
+                  <th scope="col" class="col6">{{'Action' | translateOrgSpecific }}</th>
 
 
-                  </tr>
-                </thead>
-                <tbody>
+                </tr>
+              </thead>
+              <tbody>
 
-                  <tr *ngFor="let element of userDoclist; let i = index">
-                    <td class="col1"> {{element.documentTitle}} </td>
-                    <td class=" col2"> {{element.description}}</td>
-                    <td class=" col3"> {{element.category}}</td>
-
-
-
-                    <td style="min-width: 15%; " class="col6">
-                      <a title="View" class="grid-link " target="_blank"
-                        routerLink="/docview/{{element.docUrl}}/clientDoc" style="padding-right: 10px;">
-                        <span class="grid-icon"><i class="far fa-eye " aria-hidden="true"></i></span>
-
-                      </a>
-
-
-                      <a title="Delete" class="grid-link" style="padding-left: 8px;">
-                        <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
-                            (click)="confirmDelete(element)"></i></span>
-                      </a>
-
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
+                <tr *ngFor="let element of userDoclist; let i = index">
+                  <td class="col1"> {{element.documentTitle}} </td>
+                  <td class=" col2"> {{element.description}}</td>
+                  <td class=" col3"> {{element.category}}</td>
 
 
 
+                  <td style="min-width: 15%; " class="col6">
+                    <a title="View" class="grid-link " target="_blank"
+                      routerLink="/docview/{{element.docUrl}}/clientDoc" style="padding-right: 10px;">
+                      <span class="grid-icon"><i class="far fa-eye " aria-hidden="true"></i></span>
 
+                    </a>
+                    <a title="Edit" class="grid-link" (click)="editDocs(element.clientDocumentId)">
+                      <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
+                    </a>
 
+                    <a title="Delete" class="grid-link" style="padding-left: 8px;">
+                      <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
+                          (click)="confirmDelete(element)"></i></span>
+                    </a>
+
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-       
+
+
+
+
+
+        </div>
+
 
 
 
