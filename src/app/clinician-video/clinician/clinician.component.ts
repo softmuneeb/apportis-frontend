@@ -233,34 +233,7 @@ export class ClinicianComponent implements OnInit {
     this.countupTimerService.startTimer();
     this.expandCollapse();
 
-
-    // this.getOrgisCAAorNot();
   }
-
-  // public getOrgisCAAorNot() {
-
-  //   if (this.userService.CurrentUser) {
-
-  //     if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-  //       this.ClientLabel = Constants.Participants;
-  //       this.ClinicianLabel = Constants.CaseManager;
-
-  //     }
-  //   }
-  //   else {
-  //     let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-  //       if (this.userService.CurrentUser) {
-  //         if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-  //           this.ClientLabel = Constants.Participants;
-  //           this.ClinicianLabel = Constants.CaseManager;
-
-  //         }
-  //         userLoaded.unsubscribe();
-  //       }
-  //     })
-  //   }
-  // }
-
 
 
   getOrganizationLogo() {

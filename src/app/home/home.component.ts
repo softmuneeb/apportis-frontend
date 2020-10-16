@@ -123,7 +123,7 @@ export class HomeComponent implements OnInit {
   userInfoLoaded(userInfo) {
     var _this=this
     this.userService.CurrentUser = userInfo;
-    if (userInfo.orgName == Constants.LancasterFairfieldCAA) {
+    if (userInfo.isCaseManagement) {
       this.ClientLabel = Constants.Participants;
       this.ClinicianLabel = Constants.CaseManager;
       this.is_caa = true;
@@ -135,10 +135,7 @@ export class HomeComponent implements OnInit {
     var obj = this.userService.getSessionItem(Constants.OrgSpecificResource);
     this.initializeMenu();
     this.roleMenuitems = this.allMenuItems.filter(function (item) {
-      // if ((item.menu == "Clients") && (userInfo.orgName == Constants.LancasterFairfieldCAA)) {
-      //   item.menu = "Participants"
-
-      // }
+    
       if (item.role == '')
         return item;
       for (let i = 0; i < userInfo.roles.length; i++) {

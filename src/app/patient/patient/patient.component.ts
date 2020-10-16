@@ -134,7 +134,7 @@ export class PatientComponent implements OnInit {
             if (this.userService.CurrentUser.roles.indexOf(Role.OrgAdmin) == -1) {
                 this.isOrgAdmin = false;
             }
-            if(this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA){
+            if(this.userService.CurrentUser.isCaseManagement){
                      
                 this.ClientLabel = Constants.Participants;
                 this.ClinicianLabel=Constants.CaseManager;
@@ -150,7 +150,7 @@ export class PatientComponent implements OnInit {
                         this.isOrgAdmin = false;
 
                     }
-                    if(this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA){
+                    if(this.userService.CurrentUser.isCaseManagement){
                         this.ClientLabel = Constants.Participants;
                         this.ClinicianLabel=Constants.CaseManager;
 

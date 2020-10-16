@@ -49,14 +49,14 @@ export class PatientNoteComponent implements OnInit {
 
     if (this.userService.CurrentUser) {
 
-      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+      if (this.userService.CurrentUser.isCaseManagement) {
         this.ClientLabel = Constants.Participants;
       }
     }
     else {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
+          if (this.userService.CurrentUser.isCaseManagement) {
             this.ClientLabel = Constants.Participants;
           }
           userLoaded.unsubscribe();

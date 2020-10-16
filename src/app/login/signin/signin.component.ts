@@ -46,6 +46,7 @@ export class SigninComponent implements OnInit {
   showpwd: boolean = false;
   logoHeight: any ;
   logoWidth: any;
+  is_casemanagement: boolean = false;
 
   constructor(private userService: UserService
     , private fb: FormBuilder
@@ -73,6 +74,7 @@ export class SigninComponent implements OnInit {
     var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
+      this.is_casemanagement = res.isCasemanagement;
       if(res.loginLogoHeight){
         this.logoHeight = res.loginLogoHeight;
       }
@@ -169,7 +171,7 @@ export class SigninComponent implements OnInit {
           }
           else {
             //this.apportisHubService.closeConenction();
-            if (this.orgName == Constants.LancasterFairfieldCAA)
+            if (this.is_casemanagement)
               this.msgbox.alert('No case manager available this time. Please try again after sometime.', '');
             else
               this.alert('No clinician available this time. Please try again after sometime.', '');

@@ -111,7 +111,7 @@ export class TopMenuComponent implements OnInit {
             //reading Json
             this.readingJson(this.orgName, info);
             // CAA labels
-            if (this.orgName == Constants.LancasterFairfieldCAA) {
+            if (this.is_CaseManagement) {
               this.ClientLabel = Constants.Participants;
               this.PatientLabel = Constants.Participants;
               this.ClinicianLabel = Constants.CaseManager;
