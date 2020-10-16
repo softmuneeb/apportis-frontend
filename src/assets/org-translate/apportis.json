@@ -459,6 +459,5 @@
     "ClinicScheduleDeleteSuccessMessage": "Clinic schedule has been deleted.",
     "OthersTextboxError":"Please specify other reason",
     "GeneralQuestionUpdated":"General-Questions updated ",
-
     "ClinicsAvailability": "Clinic Hours"
 }

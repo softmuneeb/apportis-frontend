@@ -7,7 +7,7 @@ import { ParticipantLibraryAddDocsComponent } from './participant-library-add-do
 
 
 const routes: Routes = [
-  {path: '', component: ParticipantLibraryComponent},
+  {path: 'library', component: ParticipantLibraryComponent},
   {path: 'addLibraryDocs', component: ParticipantLibraryComponent}
 ];
 
