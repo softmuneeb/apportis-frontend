@@ -99,7 +99,7 @@
     "Dashboard": "Dashboard",
     "NoAvailableAnnouncementMsg": "You don't have any available announcement.",
     "Previous": "Previous",
-    "InvitationExpiredOrAlreadyUsed": "Your invitation is expired or already used.",
+    "InvitationExpiredOrAlreadyUsed": "Your invitation is expired or already used. ",
     "PleaseEnterYourNewPassword": "Please enter your new password",
     "NewPassword": "New Password",
     "ConfirmPassword": "Confirm Password",
@@ -459,5 +459,8 @@
     "ClinicScheduleDeleteSuccessMessage": "Clinic schedule has been deleted.",
     "OthersTextboxError":"Please specify other reason",
     "GeneralQuestionUpdated":"General-Questions updated ",
-    "ClinicsAvailability": "Clinic Hours"
+    "ClinicsAvailability": "Clinic Hours",
+    "InvitationExpired":"We are unable to process this request because the link has expired or is no longer valid.",
+    "InvitationExpired2":" Please contact the administrator for assistance."
+
 }

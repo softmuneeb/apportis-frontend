@@ -460,7 +460,9 @@
     "OthersTextboxError":"Please specify other reason",
     "GeneralQuestionUpdated":"General-Questions updated ",
     "ClinicScheduleDeleteSuccessMessage": "Location schedule has been deleted.",
-    "ClinicsAvailability": "Location Hours"
+    "ClinicsAvailability": "Location Hours",
+    "InvitationExpired":"We are unable to process this request because the link has expired or is no longer valid.",
+    "InvitationExpired2":" Please contact the administrator for assistance."
 
 
 

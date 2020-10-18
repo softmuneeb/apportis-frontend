@@ -66,7 +66,7 @@ export class NewPasswordComponent implements OnInit {
         (err: HttpErrorResponse) => {
           
           if (err.status === 500) {
-            this.notifier.notify('error', this.translateOrgSpecific.transform("InvitationExpiredOrAlreadyUsed"));
+            this.notifier.notify('error', this.translateOrgSpecific.transform("InvitationExpired") + " " + this.translateOrgSpecific.transform("InvitationExpired2") );
             //window.alert('Invitation Expired or Already Used.');
           } else {
             this.notifier.notify('error', this.translateOrgSpecific.transform("SomethingWentWrongMsg"));
