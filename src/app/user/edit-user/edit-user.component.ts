@@ -52,15 +52,15 @@ export class EditUserComponent implements OnInit {
     private route: ActivatedRoute, private notifier: NotifierService) { }
 
   ngOnInit() {
-    
+
     this.getApplicationRole();
     this.getUserTimezone();
     this.getClientAppointmentBook();
-    
+
     this.route.params.subscribe(param => {
       if (param['user-id']) {
-      this.getUser(param['user-id']);
-      this.userId = param['user-id'];
+        this.getUser(param['user-id']);
+        this.userId = param['user-id'];
       }
     });
   }
@@ -127,8 +127,7 @@ export class EditUserComponent implements OnInit {
       }
     }
     this.isClinician = strRoleName == Role.Clinician ? true : false || strRoleName == Role.CaseManager ? true : false;
-
-    if (strRoleName == Role.ClinicAdmin) {
+    if (strRoleName == Role.ClinicAdmin || strRoleName == Role.LocationAdmin) {
       this.isClientAppointmentBook = false;
       this.adminService.getClinicList().subscribe(
         (data: any) => {
