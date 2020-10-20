@@ -136,7 +136,9 @@ export class ResourcesListComponent implements OnInit {
     if(event.itemData != undefined){
     this.county = event.itemData.coutyId;
     this.selectedCounty = event.itemData.name;
-    this.selectedagent=this.agencyType[0].agencyTypeId;
+    if(this.agencyType.length>0){
+      this.selectedagent=this.agencyType[0].agencyTypeId;
+    }
     this.getfoodandsheelterDetails(this.county,0);
     this.getCountyEmergencyInfo(this.county);
     }
@@ -204,9 +206,9 @@ export class ResourcesListComponent implements OnInit {
           agencyTypeId: g.agencyTypeId,
           agencyTypeName: g.agencyTypeName
         }
-        ))
+        ));
+        if(this.agencyType.length >0)
         this.selectedagent =  this.agencyType[0].agencyTypeId;
-        //console.log("agencyt", this.agencyType)
       }
     )
     
