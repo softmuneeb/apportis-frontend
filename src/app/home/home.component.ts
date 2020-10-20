@@ -326,7 +326,9 @@ export class HomeComponent implements OnInit {
   }
   initializeMenu() {
     this.allMenuItems = [
-      { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Home"), route: '/app/dashboard/', role: '' },
+      { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Home"), route: '/app/dashboard/', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
+      { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Home"), route: '/app/dashboard/patient', role: Role.Patient + Role.Participants },
+      { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Home"), route: '/app/dashboard/clinician', role: Role.CaseManager + Role.Clinician },
       { icon: 'fas fa-sitemap', menu: this.translateOrgSpecific.transform("Organizations"), route: '/app/organization/list', role: Role.SysAdmin },
       { icon: 'fas fa-sitemap', menu: this.translateOrgSpecific.transform("MyOrganization"), route: '/app/organization/info', role: Role.OrgAdmin },
       { icon: 'fas fa-map-marker', menu: this.translateOrgSpecific.transform("Clinics"), route: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
