@@ -259,7 +259,7 @@ export class AppointmentComponent implements OnInit {
       let slots = [];
       let today = new Date();
       today.setMinutes(today.getMinutes() + 15);
-
+      
       this.appointmentService.getAppointmentSlots(sDate, slotSize, this.clinician).subscribe((info: any) => {
         if (info) {
           for (let i = 0; i < info.slots.length; i++) {
@@ -451,6 +451,10 @@ export class AppointmentComponent implements OnInit {
       });
     }
 
+  }
+
+  onClinicianChange(){
+    this.slotChanged();
   }
 
 }
