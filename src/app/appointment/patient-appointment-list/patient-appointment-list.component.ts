@@ -106,14 +106,23 @@ export class PatientAppointmentListComponent implements OnInit {
   public connect(element: any) {
     this.userService.appointmentId = element.appointmentId;
     this.clinicianId = element.clinicianId;
-    if (this.apportisService.isConnected) {
-      navigator.geolocation.getCurrentPosition(this.sendConnect.bind(this), () => {
-        this.sendConnect(null);
-      }, { timeout: 3000 });
-    }
-    else {
-      this.msgbox.alert('', this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"));
-    }
+    this.appointmentService.GetAppoinmentCanceledOrNot(element.appointmentId).subscribe((data: any) => {
+      if (data.status) {
+        this.notifier.notify("error", this.translateOrgSpecific.transform("AppoinmentConnectParticipantErrorMessage"));
+      }
+      else {
+
+        if (this.apportisService.isConnected) {
+          navigator.geolocation.getCurrentPosition(this.sendConnect.bind(this), () => {
+            this.sendConnect(null);
+          }, { timeout: 3000 });
+        }
+        else {
+          this.msgbox.alert('', this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"));
+        }
+      }
+    });
+
     // this.apportisHubService.sendMessage('Checkin', element.appointmentId);
 
   }

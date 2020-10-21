@@ -169,29 +169,35 @@ export class AppointmentListComponent implements OnInit {
   }
   public connect(element) {
     this.userService.appointmentId = element.appointmentId;
-
-    this.patientService.connectPatient(element).subscribe((info: any) => {
-      if (info.status) {
-        this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
-          if (data) {
-            const name = data.firstName + " " + data.lastName;
-            if (this.is_case_mgmt) {
-              this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
-
-            }
-            else {
-              this.router.navigate(['/clinicianvideo/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
-
-            }
-          }
-        });
+    this.appointmentService.GetAppoinmentCanceledOrNot(element.appointmentId).subscribe((data: any) => {
+      if (data.status) {
+        this.notifier.notify("error", this.translateOrgSpecific.transform("AppoinmentConnectParticipantErrorMessage"));
       }
       else {
-        console.log(info.appointmentId);
-        this.notifier.notify("error", this.translateOrgSpecific.transform("ClientNotReadyMsg"));
+        this.patientService.connectPatient(element).subscribe((info: any) => {
+          if (info.status) {
+            this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
+              if (data) {
+                const name = data.firstName + " " + data.lastName;
+                if (this.is_case_mgmt) {
+                  this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
+
+                }
+                else {
+                  this.router.navigate(['/clinicianvideo/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
+
+                }
+              }
+            });
+          }
+          else {
+            console.log(info.appointmentId);
+            this.notifier.notify("error", this.translateOrgSpecific.transform("ClientNotReadyMsg"));
+          }
+        });
+
       }
     });
-
     //this.apportisHubService.sendMessage('Checkin', element.appointmentId);
 
   }

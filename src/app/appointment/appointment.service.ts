@@ -113,6 +113,10 @@ export class AppointmentService {
   getSelectedCaseDetails(caseIdList) {
     return this.http.get(this.baseUrl + '/appointment/selectedCases?caseIdList=' + caseIdList);
   }
+  GetAppoinmentCanceledOrNot(appoinmentId) {
+    return this.http.get(this.baseUrl + "/appointment/appoinmentcanceledornot/" + appoinmentId);
 
+
+  }
 
 }
