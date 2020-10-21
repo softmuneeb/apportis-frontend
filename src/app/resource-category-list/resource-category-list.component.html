@@ -102,7 +102,7 @@
               type="submit">{{'Cancel' | translateOrgSpecific }}</button>
 
           <button type="button" style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="onSave()"
-              [disabled]="!categoryName  || !description || !Type">{{'Save' | translateOrgSpecific }}</button>
+              [disabled]="!categoryName  || !description || (!Type && isCaseManagement)">{{'Save' | translateOrgSpecific }}</button>
       </div>
 
   </div>
