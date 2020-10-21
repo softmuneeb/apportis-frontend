@@ -219,3 +219,15 @@ th,td{
 .icon-padding{
     padding: 10px ;
 }
+
+.tabHeading{
+    font-size: 1rem;
+}
+
+@media screen and (max-width: 565px) and (min-width: 300px) {
+    .tabHeading{
+        font-size: 0.85rem;
+    }
+}
+
+
