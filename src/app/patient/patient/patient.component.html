@@ -144,7 +144,7 @@
             </div>
             <div class="col-md-4 form-group ">
                 <ejs-dropdownlist formControlName="timeZone"  name="timeZone" [dataSource]='timeZoneList'
-                    [fields]="{text: 'fullName', value: 'abbreviation'}" [(ngModel)]="userInfo.timeZone">
+                    [fields]="{text: 'timeZoneName', value: 'timeZoneValue'}" [(ngModel)]="userInfo.timeZone">
                      <!-- [ngClass]="{ 'is-invalid': (f.timeZone.touched||submitted)  && f.timeZone.errors }" -->
                 </ejs-dropdownlist>
             </div>

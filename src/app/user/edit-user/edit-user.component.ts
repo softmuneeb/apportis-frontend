@@ -37,7 +37,7 @@ export class EditUserComponent implements OnInit {
   emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
   title: string = this.orgSpecificPipe.transform("NewUser");
 
-  timeZoneList: any = [];
+  timeZoneList: any[] = [];
   showLicenceField: boolean = false;
   isClinician: boolean = false;
   showIsClientBook: boolean = false;
@@ -225,10 +225,7 @@ export class EditUserComponent implements OnInit {
   getUserTimezone() {
     this.userService.getUserTimezone().subscribe(
       (data: any) => {
-        data = Object.entries(data);
-        for (let timezone of data) {
-          this.timeZoneList.push({ "fullName": timezone[0], "abbreviation": timezone[1][0] });
-        }
+    this.timeZoneList=data;
       }
     )
   }

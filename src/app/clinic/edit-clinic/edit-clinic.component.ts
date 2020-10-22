@@ -37,7 +37,7 @@ export class EditClinicComponent implements OnInit {
   showClientBook: boolean = false;
   roleList: string[] = [];
   isPageLoad: boolean = true;
-  timeZoneList: any = [];
+  timeZoneList: any[] = [];
   clinicAppointmentList: any[];
   newclinicAppointmentList: any[];
   associateAppointmentType: any[];
@@ -109,10 +109,8 @@ export class EditClinicComponent implements OnInit {
             this.clinicId = param['clinic-id'];
             this.userService.getUserTimezone().subscribe(
               (data: any) => {
-                  data = Object.entries(data);
-                  for (let timezone of data) {
-                      this.timeZoneList.push({ "fullName": timezone[0], "abbreviation": timezone[1][0] });
-                  }
+                this.timeZoneList=data;
+
                   this.getClinicInfo(param['clinic-id']);
               }
           )
@@ -292,10 +290,11 @@ export class EditClinicComponent implements OnInit {
   getUserTimezone() {
     this.userService.getUserTimezone().subscribe(
         (data: any) => {
-            data = Object.entries(data);
-            for (let timezone of data) {
-                this.timeZoneList.push({ "fullName": timezone[0], "abbreviation": timezone[1][0] });
-            }
+          this.timeZoneList=data
+            // data = Object.entries(data);
+            // for (let timezone of data) {
+            //     this.timeZoneList.push({ "fullName": timezone[0], "abbreviation": timezone[1][0] });
+            // }
         }
     )
 }

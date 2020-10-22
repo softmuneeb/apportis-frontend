@@ -91,7 +91,7 @@
         </div>
         <div class="col-md-5 form-group" *ngIf="showTimeZoneField">
           <ejs-dropdownlist required #timeZone="ngModel" name="timeZone" [dataSource]='timeZoneList'
-            [fields]="{text: 'fullName', value: 'abbreviation'}" [(ngModel)]="userInfo.timeZone"
+            [fields]="{text: 'timeZoneName', value: 'timeZoneValue'}" [(ngModel)]="userInfo.timeZone"
             [class.is-invalid]="timeZone.invalid && timeZone.touched"></ejs-dropdownlist>
         </div>
       </div>

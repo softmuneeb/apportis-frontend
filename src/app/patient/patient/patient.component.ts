@@ -36,7 +36,7 @@ export class PatientComponent implements OnInit {
     age: number = 0;
 
     public appuserId: number;
-    timeZoneList: any = [];
+    timeZoneList: any[] = [];
     // for app user details
     appUserdata: any = [];
     role: string;
@@ -76,10 +76,8 @@ export class PatientComponent implements OnInit {
                 this.userId = param['id'];
                 this.userService.getUserTimezone().subscribe(
                     (data: any) => {
-                        data = Object.entries(data);
-                        for (let timezone of data) {
-                            this.timeZoneList.push({ "fullName": timezone[0], "abbreviation": timezone[1][0] });
-                        }
+                        this.timeZoneList=data;
+                   
 
                         this.getPatientInfo();
 
@@ -299,10 +297,7 @@ export class PatientComponent implements OnInit {
     getUserTimezone() {
         this.userService.getUserTimezone().subscribe(
             (data: any) => {
-                data = Object.entries(data);
-                for (let timezone of data) {
-                    this.timeZoneList.push({ "fullName": timezone[0], "abbreviation": timezone[1][0] });
-                }
+             this.timeZoneList=data;
             }
         )
     }

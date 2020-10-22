@@ -171,7 +171,8 @@ export class AppointmentListComponent implements OnInit {
     this.userService.appointmentId = element.appointmentId;
     this.appointmentService.GetAppoinmentCanceledOrNot(element.appointmentId).subscribe((data: any) => {
       if (data.status) {
-        this.notifier.notify("error", this.translateOrgSpecific.transform("AppoinmentConnectParticipantErrorMessage"));
+        this.notifier.notify("error", this.translateOrgSpecific.transform("AppoinmentConnectCaseManagerErrorMessage"));
+
       }
       else {
         this.patientService.connectPatient(element).subscribe((info: any) => {
