@@ -85,10 +85,6 @@ export class EditProfileComponent implements OnInit {
             this.infotabClicked = true;
           else if (this.tabType == 'Docs')
             this.doctabClicked = true;
-
-
-
-
         }
       }
     });
@@ -424,7 +420,17 @@ export class EditProfileComponent implements OnInit {
               var sub_found = element.answerChoice.find(ele => ele.answerChoiceId == element.answer);
               var arr
               if (sub_found && sub_found.isShow && sub_found.subAnswerId > 0) {
-                arr = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks, 'subAnswerId': sub_found.subAnswerId, isSublevel: true }
+                if (sub_found.subAnswerString == Constants.Other) {
+                  arr = {
+                    answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks, 'subAnswerId': sub_found.subAnswerId,
+                    isSublevel: true, 'subAnswerString': sub_found.subAnswerString, 'subAnswerRemarks': sub_found.subAnswerRemarks
+                  }
+
+                }
+                else {
+                  arr = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks, 'subAnswerId': sub_found.subAnswerId, isSublevel: true }
+
+                }
 
               }
               else {
@@ -498,7 +504,6 @@ export class EditProfileComponent implements OnInit {
   //General change event
 
   GenonChange(event, other) {
-
 
 
 
@@ -588,7 +593,7 @@ export class EditProfileComponent implements OnInit {
     var others_txtbox_filled = false;
     this.GeneralCase.client_id = this.userId;
     this.GeneralQuestions.forEach(element => {
-      if (element.remarks != "") {
+      if (element.remarks != ""  && element.remarks != undefined) {
         const found = this.general_question_answer.find(ele => ele.answerText == Constants.Other && ele.issueQuestionId == element.issueQuestionId);
         if (found) {
           const index = this.general_question_answer.indexOf(found)
@@ -598,11 +603,10 @@ export class EditProfileComponent implements OnInit {
         }
 
       }
-
       element.answerChoice.forEach(obj => {
         if (obj.isSublevel) {
           obj.subAnswerList.forEach(sub_obj => {
-            if (sub_obj.remarks != "") {
+            if (sub_obj.remarks != "" && sub_obj.remarks != undefined) {
               const found = this.general_question_answer.find(ele => ele.subAnswerString == Constants.Other && ele.subAnswerId == sub_obj.nestedAnswerChoiceId);
               if (found) {
                 const index = this.general_question_answer.indexOf(found)
