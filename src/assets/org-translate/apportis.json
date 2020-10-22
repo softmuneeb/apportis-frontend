@@ -462,7 +462,7 @@
     "ClinicsAvailability": "Clinic Hours",
     "InvitationExpired": "We are unable to process this request because the link has expired or is no longer valid.",
     "InvitationExpired2": " Please contact the administrator for assistance.",
-    "AppoinmentConnectCaseManagerErrorMessage": "This appointment has been cacelled, you can not connect to a Client",
-    "AppoinmentConnectParticipantErrorMessage": "This appointment has been cacelled, you can not connect to a Clinician"
+    "AppoinmentConnectCaseManagerErrorMessage": "This appointment has been cancelled, you can not connect to a Client",
+    "AppoinmentConnectParticipantErrorMessage": "This appointment has been cancelled, you can not connect to a Clinician"
 
 }
