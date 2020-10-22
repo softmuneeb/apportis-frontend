@@ -36,3 +36,15 @@ th,td{
     width:17rem;
     margin-left: 5px;
 }
+
+.colwidth{
+    cursor: pointer;
+    width: 200px;
+}
+
+@media  (max-width: 768px){
+    .colwidth{
+        cursor: pointer;
+        width: 140px;
+    }
+}
