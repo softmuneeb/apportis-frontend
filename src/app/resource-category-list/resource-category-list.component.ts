@@ -35,6 +35,7 @@ export class ResourceCategoryListComponent implements OnInit {
 
   ngOnInit() {
     this.checkCaseManagementOrgansation();
+    this.getResourceCategoryTypeList();
     this.getResourceCategoryList();
 
   }
@@ -42,8 +43,6 @@ export class ResourceCategoryListComponent implements OnInit {
     if (this.userService.CurrentUser) {
       if (this.userService.CurrentUser.isCaseManagement) {
         this.isCaseManagement = true
-        this.getResourceCategoryTypeList();
-
       }
 
     }
@@ -54,8 +53,6 @@ export class ResourceCategoryListComponent implements OnInit {
             this.isCaseManagement = true
           userLoaded.unsubscribe();
         }
-        this.getResourceCategoryTypeList();
-
       })
 
     }
