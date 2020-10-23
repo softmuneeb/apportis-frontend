@@ -82,9 +82,13 @@ export class PatientCheckinComponent implements OnInit {
         let connected = this.apportisHubservice.connected.subscribe((status) => {
           if (status && this.apportisHubservice.connection) {
             if (this.apportisHubservice.connection) {
-              this.apportisHubservice.connection.on('patientnotify', (objAppt: any) => {
+              this.apportisHubservice.connection.on('patientnotify', (objAppt: any,iscancel:any,userId:any) => {
                 if (objAppt) {
-                  this.checkInInfo();
+                  if(userId != this.appUserdata.apportisUserId){
+
+                    this.checkInInfo();
+
+                  }
                 }
               });
               this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any, isAppointment: any) => {
