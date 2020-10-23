@@ -189,7 +189,7 @@ font-size: 14px;
   }
 
   .answer{
-    width: 140px;
+    width: auto;
     color: var(--background-primary);
     font-weight: bold;
   }
