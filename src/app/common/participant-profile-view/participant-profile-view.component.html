@@ -24,7 +24,7 @@
             </div>
             <div class="default-case-question" *ngFor="let data of patientDetails.questionAndAnswer; index as i">
               <span style="font-size: 12px;">{{data.questiontext}}</span><br>
-              <div>
+              <div style="padding-left: 2px;">
 
                 <ng-template #CategorytoolTip>
                   <div> {{data.joinedAnswer}}
@@ -76,7 +76,7 @@
 
     <span class="grid-icon"><i class="far fa-address-card mr-2 fosz" aria-hidden="true" ></i></span>
 
-  <label style="font-size: 11px !important; cursor: pointer; " class="icon-label">
+  <label style="font-size: 10px !important; cursor: pointer; " class="icon-label">
     {{'BasicInfo' | translateOrgSpecific}}
            </label> 
   </a>
@@ -84,8 +84,8 @@
 <div style="padding-bottom: 5px;">
   <a href="app/user/edit-profile/{{patientId}}/'generalQuestion'" title="General Questions" target="_blank">
 
-            <span class="grid-icon"> <i class="fas fa-qrcode mr-2 fosz"  aria-hidden="true"></i></span>
-           <label style="font-size: 11px !important; cursor: pointer; " class="icon-label">
+            <span class="grid-icon"> <i class="fas fa-qrcode mr-2   fosz"  aria-hidden="true"></i></span>
+           <label style="font-size: 10px !important; cursor: pointer; " class="icon-label">
             {{'GeneralQuestion' | translateOrgSpecific}}
            </label> 
   
@@ -95,7 +95,7 @@
           <a href="app/user/edit-profile/{{patientId}}/'Docs'" title="Documents" target="_blank">
 
         <span class="grid-icon"><i class="fas fa-file mr-2 fosz"   aria-hidden="true"></i></span>
-        <label style="font-size: 11px !important; cursor: pointer;" class="icon-label">
+        <label style="font-size: 10px !important; cursor: pointer;" class="icon-label">
           {{'Documents' | translateOrgSpecific}}         </label>
       </a>
     </div>
@@ -157,7 +157,7 @@
               <div class="caseHeading"><label>{{caseName}}</label></div>
               <div class="btnAlign">
 
-                <button class="btn btn-apportis-primary-theme " style="margin-left: 5px; width: 60px;" (click)="closeCase()"
+                <button class="btn btn-apportis-primary-theme padding-btn-ipad " style="margin-left: 5px; width: 60px;" (click)="closeCase()"
                   [disabled]="isButtonDisabled || caseId == 0">{{'Close' | translateOrgSpecific}}</button>
                 <button class="btn btn-apportis-primary-theme " style="margin-left: 5px; width: 60px;" (click)="EditCase(caseCode)"
                   [disabled]="isButtonDisabled || caseId == 0 || caseDetails.length == 0">{{'Edit' | translateOrgSpecific}}</button>

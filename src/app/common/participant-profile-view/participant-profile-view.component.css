@@ -9,7 +9,7 @@ margin-top: 8%;
   font-size: 14px !important
 }
 .fosz{
-font-size: 15px;
+font-size: 14px;
 }
 
 @media  (max-width: 1400px){
@@ -19,6 +19,15 @@ font-size: 15px;
     }
    
 }
+@media  (max-width: 1025px){
+  .padding-btn-ipad
+  {
+    margin-bottom: 5px !important; 
+  }
+ 
+}
+
+
 .col-md-7{
   padding-right: 0px !important;
   margin-right: 0px !important;
@@ -65,8 +74,20 @@ font-size: 15px;
   display:none;
  
 }
+.mr-2{
+  margin-right: .25rem !important;
+}
 
-@media  (max-width:1026px){
+@media  (max-width:1200px){
+
+.icon-label{
+  display: none;
+}
+.fosz{
+  font-size: 20px !important;
+}
+}
+@media  (max-width:1116px){
   
 
     .profileImg{

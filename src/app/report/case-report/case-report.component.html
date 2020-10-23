@@ -82,9 +82,9 @@
             <tr *ngFor="let rl of reportList; index as i">
               <td>{{rl.participantname}}</td>
               <td> {{rl.age}} </td>
-              <td>{{rl.caseType}}</td>
-              <td>{{rl.openDate}}</td>
-              <td>{{rl.closedDate}}</td>
+              <td>{{rl.caseType }}</td>
+              <td>{{rl.openDate | date: 'MM/dd/yyyy' }}</td>
+              <td>{{rl.closedDate | date: 'MM/dd/yyyy'}}</td>
               <td>{{rl.status}}</td>
               <td>{{rl.ageing ? rl.ageing : 0}}</td>
             </tr>
