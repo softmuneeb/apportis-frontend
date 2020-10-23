@@ -42,7 +42,7 @@ export class EditClinicComponent implements OnInit {
   newclinicAppointmentList: any[];
   associateAppointmentType: any[];
   appointmentTypesList: number[];
-  clinicId: number;
+  clinicId: number = 0;
   is_edit: boolean = false;
   @ViewChild("addressEl") addressElementRef: ElementRef;
 
@@ -62,13 +62,14 @@ export class EditClinicComponent implements OnInit {
     this.InitializeData();
     this.initDone = true;
     this.initializeGooglePlacesAutoComplete();
+  }
 
+  getAppointmentTypeList(clinicId){
     this.apptService.getOrgAppointmentList().subscribe(
       (data: any) => {
-
         this.clinicAppointmentList = data;
-        if (this.clinicId > 0) {
-          this.adminService.getAssosiateAppointmenttypeList(this.clinicId).subscribe(
+        if (clinicId > 0) {
+          this.adminService.getAssosiateAppointmenttypeList(clinicId).subscribe(
             (map: any) => {
               this.associateAppointmentType = map;
               if (this.associateAppointmentType.length > 0) {
@@ -83,16 +84,12 @@ export class EditClinicComponent implements OnInit {
               else {
                 this.newclinicAppointmentList = this.clinicAppointmentList;
               }
-
             })
         }
-
         else {
           this.newclinicAppointmentList = this.clinicAppointmentList;
         }
-      }
-    )
-
+      })
   }
 
 
@@ -105,6 +102,7 @@ export class EditClinicComponent implements OnInit {
           this.showClientBook = true;
         }
         this.route.params.subscribe(param => {
+          this.getAppointmentTypeList(param['clinic-id']);
           if (param['clinic-id']) {
             this.clinicId = param['clinic-id'];
             this.userService.getUserTimezone().subscribe(
