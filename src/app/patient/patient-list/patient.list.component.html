@@ -49,7 +49,9 @@
             </tr>
         </thead>
         <tbody>
-
+            <div *ngIf="patients.length == 0" style="padding-left: 15px;">
+                {{ 'NoRecordsFound' | translateOrgSpecific }}
+            </div>
             <tr *ngFor="let pl of patients; index as i">
                 <td> {{pl.firstName}} </td>
                 <td> {{pl.lastName}} </td>

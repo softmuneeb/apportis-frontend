@@ -22,7 +22,7 @@ declare var $: any;
 })
 export class PatientListComponent implements OnInit {
   public clinicList: any[] = [];
-  public patients: any[];
+  public patients: any[]=[];
   public patientName: string = '';
   public clinicId: number = 0;
   public patientNote: any = [];

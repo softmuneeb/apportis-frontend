@@ -148,11 +148,23 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       }
       this.schedule.scheduleHours = schedules;
 
-      this.scheduleService.saveSchedule(this.schedule).subscribe(() => {
+      this.scheduleService.saveSchedule(this.schedule).subscribe((data: any) => {
 
-        this.clearSchedule();
-        this.loadSchedules();
-        this.oldScheduleId = 0; //  for reset sheduleId
+        if (data.startEndDateError && data.startEndDateError != "") {
+
+          this.notifier.notify('error', 'You can not edit schedule, since it is already scheduled appointment on ' + this.datepipe.transform(new Date(data.startEndDateError), 'MM/dd/yyyy') + '');
+
+        }
+        else if (data.scheduleTimeError && data.scheduleTimeError != "") {
+          this.notifier.notify('error', 'You can not edit schedule, since it is already  scheduled appointment(s)  on ' + data.scheduleTimeError + '');
+
+        }
+        else {
+          this.clearSchedule();
+          this.loadSchedules();
+          this.oldScheduleId = 0; //  for reset sheduleId
+        }
+
 
       });
     }

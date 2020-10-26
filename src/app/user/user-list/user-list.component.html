@@ -34,7 +34,9 @@
           </tr>
         </thead>
         <tbody>
-
+          <div *ngIf="userList.length == 0" style="padding-left: 15px;">
+            {{ 'NoRecordsFound' | translateOrgSpecific }}
+        </div>
           <tr *ngFor="let ulObj of userList; index as i">
             <td> {{ulObj.firstName}} {{ulObj.lastName}} </td>
             <td> {{ulObj.email}} </td>
