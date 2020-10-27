@@ -412,7 +412,7 @@
     "ApplicationLogo": "Header Logo Size",
     "HeightInPixels": "Height (in pixels)",
     "Summary": "Summary",
-    "ParticipantVisibilityerror": "Participants are not listed,please change participant visibility",
+    "ParticipantVisibilityerror": "Clients are not listed,please change participant visibility",
     "WidthIinPixels": "Width (in pixels)",
     "AppLogoHeightErr": "Height should not exceed 50px",
     "AppLogoWidthtErr": "Width should not exceed 130px",
@@ -464,6 +464,6 @@
     "InvitationExpired2": " Please contact the administrator for assistance.",
     "AppoinmentConnectCaseManagerErrorMessage": "This appointment has been cancelled, you can not connect to a Client",
     "AppoinmentConnectParticipantErrorMessage": "This appointment has been cancelled, you can not connect to a Clinician",
-    "MultipleParticipantSelectError": "Multiple participants cannot be selected"
+    "MultipleParticipantSelectError": "You can not select the multiple clients for one appointment"
 
 }
