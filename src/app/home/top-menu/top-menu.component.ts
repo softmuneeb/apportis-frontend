@@ -146,6 +146,9 @@ export class TopMenuComponent implements OnInit {
               this.getPatientCount();
             }
           });
+          //clinician checkin
+          this.clinicianCheckIn();
+
           ///clinician disconnected
           this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any) => {
             if (objResult) {
@@ -617,7 +620,6 @@ export class TopMenuComponent implements OnInit {
         //get initialize the apportis connection
         if (this.role == Role.Patient || this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Constants.Participants) {
           this.apportisService.iniitializeHub();
-          this.clinicianCheckIn();
           this.getPatientCount();
         }
       }
