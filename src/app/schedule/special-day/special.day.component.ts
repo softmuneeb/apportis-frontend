@@ -120,11 +120,11 @@ export class SpecialDayComponent implements OnInit {
                 if (data.holidayError && data.holidayError != "") {
 
                     if (data.specialDayId > 0) {
-                        this.notifier.notify('error', 'You can not edit special day , since it is already scheduled appointment on ' + this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + '');
+                        this.notifier.notify('error', 'You can not edit special day , since it is already associated appointment(s) on ' + this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + '');
 
                     }
                     else {
-                        this.notifier.notify('error', 'You can not create holiday, since it is already scheduled appointment on ' + this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + '');
+                        this.notifier.notify('error', 'You can not create holiday, since it is already scheduled appointment(s) on ' + this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + '');
 
                     }
 
@@ -132,11 +132,11 @@ export class SpecialDayComponent implements OnInit {
                 }
                 else if (data.specialDayError && data.specialDayError != "") {
                     if (data.specialDayId > 0) {
-                        this.notifier.notify('error', 'You can not edit special day , since it is already scheduled appointment on ' + this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy') + ',  '+ data.timeError);
+                        this.notifier.notify('error', 'You can not edit special day , since it is already scheduled appointment(s) on ' + this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy') + ',  '+ data.timeError);
 
                     }
                     else {
-                        this.notifier.notify('error', 'You can not create special day, since it is already scheduled appointment on ' + this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy')+ ' ,  '+data.timeError);
+                        this.notifier.notify('error', 'You can not create special day, since it is already scheduled appointment(s) on ' + this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy')+ ' ,  '+data.timeError);
 
                     }
                 }
