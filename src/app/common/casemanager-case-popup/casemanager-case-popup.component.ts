@@ -94,43 +94,33 @@ export class CasemanagerCasePopupComponent implements OnInit {
 
   CardClick(data) {
     let is_sameuserId = false; //ensure selected  cases  are to the  same patient 
-
     const index = this.participantlist.indexOf(data)
-
     if (this.selectedCases.length > 0) {
       const found = this.selectedCases.find(ele => ele.participantId == data.participantId);
       if (found) {
         is_sameuserId = true;
-
       }
-
-
+      else{
+        this.notifier.notify('error', this.translateOrgSpecific.transform("MultipleParticipantSelectError"));
+      }
     }
     else {
       this.selectedCases.push(data);
       this.participantlist[index].isHighlight = true;
-
     }
-
 
     // Return Selected array
     if (is_sameuserId) {
-
-
       const selectedCases_index = this.selectedCases.indexOf(data)
-
       const found = this.selectedCases.find(ele => ele.case_id == data.case_id);
       if (found) {
         this.selectedCases.splice(selectedCases_index, 1);
         this.participantlist[index].isHighlight = false;
-
       }
       else {
         this.selectedCases.push(data)
         this.participantlist[index].isHighlight = true;
-
       }
-
       //Card select or not(color change)
     }
 

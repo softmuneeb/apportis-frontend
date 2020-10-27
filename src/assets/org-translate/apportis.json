@@ -463,6 +463,7 @@
     "InvitationExpired": "We are unable to process this request because the link has expired or is no longer valid.",
     "InvitationExpired2": " Please contact the administrator for assistance.",
     "AppoinmentConnectCaseManagerErrorMessage": "This appointment has been cancelled, you can not connect to a Client",
-    "AppoinmentConnectParticipantErrorMessage": "This appointment has been cancelled, you can not connect to a Clinician"
+    "AppoinmentConnectParticipantErrorMessage": "This appointment has been cancelled, you can not connect to a Clinician",
+    "MultipleParticipantSelectError": "Multiple participants cannot be selected"
 
 }
