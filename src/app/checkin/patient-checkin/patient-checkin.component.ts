@@ -115,20 +115,22 @@ export class PatientCheckinComponent implements OnInit {
   checkEmptyWaitingRoom() {
     var message = Constants.Clinician;
     if (this.userService.CurrentUser) {
-      if (this.userService.CurrentUser.isCaseManagement)
+      if (this.userService.CurrentUser.isCaseManagement){
         this.isCaseManagement = true;
-      message = Constants.CaseManager;
-      this.msgbox.alert('Your request to connect to a ' + message + ' is not successful, please try again later.', '', ((res) => {
+        message = Constants.CaseManager;
+      }
+      this.msgbox.alert('The waiting room is full or we are unable to process your request.Please try again later.', '', ((res) => {
         this.router.navigate(['/app/dashboard']);
       }));
     }
     else {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.isCaseManagement)
+          if (this.userService.CurrentUser.isCaseManagement){
             this.isCaseManagement = true
-          message = Constants.CaseManager;
-          this.msgbox.alert('Your request to connect to a ' + message + ' is not successful, please try again later.', '', ((res) => {
+            message = Constants.CaseManager;
+          }
+          this.msgbox.alert('The waiting room is full or we are unable to process your request.Please try again later.', '', ((res) => {
             this.router.navigate(['/app/dashboard']);
           }));
           userLoaded.unsubscribe();
