@@ -115,9 +115,37 @@ export class SpecialDayComponent implements OnInit {
             this.specialDay.events = schedules;
 
 
-            this.scheduleService.saveSpecialDay(this.specialDay).subscribe(() => {
-                this.clearSpecialDay();
-                this.loadSpecialDays();
+            this.scheduleService.saveSpecialDay(this.specialDay).subscribe((data: any) => {
+
+                if (data.holidayError && data.holidayError != "") {
+
+                    if (data.specialDayId > 0) {
+                        this.notifier.notify('error', 'You can not edit special day , since it is already scheduled appointment on ' + this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + '');
+
+                    }
+                    else {
+                        this.notifier.notify('error', 'You can not create holiday, since it is already scheduled appointment on ' + this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + '');
+
+                    }
+
+
+                }
+                else if (data.specialDayError && data.specialDayError != "") {
+                    if (data.specialDayId > 0) {
+                        this.notifier.notify('error', 'You can not edit special day , since it is already scheduled appointment on ' + this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy') + ',  '+ data.timeError);
+
+                    }
+                    else {
+                        this.notifier.notify('error', 'You can not create special day, since it is already scheduled appointment on ' + this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy')+ ' ,  '+data.timeError);
+
+                    }
+                }
+                else {
+                    this.clearSpecialDay();
+                    this.loadSpecialDays();
+                }
+
+
             });
         }
     }
@@ -186,10 +214,7 @@ export class SpecialDayComponent implements OnInit {
                 this.addEvent(info.events[i], this.viewDate);
             }
             this.refresh.next();
-            if (this.isExist) {
-                this.notifier.notify('warning', this.orgSpecificPipe.transform("WarningMessageForEditSpecialdayRelatedAppoinment"));
-
-            }
+      
         });
     }
 
