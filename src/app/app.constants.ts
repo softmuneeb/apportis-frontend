@@ -35,7 +35,7 @@ export class Constants {
     public static Link = "Link";
     public static pdfType = "pdf";
     public static InternalDocType = "Internal";
-
+    public static Clinic="clinic";
     
     
 
@@ -44,7 +44,7 @@ export class Constants {
     public static Participants="Participant";
     public static Client="Client";
     public static CaseManager="Case Manager";
-
+    public static DropInCenter="drop-in center";
     //CAA ORGS
     public static LancasterFairfieldCAA="Lancaster-Fairfield Community Action Agency";
     

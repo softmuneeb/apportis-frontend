@@ -113,11 +113,13 @@ export class PatientCheckinComponent implements OnInit {
   }
 
   checkEmptyWaitingRoom() {
-    var message = Constants.Clinician;
+    var clinican = Constants.Clinician;
+    var location=Constants.Clinic;
     if (this.userService.CurrentUser) {
       if (this.userService.CurrentUser.isCaseManagement){
         this.isCaseManagement = true;
-        message = Constants.CaseManager;
+        clinican = Constants.CaseManager;
+        location=Constants.DropInCenter;
       }
       this.msgbox.alert('The waiting room is full or we are unable to process your request.Please try again later.', '', ((res) => {
         this.router.navigate(['/app/dashboard']);
@@ -128,7 +130,8 @@ export class PatientCheckinComponent implements OnInit {
         if (this.userService.CurrentUser) {
           if (this.userService.CurrentUser.isCaseManagement){
             this.isCaseManagement = true
-            message = Constants.CaseManager;
+            clinican = Constants.CaseManager;
+            location=Constants.DropInCenter;
           }
           this.msgbox.alert('The waiting room is full or we are unable to process your request.Please try again later.', '', ((res) => {
             this.router.navigate(['/app/dashboard']);
