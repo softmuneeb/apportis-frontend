@@ -40,7 +40,9 @@ export class ApportisHubService {
             .withUrl(url)
             .build();
         this._connection.start().then(() => {
+            console.log("Connection initilized....");
             this._isConnected = true;
+            this._connection.send("start_connection");
             if (this.userService.isReadyForEmergency) {
                 this.userService.enableEmergency(true).subscribe();
             }
@@ -63,7 +65,6 @@ export class ApportisHubService {
             }
         });
     }
-
     public sendMessage(event: string, data?: any) {
         if (this._connection) {
             if (data)
@@ -74,10 +75,12 @@ export class ApportisHubService {
     }
 
     public closeConenction() {
-        if(this._isConnected!=undefined)
-          this._isConnected = false;
-        if(this._connection!=undefined)
-           this._connection.stop();
+        if (this._isConnected != undefined)
+            this._isConnected = false;
+        if (this._connection != undefined){
+            this._connection.send("close_connection");
+            this._connection.stop();
+        }
     }
 
 
