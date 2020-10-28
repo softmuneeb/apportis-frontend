@@ -124,6 +124,10 @@ export class ClinicAvailabilityComponent implements OnInit {
         this.notifier.notify('success', this.orgSpecificPipe.transform("ClinicScheduleDeleteSuccessMessage"));
         this.loadSchedules(this.clinicId);
       }
+      else {
+        this.notifier.notify('error', 'You can not delete this  clinic schedule , since it is already associated with existing waitingroom checkin(s)!');
+
+      }
       this.deleteConfirm = false;
       this.clearSchedule();
     });
@@ -156,11 +160,17 @@ export class ClinicAvailabilityComponent implements OnInit {
       }
       this.schedule.scheduleHours = schedules;
 
-      this.clinicHourService.saveSchedule(this.schedule).subscribe(() => {
+      this.clinicHourService.saveSchedule(this.schedule).subscribe((data: any) => {
+        if (data.startEndDateError && data.startEndDateError != "") {
+          this.notifier.notify('error', 'You can not create/edit clinic  schedule  , since it is already associated with existing waitingroom checkin(s) on ' + this.datepipe.transform(new Date(data.startEndDateError), 'MM/dd/yyyy') + '.');
 
-        this.clearSchedule();
-        this.loadSchedules(this.clinicId);
-        this.oldScheduleId = 0; //  for reset sheduleId
+        }
+        else {
+          this.clearSchedule();
+          this.loadSchedules(this.clinicId);
+          this.oldScheduleId = 0; //  for reset sheduleId
+        }
+
       });
     }
   }

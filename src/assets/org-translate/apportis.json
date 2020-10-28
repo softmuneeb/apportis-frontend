@@ -67,7 +67,7 @@
     "CheckIn": "Check-In",
     "Position": "Position",
     "Leave": "Leave",
-    "LeaveWaitingRoomConfirmMsg": "Are you sure , you want to leave this waiting room?",
+    "LeaveWaitingRoomConfirmMsg": "Are you sure that , you want to leave this waiting room?",
     "SelectClinician": "Select clinician",
     "CheckinSavedMsg": "Your checkin has been saved!",
     "ClinicianMeetingWithOtherParticipantsMsg": "The Clinician is currently meeting with other clients, please schedule an appointment for a different date or try again later.",
@@ -464,6 +464,7 @@
     "InvitationExpired2": " Please contact the administrator for assistance.",
     "AppoinmentConnectCaseManagerErrorMessage": "This appointment has been cancelled, you can not connect to a Client",
     "AppoinmentConnectParticipantErrorMessage": "This appointment has been cancelled, you can not connect to a Clinician",
-    "MultipleParticipantSelectError": "You can not select the multiple clients for one appointment"
+    "MultipleParticipantSelectError": "You can not select the multiple clients for one appointment",
+    "NoAvailableHours": "No available hours."
 
 }

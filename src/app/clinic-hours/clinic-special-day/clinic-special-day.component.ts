@@ -206,9 +206,35 @@ export class ClinicSpecialDayComponent implements OnInit {
         schedules.push(schedule);
       }
       this.specialDay.events = schedules;
-      this.clinicHourService.saveSpecialDay(this.specialDay).subscribe(() => {
-        this.clearSpecialDay();
-        this.loadSpecialDays(this.clinicId);
+      this.clinicHourService.saveSpecialDay(this.specialDay).subscribe((data: any) => {
+        if (data.holidayError && data.holidayError != "") {
+
+          if (data.specialDayId > 0) {
+            this.notifier.notify('error', 'You can not edit special day , since it is already associated with existing waitingRoom checkin(s) on ' + this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + '');
+
+          }
+          else {
+            this.notifier.notify('error', 'You can not create holiday, since it is already associated with existing waitingRoom checkin(s) on ' + this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + '');
+
+          }
+
+
+        }
+        else if (data.specialDayError && data.specialDayError != "") {
+          if (data.specialDayId > 0) {
+            this.notifier.notify('error', 'You can not edit special day , since it is already associated with existing waitingRoom checkin(s) on' + this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy') + ',  ');
+
+          }
+          else {
+            this.notifier.notify('error', 'You can not create special day, since it is already associated with existing waitingRoom checkin(s) on ' + this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy'));
+
+          }
+        }
+        else {
+
+          this.clearSpecialDay();
+          this.loadSpecialDays(this.clinicId);
+        }
       });
     }
   }
@@ -242,7 +268,7 @@ export class ClinicSpecialDayComponent implements OnInit {
         this.clearSpecialDay();
       }
       else {
-        this.notifier.notify('error', this.orgSpecificPipe.transform("DeleteSpecialdayErrorMessageRelatedAppoinment"));
+        this.notifier.notify('error', 'you can not delete this special day , since it is already associated with existing  waitingroom checkin(s)!.');
 
       }
       this.deleteConfirm = false;

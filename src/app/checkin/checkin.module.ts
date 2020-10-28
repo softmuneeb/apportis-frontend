@@ -7,6 +7,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppointmentService } from '../appointment/appointment.service';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { TooltipModule } from 'ngx-tooltip';
+import { EmptyClinicsMsgPopoupComponent } from './empty-clinics-msg-popoup/empty-clinics-msg-popoup.component';
 @NgModule({
   imports: [
     CommonModule,
@@ -19,10 +20,13 @@ import { TooltipModule } from 'ngx-tooltip';
   ],
   declarations: [
     PatientCheckinComponent,
+    EmptyClinicsMsgPopoupComponent,
   ],
   providers: [
     
     AppointmentService
   ],
+  entryComponents: [EmptyClinicsMsgPopoupComponent],
+
 })
 export class CheckinModule { }

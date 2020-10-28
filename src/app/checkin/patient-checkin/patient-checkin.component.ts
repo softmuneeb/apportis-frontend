@@ -16,6 +16,7 @@ import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.component';
 import { DatePipe } from '@angular/common';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
+import { EmptyClinicsMsgPopoupComponent } from '../empty-clinics-msg-popoup/empty-clinics-msg-popoup.component';
 
 
 @Component({
@@ -50,7 +51,8 @@ export class PatientCheckinComponent implements OnInit {
   clinicLabelPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
   currentDt: any = new Date();
   clinicIdList: any = [];
-
+  EmptyClinicDetails: any = [];
+  orgName: string;
 
   constructor(private router: Router,
     private adminService: AdminService,
@@ -64,6 +66,7 @@ export class PatientCheckinComponent implements OnInit {
     private translateOrgSpecific: TranslateOrgSpecificPipe,
     private modalService: NgbModal,
 
+
   ) { }
 
   ngOnInit() {
@@ -75,72 +78,92 @@ export class PatientCheckinComponent implements OnInit {
   getclinicSchedule() {
     this.clinicianPlaceHolder = this.translateOrgSpecific.transform("SelectClinician");
     this.checkinService.getclinicSchedule(this.patientCheckinData).subscribe((info: any) => {
-      this.clinicIdList = info;
-      if (this.clinicIdList.length > 0) {
-        this.getOrganisationDetails();
-        this.getClinicList();
-        let connected = this.apportisHubservice.connected.subscribe((status) => {
-          if (status && this.apportisHubservice.connection) {
-            if (this.apportisHubservice.connection) {
-              this.apportisHubservice.connection.on('patientnotify', (objAppt: any,iscancel:any,userId:any) => {
-                if (objAppt) {
-                  if(userId != this.appUserdata.apportisUserId){
+      if (info) {
+        this.orgName = info.orgName;
 
-                    this.checkInInfo();
+        this.clinicIdList = info.clinicIdList;
+        this.EmptyClinicDetails = info.clinicEmptyInfo;
 
+        if (this.clinicIdList.length > 0) {
+          this.getOrganisationDetails();
+          this.getClinicList();
+          let connected = this.apportisHubservice.connected.subscribe((status) => {
+            if (status && this.apportisHubservice.connection) {
+              if (this.apportisHubservice.connection) {
+                this.apportisHubservice.connection.on('patientnotify', (objAppt: any, iscancel: any, userId: any) => {
+                  if (objAppt) {
+                    if (userId != this.appUserdata.apportisUserId) {
+
+                      this.checkInInfo();
+
+                    }
                   }
-                }
-              });
-              this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any, isAppointment: any) => {
-                if (objResult && !isAppointment) {
-                  this.caseIdList = "";
-                  this.selectedCases = null;
-                  this.getOrganisationDetails();
-                  this.is_availabel_checkininfo = false;
-                }
-              });
+                });
+                this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any, isAppointment: any) => {
+                  if (objResult && !isAppointment) {
+                    this.caseIdList = "";
+                    this.selectedCases = null;
+                    this.getOrganisationDetails();
+                    this.is_availabel_checkininfo = false;
+                  }
+                });
+              }
+              if (connected)
+                connected.unsubscribe();
             }
-            if (connected)
-              connected.unsubscribe();
-          }
-        });
+          });
 
+        }
+        else {
+          this.checkEmptyWaitingRoom();
+        }
       }
-      else {
-        this.checkEmptyWaitingRoom();
-      }
-    })
+    });
   }
 
   checkEmptyWaitingRoom() {
     var clinican = Constants.Clinician;
-    var location=Constants.Clinic;
+    var location = Constants.Clinic;
     if (this.userService.CurrentUser) {
-      if (this.userService.CurrentUser.isCaseManagement){
+      if (this.userService.CurrentUser.isCaseManagement) {
         this.isCaseManagement = true;
         clinican = Constants.CaseManager;
-        location=Constants.DropInCenter;
+        location = Constants.DropInCenter;
       }
-      this.msgbox.alert('The waiting room is full or we are unable to process your request.Please try again later.', '', ((res) => {
-        this.router.navigate(['/app/dashboard']);
-      }));
+
+      this.EmptyMessagePopup();
+
     }
     else {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.isCaseManagement){
+          if (this.userService.CurrentUser.isCaseManagement) {
             this.isCaseManagement = true
             clinican = Constants.CaseManager;
-            location=Constants.DropInCenter;
+            location = Constants.DropInCenter;
           }
-          this.msgbox.alert('The waiting room is full or we are unable to process your request.Please try again later.', '', ((res) => {
-            this.router.navigate(['/app/dashboard']);
-          }));
+
+          this.EmptyMessagePopup();
+
           userLoaded.unsubscribe();
         }
       })
     }
   }
+
+  EmptyMessagePopup() {
+
+    const dialogRef = this.modalService.open(EmptyClinicsMsgPopoupComponent, this.modalOption);
+    dialogRef.componentInstance.Emptydata = this.EmptyClinicDetails;
+    dialogRef.componentInstance.orgName = this.orgName;
+
+    dialogRef.result.then((result) => {
+      if (result) {
+      }
+    });
+
+  }
+
   checkCaseManagementOrgansation() {
     if (this.userService.CurrentUser) {
       if (this.userService.CurrentUser.isCaseManagement)
