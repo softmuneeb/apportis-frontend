@@ -79,6 +79,9 @@
             </tr>
           </thead>
           <tbody>  
+            <div *ngIf="clientRelation.length == 0" style="padding-left: 15px;">
+              {{ 'NoRecordsFound' | translateOrgSpecific }}
+          </div>
             <tr *ngFor="let ulObj of clientRelation; index as i">
               <td> {{ulObj.userName}}</td>
               <td> {{ulObj.relationName}} </td>

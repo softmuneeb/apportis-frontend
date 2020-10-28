@@ -21,7 +21,9 @@
       </tr>
     </thead>
     <tbody>
-
+      <div *ngIf="clinicList.length == 0" style="padding-left: 15px;">
+        {{ 'NoRecordsFound' | translateOrgSpecific }}
+    </div>
       <tr *ngFor="let clList of clinicList; index as i">
         <td> {{clList.clinicName}} </td>
         <td><label *ngIf="clList.address"> {{clList.address.city}} </label></td>

@@ -24,6 +24,9 @@
       </tr>
     </thead>
     <tbody>
+      <div *ngIf="resourceCategoryList.length == 0" style="padding-left: 15px;">
+        {{ 'NoRecordsFound' | translateOrgSpecific }}
+    </div>
       <tr *ngFor="let element of resourceCategoryList; let i = index">
         <td class="col1"> {{element.categoryName}} </td>
         <td class=" col2"> {{element.description}}</td>
