@@ -43,9 +43,9 @@ export class ApportisHubService {
             console.log("Connection initilized....");
             this._isConnected = true;
             this._connection.send("start_connection");
-            if (this.userService.isReadyForEmergency) {
-                this.userService.enableEmergency(true).subscribe();
-            }
+            // if (this.userService.isReadyForEmergency) {
+            //     this.userService.enableEmergency(true).subscribe();
+            // }
             this.connectLoader.next(true);
 
             this._connection.onclose(error => {
