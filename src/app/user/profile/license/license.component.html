@@ -15,7 +15,7 @@
           <div class="col-md-7 form-group">
             <ejs-dropdownlist name="state_Id" [dataSource]='stateList' required #state_Id="ngModel" id="state_Id"
               [fields]="{text: 'name', value: 'stateId'}" placeholder="Select" [(ngModel)]="stateId"
-              (select)="onStateChange($event)" [class.is-invalid]="state_Id.invalid && state_Id.touched">
+              (change)="onStateChange($event)" [class.is-invalid]="state_Id.invalid && state_Id.touched">
             </ejs-dropdownlist>
             <span class="error-label" *ngIf="isExist">{{ 'LicenseNumberExistsMessage' | translateOrgSpecific }}</span>
           </div>

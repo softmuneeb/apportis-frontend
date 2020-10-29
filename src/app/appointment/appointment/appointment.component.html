@@ -63,7 +63,7 @@
     <div class="col-md-3  " *ngIf="!is_client && !isCaseManagement">
       <label>{{ 'Client' | translateOrgSpecific }}:</label>
       <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
-        (select)="patientChange($event.itemData.patientId)" [fields]="{ text: 'displayName', value: 'patientId' }"
+        (change)="patientChange($event.itemData.patientId)" [fields]="{ text: 'displayName', value: 'patientId' }"
         [placeholder]=clientPlaceHolder></ejs-dropdownlist>
     </div>
 
@@ -73,7 +73,7 @@
       <label class="control-label" for="role">{{'Clinics' | translateOrgSpecific}}:</label>
       <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
         [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]=clinicLabelPlaceHolder
-        (select)="getClinicAppointmentType($event)"></ejs-dropdownlist>
+        (change)="getClinicAppointmentType($event)"></ejs-dropdownlist>
 
       <!-- <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
         [valueField]="'clinicId'" [dataSource]="clinicList" [(ngModel)]="clinicList"
@@ -154,14 +154,14 @@
         <label>{{ 'Client' | translateOrgSpecific }}:</label>
         <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
           [fields]="{ text: 'displayName', value: 'patientId' }" [placeholder]=clientPlaceHolder
-          (select)="patientChange($event.itemData.patientId)"></ejs-dropdownlist>
+          (change)="patientChange($event.itemData.patientId)"></ejs-dropdownlist>
       </div>
 
       <div class="col-md-4">
         <label class="control-label" for="role">{{'Clinics' | translateOrgSpecific}}:</label>
         <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
           [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]=clinicLabelPlaceHolder
-          (select)="getClinicAppointmentType($event)"></ejs-dropdownlist>
+          (change)="getClinicAppointmentType($event)"></ejs-dropdownlist>
 
         <!-- <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
           [valueField]="'clinicId'" [dataSource]="clinicList" [(ngModel)]="clinicList"

@@ -3,7 +3,7 @@
 </div>
 <div  class="col-md-6" style="margin-bottom: 10px;">
   <label>{{'Category' | translateOrgSpecific}}</label>
-  <ejs-dropdownlist [dataSource]='actionTypeList' [(ngModel)]="actionTypeId" (select)="actionTypeChange($event.itemData.actionTypeId)"
+  <ejs-dropdownlist [dataSource]='actionTypeList' [(ngModel)]="actionTypeId" (change)="actionTypeChange($event.itemData.actionTypeId)"
     [fields]="{ text: 'actionTypeName', value: 'actionTypeId' }" [placeholder]=actionTypePlaceHolder [value]="actionTypeId"></ejs-dropdownlist>
 </div>
 <div class="col-md-11">

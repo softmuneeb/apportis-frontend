@@ -42,7 +42,7 @@
           <div class="col-md-12">
             <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
               [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]=clinicLabelPlaceHolder
-              (select)="getClinicAppointmentType($event)"></ejs-dropdownlist>
+              (change)="getClinicAppointmentType($event)"></ejs-dropdownlist>
           </div>
         </div>
 
