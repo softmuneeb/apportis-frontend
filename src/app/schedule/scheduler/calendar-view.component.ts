@@ -151,14 +151,14 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.scheduleService.saveSchedule(this.schedule).subscribe((data: any) => {
 
         if (data.startEndDateError && data.startEndDateError != "") {
+          this.notifier.notify('error', this.orgSpecificPipe.transform("ErrorMessageForEditScheduleRelatedAppoinment") +" "+this.datepipe.transform(new Date(data.startEndDateError), 'MM/dd/yyyy'));
 
-          this.notifier.notify('error', 'You can not edit schedule, since it is already scheduled appointment on ' + this.datepipe.transform(new Date(data.startEndDateError), 'MM/dd/yyyy') + '');
 
         }
 
         else if (data.scheduleTimeError && data.scheduleTimeError != "") {
-          this.notifier.notify('error', 'You can not edit schedule, since it is already  scheduled appointment(s)  on ' + data.scheduleTimeError);
-
+          this.notifier.notify('error', this.orgSpecificPipe.transform("ErrorMessageForEditScheduleRelatedAppoinment") +" "+data.scheduleTimeError);
+                             
         }
         else {
           this.clearSchedule();
@@ -325,7 +325,6 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
           {
             label: '<i class="fas fa-fw fa-times"></i>',
             onClick: ({ event }: { event: CalendarEvent }): void => {
-              debugger;
               var scheduleId = this.scheduleId;
               var dayofWeek = event.start.getDay();
               this.scheduleService.deleteScheduleCheckAnyAppointmentOnDay(scheduleId, dayofWeek).subscribe((data: any) => {

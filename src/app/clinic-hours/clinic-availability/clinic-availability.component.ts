@@ -125,7 +125,7 @@ export class ClinicAvailabilityComponent implements OnInit {
         this.loadSchedules(this.clinicId);
       }
       else {
-        this.notifier.notify('error', 'You can not delete this  clinic schedule , since it is already associated with existing waiting room checkin(s)!');
+        this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotdeletethisclinicschedules") );
 
       }
       this.deleteConfirm = false;
@@ -162,7 +162,7 @@ export class ClinicAvailabilityComponent implements OnInit {
 
       this.clinicHourService.saveSchedule(this.schedule).subscribe((data: any) => {
         if (data.startEndDateError && data.startEndDateError != "") {
-          this.notifier.notify('error', 'You can not create/edit clinic  schedule  , since it is already associated with existing waiting room checkin(s) on ' + this.datepipe.transform(new Date(data.startEndDateError), 'MM/dd/yyyy') + '.');
+          this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannoteditthisschedule") +"  "+this.datepipe.transform(new Date(data.startEndDateError), 'MM/dd/yyyy') + " "+this.orgSpecificPipe.transform("SinceParticpiantsarealreadycheckedintothewaitingroom") );
 
         }
         else {
@@ -271,7 +271,6 @@ export class ClinicAvailabilityComponent implements OnInit {
             label: '<i class="fas fa-fw fa-times"></i>',
             onClick: ({ event }: { event: CalendarEvent }): void => {
               // if (this.isExist) {
-              //   this.notifier.notify('error', this.orgSpecificPipe.transform("ErrorMessageScheduleDeleteRelatedAppoinment"));
               // }
               // else {
               this.events = this.events.filter(iEvent => iEvent !== event);

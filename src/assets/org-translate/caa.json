@@ -254,11 +254,9 @@
     "UniqueNameErrorMessage": "Please provide a unique name!.",
     "UniqueDateErrorMessage": "Please select another date.",
     "SpecialDayDeletedSuccessmessage": "Special day has been deleted.",
-    "DeleteSpecialdayErrorMessageRelatedAppoinment": "You can not delete this special day , since it is already associated with existing appointment(s)!",
-    "WarningMessageForEditSpecialdayRelatedAppoinment": "You can not edit this special day , since it is already associated with existing appointment(s)!",
     "DeleteScheduleDayMessage": "Are you sure that you want to delete this schedule ?",
     "ScheduleDeleteSuccessMessage": "Appointment schedule has been deleted.",
-    "ErrorMessageScheduleDeleteRelatedAppoinment": "You can not delete this schedule , since it is already associated with existing appointment(s) ",
+    "ErrorMessageScheduleDeleteRelatedAppoinment": "You can not delete this schedule ,  since you have scheduled appointment(s).",
     "ErrorMessageClinicianScheduleDeleteRelatedAppoinment": "You can not delete this schedule , since it is already associated with existing appointment(s) on ",
     "DateOverlappedError": "Date overlapped. Please select another date range.",
     "WarningMessageForEditScheduleRelatedAppoinment": "You can not edit schedule  , since it is already associated with existing appointment(s)!",
@@ -467,5 +465,16 @@
     "AppoinmentConnectCaseManagerErrorMessage": "This appointment has been cancelled, you can not connect to a Participant",
     "AppoinmentConnectParticipantErrorMessage": "This appointment has been cancelled, you can not connect to a Case Manager",
     "MultipleParticipantSelectError": "You can not select the multiple participants for one appointment",
-    "NoAvailableHours": "No Available Hours."
+    "NoAvailableHours": "No Available Hours.",
+    "ErrorMessageForEditScheduleRelatedAppoinment": "You can not edit this schedule, since you have scheduled appointment(s) on ",
+    "Youcannotcreateaholidayon":" You can not create a holiday on ",
+    "SinceThereAreAppointmentsAlreadyScheduled":" since there are appointment(s) already scheduled.",
+    "Youcannotcreateaspecialdayon":"You can not create a special day on ",
+    "Youcannoteditthespecialdayon":"You can not edit the special day on ",
+    "Sincethereisanappointmentscheduledat":"since there is an appointment scheduled at ",
+    "SinceParticpiantsarealreadycheckedintothewaitingroom":"since Particpiant(s) are already checked-in to the waiting room.",
+    "Youcannoteditthisschedule":"You can not create/edit location schedule on ",
+    "DeleteSpecialdayErrorMessageRelatedAppoinment": "You can not delete this special day ,   since you have scheduled appointment(s)!.",
+    "Youcannotdeletethisclinicschedules":" You can not delete this location schedule, since Client(s) are already checked-in to the waiting room."
+
 }
