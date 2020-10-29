@@ -43,4 +43,9 @@ export class ScheduleService {
     public deleteSpecialDay(specialDayId) {
         return this.http.delete(this.baseUrl + '/schedule/specialday?specialDayId=' + specialDayId);
     }
+
+    public deleteScheduleCheckAnyAppointmentOnDay(schId,weekofday) {
+        return this.http.get(this.baseUrl + '/schedule/deleteScheduleCheckAnyAppointmentOnDay?schId=' + schId+'&weekofday='+weekofday);
+    }
+    
 }
