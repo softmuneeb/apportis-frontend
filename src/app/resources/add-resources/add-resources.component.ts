@@ -128,24 +128,7 @@ export class AddResourcesComponent implements OnInit {
   getTargetList() {
     this.resourceService.getTargetList().subscribe((list: any) => {
       if (list) {
-        list.forEach(element => {
-
-          element.value = this.orgSpecificPipe.transform(element.value);
-          if (this.is_university) {
-
-            if (element.value != Constants.Both) {
-              this.resourceTargetList.push(element);
-            }
-          }
-          else {
-            if (element.value != Constants.All && element.value != Constants.Family) {
-              this.resourceTargetList.push(element);
-            }
-
-
-          }
-
-        });
+this.resourceTargetList=list;
 
       }
       //load category
