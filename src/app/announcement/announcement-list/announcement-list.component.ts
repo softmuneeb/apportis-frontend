@@ -12,7 +12,7 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 export class AnnouncementListComponent implements OnInit {
 
   items: any[] = [];
-  announcementList: AnnouncementInfo[];
+  announcementList: AnnouncementInfo[]=[];
 
   deleteConfirm: boolean = false;
   itemTobeDeleted: AnnouncementInfo;

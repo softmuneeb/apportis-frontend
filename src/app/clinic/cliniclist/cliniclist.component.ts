@@ -15,7 +15,7 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 export class ClinicListComponent implements OnInit {
 
 
-  clinicList: ClinicInfo[];
+  clinicList: ClinicInfo[]=[];
 
   //confirmation check and item for deleting clinic
   deleteConfirm: boolean = false;
