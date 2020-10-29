@@ -125,16 +125,5 @@ export class MultiSelectDropdownComponent implements OnInit {
         this.onChangeCallback(newValue);
    }
 
- 
-   onSelectAll(event) {
-        var fullDataIdList: any[] = []
-        if (event.isChecked) {
-            for (let key in this.dataSource) {
-                fullDataIdList.push(this.dataSource[key][this.valueField]);
-            }
-            this.onChangeCallback(fullDataIdList);
-           
-        }       
-    }
   
 }

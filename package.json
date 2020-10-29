@@ -27,7 +27,7 @@
     "@ng-bootstrap/ng-bootstrap": "^4.2.2",
     "@opentok/client": "^2.15.9",
     "@syncfusion/ej2-angular-buttons": "^16.4.42",
-    "@syncfusion/ej2-angular-dropdowns": "^16.4.46",
+    "@syncfusion/ej2-angular-dropdowns": "^17.1.38",
     "@syncfusion/ej2-angular-inputs": "^16.4.46",
     "@syncfusion/ej2-angular-richtexteditor": "^16.4.46",
     "@types/googlemaps": "^3.30.16",
