@@ -128,7 +128,7 @@ export class AddResourcesComponent implements OnInit {
   getTargetList() {
     this.resourceService.getTargetList().subscribe((list: any) => {
       if (list) {
-this.resourceTargetList=list;
+        this.resourceTargetList = list;
 
       }
       //load category
