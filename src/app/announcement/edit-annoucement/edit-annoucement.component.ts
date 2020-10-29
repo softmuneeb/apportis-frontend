@@ -66,24 +66,7 @@ export class EditAnnoucementComponent implements OnInit {
   getTargetList() {
     this.resourceService.getTargetList().subscribe((list: any) => {
       if (list) {
-        list.forEach(element => {
-          element.value = this.translateOrgSpecific.transform(element.value);
-          if (this.is_university) {
-
-            if (element.value != Constants.Both) {
-              this.announcementTarget.push(element);
-            }
-          }
-          else {
-            if (element.value != Constants.All && element.value != Constants.Family) {
-              this.announcementTarget.push(element);
-            }
-
-
-          }
-
-
-        });
+        this.announcementTarget = list;
       }
       this.getClinicList();
 
