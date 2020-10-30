@@ -188,7 +188,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.notifier.notify('error', this.orgSpecificPipe.transform("UniqueNameErrorMessage"));
 
     }
-    else if ((new Date(startdate)) > (new Date(endDate))) {
+    else if ((new Date(startdate.getFullYear(),startdate.getMonth(),startdate.getDate())) > (new Date(endDate.getFullYear(),endDate.getMonth(),endDate.getDate()))) {
       this.validDate = false;
       this.notifier.notify('error', this.orgSpecificPipe.transform("EndDateValidationMessage"));
 
