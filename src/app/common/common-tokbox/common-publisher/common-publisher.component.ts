@@ -30,8 +30,9 @@ export class CommonPublisherComponent implements OnInit {
 
 
     const OT = this.opentokService.getOT();
+    
     this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append'
-    ,name: this.name});
+    ,name: this.name,disableAudioProcessing:true});
 
   }
   public closeVideo() {

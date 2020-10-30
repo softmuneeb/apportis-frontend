@@ -193,9 +193,7 @@ export class AppointmentComponent implements OnInit {
     this.appointmentService.getPatientslookup().subscribe((patients: any) => {
       this.patients = patients;
       if(this.isCaseManagement  && this.patients.length == 0){
-        this.notifier.notify('error',"ParticipantVisibilityerror" );
-
-
+        this.notifier.notify('error',this.translateOrgSpecific.transform("ParticipantVisibilityerror"));
       }
       else{
         if (this.is_client)
