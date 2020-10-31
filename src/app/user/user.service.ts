@@ -198,10 +198,15 @@ public OrgName=new BehaviorSubject<string>(null);
   } 
 
 
-  public getUserLicenceNumberandName(clinicianId): any {
+  public getUserLicenceNumberandName(clinicianId?): any {
+    if(clinicianId==undefined||clinicianId==null)
+      clinicianId=0;
     return this.http.get(this.userApiUrl + "/LicencenumberandName?clinicianId="+ clinicianId);
   }
-  public getUsername(clientId): any {
+  public getUsername(clientId?:number): any {
+    if(clientId==undefined||clientId==0){
+      clientId=0;
+    }
     return this.http.get(this.userApiUrl + "/clientName?clientId="+ clientId);
   }
 

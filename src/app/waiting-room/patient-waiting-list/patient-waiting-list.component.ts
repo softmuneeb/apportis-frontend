@@ -158,7 +158,7 @@ export class PatientWaitingListComponent implements OnInit {
 
   //Reconnect  Video
   Reconnect(element) {
-    this.userService.getUserLicenceNumberandName(0).subscribe((name_data) => {
+    this.userService.getUserLicenceNumberandName().subscribe((name_data) => {
       if (name_data) {
         const name = name_data.firstName + " " + name_data.lastName;
         this.userService.getSessionIdForReconnectWaitingRoom(element.waitingRoomId).subscribe((data) => {

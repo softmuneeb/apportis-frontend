@@ -86,10 +86,8 @@ export class TopMenuComponent implements OnInit {
       if (this.userService.getAuthToken()) {
         this.userService.getUserInfo().subscribe((info: any) => {
           if (info) {
-
             this.username = info.firstName + ' ' + info.lastName;
             if (this.username.length > 55) {
-
               this.username = this.username.substring(0, 55);
             }
             this.role = info.roles[0];
@@ -99,11 +97,8 @@ export class TopMenuComponent implements OnInit {
             this.orgName = info.orgName;
             if (info.isCaseManagement == undefined) {
               this.is_CaseManagement = false;
-
             } else {
               this.is_CaseManagement = info.isCaseManagement;
-
-
               if (info.roles[0] == Role.ClinicAdmin) {
                 this.role = Role.LocationAdmin;
               }
@@ -118,18 +113,11 @@ export class TopMenuComponent implements OnInit {
               this.is_Caa = true;
             }
             this.isClinician = this.role == this.ClinicianLabel ? true : false;
-
             this.profileImageUrl = info.profileImageUrl;
-
             this.userService.CurrentUser = info;
-
-
-
-
-
             this.isOrgSwitched = this.userService.CurrentUser.isOrgSwitched;
             // this.userInfoLoaded.emit(info);
-            this.getOrganizationLogo();
+            this.getOrganizationDetails();
             this.themeService.orgLogoImageUrl.subscribe(logo => {
               this.orgLogoImageUrl = logo;
             });
@@ -154,7 +142,7 @@ export class TopMenuComponent implements OnInit {
             if (objResult) {
               if (this.isclinicianCheckIn) {
                 this.isclinicianCheckIn = false;
-                this.notifier.notify('error', "Your call is being disconnected by the "+ this.ClinicianLabel+". Please reconnect again.");
+                this.notifier.notify('error', "Your call is being disconnected by the " + this.ClinicianLabel + ". Please reconnect again.");
               }
             }
           });
@@ -163,7 +151,6 @@ export class TopMenuComponent implements OnInit {
           connected.unsubscribe();
       }
     });
-
     this.userService.imageUrl.subscribe(url => {
       if (url != "" && url != undefined)
         this.profileImageUrl = url;
@@ -243,7 +230,7 @@ export class TopMenuComponent implements OnInit {
             }
             //call the method for insert session
             _this.patientService.insertSession(session).subscribe((res: any) => {
-              _this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
+              _this.userService.getUserLicenceNumberandName().subscribe((data) => {
                 if (data) {
                   const name = data.firstName + " " + data.lastName;
                   if (_this.is_CaseManagement) {
@@ -286,17 +273,12 @@ export class TopMenuComponent implements OnInit {
             //call the method for insert session
             _this.patientService.insertSession(session).subscribe((res: any) => {
 
-              _this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
+              _this.userService.getUserLicenceNumberandName().subscribe((data) => {
                 if (data) {
                   const name = data.firstName + " " + data.lastName;
                   _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county, name]);
-
-
                 }
               });
-
-              // _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county]);
-              //  _this.router.navigate(['/app/clientvideo/show', info.sessionId]);
             })
 
           }
@@ -564,14 +546,9 @@ export class TopMenuComponent implements OnInit {
     localStorage.clear();
   }
   switchToSysAdmin() {
-    //this.orgService.orgId = element.clinicalOrgId;
     this.userService.switchToSysAdmin().subscribe(
       (data: any) => {
-        //this.userService.IsOrgSwitched = true;
-        //this.userService.CurrentUser.roles[0] = Role.OrgAdmin;
-
         this.userService.setAuthToken(data['token']);
-        //this.router.navigateByUrl('/app');
         window.location.replace('/app');
       },
       (err: any) => {
@@ -583,7 +560,7 @@ export class TopMenuComponent implements OnInit {
     return false;
   }
 
-  getOrganizationLogo() {
+  getOrganizationDetails() {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
         this.waitingRoomlevel = data.waitingRoomlevel;
@@ -597,7 +574,6 @@ export class TopMenuComponent implements OnInit {
         else if (this.userOrganizationType == Constants.University) {
           this.is_hospital_organisation = false;
           this.is_university = true;
-
         }
         else {
           this.is_hospital_organisation = false;
@@ -674,9 +650,6 @@ export class TopMenuComponent implements OnInit {
       if (orgName == Constants.LancasterFairfieldCAA) {
         json = Constants.CAA;
       }
-      // this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
-      //   this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
-      // });
       this.http.get("assets/org-translate/" + json + ".json").toPromise().then(data => {
         this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
         this.userInfoLoaded.emit(info);

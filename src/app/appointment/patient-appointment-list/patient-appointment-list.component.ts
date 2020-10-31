@@ -111,7 +111,6 @@ export class PatientAppointmentListComponent implements OnInit {
         this.notifier.notify("error", this.translateOrgSpecific.transform("AppoinmentConnectParticipantErrorMessage"));
       }
       else {
-
         if (this.apportisService.isConnected) {
           navigator.geolocation.getCurrentPosition(this.sendConnect.bind(this), () => {
             this.sendConnect(null);
@@ -125,30 +124,22 @@ export class PatientAppointmentListComponent implements OnInit {
   }
   Reconnect(element) {
     this.userService.appointmentId = element.appointmentId;
-
-    this.userService.getUsername(0).subscribe((namedata) => {
+    this.userService.getUsername().subscribe((namedata) => {
       if (namedata) {
         const name = namedata.name;
         this.userService.getSessionIdForReconnect(element.clinicianId, element.appointmentId).subscribe((data) => {
           if (data) {
             const sessionId = data.videoSessionId;
             const sid = data.sessionId;
-            // const county= data.county != "" ? data.county : 0 ;
-            // const zip=data.zipcode != "" ? data.zipcode : 0 ;
-
-
-
             if (!data.isvalidSession) {
               this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
               this.getAppointmentList();
             }
             else {
-
               this.router.navigate(['/app/clientvideo/show', sessionId, name]);
             }
           }
         });
-
       }
     });
   }
@@ -164,12 +155,10 @@ export class PatientAppointmentListComponent implements OnInit {
     }
     this.appointmentService.checkIn(this.userService.appointmentId, latitude, longitude, this.ipAddress, this.browserType).subscribe((info: any) => {
       if (info.status) {
-
-        this.userService.getUsername(0).subscribe((data) => {
+        this.userService.getUsername().subscribe((data) => {
           if (data) {
             const name = data.name;
             this.router.navigate(['/app/clientvideo/show', info.sessionId, name, this.clinicianId]);
-
           }
         });
       }

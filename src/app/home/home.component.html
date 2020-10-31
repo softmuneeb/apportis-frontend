@@ -10,18 +10,13 @@
 </div>
 
 <div style="border-top: 1px solid #ddd;">
-    <div style="padding-top: 10px;"><app-footer class="footer"></app-footer></div>    
+    <div style="padding-top: 10px;">
+        <app-footer class="footer"></app-footer>
+    </div>
 </div>
 
 <div class="info-popup" style="width:315px;" *ngIf="showCheckIn">
     <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
-    <!-- <div style="height:15%;">
-        <a (click)="close(" class="grid-link" style="float:right;margin-right: 10px;">
-            <span>
-                <i class="fa fa-times" aria-hidden="true"></i>
-            </span>
-        </a>
-    </div> -->
     <div style="margin:12px;">
         <div style="margin-left:10px;">
             <div>You have an appointment scheduled at {{objAppt.appointmentDt | date:'medium'}}. The
@@ -30,9 +25,11 @@
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block" (click)="confirmCheckIn()">{{'Confirm' | translateOrgSpecific}}</button>
+                class="btn btn-apportis-primary-theme btn-block"
+                (click)="confirmCheckIn()">{{'Confirm' | translateOrgSpecific}}</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block" (click)="snooze()">{{'Snooze' | translateOrgSpecific}}</button>
+                class="btn btn-apportis-primary-theme btn-block"
+                (click)="snooze()">{{'Snooze' | translateOrgSpecific}}</button>
         </div>
     </div>
 </div>
@@ -46,7 +43,8 @@
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block" (click)="confirmWaitingRoomCheckIn()">{{'Ok' | translateOrgSpecific}}</button>
+                class="btn btn-apportis-primary-theme btn-block"
+                (click)="confirmWaitingRoomCheckIn()">{{'Ok' | translateOrgSpecific}}</button>
 
         </div>
     </div>
@@ -63,7 +61,8 @@
                 class="btn btn-apportis-primary-theme btn-block"
                 (click)="ClinicainCheckInWaitingRoomConfirm()">{{'Confirm' | translateOrgSpecific}}</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block" (click)="ClinicainCheckInCancel()">{{'Cancel' | translateOrgSpecific}}</button>
+                class="btn btn-apportis-primary-theme btn-block"
+                (click)="ClinicainCheckInCancel()">{{'Cancel' | translateOrgSpecific}}</button>
         </div>
     </div>
 </div>

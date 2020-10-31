@@ -107,7 +107,7 @@ export class AppointmentListComponent implements OnInit {
   Reconnect(element) {
     this.userService.appointmentId = element.appointmentId;
 
-    this.userService.getUserLicenceNumberandName(0).subscribe((namedata) => {
+    this.userService.getUserLicenceNumberandName().subscribe((namedata) => {
       if (namedata) {
         const name = namedata.firstName + " " + namedata.lastName;
         this.userService.getSessionIdForReconnect(0, element.appointmentId).subscribe((data) => {
@@ -177,7 +177,7 @@ export class AppointmentListComponent implements OnInit {
       else {
         this.patientService.connectPatient(element).subscribe((info: any) => {
           if (info.status) {
-            this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
+            this.userService.getUserLicenceNumberandName().subscribe((data) => {
               if (data) {
                 const name = data.firstName + " " + data.lastName;
                 if (this.is_case_mgmt) {

@@ -268,7 +268,6 @@ export class SigninComponent implements OnInit {
     else {
 
       this.notifier.notify('error', 'Invalid username/password');
-      // alert('invalid username/password');
     }
   }
 
@@ -292,7 +291,6 @@ export class SigninComponent implements OnInit {
   onSignInFail() {
 
     this.notifier.notify('error', 'Wrong username or password. Please try again!');
-    // window.alert("Wrong username or passwordt. Please try again!");
   }
   get f() { return this.signinForm.controls; }
 
@@ -307,15 +305,5 @@ export class SigninComponent implements OnInit {
       this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
     });
   }
-  // showPassword() {
-  //   this.showpwd = true;
-  //   this.type = "input"
 
-  // }
-  // hidePassword() {
-  //   this.showpwd = false;
-
-  //   this.type = "password"
-
-  // }
 }

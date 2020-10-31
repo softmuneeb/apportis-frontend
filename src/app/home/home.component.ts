@@ -54,7 +54,7 @@ export class HomeComponent implements OnInit {
     , private checkinService: CheckinService
     , public datepipe: DatePipe
     , private translateOrgSpecific: TranslateOrgSpecificPipe
-    ,private notifier: NotifierService
+    , private notifier: NotifierService
   ) { }
 
   ngOnInit() {
@@ -88,22 +88,22 @@ export class HomeComponent implements OnInit {
         //
         ///clinician disconnected
         this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any) => {
-          if(objResult){
-            if(this.isclinicianCheckInWaitingRoom){
-              this.isclinicianCheckInWaitingRoom=false;
-              this.notifier.notify('error',"Your call is being disconnected, "+this.ClinicianLabel+" will again try to reach you after sometimes.");
+          if (objResult) {
+            if (this.isclinicianCheckInWaitingRoom) {
+              this.isclinicianCheckInWaitingRoom = false;
+              this.notifier.notify('error', "Your call is being disconnected, " + this.ClinicianLabel + " will again try to reach you after sometimes.");
             }
           }
         });
-      ///client disconnected
-      this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any) => {
-        if(objResult){
-          if(this.showCheckIn){
-            this.showCheckIn = false;
-            this.notifier.notify('error',"Your call is being disconnected by the "+this.ClientLabel+". Please reconnect again.");
+        ///client disconnected
+        this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any) => {
+          if (objResult) {
+            if (this.showCheckIn) {
+              this.showCheckIn = false;
+              this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
+            }
           }
-        }
-      });
+        });
         this.clinicianCheckedInWaitingRoom()
         if (connected)
           connected.unsubscribe();
@@ -121,21 +121,21 @@ export class HomeComponent implements OnInit {
 
   }
   userInfoLoaded(userInfo) {
-    var _this=this
+    var _this = this
     this.userService.CurrentUser = userInfo;
     if (userInfo.isCaseManagement) {
       this.ClientLabel = Constants.Participants;
       this.ClinicianLabel = Constants.CaseManager;
       this.is_caa = true;
     }
-    if(userInfo.orgType == Constants.University){
+    if (userInfo.orgType == Constants.University) {
       this.isUniversity = true;
     }
     this.isMenu = true;
     var obj = this.userService.getSessionItem(Constants.OrgSpecificResource);
     this.initializeMenu();
     this.roleMenuitems = this.allMenuItems.filter(function (item) {
-    
+
       if (item.role == '')
         return item;
       for (let i = 0; i < userInfo.roles.length; i++) {
@@ -147,10 +147,10 @@ export class HomeComponent implements OnInit {
             }
 
           }
-          else if (item.menu == _this.translateOrgSpecific.transform("Families") && _this.isUniversity==true){
+          else if (item.menu == _this.translateOrgSpecific.transform("Families") && _this.isUniversity == true) {
             return item
           }
-          else if (item.menu == _this.translateOrgSpecific.transform("Families") && _this.isUniversity==false){
+          else if (item.menu == _this.translateOrgSpecific.transform("Families") && _this.isUniversity == false) {
             return null
           }
           else if (userInfo.roles[i] == Constants.Cliadmin && item.menu == "Appointments" && userInfo.isCaseManagement) {
@@ -186,7 +186,6 @@ export class HomeComponent implements OnInit {
         zipcode = "";
         county = "";
       }
-
       //call the method for insert session
       var session = {
         appointmentId: _this.objAppt.appointmentId,
@@ -200,22 +199,17 @@ export class HomeComponent implements OnInit {
         secretCode: 0
       }
       _this.patientService.insertSession(session).subscribe((res: any) => {
-        _this.userService.getUserLicenceNumberandName(0).subscribe((data) => {
+        _this.userService.getUserLicenceNumberandName().subscribe((data) => {
           if (data) {
             const name = data.firstName + " " + data.lastName;
-    
             if (_this.is_caa) {
               _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name]);
-
             }
             else {
               _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name]);
-
             }
-
           }
         });
-        // _this.router.navigate(['/app/clientvideo/show', _this.objAppt.sessionId]);
       })
     });
   }
@@ -265,12 +259,10 @@ export class HomeComponent implements OnInit {
       _this.patientService.insertSession(session).subscribe((resp: any) => {
         _this.waitingRoomService.UpdateStartTime(_this.waitingRoomId).subscribe(res => {
           _this.patientService.patientConnected(session, zipcode, county, resp.sessionId).subscribe((info: any) => {
-
-
             _this.userService.getUsername(_this.patientId).subscribe((data) => {
               if (data) {
                 const name = data.name;
-                _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name,resp.sessionId,_this.waitingRoomId]);
+                _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name, resp.sessionId, _this.waitingRoomId]);
 
               }
             });
@@ -326,38 +318,39 @@ export class HomeComponent implements OnInit {
   }
   initializeMenu() {
     this.allMenuItems = [
-      { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Home"), route: '/app/dashboard/', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin+Role.LocationAdmin },
+      { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Home"), route: '/app/dashboard/', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin + Role.LocationAdmin },
       { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Home"), route: '/app/dashboard/patient', role: Role.Patient + Role.Participants },
       { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Home"), route: '/app/dashboard/clinician', role: Role.CaseManager + Role.Clinician },
       { icon: 'fas fa-sitemap', menu: this.translateOrgSpecific.transform("Organizations"), route: '/app/organization/list', role: Role.SysAdmin },
       { icon: 'fas fa-sitemap', menu: this.translateOrgSpecific.transform("MyOrganization"), route: '/app/organization/info', role: Role.OrgAdmin },
       { icon: 'fas fa-map-marker', menu: this.translateOrgSpecific.transform("Clinics"), route: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
       { icon: 'fas fa fa-calendar-alt', menu: this.translateOrgSpecific.transform("ClinicsAvailability"), route: '/app/clinichour/clinicHours', role: Role.OrgAdmin + Role.ClinicAdmin },
-      { icon: 'fas fa-users', menu: this.translateOrgSpecific.transform("Users"), route: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin +  Role.LocationAdmin},
+      { icon: 'fas fa-users', menu: this.translateOrgSpecific.transform("Users"), route: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin + Role.LocationAdmin },
       { icon: 'fas fa fa-calendar-alt', menu: this.translateOrgSpecific.transform("Availability"), route: '/app/availability', role: Role.Clinician + Role.CaseManager },
       { icon: 'fas fa fa-calendar-check', menu: this.translateOrgSpecific.transform("Appointments"), route: '/app/appointment/list', role: Role.Clinician + Role.CaseManager },
       { icon: 'fas fa fa-calendar-check', menu: this.translateOrgSpecific.transform("Appointments"), route: '/app/appointment/clinicadminlist', role: Role.ClinicAdmin },
       { icon: 'fas fa fa-calendar', menu: this.translateOrgSpecific.transform("Appointments"), route: '/app/appointment/patientlist', role: Role.Patient + Role.Participants },
       { icon: 'fas fa-user-friends', menu: this.translateOrgSpecific.transform("WaitingRoom"), route: '/app/waitingroom', role: Role.Clinician + Role.CaseManager },
-      { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Families"), route: '/app/family/list',  role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin  },
-      { icon: 'fas fa-users', menu: this.translateOrgSpecific.transform("Clients"), route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager +  Role.LocationAdmin},
+      { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Families"), route: '/app/family/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin },
+      { icon: 'fas fa-users', menu: this.translateOrgSpecific.transform("Clients"), route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager + Role.LocationAdmin },
       { icon: 'fas fa fa-bullhorn', menu: this.translateOrgSpecific.transform("Announcements"), route: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
       { icon: 'fas fa-map-marker', menu: this.translateOrgSpecific.transform("AppointmentTypes"), route: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
       { icon: 'fas fa-user-check', menu: this.translateOrgSpecific.transform("WaitingRoom"), route: '/app/checkin', role: Role.Patient + Role.Participants },
-      { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("Resources"), route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family},
+      { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("Resources"), route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family },
       { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("ResourceCategories"), route: '/app/resourcescategory', role: Role.OrgAdmin },
       { icon: 'fas fa-envelope', menu: this.translateOrgSpecific.transform("EmailConfiguration"), route: '/app/emailConfig/list', role: Role.SysAdmin },
     ];
     if (this.is_caa) {
       // this.allMenuItems.push({ icon: 'fas fa-chart-bar', menu: this.translateOrgSpecific.transform("Reports"), route: '/app/report/caaReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin  
-      this.allMenuItems.push({ icon: 'fas fa-chart-bar', menu: this.translateOrgSpecific.transform("Reports"),  role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin  
-      ,children: [
-        {
-          icon: 'fas fa-list-alt ', menu: 'Cases', route: '/app/report/caaCaseReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin  
-        },
-        {icon: 'fas fa-address-card', menu: 'Age & County', route: '/app/report/caaReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin  }
-        ] 
-    })
+      this.allMenuItems.push({
+        icon: 'fas fa-chart-bar', menu: this.translateOrgSpecific.transform("Reports"), role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin
+        , children: [
+          {
+            icon: 'fas fa-list-alt ', menu: 'Cases', route: '/app/report/caaCaseReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin
+          },
+          { icon: 'fas fa-address-card', menu: 'Age & County', route: '/app/report/caaReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin }
+        ]
+      })
     }
     else {
       this.allMenuItems.push({ icon: 'fas fa-chart-bar', menu: this.translateOrgSpecific.transform("Reports"), route: '/app/report/list', role: Role.OrgAdmin + Role.ClinicAdmin })

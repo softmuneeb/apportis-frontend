@@ -364,7 +364,7 @@ export class PatientCheckinComponent implements OnInit {
   }
 
   reconnect(element) {
-    this.userService.getUsername(0).subscribe((namedata) => {
+    this.userService.getUsername().subscribe((namedata) => {
       if (namedata) {
         const name = namedata.name;
         this.userService.getSessionIdForReconnectWaitingRoom(element.waitingRoomId).subscribe((data) => {
