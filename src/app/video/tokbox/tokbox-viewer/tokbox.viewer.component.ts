@@ -65,7 +65,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     clTimeout;
     VideoCallCloseConfirm: boolean = false;
     clinicainId: number = 0;
-    waitingRoomId:number=0;
+    waitingRoomId: number = 0;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -76,7 +76,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
         , private patientService: PatientService
         , private apportisHubService: ApportisHubService,
         private orgSpecific: TranslateOrgSpecificPipe,
-        private waitingRoomService:WaitingRoomService
+        private waitingRoomService: WaitingRoomService
     ) {
     }
 
@@ -85,13 +85,13 @@ export class TokboxComponent implements OnInit, OnDestroy {
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
                 this.session_id = params['sessionId'];
-                
+
                 if (params['clinicianId'] != 'undefined' && params['clinicianId'] != undefined) {
                     this.clinicainId = params['clinicianId'];
                 }
                 if (params['waitingroomId'] != 'undefined' && params['waitingroomId'] != undefined) {
                     if (params['s_id'] != 'undefined' && params['s_id'] != undefined) {
-                    this.s_id = params['s_id'];
+                        this.s_id = params['s_id'];
                     }
                     this.waitingRoomId = params['waitingroomId'];
                 }
@@ -122,34 +122,32 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.isAnonymous = false;
                             let connected = this.apportisHubService.connected.subscribe((status) => {
                                 if (status && this.apportisHubService.connection) {
-                                if (this.apportisHubService.connection && this.apportisHubService.isConnected) {
-                                    this.apportisHubService.sendMessage('GetConnectionId');
-                                    this.apportisHubService.connection.on('ConnectionId', (id) => {
-                                        this.apportisHubService.connection.off('ConnectionId');
-                                        this.patientService.updateInvitation(id, params['token']).subscribe(data => {
-                                            //notify for meeting disconnecting
-                                            this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any,host:any) => {
-                                                if (objResult) {
-                                                    this.notifier.notify('error',"Call is completed by the "+ host+".");
-                                                    this.ConfirmClose();
-                                                }
-                                            });
+                                    if (this.apportisHubService.connection && this.apportisHubService.isConnected) {
+                                        this.apportisHubService.sendMessage('GetConnectionId');
+                                        this.apportisHubService.connection.on('ConnectionId', (id) => {
+                                            this.apportisHubService.connection.off('ConnectionId');
+                                            this.patientService.updateInvitation(id, params['token']).subscribe(data => {
+                                                //notify for meeting disconnecting
+                                                this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any, host: any) => {
+                                                    if (objResult) {
+                                                        this.notifier.notify('error', "Call is completed by the " + host + ".");
+                                                        this.ConfirmClose();
+                                                    }
+                                                });
 
-                                        })
-                                    });
+                                            })
+                                        });
+                                    }
                                 }
-                            }
 
                             });
                         },
                             (err: HttpErrorResponse) => {
-                                // this.router.navigate(['/error']);
                                 window.location.replace('/error');
                             }
                         )
 
                     } else {
-                        // this.router.navigate(['/error']);
                         window.location.replace('/error');
                     }
                 }
@@ -180,9 +178,9 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         }
                     });
 
-                    this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any,host:any) => {
+                    this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any, host: any) => {
                         if (objResult) {
-                            this.notifier.notify('error',"Call is completed by the "+ host+".");
+                            this.notifier.notify('error', "Call is completed by the " + host + ".");
                             this.ConfirmClose();
                         }
                     });
@@ -201,13 +199,11 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                     },
                                         (err: HttpErrorResponse) => {
 
-                                            //this.router.navigate(['/error']);
                                             window.location.replace('/error');
                                         }
                                     )
                                 }
                                 else {
-                                    // this.router.navigate(['/error']);
                                     window.location.replace('/error');
                                 }
                             }
@@ -222,7 +218,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                     alert(err.message);
                                 }
                             });
- 
+
                             this.layout();
                             this.changeDetectorRef.detectChanges();
                         });
@@ -239,21 +235,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             sessionReconnected: function (event) {
                                 _this.notifier.notify('success', 'Reconnected to the session.');
                             },
-                            // sessionDisconnected: function (event) {
-                            //     _this.notifier.notify('warning', 'Disconnected from the session.');
-                            // },
                         });
                         this.session.on('streamDestroyed', (event) => {
-                            // if (event.reason === 'networkDisconnected') {
-                            //     event.preventDefault();
-                            //     var subscribers = session.getSubscribersForStream(event.stream);
-                            //     if (subscribers.length > 0) {
-                            //         var subscriber = document.getElementById(subscribers[0].id);
-                            //         // Display error message inside the Subscriber
-                            //         subscriber.innerHTML = 'Other party lost their connection.';
-                            //         event.preventDefault();   // Prevent the Subscriber from being removed
-                            //     }
-                            // }
                             _this.flexlayout();
                         });
                     })
@@ -312,21 +295,15 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.router.navigate(['/app/appointment/complete', this.userService.appointmentId, 0]);
                 }
                 else {
-                    //this.router.navigate(['/app/dashboard']);
                     window.location.replace('/app/dashboard');
-                    //this.router.navigate(['/app']);
                 }
             }
             else {
-                // this.router.navigate(['/app/dashboard']);
                 window.location.replace('/app/dashboard');
-                //this.router.navigate(['/app']);
             }
         }
         else {
-            // this.router.navigate(['/signin']);
             window.location.replace('/signin');
-            // window.open('/signin', '_self').close();
         }
     }
 
@@ -364,7 +341,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
         if (this.waitingRoomId > 0 && this.s_id > 0) {
             this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
             })
-          }
+        }
         setTimeout(() => {
             if (_this.isAnonymous || _this.invitation) {
                 _this.apportisHubService.closeConenction();

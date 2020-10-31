@@ -122,9 +122,6 @@ export class PatientAppointmentListComponent implements OnInit {
         }
       }
     });
-
-    // this.apportisHubService.sendMessage('Checkin', element.appointmentId);
-
   }
   Reconnect(element) {
     this.userService.appointmentId = element.appointmentId;

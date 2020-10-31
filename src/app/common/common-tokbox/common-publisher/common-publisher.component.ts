@@ -21,7 +21,7 @@ export class CommonPublisherComponent implements OnInit {
   @Output() videoClosed = new EventEmitter();
   publisher: OT.Publisher;
   publishing: Boolean;
-  isAudioOnly:boolean=false;
+  isAudioOnly: boolean = false;
   constructor(private opentokService: CommonTokboxService) {
     this.publishing = false;
   }
@@ -30,9 +30,11 @@ export class CommonPublisherComponent implements OnInit {
 
 
     const OT = this.opentokService.getOT();
-    
-    this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append'
-    ,name: this.name,disableAudioProcessing:true});
+
+    this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, {
+      insertMode: 'append'
+      , name: this.name, disableAudioProcessing: true
+    });
 
   }
   public closeVideo() {
@@ -77,12 +79,12 @@ export class CommonPublisherComponent implements OnInit {
 
     //jQuery('#lnkClose').css('display', 'none');
   }
-  public audio(){
+  public audio() {
     this.publisher.publishVideo(false);
-    this.isAudioOnly=true;
+    this.isAudioOnly = true;
   }
-  public video(){
+  public video() {
     this.publisher.publishVideo(true);
-    this.isAudioOnly=false;
+    this.isAudioOnly = false;
   }
 }

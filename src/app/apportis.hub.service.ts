@@ -39,10 +39,10 @@ export class ApportisHubService {
         this._connection = new signalR.HubConnectionBuilder()
             .withUrl(url)
             .build();
+        this._connection.on('newconnection', () => { });
         this._connection.start().then(() => {
-            console.log("Connection initilized....");
+            console.log("Connection initialized....");
             this._isConnected = true;
-            this._connection.send("start_connection");
             // if (this.userService.isReadyForEmergency) {
             //     this.userService.enableEmergency(true).subscribe();
             // }
@@ -77,8 +77,7 @@ export class ApportisHubService {
     public closeConenction() {
         if (this._isConnected != undefined)
             this._isConnected = false;
-        if (this._connection != undefined){
-            this._connection.send("close_connection");
+        if (this._connection != undefined) {
             this._connection.stop();
         }
     }

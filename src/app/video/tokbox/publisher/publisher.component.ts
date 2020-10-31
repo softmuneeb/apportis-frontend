@@ -26,12 +26,7 @@ export class PublisherComponent implements OnInit {
 
   ngOnInit() {
     const OT = this.opentokService.getOT();
-    this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append',name:this.name,disableAudioProcessing:true });
-    // //Default audio
-    // if(this.publisher!=undefined){
-    // this.publisher.publishVideo(false);
-    // this.isAudioOnly = true;
-    // }
+    this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append', name: this.name, disableAudioProcessing: true });
   }
 
   public closeVideo() {
@@ -48,7 +43,7 @@ export class PublisherComponent implements OnInit {
     });
   }
 
-  
+
   disconnect() {
     if (this.session) {
       this.session.unpublish(this.publisher);
@@ -62,20 +57,6 @@ export class PublisherComponent implements OnInit {
       this.publisher.destroy();
       this.publisher = null;
     }
-  }
-
-  moveRightCorner() {
-    let element = jQuery(this.publisherDiv.nativeElement);
-    element.find('div').css('height', '150px');
-    element.find('div').css('width', '150px');
-
-    element.parent().css('position', 'fixed');
-    element.parent().css('width', '150px');
-    element.parent().css('height', '150px');
-    element.parent().css('bottom', '0px');
-    element.parent().css('right', '0px');
-
-    //jQuery('#lnkClose').css('display', 'none');
   }
   public audio() {
     this.publisher.publishVideo(false);

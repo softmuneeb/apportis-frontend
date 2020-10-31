@@ -199,8 +199,6 @@ export class AppointmentListComponent implements OnInit {
 
       }
     });
-    //this.apportisHubService.sendMessage('Checkin', element.appointmentId);
-
   }
   public formatAppointmentDate(dt: string) {
     return new Date(dt);

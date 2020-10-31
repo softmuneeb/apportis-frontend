@@ -96,24 +96,10 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                   alert(err.message);
                 }
               });
-
-            ////notification for subscriber
-            // this.subscriber.on({
-            //   disconnected: function(event) {
-            //     _this.notifier.notify('error', 'Stream has been disconnected unexpectedly. Attempting to automatically reconnect...');
-            //   },
-            //   connected: function(event) {
-            //     //_this.notifier.notify('error', 'Stream has been connected');
-            //   }
-            // });
-            ///
             this.layout();
             this.changeDetectorRef.detectChanges();
             this.is_Patient = false;
           });
-          // this.session.on("sessionDisconnected", function (event) {
-          //   _this.session.unpublish(this.publisher);
-          // });
           this.session.on({
             sessionReconnecting: function (event) {
               _this.notifier.notify('error', 'Disconnected from the session. Attempting to reconnect...');
@@ -121,37 +107,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             sessionReconnected: function (event) {
               _this.notifier.notify('success', 'Reconnected to the session.');
             },
-            // signal: function(event) {
-            //   if (event.from == session.connection) {
-            //     var fromStr = 'from you'
-            //   } else {
-            //     fromStr = 'from another client'
-            //   }
-            //   var msg="";
-            //   var timeStamp = new Date().toLocaleString()
-            //   timeStamp = timeStamp.substring(timeStamp.indexOf(',') + 2);
-            //   msg = timeStamp
-            //     + ' - Signal received ' + fromStr + '.<br>' 
-            //     + msg;
-            //     _this.notifier.notify('warning', msg);
-            //     console.log(msg);
-            // }
-            // sessionDisconnected: function(event) {
-            //     _this.notifier.notify('warning', 'Disconnected from the session.');
-            // },
           });
           this.session.on('streamDestroyed', (event) => {
             this.ngZone.run(() => {
-              // if (event.reason === 'networkDisconnected') {
-              //   event.preventDefault();
-              //   var subscribers = session.getSubscribersForStream(event.stream);
-              //   if (subscribers.length > 0) {
-              //     var subscriber = document.getElementById(subscribers[0].id);
-              //     // Display error message inside the Subscriber
-              //     subscriber.innerHTML = 'Other party lost their connection.';
-              //     event.preventDefault();   // Prevent the Subscriber from being removed
-              //   }
-              // }
               _this.flexlayout();
             });
           });
@@ -219,15 +177,11 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           this.router.navigate(['/app/appointment/complete', this.userService.appointmentId, this.s_id]);
         }
         else {
-          //this.router.navigate(['/app/dashboard']);
           window.location.replace('/app/dashboard');
-          //this.router.navigate(['/app']);
         }
       }
       else
-        //this.router.navigate(['/app/dashboard']);
         window.location.replace('/app/dashboard');
-      //this.router.navigate(['/app']);
     }
     else
       this.router.navigate(['/signin']);
@@ -252,13 +206,13 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       this.patientservice.updateEndtime(this.s_id).subscribe((info: any) => {
       })
 
-      this.patientservice.meetingDisconnected(this.s_id,this.patientId).subscribe((info: any) => {
+      this.patientservice.meetingDisconnected(this.s_id, this.patientId).subscribe((info: any) => {
       })
     }
     else {
       if (this.patientId > 0) {
 
-        this.patientservice.clinicianDisconnected(this.patientId,this.userService.appointmentId!=undefined&&this.userService.appointmentId>0?true:false).subscribe((info: any) => {
+        this.patientservice.clinicianDisconnected(this.patientId, this.userService.appointmentId != undefined && this.userService.appointmentId > 0 ? true : false).subscribe((info: any) => {
         })
       }
     }
@@ -266,15 +220,10 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
       })
     }
-    //this.ngZone.run(() => {
-    //_this.publisher.disconnect();
     _this.session.disconnect();
     _this.session = null;
     setTimeout(() => {
       _this.redirect();
     }, 3000);
-    //});
-
-
   }
 }
