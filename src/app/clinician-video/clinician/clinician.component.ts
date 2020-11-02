@@ -102,8 +102,12 @@ export class ClinicianComponent implements OnInit {
 
 
       this.userService.CurrentUser = info;
+
+      if(this.apportisHubservice.connected==undefined || this.apportisHubservice.connected==null){
+        this.apportisHubservice.iniitializeHub();
+      }
     });
-    this.getOrganizationLogo();
+    this.getOrganizationDetails();
     this.themeService.orgLogoImageUrl.subscribe(logo => {
       this.orgLogoImageUrl = logo;
     });
@@ -236,7 +240,7 @@ export class ClinicianComponent implements OnInit {
   }
 
 
-  getOrganizationLogo() {
+  getOrganizationDetails() {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
         if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {

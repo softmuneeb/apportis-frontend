@@ -36,6 +36,8 @@ export class HomeComponent implements OnInit {
   public allMenuItems: any[];
   patientname: any;
   isclinicianCheckInWaitingRoom: boolean = false;
+  isclinicianReconnectWaitingRoom: boolean = false;
+  isclientReconnectWaitingRoom: boolean = false;
   clinicianName: any;
   sessionId: any;
   waitingRoomId: any;
@@ -45,7 +47,8 @@ export class HomeComponent implements OnInit {
   ClinicianLabel: string = Constants.Clinician;
   is_caa: boolean = false;
   isUniversity: boolean = false;
-
+  dbSessionId: any;
+  isReconnect=false;
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
     , private patientService: PatientService
@@ -93,6 +96,10 @@ export class HomeComponent implements OnInit {
               this.isclinicianCheckInWaitingRoom = false;
               this.notifier.notify('error', "Your call is being disconnected, " + this.ClinicianLabel + " will again try to reach you after sometimes.");
             }
+            if (this.isclinicianReconnectWaitingRoom) {
+              this.isclinicianReconnectWaitingRoom = false;
+              this.notifier.notify('error', "Your call is being disconnected, " + this.ClinicianLabel + " will again try to reach you after sometimes.");
+            }
           }
         });
         ///client disconnected
@@ -102,6 +109,25 @@ export class HomeComponent implements OnInit {
               this.showCheckIn = false;
               this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
             }
+            if (this.isclientReconnectWaitingRoom) {
+              this.isclientReconnectWaitingRoom = false;
+              this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
+            }
+          }
+        });
+        //clinician confirm to patient waiting room reconnecting
+        this.apportisHubservice.connection.on('patientReconnectWaitingRoom', (sessionId: any, patientId: any, clinicianId: any, waitingRoomId: any, dbSessionId: any, latitude: any, longitude: any, clientName: any) => {
+          var currentUrl = this.router.url;
+          if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show")) {
+            this.sessionId = sessionId;
+            this.clinicianId = clinicianId;
+            this.waitingRoomId = waitingRoomId;
+            this.patientId = patientId;
+            this.patientLng = longitude;
+            this.patientLat = latitude;
+            this.patientname = clientName;
+            this.dbSessionId=dbSessionId;
+            this.isclientReconnectWaitingRoom = true;
           }
         });
         this.clinicianCheckedInWaitingRoom()
@@ -213,7 +239,40 @@ export class HomeComponent implements OnInit {
       })
     });
   }
-
+  ConfirmReconnectingWaitingRoomByClinician() {
+    this.isclientReconnectWaitingRoom = false;
+    var _this = this;
+    var geocoder = new google.maps.Geocoder();
+    geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
+      var zipcode = "";
+      var county = "";
+      if (results[1]) {
+        for (var i = 0; i < results.length; i++) {
+          if (results[i].types[0] === "postal_code") {
+            zipcode = results[i].address_components[0].long_name;
+          }
+          if (results[i].types[0] === "administrative_area_level_2") {
+            county = results[i].address_components[0].long_name;
+          }
+        }
+      }
+      else {
+        zipcode = "";
+        county = "";
+      }
+        _this.userService.getUserLicenceNumberandName().subscribe((data) => {
+          if (data) {
+            const name = data.firstName + " " + data.lastName;
+            if (_this.is_caa) {
+              _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.sessionId, _this.patientId, _this.waitingRoomId, name, _this.dbSessionId,zipcode,county]);
+            }
+            else {
+              _this.router.navigate(['/clinicianvideo/show', _this.sessionId, _this.patientId, _this.waitingRoomId, name, _this.dbSessionId,zipcode,county]);
+            }
+          }
+        });
+    });
+  }
   toggleSidebar() {
     this.isSidenavActive = !this.isSidenavActive;
   }
@@ -258,7 +317,7 @@ export class HomeComponent implements OnInit {
 
       _this.patientService.insertSession(session).subscribe((resp: any) => {
         _this.waitingRoomService.UpdateStartTime(_this.waitingRoomId).subscribe(res => {
-          _this.patientService.patientConnected(session, zipcode, county, resp.sessionId).subscribe((info: any) => {
+          _this.patientService.patientConnected(zipcode, county, resp.sessionId, _this.clinicianId).subscribe((info: any) => {
             _this.userService.getUsername(_this.patientId).subscribe((data) => {
               if (data) {
                 const name = data.name;
@@ -274,6 +333,41 @@ export class HomeComponent implements OnInit {
 
     });
   }
+
+  ///reconnectin confirmation for participants side
+  ConfirmReconnectingWaitingRoomByClient() {
+    this.isclinicianReconnectWaitingRoom = false;
+    //get county and zip
+    var _this = this;
+    var geocoder = new google.maps.Geocoder();
+    geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
+      var zipcode = "";
+      var county = "";
+      if (results[1]) {
+        for (var i = 0; i < results.length; i++) {
+          if (results[i].types[0] === "postal_code") {
+            zipcode = results[i].address_components[0].long_name;
+          }
+          if (results[i].types[0] === "administrative_area_level_2") {
+            county = results[i].address_components[0].long_name;
+          }
+        }
+      }
+      else {
+        zipcode = "";
+        county = "";
+      }
+      _this.patientService.patientConnected(zipcode, county, _this.dbSessionId, _this.clinicianId).subscribe((info: any) => {
+        _this.userService.getUsername(_this.patientId).subscribe((data) => {
+          if (data) {
+            const name = data.name;
+            _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name, _this.dbSessionId, _this.waitingRoomId]);
+
+          }
+        });
+      })
+    });
+  }
   clinicianCheckedInWaitingRoom() {
     this.apportisHubservice.connection.on('clinicianCheckedInWaitingRoom', (sessionId: any, patientId: any, clinicianId: any, clinicianName: any, waitingRoomId: any) => {
       this.sessionId = sessionId;
@@ -281,6 +375,7 @@ export class HomeComponent implements OnInit {
       this.clinicianName = clinicianName;
       this.waitingRoomId = waitingRoomId;
       this.patientId = patientId;
+      this.isReconnect=false;
       if (this.apportisHubservice.isConnected) {
         navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
           this.getposition(null);
@@ -290,10 +385,35 @@ export class HomeComponent implements OnInit {
         this.msgbox.alert(this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"), '');
       }
     });
+    ///reconnect session
+    this.apportisHubservice.connection.on('clinicianReconnectWaitingRoom', (sessionId: any, patientId: any, clinicianId: any, clinicianName: any, waitingRoomId: any, dbSessionId: any) => {
+      var currentUrl = this.router.url;
+      this.isReconnect=true;
+      if (!currentUrl.includes("clientvideo/show")) {
+        this.sessionId = sessionId;
+        this.clinicianId = clinicianId;
+        this.clinicianName = clinicianName;
+        this.waitingRoomId = waitingRoomId;
+        this.patientId = patientId;
+        this.dbSessionId = dbSessionId;
+
+        if (this.apportisHubservice.isConnected) {
+          navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
+            this.getposition(null);
+          }, { timeout: 3000 });
+        }
+        else {
+          this.msgbox.alert(this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"), '');
+        }
+      }
+    });
   }
 
   getposition(position) {
     let info: any = {};
+    if(this.isReconnect)
+    this.isclinicianReconnectWaitingRoom = true;
+    else
     this.isclinicianCheckInWaitingRoom = true;
     if (position) {
       this.patientLat = position.coords.latitude;
@@ -304,16 +424,22 @@ export class HomeComponent implements OnInit {
       this.patientLng = 0;
     }
   }
-
-  ClinicainCheckInCancel() {
+  //cancel click for connecting and  reconnecting waiting room from participants
+  CheckInCancel() {
     this.checkinService.leave_from_waiting_room(this.waitingRoomId, true).subscribe((data: any) => {
       if (data) {
         this.isclinicianCheckInWaitingRoom = false;
+        this.isclinicianReconnectWaitingRoom = false;
         this.patientService.patientDeclinedAppointment(this.patientId, this.clinicianId).subscribe((info: any) => {
 
         });
       }
 
+    });
+  }
+  ClinicianSnoozeReconnectingCall(){
+    this.isclientReconnectWaitingRoom = false;
+    this.patientService.clinicianSnoozeAppointment(this.patientId).subscribe((info: any) => {
     });
   }
   initializeMenu() {

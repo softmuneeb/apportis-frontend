@@ -43,8 +43,19 @@ export class PatientService {
     public connectPatientWaitingRoom(patientId, clinicianId, waitingRoomId) {
         return this.http.get(this.baseUrl + '/patient/ConnectPatientWaitingRoom?patientId=' + patientId + '&clinicianId=' + clinicianId + '&waitingRoomId=' + waitingRoomId);
     }
-    public patientConnected(helpInfo, zipcode, county, sessionId) {
-        return this.http.post(this.baseUrl + '/patient/PatientConnected?zipcode=' + zipcode + '&county=' + county + '&sessionId=' + sessionId, helpInfo);
+    public reconnectPatientWaitingRoom(patientId, clinicianId, waitingRoomId,sessionId,dbsessionId) {
+        return this.http.get(this.baseUrl + '/patient/ReconnectPatientWaitingRoom?patientId=' + patientId + '&clinicianId=' + clinicianId + '&waitingRoomId=' + waitingRoomId + '&tokenId='+ sessionId + '&dbSessionId=' + dbsessionId);
+    }
+
+    public reconnectClinicianWaitingRoom(clinicianId, waitingRoomId,sessionId,dbsessionId,latitude,longitude) {
+        return this.http.post(this.baseUrl + '/patient/Reconnect/Clinician/WaitingRoom?waitingRoomId=' + waitingRoomId + '&clinicianId=' + clinicianId + '&sessionId='+ sessionId + '&dbSessionId=' + dbsessionId,{
+            Latitude: latitude,
+            Longitude: longitude
+          });
+    }
+
+    public patientConnected( zipcode, county, sessionId,clinicianId) {
+        return this.http.get(this.baseUrl + '/patient/PatientConnected?zipcode=' + zipcode + '&county=' + county + '&sessionId=' + sessionId + '&clinicianId='+ clinicianId);
     }
     public patientDeclinedAppointment(patientId, clinicianId) {
         return this.http.get(this.baseUrl + '/patient/PatientDeclined-Appointment?patientId=' + patientId + '&clinicianId=' + clinicianId);

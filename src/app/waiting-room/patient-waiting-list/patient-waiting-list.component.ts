@@ -170,7 +170,7 @@ export class PatientWaitingListComponent implements OnInit {
               this.getpatientList();
             }
             else {
-
+              this.patientService.reconnectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId,sessionId,sid).subscribe((info: any) => {
               if (this.isCaseManagement) {
                 this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, element.patientId, element.waitingRoomId, name, sid]);
 
@@ -179,6 +179,7 @@ export class PatientWaitingListComponent implements OnInit {
                 this.router.navigate(['/clinicianvideo/show', sessionId, element.patientId, element.waitingRoomId, name, sid]);
 
               }
+              });
             }
           }
         });

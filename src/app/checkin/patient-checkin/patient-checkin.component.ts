@@ -17,6 +17,7 @@ import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.c
 import { DatePipe } from '@angular/common';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { EmptyClinicsMsgPopoupComponent } from '../empty-clinics-msg-popoup/empty-clinics-msg-popoup.component';
+import { PatientService } from 'src/app/patient/patient.service';
 
 
 @Component({
@@ -53,11 +54,16 @@ export class PatientCheckinComponent implements OnInit {
   clinicIdList: any = [];
   EmptyClinicDetails: any = [];
   orgName: string;
-
+  browserType;
+  ipAddress;
+  dbSessionId:any;
+  waitingRoomId:number;
+  sessionId:any;
   constructor(private router: Router,
     private adminService: AdminService,
     private appointmentService: AppointmentService,
     private userService: UserService,
+    private patientService:PatientService,
     private orgService: OrgService,
     public datepipe: DatePipe,
     private checkinService: CheckinService,
@@ -227,7 +233,6 @@ export class PatientCheckinComponent implements OnInit {
 
 
   getOrganisationDetails() {
-
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
         this.orgDetails = data;
@@ -364,26 +369,49 @@ export class PatientCheckinComponent implements OnInit {
   }
 
   reconnect(element) {
-    this.userService.getUsername().subscribe((namedata) => {
-      if (namedata) {
-        const name = namedata.name;
-        this.userService.getSessionIdForReconnectWaitingRoom(element.waitingRoomId).subscribe((data) => {
-          if (data) {
-            const sessionId = data.videoSessionId;
-            var sid = data.sessionId;
-            // const county= data.county != "" ? data.county : 0 ;
-            // const zip=data.zipcode != "" ? data.zipcode : 0 ;
-            if (!data.isvalidSession) {
-              this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
-              this.checkInInfo();
-            }
-            else {
-              this.router.navigate(['/app/clientvideo/show', sessionId, name, sid, element.waitingRoomId]);
-            }
+    this.waitingRoomId=element.waitingRoomId;
+    this.userService.getSessionIdForReconnectWaitingRoom(element.waitingRoomId).subscribe((data) => {
+      if (data) {
+        this.sessionId = data.videoSessionId;
+        this.dbSessionId = data.sessionId;
+        this.clinicianid=data.clinicianId;
+        if (!data.isvalidSession) {
+          this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
+          this.checkInInfo();
+        }
+        else {
+          if (this.apportisHubservice.isConnected) {
+            navigator.geolocation.getCurrentPosition(this.sendConnect.bind(this), () => {
+              this.sendConnect(null);
+            }, { timeout: 3000 });
           }
-        });
+          else {
+            this.msgbox.alert('', this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"));
+          }
+        }
       }
     });
   }
 
+  private sendConnect(position) {
+    var latitude = 0;
+    var longitude = 0;
+    if (position) {
+      latitude = position.coords.latitude;
+      longitude = position.coords.longitude
+    }
+    this.patientService.reconnectClinicianWaitingRoom(this.clinicianid,this.waitingRoomId,this.sessionId,this.dbSessionId,latitude,longitude).subscribe((info: any) => {
+      if (info) {
+        this.userService.getUsername().subscribe((data) => {
+          if (data) {
+            const name = data.name;
+            this.router.navigate(['/app/clientvideo/show', this.sessionId, name, this.dbSessionId, this.waitingRoomId]);
+          }
+        });
+      }
+      else {
+        this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianNotReadyMsg"));
+      }
+    })
+  }
 }
