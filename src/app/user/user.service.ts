@@ -17,6 +17,7 @@ import { SignUpInfo } from '../login/signup/SignupInfo';
 export class UserService {
 
   public imageUrl = new BehaviorSubject<any>(null);
+  public isSpinnerHide = new BehaviorSubject<any>(false);
 
   private _appointmentId: number;
   public get appointmentId(): number {

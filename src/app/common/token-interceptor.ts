@@ -23,7 +23,8 @@ export class TokenInterceptor implements HttpInterceptor {
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     this.spinnerCount += 1;
-    this.spinnerService.show();
+    if(!this.userService.isSpinnerHide.value)
+       this.spinnerService.show();
 
     const token = localStorage.getItem('AuthToken');
 

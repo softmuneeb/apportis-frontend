@@ -39,18 +39,18 @@ export class PatientAppointmentListComponent implements OnInit {
   modalOption: NgbModalOptions = {};
   caseManagement: boolean = false;
   clinicianId: number = 0;
-  isReconnect=false;
-  sessionId:any;
+  isReconnect = false;
+  sessionId: any;
   private appointmentListUpdate: Subscription;
 
-  dbSessionId:any;
+  dbSessionId: any;
   constructor(private userService: UserService
     , private appointmentService: AppointmentService
     , private router: Router
     , private notifier: NotifierService
     , private apportisService: ApportisHubService
     , private adminService: AdminService
-    ,private patientService:PatientService
+    , private patientService: PatientService
     , private translateOrgSpecific: TranslateOrgSpecificPipe
     , private modalService: NgbModal,
   ) { }
@@ -64,6 +64,8 @@ export class PatientAppointmentListComponent implements OnInit {
     //get  Scheduled appointment list  in every 30 seconds
     this.appointmentListUpdate = Observable.interval(30000).subscribe(
       (val) => {
+        //hide loading spinner
+        this.userService.isSpinnerHide.next(true);
         this.getAppointmentList();
 
       }
@@ -111,8 +113,9 @@ export class PatientAppointmentListComponent implements OnInit {
 
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
+        //show loading spinner
+        this.userService.isSpinnerHide.next(false);
         this.apptList = data;
-
         this.apptList.length == 0 ? this.noAvailAppointment = true : this.noAvailAppointment = false;
       }
     )
@@ -120,7 +123,7 @@ export class PatientAppointmentListComponent implements OnInit {
   }
 
   public connect(element: any) {
-    this.isReconnect=false;
+    this.isReconnect = false;
     this.userService.appointmentId = element.appointmentId;
     this.clinicianId = element.clinicianId;
     this.appointmentService.GetAppoinmentCanceledOrNot(element.appointmentId).subscribe((data: any) => {
@@ -140,29 +143,29 @@ export class PatientAppointmentListComponent implements OnInit {
     });
   }
   Reconnect(element) {
-    this.isReconnect=true;
+    this.isReconnect = true;
     this.userService.appointmentId = element.appointmentId;
-    this.clinicianId=element.clinicianId;
-        this.userService.getSessionIdForReconnect(element.clinicianId, element.appointmentId).subscribe((data) => {
-          if (data) {
-            this.sessionId = data.videoSessionId;
-            this.dbSessionId = data.sessionId;
-            if (!data.isvalidSession) {
-              this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
-              this.getAppointmentList();
-            }
-            else {
-              if (this.apportisService.isConnected) {
-                navigator.geolocation.getCurrentPosition(this.sendConnect.bind(this), () => {
-                  this.sendConnect(null);
-                }, { timeout: 3000 });
-              }
-              else {
-                this.msgbox.alert('', this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"));
-              }
-            }
+    this.clinicianId = element.clinicianId;
+    this.userService.getSessionIdForReconnect(element.clinicianId, element.appointmentId).subscribe((data) => {
+      if (data) {
+        this.sessionId = data.videoSessionId;
+        this.dbSessionId = data.sessionId;
+        if (!data.isvalidSession) {
+          this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
+          this.getAppointmentList();
+        }
+        else {
+          if (this.apportisService.isConnected) {
+            navigator.geolocation.getCurrentPosition(this.sendConnect.bind(this), () => {
+              this.sendConnect(null);
+            }, { timeout: 3000 });
           }
-        });
+          else {
+            this.msgbox.alert('', this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"));
+          }
+        }
+      }
+    });
   }
   private sendConnect(position) {
     //getting browser type and ipaddress
@@ -174,29 +177,28 @@ export class PatientAppointmentListComponent implements OnInit {
       latitude = position.coords.latitude;
       longitude = position.coords.longitude
     }
-    debugger;
-    if(this.isReconnect){
-      this.patientService.getReconnectToAppointmentByClient(this.clinicianId,this.userService.appointmentId,this.sessionId,this.dbSessionId,latitude,longitude).subscribe(() => {
+    if (this.isReconnect) {
+      this.patientService.getReconnectToAppointmentByClient(this.clinicianId, this.userService.appointmentId, this.sessionId, this.dbSessionId, latitude, longitude).subscribe(() => {
         this.userService.getUsername().subscribe((namedata) => {
-        this.router.navigate(['/app/clientvideo/show', this.sessionId, namedata.name]);
+          this.router.navigate(['/app/clientvideo/show', this.sessionId, namedata.name]);
         });
       });
     }
-    else{
-    this.appointmentService.checkIn(this.userService.appointmentId, latitude, longitude, this.ipAddress, this.browserType).subscribe((info: any) => {
-      if (info.status) {
-        this.userService.getUsername().subscribe((data) => {
-          if (data) {
-            const name = data.name;
-            this.router.navigate(['/app/clientvideo/show', info.sessionId, name, this.clinicianId]);
-          }
-        });
-      }
-      else {
-        this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianNotReadyMsg"));
-      }
-    })
-  }
+    else {
+      this.appointmentService.checkIn(this.userService.appointmentId, latitude, longitude, this.ipAddress, this.browserType).subscribe((info: any) => {
+        if (info.status) {
+          this.userService.getUsername().subscribe((data) => {
+            if (data) {
+              const name = data.name;
+              this.router.navigate(['/app/clientvideo/show', info.sessionId, name, this.clinicianId]);
+            }
+          });
+        }
+        else {
+          this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianNotReadyMsg"));
+        }
+      })
+    }
   }
 
 
