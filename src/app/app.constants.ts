@@ -61,7 +61,11 @@ export class Constants {
     public static Family = "Family";
     public static Submenu = "Submenu";
 
+    // Appointment Tabs Name
     
-    
+    public static Past = "Past";
+    public static Cancelled = "Cancelled";
+    public static Scheduled = "Scheduled";
+
 
 }

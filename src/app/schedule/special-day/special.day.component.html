@@ -32,15 +32,24 @@
 
         <div class="row">
             <div class="col-md-3">
+                <div class=" form-group required">
+                    <label class="control-label label-page">
+                        Name
+                    </label>
+                </div>
                 <input class="form-control" [(ngModel)]="name" placeholder="{{ 'Name' | translateOrgSpecific }}"
                     required tabindex="1">
             </div>
 
             <div class="col-md-3">
+                <div class=" form-group required">
+                    <label class="control-label label-page">
+                        Date
+                    </label>
+                </div>
                 <div class="input-group">
-                    <input type="text" class="form-control" placeholder="mm/dd/yyyy"
-                        name="dp" [(ngModel)]="specialDt" bsDatepicker #d="bsDatepicker" tabindex="2"
-                        >
+                    <input type="text" class="form-control" placeholder="mm/dd/yyyy" name="dp" [(ngModel)]="specialDt"
+                        bsDatepicker #d="bsDatepicker" tabindex="2">
                     <div class="input-group-append cal-icon">
                         <img src="../../assets/calendar-normal.png" class="date-icon-cal" (click)="d.toggle()"
                             type="button">
@@ -48,25 +57,39 @@
                 </div>
             </div>
 
-            <div class="col-md-4" style="padding-top: 1rem; padding-left: 3%; padding-right: 3%;">
-                <div style="float: left; padding-right: 1.5rem;">
-                    <input type="checkbox" name="hour" [(ngModel)]="isHoliday" class="chk-box"
-                        tabindex="3">{{ 'Holiday' | translateOrgSpecific }}
-
+            <div class="col-md-4" style=" padding-left: 3%; padding-right: 3%;">
+                <div class=" form-group ">
+                    <label class="control-label label-page">
+                    </label>
                 </div>
-                <div>
-                    <input type="checkbox" name="hour" (change)="hourlyChange()" [(ngModel)]="isHourly" class="chk-box"
-                        tabindex="4">{{ 'Hourly' | translateOrgSpecific }}
+                <div style="padding-top: 0.9rem;">
 
+                    <div style="float: left; padding-right: 1.5rem;">
+                        <input type="checkbox" name="hour" [(ngModel)]="isHoliday" class="chk-box"
+                            tabindex="3">{{ 'Holiday' | translateOrgSpecific }}
+
+                    </div>
+                    <div>
+                        <input type="checkbox" name="hour" (change)="hourlyChange()" [(ngModel)]="isHourly"
+                            class="chk-box" tabindex="4">{{ 'Hourly' | translateOrgSpecific }}
+
+                    </div>
                 </div>
+
 
             </div>
 
             <div class="col-md-2" style="padding-left: 0px;text-align:right;margin-top: 5px;">
-                <!-- <input type="checkbox" name="hour" (change)="hourlyChange()" [(ngModel)]="isHourly" class="chk-box">Hourly -->
-                <button class="btn btn-apportis-primary-theme btn-block but" (click)="saveSpecialDay();"
-                    [disabled]="(!name||!specialDt)"
-                    style="display: inline-block;margin-left: 10px;">{{ 'Save' | translateOrgSpecific }}</button>
+                <div class=" form-group ">
+                    <label class="control-label label-page">
+                    </label>
+                </div>
+                <div style="padding-top: 0.8rem;">
+                    <button class="btn btn-apportis-primary-theme btn-block but" (click)="saveSpecialDay();"
+                        [disabled]="(!name||!specialDt)"
+                        style="display: inline-block;margin-left: 10px;">{{ 'Save' | translateOrgSpecific }}</button>
+                </div>
+
             </div>
 
         </div>

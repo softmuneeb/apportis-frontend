@@ -10,6 +10,7 @@ import { NotifierService } from 'angular-notifier';
 import { PatientService } from 'src/app/patient/patient.service';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Observable, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-clinic-admin-appointment',
@@ -26,9 +27,10 @@ export class ClinicAdminAppointmentComponent implements OnInit {
   public noCancelAppointment: boolean;
   public pastApptList: any[] = [];
   public noPastAppointment: boolean;
-  public is_case_mgmt: boolean=false;
+  public is_case_mgmt: boolean = false;
 
-  
+  private appointmentListUpdate: Subscription;
+
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
 
 
@@ -36,7 +38,7 @@ export class ClinicAdminAppointmentComponent implements OnInit {
     , private router: Router
     , private userService: UserService
     , private apportisHubService: ApportisHubService
-    , private patientService:PatientService
+    , private patientService: PatientService
     , private notifier: NotifierService
     , private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
@@ -45,13 +47,23 @@ export class ClinicAdminAppointmentComponent implements OnInit {
     this.getCancelledAppointmentList();
     this.getPastAppointmentList();
     this.isCaseManagementOrgansation();
+        //get  Scheduled appointment list  in every 30 seconds
+
+    this.appointmentListUpdate = Observable.interval(30000).subscribe(
+      (val) => {
+        this.getAppointmentList();
+
+      }
+    );
   }
 
 
-  isCaseManagementOrgansation(){
+
+
+  isCaseManagementOrgansation() {
     if (this.userService.CurrentUser) {
-      if (this.userService.CurrentUser.isCaseManagement ) {
-        this.is_case_mgmt=true;
+      if (this.userService.CurrentUser.isCaseManagement) {
+        this.is_case_mgmt = true;
 
       }
 
@@ -60,10 +72,10 @@ export class ClinicAdminAppointmentComponent implements OnInit {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
           if (this.userService.CurrentUser.isCaseManagement) {
-            this.is_case_mgmt=true;
+            this.is_case_mgmt = true;
 
           }
-  
+
           userLoaded.unsubscribe();
         }
       })
@@ -89,7 +101,7 @@ export class ClinicAdminAppointmentComponent implements OnInit {
       }
     )
   }
-  getPastAppointmentList(){
+  getPastAppointmentList() {
     this.appointmentService.getPastAppointmentList().subscribe(
       (data: any) => {
         this.pastApptList = data;
@@ -103,11 +115,11 @@ export class ClinicAdminAppointmentComponent implements OnInit {
   }
 
   delete() {
-    this.appointmentService.cancelAppointment( this.itemTobeDeleted).subscribe(
+    this.appointmentService.cancelAppointment(this.itemTobeDeleted).subscribe(
       (data: any) => {
         this.getAppointmentList();
         this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentCancelledMsg"))
-        this.deleteConfirm = false;    
+        this.deleteConfirm = false;
         this.getCancelledAppointmentList();
       });
   }
@@ -118,5 +130,12 @@ export class ClinicAdminAppointmentComponent implements OnInit {
   cancelDelete() {
     this.deleteConfirm = false;
   }
-  
+  onClick(tabname) {
+    if (tabname == Constants.Past)
+      this.getPastAppointmentList();
+    else if (tabname == Constants.Scheduled)
+      this.getAppointmentList();
+    else if (tabname == Constants.Cancelled)
+      this.getCancelledAppointmentList();
+  }
 }

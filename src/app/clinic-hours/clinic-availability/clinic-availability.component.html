@@ -28,11 +28,21 @@
     <div style="margin-top:20px"></div>
     <div class="row">
       <div class="col-md-3 " style="padding-bottom: 5px;">
+        <div class=" form-group required">
+          <label class="control-label label-page">
+            Name
+          </label>
+        </div>
         <input [(ngModel)]="name" class="form-control" placeholder="{{ 'Name' | translateOrgSpecific }}" required
           tabindex="1">
       </div>
 
       <div class="col-md-3" style="padding-bottom: 5px;">
+        <div class=" form-group required">
+          <label class="control-label label-page">
+            From
+          </label>
+        </div>
         <div class="input-group">
           <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
             [(ngModel)]="startDt" [ngModelOptions]="{standalone: true}" tabindex="2" [disabled]="isExist">
@@ -43,6 +53,11 @@
       </div>
 
       <div class="col-md-3" style="padding-bottom: 5px;">
+        <div class=" form-group required">
+          <label class="control-label label-page">
+            To
+          </label>
+        </div>
         <div class="input-group">
           <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ed="bsDatepicker"
             [(ngModel)]="endDt" [ngModelOptions]="{standalone: true}" tabindex="3" [disabled]="isExist">
@@ -53,7 +68,12 @@
       </div>
 
       <div class="col-md-3" style="padding-left: 7px !important;">
-        <div style="text-align: right; padding-top: 5px;">
+        <div class=" form-group ">
+          <label class="control-label label-page">
+
+          </label>
+        </div>
+        <div style="text-align: right; padding-top: 15px;">
           <button class="btn btn-apportis-primary-theme btn-block but" (click)="saveSchedule();"
             [disabled]="(!name||!startDt||!endDt) ">{{ 'Save' | translateOrgSpecific }}
           </button>

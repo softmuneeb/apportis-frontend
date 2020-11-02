@@ -1,206 +1,200 @@
 <div class="row page-header">
-  <div class="col-md-9">
-      <span>{{'Appointments' | translateOrgSpecific}}</span>
-  </div>
-  <div class="col-md-3 text-center" *ngIf="!is_case_mgmt">
-      <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/appointment">
-          <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{'Appointment' | translateOrgSpecific}}</button>
-  </div>
+    <div class="col-md-9">
+        <span>{{'Appointments' | translateOrgSpecific}}</span>
+    </div>
+    <div class="col-md-3 text-center" *ngIf="!is_case_mgmt">
+        <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/appointment">
+            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+            {{'Appointment' | translateOrgSpecific}}</button>
+    </div>
 </div>
 
 <ul class="nav nav-tabs" id="myTab" role="tablist">
-  <li class="nav-item">
-    <a class="nav-link active heading" id="schedule-tab" data-toggle="tab" href="#schedule" role="tab" 
-    aria-controls="schedule" aria-selected="true" >{{'Scheduled' | translateOrgSpecific}}</a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link heading" id="past-tab" data-toggle="tab" href="#past" role="tab"
-        aria-controls="past" aria-selected="false">{{'Past' | translateOrgSpecific}}</a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link heading" id="cancelled-tab" data-toggle="tab" href="#cancelled" 
-    role="tab" aria-controls="cancelled" aria-selected="false">{{'Cancelled' | translateOrgSpecific}}</a>
-  </li> 
+    <li class="nav-item" (click)="onClick('Scheduled')">
+        <a class="nav-link active heading" id="schedule-tab" data-toggle="tab" href="#schedule" role="tab"
+            aria-controls="schedule" aria-selected="true">{{'Scheduled' | translateOrgSpecific}}</a>
+    </li>
+    <li class="nav-item" (click)="onClick('Past')">
+        <a class="nav-link heading" id="past-tab" data-toggle="tab" href="#past" role="tab" aria-controls="past"
+            aria-selected="false">{{'Past' | translateOrgSpecific}}</a>
+    </li>
+    <li class="nav-item" (click)="onClick('Cancelled')">
+        <a class="nav-link heading" id="cancelled-tab" data-toggle="tab" href="#cancelled" role="tab"
+            aria-controls="cancelled" aria-selected="false">{{'Cancelled' | translateOrgSpecific}}</a>
+    </li>
 </ul>
 <div class="tab-content" id="myTabContent">
-  <div class="tab-pane fade show active" id="schedule" role="tabpanel" 
-  aria-labelledby="schedule-tab">
-  <div class="table-responsive" style="padding:15px;">
-            
-      <table class="table table-striped table-sm " *ngIf="apptList">
-          <thead>
-              <tr>
-                  <th scope="col" >{{'ApptDate' | translateOrgSpecific}}</th>
-                  <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
-                  <th scope="col">{{'ClinicianName' | translateOrgSpecific}}</th>
-                  <th scope="col">{{'ClientName' | translateOrgSpecific}}</th>
-                  <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
-                  <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
-                  <th scope="col">{{'Source' | translateOrgSpecific}}</th>
+    <div class="tab-pane fade show active" id="schedule" role="tabpanel" aria-labelledby="schedule-tab">
+        <div class="table-responsive" style="padding:15px;">
 
-                  <th scope="col">
-                      <span></span></th>
-              </tr>
-          </thead>
-          <tbody>
-              <tr *ngFor="let appt of apptList; index as i">
-                  <td>
-                      {{ appt.appointmentDt | date }}
-                  </td>
-                  <td>{{ appt.clinicName}}</td>
-                  <td>{{ appt.clinicianName}}</td>
-                  <td>{{ appt.patientName}}</td>
-                  <td>{{ appt.startTime}}</td>
-                  <td>{{ appt.endTime}}</td>
-                  <!-- <td>{{ appt.isPatientCheckedIn ? 'Yes':'No'}}</td> -->
-                  <td> {{appt.source | translateOrgSpecific}}</td>
-                  <td >
-                      <!-- <span  class="padright">
-                          <button *ngIf="!appt.isPatientCheckedIn" class="btn btn-apportis-tertiary btn-sm  grid-btn"
-                              (click)="editAppointment(appt);">Edit</button>
-                          <button *ngIf="appt.isPatientCheckedIn" class="btn btn-apportis-tertiary btn-sm  grid-btn"
-                              (click)="connect(appt);">Connect</button>
-                      </span>
-                      <span >
+            <table class="table table-striped table-sm " *ngIf="apptList">
+                <thead>
+                    <tr>
+                        <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'ClinicianName' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'ClientName' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'Source' | translateOrgSpecific}}</th>
 
-                          <button class="btn btn-apportis-tertiary btn-sm  grid-btn margintop "
-                              (click)="cancelAppointment(appt);">Cancel</button>
-                      </span> -->
-                      <a  title="Edit" class="grid-link mr-2" *ngIf="appt.isActive">
-                        <span class="grid-icon"><i class="fas fa-calendar-check 7x" aria-hidden="true"
-                                (click)="editAppointment(appt);"></i></span>
-                      </a>
-                        <a  title="Cancel" class="grid-link mr-2">
-                        <span class="grid-icon"><i class="fas fa-calendar-times 7x"  aria-hidden="true"
-                                (click)="cancelAppointment(appt)"></i></span>
-                                
-                    </a>
+                        <th scope="col">
+                            <span></span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let appt of apptList; index as i">
+                        <td>
+                            {{ appt.appointmentDt | date }}
+                        </td>
+                        <td>{{ appt.clinicName}}</td>
+                        <td>{{ appt.clinicianName}}</td>
+                        <td>{{ appt.patientName}}</td>
+                        <td>{{ appt.startTime}}</td>
+                        <td>{{ appt.endTime}}</td>
+                        <!-- <td>{{ appt.isPatientCheckedIn ? 'Yes':'No'}}</td> -->
+                        <td> {{appt.source | translateOrgSpecific}}</td>
+                        <td>
+                            <span class="padright">
+                                <button *ngIf="appt.isActive" class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                    style="margin-right: 5px !important;" (click)="editAppointment(appt);">Edit</button>
+                                <button class="btn btn-apportis-tertiary btn-sm  grid-btn margintop "
+                                    (click)="cancelAppointment(appt);">Cancel</button>
 
-                  </td>
-              </tr>
-          </tbody>
-      </table>
-
-  </div>
-
-  <div align="center" *ngIf="noAvailAppointment">
-    {{'NoAppointmentListMsg' | translateOrgSpecific}}
-  </div> 
-
-  </div>
+                            </span>
 
 
-  <div class="tab-pane fade" id="past" role="tabpanel" aria-labelledby="past-tab">
-    <div class="table-responsive" style="padding:15px;">
 
-        <table class="table table-striped table-sm" *ngIf="pastApptList">
-            <thead>
-                <tr>
-                    <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
-                    <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
-                    <th scope="col">{{'ClinicianName' | translateOrgSpecific}}</th>
-                    <th scope="col">{{'ClientName' | translateOrgSpecific}}</th>
-                    <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
-                    <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
-                    <th scope="col">{{'Source' | translateOrgSpecific}}</th>
-                    <th scope="col">{{'Status' | translateOrgSpecific}}</th>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
 
+        </div>
 
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let appt of pastApptList; index as i">
-                    <td>
-                        {{ appt.appointmentDt | date }}
-                    </td>
-                    <td>{{ appt.clinicName}}</td>
-                    <td>{{ appt.clinicianName}}</td>
-                    <td>{{ appt.patientName}}</td>
-                    <td>{{ appt.startTime}}</td>
-                    <td>{{ appt.endTime}}</td>
-                    <td>{{appt.source | translateOrgSpecific}}</td>
-                    <td>{{appt.isCompleted?"Completed":"Scheduled"}}</td>
-
-                </tr>
-            </tbody>
-        </table>
+        <div align="center" *ngIf="noAvailAppointment">
+            {{'NoAppointmentListMsg' | translateOrgSpecific}}
+        </div>
 
     </div>
 
-    <div align="center" *ngIf="noPastAppointment">
-        {{'NoPastAppointmentListMsg' | translateOrgSpecific}}
+
+    <div class="tab-pane fade" id="past" role="tabpanel" aria-labelledby="past-tab">
+        <div class="table-responsive" style="padding:15px;">
+
+            <table class="table table-striped table-sm" *ngIf="pastApptList">
+                <thead>
+                    <tr>
+                        <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'ClinicianName' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'ClientName' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'Source' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'Status' | translateOrgSpecific}}</th>
+
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let appt of pastApptList; index as i">
+                        <td>
+                            {{ appt.appointmentDt | date }}
+                        </td>
+                        <td>{{ appt.clinicName}}</td>
+                        <td>{{ appt.clinicianName}}</td>
+                        <td>{{ appt.patientName}}</td>
+                        <td>{{ appt.startTime}}</td>
+                        <td>{{ appt.endTime}}</td>
+                        <td>{{appt.source | translateOrgSpecific}}</td>
+                        <td>
+                            <div *ngIf="appt.isCompleted">
+
+                                {{'Completed' | translateOrgSpecific}}
+
+                            </div>
+                            <div *ngIf="!appt.isCompleted && !appt.isDisconnected ">
+
+                                {{'Scheduled' | translateOrgSpecific}}
+
+                            </div>
+                            <div *ngIf="!appt.isCompleted && appt.isDisconnected ">
+
+                                {{'Disconnected' | translateOrgSpecific}}
+
+                            </div>
+
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div align="center" *ngIf="noPastAppointment">
+            {{'NoPastAppointmentListMsg' | translateOrgSpecific}}
+        </div>
+
     </div>
 
+
+    <div class="tab-pane fade" id="cancelled" role="tabpanel" aria-labelledby="cancelled-tab">
+        <div class="table-responsive" style="padding:15px;">
+
+            <table class="table table-striped table-sm" *ngIf="cancelledapptList">
+                <thead>
+                    <tr>
+                        <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'ClinicianName' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'ClientName' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
+                        <th scope="col">{{'Source' | translateOrgSpecific}}</th>
+
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let appt of cancelledapptList; index as i">
+                        <td>
+                            {{ appt.appointmentDt | date }}
+                        </td>
+                        <td>{{ appt.clinicName }}</td>
+                        <td>{{ appt.clinicianName}}</td>
+                        <td>{{ appt.patientName}}</td>
+                        <td>{{ appt.startTime}}</td>
+                        <td>{{ appt.endTime}}</td>
+                        <td> {{appt.source | translateOrgSpecific}}</td>
+
+
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div align="center" *ngIf="noCancelAppointment">
+            {{'NoCancelledAppointmentListMsg' | translateOrgSpecific}}
+        </div>
+
+    </div>
 </div>
 
-
-  <div class="tab-pane fade" id="cancelled" role="tabpanel" aria-labelledby="cancelled-tab">
-      <div class="table-responsive" style="padding:15px;">
-            
-          <table class="table table-striped table-sm" *ngIf="cancelledapptList">
-              <thead>
-                  <tr>
-                      <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
-                      <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
-                      <th scope="col">{{'ClinicianName' | translateOrgSpecific}}</th>
-                      <th scope="col">{{'ClientName' | translateOrgSpecific}}</th>
-                      <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
-                      <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
-                      <th scope="col">{{'Source' | translateOrgSpecific}}</th>
-
-                    
-                  </tr>
-              </thead>
-              <tbody>
-                  <tr *ngFor="let appt of cancelledapptList; index as i">
-                      <td>
-                          {{ appt.appointmentDt | date }}
-                      </td>
-                      <td>{{ appt.clinicName }}</td>
-                      <td>{{ appt.clinicianName}}</td>
-                      <td>{{ appt.patientName}}</td>
-                      <td>{{ appt.startTime}}</td>
-                      <td>{{ appt.endTime}}</td>
-                      <td> {{appt.source | translateOrgSpecific}}</td>
-
-
-                  </tr>
-              </tbody>
-          </table>
-  
-      </div>
-  
-      <div align="center" *ngIf="noCancelAppointment">
-        {{'NoCancelledAppointmentListMsg' | translateOrgSpecific}}
-      </div>
-  
-  </div>
-  </div>
-<!-- <div class="container">
-  <ul class="nav nav-tabs">
-      <li><a data-toggle="tab" href="#menu1">Scheduled</a></li>
-      <li><a data-toggle="tab" href="#menu2">Cancelled</a></li>
-  </ul>
-
-  <div class="tab-content">
-      <div id="menu1" class="tab-pane fade in active">
-          
-      </div>
-  </div>
-
-</div> -->
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
-  <div style="margin:12px;">
-      <div style="margin-left:10px;">
-          <div>{{'CancelConfirmationMsg' | translateOrgSpecific}}</div>
-      </div>
-      <div style="margin-top: 10px;margin-left: 10px;">
-          <button style="width:100px;display: inline-block;margin-top:0px;"
-              class="btn btn-apportis-primary-theme btn-block" (click)="delete()">{{'Confirm' | translateOrgSpecific}}</button>
-          <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-              class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{'Cancel' | translateOrgSpecific}}</button>
-      </div>
-  </div>
+    <div style="margin:12px;">
+        <div style="margin-left:10px;">
+            <div>{{'CancelConfirmationMsg' | translateOrgSpecific}}</div>
+        </div>
+        <div style="margin-top: 10px;margin-left: 10px;">
+            <button style="width:100px;display: inline-block;margin-top:0px;"
+                class="btn btn-apportis-primary-theme btn-block"
+                (click)="delete()">{{'Confirm' | translateOrgSpecific}}</button>
+            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+                class="btn btn-apportis-primary-theme btn-block" appTeme
+                (click)="cancelDelete()">{{'Cancel' | translateOrgSpecific}}</button>
+        </div>
+    </div>
 </div>
- 

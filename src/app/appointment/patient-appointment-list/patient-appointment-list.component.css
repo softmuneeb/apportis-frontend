@@ -12,11 +12,7 @@
             font-size: 14px; 
         }
 
-@media (max-width: 1200 px ) {
-    .margintop{
-        margin-top: 0px!important;
-        }
-    }
+
     @media (max-width: 1024px) {
         .margintop{
             margin-top: 5px!important;
@@ -28,4 +24,9 @@
             }
     }
 
+    @media (max-width: 1210px) {
+        .margintop{
+            margin-top: 6px!important;
+            }
+    }
     

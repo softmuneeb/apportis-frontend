@@ -262,7 +262,7 @@
     "WarningMessageForEditScheduleRelatedAppoinment": "You can not edit schedule  , since it is already associated with existing appointment(s)!.",
     "AddSchedule": "Add Schedule",
     "From": "From",
-    "EndTimeGreaterThanStartTime": "End time should be greater than start time.", 
+    "EndTimeGreaterThanStartTime": "End time should be greater than start time.",
     "Add": "Add",
     "StartTimeOverlapError": "Start time should not overlap existing schedule.",
     "EndTimeOverlapError": "End time should not overlap existing schedule.",
@@ -469,11 +469,12 @@
     "ErrorMessageForEditScheduleRelatedAppoinment": "You can not edit this schedule, since you have scheduled appointment(s) on ",
     "Youcannotcreateaholidayon": " You can not create a holiday on ",
     "SinceThereAreAppointmentsAlreadyScheduled": " since there are appointment(s) already scheduled.",
-    "Youcannotcreateaspecialdayon":"You can not create a special day on ",
-    "Youcannoteditthespecialdayon":"You can not edit the special day on ",
-    "Sincethereisanappointmentscheduledat":"since there is an appointment scheduled at ",
-    "SinceParticpiantsarealreadycheckedintothewaitingroom":"since Client(s) are already checked-in to the waiting room.",
-    "Youcannoteditthisschedule":"You can not create/edit this schedule",
-    "Youcannotdeletethisclinicschedules":" You can not delete this clinic schedule, since Client(s) are already checked-in to the waiting room."
-
+    "Youcannotcreateaspecialdayon": "You can not create a special day on ",
+    "Youcannoteditthespecialdayon": "You can not edit the special day on ",
+    "Sincethereisanappointmentscheduledat": "since there is an appointment scheduled at ",
+    "SinceParticpiantsarealreadycheckedintothewaitingroom": "since Client(s) are already checked-in to the waiting room.",
+    "Youcannoteditthisschedule": "You can not create/edit this schedule",
+    "Youcannotdeletethisclinicschedules": " You can not delete this clinic schedule, since Client(s) are already checked-in to the waiting room.",
+    "Completed": "Completed",
+    "Disconnected": "Disconnected"
 }

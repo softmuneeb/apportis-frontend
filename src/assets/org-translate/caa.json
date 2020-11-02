@@ -475,6 +475,7 @@
     "SinceParticpiantsarealreadycheckedintothewaitingroom":"since Particpiant(s) are already checked-in to the waiting room.",
     "Youcannoteditthisschedule":"You can not create/edit location schedule on ",
     "DeleteSpecialdayErrorMessageRelatedAppoinment": "You can not delete this special day ,   since you have scheduled appointment(s)!.",
-    "Youcannotdeletethisclinicschedules":" You can not delete this location schedule, since Client(s) are already checked-in to the waiting room."
-
+    "Youcannotdeletethisclinicschedules":" You can not delete this location schedule, since Client(s) are already checked-in to the waiting room.",
+    "Completed": "Completed",
+    "Disconnected": "Disconnected"
 }

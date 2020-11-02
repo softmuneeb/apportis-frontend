@@ -4,88 +4,92 @@
     </div>
 </div>
 <form #completeForm="ngForm">
-<div style="margin:50px;">
-    <div class="row" style="margin-top:10px;">
-        <div class="col-md-3">
-            <span>{{ 'Client' | translateOrgSpecific }}:</span>
+    <div style="margin:50px;">
+        <div class="row" style="margin-top:10px;">
+            <div class="col-md-3">
+                <span>{{ 'Client' | translateOrgSpecific }}:</span>
+            </div>
+            <div class="col-md-8">
+                <span>{{appt.patientName}}</span>
+            </div>
         </div>
-        <div class="col-md-8">
-            <span>{{appt.patientName}}</span>
+        <div class="row" style="margin-top:10px;">
+            <div class="col-md-3">
+                <span>{{'AppointmentTime' | translateOrgSpecific}}:</span>
+            </div>
+            <div class="col-md-8" *ngIf="appt.apptTime">
+                <span>
+                    {{appt.apptTime | date : 'mediumDate'}}
+                    &nbsp;
+                    {{appt.apptTime | date : 'shortTime'}}
+                </span>
+            </div>
         </div>
-    </div>
-    <div class="row" style="margin-top:10px;">
-        <div class="col-md-3">
-            <span>{{'AppointmentTime' | translateOrgSpecific}}:</span>
+        <div class="row" style="margin-top:10px;">
+            <div class="col-md-3">
+                <span>{{'Appointment' | translateOrgSpecific}} {{'StartTime' | translateOrgSpecific}}</span>
+            </div>
+            <div class="col-md-8" *ngIf="appt.apptTime">
+                <span>
+                    {{sessionDetails.startTime | date : 'mediumTime'}}
+                </span>
+            </div>
         </div>
-        <div class="col-md-8" *ngIf="appt.apptTime">
-            <span>
-                {{appt.apptTime | date : 'mediumDate'}} 
-                &nbsp;
-                {{appt.apptTime | date : 'shortTime'}}
-            </span>
+        <div class="row" style="margin-top:10px;">
+            <div class="col-md-3">
+                <span>{{'Appointment' | translateOrgSpecific}} {{'EndTime' | translateOrgSpecific}}</span>
+            </div>
+            <div class="col-md-8" *ngIf="appt.apptTime">
+                <span>
+                    {{sessionDetails.endTime | date: 'mediumTime'}}
+                </span>
+            </div>
         </div>
-    </div>
-    <div class="row" style="margin-top:10px;">
-        <div class="col-md-3">
-            <span>{{'Appointment' | translateOrgSpecific}} {{'StartTime' | translateOrgSpecific}}</span>
+        <div class="row" style="margin-top:10px;">
+            <div class="col-md-3">
+                <span>{{'DurationOfCall' | translateOrgSpecific}}</span>
+            </div>
+            <div class="col-md-8" *ngIf="appt.apptTime">
+                <span>
+                    {{sessionDetails.duration}}
+                </span>
+            </div>
         </div>
-        <div class="col-md-8" *ngIf="appt.apptTime">
-            <span>
-                {{sessionDetails.startTime | date : 'mediumTime'}}
-            </span>
+        <div class="row" style="margin-top:10px;">
+            <div class="col-md-3">
+                <span>{{'NextAppoinmentOn' | translateOrgSpecific}}</span>
+            </div>
+            <div class="col-md-8" *ngIf="sessionDetails.nextApptAvailabel">
+                <span>
+                    {{sessionDetails.nextApptDate | date:'d MMM yyyy'}} {{sessionDetails.nextApptStartTime}}
+                    {{'To' | translateOrgSpecific}}
+                    {{sessionDetails.nextApptEndTime}}
+                </span>
+            </div>
+            <div class="col-md-8" *ngIf="!sessionDetails.nextApptAvailabel">
+                <label>{{'NoOtherAppoinments' | translateOrgSpecific}} </label>
+            </div>
         </div>
-    </div>    
-    <div class="row" style="margin-top:10px;">
-        <div class="col-md-3">
-            <span>{{'Appointment' | translateOrgSpecific}} {{'EndTime' | translateOrgSpecific}}</span>
-        </div>
-        <div class="col-md-8" *ngIf="appt.apptTime">
-            <span>
-                {{sessionDetails.endTime | date: 'mediumTime'}}
-            </span>
-        </div>
-    </div>
-    <div class="row" style="margin-top:10px;">
-        <div class="col-md-3">
-            <span>{{'DurationOfCall' | translateOrgSpecific}}</span>
-        </div>
-        <div class="col-md-8" *ngIf="appt.apptTime">
-            <span>
-                {{sessionDetails.duration}}
-            </span>
-        </div>
-    </div>
-    <div class="row" style="margin-top:10px;">
-        <div class="col-md-3">
-            <span>{{'NextAppoinmentOn' | translateOrgSpecific}}</span>
-        </div>
-        <div class="col-md-8" *ngIf="sessionDetails.nextApptAvailabel">
-            <span>
-                {{sessionDetails.nextApptDate | date:'d MMM yyyy'}} {{sessionDetails.nextApptStartTime}} {{'To' | translateOrgSpecific}}
-                {{sessionDetails.nextApptEndTime}}
-            </span>
-        </div>
-        <div class="col-md-8" *ngIf="!sessionDetails.nextApptAvailabel">
-           <label>{{'NoOtherAppoinments' | translateOrgSpecific}} </label>
-        </div>
-    </div>
 
-    <div class="row" style="margin-top:10px;">
-        <div class="col-md-3 form-group required ">
-            <span class="control-label label-page">{{'Notes' | translateOrgSpecific}}: </span>
+        <div class="row" style="margin-top:10px;">
+            <div class="col-md-3 form-group required ">
+                <span class="control-label label-page">{{'Notes' | translateOrgSpecific}}: </span>
+            </div>
+            <div class="col-md-8" *ngIf="appt.apptTime">
+                <textarea #note="ngModel" id="note" name="note" [(ngModel)]="notes" class="form-control-theme"
+                    style="resize: both;" rows="5" cols="32" required
+                    [class.is-invalid]="note.invalid && note.touched"></textarea>
+            </div>
         </div>
-        <div class="col-md-8" *ngIf="appt.apptTime">
-            <textarea #note="ngModel" id="note" name="note" [(ngModel)]="notes" class="form-control-theme" style="resize: both;" rows="5" cols="32" required [class.is-invalid]="note.invalid && note.touched"></textarea>
+        <div class="row" style="margin-top:20px;">
+            <div class="col-md-3">
+            </div>
+            <div class="col-md-8">
+                <button *ngIf="appt.apptTime" style="width:80px;display: inline-block;"
+                    class="btn btn-apportis-primary-theme btn-block" (click)="complete()"
+                    [disabled]="!completeForm.form.valid">{{'Complete' | translateOrgSpecific}}</button>
+            </div>
         </div>
-    </div>
-    <div class="row" style="margin-top:20px;">
-        <div class="col-md-3">
-        </div>
-        <div class="col-md-8">
-            <button *ngIf="appt.apptTime" style="width:80px;display: inline-block;" class="btn btn-apportis-primary-theme btn-block" (click)="complete()" [disabled]="!completeForm.form.valid">{{'Complete' | translateOrgSpecific}}</button>
-            <button style="margin-left:10px;width:80px;display: inline-block;margin-top: 0px;" class="btn btn-apportis-primary-theme btn-block" (click)="cancel()">{{'Cancel' | translateOrgSpecific}}</button>
-        </div>
-    </div>
 
-</div>
+    </div>
 </form>

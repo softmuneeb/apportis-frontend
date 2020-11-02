@@ -1,17 +1,12 @@
 .cal-day-view .cal-hour-rows{
     overflow: hidden !important;
-    /* float: right; */
 }
-    /* .cal-event-actions {
-        float: right !important;
 
-    } */
 .chk-box{
-    /* font-size: 13px; */
     margin-right: 2px;
 }
 .but{
-    width: 90%;
+    width: 60%;
 }
 .cut-text { 
 
@@ -28,7 +23,19 @@
     }
 
 }
+@media screen and (min-width: 768px) and (max-width: 1024px){
 
+    .but{
+        width: 90%;
+    }
+    .btn-pading{
+        padding-top: 0.2rem;
+      }   
+
+}
+.btn-pading{
+  padding-top: 0.8rem;
+}
     
     @media (max-width: 1024px) {
 
@@ -43,3 +50,7 @@
         width: 25%;
     }
 }
+
+.form-group{
+    margin-bottom: 0rem !important;
+  }

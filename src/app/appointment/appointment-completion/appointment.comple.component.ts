@@ -19,9 +19,9 @@ export class AppointmentCompletionComponent implements OnInit {
 
     constructor(private appointmentServie: AppointmentService
         , private route: ActivatedRoute
-        , private router: Router, private patientservice: PatientService,    private userService: UserService,
+        , private router: Router, private patientservice: PatientService, private userService: UserService,
 
-          private datepipe:DatePipe) { }
+        private datepipe: DatePipe) { }
 
     ngOnInit(): void {
         this.route.params.subscribe(params => {
@@ -42,11 +42,11 @@ export class AppointmentCompletionComponent implements OnInit {
         });
 
     }
-  
+
     sessionDuration() {
-        var date=this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
+        var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
         var appointmentId = this.userService.appointmentId;
-        this.patientservice.getSessionDurationDetails(this.s_id,date,appointmentId).subscribe((info: any) => {
+        this.patientservice.getSessionDurationDetails(this.s_id, date, appointmentId).subscribe((info: any) => {
             var tempstarttime = new Date(info.startTime).toLocaleString("en-US")
             info.startTime = new Date(tempstarttime + ' UTC');
             var tempendtime = new Date(info.endTime).toLocaleString("en-US")
@@ -66,9 +66,5 @@ export class AppointmentCompletionComponent implements OnInit {
         })
     }
 
-    public cancel() {
-        //this.router.navigate(['/app/dashboard']);
-        window.location.replace('/app/dashboard');
-        //this.router.navigate(['/app']);
-    }
+
 }

@@ -21,15 +21,15 @@
 </div>
 
 <ul class="nav nav-tabs" id="myTab" role="tablist">
-    <li class="nav-item">
+    <li class="nav-item" (click)="onClick('Scheduled')">
         <a class="nav-link active heading" id="schedule-tab" data-toggle="tab" href="#schedule" role="tab"
             aria-controls="schedule" aria-selected="true">{{'Scheduled' | translateOrgSpecific}}</a>
     </li>
-    <li class="nav-item">
+    <li class="nav-item" (click)="onClick('Past')">
         <a class="nav-link heading" id="past-tab" data-toggle="tab" href="#past" role="tab" aria-controls="past"
             aria-selected="false">{{'Past' | translateOrgSpecific}}</a>
     </li>
-    <li class="nav-item">
+    <li class="nav-item" (click)="onClick('Cancelled')">
         <a class="nav-link heading" id="cancelled-tab" data-toggle="tab" href="#cancelled" role="tab"
             aria-controls="cancelled" aria-selected="false">{{'Cancelled' | translateOrgSpecific}}</a>
     </li>
@@ -61,27 +61,26 @@
                         <td> {{appt.clinicianName}} </td>
                         <td class="d-none d-sm-table-cell"> {{appt.source | translateOrgSpecific }} </td>
                         <td>
+                            <span class="padright">
+                                <button *ngIf="!checkAppointmentTime(appt) && !appt.reconnect"
+                                    class="btn btn-apportis-tertiary btn-sm  grid-btn marg"
+                                    (click)="editAppointment(appt);">Edit</button>
+                                <button *ngIf="checkAppointmentTime(appt) && !appt.reconnect"
+                                    class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                    (click)="connect(appt);">Connect</button>
+                            </span>
+                            <span class="padright">
 
-                            <a *ngIf="!checkAppointmentTime(appt) && !appt.reconnect" title="Edit"
-                                class="grid-link mr-2">
-                                <span class="grid-icon"><i class="fas fa-calendar-check 7x" aria-hidden="true"
-                                        (click)="editAppointment(appt);"></i></span>
-                            </a>
-                            <a *ngIf="checkAppointmentTime(appt) && !appt.reconnect" title="Connect"
-                                class="grid-link mr-2">
-                                <span class="grid-icon"><i class="fas fa-video 7x" aria-hidden="true"
-                                        (click)="connect(appt);"></i></span>
-                            </a>
-                            <a *ngIf="appt.reconnect" title="ReConnect" class="grid-link mr-2">
-                                <span class="reconnect-icon"><i class="fas fa-video 7x" aria-hidden="true"
-                                        (click)="Reconnect(appt);"></i></span>
-                            </a>
-                            <a *ngIf="!checkAppointmentTime(appt) && !appt.reconnect" title="Cancel"
-                                class="grid-link mr-2">
-                                <span class="grid-icon"><i class="fas fa-calendar-times 7x" aria-hidden="true"
-                                        (click)="cancelAppointment(appt)"></i></span>
+                                <button *ngIf="!checkAppointmentTime(appt) && !appt.reconnect"
+                                    class="btn btn-apportis-tertiary btn-sm  grid-btn margintop "
+                                    (click)="cancelAppointment(appt)">Cancel</button>
 
-                            </a>
+                                <button *ngIf="appt.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                    style="width: 100px !important;" (click)="Reconnect(appt);">Re-Connect</button>
+
+                            </span>
+
+
                         </td>
                     </tr>
                 </tbody>
@@ -119,8 +118,24 @@
                         <td class="d-none d-sm-table-cell">{{ appt.clinicName}}</td>
                         <td>{{ appt.clinicianName}}</td>
                         <td class="d-none d-sm-table-cell"> {{appt.source | translateOrgSpecific}}</td>
-                        <td>{{appt.isCompleted?"Completed":"Scheduled"}}</td>
+                        <td>
+                            <div *ngIf="appt.isCompleted">
 
+                                {{'Completed' | translateOrgSpecific}}
+
+                            </div>
+                            <div *ngIf="!appt.isCompleted && !appt.isDisconnected ">
+
+                                {{'Scheduled' | translateOrgSpecific}}
+
+                            </div>
+                            <div *ngIf="!appt.isCompleted && appt.isDisconnected ">
+
+                                {{'Disconnected' | translateOrgSpecific}}
+
+                            </div>
+
+                        </td>
                     </tr>
                 </tbody>
             </table>
@@ -215,32 +230,28 @@
                                 {{ appt.county}}
                             </div>
                         </td>
-                        <!-- <td>{{ appt.clinicName}}</td> -->
                         <td> {{appt.clinicianName}} </td>
-                        <!-- <td> {{appt.source | translateOrgSpecific}} </td> -->
                         <td>
-                            <a *ngIf="!checkAppointmentTime(appt) && !appt.reconnect" title="Edit"
-                                class="grid-link mr-2">
-                                <span class="grid-icon"><i class="fas fa-calendar-check 7x" aria-hidden="true"
-                                        (click)="editAppointment(appt);"></i></span>
-                            </a>
-                            <a *ngIf="checkAppointmentTime(appt) &&  !appt.reconnect" title="Connect"
-                                class="grid-link mr-2">
-                                <span class="grid-icon"><i class="fas fa-video 7x" aria-hidden="true"
-                                        (click)="connect(appt);"></i></span>
-                            </a>
 
-                            <a *ngIf="!checkAppointmentTime(appt) && !appt.reconnect" title="Cancel"
-                                class="grid-link mr-2">
-                                <span class="grid-icon"><i class="fas fa-calendar-times 7x" aria-hidden="true"
-                                        (click)="cancelAppointment(appt)"></i></span>
+                            <span class="padright">
+                                <button *ngIf="!checkAppointmentTime(appt) && !appt.reconnect"
+                                    class="btn btn-apportis-tertiary btn-sm  grid-btn marg"
+                                    (click)="editAppointment(appt);">Edit</button>
+                                <button *ngIf="checkAppointmentTime(appt) && !appt.reconnect"
+                                    class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                    (click)="connect(appt);">Connect</button>
+                            </span>
+                            <span>
 
+                                <button *ngIf="!checkAppointmentTime(appt) && !appt.reconnect"
+                                    class="btn btn-apportis-tertiary btn-sm  grid-btn margintop "
+                                    (click)="cancelAppointment(appt)">Cancel</button>
 
-                            </a>
-                            <a *ngIf="appt.reconnect" title="ReConnect" class="grid-link mr-2">
-                                <span class="reconnect-icon"><i class="fas fa-video 7x" aria-hidden="true"
-                                        (click)="Reconnect(appt);"></i></span>
-                            </a>
+                                <button *ngIf="appt.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                    style="width: 100px !important;" (click)="Reconnect(appt);">Re-Connect</button>
+
+                            </span>
+
                         </td>
                     </tr>
                 </tbody>
@@ -264,7 +275,6 @@
                         <th scope="col" class="d-none d-sm-table-cell">{{'Case' | translateOrgSpecific}}</th>
                         <th scope="col" class="d-none d-sm-table-cell">{{'County' | translateOrgSpecific}}</th>
                         <th scope="col">{{'Clinician' | translateOrgSpecific}}</th>
-                        <!-- <th scope="col">{{'Source' | translateOrgSpecific}}</th> -->
                         <th scope="col">{{'Status' | translateOrgSpecific}}</th>
 
                     </tr>
@@ -295,9 +305,24 @@
                             </div>
                         </td>
                         <td>{{ appt.clinicianName}}</td>
-                        <!-- <td> {{appt.source | translateOrgSpecific}}</td> -->
-                        <td>{{appt.isCompleted?"Completed":"Scheduled"}}</td>
+                        <td>
+                            <div *ngIf="appt.isCompleted">
 
+                                {{'Completed' | translateOrgSpecific}}
+
+                            </div>
+                            <div *ngIf="!appt.isCompleted && !appt.isDisconnected ">
+
+                                {{'Scheduled' | translateOrgSpecific}}
+
+                            </div>
+                            <div *ngIf="!appt.isCompleted && appt.isDisconnected ">
+
+                                {{'Disconnected' | translateOrgSpecific}}
+
+                            </div>
+
+                        </td>
                     </tr>
                 </tbody>
             </table>
@@ -318,9 +343,7 @@
                         <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
                         <th scope="col">{{'Case' | translateOrgSpecific}}</th>
                         <th scope="col" class="d-none d-sm-table-cell">{{'County' | translateOrgSpecific}}</th>
-                        <!-- <th scope="col">{{'Clinic' | translateOrgSpecific}}</th> -->
                         <th scope="col">{{'Clinician' | translateOrgSpecific}}</th>
-                        <!-- <th scope="col">{{'Source' | translateOrgSpecific}}</th> -->
 
                     </tr>
                 </thead>
@@ -349,10 +372,8 @@
                                 {{ appt.county}}
                             </div>
                         </td>
-                        <!-- <td>{{ appt.clinicName}}</td> -->
                         <td> {{appt.clinicianName}} </td>
 
-                        <!-- <td>{{appt.source | translateOrgSpecific}}</td> -->
 
 
                     </tr>

@@ -2,14 +2,16 @@ import { Injectable } from '@angular/core';
 import { Appointment } from './appointment';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
+import { DatePipe } from '@angular/common';
 
 @Injectable()
 export class AppointmentService {
 
   private baseUrl = environment.apibaseUrl;
 
-  constructor(private http: HttpClient) { }
-
+  constructor(private http: HttpClient,
+    public datepipe: DatePipe,
+  ) { }
   private _appointment: Appointment;
   get AppointmentInfo(): Appointment {
     return this._appointment;
@@ -38,7 +40,9 @@ export class AppointmentService {
   }
 
   public getAppointments() {
-    return this.http.get(this.baseUrl + '/appointment/list');
+    var nowTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+
+    return this.http.get(this.baseUrl + '/appointment/list?nowTime=' + nowTime);
   }
 
   public getCancelledAppointments() {
@@ -46,7 +50,9 @@ export class AppointmentService {
   }
 
   public getPastAppointmentList() {
-    return this.http.get(this.baseUrl + '/appointment/pastAppointmentlist');
+    var nowTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+
+    return this.http.get(this.baseUrl + '/appointment/pastAppointmentlist?nowTime=' + nowTime);
   }
 
   public getAppointment(appointmentId: number) {

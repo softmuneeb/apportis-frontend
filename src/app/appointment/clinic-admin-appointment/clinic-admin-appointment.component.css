@@ -11,11 +11,7 @@
             font-size: 14px;
         }
     
-    @media (max-width: 1200 px ) {
-        .margintop{
-            margin-top: 0px!important;
-            }
-        }
+
         @media (max-width: 1024px) {
             .margintop{
                 margin-top: 5px!important;
@@ -26,17 +22,11 @@
                 margin-top: 5px!important;
                 }
         }
-        /* @media (min-width: 992px) {
+        @media (max-width: 1260px) {
             .margintop{
-                margin-top: 0px!important;
+                margin-top: 6px!important;
                 }
         }
-    
-        @media (min-width: 576px) {
-            .margintop{
-                margin-top: 5px!important;
-                }
-        } */
     .source-img{
         height: 1.4vw;
     width: 1.4vw;

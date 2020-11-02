@@ -13,6 +13,7 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 import { Role } from 'src/app/common';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { CasemanagerCasePopupComponent } from 'src/app/common/casemanager-case-popup/casemanager-case-popup.component';
+import { Observable, Subscription } from 'rxjs';
 declare var $: any;
 @Component({
   selector: 'app-appointment-list',
@@ -35,6 +36,7 @@ export class AppointmentListComponent implements OnInit {
   public scroll_hidden: boolean = false;
 
   modalOption: NgbModalOptions = {};
+  private appointmentListUpdate: Subscription;
 
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   constructor(private appointmentService: AppointmentService
@@ -46,28 +48,21 @@ export class AppointmentListComponent implements OnInit {
     , private translateOrgSpecific: TranslateOrgSpecificPipe,
     private modalService: NgbModal) { }
 
-
-
   ngOnInit() {
+    var time = new Date();
     this.getAppointmentList();
     this.getCancelledAppointmentList();
     this.getPastAppointmentList();
 
     this.isCaseManagementOrgansation();
+    this.appointmentListUpdate = Observable.interval(30000).subscribe(
+      (val) => {
+        this.getAppointmentList();
 
-
-
-    // this.casemangementAppoinmentList();
-
-
-
-
-
-
-
-
-
+      }
+    );
   }
+
   isCaseManagementOrgansation() {
     if (this.userService.CurrentUser) {
       if (this.userService.CurrentUser.isCaseManagement)
@@ -86,18 +81,10 @@ export class AppointmentListComponent implements OnInit {
 
   }
 
-
-
-
-
   getAppointmentList() {
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
         this.apptList = data;
-
-        // data.forEach(element => {
-        //   element.source = this.translateOrgSpecific.transform(element.source)
-        // });
         this.apptList.length == 0 ? this.noAvailAppointment = true : this.noAvailAppointment = false;
       }
     )
@@ -146,9 +133,7 @@ export class AppointmentListComponent implements OnInit {
     this.appointmentService.getCancelledAppointments().subscribe(
       (data: any) => {
         this.cancelledapptList = data;
-        // data.forEach(element => {
-        //   element.source = this.translateOrgSpecific.transform(element.source)
-        // });
+
         this.cancelledapptList.length == 0 ? this.noCancelAppointment = true : this.noCancelAppointment = false;
       }
     )
@@ -156,9 +141,6 @@ export class AppointmentListComponent implements OnInit {
   getPastAppointmentList() {
     this.appointmentService.getPastAppointmentList().subscribe(
       (data: any) => {
-        // data.forEach(element => {
-        //   element.source = this.translateOrgSpecific.transform(element.source)
-        // });
         this.pastApptList = data;
         this.pastApptList.length == 0 ? this.noPastAppointment = true : this.noPastAppointment = false;
       }
@@ -245,6 +227,13 @@ export class AppointmentListComponent implements OnInit {
 
   }
 
-
+  onClick(tabname) {
+    if (tabname == Constants.Past)
+      this.getPastAppointmentList();
+    else if (tabname == Constants.Scheduled)
+      this.getAppointmentList();
+    else if (tabname == Constants.Cancelled)
+      this.getCancelledAppointmentList();
+  }
 
 }

@@ -13,6 +13,7 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.component';
 import { PatientService } from 'src/app/patient/patient.service';
+import { Observable, interval, Subscription } from 'rxjs';
 declare var $: any;
 
 @Component({
@@ -40,6 +41,8 @@ export class PatientAppointmentListComponent implements OnInit {
   clinicianId: number = 0;
   isReconnect=false;
   sessionId:any;
+  private appointmentListUpdate: Subscription;
+
   dbSessionId:any;
   constructor(private userService: UserService
     , private appointmentService: AppointmentService
@@ -49,7 +52,8 @@ export class PatientAppointmentListComponent implements OnInit {
     , private adminService: AdminService
     ,private patientService:PatientService
     , private translateOrgSpecific: TranslateOrgSpecificPipe
-    , private modalService: NgbModal) { }
+    , private modalService: NgbModal,
+  ) { }
 
   ngOnInit() {
     this.checkCaseManagementOrgansation();
@@ -57,6 +61,13 @@ export class PatientAppointmentListComponent implements OnInit {
     this.getAppointmentList();
     this.getPastAppointmentList();
     this.getCancelledAppointmentList();
+    //get  Scheduled appointment list  in every 30 seconds
+    this.appointmentListUpdate = Observable.interval(30000).subscribe(
+      (val) => {
+        this.getAppointmentList();
+
+      }
+    );
   }
 
   checkCaseManagementOrgansation() {
@@ -274,5 +285,12 @@ export class PatientAppointmentListComponent implements OnInit {
 
     });
   }
-
+  onClick(tabname) {
+    if (tabname == Constants.Past)
+      this.getPastAppointmentList();
+    else if (tabname == Constants.Scheduled)
+      this.getAppointmentList();
+    else if (tabname == Constants.Cancelled)
+      this.getCancelledAppointmentList();
+  }
 }

@@ -2,7 +2,9 @@
     cursor:pointer;
     color: var(--btn-close-color);
 }
-
+.form-group{
+  margin-bottom: 0rem !important;
+}
 
   ::ng-deep .modalstyle .modal-lg{
     /* max-width: calc(100vw - 500px); */
@@ -21,12 +23,7 @@
     margin-top: 15px;
   }
   @media screen and (min-width: 500px) and (max-width: 1024px){
-  
-    .but{
-      padding-left: 5px !important;
-      padding-right: 5px !important;
-    
-    }
+
 .form-control{
   font-size: 12px !important;
 }
