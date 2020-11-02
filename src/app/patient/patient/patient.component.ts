@@ -23,18 +23,21 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 })
 export class PatientComponent implements OnInit {
     public isOrgAdmin: boolean = true;
-    public userform: FormGroup;
     public userInfo: UserInfo = new UserInfo();
     public addressInfo: AddressInfo = new AddressInfo();
     public userId: number;
     public clinicList: ClinicInfo[];
     public userClinics: number[];
-    //public clinicianId: number;
     submitted = false;
     public allClinicianList: any = [];
     public clinicianList: any = [];
     age: number = 0;
-
+    firstAddress: any = null;
+    secondAddress: any = null;
+    city: any = null;
+    zip: any = null;
+    state: any = null;
+    dob: any;
     public appuserId: number;
     timeZoneList: any[] = [];
     // for app user details
@@ -45,6 +48,7 @@ export class PatientComponent implements OnInit {
     ClinicianLabel:string = Constants.Clinician;
     heading: string = this.translateOrgSpecific.transform("NewClient");
     familyRelationList: any = [];
+    emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
     constructor(private userService: UserService
         , private adminService: AdminService
@@ -60,15 +64,12 @@ export class PatientComponent implements OnInit {
 
     ngOnInit(): void {
         this.userId = 0;
-        this.initDefaultForm();
         this.userService.getUserInfo().subscribe((info: any) => {
             if (info) {
                 this.isEnableClientMap = info.isEnableClientMap
                 this.role = info.roles[0];
                 this.appuserId = info.apportisUserId;
-
             }
-
         });
         this.route.params.subscribe(param => {
             if (param['id']) {
@@ -77,146 +78,110 @@ export class PatientComponent implements OnInit {
                 this.userService.getUserTimezone().subscribe(
                     (data: any) => {
                         this.timeZoneList=data;
-                   
-
                         this.getPatientInfo();
-
-
-
                     }
                 )
             }
             else {
-
                 this.getUserTimezone();
             }
         })
         this.getClinicList();
         this.showClinics();
-
     }
 
     getClinicList() {
         this.adminService.getClinicList().subscribe(
             (data: any) => {
                 this.clinicList = data;
-
-            }
-        )
-
+            })
     }
 
-    getPatientInfo() {
-
-        //              
+    getPatientInfo() {              
         this.patientService.getPatient(this.userId).subscribe((info: any) => {
-            info.phone = this.tel.transform(info.phone)
+            info.phone = this.tel.transform(info.phone);
             this.userInfo = info;
             this.addressInfo = info.address;
+            this.firstAddress = this.addressInfo.address1;
+            this.secondAddress = this.addressInfo.address2;
+            this.city = info.address.city;
+            this.state = this.addressInfo.state;
+            this.dob = info.dob;
             this.familyRelationList = this.userInfo.relationDetail;
             if (this.addressInfo.zip != null && this.addressInfo.zip != undefined && this.addressInfo.zip.length > 5) {
-                this.addressInfo.zip = this.addressInfo.zip.substring(0, 5);
+                this.zip = this.addressInfo.zip.substring(0, 5);
               }
-            this.initForm();
+            else{
+                this.zip = this.addressInfo.zip;
+            }
         });
-
     }
 
-
-
-
     public showClinics() {
-      
-
         if (this.userService.CurrentUser) {
             if (this.userService.CurrentUser.roles.indexOf(Role.OrgAdmin) == -1) {
                 this.isOrgAdmin = false;
             }
-            if(this.userService.CurrentUser.isCaseManagement){
-                     
+            if(this.userService.CurrentUser.isCaseManagement){                     
                 this.ClientLabel = Constants.Participants;
                 this.ClinicianLabel=Constants.CaseManager;
-            }    
-       
+            }       
         }
         else {
             let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
                 if (this.userService.CurrentUser) {
-
                     if (this.userService.CurrentUser.roles.indexOf(Role.OrgAdmin) == -1) {
-
                         this.isOrgAdmin = false;
-
                     }
                     if(this.userService.CurrentUser.isCaseManagement){
                         this.ClientLabel = Constants.Participants;
                         this.ClinicianLabel=Constants.CaseManager;
-
                     }
                     userLoaded.unsubscribe();
-
                 }
             })
         }
     }
 
-
     public savePatient() {
-        let f: any = this.userform.value;
         if (this.userInfo == null)
             this.userInfo = new UserInfo();
-        this.userInfo.firstName = f.firstName;
-        this.userInfo.lastName = f.lastName;
-
         this.userInfo.address = new AddressInfo();
-        this.userInfo.clinics = f.clinics;
-        this.userInfo.phone = f.phone ? f.phone : null;
         if(this.userInfo.phone != null && this.userInfo.phone != undefined){
             let ph = this.userInfo.phone;
             ph = ph.split('-').join('');
             this.userInfo.phone=ph;
-        }
-        
-        this.userInfo.dob = f.dob ? this.datepipe.transform(new Date(f.dob), 'yyyy-MM-dd') : null;
-        this.userInfo.email = f.email;
-        this.userInfo.address.address1 = this.userform.value.address1;
-        this.userInfo.address.address2 = this.userform.value.address2;
-        this.userInfo.address.city = this.userform.value.city;
-        this.userInfo.address.state = this.userform.value.state;
-        this.userInfo.address.zip = this.userform.value.zip;
-        this.userInfo.email = f.email;
-        this.userInfo.timeZone = this.userform.value.timeZone;
+        }    
+            
+        this.userInfo.dob = this.dob ? this.datepipe.transform(new Date(this.dob), 'yyyy-MM-dd') : null;
+        this.userInfo.address.address1 = this.firstAddress;
+       this.userInfo.address.address2 = this.secondAddress;
+        this.userInfo.address.city = this.city;
+        this.userInfo.address.state = this.state;
+        this.userInfo.address.zip = this.zip;
         // push to clinics array (Clinics added by admins)
         if (this.userInfo.clinicsNotinAppuser != undefined && this.userInfo.clinicsNotinAppuser.length > 0) {
             this.userInfo.clinicsNotinAppuser.forEach(element => {
                 this.userInfo.clinics.push(element)
             });
         }
-
         if (this.role == this.ClinicianLabel) {
             this.userInfo.clinicians = [this.appuserId];
-
         }
         else {
-            this.userInfo.clinicians = f.clinicians;
-
+            this.userInfo.clinicians = this.userInfo.clinicians;
         }
-
         if (this.userInfo.cliniciansNotInAppUser != undefined && this.userInfo.cliniciansNotInAppUser.length > 0) {
             this.userInfo.cliniciansNotInAppUser.forEach(element => {
                 this.userInfo.clinicians.push(element)
             });
         }
-
         this.submitted = true;
         if (this.userId > 0) {
             this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {
                 if (clinicsdata == "") {
-
                     this.patientService.CheckUnmappedClinicianwithAppointments(this.userId, this.userInfo.clinicians).subscribe((cliniciandata: any) => {
-
                         if (cliniciandata == "") {
-
                             this.savePatients(this.userInfo)
                         }
                         else {
@@ -230,8 +195,7 @@ export class PatientComponent implements OnInit {
             });
         }
         else {
-            this.savePatients(this.userInfo)
-
+            this.savePatients(this.userInfo);
         }
 
     }
@@ -244,73 +208,25 @@ export class PatientComponent implements OnInit {
                 this.router.navigate(['app/patient/list']);
             }
             else if (data == "exists") {
-
                 this.notifier.notify('error',this.translateOrgSpecific.transform("EmailAlreadyExists") );
             }
-
-
         });
     }
 
 
-
-    initForm() {
-        this.userform = this.fb.group({
-            'firstName': new FormControl(this.userInfo.firstName, Validators.required),
-            'lastName': new FormControl(this.userInfo.lastName, Validators.required),
-            'email': new FormControl(this.userInfo.email, [Validators.required, Validators.email]),
-            'phone': new FormControl(this.userInfo.phone),
-            'dob': new FormControl(this.userInfo.dob),
-            'age': new FormControl(this.age),
-            'address1': new FormControl(this.addressInfo.address1),
-            'address2': new FormControl(this.addressInfo.address2),
-            'city': new FormControl(this.addressInfo.city),
-            'state': new FormControl(this.addressInfo.state),
-            'zip': new FormControl(this.addressInfo.zip),
-            'clinics': new FormControl(this.userInfo.clinics),
-            'timeZone': new FormControl(this.userInfo.timeZone),
-            'clinicians': new FormControl(this.userInfo.clinicians),
-        });
-    }
-
-    initDefaultForm() {
-        this.userform = this.fb.group({
-            'firstName': new FormControl('', Validators.required),
-            'lastName': new FormControl('', Validators.required),
-            'email': new FormControl('', [Validators.required, Validators.email]),
-            'phone': new FormControl(''),
-            'dob': new FormControl(),
-            'age': new FormControl(''),
-            'address1': new FormControl(''),
-            'address2': new FormControl(''),
-            'city': new FormControl(''),
-            'state': new FormControl(''),
-            'zip': new FormControl('',[Validators.maxLength(5),Validators.minLength(5)]),
-            'clinics': new FormControl(''),
-            'timeZone': new FormControl(''),
-            'clinicians': new FormControl(''),
-
-        });
-    }
-    get f() { return this.userform.controls; }
 
     getUserTimezone() {
         this.userService.getUserTimezone().subscribe(
             (data: any) => {
              this.timeZoneList=data;
-            }
-        )
+            })
     }
 
     onChange(param) {
-
         if (param.oldValue != null) {
             this.userInfo.clinicianId = null;
         }
-
         if (param.value.length > 0) {
-
-
             this.orgService.getMappingClinicianList(param.value).subscribe((info: any) => {
                 if (info) { this.clinicianList = info; }
             });
@@ -318,8 +234,6 @@ export class PatientComponent implements OnInit {
         else {
             this.clinicianList = [];
         }
-
-
     }
 
     onValueChange(event) {
@@ -333,10 +247,8 @@ export class PatientComponent implements OnInit {
                 this.age--;
             }
         }
-        this.userform.patchValue({
-            'age': this.age
-        });
     }
 
 
 }
+
