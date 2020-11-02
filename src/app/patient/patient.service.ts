@@ -71,16 +71,10 @@ export class PatientService {
         return this.http.delete(this.baseUrl + '/patient/?userid=' + id);
     }
 
-    
-
-
-    public ValidCasesAvailabelwithPatient(id: number) {
+     public ValidCasesAvailabelwithPatient(id: number) {
         return this.http.get(this.baseUrl + '/patient/case/casesavailable/?userid=' + id);
     }
 
-
-
-    
     public getPatientNote(id: number) {
         return this.http.get(this.baseUrl + '/patient/note/?userid=' + id);
     }
@@ -151,21 +145,11 @@ export class PatientService {
         return this.http.get(this.baseUrl + '/patient/anonymousid/?code=' + code);
     }
 
-
     sendInvitation(info) {
 
         return this.http.post(this.baseUrl + '/patient/send-invitation', info);
 
     }
-    // public sendInvitation(uniqueId: string, sessionId, email: string) {
-    //     let info: any = {
-    //         UniqueId: uniqueId,
-    //         SessionId: sessionId,
-    //         Email: email
-    //     };
-    //     return this.http.post(this.baseUrl + '/patient/send-invitation', info);
-    // }
-
     listOfInvitedClients(s_id) {
 
         return this.http.get(this.baseUrl + '/patient/invitationList/?s_id=' + s_id);
@@ -258,4 +242,15 @@ export class PatientService {
     public meetingDisconnected(s_id:number,patient_id:number) {
         return this.http.get(this.baseUrl + '/patient/meeting/disconnect?sessionId=' + s_id + '&clientId=' + patient_id );
     }
+
+    public getReconnectToAppointmentByClinician(patientId:number,appointmentId: number,sessionId:string,dbSessionId:string) {
+        return this.http.get(this.baseUrl + '/patient/ReconnectPatientAppointment?patientId=' + patientId + '&appointmentId=' + appointmentId + '&sessionId=' + sessionId + '&dbSessionId=' + dbSessionId);
+      }
+    
+      public getReconnectToAppointmentByClient(clinicianId:number,appointmentId: number,sessionId:string,dbSessionId:string,lat,lng) {
+        return this.http.post(this.baseUrl + '/patient/ReconnectClinicianAppointment?clinicianId=' + clinicianId + '&appointmentId=' + appointmentId + '&sessionId=' + sessionId + '&dbSessionId=' + dbSessionId,{
+            Latitude: lat,
+            Longitude: lng
+        });
+      }
 }

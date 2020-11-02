@@ -38,6 +38,7 @@ export class HomeComponent implements OnInit {
   isclinicianCheckInWaitingRoom: boolean = false;
   isclinicianReconnectWaitingRoom: boolean = false;
   isclientReconnectWaitingRoom: boolean = false;
+  isReconnectAppointmentCheckIn=false;
   clinicianName: any;
   sessionId: any;
   waitingRoomId: any;
@@ -70,6 +71,21 @@ export class HomeComponent implements OnInit {
             let appDt = this.datepipe.transform(new Date(objAppt.appointmentDt), 'M/d/yy');
             this.objAppt.appointmentDt = new Date(appDt + ',' + objAppt.startTime)
             this.showCheckIn = true;
+          }
+        });
+        //reconnecting appointment
+        this.apportisHubservice.connection.on('PatientReconnectToClinicianAppointment', (sessionId:any,clinicianId:any,patientId:any,name:any,dbSessionId:any,objAppt: any) => {
+          var currentUrl = this.router.url;
+          if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show")){
+           this.patientId = objAppt.patientId;
+            this.objAppt = objAppt;
+            this.objAppt.patientName=name;
+            this.objAppt.appointmentId=objAppt.appointmentId;
+            this.sessionId=sessionId;
+            this.dbSessionId=dbSessionId;
+            let appDt = this.datepipe.transform(new Date(objAppt.appointmentDt), 'M/d/yy');
+            this.objAppt.appointmentDt = new Date(appDt + ',' + objAppt.startTime)
+            this.isReconnectAppointmentCheckIn = true;
           }
         });
         this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any, is_update: any) => {
@@ -139,6 +155,7 @@ export class HomeComponent implements OnInit {
 
   public snooze() {
     this.showCheckIn = false;
+    this.isReconnectAppointmentCheckIn=false;
     this.patientService.clinicianSnoozeAppointment(this.patientId).subscribe((info: any) => {
     });
   }
@@ -238,6 +255,42 @@ export class HomeComponent implements OnInit {
         });
       })
     });
+  }
+  confirmReconnectAppointmentByClinician(){
+    this.isReconnectAppointmentCheckIn=false;
+    var _this = this;
+    _this.userService.appointmentId = _this.objAppt.appointmentId
+    var geocoder = new google.maps.Geocoder();
+    geocoder.geocode({ 'location': { lat: _this.objAppt.latitude, lng: _this.objAppt.longitude } }, function (results, status) {
+      var zipcode = "";
+      var county = "";
+      if (results[1]) {
+        for (var i = 0; i < results.length; i++) {
+          if (results[i].types[0] === "postal_code") {
+            zipcode = results[i].address_components[0].long_name;
+          }
+          if (results[i].types[0] === "administrative_area_level_2") {
+            county = results[i].address_components[0].long_name;
+          }
+        }
+      }
+      else {
+        zipcode = "";
+        county = "";
+      }
+        _this.userService.getUserLicenceNumberandName().subscribe((data) => {
+          if (data) {
+            const name = data.firstName + " " + data.lastName;
+            if (_this.is_caa) {
+              _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.sessionId, 0, _this.dbSessionId, 0, _this.patientId, zipcode, county, name]);
+            }
+            else {
+              _this.router.navigate(['/clinicianvideo/show', _this.sessionId, 0, _this.dbSessionId, 0, _this.patientId, zipcode, county, name]);
+            }
+          }
+        });
+    });
+  
   }
   ConfirmReconnectingWaitingRoomByClinician() {
     this.isclientReconnectWaitingRoom = false;

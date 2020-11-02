@@ -117,22 +117,19 @@ export class AppointmentListComponent implements OnInit {
             const county = data.county != "" ? data.county : 0;
             const zip = data.zipcode != "" ? data.zipcode : 0;
 
-
-
             if (!data.isvalidSession) {
               this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
               this.getAppointmentList();
             }
             else {
-
-              if (this.is_case_mgmt) {
-                this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, 0, sid, 0, element.patientId, zip, county, name]);
-
-              }
-              else {
-                this.router.navigate(['/clinicianvideo/show', sessionId, 0, sid, 0, element.patientId, zip, county, name]);
-
-              }
+              this.patientService.getReconnectToAppointmentByClinician(element.patientId,element.appointmentId,sessionId,sid).subscribe(() => {
+                if (this.is_case_mgmt) {
+                  this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, 0, sid, 0, element.patientId, zip, county, name]);
+                }
+                else {
+                  this.router.navigate(['/clinicianvideo/show', sessionId, 0, sid, 0, element.patientId, zip, county, name]);
+                }
+              });
             }
           }
         });

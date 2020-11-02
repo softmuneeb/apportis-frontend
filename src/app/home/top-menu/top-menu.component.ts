@@ -68,7 +68,9 @@ export class TopMenuComponent implements OnInit {
   is_CaseManagement: boolean = true;
   logoHeight: any = 50;
   logoWidth: any = 130;
-
+  isclinicianReconnect=false;
+  isReconnect=false;
+  dbSessionId:string;
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
     , private router: Router
@@ -319,22 +321,15 @@ export class TopMenuComponent implements OnInit {
           secretCode: null,
           uniqueId: _this.uniqueId
         }
-
         _this.patientService.insertSession(session).subscribe((res: any) => {
-
-          _this.patientService.patientConnected(session, zipcode, county, res.sessionId).subscribe((info: any) => {
-
+          _this.patientService.patientConnected(zipcode, county, res.sessionId,_this.clinicianId).subscribe((info: any) => {
             _this.userService.getUsername(_this.patientId).subscribe((data) => {
               if (data) {
                 const name = data.name;
                 _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name]);
-
               }
             });
-
           });
-
-
         })
       }
       else {
@@ -353,22 +348,15 @@ export class TopMenuComponent implements OnInit {
 
         _this.patientService.insertSession(session).subscribe((res: any) => {
 
-          _this.patientService.patientConnected(session, zipcode, county, res.sessionId).subscribe((info: any) => {
+          _this.patientService.patientConnected(zipcode, county, res.sessionId,_this.clinicianId).subscribe((info: any) => {
 
-            // _this.router.navigate(['/clinicianvideo/show', _this.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county]);
-
-            _this.userService.getUsername(_this.patientId).subscribe((data) => {
+           _this.userService.getUsername(_this.patientId).subscribe((data) => {
               if (data) {
                 const name = data.name;
                 _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name]);
 
               }
             });
-
-
-
-
-            // _this.router.navigate(['/app/clientvideo/show', _this.sessionId]);
 
           });
 
@@ -379,12 +367,52 @@ export class TopMenuComponent implements OnInit {
 
     });
   }
-  ClinicainCheckInCancel() {
+  checkInCancel() {
     this.isclinicianCheckIn = false;
+    this.isclinicianReconnect=false;
     this.patientService.patientDeclinedAppointment(this.patientId, this.clinicianId).subscribe((info: any) => {
 
     });
   }
+  ClinicainReconnectConfirm(){
+    this.isclinicianReconnect=false;
+     //get county and zip
+     var _this = this;
+     var geocoder = new google.maps.Geocoder();
+     geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
+       var zipcode = "";
+       var county = "";
+       if (results[1]) {
+         for (var i = 0; i < results.length; i++) {
+           if (results[i].types[0] === "postal_code") {
+             zipcode = results[i].address_components[0].long_name;
+           }
+           if (results[i].types[0] === "administrative_area_level_2") {
+             county = results[i].address_components[0].long_name;
+           }
+         }
+           _this.patientService.patientConnected(zipcode, county, _this.sessionId,_this.clinicianId).subscribe((info: any) => {
+              _this.userService.getUsername(_this.patientId).subscribe((data) => {
+               if (data) {
+                 const name = data.name;
+                 _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name]);
+                }
+             });
+            });
+       }
+       else {
+           _this.patientService.patientConnected(zipcode, county,_this.sessionId,_this.clinicianId).subscribe((info: any) => {
+             _this.userService.getUsername(_this.patientId).subscribe((data) => {
+               if (data) {
+                 const name = data.name;
+                 _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name]);
+                }
+             });
+           });
+       }
+     });
+  }
+  
   public emergencyChanged() {
     if (this.apportisService.isConnected) {
       //set into session storage
@@ -455,6 +483,7 @@ export class TopMenuComponent implements OnInit {
 
   clinicianCheckIn() {
     this.apportisService.connection.on('clinicianCheckedIn', (data: any) => {
+      this.isReconnect=false;
       if (data) {
         this.sessionId = data.sessionId;
         this.clinicianId = data.clinicianId;
@@ -475,11 +504,38 @@ export class TopMenuComponent implements OnInit {
       else
         this.msgbox.alert(this.translateOrgSpecific.transform("ClientNotAvailableThisTime"), '');
     });
-    //}
+
+    //clinician trying to reconnect
+    this.apportisService.connection.on('clinicianReconnectToPatientAppointment', (sessionId: any
+       ,patientId:any,clinicianId:any,clinicianName:any,dbSessionId:any,objappt:any) => {
+        var currentUrl = this.router.url;
+        this.isReconnect=true;
+        if (!currentUrl.includes("clientvideo/show")) {
+        this.sessionId = sessionId;
+        this.clinicianId = clinicianId;
+        this.patientId = patientId;
+        this.clinicianName = clinicianName;
+        this.appt_date = objappt.appointmentDt + ' ' + objappt.startTime;
+        this.appointmentId = objappt.appointmentId;
+        if (this.apportisService.isConnected) {
+          navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
+            this.getposition(null);
+          }, { timeout: 3000 });
+        }
+        else {
+          this.msgbox.alert(this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"), '');
+        }
+      }
+     
+    });
   }
 
   getposition(position) {
-    this.isclinicianCheckIn = true;
+    if(this.isReconnect)
+     this.isclinicianReconnect=true;
+    else
+     this.isclinicianCheckIn = true;
+
     let info: any = {};
     if (position) {
       this.patientLat = position.coords.latitude;

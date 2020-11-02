@@ -106,7 +106,22 @@
       <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
         (click)="ClinicainCheckInConfirm()">{{'Confirm' | translateOrgSpecific}}</button>
       <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-        class="btn btn-apportis-primary-theme btn-block" (click)="ClinicainCheckInCancel()">{{'Cancel' | translateOrgSpecific}}</button>
+        class="btn btn-apportis-primary-theme btn-block" (click)="checkInCancel()">{{'Cancel' | translateOrgSpecific}}</button>
+    </div>
+  </div>
+</div>
+<div *ngIf="isclinicianReconnect" class="info-popup" style="width:315px;">
+  <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
+  <div style="margin:12px;">
+    <div style="margin-left:10px;">
+      <div>{{'YouHaveAnAppointmentScheduledAt' | translateOrgSpecific}} {{ appt_date }}.</div>
+      <div>The {{ClinicianLabel | lowercase }} ( {{clinicianName}} ) has reconnected in. checkin now?</div>
+    </div>
+    <div style="margin-top: 10px;margin-left: 10px;">
+      <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
+        (click)="ClinicainReconnectConfirm()">{{'Confirm' | translateOrgSpecific}}</button>
+      <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+        class="btn btn-apportis-primary-theme btn-block" (click)="checkInCancel()">{{'Cancel' | translateOrgSpecific}}</button>
     </div>
   </div>
 </div>

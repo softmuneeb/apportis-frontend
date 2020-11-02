@@ -33,6 +33,24 @@
         </div>
     </div>
 </div>
+<div class="info-popup" style="width:315px;" *ngIf="isReconnectAppointmentCheckIn">
+    <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
+    <div style="margin:12px;">
+        <div style="margin-left:10px;">
+            <div>You have an appointment scheduled at {{objAppt.appointmentDt | date:'medium'}}. The
+                {{ClientLabel | lowercase}} ( {{objAppt.patientName}} ) has reconnected in. Checkin now?</div>
+
+        </div>
+        <div style="margin-top: 10px;margin-left: 10px;">
+            <button style="width:100px;display: inline-block;margin-top:0px;"
+                class="btn btn-apportis-primary-theme btn-block"
+                (click)="confirmReconnectAppointmentByClinician()">{{'Confirm' | translateOrgSpecific}}</button>
+            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+                class="btn btn-apportis-primary-theme btn-block"
+                (click)="snooze()">{{'Snooze' | translateOrgSpecific}}</button>
+        </div>
+    </div>
+</div>
 <div class="info-popup" style="width:315px;" *ngIf="waiting_room_CheckIn">
     <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
 
