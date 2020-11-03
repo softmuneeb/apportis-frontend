@@ -144,6 +144,13 @@ export class ClinicianComponent implements OnInit {
         } else {
           this.waitingRoomId = 0;
         }
+
+        if (params['appointmentId'] != 'undefined' && params['appointmentId'] != undefined) {
+          this.userService.appointmentId = params['appointmentId']
+        } else {
+          this.userService.appointmentId = 0;
+        }
+
         if (params['zipcode'] != 'undefined' && params['zipcode'] != undefined && params['patientId'] != 'undefined' && params['patientId'] != undefined) {
 
           this.zipcode = params['zipcode'];

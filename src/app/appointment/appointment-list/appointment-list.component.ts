@@ -112,10 +112,10 @@ export class AppointmentListComponent implements OnInit {
             else {
               this.patientService.getReconnectToAppointmentByClinician(element.patientId,element.appointmentId,sessionId,sid).subscribe(() => {
                 if (this.is_case_mgmt) {
-                  this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, 0, sid, 0, element.patientId, zip, county, name]);
+                  this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, 0, sid, 0, element.patientId, zip, county, name,element.appointmentId]);
                 }
                 else {
-                  this.router.navigate(['/clinicianvideo/show', sessionId, 0, sid, 0, element.patientId, zip, county, name]);
+                  this.router.navigate(['/clinicianvideo/show', sessionId, 0, sid, 0, element.patientId, zip, county, name,element.appointmentId]);
                 }
               });
             }
@@ -161,11 +161,11 @@ export class AppointmentListComponent implements OnInit {
               if (data) {
                 const name = data.firstName + " " + data.lastName;
                 if (this.is_case_mgmt) {
-                  this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
+                  this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name,element.appointmentId]);
 
                 }
                 else {
-                  this.router.navigate(['/clinicianvideo/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name]);
+                  this.router.navigate(['/clinicianvideo/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name,element.appointmentId]);
 
                 }
               }

@@ -246,10 +246,10 @@ export class HomeComponent implements OnInit {
           if (data) {
             const name = data.firstName + " " + data.lastName;
             if (_this.is_caa) {
-              _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name]);
+              _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name,_this.objAppt.appointmentId]);
             }
             else {
-              _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name]);
+              _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name,_this.objAppt.appointmentId]);
             }
           }
         });
@@ -282,10 +282,10 @@ export class HomeComponent implements OnInit {
           if (data) {
             const name = data.firstName + " " + data.lastName;
             if (_this.is_caa) {
-              _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.sessionId, 0, _this.dbSessionId, 0, _this.patientId, zipcode, county, name]);
+              _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.sessionId, 0, _this.dbSessionId, 0, _this.patientId, zipcode, county, name,_this.objAppt.appointmentId]);
             }
             else {
-              _this.router.navigate(['/clinicianvideo/show', _this.sessionId, 0, _this.dbSessionId, 0, _this.patientId, zipcode, county, name]);
+              _this.router.navigate(['/clinicianvideo/show', _this.sessionId, 0, _this.dbSessionId, 0, _this.patientId, zipcode, county, name,_this.objAppt.appointmentId]);
             }
           }
         });
