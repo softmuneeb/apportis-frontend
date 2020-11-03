@@ -59,8 +59,6 @@ export class PatientAppointmentListComponent implements OnInit {
     this.checkCaseManagementOrgansation();
     this.getUserRole();
     this.getAppointmentList();
-    this.getPastAppointmentList();
-    this.getCancelledAppointmentList();
     //get  Scheduled appointment list  in every 30 seconds
     this.appointmentListUpdate = Observable.interval(30000).subscribe(
       (val) => {

@@ -44,8 +44,6 @@ export class ClinicAdminAppointmentComponent implements OnInit {
 
   ngOnInit() {
     this.getAppointmentList();
-    this.getCancelledAppointmentList();
-    this.getPastAppointmentList();
     this.isCaseManagementOrgansation();
         //get  Scheduled appointment list  in every 30 seconds
 

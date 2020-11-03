@@ -51,9 +51,6 @@ export class AppointmentListComponent implements OnInit {
   ngOnInit() {
     var time = new Date();
     this.getAppointmentList();
-    this.getCancelledAppointmentList();
-    this.getPastAppointmentList();
-
     this.isCaseManagementOrgansation();
     this.appointmentListUpdate = Observable.interval(30000).subscribe(
       (val) => {
