@@ -4,17 +4,15 @@
   </div>
 </div>
 
-<div class="container-fluid">
+<div>
   <div class="row" *ngIf="is_availabel_checkininfo">
     <div class="col-md-12">
-      <div style="padding-top: 15px; overflow-x:auto;">
+      <div style="padding:15px;">
         <table class="table table-striped table-sm">
           <thead>
             <tr>
               <th scope="col">{{'Case' | translateOrgSpecific}}</th>
               <th scope="col" class="d-none d-sm-table-cell">{{'County' | translateOrgSpecific}}</th>
-              <!-- <th scope="col" *ngIf="!isCaseManagement">{{'Clinic' | translateOrgSpecific}}</th> -->
-              <!-- <th scope="col" *ngIf="is_clinician_level_waiting_room"> {{ 'Clinician' | translateOrgSpecific }} </th> -->
               <th scope="col" class="d-none d-sm-table-cell">{{'Status' | translateOrgSpecific}} </th>
               <th scope="col"> {{'Position' | translateOrgSpecific}}</th>
               <th scope="col">{{'Action' | translateOrgSpecific}}</th>
@@ -39,8 +37,6 @@
                 {{ usercheckininfo.countyNames}}
               </div>
             </td>
-            <!-- <td *ngIf="!isCaseManagement"> {{usercheckininfo.clinicName}} </td> -->
-            <!-- <td *ngIf="is_clinician_level_waiting_room"> {{usercheckininfo.clinicianName}} </td> -->
             <td class="d-none d-sm-table-cell"> {{usercheckininfo.status}} </td>
             <td style="padding-left: 15px;">{{usercheckininfo.position}} </td>
             <td> <span class="padright">
@@ -49,7 +45,7 @@
               </span>
               <span>
                 <button *ngIf="usercheckininfo.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
-                  (click)="reconnect(usercheckininfo)">Reconnect</button>
+                  (click)="reconnect(usercheckininfo)">{{'Reconnect' | translateOrgSpecific}}</button>
               </span>
 
             </td>
@@ -66,12 +62,12 @@
 <div *ngIf="!is_availabel_checkininfo">
   <div style="text-align: center;">
     <div>
-      <label>Please follow the steps below to check into waiting room</label>
+      <label>{{'PleaseFollowSteps' | translateOrgSpecific}}</label>
     </div>
     <div>
-      <label class="circle">1</label><label> Select a Location</label>
-      <label class="circle" style="margin-left: 10px;">2</label><label> Choose Reason(s)</label>
-      <label class="circle" style="margin-left: 10px;">3</label><label> Click check-in</label>
+      <label class="circle">1</label><label> {{'SelectALocation' | translateOrgSpecific}}</label>
+      <label class="circle" style="margin-left: 10px;">2</label><label> {{'ChooseReasons' | translateOrgSpecific}}</label>
+      <label class="circle" style="margin-left: 10px;">3</label><label> {{'ClickCheckIn' | translateOrgSpecific}}</label>
     </div>
   </div>
 
@@ -81,7 +77,7 @@
   <div class="container-fluid" style="padding-top: 10px;">
     <div class="row" *ngIf="!is_availabel_checkininfo">
       <div class="col-md-2 form-group locationlabel">
-        <label class="control-label" for="role">Select a location:</label>
+        <label class="control-label" for="role">{{'SelectALocation' | translateOrgSpecific}}:</label>
       </div>
       <div class="col-md-3 form-group">
         <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="patientCheckinData.clinicId"
@@ -99,18 +95,18 @@
       </div>
       <div class="col-md-5" *ngIf="clinicScheduleIfo && !clinicScheduleIfo.clinicStatus">
         <div>
-          <label>Not available today</label>
+          <label>{{'NotAvailableToday' | translateOrgSpecific}}</label>
         </div>
       </div>
       <div class="col-md-5"
         *ngIf="clinicScheduleIfo && clinicScheduleIfo.clinicStatus && !clinicScheduleIfo.scheduleTime && !isHoliday">
         <div>
-          <label>{{clinicScheduleIfo.clinicStatus}} - Available on 24 hours today</label>
+          <label>{{clinicScheduleIfo.clinicStatus}} - {{'AvailableFullHours' | translateOrgSpecific}}</label>
         </div>
       </div>
       <div class="col-md-5" *ngIf="clinicScheduleIfo && clinicScheduleIfo.clinicStatus && isHoliday">
         <div>
-          <label>{{clinicScheduleIfo.clinicStatus}} - Holiday today</label>
+          <label>{{clinicScheduleIfo.clinicStatus}} - {{'HolidayToday' | translateOrgSpecific}</label>
         </div>
       </div>
       
@@ -120,7 +116,7 @@
       <div class="col-md-10">
         <div class="row">
           <div class="col-md-7">
-            <span>Choose reasons for your visit</span>
+            <span>{{'ChooseReasonForVisit' | translateOrgSpecific}}</span>
           </div>
           <div class="col-md-5 text-center">
             <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addReason()">
@@ -158,7 +154,7 @@
           <button class="btn btn-sm btn-apportis-tertiary "
             [disabled]="array.length == 0 || patientCheckinData.clinicId==0 || btnDisable" type="submit"
             (click)="checkIn() ">
-            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> Check-in</button>
+            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{'CheckIn' | translateOrgSpecific}}</button>
         </div>
       </div>
 

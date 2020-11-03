@@ -477,5 +477,14 @@
     "DeleteSpecialdayErrorMessageRelatedAppoinment": "You can not delete this special day ,   since you have scheduled appointment(s)!.",
     "Youcannotdeletethisclinicschedules":" You can not delete this location schedule, since Client(s) are already checked-in to the waiting room.",
     "Completed": "Completed",
-    "Disconnected": "Disconnected"
+    "Disconnected": "Disconnected",
+    "Reconnect": "Reconnect",
+    "PleaseFollowSteps": "Please follow the steps below to check into waiting room",
+    "SelectALocation": "Select a Location",
+    "ChooseReasons": "Choose Reason(s)",
+    "ClickCheckIn": "Click check-in",
+    "NotAvailableToday": "Not available today",
+    "AvailableFullHours": "Available on 24 hours today",
+    "HolidayToday": "Holiday today",
+    "ChooseReasonForVisit": "Choose reasons for your visit"
 }
