@@ -98,7 +98,7 @@ a:hover{
   top: 58px;
   height: calc(100vh - 65px);
   margin-right: -260px;
-  overflow-y: hidden;
+  overflow-y: auto;
   overflow-x: hidden;
   -moz-transition: all 0.5s;
   -webkit-transition: all 0.5s;
@@ -109,8 +109,9 @@ a:hover{
   overflow-y: auto;
 } */
 .profile-view-component{
-  height: 75%;
-  overflow-y: auto;
+  height: 95%;
+  overflow-y: hidden;
+  overflow-x: hidden;
 
 }
 
@@ -167,6 +168,7 @@ top:0px;
 }
 .video-info-margin{
   margin-top: 60px;
+  overflow-x: hidden;
 }
 
 .sub_div { 

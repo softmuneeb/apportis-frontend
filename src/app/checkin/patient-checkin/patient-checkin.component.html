@@ -86,14 +86,24 @@
             <td class="d-none d-sm-table-cell"> {{usercheckininfo.status}} </td>
             <!-- <td>{{usercheckininfo.queueSize}}</td> -->
             <td>{{usercheckininfo.position}} </td>
-            <td> <span class="padright">
-                <button *ngIf="!usercheckininfo.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
+            <td> 
+              <div>
+<div style="float: left; padding-right: 15px; padding-bottom: 5px;" >
+  <button  class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
                   (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
-                <a *ngIf="usercheckininfo.reconnect" title="Re-connect" class="grid-link mr-2">
+                 
+</div>
+<div>
+  <button *ngIf="usercheckininfo.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important"
+  (click)="reconnect(usercheckininfo)">{{'Reconnect' | translateOrgSpecific}}</button>
+ 
+</div>
+              </div>
+            <!-- <a *ngIf="usercheckininfo.reconnect" title="Re-connect" class="grid-link mr-2">
                   <span class="reconnect-icon"><i class="fas fa-video 7x" aria-hidden="true"
                       (click)="reconnect(usercheckininfo)"></i></span>
-                </a>
-              </span> </td>
+                </a> -->
+             </td>
           </tbody>
         </table>
         <div style="text-align: center;" *ngIf="!is_availabel_checkininfo">

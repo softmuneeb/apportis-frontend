@@ -72,6 +72,7 @@ table.table tr th {
   font-weight: bold;
   float: left;
   width: 50%;
+  padding-top: 30px;
 }
 
 .btnAlign{

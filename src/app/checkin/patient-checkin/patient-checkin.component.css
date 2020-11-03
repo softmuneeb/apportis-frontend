@@ -8,7 +8,10 @@ th,td{
 .chg-reason-btn{
 margin-top: 10px;  
 }
-
+.padright{
+    padding-right: 10px!important;
+    }
+    
 @media (max-width: 520px ) {
     /* below media querry for schedules padding fix (iphone view)  */
     table.table tr th {
