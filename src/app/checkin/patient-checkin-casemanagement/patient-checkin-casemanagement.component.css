@@ -71,3 +71,14 @@
 .scheduleLabel{
   padding-top: 5px;
 }
+
+.newReason{
+  padding-right: 2.5rem;
+}
+
+.buttonDiv{
+  text-align: right;
+  margin-top: 10px;
+  margin-bottom: 25px;
+  padding-right: 1.5rem;
+}
