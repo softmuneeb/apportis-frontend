@@ -53,6 +53,7 @@
     "Clinic": "Location",
     "ClientName": "Participant Name",
     "Source": "Source",
+    "NoScheduledAppointment":"You don't have any  appointment.",
     "NoAppointmentListMsg": "Please click on the + Appointment button on the top right corner to create a new appointment.",
     "NoPastAppointmentListMsg": "You don't have any past appointments within last 30 days.",
     "NoCancelledAppointmentListMsg": "You don't have any Cancelled appointment.",
