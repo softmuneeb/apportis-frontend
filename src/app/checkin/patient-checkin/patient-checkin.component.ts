@@ -56,9 +56,9 @@ export class PatientCheckinComponent implements OnInit {
   orgName: string;
   browserType;
   ipAddress;
-  dbSessionId:any;
-  waitingRoomId:number;
-  sessionId:any;
+  dbSessionId: any;
+  waitingRoomId: number;
+  sessionId: any;
 
   clinicScheduleInfo: any;
   btnDisable: boolean = false;
@@ -69,7 +69,7 @@ export class PatientCheckinComponent implements OnInit {
     private adminService: AdminService,
     private appointmentService: AppointmentService,
     private userService: UserService,
-    private patientService:PatientService,
+    private patientService: PatientService,
     private orgService: OrgService,
     public datepipe: DatePipe,
     private checkinService: CheckinService,
@@ -89,142 +89,36 @@ export class PatientCheckinComponent implements OnInit {
 
   getclinicSchedule() {
     this.clinicianPlaceHolder = this.translateOrgSpecific.transform("SelectClinician");
-    // this.checkinService.getclinicSchedule(this.patientCheckinData).subscribe((info: any) => {
-    //   if (info) {
-    //     this.orgName = info.orgName;
+    this.getOrganisationDetails();
+    this.getClinicList();
+    let connected = this.apportisHubservice.connected.subscribe((status) => {
+      if (status && this.apportisHubservice.connection) {
+        if (this.apportisHubservice.connection) {
+          this.apportisHubservice.connection.on('patientnotify', (objAppt: any, iscancel: any, userId: any) => {
+            if (objAppt) {
+              if (userId != this.appUserdata.apportisUserId) {
 
-    //     this.clinicIdList = info.clinicIdList;
-    //     this.EmptyClinicDetails = info.clinicEmptyInfo;
+                this.checkInInfo();
 
-    //     if (this.clinicIdList.length > 0) {
-          this.getOrganisationDetails();
-          this.getClinicList();
-          let connected = this.apportisHubservice.connected.subscribe((status) => {
-            if (status && this.apportisHubservice.connection) {
-              if (this.apportisHubservice.connection) {
-                this.apportisHubservice.connection.on('patientnotify', (objAppt: any, iscancel: any, userId: any) => {
-                  if (objAppt) {
-                    if (userId != this.appUserdata.apportisUserId) {
-
-                      this.checkInInfo();
-
-                    }
-                  }
-                });
-                this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any, isAppointment: any) => {
-                  if (objResult && !isAppointment) {
-                    this.caseIdList = "";
-                    this.selectedCases = null;
-                    this.getOrganisationDetails();
-                    this.is_availabel_checkininfo = false;
-                  }
-                });
               }
-              if (connected)
-                connected.unsubscribe();
             }
           });
-
-    //     }
-    //     else {
-    //       this.checkEmptyWaitingRoom();
-    //     }
-    //   }
-    // });
+          this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any, isAppointment: any) => {
+            if (objResult && !isAppointment) {
+              this.caseIdList = "";
+              this.selectedCases = null;
+              this.getOrganisationDetails();
+              this.is_availabel_checkininfo = false;
+            }
+          });
+        }
+        if (connected)
+          connected.unsubscribe();
+      }
+    });
   }
 
-  // checkEmptyWaitingRoom() {
-  //   var clinican = Constants.Clinician;
-  //   var location = Constants.Clinic;
-  //   if (this.userService.CurrentUser) {
-  //     if (this.userService.CurrentUser.isCaseManagement) {
-  //       this.isCaseManagement = true;
-  //       clinican = Constants.CaseManager;
-  //       location = Constants.DropInCenter;
-  //     }
 
-  //     this.EmptyMessagePopup();
-
-  //   }
-  //   else {
-  //     let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-  //       if (this.userService.CurrentUser) {
-  //         if (this.userService.CurrentUser.isCaseManagement) {
-  //           this.isCaseManagement = true
-  //           clinican = Constants.CaseManager;
-  //           location = Constants.DropInCenter;
-  //         }
-
-  //         this.EmptyMessagePopup();
-
-  //         userLoaded.unsubscribe();
-  //       }
-  //     })
-  //   }
-  // }
-
-  // EmptyMessagePopup() {
-
-  //   const dialogRef = this.modalService.open(EmptyClinicsMsgPopoupComponent, this.modalOption);
-  //   dialogRef.componentInstance.Emptydata = this.EmptyClinicDetails;
-  //   dialogRef.componentInstance.orgName = this.orgName;
-
-  //   dialogRef.result.then((result) => {
-  //     if (result) {
-  //     }
-  //   });
-
-  // }
-
-  // checkCaseManagementOrgansation() {
-  //   if (this.userService.CurrentUser) {
-  //     if (this.userService.CurrentUser.isCaseManagement)
-  //       this.isCaseManagement = true
-  //   }
-  //   else {
-  //     let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
-  //       if (this.userService.CurrentUser) {
-  //         if (this.userService.CurrentUser.isCaseManagement)
-  //           this.isCaseManagement = true
-  //         userLoaded.unsubscribe();
-  //       }
-  //     })
-  //   }
-  //   if (this.clinicList.length > 0) {
-  //     this.patientCheckinData.clinicId = this.clinicList[0].clinicId;
-
-  //   }
-  //   if (this.isCaseManagement && !this.is_availabel_checkininfo) {
-  //     this.changeReason();
-  //   }
-
-  // }
-
-  // getSelectedCaseDetails(caseIDlist) {
-  //   this.appointmentService.getSelectedCaseDetails(caseIDlist).subscribe((info: any) => {
-  //     this.selectedCases = info;
-  //     if (this.selectedCases.length > 0) {
-  //       this.is_checkin = true;
-  //     }
-  //   })
-  // }
-
-  // changeReason() {
-  //   this.modalOption.backdrop = 'static';
-  //   this.modalOption.keyboard = false;
-  //   this.modalOption.size = 'lg'
-  //   const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
-  //   dialogRef.componentInstance.data = this.translateOrgSpecific.transform("WaitingRoom");
-  //   dialogRef.componentInstance.caseIds = this.caseIdList;
-  //   dialogRef.result.then((result) => {
-  //     if (result) {
-  //       this.caseIdList = result;
-  //       this.getSelectedCaseDetails(result);
-  //     }
-
-  //   });
-
-  // }
 
 
   getUserdetails() {
@@ -261,9 +155,6 @@ export class PatientCheckinComponent implements OnInit {
       if (info.clinicianId != null) {
         this.is_availabel_checkininfo = true;
       }
-
-   //   this.checkCaseManagementOrgansation();
-
     });
 
   }
@@ -272,11 +163,10 @@ export class PatientCheckinComponent implements OnInit {
   getClinicList() {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
-        if(data){
+        if (data) {
           this.clinicList = data;
           this.patientCheckinData.clinicId = this.clinicList[0].clinicId;
         }
-       // this.clinicList = data.filter(x => this.clinicIdList.map(y => y).includes(x.clinicId));
       });
   }
 
@@ -287,27 +177,27 @@ export class PatientCheckinComponent implements OnInit {
     });
   }
 
-  getClinicScheduleInfo(event){
+  getClinicScheduleInfo(event) {
     this.patientCheckinData.clinicId = event.value;
     this.checkinService.getclinicScheduleData(this.patientCheckinData).subscribe((info: any) => {
-      if(info){
+      if (info) {
         this.clinicScheduleInfo = info;
-        if(info.clinicStatus != 'Open'){
+        if (info.clinicStatus != 'Open') {
           this.btnDisable = true;
         }
-        else{
+        else {
           this.btnDisable = false;
           this.getClinicianList(event);
         }
-        
-        if(this.clinicScheduleInfo.clinicEmptyInfo[0].isHoliday){
+
+        if (this.clinicScheduleInfo.clinicEmptyInfo[0].isHoliday) {
           this.isHoliday = true;
         }
-        else{
+        else {
           this.isHoliday = false;
         }
       }
-     
+
     })
   }
 
@@ -316,10 +206,7 @@ export class PatientCheckinComponent implements OnInit {
 
     this.patientCheckinData.patientId = this.appUserdata.apportisUserId;
     this.patientCheckinData.waitingRoomType = this.orgDetails.waitingRoomlevel;
-    // if (this.isCaseManagement) {
-    //   this.patientCheckinData.caseIdList = this.selectedCases;
-
-    // }
+    
     if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
       if ((this.patientCheckinData.clinicId != null && this.patientCheckinData.clinicId != undefined) && (this.patientCheckinData.clinicianId != null && this.patientCheckinData.clinicianId != undefined)) {
         this.saveCheckin();
@@ -327,12 +214,9 @@ export class PatientCheckinComponent implements OnInit {
       else {
         this.is_error = true;
       }
-
-
     }
     else if (this.orgDetails.waitingRoomlevel == Constants.ClinicWaitingRoomLevel && (this.patientCheckinData.clinicId != null || this.patientCheckinData.clinicId != undefined)) {
       this.saveCheckin();
-
     }
 
     else {
@@ -384,8 +268,8 @@ export class PatientCheckinComponent implements OnInit {
         this.getOrganisationDetails();
         this.is_availabel_checkininfo = false;
         if (this.clinicList.length > 0) {
-              this.patientCheckinData.clinicId = this.clinicList[0].clinicId;        
-            }
+          this.patientCheckinData.clinicId = this.clinicList[0].clinicId;
+        }
 
       }
 
@@ -404,12 +288,12 @@ export class PatientCheckinComponent implements OnInit {
   }
 
   reconnect(element) {
-    this.waitingRoomId=element.waitingRoomId;
+    this.waitingRoomId = element.waitingRoomId;
     this.userService.getSessionIdForReconnectWaitingRoom(element.waitingRoomId).subscribe((data) => {
       if (data) {
         this.sessionId = data.videoSessionId;
         this.dbSessionId = data.sessionId;
-        this.clinicianid=data.clinicianId;
+        this.clinicianid = data.clinicianId;
         if (!data.isvalidSession) {
           this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
           this.checkInInfo();
@@ -435,7 +319,7 @@ export class PatientCheckinComponent implements OnInit {
       latitude = position.coords.latitude;
       longitude = position.coords.longitude
     }
-    this.patientService.reconnectClinicianWaitingRoom(this.clinicianid,this.waitingRoomId,this.sessionId,this.dbSessionId,latitude,longitude).subscribe((info: any) => {
+    this.patientService.reconnectClinicianWaitingRoom(this.clinicianid, this.waitingRoomId, this.sessionId, this.dbSessionId, latitude, longitude).subscribe((info: any) => {
       if (info) {
         this.userService.getUsername().subscribe((data) => {
           if (data) {

@@ -5,38 +5,6 @@
 </div>
 
 
-<!-- <div class="row" *ngIf="isCaseManagement && !is_availabel_checkininfo">
-  <div class="col-md-10">
-    <div class="card-data" style="margin-top: 10px;">
-      <div *ngFor="let anList of selectedCases; index as i" class="cls-width">
-        <div name="anList.id">
-          <div class="row">
-            <div class="col-md-12">
-
-
-              <div style="float: left; padding-right: 10px;">
-                <i class="fa fa-check-circle" aria-hidden="true"
-                  style="font-size:20px;margin-top: 15px; margin-left: 6px;"></i>
-              </div>
-              <div>
-                {{anList.issueCategoryName}}<br>
-                <label>{{anList.countyName}} {{anList.create_ts | date: 'MMMM dd, yyyy'}}</label>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
-
-
-    </div>
-  </div>
-  <div class="col-md-2 chg-reason-btn" *ngIf="isCaseManagement && !is_availabel_checkininfo && is_checkin">
-    <button (click)="changeReason()" class="btn btn-sm btn-apportis-tertiary"
-      type="submit">{{'ChangeReason' | translateOrgSpecific}}</button>
-  </div>
-</div> -->
-
 
 
 <div class="container-fluid" style="padding-top: 10px;">
@@ -133,72 +101,8 @@
         </div>
       </div>
 
-
-
-
-
     </div>
   </div>
-
-
-
-  <!-- <div class="row" *ngIf="is_availabel_checkininfo && isCaseManagement">
-
-    <div class="col-md-12">
-
-      <div style="padding-top: 15px; overflow-x:auto;">
-        <table class="table table-striped table-sm">
-          <thead>
-            <tr>
-              <th scope="col">{{'Case' | translateOrgSpecific}}</th>
-              <th scope="col" class="d-none d-sm-table-cell">{{'County' | translateOrgSpecific}}</th>
-              <th scope="col" *ngIf="!isCaseManagement">{{'Clinic' | translateOrgSpecific}}</th>
-              <th scope="col" *ngIf="is_clinician_level_waiting_room"> {{ 'Clinician' | translateOrgSpecific }} </th>
-              <th scope="col" class="d-none d-sm-table-cell">{{'Status' | translateOrgSpecific}} </th>
-              <th scope="col"> {{'Position' | translateOrgSpecific}}</th>
-              <th scope="col">{{'Action' | translateOrgSpecific}}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <td>
-              <ng-template #toolTipContent>
-                <div> {{ usercheckininfo.issueCgy}}</div>
-              </ng-template>
-
-              <div class="wrap-text colwidth" [ngbTooltip]="toolTipContent">
-                {{ usercheckininfo.issueCgy}}
-              </div>
-            </td>
-            <td  class="d-none d-sm-table-cell">
-              <ng-template #toolTipCounty>
-                <div> {{ usercheckininfo.countyNames}}</div>
-              </ng-template>
-
-              <div style="cursor: pointer;width: 100px;" class="wrap-text" [ngbTooltip]="toolTipCounty">
-                {{ usercheckininfo.countyNames}}
-              </div>
-            </td>
-            <td *ngIf="!isCaseManagement"> {{usercheckininfo.clinicName}} </td>
-            <td *ngIf="is_clinician_level_waiting_room"> {{usercheckininfo.clinicianName}} </td>
-            <td class="d-none d-sm-table-cell"> {{usercheckininfo.status}} </td>
-            <td>{{usercheckininfo.position}} </td>
-            <td> <span class="padright">
-                <button *ngIf="!usercheckininfo.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
-                  (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
-              </span>
-              <a *ngIf="usercheckininfo.reconnect" title="Re-connect" class="grid-link mr-2">
-                <span class="reconnect-icon"><i class="fas fa-video 7x" aria-hidden="true"
-                    (click)="reconnect(usercheckininfo)"></i></span>
-              </a>
-            </td>
-          </tbody>
-        </table>
-        <div style="text-align: center;" *ngIf="!is_availabel_checkininfo">
-          <label> {{'WaitingRoomIsEmpty' | translateOrgSpecific}}</label>
-        </div>
-      </div>
-    </div>
-  </div> -->
 
 
 </div>

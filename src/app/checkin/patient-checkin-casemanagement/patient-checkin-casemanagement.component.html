@@ -13,8 +13,8 @@
             <tr>
               <th scope="col">{{'Case' | translateOrgSpecific}}</th>
               <th scope="col" class="d-none d-sm-table-cell">{{'County' | translateOrgSpecific}}</th>
-              <th scope="col" *ngIf="!isCaseManagement">{{'Clinic' | translateOrgSpecific}}</th>
-              <th scope="col" *ngIf="is_clinician_level_waiting_room"> {{ 'Clinician' | translateOrgSpecific }} </th>
+              <!-- <th scope="col" *ngIf="!isCaseManagement">{{'Clinic' | translateOrgSpecific}}</th> -->
+              <!-- <th scope="col" *ngIf="is_clinician_level_waiting_room"> {{ 'Clinician' | translateOrgSpecific }} </th> -->
               <th scope="col" class="d-none d-sm-table-cell">{{'Status' | translateOrgSpecific}} </th>
               <th scope="col"> {{'Position' | translateOrgSpecific}}</th>
               <th scope="col">{{'Action' | translateOrgSpecific}}</th>
@@ -39,10 +39,10 @@
                 {{ usercheckininfo.countyNames}}
               </div>
             </td>
-            <td *ngIf="!isCaseManagement"> {{usercheckininfo.clinicName}} </td>
-            <td *ngIf="is_clinician_level_waiting_room"> {{usercheckininfo.clinicianName}} </td>
+            <!-- <td *ngIf="!isCaseManagement"> {{usercheckininfo.clinicName}} </td> -->
+            <!-- <td *ngIf="is_clinician_level_waiting_room"> {{usercheckininfo.clinicianName}} </td> -->
             <td class="d-none d-sm-table-cell"> {{usercheckininfo.status}} </td>
-            <td>{{usercheckininfo.position}} </td>
+            <td style="padding-left: 15px;">{{usercheckininfo.position}} </td>
             <td> <span class="padright">
                 <button *ngIf="!usercheckininfo.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
                   (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
