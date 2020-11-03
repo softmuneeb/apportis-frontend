@@ -100,7 +100,7 @@
   <div style="margin:12px;">
     <div style="margin-left:10px;">
       <div>{{'YouHaveAnAppointmentScheduledAt' | translateOrgSpecific}} {{ appt_date }}.</div>
-      <div>The {{ClinicianLabel | lowercase }} ( {{clinicianName}} ) has checked in. checkin now?</div>
+      <div>The {{ClinicianLabel | lowercase }} ( {{clinicianName}} ) has checked in. Do you want to checkin now?</div>
     </div>
     <div style="margin-top: 10px;margin-left: 10px;">
       <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
@@ -114,8 +114,8 @@
   <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
   <div style="margin:12px;">
     <div style="margin-left:10px;">
-      <div>{{'YouHaveAnAppointmentScheduledAt' | translateOrgSpecific}} {{ appt_date }}.</div>
-      <div>The {{ClinicianLabel | lowercase }} ( {{clinicianName}} ) has reconnected. checkin now?</div>
+      <div>{{ClinicianLabel | lowercase }} ( {{clinicianName}} ) has been trying to reconnect you for the appointment scheduled at {{ appt_date }}.</div>
+      <div> Do you want to checkin now?</div>
     </div>
     <div style="margin-top: 10px;margin-left: 10px;">
       <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
