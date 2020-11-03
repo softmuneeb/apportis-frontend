@@ -187,7 +187,7 @@
     "ClientIsNotReady": "Participant is not ready yet. Please try again after sometime.",
     "PleaseKeepNoteOfTheBelow": "Please keep note of the below",
     "RequestCodeForYourSubsequentSession": " request code for your subsequent session",
-    "ClinicianSnoozedTheCall": "Case manager has snoozed the call!",
+    "ClinicianSnoozedTheCall": "Case manager has snoozed the call",
     "UnableConnectContactAdministrator": "Unable to connect. Please contact administrator.",
     "Users": "Users",
     "FirstName": "First Name",
@@ -487,5 +487,7 @@
     "NotAvailableToday": "Not available today",
     "AvailableFullHours": "Available on 24 hours today",
     "HolidayToday": "Holiday today",
-    "ChooseReasonForVisit": "Choose reasons for your visit"
+    "ChooseReasonForVisit": "Choose reasons for your visit",
+    "ClinicianNotResponseMsg": "Case Manager is not available now. Please try again after sometime.",
+    "ClientNotResponseMsg": "Participant is not available now. Please try again after sometime."
 }

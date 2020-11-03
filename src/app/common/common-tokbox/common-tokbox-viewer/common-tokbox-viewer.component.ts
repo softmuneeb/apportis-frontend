@@ -184,11 +184,11 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           this.appointmentCompletionPopup();
         }
         else {
-          window.location.replace('/app/dashboard');
+          this.router.navigate(['/app/dashboard']);
         }
       }
       else
-        window.location.replace('/app/dashboard');
+      this.router.navigate(['/app/dashboard']);
     }
     else
       this.router.navigate(['/signin']);

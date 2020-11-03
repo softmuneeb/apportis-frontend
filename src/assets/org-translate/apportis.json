@@ -486,5 +486,7 @@
     "NotAvailableToday": "Not available today",
     "AvailableFullHours": "Available on 24 hours today",
     "HolidayToday": "Holiday today",
-    "ChooseReasonForVisit": "Choose reasons for your visit"
+    "ChooseReasonForVisit": "Choose reasons for your visit",
+    "ClinicianNotResponseMsg": "Clinician is not available now. Please try again after sometime.",
+    "ClientNotResponseMsg": "Client is not available now. Please try again after sometime."
 }

@@ -43,7 +43,6 @@ export class PublisherComponent implements OnInit {
     });
   }
 
-
   disconnect() {
     if (this.session) {
       this.session.unpublish(this.publisher);
@@ -53,6 +52,8 @@ export class PublisherComponent implements OnInit {
   }
   unPublish() {
     if (this.publisher) {
+      this.publisher.publishVideo(false);
+      this.publisher.publishAudio(false);
       this.session.unpublish(this.publisher);
       this.publisher.destroy();
       this.publisher = null;

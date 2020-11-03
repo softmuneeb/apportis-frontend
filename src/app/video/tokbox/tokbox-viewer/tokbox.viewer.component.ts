@@ -169,11 +169,11 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 if (this.apportisHubService.isConnected) {
                     this.apportisHubService.connection.on('clinicianSnoozeAppointment', (obj: any) => {
                         if (obj) {
-                            this.notifier.getConfig().behaviour.autoHide = 5000;
                             this.notifier.notify('error', this.orgSpecific.transform("ClinicianSnoozedTheCall"));
 
                             setTimeout(() => {
-                                window.location.replace('/app/appointment/patientlist');
+                                this.publisher.unPublish();
+                                this.router.navigate(['/app/appointment/patientlist']);
                             }, 1000);
                         }
                     });
@@ -182,6 +182,18 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         if (objResult) {
                             this.notifier.notify('error', "Call is completed by the " + host + ".");
                             this.ConfirmClose();
+                        }
+                    });
+
+                    this.apportisHubService.connection.on('NoResponse', (objResult: any, isAppointment: any) => {
+                        if (objResult) {
+                            if (isAppointment) {
+                                this.notifier.notify('error', this.orgSpecific.transform("ClinicianNotResponseMsg"));
+                                setTimeout(() => {
+                                    this.publisher.unPublish();
+                                    this.router.navigate(['/app/appointment/patientlist']);
+                                }, 1000);
+                            }
                         }
                     });
                 }
@@ -272,9 +284,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
     }
     public closeVideo() {
         this.VideoCallCloseConfirm = true;
-
-
-
     }
     unsubscribe() {
         var subscribers = [];
@@ -295,15 +304,18 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.router.navigate(['/app/appointment/complete', this.userService.appointmentId, 0]);
                 }
                 else {
-                    window.location.replace('/app/dashboard');
+                    //window.location.replace('/app/dashboard');
+                    this.router.navigate(['/app/dashboard']);
                 }
             }
             else {
-                window.location.replace('/app/dashboard');
+                //window.location.replace('/app/dashboard');
+                this.router.navigate(['/app/dashboard']);
             }
         }
         else {
-            window.location.replace('/signin');
+            //window.location.replace('/signin');
+            this.router.navigate(['/signin']);
         }
     }
 

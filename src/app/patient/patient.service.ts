@@ -253,4 +253,8 @@ export class PatientService {
             Longitude: lng
         });
       }
+
+      public noResponseFromClinician(clientId,isAppointment) {
+        return this.http.get(this.baseUrl + '/patient/clinician/noresponse?clientId=' + clientId + '&isAppointment='+ isAppointment);
+    }
 }

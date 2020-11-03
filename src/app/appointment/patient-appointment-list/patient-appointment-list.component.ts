@@ -178,7 +178,7 @@ export class PatientAppointmentListComponent implements OnInit {
     if (this.isReconnect) {
       this.patientService.getReconnectToAppointmentByClient(this.clinicianId, this.userService.appointmentId, this.sessionId, this.dbSessionId, latitude, longitude).subscribe(() => {
         this.userService.getUsername().subscribe((namedata) => {
-          this.router.navigate(['/app/clientvideo/show', this.sessionId, namedata.name]);
+          this.router.navigate(['/app/clientvideo/show', this.sessionId, namedata.name,this.clinicianId]);
         });
       });
     }

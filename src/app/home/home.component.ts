@@ -38,7 +38,7 @@ export class HomeComponent implements OnInit {
   isclinicianCheckInWaitingRoom: boolean = false;
   isclinicianReconnectWaitingRoom: boolean = false;
   isclientReconnectWaitingRoom: boolean = false;
-  isReconnectAppointmentCheckIn=false;
+  isReconnectAppointmentCheckIn = false;
   clinicianName: any;
   sessionId: any;
   waitingRoomId: any;
@@ -49,7 +49,9 @@ export class HomeComponent implements OnInit {
   is_caa: boolean = false;
   isUniversity: boolean = false;
   dbSessionId: any;
-  isReconnect=false;
+  isReconnect = false;
+  timeout;
+  isClientDisconnect = false;
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
     , private patientService: PatientService
@@ -66,26 +68,45 @@ export class HomeComponent implements OnInit {
       if (status && this.apportisHubservice.connection) {
         this.apportisHubservice.connection.on('patientCheckedIn', (objAppt: any) => {
           if (objAppt) {
+
             this.objAppt = objAppt;
             this.patientId = objAppt.patientId;
             let appDt = this.datepipe.transform(new Date(objAppt.appointmentDt), 'M/d/yy');
             this.objAppt.appointmentDt = new Date(appDt + ',' + objAppt.startTime)
             this.showCheckIn = true;
+            clearTimeout(this.timeout);
+            this.timeout = setTimeout(() => {
+              this.showCheckIn = false;
+              if (!this.isClientDisconnect) {
+                this.patientService.noResponseFromClinician(this.patientId, true).subscribe((info: any) => {
+                });
+              } else
+                this.isClientDisconnect = false;
+            }, 30000);
           }
         });
         //reconnecting appointment
-        this.apportisHubservice.connection.on('PatientReconnectToClinicianAppointment', (sessionId:any,clinicianId:any,patientId:any,name:any,dbSessionId:any,objAppt: any) => {
+        this.apportisHubservice.connection.on('PatientReconnectToClinicianAppointment', (sessionId: any, clinicianId: any, patientId: any, name: any, dbSessionId: any, objAppt: any) => {
           var currentUrl = this.router.url;
-          if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show")){
-           this.patientId = objAppt.patientId;
+          if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show")) {
+            this.patientId = objAppt.patientId;
             this.objAppt = objAppt;
-            this.objAppt.patientName=name;
-            this.objAppt.appointmentId=objAppt.appointmentId;
-            this.sessionId=sessionId;
-            this.dbSessionId=dbSessionId;
+            this.objAppt.patientName = name;
+            this.objAppt.appointmentId = objAppt.appointmentId;
+            this.sessionId = sessionId;
+            this.dbSessionId = dbSessionId;
             let appDt = this.datepipe.transform(new Date(objAppt.appointmentDt), 'M/d/yy');
             this.objAppt.appointmentDt = new Date(appDt + ',' + objAppt.startTime)
             this.isReconnectAppointmentCheckIn = true;
+            clearTimeout(this.timeout);
+            this.timeout = setTimeout(() => {
+              this.isReconnectAppointmentCheckIn = false;
+              if (!this.isClientDisconnect) {
+                this.patientService.noResponseFromClinician(this.patientId, true).subscribe((info: any) => {
+                });
+              } else
+                this.isClientDisconnect = false;
+            }, 30000);
           }
         });
         this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any, is_update: any) => {
@@ -121,8 +142,15 @@ export class HomeComponent implements OnInit {
         ///client disconnected
         this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any) => {
           if (objResult) {
+            this.isClientDisconnect = true;
             if (this.showCheckIn) {
               this.showCheckIn = false;
+              clearTimeout(this.timeout);
+              this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
+            }
+            if (this.isReconnectAppointmentCheckIn) {
+              this.isReconnectAppointmentCheckIn = false;
+              clearTimeout(this.timeout);
               this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
             }
             if (this.isclientReconnectWaitingRoom) {
@@ -142,7 +170,7 @@ export class HomeComponent implements OnInit {
             this.patientLng = longitude;
             this.patientLat = latitude;
             this.patientname = clientName;
-            this.dbSessionId=dbSessionId;
+            this.dbSessionId = dbSessionId;
             this.isclientReconnectWaitingRoom = true;
           }
         });
@@ -155,7 +183,8 @@ export class HomeComponent implements OnInit {
 
   public snooze() {
     this.showCheckIn = false;
-    this.isReconnectAppointmentCheckIn=false;
+    clearTimeout(this.timeout);
+    this.isReconnectAppointmentCheckIn = false;
     this.patientService.clinicianSnoozeAppointment(this.patientId).subscribe((info: any) => {
     });
   }
@@ -209,6 +238,7 @@ export class HomeComponent implements OnInit {
   }
   public confirmCheckIn() {
     this.showCheckIn = false;
+    clearTimeout(this.timeout);
     var _this = this;
     _this.userService.appointmentId = _this.objAppt.appointmentId
     var geocoder = new google.maps.Geocoder();
@@ -246,18 +276,19 @@ export class HomeComponent implements OnInit {
           if (data) {
             const name = data.firstName + " " + data.lastName;
             if (_this.is_caa) {
-              _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name,_this.objAppt.appointmentId]);
+              _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name, _this.objAppt.appointmentId]);
             }
             else {
-              _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name,_this.objAppt.appointmentId]);
+              _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name, _this.objAppt.appointmentId]);
             }
           }
         });
       })
     });
   }
-  confirmReconnectAppointmentByClinician(){
-    this.isReconnectAppointmentCheckIn=false;
+  confirmReconnectAppointmentByClinician() {
+    clearTimeout(this.timeout);
+    this.isReconnectAppointmentCheckIn = false;
     var _this = this;
     _this.userService.appointmentId = _this.objAppt.appointmentId
     var geocoder = new google.maps.Geocoder();
@@ -278,19 +309,19 @@ export class HomeComponent implements OnInit {
         zipcode = "";
         county = "";
       }
-        _this.userService.getUserLicenceNumberandName().subscribe((data) => {
-          if (data) {
-            const name = data.firstName + " " + data.lastName;
-            if (_this.is_caa) {
-              _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.sessionId, 0, _this.dbSessionId, 0, _this.patientId, zipcode, county, name,_this.objAppt.appointmentId]);
-            }
-            else {
-              _this.router.navigate(['/clinicianvideo/show', _this.sessionId, 0, _this.dbSessionId, 0, _this.patientId, zipcode, county, name,_this.objAppt.appointmentId]);
-            }
+      _this.userService.getUserLicenceNumberandName().subscribe((data) => {
+        if (data) {
+          const name = data.firstName + " " + data.lastName;
+          if (_this.is_caa) {
+            _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.sessionId, 0, _this.dbSessionId, 0, _this.patientId, zipcode, county, name, _this.objAppt.appointmentId]);
           }
-        });
+          else {
+            _this.router.navigate(['/clinicianvideo/show', _this.sessionId, 0, _this.dbSessionId, 0, _this.patientId, zipcode, county, name, _this.objAppt.appointmentId]);
+          }
+        }
+      });
     });
-  
+
   }
   ConfirmReconnectingWaitingRoomByClinician() {
     this.isclientReconnectWaitingRoom = false;
@@ -313,17 +344,17 @@ export class HomeComponent implements OnInit {
         zipcode = "";
         county = "";
       }
-        _this.userService.getUserLicenceNumberandName().subscribe((data) => {
-          if (data) {
-            const name = data.firstName + " " + data.lastName;
-            if (_this.is_caa) {
-              _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.sessionId, _this.patientId, _this.waitingRoomId, name, _this.dbSessionId,zipcode,county]);
-            }
-            else {
-              _this.router.navigate(['/clinicianvideo/show', _this.sessionId, _this.patientId, _this.waitingRoomId, name, _this.dbSessionId,zipcode,county]);
-            }
+      _this.userService.getUserLicenceNumberandName().subscribe((data) => {
+        if (data) {
+          const name = data.firstName + " " + data.lastName;
+          if (_this.is_caa) {
+            _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.sessionId, _this.patientId, _this.waitingRoomId, name, _this.dbSessionId, zipcode, county]);
           }
-        });
+          else {
+            _this.router.navigate(['/clinicianvideo/show', _this.sessionId, _this.patientId, _this.waitingRoomId, name, _this.dbSessionId, zipcode, county]);
+          }
+        }
+      });
     });
   }
   toggleSidebar() {
@@ -428,7 +459,7 @@ export class HomeComponent implements OnInit {
       this.clinicianName = clinicianName;
       this.waitingRoomId = waitingRoomId;
       this.patientId = patientId;
-      this.isReconnect=false;
+      this.isReconnect = false;
       if (this.apportisHubservice.isConnected) {
         navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
           this.getposition(null);
@@ -441,7 +472,7 @@ export class HomeComponent implements OnInit {
     ///reconnect session
     this.apportisHubservice.connection.on('clinicianReconnectWaitingRoom', (sessionId: any, patientId: any, clinicianId: any, clinicianName: any, waitingRoomId: any, dbSessionId: any) => {
       var currentUrl = this.router.url;
-      this.isReconnect=true;
+      this.isReconnect = true;
       if (!currentUrl.includes("clientvideo/show")) {
         this.sessionId = sessionId;
         this.clinicianId = clinicianId;
@@ -464,10 +495,10 @@ export class HomeComponent implements OnInit {
 
   getposition(position) {
     let info: any = {};
-    if(this.isReconnect)
-    this.isclinicianReconnectWaitingRoom = true;
+    if (this.isReconnect)
+      this.isclinicianReconnectWaitingRoom = true;
     else
-    this.isclinicianCheckInWaitingRoom = true;
+      this.isclinicianCheckInWaitingRoom = true;
     if (position) {
       this.patientLat = position.coords.latitude;
       this.patientLng = position.coords.longitude;
@@ -490,7 +521,7 @@ export class HomeComponent implements OnInit {
 
     });
   }
-  ClinicianSnoozeReconnectingCall(){
+  ClinicianSnoozeReconnectingCall() {
     this.isclientReconnectWaitingRoom = false;
     this.patientService.clinicianSnoozeAppointment(this.patientId).subscribe((info: any) => {
     });
@@ -514,7 +545,7 @@ export class HomeComponent implements OnInit {
       { icon: 'fas fa-users', menu: this.translateOrgSpecific.transform("Clients"), route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager + Role.LocationAdmin },
       { icon: 'fas fa fa-bullhorn', menu: this.translateOrgSpecific.transform("Announcements"), route: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
       { icon: 'fas fa-map-marker', menu: this.translateOrgSpecific.transform("AppointmentTypes"), route: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
-      { icon: 'fas fa-user-check', menu: this.translateOrgSpecific.transform("WaitingRoom"), route: this.is_caa?'/app/checkin/checkin-casemangmnt':'/app/checkin', role: Role.Patient + Role.Participants },
+      { icon: 'fas fa-user-check', menu: this.translateOrgSpecific.transform("WaitingRoom"), route: this.is_caa ? '/app/checkin/checkin-casemangmnt' : '/app/checkin', role: Role.Patient + Role.Participants },
       { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("Resources"), route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family },
       { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("ResourceCategories"), route: '/app/resourcescategory', role: Role.OrgAdmin },
       { icon: 'fas fa-envelope', menu: this.translateOrgSpecific.transform("EmailConfiguration"), route: '/app/emailConfig/list', role: Role.SysAdmin },
