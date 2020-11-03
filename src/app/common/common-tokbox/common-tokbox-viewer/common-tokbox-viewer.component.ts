@@ -12,6 +12,7 @@ import { count } from 'rxjs/operators';
 import { WaitingRoomService } from 'src/app/waiting-room/waiting-room.service';
 import { AppointmentCompletionComponent } from 'src/app/appointment/appointment-completion/appointment.comple.component';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { TranslateOrgSpecificPipe } from '../../pipes/translate-org-specific.pipe';
 const initLayoutContainer = require('opentok-layout-js');
 const options = {
   maxRatio: 3 / 2,             // The narrowest ratio that will be used (default 2x3)
@@ -77,6 +78,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     private waitingRoomService: WaitingRoomService,
     private apportisHubservice: ApportisHubService,
     private modalService: NgbModal,
+    private orgSpecific: TranslateOrgSpecificPipe
   ) {
   }
 
@@ -137,6 +139,25 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             if (this.s_id == 0 || this.s_id == undefined)
               this.s_id = sessionId;
           });
+
+          ///client did not responding
+          this.apportisHubservice.connection.on('NoResponse', (objResult: any, isAppointment: any) => {
+            if (objResult) {
+              this.notifier.notify('error', this.orgSpecific.transform("ClientNotResponseMsg"));
+              if (isAppointment) {
+                setTimeout(() => {
+                  this.publisher.unPublish();
+                  this.router.navigate(['/app/appointment/list']);
+                }, 1000);
+              }
+              else {
+                setTimeout(() => {
+                  this.publisher.unPublish();
+                  this.router.navigate(['/app/waitingroom']);
+                }, 1000);
+              }
+            }
+          });
         }
       });
 
@@ -188,7 +209,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
         }
       }
       else
-      this.router.navigate(['/app/dashboard']);
+        this.router.navigate(['/app/dashboard']);
     }
     else
       this.router.navigate(['/signin']);

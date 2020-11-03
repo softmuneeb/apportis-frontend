@@ -257,4 +257,8 @@ export class PatientService {
       public noResponseFromClinician(clientId,isAppointment) {
         return this.http.get(this.baseUrl + '/patient/clinician/noresponse?clientId=' + clientId + '&isAppointment='+ isAppointment);
     }
+
+    public noResponseFromClient(clinicianId,isAppointment) {
+        return this.http.get(this.baseUrl + '/patient/client/noresponse?clientId=' + clinicianId + '&isAppointment='+ isAppointment);
+    }
 }

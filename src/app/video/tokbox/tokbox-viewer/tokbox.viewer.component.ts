@@ -143,12 +143,15 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             });
                         },
                             (err: HttpErrorResponse) => {
-                                window.location.replace('/error');
+                                this.publisher.unPublish();
+                                this.router.navigate(['/error']);
                             }
                         )
 
                     } else {
-                        window.location.replace('/error');
+                        this.publisher.unPublish();
+                        this.router.navigate(['/error']);
+                        //window.location.replace('/error');
                     }
                 }
                 else {
@@ -187,11 +190,17 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
                     this.apportisHubService.connection.on('NoResponse', (objResult: any, isAppointment: any) => {
                         if (objResult) {
+                            this.notifier.notify('error', this.orgSpecific.transform("ClinicianNotResponseMsg"));
                             if (isAppointment) {
-                                this.notifier.notify('error', this.orgSpecific.transform("ClinicianNotResponseMsg"));
                                 setTimeout(() => {
                                     this.publisher.unPublish();
                                     this.router.navigate(['/app/appointment/patientlist']);
+                                }, 1000);
+                            }
+                            else{
+                                setTimeout(() => {
+                                    this.publisher.unPublish();
+                                    this.router.navigate(['/app/dashboard']);
                                 }, 1000);
                             }
                         }
@@ -210,13 +219,16 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                         this.isAnonymous = false;
                                     },
                                         (err: HttpErrorResponse) => {
-
-                                            window.location.replace('/error');
+                                            this.publisher.unPublish();
+                                            this.router.navigate(['/error']);
+                                            //window.location.replace('/error');
                                         }
                                     )
                                 }
                                 else {
-                                    window.location.replace('/error');
+                                    this.publisher.unPublish();
+                                    this.router.navigate(['/error']);
+                                    //window.location.replace('/error');
                                 }
                             }
                             this.streams.push(event.stream);
