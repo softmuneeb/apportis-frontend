@@ -9,8 +9,8 @@ import { CheckBoxModule, ButtonModule } from '@syncfusion/ej2-angular-buttons';
 import { NumericTextBoxModule } from '@syncfusion/ej2-angular-inputs';
 import { MultiSelectAllModule } from '@syncfusion/ej2-angular-dropdowns';
 import { DropDownListModule } from '@syncfusion/ej2-angular-dropdowns';
-import { MultiSelectDropdownComponent} from './multi-select-dropdown/multi-select-dropdown.component'
-import { MultiSelectValidator} from './multi-select-validator';
+import { MultiSelectDropdownComponent } from './multi-select-dropdown/multi-select-dropdown.component'
+import { MultiSelectValidator } from './multi-select-validator';
 import { CommonTokboxViewerComponent } from './common-tokbox/common-tokbox-viewer/common-tokbox-viewer.component';
 import { CommonPublisherComponent } from './common-tokbox/common-publisher/common-publisher.component';
 import { CommonSubscriberComponent } from './common-tokbox/common-subscriber/common-subscriber.component';
@@ -34,6 +34,7 @@ import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { AddNotePopupComponent } from './add-note-popup/add-note-popup.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ParticipantProfileViewComponent } from './participant-profile-view/participant-profile-view.component';
+import { AppointmentCompletionComponent } from '../appointment/appointment-completion/appointment.comple.component';
 
 @NgModule({
     declarations: [
@@ -61,15 +62,16 @@ import { ParticipantProfileViewComponent } from './participant-profile-view/part
         CaseSearchfilterPipe,
         ClientListPopupComponent,
         AddNotePopupComponent,
-        ParticipantProfileViewComponent
+        ParticipantProfileViewComponent,
+        AppointmentCompletionComponent
     ],
     imports: [
         CommonModule,
         FormsModule,
         MatDialogModule,
-        MultiSelectAllModule, 
-        ButtonModule, 
-        CheckBoxModule, 
+        MultiSelectAllModule,
+        ButtonModule,
+        CheckBoxModule,
         NumericTextBoxModule,
         DropDownListModule,
         Ng2SearchPipeModule,
@@ -77,7 +79,7 @@ import { ParticipantProfileViewComponent } from './participant-profile-view/part
         RouterModule
 
     ],
-    entryComponents: [MsgBoxPopupComponent,ClinicianPopupComponent,PatientCaseComponent,NewCaseComponent,CasemanagerCasePopupComponent,ClientListPopupComponent,AddNotePopupComponent],
+    entryComponents: [AppointmentCompletionComponent, MsgBoxPopupComponent, ClinicianPopupComponent, PatientCaseComponent, NewCaseComponent, CasemanagerCasePopupComponent, ClientListPopupComponent, AddNotePopupComponent],
     exports: [
         GetHelpComponent,
         MsgBoxComponent,

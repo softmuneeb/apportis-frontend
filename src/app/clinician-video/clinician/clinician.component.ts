@@ -103,7 +103,7 @@ export class ClinicianComponent implements OnInit {
 
       this.userService.CurrentUser = info;
 
-      if(this.apportisHubservice.connected==undefined || this.apportisHubservice.connected==null){
+      if (this.apportisHubservice.connected == undefined || this.apportisHubservice.connected == null) {
         this.apportisHubservice.iniitializeHub();
       }
     });
@@ -161,6 +161,7 @@ export class ClinicianComponent implements OnInit {
           }
           else {
             this.patientId = params['patientId'];
+
             var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
             var appointmentId = this.userService.appointmentId ? this.userService.appointmentId : 0;
             this.patientService.getPatientInfo(this.patientId, date, appointmentId).subscribe((patientinfo: any) => {

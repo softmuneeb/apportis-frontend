@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { AppointmentService } from '../appointment.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { StringUtil } from 'src/app/common/utils/string.util';
@@ -6,40 +6,47 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { DatePipe } from '@angular/common';
 import { UserService } from 'src/app/user/user.service';
 import { Constants } from 'src/app/app.constants';
+import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 @Component({
     selector: 'app-appt-completion',
     templateUrl: './app-completion.component.html'
 })
 export class AppointmentCompletionComponent implements OnInit {
-    private appointmentId: number = 0;
-    private s_id: number = 0;
+    // private appointmentId: number = 0;
+    // private s_id: number = 0;
     public notes: string;
     public appt: any = {};
     public sessionDetails: any = [];
+    @Input() public appointmentId;
+    @Input() public s_id: any;
 
-    constructor(private appointmentServie: AppointmentService
-        , private route: ActivatedRoute
-        , private router: Router, private patientservice: PatientService, private userService: UserService,
-
-        private datepipe: DatePipe) { }
+    constructor(
+        private appointmentServie: AppointmentService,
+        private route: ActivatedRoute,
+        public activeModal: NgbActiveModal,
+        private modalService: NgbModal,
+        private router: Router,
+        private patientservice: PatientService,
+        private userService: UserService,
+        private datepipe: DatePipe
+    ) { }
 
     ngOnInit(): void {
-        this.route.params.subscribe(params => {
 
-            if (params['id']) {
-                this.appointmentId = params['id'];
-                if (params['s_id'] != 'undefined' && params['s_id'] != 0) {
-                    this.s_id = params['s_id'];
-                    this.sessionDuration();
+        if (this.s_id != undefined && this.s_id != 0) {
+            this.sessionDuration();
+
+        }
+        if (this.appointmentId > 0) {
+            this.appointmentServie.getAppointment(this.appointmentId).subscribe((appt: any) => {
+                if (appt) {
+                    this.appt = appt;
+                    this.appt.apptTime = new Date(StringUtil.replaceAll(appt.appointmentDt + ' ' + appt.startTime, '-', '/'));
                 }
-                this.appointmentServie.getAppointment(this.appointmentId).subscribe((appt: any) => {
-                    if (appt) {
-                        this.appt = appt;
-                        this.appt.apptTime = new Date(StringUtil.replaceAll(appt.appointmentDt + ' ' + appt.startTime, '-', '/'));
-                    }
-                })
-            }
-        });
+            })
+        }
+
+
 
     }
 

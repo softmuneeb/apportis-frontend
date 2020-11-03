@@ -10,6 +10,8 @@ import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { PatientService } from 'src/app/patient/patient.service';
 import { count } from 'rxjs/operators';
 import { WaitingRoomService } from 'src/app/waiting-room/waiting-room.service';
+import { AppointmentCompletionComponent } from 'src/app/appointment/appointment-completion/appointment.comple.component';
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 const initLayoutContainer = require('opentok-layout-js');
 const options = {
   maxRatio: 3 / 2,             // The narrowest ratio that will be used (default 2x3)
@@ -61,6 +63,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   layout;
   clTimeout;
   VideoCallCloseConfirm: boolean = false;
+  modalOption: NgbModalOptions = {};
+
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: CommonTokboxService
     , private userService: UserService
@@ -71,7 +75,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     , private apportisService: ApportisHubService
     , private patientservice: PatientService,
     private waitingRoomService: WaitingRoomService,
-    private apportisHubservice: ApportisHubService) {
+    private apportisHubservice: ApportisHubService,
+    private modalService: NgbModal,
+  ) {
   }
 
 
@@ -174,7 +180,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     if (this.userService.CurrentUser) {
       if ((this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1)) {
         if (this.userService.appointmentId && this.s_id > 0) {
-          this.router.navigate(['/app/appointment/complete', this.userService.appointmentId, this.s_id]);
+          // this.router.navigate(['/app/appointment/complete', this.userService.appointmentId, this.s_id]);
+          this.appointmentCompletionPopup();
         }
         else {
           window.location.replace('/app/dashboard');
@@ -191,6 +198,25 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   cancelCloseVideo() {
     this.VideoCallCloseConfirm = false;
   }
+
+  //CompletionPopup
+
+  appointmentCompletionPopup() {
+
+    this.modalOption.backdrop = 'static';
+    this.modalOption.keyboard = false;
+    this.modalOption.size = 'lg'
+    const dialogRef = this.modalService.open(AppointmentCompletionComponent, this.modalOption);
+
+    dialogRef.componentInstance.appointmentId = this.userService.appointmentId;
+    dialogRef.componentInstance.s_id = this.s_id;
+
+    dialogRef.result.then((result) => {
+      if (result) {
+      }
+    });
+  }
+
 
   ConfirmClose() {
     this.VideoCallCloseConfirm = false;
