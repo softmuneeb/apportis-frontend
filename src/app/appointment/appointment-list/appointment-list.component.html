@@ -68,7 +68,7 @@
                         <td> {{appt.source | translateOrgSpecific}}</td>
                         <td>
                             <span class="padright">
-                                <button *ngIf="!appt.isPatientCheckedIn && appt.isActive && !appt.reconnect"
+                                <button *ngIf=" !appt.reconnect"
                                     class="btn btn-apportis-tertiary btn-sm  grid-btn marg" style="width: 100px !important;"
                                     (click)="editAppointment(appt);">Edit</button>
                          
@@ -78,7 +78,7 @@
                             </span>
                             <span>
 
-                                <button *ngIf="!appt.isPatientCheckedIn && !appt.reconnect"
+                                <button *ngIf=" !appt.reconnect"
                                     class="btn btn-apportis-tertiary btn-sm  grid-btn margintop " style="width: 100px !important;"
                                     (click)="cancelAppointment(appt);">Cancel</button>
 
@@ -265,7 +265,7 @@
 
 
                             <span class="padright">
-                                <button *ngIf="!appt.isPatientCheckedIn && appt.isActive && !appt.reconnect"
+                                <button *ngIf="!appt.reconnect"
                                     class="btn btn-apportis-tertiary btn-sm  grid-btn btn-marg" style="width: 100px !important;"
                                     (click)="editAppointment(appt);">Edit</button>
                            
@@ -275,7 +275,7 @@
                             </span>
                             <span>
 
-                                <button *ngIf="!appt.isPatientCheckedIn && !appt.reconnect"
+                                <button *ngIf="!appt.reconnect"
                                     class="btn btn-apportis-tertiary btn-sm  grid-btn margintop " style="width: 100px !important;"
                                     (click)="cancelAppointment(appt);">Cancel</button>
 
