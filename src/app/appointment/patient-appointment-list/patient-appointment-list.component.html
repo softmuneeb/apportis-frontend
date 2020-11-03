@@ -64,11 +64,11 @@
                             <span class="padright">
                                 <button *ngIf="!checkAppointmentTime(appt) && !appt.reconnect"
                                     class="btn btn-apportis-tertiary btn-sm  grid-btn marg"
-                                    (click)="editAppointment(appt);">Edit</button>
+                                    style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
                                 <button *ngIf="checkAppointmentTime(appt) && !appt.reconnect"
-                                    class="btn btn-apportis-tertiary btn-sm  grid-btn"style="width: 100px !important;"
+                                    class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
                                     (click)="connect(appt);">Connect</button>
-                                    <button *ngIf="appt.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                <button *ngIf="appt.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
                                     style="width: 100px !important;" (click)="Reconnect(appt);">Reconnect</button>
 
                             </span>
@@ -76,9 +76,9 @@
 
                                 <button *ngIf="!checkAppointmentTime(appt) && !appt.reconnect"
                                     class="btn btn-apportis-tertiary btn-sm  grid-btn margintop "
-                                    (click)="cancelAppointment(appt)">Cancel</button>
+                                    style="width: 100px !important;" (click)="cancelAppointment(appt)">Cancel</button>
 
-                             
+
                             </span>
 
 
@@ -237,11 +237,11 @@
                             <span class="padright">
                                 <button *ngIf="!checkAppointmentTime(appt) && !appt.reconnect"
                                     class="btn btn-apportis-tertiary btn-sm  grid-btn marg"
-                                    (click)="editAppointment(appt);">Edit</button>
+                                    style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
                                 <button *ngIf="checkAppointmentTime(appt) && !appt.reconnect"
                                     class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
                                     (click)="connect(appt);">Connect</button>
-                                    <button *ngIf="appt.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                <button *ngIf="appt.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
                                     style="width: 100px !important;" (click)="Reconnect(appt);">Reconnect</button>
 
                             </span>
@@ -249,9 +249,9 @@
 
                                 <button *ngIf="!checkAppointmentTime(appt) && !appt.reconnect"
                                     class="btn btn-apportis-tertiary btn-sm  grid-btn margintop "
-                                    (click)="cancelAppointment(appt)">Cancel</button>
+                                    style="width: 100px !important;" (click)="cancelAppointment(appt)">Cancel</button>
 
-                             
+
                             </span>
 
                         </td>

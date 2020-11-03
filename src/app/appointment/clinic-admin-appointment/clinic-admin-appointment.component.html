@@ -56,9 +56,9 @@
                         <td> {{appt.source | translateOrgSpecific}}</td>
                         <td>
                             <span class="padright">
-                                <button *ngIf="appt.isActive" class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                <button *ngIf="appt.isActive" class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
                                     style="margin-right: 5px !important;" (click)="editAppointment(appt);">Edit</button>
-                                <button class="btn btn-apportis-tertiary btn-sm  grid-btn margintop "
+                                <button class="btn btn-apportis-tertiary btn-sm  grid-btn margintop " style="width: 100px !important;"
                                     (click)="cancelAppointment(appt);">Cancel</button>
 
                             </span>
