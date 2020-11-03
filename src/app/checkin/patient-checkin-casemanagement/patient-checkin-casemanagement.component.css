@@ -1,0 +1,73 @@
+.circle {
+    width: 25px;
+    height: 25px;
+    line-height: 25px;
+    border-radius: 50%;
+    font-size: 1rem;
+    color: #fff;
+    text-align: center;
+    background: var(--background-primary);;
+    margin-right: 5px;
+  }
+
+
+.card-data {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+
+.cls-width{
+  width:17rem;
+  margin-left: 5px;
+  margin-bottom: 5px;
+}
+
+.highlight {
+  background-color: var(--background-primary);
+  color: #ffffff;
+
+}
+.highlight:hover {
+  background-color: var(--background-primary);
+  color: #ffffff;
+}
+
+.noHighlight{
+  background-color: #eaf8f7;
+}
+
+.noHighlight:hover {
+  background-color: #cdf1ee;
+}
+
+.colwidth{
+  cursor: pointer;
+  width: 200px;
+}
+
+@media  (max-width: 768px){
+  .colwidth{
+      cursor: pointer;
+      width: 140px;
+  }
+  
+}
+
+.locationlabel{
+  padding-left: 30px;
+  padding-top: 5px;
+}
+
+@media only screen and (max-width: 768px) {
+  /* For mobile phones: */
+  .locationlabel{
+    padding-left: 17px;
+  }
+}
+
+.scheduleLabel{
+  padding-top: 5px;
+}

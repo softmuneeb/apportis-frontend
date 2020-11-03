@@ -8,6 +8,7 @@ import { AppointmentService } from '../appointment/appointment.service';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { TooltipModule } from 'ngx-tooltip';
 import { EmptyClinicsMsgPopoupComponent } from './empty-clinics-msg-popoup/empty-clinics-msg-popoup.component';
+import { PatientCheckinCasemanagementComponent } from './patient-checkin-casemanagement/patient-checkin-casemanagement.component';
 @NgModule({
   imports: [
     CommonModule,
@@ -21,6 +22,7 @@ import { EmptyClinicsMsgPopoupComponent } from './empty-clinics-msg-popoup/empty
   declarations: [
     PatientCheckinComponent,
     EmptyClinicsMsgPopoupComponent,
+    PatientCheckinCasemanagementComponent,
   ],
   providers: [
     

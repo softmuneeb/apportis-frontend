@@ -5,7 +5,7 @@
 </div>
 
 
-<div class="row" *ngIf="isCaseManagement && !is_availabel_checkininfo">
+<!-- <div class="row" *ngIf="isCaseManagement && !is_availabel_checkininfo">
   <div class="col-md-10">
     <div class="card-data" style="margin-top: 10px;">
       <div *ngFor="let anList of selectedCases; index as i" class="cls-width">
@@ -35,7 +35,7 @@
     <button (click)="changeReason()" class="btn btn-sm btn-apportis-tertiary"
       type="submit">{{'ChangeReason' | translateOrgSpecific}}</button>
   </div>
-</div>
+</div> -->
 
 
 
@@ -45,7 +45,33 @@
       <label class="control-label" for="role">{{'Clinic' | translateOrgSpecific}}:</label>
       <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="patientCheckinData.clinicId"
         [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]=clinicLabelPlaceHolder
-        (change)="getClinicianList($event)"></ejs-dropdownlist>
+        (change)="getClinicScheduleInfo($event)"></ejs-dropdownlist>
+        <div style="padding-top: 10px;">
+        <div *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && clinicScheduleInfo.scheduleTime">
+        <div>
+          <label>{{clinicScheduleInfo.clinicStatus}} - Available hrs {{clinicScheduleInfo.scheduleTime}} today</label>
+        </div>
+      </div>
+
+      <div *ngIf="clinicScheduleInfo && !clinicScheduleInfo.clinicStatus">
+        <div>
+          <label>Not available today</label>
+        </div>
+      </div>
+
+      <div *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && !isHoliday && !clinicScheduleInfo.scheduleTime ">
+        <div>
+          <label>{{clinicScheduleInfo.clinicStatus}} - Available on 24 hours today</label>
+        </div>
+      </div>
+
+      <div *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && isHoliday">
+        <div>
+          <label>{{clinicScheduleInfo.clinicStatus}} - Holiday today</label>
+        </div>
+      </div>
+    </div>
+
       <label class="error-label" *ngIf="is_error && !patientCheckinData.clinicId">*
         {{'PleaseChooseClinic' | translateOrgSpecific}} </label>
     </div>
@@ -59,7 +85,7 @@
     </div>
     <div class="col-md-3">
       <div style="padding-top: 35px;">
-        <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="checkIn();"
+        <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="checkIn();" [disabled]="btnDisable"
           type="reset">{{'CheckIn' | translateOrgSpecific}}</button>
       </div>
 
@@ -116,7 +142,7 @@
 
 
 
-  <div class="row" *ngIf="is_availabel_checkininfo && isCaseManagement">
+  <!-- <div class="row" *ngIf="is_availabel_checkininfo && isCaseManagement">
 
     <div class="col-md-12">
 
@@ -172,7 +198,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </div> -->
 
 
 </div>
