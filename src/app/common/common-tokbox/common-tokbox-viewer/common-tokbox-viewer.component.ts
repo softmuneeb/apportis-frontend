@@ -153,7 +153,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
               else {
                 setTimeout(() => {
                   this.publisher.unPublish();
-                  this.router.navigate(['/app/waitingroom']);
+                  this.router.navigate(['/app/dashboard']);
                 }, 1000);
               }
             }
