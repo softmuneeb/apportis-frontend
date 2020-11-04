@@ -201,7 +201,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     if (this.userService.CurrentUser) {
       if ((this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1)) {
         if (this.userService.appointmentId && this.userService.appointmentId > 0 && this.s_id > 0) {
-          // this.router.navigate(['/app/appointment/complete', this.userService.appointmentId, this.s_id]);
+
           this.appointmentCompletionPopup();
         }
         else {
@@ -267,6 +267,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
       })
     }
+    _this.publisher.unPublish();
     _this.session.disconnect();
     _this.session = null;
     setTimeout(() => {

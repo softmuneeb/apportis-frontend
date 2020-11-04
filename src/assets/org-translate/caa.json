@@ -488,6 +488,6 @@
     "AvailableFullHours": "Available on 24 hours today",
     "HolidayToday": "Holiday today",
     "ChooseReasonForVisit": "Choose reasons for your visit",
-    "ClinicianNotResponseMsg": "Case Manager is not available now. Please try again after sometime.",
-    "ClientNotResponseMsg": "Participant is not available now. Please try again after sometime."
+    "ClinicianNotResponseMsg": "Case Manager is not responding to your request at the moment. Please try again after sometime.",
+    "ClientNotResponseMsg": "Participant is not responding to your request at the moment. Please try again after sometime."
 }
