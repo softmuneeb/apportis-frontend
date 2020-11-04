@@ -17,25 +17,25 @@
         <div style="padding-top: 10px;">
         <div *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && clinicScheduleInfo.scheduleTime">
         <div>
-          <label>{{clinicScheduleInfo.clinicStatus}} - Available hrs {{clinicScheduleInfo.scheduleTime}} today</label>
+          <label [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} - Available hrs {{clinicScheduleInfo.scheduleTime}} today</label>
         </div>
       </div>
 
       <div *ngIf="clinicScheduleInfo && !clinicScheduleInfo.clinicStatus">
         <div>
-          <label>Not available today</label>
+          <label class="Closed">{{'NotAvailableToday' | translateOrgSpecific}}</label>
         </div>
       </div>
 
       <div *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && !isHoliday && !clinicScheduleInfo.scheduleTime ">
         <div>
-          <label>{{clinicScheduleInfo.clinicStatus}} - Available on 24 hours today</label>
+          <label><label [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} - {{'AvailableFullHours' | translateOrgSpecific}}</label></label>
         </div>
       </div>
 
       <div *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && isHoliday">
         <div>
-          <label>{{clinicScheduleInfo.clinicStatus}} - Holiday today</label>
+          <label><label [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} - {{'HolidayToday' | translateOrgSpecific}}</label></label>
         </div>
       </div>
     </div>

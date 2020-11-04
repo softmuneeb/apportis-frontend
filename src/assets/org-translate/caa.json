@@ -483,11 +483,12 @@
     "PleaseFollowSteps": "Please follow the steps below to check into waiting room",
     "SelectALocation": "Select a Location",
     "ChooseReasons": "Choose Reason(s)",
-    "ClickCheckIn": "Click check-in",
+    "ClickCheckIn": "Click Check-in",
     "NotAvailableToday": "Not available today",
     "AvailableFullHours": "Available on 24 hours today",
     "HolidayToday": "Holiday today",
     "ChooseReasonForVisit": "Choose reasons for your visit",
     "ClinicianNotResponseMsg": "Case Manager is not responding to your request at the moment. Please try again after sometime.",
-    "ClientNotResponseMsg": "Participant is not responding to your request at the moment. Please try again after sometime."
+    "ClientNotResponseMsg": "Participant is not responding to your request at the moment. Please try again after sometime.",
+    "ErrorMessageForcreateNewcaseByParticipant": "Failed to create, since you have already a reason assiociated with"
 }

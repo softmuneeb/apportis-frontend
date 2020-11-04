@@ -1,15 +1,21 @@
 .circle {
-    width: 25px;
-    height: 25px;
-    line-height: 25px;
-    border-radius: 50%;
-    font-size: 1rem;
-    color: #fff;
-    text-align: center;
-    background: var(--background-primary);;
-    margin-right: 5px;
-  }
+  width: 25px;
+  height: 25px;
+  line-height: 25px;
+  border-radius: 50%;
+  font-size: 1rem;
+  color: #fff;
+  text-align: center;
+  background: var(--background-primary);
+  margin-right: 5px;
+}
 
+.buttonDiv{
+  text-align: right;
+  margin-top: 10px;
+  margin-bottom: 25px;
+  /* padding-right: 1.5rem; */
+}
 
 .card-data {
   width: 100%;
@@ -20,9 +26,10 @@
 
 
 .cls-width{
-  width:17rem;
+  width: 19rem;
   margin-left: 5px;
-  margin-bottom: 5px;
+  margin-bottom: 10px;
+  margin-right: 10px;
 }
 
 .highlight {
@@ -56,29 +63,22 @@
   
 }
 
-.locationlabel{
-  padding-left: 30px;
-  padding-top: 5px;
-}
-
-@media only screen and (max-width: 768px) {
-  /* For mobile phones: */
-  .locationlabel{
-    padding-left: 17px;
+.padright{
+  padding-right: 10px!important;
   }
-}
 
-.scheduleLabel{
-  padding-top: 5px;
-}
+  .Open{
+      color: green;
+      }
+    
+      .Closed
+      {
+        color: red;
+      }
 
-.newReason{
-  padding-right: 2.5rem;
-}
 
-.buttonDiv{
-  text-align: right;
-  margin-top: 10px;
-  margin-bottom: 25px;
-  padding-right: 1.5rem;
-}
+        .label-change {
+          /* background: var(--background-primary); */
+          background: grey;
+        }
+        

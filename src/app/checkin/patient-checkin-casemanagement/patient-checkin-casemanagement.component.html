@@ -4,8 +4,11 @@
   </div>
 </div>
 
+
+<!-- ************** Checked in list if already checked in *************** -->
+
 <div>
-  <div class="row" *ngIf="is_availabel_checkininfo">
+  <div class="row" *ngIf="is_availabel_checkininfo && isAddCheckin">
     <div class="col-md-12">
       <div style="padding:15px;">
         <table class="table table-striped table-sm">
@@ -40,7 +43,7 @@
             <td class="d-none d-sm-table-cell"> {{usercheckininfo.status}} </td>
             <td style="padding-left: 15px;">{{usercheckininfo.position}} </td>
             <td> <span class="padright">
-                <button *ngIf="!usercheckininfo.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                <button class="btn btn-apportis-tertiary btn-sm  grid-btn"
                   (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
               </span>
               <span>
@@ -59,25 +62,33 @@
   </div>
 </div>
 
-<div *ngIf="!is_availabel_checkininfo">
+
+
+
+<!-- *************** Header portion *************** -->
+
+<div *ngIf="!is_availabel_checkininfo && !isAddCheckin">
   <div style="text-align: center;">
     <div>
       <label>{{'PleaseFollowSteps' | translateOrgSpecific}}</label>
     </div>
     <div>
-      <label class="circle">1</label><label> {{'SelectALocation' | translateOrgSpecific}}</label>
-      <label class="circle" style="margin-left: 10px;">2</label><label> {{'ChooseReasons' | translateOrgSpecific}}</label>
-      <label class="circle" style="margin-left: 10px;">3</label><label> {{'ClickCheckIn' | translateOrgSpecific}}</label>
+      <label class="circle" [ngClass]="{'label-change': firstPage == true && secondPage == false }">1</label><label>
+        {{'SelectALocation' | translateOrgSpecific}}</label>
+      <label class="circle" [ngClass]="{'label-change': firstPage == false && secondPage == true }"
+        style="margin-left: 10px;">2</label><label> {{'ChooseReasons' | translateOrgSpecific}}</label>
     </div>
   </div>
 
   <hr>
 
 
-  <div class="container-fluid" style="padding-top: 10px;">
-    <div class="row" *ngIf="!is_availabel_checkininfo">
+  <!-- ************** First page ***************************** -->
+  <div style="padding: 20px;" *ngIf="firstPage">
+
+    <div class="row">
       <div class="col-md-2 form-group locationlabel">
-        <label class="control-label" for="role">{{'SelectALocation' | translateOrgSpecific}}:</label>
+        <label class="control-label">{{'SelectALocation' | translateOrgSpecific}}:</label>
       </div>
       <div class="col-md-3 form-group">
         <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="patientCheckinData.clinicId"
@@ -86,37 +97,78 @@
         <label class="error-label" *ngIf="is_error && !patientCheckinData.clinicId">*
           {{'PleaseChooseClinic' | translateOrgSpecific}} </label>
       </div>
-
-      <div class="col-md-5 scheduleLabel"
-        *ngIf="clinicScheduleIfo && clinicScheduleIfo.clinicStatus && clinicScheduleIfo.scheduleTime">
-        <div>
-          <label>{{clinicScheduleIfo.clinicStatus}} - Available hrs {{clinicScheduleIfo.scheduleTime}} today</label>
-        </div>
-      </div>
-      <div class="col-md-5" *ngIf="clinicScheduleIfo && !clinicScheduleIfo.clinicStatus">
-        <div>
-          <label>{{'NotAvailableToday' | translateOrgSpecific}}</label>
-        </div>
-      </div>
-      <div class="col-md-5"
-        *ngIf="clinicScheduleIfo && clinicScheduleIfo.clinicStatus && !clinicScheduleIfo.scheduleTime && !isHoliday">
-        <div>
-          <label>{{clinicScheduleIfo.clinicStatus}} - {{'AvailableFullHours' | translateOrgSpecific}}</label>
-        </div>
-      </div>
-      <div class="col-md-5" *ngIf="clinicScheduleIfo && clinicScheduleIfo.clinicStatus && isHoliday">
-        <div>
-          <label>{{clinicScheduleIfo.clinicStatus}} - {{'HolidayToday' | translateOrgSpecific}}</label>
-        </div>
-      </div>
-      
     </div>
 
+    <div class="row" *ngIf="clinicScheduleInfo">
+      <div class="col-md-6">
+        <div>
+          <table class="table table-striped table-sm">
+            <thead>
+              <tr>
+                <th scope="col">General Hours</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let list of clinicScheduleInfo.generalHours; index as i">
+                <td>{{list}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div>
+          <table class="table table-striped table-sm">
+            <thead>
+              <tr>
+                <th scope="col">Today's availability</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && clinicScheduleInfo.scheduleTime">
+                <td><span [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} - Available
+                    hrs {{clinicScheduleInfo.scheduleTime}} today</span></td>
+              </tr>
+              <tr *ngIf="clinicScheduleInfo && !clinicScheduleInfo.clinicStatus">
+                <td><span class="Closed">{{'NotAvailableToday' | translateOrgSpecific}}</span></td>
+              </tr>
+              <tr
+                *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && !clinicScheduleInfo.scheduleTime && !isHoliday">
+                <td><span [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} -
+                    {{'AvailableFullHours' | translateOrgSpecific}}</span></td>
+              </tr>
+              <tr *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && isHoliday">
+                <td><span [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} -
+                    {{'HolidayToday' | translateOrgSpecific}}</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-10" class="buttonDiv">
+      <button (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
+        type="submit">{{ 'Cancel' | translateOrgSpecific }}</button>
+      <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit" (click)="onNext()">Next</button>
+    </div>
+
+  </div>
+
+
+
+
+
+  <!-- *********************** Second page ******************** -->
+
+  <div *ngIf="secondPage">
+
     <div>
-      <div class="col-md-10">
+      <div class="col-md-12">
         <div class="row">
           <div class="col-md-7">
-            <span>{{'ChooseReasonForVisit' | translateOrgSpecific}}</span>
+            <span><b>{{'ChooseReasonForVisit' | translateOrgSpecific}}</b></span>
           </div>
           <div class="col-md-5 text-center newReason">
             <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addReason()">
@@ -124,6 +176,7 @@
               {{'NewReason' | translateOrgSpecific}}</button>
           </div>
         </div>
+
         <div class="card-data" style="margin-top: 10px;">
           <div *ngFor="let anList of patientCaseList; index as i" class="cls-width">
             <div name="anList.id">
@@ -148,13 +201,16 @@
             </div>
           </div>
         </div>
+
         <div class="buttonDiv">
           <button (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
             type="submit">{{ 'Cancel' | translateOrgSpecific }}</button>
+          <button (click)="onPrev()" class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit">Prev</button>
           <button class="btn btn-sm btn-apportis-tertiary "
             [disabled]="array.length == 0 || patientCheckinData.clinicId==0 || btnDisable" type="submit"
             (click)="checkIn() ">
-            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{'CheckIn' | translateOrgSpecific}}</button>
+            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+            {{'CheckIn' | translateOrgSpecific}}</button>
         </div>
       </div>
 
@@ -164,9 +220,8 @@
     </div>
 
   </div>
+
 </div>
-
-
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
   <div style="margin:12px;">
