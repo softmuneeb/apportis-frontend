@@ -490,5 +490,7 @@
     "ChooseReasonForVisit": "Choose reasons for your visit",
     "ClinicianNotResponseMsg": "Case Manager is not responding to your request at the moment. Please try again after sometime.",
     "ClientNotResponseMsg": "Participant is not responding to your request at the moment. Please try again after sometime.",
-    "ErrorMessageForcreateNewcaseByParticipant": "Failed to create, since you have already a reason assiociated with"
+    "ErrorMessageForcreateNewcaseByParticipant": "Failed to create, since you have already a reason assiociated with",
+    "GeneralHours": "General Hours",
+    "TodaysAvailability": "Today's Availability"
 }
