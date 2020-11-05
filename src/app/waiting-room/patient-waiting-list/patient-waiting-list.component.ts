@@ -134,20 +134,31 @@ export class PatientWaitingListComponent implements OnInit {
   connect(element) {
     this.patientService.connectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId).subscribe((info: any) => {
       if (info) {
-        this.userService.getUserLicenceNumberandName(this.clinicianId).subscribe((data) => {
-          if (data) {
-            this.name = data.firstName + " " + data.lastName
-            if (this.isCaseManagement) {
-              this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, element.patientId, element.waitingRoomId, this.name, 0]);
+        if (info.validCall) {
+
+          this.userService.getUserLicenceNumberandName(this.clinicianId).subscribe((data) => {
+            if (data) {
+              this.name = data.firstName + " " + data.lastName
+              if (this.isCaseManagement) {
+                this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, element.patientId, element.waitingRoomId, this.name, 0]);
+
+              }
+              else {
+                this.router.navigate(['/clinicianvideo/show', info.sessionId, element.patientId, element.waitingRoomId, this.name, 0]);
+
+              }
 
             }
-            else {
-              this.router.navigate(['/clinicianvideo/show', info.sessionId, element.patientId, element.waitingRoomId, this.name, 0]);
+          });
+        }
 
-            }
+        else {
 
-          }
-        });
+          this.notifier.notify("error", this.orgSpecific.transform("ErrorInvalidWaitingRoomCall"))
+          this.getpatientList();
+
+        }
+
       }
       else {
         this.notifier.notify("error", this.orgSpecific.transform("ClientIsNotReady"))
@@ -169,15 +180,15 @@ export class PatientWaitingListComponent implements OnInit {
               this.getpatientList();
             }
             else {
-              this.patientService.reconnectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId,sessionId,sid).subscribe((info: any) => {
-              if (this.isCaseManagement) {
-                this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, element.patientId, element.waitingRoomId, name, sid]);
+              this.patientService.reconnectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId, sessionId, sid).subscribe((info: any) => {
+                if (this.isCaseManagement) {
+                  this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, element.patientId, element.waitingRoomId, name, sid]);
 
-              }
-              else {
-                this.router.navigate(['/clinicianvideo/show', sessionId, element.patientId, element.waitingRoomId, name, sid]);
+                }
+                else {
+                  this.router.navigate(['/clinicianvideo/show', sessionId, element.patientId, element.waitingRoomId, name, sid]);
 
-              }
+                }
               });
             }
           }

@@ -264,7 +264,7 @@
 
         </div>
 
-        <div align="center" *ngIf="noAvailAppointment">
+        <div align="center" *ngIf="noAvailAppointment && showAppointmentBtn">
             {{'NoAppointmentListMsg' | translateOrgSpecific}}
         </div>
         <div align="center" *ngIf="noAvailAppointment && !showAppointmentBtn ">
