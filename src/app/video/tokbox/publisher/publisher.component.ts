@@ -59,6 +59,21 @@ export class PublisherComponent implements OnInit {
       this.publisher = null;
     }
   }
+  sessionDisconnect(){
+    if (this.publisher) {
+      this.publisher.publishVideo(false);
+      this.publisher.publishAudio(false);
+      this.session.unpublish(this.publisher);
+
+    }
+    if (this.session) {
+      this.session.unpublish(this.publisher);
+      this.publisher.destroy();
+      this.publisher=null;
+      this.session.disconnect();
+      this.session = null;
+    }
+  }
   public audio() {
     this.publisher.publishVideo(false);
     this.isAudioOnly = true;

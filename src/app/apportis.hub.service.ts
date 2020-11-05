@@ -36,8 +36,11 @@ export class ApportisHubService {
         if (localStorage.getItem('AuthToken')) {
             url = url + '?token=' + localStorage.getItem('AuthToken');
         }
+        let protocol = new signalR.JsonHubProtocol();
         this._connection = new signalR.HubConnectionBuilder()
             .withUrl(url)
+            .configureLogging(signalR.LogLevel.Information)
+            .withHubProtocol(protocol)
             .build();
         this._connection.start().then(() => {
             console.log("Connection initialized....");

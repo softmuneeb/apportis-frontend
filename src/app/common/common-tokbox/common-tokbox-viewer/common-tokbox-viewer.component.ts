@@ -105,7 +105,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                 }
               });
             this.layout();
-            this.changeDetectorRef.detectChanges();
+            if (!this.changeDetectorRef['destroyed']) {
+              this.changeDetectorRef.detectChanges();
+            }
             this.is_Patient = false;
           });
           this.session.on({
@@ -146,14 +148,14 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
               this.notifier.notify('error', this.orgSpecific.transform("ClientNotResponseMsg"));
               if (isAppointment) {
                 setTimeout(() => {
-                  this.publisher.unPublish();
+                  this.publisher.sessionDisconnect();
                   this.router.navigate(['/app/appointment/list']);
                 }, 1000);
               }
               else {
                 setTimeout(() => {
-                  this.publisher.unPublish();
-                  this.router.navigate(['/app/dashboard']);
+                  this.publisher.sessionDisconnect();
+                  this.router.navigate(['/app/dashboard/clinician']);
                 }, 1000);
               }
             }
@@ -169,18 +171,21 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
         resizeTimeout = setTimeout(function () {
           if (_this.layout != undefined) {
             _this.layout();
-            _this.changeDetectorRef.detectChanges();
+            if (!_this.changeDetectorRef['destroyed']) {
+              _this.changeDetectorRef.detectChanges();
+            }
           }
         }, 20);
       };
     }
     else {
-      this.router.navigate(['/app/dashboard']);
+      this.router.navigate(['/app/dashboard/clinician']);
     }
   }
 
   ngOnDestroy(): void {
-    //  this.session = null;
+      this.session = null;
+      this.changeDetectorRef.detach();
   }
   flexlayout() {
     var _this = this;
@@ -189,7 +194,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     _this.clTimeout = setTimeout(function () {
       if (_this.layout != undefined) {
         _this.layout();
-        _this.changeDetectorRef.detectChanges();
+        if (!_this.changeDetectorRef['destroyed']) {
+          _this.changeDetectorRef.detectChanges();
+        }
       }
     }, 1000);
   }
@@ -205,11 +212,11 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           this.appointmentCompletionPopup();
         }
         else {
-          this.router.navigate(['/app/dashboard']);
+          this.router.navigate(['/app/dashboard/clinician']);
         }
       }
       else
-        this.router.navigate(['/app/dashboard']);
+        this.router.navigate(['/app/dashboard/clinician']);
     }
     else
       this.router.navigate(['/signin']);
@@ -267,7 +274,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
       })
     }
-    _this.publisher.unPublish();
+    _this.publisher.sessionDisconnect();
     _this.session.disconnect();
     _this.session = null;
     setTimeout(() => {

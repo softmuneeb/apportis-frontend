@@ -143,13 +143,13 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             });
                         },
                             (err: HttpErrorResponse) => {
-                                this.publisher.unPublish();
+                                this.publisher.sessionDisconnect();
                                 this.router.navigate(['/error']);
                             }
                         )
 
                     } else {
-                        this.publisher.unPublish();
+                        this.publisher.sessionDisconnect();
                         this.router.navigate(['/error']);
                         //window.location.replace('/error');
                     }
@@ -176,7 +176,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
                             setTimeout(() => {
                                 this.publisher.unPublish();
-                                this.router.navigate(['/app/appointment/patientlist']);
+                                this.router.navigate(['/app/dashboard/patient']);
                             }, 1000);
                         }
                     });
@@ -193,14 +193,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.notifier.notify('error', this.orgSpecific.transform("ClinicianNotResponseMsg"));
                             if (isAppointment) {
                                 setTimeout(() => {
-                                    this.publisher.unPublish();
+                                    this.publisher.sessionDisconnect();
                                     this.router.navigate(['/app/appointment/patientlist']);
                                 }, 1000);
                             }
-                            else{
+                            else {
                                 setTimeout(() => {
-                                    this.publisher.unPublish();
-                                    this.router.navigate(['/app/dashboard']);
+                                    this.publisher.sessionDisconnect();
+                                    this.router.navigate(['/app/dashboard/patient']);
                                 }, 1000);
                             }
                         }
@@ -219,14 +219,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                         this.isAnonymous = false;
                                     },
                                         (err: HttpErrorResponse) => {
-                                            this.publisher.unPublish();
+                                            this.publisher.sessionDisconnect();
                                             this.router.navigate(['/error']);
                                             //window.location.replace('/error');
                                         }
                                     )
                                 }
                                 else {
-                                    this.publisher.unPublish();
+                                    this.publisher.sessionDisconnect();
                                     this.router.navigate(['/error']);
                                     //window.location.replace('/error');
                                 }
@@ -244,7 +244,9 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             });
 
                             this.layout();
-                            this.changeDetectorRef.detectChanges();
+                            if (!this.changeDetectorRef['destroyed']) {
+                                this.changeDetectorRef.detectChanges();
+                            }
                         });
                         this.session.on("sessionDisconnected", (event) => {
                             _this.publisher.disconnect();
@@ -292,7 +294,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
     }
 
     ngOnDestroy(): void {
-        //  this.session = null;
+        this.session = null;
+        this.changeDetectorRef.detach();
     }
     public closeVideo() {
         this.VideoCallCloseConfirm = true;
@@ -317,12 +320,12 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 }
                 else {
                     //window.location.replace('/app/dashboard');
-                    this.router.navigate(['/app/dashboard']);
+                    this.router.navigate(['/app/dashboard/patient']);
                 }
             }
             else {
                 //window.location.replace('/app/dashboard');
-                this.router.navigate(['/app/dashboard']);
+                this.router.navigate(['/app/dashboard/patient']);
             }
         }
         else {
@@ -338,7 +341,9 @@ export class TokboxComponent implements OnInit, OnDestroy {
         _this.clTimeout = setTimeout(function () {
             if (_this.layout != undefined) {
                 _this.layout();
-                _this.changeDetectorRef.detectChanges();
+                if (!_this.changeDetectorRef['destroyed']) {
+                    _this.changeDetectorRef.detectChanges();
+                }
             }
         }, 1000);
     }
@@ -350,8 +355,10 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
         var _this = this;
         _this.unsubscribe();
-        _this.publisher.unPublish();
-        _this.changeDetectorRef.detectChanges();
+        _this.publisher.sessionDisconnect();
+        if (!_this.changeDetectorRef['destroyed']) {
+            _this.changeDetectorRef.detectChanges();
+        }
         if (this.invitation) {
             this.patientService.updateInviteUserSessiontoExpired(this.tokenId).subscribe((info: any) => {
             });
