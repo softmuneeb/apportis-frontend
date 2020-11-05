@@ -128,7 +128,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.publisher.publish();
           }))
           .catch((err) => {
-
             this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
           });
       })
@@ -149,13 +148,15 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
               if (isAppointment) {
                 setTimeout(() => {
                   this.publisher.sessionDisconnect();
-                  this.router.navigate(['/app/appointment/list']);
+                  //this.router.navigate(['/app/appointment/list']);
+                  window.location.replace('/app/appointment/list');
                 }, 1000);
               }
               else {
                 setTimeout(() => {
                   this.publisher.sessionDisconnect();
-                  this.router.navigate(['/app/dashboard/clinician']);
+                  //this.router.navigate(['/app/dashboard/clinician']);
+                  window.location.replace('/app/dashboard');
                 }, 1000);
               }
             }
@@ -179,7 +180,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       };
     }
     else {
-      this.router.navigate(['/app/dashboard/clinician']);
+      //this.router.navigate(['/app/dashboard/clinician']);
+      window.location.replace('/app/dashboard');
     }
   }
 
@@ -212,11 +214,13 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           this.appointmentCompletionPopup();
         }
         else {
-          this.router.navigate(['/app/dashboard/clinician']);
+          //this.router.navigate(['/app/dashboard/clinician']);
+          window.location.replace('/app/dashboard/clinician');
         }
       }
       else
-        this.router.navigate(['/app/dashboard/clinician']);
+        //this.router.navigate(['/app/dashboard/clinician']);
+        window.location.replace('/app/dashboard/clinician');
     }
     else
       this.router.navigate(['/signin']);

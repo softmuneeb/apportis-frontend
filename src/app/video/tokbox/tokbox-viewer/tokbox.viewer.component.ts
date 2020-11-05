@@ -144,14 +144,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         },
                             (err: HttpErrorResponse) => {
                                 this.publisher.sessionDisconnect();
-                                this.router.navigate(['/error']);
+                                window.location.replace('/error');
                             }
                         )
 
                     } else {
                         this.publisher.sessionDisconnect();
-                        this.router.navigate(['/error']);
-                        //window.location.replace('/error');
+                        //this.router.navigate(['/error']);
+                        window.location.replace('/error');
                     }
                 }
                 else {
@@ -176,7 +176,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
                             setTimeout(() => {
                                 this.publisher.unPublish();
-                                this.router.navigate(['/app/dashboard/patient']);
+                                window.location.replace('/app/dashboard');
+                                //this.router.navigate(['/app/dashboard']);
                             }, 1000);
                         }
                     });
@@ -194,13 +195,16 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             if (isAppointment) {
                                 setTimeout(() => {
                                     this.publisher.sessionDisconnect();
-                                    this.router.navigate(['/app/appointment/patientlist']);
+                                    window.location.replace('/app/appointment/patientlist');
+                                    //this.router.navigate(['/app/appointment/patientlist']);
+                                    
                                 }, 1000);
                             }
                             else {
                                 setTimeout(() => {
                                     this.publisher.sessionDisconnect();
-                                    this.router.navigate(['/app/dashboard/patient']);
+                                    //this.router.navigate(['/app/dashboard/patient']);
+                                    window.location.replace('/app/dashboard');
                                 }, 1000);
                             }
                         }
@@ -219,16 +223,13 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                         this.isAnonymous = false;
                                     },
                                         (err: HttpErrorResponse) => {
-                                            this.publisher.sessionDisconnect();
-                                            this.router.navigate(['/error']);
-                                            //window.location.replace('/error');
+                                            window.location.replace('/error');
                                         }
                                     )
                                 }
                                 else {
-                                    this.publisher.sessionDisconnect();
-                                    this.router.navigate(['/error']);
-                                    //window.location.replace('/error');
+                                    //this.router.navigate(['/error']);
+                                    window.location.replace('/error');
                                 }
                             }
                             this.streams.push(event.stream);
@@ -319,18 +320,18 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.router.navigate(['/app/appointment/complete', this.userService.appointmentId, 0]);
                 }
                 else {
-                    //window.location.replace('/app/dashboard');
-                    this.router.navigate(['/app/dashboard/patient']);
+                   window.location.replace('/app/dashboard');
+                     //this.router.navigate(['/app/dashboard/patient']);
                 }
             }
             else {
-                //window.location.replace('/app/dashboard');
-                this.router.navigate(['/app/dashboard/patient']);
+                window.location.replace('/app/dashboard');
+              //  this.router.navigate(['/app/dashboard/patient']);
             }
         }
         else {
-            //window.location.replace('/signin');
-            this.router.navigate(['/signin']);
+            window.location.replace('/signin');
+            //this.router.navigate(['/signin']);
         }
     }
 
