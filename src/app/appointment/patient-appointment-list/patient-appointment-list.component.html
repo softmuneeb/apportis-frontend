@@ -267,7 +267,9 @@
         <div align="center" *ngIf="noAvailAppointment">
             {{'NoAppointmentListMsg' | translateOrgSpecific}}
         </div>
-
+        <div align="center" *ngIf="noAvailAppointment && !showAppointmentBtn ">
+            {{'NoScheduledAppointment' | translateOrgSpecific}}            
+        </div>
     </div>
 
     <div class="tab-pane fade" id="past" role="tabpanel" *ngIf="caseManagement" aria-labelledby="past-tab">
