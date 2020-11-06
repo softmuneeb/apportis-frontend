@@ -224,7 +224,7 @@ export class PatientComponent implements OnInit {
 
     onChange(param) {
         if (param.oldValue != null) {
-            this.userInfo.clinicianId = null;
+            this.userInfo.clinicians = null;
         }
         if (param.value.length > 0) {
             this.orgService.getMappingClinicianList(param.value).subscribe((info: any) => {
