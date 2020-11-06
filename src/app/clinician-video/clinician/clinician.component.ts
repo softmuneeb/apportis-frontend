@@ -192,6 +192,8 @@ export class ClinicianComponent implements OnInit {
 
         let connected = this.apportisHubservice.connected.subscribe((status) => {
           if (status && this.apportisHubservice.connection) {
+             ///initilize connection
+           //  this.apportisHubservice.InitilizeConnection("GetConnectionStarted");
             this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any, sessionId: any) => {
               if (county != 'undefined' && county != undefined && county != null) {
                 this.county = county;

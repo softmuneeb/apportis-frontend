@@ -2,6 +2,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { HomeComponent } from './home.component';
 import { ModuleWithProviders } from '@angular/core';
 import { AuthGuard } from '../common';
+import { ChatComponent } from '../chat/chat.component';
 
 export const routes: Routes = [
     {
@@ -30,6 +31,7 @@ export const routes: Routes = [
             { path:'family', loadChildren: '../family/family.module#FamilyModule' },
             {path:'mylibrary',loadChildren:'../my-library/my-library.module#MyLibraryModule'},
             { path:'clinichour', loadChildren: '../clinic-hours/clinic-hours.module#ClinicHoursModule' },
+            { path: 'chat', loadChildren: '../chat/chat.module#ChatModule'},
 
         ]
         

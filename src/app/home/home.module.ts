@@ -12,6 +12,7 @@ import { VideoModule } from '../video/video.module';
 import { ApportisCommonModule } from '../common';
 import { ThemeModule } from '../theme/theme.module';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { ChatModule } from '../chat/chat.module';
 
 @NgModule({
     declarations: [
@@ -30,6 +31,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
         , ApportisCommonModule
         ,ThemeModule
         ,NgbModule
+        ,ChatModule
     ],
     exports: [],
     providers: [],
