@@ -12,9 +12,9 @@ import { UserService } from './user/user.service';
 export class ApportisHubService {
 
     constructor(private userService: UserService) {
-        
+
     }
-    onMessageReceived= new EventEmitter<any>();  
+    onMessageReceived = new EventEmitter<any>();
     private _connection: HubConnection;
 
     private _isConnected: boolean;
@@ -42,15 +42,12 @@ export class ApportisHubService {
             .configureLogging(signalR.LogLevel.Information)
             .withHubProtocol(protocol)
             .build();
-            this.registerEvents();
-        this._connection.start().then(() => {
+         this._connection.start().then(() => {
             console.log("Connection initialized....");
-            this.InitilizeConnection("ConnectionStarted")
+            //Registered to the user
+            this._connection.invoke("RegisterUser");
             this._isConnected = true;
             this.connectLoader.next(true);
-         
-            
-            // this.InitilizeConnection("GetConnectionStarted");
             this._connection.onclose(error => {
                 if (this._isConnected && reconnectOnError) {
                     setTimeout(() => {
@@ -76,29 +73,14 @@ export class ApportisHubService {
                 this._connection.invoke(event);
         }
     }
-    chatMessage(message) {  
-        this._connection.invoke('SendMessage', message);  
-      }  
-    public InitilizeConnection(event: string) {
-        if (this._connection) {
-                this._connection.invoke(event);
-        }
-    }
-    private registerEvents() {  
-        this._connection.on('ConnectionSuccess', (message: any) => {  
-          console.log('Succesfully connected the user:' + message);  
-        })   
-
-        this._connection.on('receivemessage', (message: any) => {  
-            this.onMessageReceived.emit(message);    
-          })   
-      }  
 
     public closeConenction() {
         if (this._isConnected != undefined)
             this._isConnected = false;
         if (this._connection != undefined) {
-            this._connection.stop();
+            //unregistered to the user
+             this._connection.invoke("UnRegisterUser");
+             this._connection.stop();
         }
     }
 
