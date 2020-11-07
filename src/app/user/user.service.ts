@@ -353,8 +353,14 @@ public saveGeneralCase(data: any) {
 
 
 
-
-
+  //create connection id for  user 
+  createConnection(id: string) {
+    return this.http.get(this.userApiUrl + "/registerUser?connectionId=" + id);
+  }
+ //delete connection id for  user 
+ deleteConnection() {
+  return this.http.get(this.userApiUrl + "/unRregisterUser");
+}
 
 getGeneralQuestionAndAnswer(clientId: number){
   return this.http.get(this.caseApiUrl + '/getGeneralQuestionAndAnswer?clientId='+ clientId );

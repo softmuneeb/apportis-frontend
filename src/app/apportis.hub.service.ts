@@ -39,15 +39,22 @@ export class ApportisHubService {
         let protocol = new signalR.JsonHubProtocol();
         this._connection = new signalR.HubConnectionBuilder()
             .withUrl(url)
-            .configureLogging(signalR.LogLevel.Information)
-            .withHubProtocol(protocol)
+           // .configureLogging(signalR.LogLevel.Information)
+           // .withHubProtocol(protocol)
             .build();
-         this._connection.start().then(() => {
+        this._connection.start().then(() => {
+            debugger;
+            var url=(this._connection as any).connection.transport.webSocket.url;
+            var id=this.getParameterByName("id",url);
             console.log("Connection initialized....");
             //Registered to the user
-            this._connection.invoke("RegisterUser");
-            this._isConnected = true;
-            this.connectLoader.next(true);
+            this.userService.createConnection(id).subscribe(info => {
+                if (info) {
+                    this._isConnected = true;
+                    this.connectLoader.next(true);
+                }
+            })
+
             this._connection.onclose(error => {
                 if (this._isConnected && reconnectOnError) {
                     setTimeout(() => {
@@ -65,6 +72,14 @@ export class ApportisHubService {
             }
         });
     }
+     getParameterByName(name, url) {
+        name = name.replace(/[\[\]]/g, '\\$&');
+        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+            results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, ' '));
+    }
     public sendMessage(event: string, data?: any) {
         if (this._connection) {
             if (data)
@@ -79,8 +94,13 @@ export class ApportisHubService {
             this._isConnected = false;
         if (this._connection != undefined) {
             //unregistered to the user
-             this._connection.invoke("UnRegisterUser");
-             this._connection.stop();
+            this.userService.deleteConnection().subscribe(info=>{
+                if(info){
+                 //   this._connection.invoke("UnRegisterUser");
+                    this._connection.stop();
+                }
+            })
+
         }
     }
 
