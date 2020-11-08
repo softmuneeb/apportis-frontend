@@ -176,10 +176,15 @@ export class PatientAppointmentListComponent implements OnInit {
       longitude = position.coords.longitude
     }
     if (this.isReconnect) {
-      this.patientService.getReconnectToAppointmentByClient(this.clinicianId, this.userService.appointmentId, this.sessionId, this.dbSessionId, latitude, longitude).subscribe(() => {
+      this.patientService.getReconnectToAppointmentByClient(this.clinicianId, this.userService.appointmentId, this.sessionId, this.dbSessionId, latitude, longitude).subscribe((info) => {
+        if(info){
         this.userService.getUsername().subscribe((namedata) => {
           this.router.navigate(['/app/clientvideo/show', this.sessionId, namedata.name,this.clinicianId]);
         });
+      }
+      else{
+        this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianNotReadyMsg"));
+      }
       });
     }
     else {

@@ -576,7 +576,6 @@ export class HomeComponent implements OnInit {
       { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("Resources"), route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family },
       { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("ResourceCategories"), route: '/app/resourcescategory', role: Role.OrgAdmin },
       { icon: 'fas fa-envelope', menu: this.translateOrgSpecific.transform("EmailConfiguration"), route: '/app/emailConfig/list', role: Role.SysAdmin },
-      { icon: 'fas fa-envelope', menu: "Chat", route: '/app/chat', role: Role.Clinician+Role.CaseManager+Role.Participants+Role.Patient },
     ];
     if (this.is_caa) {
       // this.allMenuItems.push({ icon: 'fas fa-chart-bar', menu: this.translateOrgSpecific.transform("Reports"), route: '/app/report/caaReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin  

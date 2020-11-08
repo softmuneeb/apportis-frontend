@@ -192,18 +192,21 @@ export class SigninComponent implements OnInit {
         }
         info.clinicOrgId = this.orgId;
         //-------
+        //getting connectionId
+        var signlRurl=(this.apportisHubService.connection as any).connection.transport.webSocket.url;
+        var connectionId=this.apportisHubService.getParameterByName("id",signlRurl);
         this.patientService.helpNow(info).subscribe(status => {
           if (!status) {
             this.isHelpNowRequested = false;
             this.apportisHubService.connection.off('ClinicianAvailable');
             this.msgbox.alert('Error occured. Please try again after sometime.', '');
-            this.apportisHubService.closeConenction();
+            this.apportisHubService.closeConenction(connectionId);
           }
         }, (err => {
           this.msgbox.alert('Error occured. Please try again after sometime.', '');
           this.apportisHubService.connection.off('ClinicianAvailable');
           this.isHelpNowRequested = false;
-          this.apportisHubService.closeConenction();
+          this.apportisHubService.closeConenction(connectionId);
         }));
 
       });

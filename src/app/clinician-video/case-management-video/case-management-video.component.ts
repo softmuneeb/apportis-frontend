@@ -115,13 +115,12 @@ export class CaseManagementVideoComponent implements OnInit {
             else {
               this.name = "";
             }
-    
             if (params['s_id'] != 'undefined' && params['s_id'] != undefined) {
               this.s_id = params['s_id']
             } else {
               this.s_id = 0;
             }
-    
+            console.log(this.s_id)
             if (params['secretCode'] != 'undefined' && params['secretCode'] != undefined) {
               if (params['uniqueId'] != 'undefined' && params['uniqueId'] != undefined) {
                 this.patientService.sendSecretCode(params['secretCode'], params['uniqueId']).subscribe(x => {
@@ -190,7 +189,11 @@ export class CaseManagementVideoComponent implements OnInit {
                   } else {
                     this.county = "";
                   }
-                  this.s_id = sessionId;
+                  console.log(this.s_id)
+                  if(this.s_id==undefined || this.s_id==0 ){
+                    console.log(this.s_id)
+                    this.s_id = sessionId;
+                  }
                   this.patientService.getPatientNote(this.s_id).subscribe(
                     (note: any) => {
                       this.getNotes(note);

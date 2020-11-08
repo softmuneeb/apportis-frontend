@@ -43,18 +43,23 @@ export class ApportisHubService {
            // .withHubProtocol(protocol)
             .build();
         this._connection.start().then(() => {
-            debugger;
-            var url=(this._connection as any).connection.transport.webSocket.url;
-            var id=this.getParameterByName("id",url);
+            if((this._connection as any).connection.transport.webSocket!=undefined){
+            var signlRurl=(this._connection as any).connection.transport.webSocket.url;
+            var connectionId=this.getParameterByName("id",signlRurl);
             console.log("Connection initialized....");
             //Registered to the user
-            this.userService.createConnection(id).subscribe(info => {
+            this.userService.createConnection(connectionId).subscribe(info => {
                 if (info) {
                     this._isConnected = true;
                     this.connectLoader.next(true);
                 }
             })
-
+          }
+          else{
+            setTimeout(() => {
+                this.iniitializeHub(reconnectOnError);
+            }, 1000);
+          }
             this._connection.onclose(error => {
                 if (this._isConnected && reconnectOnError) {
                     setTimeout(() => {
@@ -72,7 +77,7 @@ export class ApportisHubService {
             }
         });
     }
-     getParameterByName(name, url) {
+   public getParameterByName(name, url) {
         name = name.replace(/[\[\]]/g, '\\$&');
         var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
             results = regex.exec(url);
@@ -89,12 +94,12 @@ export class ApportisHubService {
         }
     }
 
-    public closeConenction() {
+    public closeConenction(id?) {
         if (this._isConnected != undefined)
             this._isConnected = false;
         if (this._connection != undefined) {
             //unregistered to the user
-            this.userService.deleteConnection().subscribe(info=>{
+            this.userService.deleteConnection(id).subscribe(info=>{
                 if(info){
                  //   this._connection.invoke("UnRegisterUser");
                     this._connection.stop();

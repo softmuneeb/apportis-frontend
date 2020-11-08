@@ -100,23 +100,28 @@ export class AppointmentListComponent implements OnInit {
         const name = namedata.firstName + " " + namedata.lastName;
         this.userService.getSessionIdForReconnect(0, element.appointmentId).subscribe((data) => {
           if (data) {
-            const sessionId = data.videoSessionId;
-            const sid = data.sessionId;
-            const county = data.county != "" ? data.county : 0;
-            const zip = data.zipcode != "" ? data.zipcode : 0;
+            var sessionId = data.videoSessionId;
+            var sid = data.sessionId;
+            var county = data.county != "" ? data.county : 0;
+            var zip = data.zipcode != "" ? data.zipcode : 0;
 
             if (!data.isvalidSession) {
               this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
               this.getAppointmentList();
             }
             else {
-              this.patientService.getReconnectToAppointmentByClinician(element.patientId,element.appointmentId,sessionId,sid).subscribe(() => {
+              this.patientService.getReconnectToAppointmentByClinician(element.patientId,element.appointmentId,sessionId,sid).subscribe((info: any) => {
+              if(info){
                 if (this.is_case_mgmt) {
                   this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, 0, sid, 0, element.patientId, zip, county, name,element.appointmentId]);
                 }
                 else {
                   this.router.navigate(['/clinicianvideo/show', sessionId, 0, sid, 0, element.patientId, zip, county, name,element.appointmentId]);
                 }
+              }
+              else{
+                this.notifier.notify("error", this.translateOrgSpecific.transform("ClientNotReadyMsg"));
+              }
               });
             }
           }
@@ -172,7 +177,6 @@ export class AppointmentListComponent implements OnInit {
             });
           }
           else {
-            console.log(info.appointmentId);
             this.notifier.notify("error", this.translateOrgSpecific.transform("ClientNotReadyMsg"));
           }
         });

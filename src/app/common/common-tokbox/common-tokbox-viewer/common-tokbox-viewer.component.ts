@@ -150,14 +150,14 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                   this.publisher.sessionDisconnect();
                   //this.router.navigate(['/app/appointment/list']);
                   window.location.replace('/app/appointment/list');
-                }, 1000);
+                }, 2000);
               }
               else {
                 setTimeout(() => {
                   this.publisher.sessionDisconnect();
                   //this.router.navigate(['/app/dashboard/clinician']);
                   window.location.replace('/app/dashboard');
-                }, 1000);
+                }, 2000);
               }
             }
           });
