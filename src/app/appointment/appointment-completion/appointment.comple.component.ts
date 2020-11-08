@@ -68,7 +68,7 @@ export class AppointmentCompletionComponent implements OnInit {
         appt.notes = this.notes;
         this.appointmentServie.completeAppointment(appt).subscribe(() => {
             this.closeModal();
-            this.router.navigate(['/app/appointment/list']);
+            window.location.replace('/app/dashboard/clinician');
         })
     }
       //closePopup

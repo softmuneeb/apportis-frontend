@@ -103,9 +103,9 @@ export class ClinicianComponent implements OnInit {
 
       this.userService.CurrentUser = info;
 
-      if (this.apportisHubservice.connected == undefined || this.apportisHubservice.connected == null) {
-        this.apportisHubservice.iniitializeHub();
-      }
+      // if (this.apportisHubservice.connected == undefined || this.apportisHubservice.connected == null) {
+      //   this.apportisHubservice.iniitializeHub();
+      // }
     });
     this.getOrganizationDetails();
     this.themeService.orgLogoImageUrl.subscribe(logo => {

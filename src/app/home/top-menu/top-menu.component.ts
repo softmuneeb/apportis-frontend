@@ -71,7 +71,7 @@ export class TopMenuComponent implements OnInit {
   isclinicianReconnect = false;
   isReconnect = false;
   dbSessionId: string;
-  timeout;
+  //timeout;
   isClinicianDisconnect = false;
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
@@ -148,16 +148,16 @@ export class TopMenuComponent implements OnInit {
           ///clinician disconnected
           this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any) => {
             if (objResult) {
-              this.isClinicianDisconnect = true;
-              if (this.isclinicianCheckIn) {
+              //this.isClinicianDisconnect = true;
+              //if (this.isclinicianCheckIn) {
                 this.isclinicianCheckIn = false;
-                this.notifier.notify('error', "Your call is being disconnected by the " + this.ClinicianLabel + ". Please reconnect again.");
-              }
-              if (this.isclinicianReconnect) {
-                clearTimeout(this.timeout);
+               // this.notifier.notify('error', "Your call is being disconnected by the " + this.ClinicianLabel + ". Please reconnect again.");
+             // }
+             // if (this.isclinicianReconnect) {
+                //clearTimeout(this.timeout);
                 this.isclinicianReconnect = false;
                 this.notifier.notify('error', "Your call is being disconnected by the " + this.ClinicianLabel + ". Please reconnect again.");
-              }
+             // }
             }
           });
         }
@@ -380,7 +380,7 @@ export class TopMenuComponent implements OnInit {
     });
   }
   checkInCancel() {
-    clearTimeout(this.timeout);
+    //clearTimeout(this.timeout);
     this.isclinicianCheckIn = false;
     this.isclinicianReconnect = false;
     this.patientService.patientDeclinedAppointment(this.patientId, this.clinicianId).subscribe((info: any) => {
@@ -388,8 +388,8 @@ export class TopMenuComponent implements OnInit {
     });
   }
   ClinicainReconnectConfirm() {
-    clearTimeout(this.timeout);
-    this.isclinicianReconnect = false;
+    //clearTimeout(this.timeout);
+    //this.isclinicianReconnect = false;
     //get county and zip
     var _this = this;
     var geocoder = new google.maps.Geocoder();
@@ -506,7 +506,6 @@ export class TopMenuComponent implements OnInit {
         this.appt_date = data.appointmentDt + ' ' + data.startTime;
         this.appointmentId = data.appointmentId;
         if (this.apportisService.isConnected) {
-          //  this.isclinicianCheckIn = true;
           navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
             this.getposition(null);
           }, { timeout: 3000 });
@@ -549,15 +548,15 @@ export class TopMenuComponent implements OnInit {
       this.isclinicianReconnect = true;
     else
       this.isclinicianCheckIn = true;
-    clearTimeout(this.timeout);
-    this.timeout = setTimeout(() => {
-      this.isclinicianReconnect = false;
-      if (!this.isClinicianDisconnect) {
-        this.patientService.noResponseFromClient(this.clinicianId, true).subscribe((info: any) => {
-        });
-      } else
-        this.isClinicianDisconnect = false;
-    }, 30000);
+    //clearTimeout(this.timeout);
+    // this.timeout = setTimeout(() => {
+    //   this.isclinicianReconnect = false;
+    //   if (!this.isClinicianDisconnect) {
+    //     this.patientService.noResponseFromClient(this.clinicianId, true).subscribe((info: any) => {
+    //     });
+    //   } else
+    //     this.isClinicianDisconnect = false;
+    // }, 30000);
     let info: any = {};
     if (position) {
       this.patientLat = position.coords.latitude;

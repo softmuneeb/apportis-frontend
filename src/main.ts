@@ -8,7 +8,7 @@ if (environment.production) {
   enableProdMode();
 }
 
-document.write('<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBR-vhCsLqzlnEFuIcQirGNZZtIW9DuMhs&libraries=places"></script>');
+document.write('<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyA2uQfzGV-XLYWnExvVJRpgPIY7ayQec8M&libraries=places"></script>');
 
 platformBrowserDynamic().bootstrapModule(AppModule)
   .catch(err => console.error(err));

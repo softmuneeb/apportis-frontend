@@ -150,14 +150,12 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
                     } else {
                         this.publisher.sessionDisconnect();
-                        //this.router.navigate(['/error']);
                         window.location.replace('/error');
                     }
                 }
                 else {
                     if (this.userService.CurrentUser) {
                         if ((this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1)) {
-                            //this.isClininician = true;
                         }
                         else if ((this.userService.CurrentUser.roles.indexOf(Role.Patient) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.Participants) > -1)) {
                             this.isPatient = true;
@@ -175,9 +173,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.notifier.notify('error', this.orgSpecific.transform("ClinicianSnoozedTheCall"));
 
                             setTimeout(() => {
-                                this.publisher.unPublish();
+                                this.publisher.sessionDisconnect();
                                 window.location.replace('/app/dashboard');
-                                //this.router.navigate(['/app/dashboard']);
                             }, 2000);
                         }
                     });
@@ -195,15 +192,12 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             if (isAppointment) {
                                 setTimeout(() => {
                                     this.publisher.sessionDisconnect();
-                                    window.location.replace('/app/appointment/patientlist');
-                                    //this.router.navigate(['/app/appointment/patientlist']);
-
+                                    window.location.replace('/app/dashboard');
                                 }, 2000);
                             }
                             else {
                                 setTimeout(() => {
                                     this.publisher.sessionDisconnect();
-                                    //this.router.navigate(['/app/dashboard/patient']);
                                     window.location.replace('/app/dashboard');
                                 }, 2000);
                             }
@@ -228,7 +222,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                     )
                                 }
                                 else {
-                                    //this.router.navigate(['/error']);
                                     window.location.replace('/error');
                                 }
                             }
@@ -240,21 +233,21 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.layout = initLayoutContainer(layoutContainer, options).layout;
                             this.subscriber = this.session.subscribe(event.stream, layoutContainer, { insertMode: "append" }, (err) => {
                                 if (err) {
+                                    debugger;
                                     alert(err.message);
                                 }
                             });
-
                             this.layout();
                             if (!this.changeDetectorRef['destroyed']) {
                                 this.changeDetectorRef.detectChanges();
                             }
                         });
-                        this.session.on("sessionDisconnected", (event) => {
-                            _this.publisher.disconnect();
-                            setTimeout(() => {
-                                _this.redirect();
-                            }, 3000);
-                        });
+                        // this.session.on("sessionDisconnected", (event) => {
+                        //     _this.publisher.disconnect();
+                        //     setTimeout(() => {
+                        //         _this.redirect();
+                        //     }, 3000);
+                        // });
                         this.session.on({
                             sessionReconnecting: function (event) {
                                 _this.notifier.notify('error', 'Disconnected from the session. Attempting to reconnect...');
@@ -266,14 +259,17 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         this.session.on('streamDestroyed', (event) => {
                             _this.flexlayout();
                         });
+                        // this.session.on('sessionConnected', () => {
+                        //     this.publisher.publish()
+                        // });
                     })
                         .then(() => this.tokboxService.connect().then(() => {
-                            this.publisher.publish();
+                            debugger;
+                             if(this.session['isConnected']())
+                              this.publisher.publish();
                         }))
                         .catch((err) => {
-
                             this.notifier.notify('error', this.orgSpecific.transform("UnableConnectContactAdministrator"));
-
                         });
                 })
                 ///////
@@ -295,23 +291,11 @@ export class TokboxComponent implements OnInit, OnDestroy {
     }
 
     ngOnDestroy(): void {
-        this.session = null;
+       // this.session = null;
         this.changeDetectorRef.detach();
     }
     public closeVideo() {
         this.VideoCallCloseConfirm = true;
-    }
-    unsubscribe() {
-        var subscribers = [];
-        this.streams.forEach(element => {
-            var subscriber = this.session.getSubscribersForStream(element);
-            subscribers.push(subscriber);
-        });
-        for (let i = 0; i < subscribers.length; i++) {
-            if (subscribers[i] != null) {
-                this.session.unsubscribe(subscribers[i]);
-            }
-        }
     }
     private redirect() {
         if (this.userService.CurrentUser) {
@@ -321,17 +305,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 }
                 else {
                     window.location.replace('/app/dashboard');
-                    //this.router.navigate(['/app/dashboard/patient']);
                 }
             }
             else {
                 window.location.replace('/app/dashboard');
-                //  this.router.navigate(['/app/dashboard/patient']);
             }
         }
         else {
             window.location.replace('/signin');
-            //this.router.navigate(['/signin']);
         }
     }
 
@@ -355,7 +336,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
         this.VideoCallCloseConfirm = false;
 
         var _this = this;
-        _this.unsubscribe();
         _this.publisher.sessionDisconnect();
         if (!_this.changeDetectorRef['destroyed']) {
             _this.changeDetectorRef.detectChanges();

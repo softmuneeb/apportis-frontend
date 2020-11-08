@@ -108,7 +108,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             if (!this.changeDetectorRef['destroyed']) {
               this.changeDetectorRef.detectChanges();
             }
-            this.is_Patient = false;
           });
           this.session.on({
             sessionReconnecting: function (event) {
@@ -125,7 +124,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           });
         })
           .then(() => this.tokboxService.connect().then(() => {
-            this.publisher.publish();
+            if(this.session['isConnected']())
+               this.publisher.publish();
           }))
           .catch((err) => {
             this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
@@ -148,14 +148,12 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
               if (isAppointment) {
                 setTimeout(() => {
                   this.publisher.sessionDisconnect();
-                  //this.router.navigate(['/app/appointment/list']);
-                  window.location.replace('/app/appointment/list');
+                  window.location.replace('/app/dashboard');
                 }, 2000);
               }
               else {
                 setTimeout(() => {
                   this.publisher.sessionDisconnect();
-                  //this.router.navigate(['/app/dashboard/clinician']);
                   window.location.replace('/app/dashboard');
                 }, 2000);
               }
@@ -180,13 +178,12 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       };
     }
     else {
-      //this.router.navigate(['/app/dashboard/clinician']);
       window.location.replace('/app/dashboard');
     }
   }
 
   ngOnDestroy(): void {
-      this.session = null;
+      //this.session = null;
       this.changeDetectorRef.detach();
   }
   flexlayout() {
@@ -210,16 +207,13 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     if (this.userService.CurrentUser) {
       if ((this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1)) {
         if (this.userService.appointmentId && this.userService.appointmentId > 0 && this.s_id > 0) {
-
           this.appointmentCompletionPopup();
         }
         else {
-          //this.router.navigate(['/app/dashboard/clinician']);
           window.location.replace('/app/dashboard/clinician');
         }
       }
       else
-        //this.router.navigate(['/app/dashboard/clinician']);
         window.location.replace('/app/dashboard/clinician');
     }
     else
@@ -279,8 +273,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       })
     }
     _this.publisher.sessionDisconnect();
-    _this.session.disconnect();
-    _this.session = null;
     setTimeout(() => {
       _this.redirect();
     }, 3000);

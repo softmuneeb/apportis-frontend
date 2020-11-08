@@ -7,7 +7,6 @@ import { Router } from '@angular/router';
 import { PatientService } from '../patient/patient.service';
 import { constants } from 'os';
 import { Constants } from '../app.constants';
-import { empty } from 'rxjs';
 import { MsgBoxComponent } from '../common/msg-box/msg.box.component';
 import { WaitingRoomService } from '../waiting-room/waiting-room.service';
 import { CheckinService } from '../checkin/checkin.service';
@@ -50,7 +49,7 @@ export class HomeComponent implements OnInit {
   isUniversity: boolean = false;
   dbSessionId: any;
   isReconnect = false;
-  timeout;
+  //timeout;
   isClientDisconnect = false;
   isClinicianDisconnect = false;
   constructor(private userService: UserService
@@ -69,21 +68,20 @@ export class HomeComponent implements OnInit {
       if (status && this.apportisHubservice.connection) {
         this.apportisHubservice.connection.on('patientCheckedIn', (objAppt: any) => {
           if (objAppt) {
-
             this.objAppt = objAppt;
             this.patientId = objAppt.patientId;
             let appDt = this.datepipe.transform(new Date(objAppt.appointmentDt), 'M/d/yy');
             this.objAppt.appointmentDt = new Date(appDt + ',' + objAppt.startTime)
             this.showCheckIn = true;
-            clearTimeout(this.timeout);
-            this.timeout = setTimeout(() => {
-              this.showCheckIn = false;
-              if (!this.isClientDisconnect) {
-                this.patientService.noResponseFromClinician(this.patientId, true).subscribe((info: any) => {
-                });
-              } else
-                this.isClientDisconnect = false;
-            }, 30000);
+            // clearTimeout(this.timeout);
+            // this.timeout = setTimeout(() => {
+            //   this.showCheckIn = false;
+            //   if (!this.isClientDisconnect) {
+            //     this.patientService.noResponseFromClinician(this.patientId, true).subscribe((info: any) => {
+            //     });
+            //   } else
+            //     this.isClientDisconnect = false;
+            // }, 30000);
           }
         });
         //reconnecting appointment
@@ -99,15 +97,15 @@ export class HomeComponent implements OnInit {
             let appDt = this.datepipe.transform(new Date(objAppt.appointmentDt), 'M/d/yy');
             this.objAppt.appointmentDt = new Date(appDt + ',' + objAppt.startTime)
             this.isReconnectAppointmentCheckIn = true;
-            clearTimeout(this.timeout);
-            this.timeout = setTimeout(() => {
-              this.isReconnectAppointmentCheckIn = false;
-              if (!this.isClientDisconnect) {
-                this.patientService.noResponseFromClinician(this.patientId, true).subscribe((info: any) => {
-                });
-              } else
-                this.isClientDisconnect = false;
-            }, 30000);
+            // clearTimeout(this.timeout);
+            // this.timeout = setTimeout(() => {
+            //   this.isReconnectAppointmentCheckIn = false;
+            //   if (!this.isClientDisconnect) {
+            //     this.patientService.noResponseFromClinician(this.patientId, true).subscribe((info: any) => {
+            //     });
+            //   } else
+            //     this.isClientDisconnect = false;
+            // }, 30000);
           }
         });
         this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any, is_update: any) => {
@@ -130,38 +128,41 @@ export class HomeComponent implements OnInit {
         ///clinician disconnected
         this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any) => {
           if (objResult) {
-            this.isClinicianDisconnect=true;
-            if (this.isclinicianCheckInWaitingRoom) {
-              clearTimeout(this.timeout);
-              this.isclinicianCheckInWaitingRoom = false;
-              this.notifier.notify('error', "Your call is being disconnected, " + this.ClinicianLabel + " will again try to reach you after sometimes.");
-            }
-            if (this.isclinicianReconnectWaitingRoom) {
-              clearTimeout(this.timeout);
-              this.isclinicianReconnectWaitingRoom = false;
-              this.notifier.notify('error', "Your call is being disconnected, " + this.ClinicianLabel + " will again try to reach you after sometimes.");
-            }
+            this.isclinicianCheckInWaitingRoom = false;
+            this.notifier.notify('error', "Your call is being disconnected, " + this.ClinicianLabel + " will again try to reach you after sometimes.");
+            // this.isClinicianDisconnect=true;
+            // if (this.isclinicianCheckInWaitingRoom) {
+            //   clearTimeout(this.timeout);
+            //   this.isclinicianCheckInWaitingRoom = false;
+            //   this.notifier.notify('error', "Your call is being disconnected, " + this.ClinicianLabel + " will again try to reach you after sometimes.");
+            // }
+            // if (this.isclinicianReconnectWaitingRoom) {
+            //   clearTimeout(this.timeout);
+               this.isclinicianReconnectWaitingRoom = false;
+            //   this.notifier.notify('error', "Your call is being disconnected, " + this.ClinicianLabel + " will again try to reach you after sometimes.");
+            // }
           }
         });
         ///client disconnected
         this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any) => {
           if (objResult) {
-            this.isClientDisconnect = true;
-            if (this.showCheckIn) {
+            this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
+            // this.isClientDisconnect = true;
+            // if (this.showCheckIn) {
               this.showCheckIn = false;
-              clearTimeout(this.timeout);
-              this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
-            }
-            if (this.isReconnectAppointmentCheckIn) {
-              this.isReconnectAppointmentCheckIn = false;
-              clearTimeout(this.timeout);
-              this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
-            }
-            if (this.isclientReconnectWaitingRoom) {
-              clearTimeout(this.timeout);
-              this.isclientReconnectWaitingRoom = false;
-              this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
-            }
+            //   clearTimeout(this.timeout);
+            //   this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
+            // }
+            // if (this.isReconnectAppointmentCheckIn) {
+               this.isReconnectAppointmentCheckIn = false;
+            //   clearTimeout(this.timeout);
+            //   this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
+            // }
+            // if (this.isclientReconnectWaitingRoom) {
+            //   clearTimeout(this.timeout);
+               this.isclientReconnectWaitingRoom = false;
+            //   this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
+            // }
           }
         });
         //clinician confirm to patient waiting room reconnecting
@@ -177,15 +178,15 @@ export class HomeComponent implements OnInit {
             this.patientname = clientName;
             this.dbSessionId = dbSessionId;
             this.isclientReconnectWaitingRoom = true;
-            clearTimeout(this.timeout);
-            this.timeout = setTimeout(() => {
-              this.isclientReconnectWaitingRoom = false;
-              if (!this.isClientDisconnect) {
-                this.patientService.noResponseFromClinician(this.patientId, false).subscribe((info: any) => {
-                });
-              } else
-                this.isClientDisconnect = false;
-            }, 30000);
+            // clearTimeout(this.timeout);
+            // this.timeout = setTimeout(() => {
+            //   this.isclientReconnectWaitingRoom = false;
+            //   if (!this.isClientDisconnect) {
+            //     this.patientService.noResponseFromClinician(this.patientId, false).subscribe((info: any) => {
+            //     });
+            //   } else
+            //     this.isClientDisconnect = false;
+            // }, 30000);
           }
         });
         this.clinicianCheckedInWaitingRoom()
@@ -197,14 +198,13 @@ export class HomeComponent implements OnInit {
 
   public snooze() {
     this.showCheckIn = false;
-    clearTimeout(this.timeout);
+   // clearTimeout(this.timeout);
     this.isReconnectAppointmentCheckIn = false;
     this.patientService.clinicianSnoozeAppointment(this.patientId).subscribe((info: any) => {
     });
   }
   confirmWaitingRoomCheckIn() {
     this.waiting_room_CheckIn = false;
-
   }
   userInfoLoaded(userInfo) {
     var _this = this
@@ -252,7 +252,7 @@ export class HomeComponent implements OnInit {
   }
   public confirmCheckIn() {
     this.showCheckIn = false;
-    clearTimeout(this.timeout);
+   //clearTimeout(this.timeout);
     var _this = this;
     _this.userService.appointmentId = _this.objAppt.appointmentId
     var geocoder = new google.maps.Geocoder();
@@ -301,7 +301,7 @@ export class HomeComponent implements OnInit {
     });
   }
   confirmReconnectAppointmentByClinician() {
-    clearTimeout(this.timeout);
+    //clearTimeout(this.timeout);
     this.isReconnectAppointmentCheckIn = false;
     var _this = this;
     _this.userService.appointmentId = _this.objAppt.appointmentId
@@ -338,7 +338,7 @@ export class HomeComponent implements OnInit {
 
   }
   ConfirmReconnectingWaitingRoomByClinician() {
-    clearTimeout(this.timeout);
+    //clearTimeout(this.timeout);
     this.isclientReconnectWaitingRoom = false;
     var _this = this;
     var geocoder = new google.maps.Geocoder();
@@ -378,7 +378,7 @@ export class HomeComponent implements OnInit {
 
 
   ClinicainCheckInWaitingRoomConfirm() {
-    clearTimeout(this.timeout);
+  //  clearTimeout(this.timeout);
     this.isclinicianCheckInWaitingRoom = false;
     //get county and zip
     var _this = this;
@@ -434,7 +434,7 @@ export class HomeComponent implements OnInit {
 
   ///reconnectin confirmation for participants side
   ConfirmReconnectingWaitingRoomByClient() {
-    clearTimeout(this.timeout);
+    //clearTimeout(this.timeout);
     this.isclinicianReconnectWaitingRoom = false;
     //get county and zip
     var _this = this;
@@ -511,19 +511,19 @@ export class HomeComponent implements OnInit {
   getposition(position) {
     let info: any = {};
     if (this.isReconnect)
-      this.isclinicianReconnectWaitingRoom = true;
+     this.isclinicianReconnectWaitingRoom = true;
     else
       this.isclinicianCheckInWaitingRoom = true;
-      clearTimeout(this.timeout);
-      this.timeout = setTimeout(() => {
-        this.isclinicianReconnectWaitingRoom = false;
-        this.isclinicianCheckInWaitingRoom = false;
-        if (!this.isClinicianDisconnect) {
-          this.patientService.noResponseFromClient(this.clinicianId, false).subscribe((info: any) => {
-          });
-        } else
-          this.isClinicianDisconnect = false;
-      }, 30000);
+      // clearTimeout(this.timeout);
+      // this.timeout = setTimeout(() => {
+      //  // this.isclinicianReconnectWaitingRoom = false;
+      //   this.isclinicianCheckInWaitingRoom = false;
+      //   if (!this.isClinicianDisconnect) {
+      //     this.patientService.noResponseFromClient(this.clinicianId, false).subscribe((info: any) => {
+      //     });
+      //   } else
+      //     this.isClinicianDisconnect = false;
+      // }, 30000);
     if (position) {
       this.patientLat = position.coords.latitude;
       this.patientLng = position.coords.longitude;
@@ -537,7 +537,7 @@ export class HomeComponent implements OnInit {
   CheckInCancel() {
     this.checkinService.leave_from_waiting_room(this.waitingRoomId, true).subscribe((data: any) => {
       if (data) {
-        clearTimeout(this.timeout);
+        //clearTimeout(this.timeout);
         this.isclinicianCheckInWaitingRoom = false;
         this.isclinicianReconnectWaitingRoom = false;
         this.patientService.patientDeclinedAppointment(this.patientId, this.clinicianId).subscribe((info: any) => {
@@ -548,7 +548,7 @@ export class HomeComponent implements OnInit {
     });
   }
   ClinicianSnoozeReconnectingCall() {
-    clearTimeout(this.timeout);
+    //clearTimeout(this.timeout);
     this.isclientReconnectWaitingRoom = false;
     this.patientService.clinicianSnoozeAppointment(this.patientId).subscribe((info: any) => {
     });
