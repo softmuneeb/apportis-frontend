@@ -13,6 +13,7 @@ import { CheckinService } from '../checkin/checkin.service';
 import { DatePipe } from '@angular/common';
 import { TranslateOrgSpecificPipe } from '../common/pipes/translate-org-specific.pipe';
 import { NotifierService } from 'angular-notifier';
+import { timer } from 'rxjs';
 
 @Component({
   selector: 'app-home',
@@ -49,9 +50,8 @@ export class HomeComponent implements OnInit {
   isUniversity: boolean = false;
   dbSessionId: any;
   isReconnect = false;
-  //timeout;
-  isClientDisconnect = false;
-  isClinicianDisconnect = false;
+  isclinicianReconnectAppointment=false;
+   isTimer:any;
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
     , private patientService: PatientService
@@ -73,15 +73,14 @@ export class HomeComponent implements OnInit {
             let appDt = this.datepipe.transform(new Date(objAppt.appointmentDt), 'M/d/yy');
             this.objAppt.appointmentDt = new Date(appDt + ',' + objAppt.startTime)
             this.showCheckIn = true;
-            // clearTimeout(this.timeout);
-            // this.timeout = setTimeout(() => {
-            //   this.showCheckIn = false;
-            //   if (!this.isClientDisconnect) {
-            //     this.patientService.noResponseFromClinician(this.patientId, true).subscribe((info: any) => {
-            //     });
-            //   } else
-            //     this.isClientDisconnect = false;
-            // }, 30000);
+             this.isTimer=timer(10000);
+            this.isTimer.subscribe(x =>{
+              if(this.showCheckIn){
+                this.showCheckIn = false;
+                this.patientService.noResponseFromClinician(this.patientId, true).subscribe((info: any) => {
+                });
+              }
+            });
           }
         });
         //reconnecting appointment
@@ -97,21 +96,19 @@ export class HomeComponent implements OnInit {
             let appDt = this.datepipe.transform(new Date(objAppt.appointmentDt), 'M/d/yy');
             this.objAppt.appointmentDt = new Date(appDt + ',' + objAppt.startTime)
             this.isReconnectAppointmentCheckIn = true;
-            // clearTimeout(this.timeout);
-            // this.timeout = setTimeout(() => {
-            //   this.isReconnectAppointmentCheckIn = false;
-            //   if (!this.isClientDisconnect) {
-            //     this.patientService.noResponseFromClinician(this.patientId, true).subscribe((info: any) => {
-            //     });
-            //   } else
-            //     this.isClientDisconnect = false;
-            // }, 30000);
+            this.isTimer=timer(10000);
+            this.isTimer.subscribe(x=>{
+              if(this.isReconnectAppointmentCheckIn){
+                this.isReconnectAppointmentCheckIn = false;
+                this.patientService.noResponseFromClinician(this.patientId, true).subscribe((info: any) => {
+               });
+              }
+            })
           }
         });
         this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any, is_update: any) => {
           if (objAppt) {
             this.patientname = name;
-
             if (!is_update) {
               this.waiting_room_CheckIn = true;
               setTimeout(() => {
@@ -130,39 +127,16 @@ export class HomeComponent implements OnInit {
           if (objResult) {
             this.isclinicianCheckInWaitingRoom = false;
             this.notifier.notify('error', "Your call is being disconnected, " + this.ClinicianLabel + " will again try to reach you after sometimes.");
-            // this.isClinicianDisconnect=true;
-            // if (this.isclinicianCheckInWaitingRoom) {
-            //   clearTimeout(this.timeout);
-            //   this.isclinicianCheckInWaitingRoom = false;
-            //   this.notifier.notify('error', "Your call is being disconnected, " + this.ClinicianLabel + " will again try to reach you after sometimes.");
-            // }
-            // if (this.isclinicianReconnectWaitingRoom) {
-            //   clearTimeout(this.timeout);
                this.isclinicianReconnectWaitingRoom = false;
-            //   this.notifier.notify('error', "Your call is being disconnected, " + this.ClinicianLabel + " will again try to reach you after sometimes.");
-            // }
-          }
+            }
         });
         ///client disconnected
         this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any) => {
           if (objResult) {
             this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
-            // this.isClientDisconnect = true;
-            // if (this.showCheckIn) {
-              this.showCheckIn = false;
-            //   clearTimeout(this.timeout);
-            //   this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
-            // }
-            // if (this.isReconnectAppointmentCheckIn) {
-               this.isReconnectAppointmentCheckIn = false;
-            //   clearTimeout(this.timeout);
-            //   this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
-            // }
-            // if (this.isclientReconnectWaitingRoom) {
-            //   clearTimeout(this.timeout);
-               this.isclientReconnectWaitingRoom = false;
-            //   this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
-            // }
+            this.showCheckIn = false;
+            this.isReconnectAppointmentCheckIn = false;
+            this.isclientReconnectWaitingRoom = false;
           }
         });
         //clinician confirm to patient waiting room reconnecting
@@ -178,17 +152,39 @@ export class HomeComponent implements OnInit {
             this.patientname = clientName;
             this.dbSessionId = dbSessionId;
             this.isclientReconnectWaitingRoom = true;
-            // clearTimeout(this.timeout);
-            // this.timeout = setTimeout(() => {
-            //   this.isclientReconnectWaitingRoom = false;
-            //   if (!this.isClientDisconnect) {
-            //     this.patientService.noResponseFromClinician(this.patientId, false).subscribe((info: any) => {
-            //     });
-            //   } else
-            //     this.isClientDisconnect = false;
-            // }, 30000);
+            this.isTimer=timer(10000);
+            this.isTimer.subscribe(x=>{
+              if(this.isclientReconnectWaitingRoom){
+                this.isclientReconnectWaitingRoom = false;
+                this.patientService.noResponseFromClinician(this.patientId, false).subscribe((info: any) => {
+                });
+              }
+            })
           }
         });
+     //clinician trying to reconnect
+    this.apportisHubservice.connection.on('clinicianReconnectToPatientAppointment', (sessionId: any
+      , patientId: any, clinicianId: any, clinicianName: any, dbSessionId: any, objappt: any) => {
+      var currentUrl = this.router.url;
+      this.objAppt = objappt;
+      if (!currentUrl.includes("clientvideo/show")) {
+        this.sessionId = sessionId;
+        this.clinicianId = clinicianId;
+        this.patientId = patientId;
+        this.clinicianName = clinicianName;
+        this.objAppt.appointmentDt = objappt.appointmentDt + ' ' + objappt.startTime;
+        this.objAppt.appointmentId = objappt.appointmentId;
+        if (this.apportisHubservice.isConnected) {
+          navigator.geolocation.getCurrentPosition(this.geoPosition.bind(this), () => {
+            this.geoPosition(null);
+          }, { timeout: 3000 });
+        }
+        else {
+          this.msgbox.alert(this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"), '');
+        }
+      }
+
+    });
         this.clinicianCheckedInWaitingRoom()
         if (connected)
           connected.unsubscribe();
@@ -198,7 +194,6 @@ export class HomeComponent implements OnInit {
 
   public snooze() {
     this.showCheckIn = false;
-   // clearTimeout(this.timeout);
     this.isReconnectAppointmentCheckIn = false;
     this.patientService.clinicianSnoozeAppointment(this.patientId).subscribe((info: any) => {
     });
@@ -252,7 +247,6 @@ export class HomeComponent implements OnInit {
   }
   public confirmCheckIn() {
     this.showCheckIn = false;
-   //clearTimeout(this.timeout);
     var _this = this;
     _this.userService.appointmentId = _this.objAppt.appointmentId
     var geocoder = new google.maps.Geocoder();
@@ -301,7 +295,6 @@ export class HomeComponent implements OnInit {
     });
   }
   confirmReconnectAppointmentByClinician() {
-    //clearTimeout(this.timeout);
     this.isReconnectAppointmentCheckIn = false;
     var _this = this;
     _this.userService.appointmentId = _this.objAppt.appointmentId
@@ -338,7 +331,6 @@ export class HomeComponent implements OnInit {
 
   }
   ConfirmReconnectingWaitingRoomByClinician() {
-    //clearTimeout(this.timeout);
     this.isclientReconnectWaitingRoom = false;
     var _this = this;
     var geocoder = new google.maps.Geocoder();
@@ -378,7 +370,6 @@ export class HomeComponent implements OnInit {
 
 
   ClinicainCheckInWaitingRoomConfirm() {
-  //  clearTimeout(this.timeout);
     this.isclinicianCheckInWaitingRoom = false;
     //get county and zip
     var _this = this;
@@ -434,7 +425,6 @@ export class HomeComponent implements OnInit {
 
   ///reconnectin confirmation for participants side
   ConfirmReconnectingWaitingRoomByClient() {
-    //clearTimeout(this.timeout);
     this.isclinicianReconnectWaitingRoom = false;
     //get county and zip
     var _this = this;
@@ -514,16 +504,19 @@ export class HomeComponent implements OnInit {
      this.isclinicianReconnectWaitingRoom = true;
     else
       this.isclinicianCheckInWaitingRoom = true;
-      // clearTimeout(this.timeout);
-      // this.timeout = setTimeout(() => {
-      //  // this.isclinicianReconnectWaitingRoom = false;
-      //   this.isclinicianCheckInWaitingRoom = false;
-      //   if (!this.isClinicianDisconnect) {
-      //     this.patientService.noResponseFromClient(this.clinicianId, false).subscribe((info: any) => {
-      //     });
-      //   } else
-      //     this.isClinicianDisconnect = false;
-      // }, 30000);
+       
+      this.isTimer=timer(30000);
+      this.isTimer.subscribe(x=>{
+        if(this.isclinicianReconnectWaitingRoom || this.isclinicianCheckInWaitingRoom){
+          if (this.isReconnect)
+              this.isclinicianReconnectWaitingRoom = false;
+           else
+                this.isclinicianCheckInWaitingRoom = false;
+
+           this.patientService.noResponseFromClient(this.clinicianId, false).subscribe((info: any) => {
+           });
+        }
+      })
     if (position) {
       this.patientLat = position.coords.latitude;
       this.patientLng = position.coords.longitude;
@@ -533,22 +526,83 @@ export class HomeComponent implements OnInit {
       this.patientLng = 0;
     }
   }
+  geoPosition(position){
+    this.isclinicianReconnectAppointment=true
+    this.isTimer=timer(10000);
+    this.isTimer.subscribe(x =>{
+      if(this.isclinicianReconnectAppointment){
+        this.isclinicianReconnectAppointment = false;
+        this.patientService.noResponseFromClient(this.clinicianId, true).subscribe((info: any) => {
+        });
+      }
+    });
+      let info: any = {};
+      if (position) {
+        this.patientLat = position.coords.latitude;
+        this.patientLng = position.coords.longitude;
+      } else {
+        this.patientLat = 0;
+        this.patientLng = 0;
+      }
+    }
+
   //cancel click for connecting and  reconnecting waiting room from participants
   CheckInCancel() {
     this.checkinService.leave_from_waiting_room(this.waitingRoomId, true).subscribe((data: any) => {
       if (data) {
-        //clearTimeout(this.timeout);
         this.isclinicianCheckInWaitingRoom = false;
         this.isclinicianReconnectWaitingRoom = false;
         this.patientService.patientDeclinedAppointment(this.patientId, this.clinicianId).subscribe((info: any) => {
 
         });
       }
+    });
+  }
+  rejectAppointment(){
+    this.isclinicianReconnectAppointment = false;
+    this.patientService.patientDeclinedAppointment(this.patientId, this.clinicianId).subscribe((info: any) => {
 
     });
   }
+  ClinicainReconnectConfirm() {
+    this.isclinicianReconnectAppointment = false;
+    //get county and zip
+    var _this = this;
+    var geocoder = new google.maps.Geocoder();
+    geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
+      var zipcode = "";
+      var county = "";
+      if (results[1]) {
+        for (var i = 0; i < results.length; i++) {
+          if (results[i].types[0] === "postal_code") {
+            zipcode = results[i].address_components[0].long_name;
+          }
+          if (results[i].types[0] === "administrative_area_level_2") {
+            county = results[i].address_components[0].long_name;
+          }
+        }
+        _this.patientService.patientConnected(zipcode, county, _this.sessionId, _this.clinicianId).subscribe((info: any) => {
+          _this.userService.getUsername(_this.patientId).subscribe((data) => {
+            if (data) {
+              const name = data.name;
+              _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name]);
+            }
+          });
+        });
+      }
+      else {
+        _this.patientService.patientConnected(zipcode, county, _this.sessionId, _this.clinicianId).subscribe((info: any) => {
+          _this.userService.getUsername(_this.patientId).subscribe((data) => {
+            if (data) {
+              const name = data.name;
+              _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name]);
+            }
+          });
+        });
+      }
+    });
+  }
   ClinicianSnoozeReconnectingCall() {
-    //clearTimeout(this.timeout);
     this.isclientReconnectWaitingRoom = false;
     this.patientService.clinicianSnoozeAppointment(this.patientId).subscribe((info: any) => {
     });

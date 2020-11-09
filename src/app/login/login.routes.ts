@@ -7,15 +7,16 @@ import { RedirectComponent } from './redirect/redirect.component';
 import { ErrorPageComponent } from './error-page/error-page.component';
 import { SignupComponent } from './signup/signup.component';
 import { SignupCaseQuestionAnswerComponent } from './signup-case-question-answer/signup-case-question-answer.component';
+import { AnonymousGuard } from '../common/anonymous.guard';
 
 const routes: Routes = [
-    { path: 'signin', component: SigninComponent },
-    { path: 'newpassword', component: NewPasswordComponent},
-    { path: 'resetpassword', component: ResetPasswordComponent},
+    { path: 'signin', component: SigninComponent,canActivate:[AnonymousGuard] },
+    { path: 'newpassword', component: NewPasswordComponent,canActivate:[AnonymousGuard]},
+    { path: 'resetpassword', component: ResetPasswordComponent,canActivate:[AnonymousGuard]},
     { path: 'redirect', component: RedirectComponent},
     { path: 'error', component: ErrorPageComponent},
-    {path:'signup',component:SignupComponent},
-    {path:'signup/case-questions',component:SignupCaseQuestionAnswerComponent}
+    {path:'signup',component:SignupComponent,canActivate:[AnonymousGuard]},
+    {path:'signup/case-questions',component:SignupCaseQuestionAnswerComponent,canActivate:[AnonymousGuard]}
 
 
 ]

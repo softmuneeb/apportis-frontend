@@ -213,18 +213,6 @@ export class ClinicianComponent implements OnInit {
               }
 
             });
-
-            this.apportisHubservice.connection.on('patientDeclinedAppointment', (obj: any) => {
-              if (obj) {
-                this.notifier.getConfig().behaviour.autoHide = 5000;
-                this.notifier.notify('error', this.translateOrgSpecific.transform("ClientDeclinedTheCall"));
-                setTimeout(() => {
-                  this.router.navigate(['/app/dashboard']);
-                }, 1000);
-              }
-
-            });
-
           }
         });
 

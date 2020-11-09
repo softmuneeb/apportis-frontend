@@ -101,7 +101,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                 insertMode: "append"
               }, (err) => {
                 if (err) {
-                  alert(err.message);
+                  console.log(err);
+                  console.log(err.message);
+                 // alert(err.message);
                 }
               });
             this.layout();
@@ -124,8 +126,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           });
         })
           .then(() => this.tokboxService.connect().then(() => {
-            if(this.session['isConnected']())
-               this.publisher.publish();
+            if (this.session['isConnected']())
+              this.publisher.publish();
           }))
           .catch((err) => {
             this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
@@ -140,23 +142,30 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             if (this.s_id == 0 || this.s_id == undefined)
               this.s_id = sessionId;
           });
+          //client declined the call
 
+          this.apportisHubservice.connection.on('patientDeclinedAppointment', (obj: any) => {
+            this.apportisHubservice.connection.off('patientDeclinedAppointment');
+            if (obj) {
+              this.notifier.notify('error', this.orgSpecific.transform("ClientDeclinedTheCall"));
+              if(this.publisher)
+                this.publisher.sessionDisconnect();
+              setTimeout(() => {
+                window.location.replace('/app/dashboard');
+              }, 2000);
+            }
+
+          });
           ///client did not responding
           this.apportisHubservice.connection.on('NoResponse', (objResult: any, isAppointment: any) => {
+            this.apportisHubservice.connection.off('NoResponse');
             if (objResult) {
               this.notifier.notify('error', this.orgSpecific.transform("ClientNotResponseMsg"));
-              if (isAppointment) {
-                setTimeout(() => {
-                  this.publisher.sessionDisconnect();
-                  window.location.replace('/app/dashboard');
-                }, 2000);
-              }
-              else {
-                setTimeout(() => {
-                  this.publisher.sessionDisconnect();
-                  window.location.replace('/app/dashboard');
-                }, 2000);
-              }
+              if(this.publisher)
+                this.publisher.sessionDisconnect();
+              setTimeout(() => {
+                window.location.replace('/app/dashboard');
+              }, 3000);
             }
           });
         }
@@ -183,8 +192,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-      //this.session = null;
-      this.changeDetectorRef.detach();
+    //this.session = null;
+    this.changeDetectorRef.detach();
   }
   flexlayout() {
     var _this = this;

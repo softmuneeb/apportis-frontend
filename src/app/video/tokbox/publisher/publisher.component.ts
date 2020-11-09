@@ -36,7 +36,8 @@ export class PublisherComponent implements OnInit {
   publish() {
     this.session.publish(this.publisher, (err) => {
       if (err) {
-        alert(err.message);
+        console.log(err.message);
+      //  alert(err.message);
       } else {
         this.publishing = true;
       }

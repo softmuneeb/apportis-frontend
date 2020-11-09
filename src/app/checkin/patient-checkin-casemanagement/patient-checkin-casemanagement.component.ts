@@ -79,14 +79,18 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
     let connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         if (this.apportisHubservice.connection) {
-          this.apportisHubservice.connection.on('patientnotify', (objAppt: any, iscancel: any, userId: any) => {
+          this.apportisHubservice.connection.on('patientNotify', (objAppt: any, iscancel: any, userId: any) => {
+            this.apportisHubservice.connection.off('patientNotify');
             if (objAppt) {
               if (userId != this.appUserdata.apportisUserId) {
                 this.checkInInfo();
+              } else {
+                this.clear();
               }
             }
           });
           this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any, isAppointment: any) => {
+            this.apportisHubservice.connection.off('ClinicianDisconnect')
             if (objResult && !isAppointment) {
               this.caseIdList = "";
               this.selectedCases = null;
@@ -282,17 +286,20 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
     this.checkinService.leave_from_waiting_room(this.itemTobeUpdated).subscribe((data: any) => {
       if (data) {
         this.deleteConfirm = false;
-        this.caseIdList = "";
-        this.selectedCases = null;
-        this.getclinicSchedule();
-        this.is_availabel_checkininfo = false;
-        this.array = [];
-        this.savedCaseIds = "";
-        this.isAddCheckin = true;
-        this.firstPage = true;
-        this.secondPage = false;
+        this.clear();
       }
     });
+  }
+  clear() {
+    this.caseIdList = "";
+    this.selectedCases = null;
+    this.getclinicSchedule();
+    this.is_availabel_checkininfo = false;
+    this.array = [];
+    this.savedCaseIds = "";
+    this.isAddCheckin = true;
+    this.firstPage = true;
+    this.secondPage = false;
   }
 
   leaveroom(id) {

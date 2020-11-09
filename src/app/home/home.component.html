@@ -77,10 +77,10 @@
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"
                 class="btn btn-apportis-primary-theme btn-block"
-                (click)="ClinicainCheckInWaitingRoomConfirm()">{{'Confirm' | translateOrgSpecific}}</button>
+                (click)="ClinicainCheckInWaitingRoomConfirm()">{{'Accept' | translateOrgSpecific}}</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
                 class="btn btn-apportis-primary-theme btn-block"
-                (click)="CheckInCancel()">{{'Cancel' | translateOrgSpecific}}</button>
+                (click)="CheckInCancel()">{{'Reject' | translateOrgSpecific}}</button>
         </div>
     </div>
 </div>
@@ -94,10 +94,10 @@
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"
                 class="btn btn-apportis-primary-theme btn-block"
-                (click)="ConfirmReconnectingWaitingRoomByClient()">{{'Confirm' | translateOrgSpecific}}</button>
+                (click)="ConfirmReconnectingWaitingRoomByClient()">{{'Accept' | translateOrgSpecific}}</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
                 class="btn btn-apportis-primary-theme btn-block"
-                (click)="CheckInCancel()">{{'Cancel' | translateOrgSpecific}}</button>
+                (click)="CheckInCancel()">{{'Reject' | translateOrgSpecific}}</button>
         </div>
     </div>
 </div>
@@ -118,4 +118,19 @@
         </div>
     </div>
 </div>
+<div *ngIf="isclinicianReconnectAppointment" class="info-popup" style="width:315px;">
+    <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
+    <div style="margin:12px;">
+      <div style="margin-left:10px;">
+        <div>{{ClinicianLabel}} ( {{clinicianName}} ) has been trying to reconnect you for the appointment scheduled at {{ objAppt.appointmentDt }}.Do you want to checkin now?</div>
+        <!-- <div> Do you want to checkin now?</div> -->
+      </div>
+      <div style="margin-top: 10px;margin-left: 10px;">
+        <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
+          (click)="ClinicainReconnectConfirm()">{{'Accept' | translateOrgSpecific}}</button>
+        <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+          class="btn btn-apportis-primary-theme btn-block" (click)="rejectAppointment()">{{'Reject' | translateOrgSpecific}}</button>
+      </div>
+    </div>
+  </div>
 <app-msg-box #msgbox></app-msg-box>

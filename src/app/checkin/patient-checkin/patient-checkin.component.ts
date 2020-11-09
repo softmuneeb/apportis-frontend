@@ -94,16 +94,19 @@ export class PatientCheckinComponent implements OnInit {
     let connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         if (this.apportisHubservice.connection) {
-          this.apportisHubservice.connection.on('patientnotify', (objAppt: any, iscancel: any, userId: any) => {
+          this.apportisHubservice.connection.on('patientNotify', (objAppt: any, iscancel: any, userId: any) => {
+            this.apportisHubservice.connection.off('patientNotify')
             if (objAppt) {
               if (userId != this.appUserdata.apportisUserId) {
-
                 this.checkInInfo();
-
+              }
+              else {
+                this.clear();
               }
             }
           });
           this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any, isAppointment: any) => {
+            this.apportisHubservice.connection.off('ClinicianDisconnect')
             if (objResult && !isAppointment) {
               this.caseIdList = "";
               this.selectedCases = null;
@@ -118,9 +121,6 @@ export class PatientCheckinComponent implements OnInit {
     });
   }
 
-
-
-
   getUserdetails() {
     this.userService.getUserInfo().subscribe((info: any) => {
       if (info) {
@@ -129,9 +129,6 @@ export class PatientCheckinComponent implements OnInit {
       }
     });
   }
-
-
-
   getOrganisationDetails() {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
@@ -206,7 +203,7 @@ export class PatientCheckinComponent implements OnInit {
 
     this.patientCheckinData.patientId = this.appUserdata.apportisUserId;
     this.patientCheckinData.waitingRoomType = this.orgDetails.waitingRoomlevel;
-    
+
     if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
       if ((this.patientCheckinData.clinicId != null && this.patientCheckinData.clinicId != undefined) && (this.patientCheckinData.clinicianId != null && this.patientCheckinData.clinicianId != undefined)) {
         this.saveCheckin();
@@ -263,19 +260,21 @@ export class PatientCheckinComponent implements OnInit {
     this.checkinService.leave_from_waiting_room(this.itemTobeUpdated).subscribe((data: any) => {
       if (data) {
         this.deleteConfirm = false;
-        this.caseIdList = "";
-        this.selectedCases = null;
-        this.getOrganisationDetails();
-        this.is_availabel_checkininfo = false;
-        if (this.clinicList.length > 0) {
-          this.patientCheckinData.clinicId = this.clinicList[0].clinicId;
-        }
-
+        this.clear();
       }
 
     });
   }
+  clear() {
+    this.caseIdList = "";
+    this.selectedCases = null;
+    this.getOrganisationDetails();
+    this.is_availabel_checkininfo = false;
+    if (this.clinicList.length > 0) {
+      this.patientCheckinData.clinicId = this.clinicList[0].clinicId;
+    }
 
+  }
 
   leaveroom(id) {
     this.patientCheckinData.clinicId = undefined;

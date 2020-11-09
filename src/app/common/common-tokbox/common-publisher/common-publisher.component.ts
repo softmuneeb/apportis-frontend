@@ -33,7 +33,8 @@ export class CommonPublisherComponent implements OnInit {
 
     this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, {
       insertMode: 'append'
-      , name: this.name, disableAudioProcessing: true
+      , name: this.name
+      , disableAudioProcessing: true
     });
 
   }
@@ -44,7 +45,8 @@ export class CommonPublisherComponent implements OnInit {
   publish() {
     this.session.publish(this.publisher, (err) => {
       if (err) {
-        alert(err.message);
+        console.log(err.message);
+       // alert(err.message);
       } else {
         this.publishing = true;
       }

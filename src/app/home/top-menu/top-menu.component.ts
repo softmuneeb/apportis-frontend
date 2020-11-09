@@ -68,7 +68,7 @@ export class TopMenuComponent implements OnInit {
   is_CaseManagement: boolean = true;
   logoHeight: any = 50;
   logoWidth: any = 130;
-  isclinicianReconnect = false;
+
   isReconnect = false;
   dbSessionId: string;
   //timeout;
@@ -144,22 +144,6 @@ export class TopMenuComponent implements OnInit {
           });
           //clinician checkin
           this.clinicianCheckIn();
-
-          ///clinician disconnected
-          this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any) => {
-            if (objResult) {
-              //this.isClinicianDisconnect = true;
-              //if (this.isclinicianCheckIn) {
-                this.isclinicianCheckIn = false;
-               // this.notifier.notify('error', "Your call is being disconnected by the " + this.ClinicianLabel + ". Please reconnect again.");
-             // }
-             // if (this.isclinicianReconnect) {
-                //clearTimeout(this.timeout);
-                this.isclinicianReconnect = false;
-                this.notifier.notify('error', "Your call is being disconnected by the " + this.ClinicianLabel + ". Please reconnect again.");
-             // }
-            }
-          });
         }
         if (connected)
           connected.unsubscribe();
@@ -382,7 +366,6 @@ export class TopMenuComponent implements OnInit {
   checkInCancel() {
     //clearTimeout(this.timeout);
     this.isclinicianCheckIn = false;
-    this.isclinicianReconnect = false;
     this.patientService.patientDeclinedAppointment(this.patientId, this.clinicianId).subscribe((info: any) => {
 
     });
@@ -544,19 +527,7 @@ export class TopMenuComponent implements OnInit {
   }
 
   getposition(position) {
-    if (this.isReconnect)
-      this.isclinicianReconnect = true;
-    else
-      this.isclinicianCheckIn = true;
-    //clearTimeout(this.timeout);
-    // this.timeout = setTimeout(() => {
-    //   this.isclinicianReconnect = false;
-    //   if (!this.isClinicianDisconnect) {
-    //     this.patientService.noResponseFromClient(this.clinicianId, true).subscribe((info: any) => {
-    //     });
-    //   } else
-    //     this.isClinicianDisconnect = false;
-    // }, 30000);
+     this.isclinicianCheckIn = true;
     let info: any = {};
     if (position) {
       this.patientLat = position.coords.latitude;

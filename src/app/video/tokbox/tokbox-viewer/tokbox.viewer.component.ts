@@ -66,6 +66,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     VideoCallCloseConfirm: boolean = false;
     clinicainId: number = 0;
     waitingRoomId: number = 0;
+    meetingdisconnected = false;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -129,6 +130,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                             this.patientService.updateInvitation(id, params['token']).subscribe(data => {
                                                 //notify for meeting disconnecting
                                                 this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any, host: any) => {
+                                                    this.apportisHubService.connection.off('MeetingDisconnect');
                                                     if (objResult) {
                                                         this.notifier.notify('error', "Call is completed by the " + host + ".");
                                                         this.ConfirmClose();
@@ -169,38 +171,34 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 ///clinician snooze the call
                 if (this.apportisHubService.isConnected) {
                     this.apportisHubService.connection.on('clinicianSnoozeAppointment', (obj: any) => {
+                        this.apportisHubService.connection.off('clinicianSnoozeAppointment');
                         if (obj) {
                             this.notifier.notify('error', this.orgSpecific.transform("ClinicianSnoozedTheCall"));
-
-                            setTimeout(() => {
+                            if (this.publisher)
                                 this.publisher.sessionDisconnect();
+                            setTimeout(() => {
                                 window.location.replace('/app/dashboard');
-                            }, 2000);
+                            }, 3000);
                         }
                     });
-
                     this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any, host: any) => {
+                        this.apportisHubService.connection.off('MeetingDisconnect');
                         if (objResult) {
+                            this.meetingdisconnected = true;
                             this.notifier.notify('error', "Call is completed by the " + host + ".");
                             this.ConfirmClose();
                         }
                     });
 
                     this.apportisHubService.connection.on('NoResponse', (objResult: any, isAppointment: any) => {
+                        this.apportisHubService.connection.off('NoResponse');
                         if (objResult) {
                             this.notifier.notify('error', this.orgSpecific.transform("ClinicianNotResponseMsg"));
-                            if (isAppointment) {
-                                setTimeout(() => {
-                                    this.publisher.sessionDisconnect();
-                                    window.location.replace('/app/dashboard');
-                                }, 2000);
-                            }
-                            else {
-                                setTimeout(() => {
-                                    this.publisher.sessionDisconnect();
-                                    window.location.replace('/app/dashboard');
-                                }, 2000);
-                            }
+                            if (this.publisher)
+                                this.publisher.sessionDisconnect();
+                            setTimeout(() => {
+                                window.location.replace('/app/dashboard');
+                            }, 3000);
                         }
                     });
                 }
@@ -233,8 +231,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.layout = initLayoutContainer(layoutContainer, options).layout;
                             this.subscriber = this.session.subscribe(event.stream, layoutContainer, { insertMode: "append" }, (err) => {
                                 if (err) {
-                                    debugger;
-                                    alert(err.message);
+                                    console.log(err.message);
+                                    //  alert(err.message);
                                 }
                             });
                             this.layout();
@@ -264,9 +262,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         // });
                     })
                         .then(() => this.tokboxService.connect().then(() => {
-                            debugger;
-                             if(this.session['isConnected']())
-                              this.publisher.publish();
+                            if (this.session['isConnected']())
+                                this.publisher.publish();
                         }))
                         .catch((err) => {
                             this.notifier.notify('error', this.orgSpecific.transform("UnableConnectContactAdministrator"));
@@ -291,7 +288,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     }
 
     ngOnDestroy(): void {
-       // this.session = null;
+        // this.session = null;
         this.changeDetectorRef.detach();
     }
     public closeVideo() {
@@ -336,7 +333,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
         this.VideoCallCloseConfirm = false;
 
         var _this = this;
-        _this.publisher.sessionDisconnect();
+        if (_this.publisher)
+            _this.publisher.sessionDisconnect();
         if (!_this.changeDetectorRef['destroyed']) {
             _this.changeDetectorRef.detectChanges();
         }
@@ -347,8 +345,10 @@ export class TokboxComponent implements OnInit, OnDestroy {
         else if (this.isPatient) {
             this.patientService.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
             });
-            this.patientService.clientDisconnected(this.clinicainId).subscribe((info: any) => {
-            });
+            if (!this.meetingdisconnected) {
+                this.patientService.clientDisconnected(this.clinicainId).subscribe((info: any) => {
+                });
+            }
         }
         if (this.waitingRoomId > 0 && this.s_id > 0) {
             this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
@@ -362,7 +362,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 _this.apportisHubService.closeConenction(connectionId);
             }
             _this.redirect();
-        }, 2000);
+        }, 3000);
     }
 }
 
