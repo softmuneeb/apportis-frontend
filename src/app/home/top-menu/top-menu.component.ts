@@ -501,29 +501,6 @@ export class TopMenuComponent implements OnInit {
         this.msgbox.alert(this.translateOrgSpecific.transform("ClientNotAvailableThisTime"), '');
     });
 
-    //clinician trying to reconnect
-    this.apportisService.connection.on('clinicianReconnectToPatientAppointment', (sessionId: any
-      , patientId: any, clinicianId: any, clinicianName: any, dbSessionId: any, objappt: any) => {
-      var currentUrl = this.router.url;
-      this.isReconnect = true;
-      if (!currentUrl.includes("clientvideo/show")) {
-        this.sessionId = sessionId;
-        this.clinicianId = clinicianId;
-        this.patientId = patientId;
-        this.clinicianName = clinicianName;
-        this.appt_date = objappt.appointmentDt + ' ' + objappt.startTime;
-        this.appointmentId = objappt.appointmentId;
-        if (this.apportisService.isConnected) {
-          navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
-            this.getposition(null);
-          }, { timeout: 3000 });
-        }
-        else {
-          this.msgbox.alert(this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"), '');
-        }
-      }
-
-    });
   }
 
   getposition(position) {

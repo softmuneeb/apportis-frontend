@@ -122,7 +122,7 @@
     <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
     <div style="margin:12px;">
       <div style="margin-left:10px;">
-        <div>{{ClinicianLabel}} ( {{clinicianName}} ) has been trying to reconnect you for the appointment scheduled at {{ objAppt.appointmentDt }}.Do you want to checkin now?</div>
+        <div>{{ClinicianLabel}} ( {{clinicianName}} ) has been trying to reconnect you for the appointment scheduled at {{ objAppt.appointmentDt | date:'medium' }}.Do you want to checkin now?</div>
         <!-- <div> Do you want to checkin now?</div> -->
       </div>
       <div style="margin-top: 10px;margin-left: 10px;">
