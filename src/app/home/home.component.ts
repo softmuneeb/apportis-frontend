@@ -73,7 +73,7 @@ export class HomeComponent implements OnInit {
             let appDt = this.datepipe.transform(new Date(objAppt.appointmentDt), 'M/d/yy');
             this.objAppt.appointmentDt = new Date(appDt + ',' + objAppt.startTime)
             this.showCheckIn = true;
-             this.isTimer=timer(10000);
+             this.isTimer=timer(30000);
             this.isTimer.subscribe(x =>{
               if(this.showCheckIn){
                 this.showCheckIn = false;
@@ -96,7 +96,7 @@ export class HomeComponent implements OnInit {
             let appDt = this.datepipe.transform(new Date(objAppt.appointmentDt), 'M/d/yy');
             this.objAppt.appointmentDt = new Date(appDt + ',' + objAppt.startTime)
             this.isReconnectAppointmentCheckIn = true;
-            this.isTimer=timer(10000);
+            this.isTimer=timer(30000);
             this.isTimer.subscribe(x=>{
               if(this.isReconnectAppointmentCheckIn){
                 this.isReconnectAppointmentCheckIn = false;
@@ -152,7 +152,7 @@ export class HomeComponent implements OnInit {
             this.patientname = clientName;
             this.dbSessionId = dbSessionId;
             this.isclientReconnectWaitingRoom = true;
-            this.isTimer=timer(10000);
+            this.isTimer=timer(30000);
             this.isTimer.subscribe(x=>{
               if(this.isclientReconnectWaitingRoom){
                 this.isclientReconnectWaitingRoom = false;
@@ -528,7 +528,7 @@ export class HomeComponent implements OnInit {
   }
   geoPosition(position){
     this.isclinicianReconnectAppointment=true
-    this.isTimer=timer(10000);
+    this.isTimer=timer(30000);
     this.isTimer.subscribe(x =>{
       if(this.isclinicianReconnectAppointment){
         this.isclinicianReconnectAppointment = false;
