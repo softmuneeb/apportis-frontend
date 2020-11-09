@@ -176,7 +176,7 @@
     "ViewMore": "View More",
     "Anonymous": "anonymous",
     "AnonymousPatient": "Anonymous Patient",
-    "ClientDeclinedTheCall": "Client has declined the call!",
+    "ClientDeclinedTheCall": "Participant has rejected the request and moved back to the queue.",
     "WaitingRoom": "Waiting Room",
     "SlNo": "Sl.No",
     "ClinicName": "Location Name",
