@@ -10,17 +10,17 @@
 
 <div>
   <ul class="nav nav-tabs" id="myTab" role="tablist" style="cursor: pointer !important;">
-    <li class="nav-item">
+    <li class="nav-item" (click)="listClicked('basicInfo')">
       <a class="nav-link  heading" id="personalInfo-tab" data-toggle="tab" href="#personalInfo" role="tab"
         [ngClass]="{'active': infotabClicked}" aria-controls="personalInfo"
         aria-selected="true">{{'BasicInfo' | translateOrgSpecific}}</a>
     </li>
-    <li class="nav-item">
+    <li class="nav-item" (click)="listClicked('generalQuestion')">
       <a class="nav-link heading" id="generalQuestion-tab" data-toggle="tab" href="#generalQuestion" role="tab"
         [ngClass]="{'active': generaltabClicked}" aria-controls="generalQuestion" aria-selected="false">
         {{'GeneralQuestion' | translateOrgSpecific}}</a>
     </li>
-    <li class="nav-item">
+    <li class="nav-item" (click)="listClicked('Docs')">
       <a class="nav-link heading" id="documents-tab" data-toggle="tab" href="#documents" role="tab"
         [ngClass]="{'active': doctabClicked}" aria-controls="documents"
         aria-selected="false">{{'Documents' | translateOrgSpecific}}</a>
@@ -197,7 +197,7 @@
 
 
             </div>
-            {{last ? lastElement() : '' }}
+            <!-- {{last ? lastElement() : '' }} -->
 
           </div>
         </div>

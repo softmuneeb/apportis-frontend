@@ -25,17 +25,14 @@ export class EditProfileComponent implements OnInit {
   userInfo: UserInfo = new UserInfo();
   userId: any = 0;
   countylist: any;
-  eligibilityQuestionAnswer: any = [];
   county: number;
   Defaultcaseid: number;
   newCaseQuestions: any[] = [];
   GeneralQuestions: any[] = [];
   is_general_answered: boolean = false;
-  question_array_length: number;
   question_answer: any[] = [];
   is_others_choice: boolean = false;
   othersReason: any;
-  is_answered: boolean = false;
   newCase = new NewCase();
   GeneralCase = new NewCase();
   defaultImageUrl: string = "assets/images/profile-icon.png";
@@ -45,11 +42,9 @@ export class EditProfileComponent implements OnInit {
   itemTobeDeleted: any;
   tabType: string;
   last_element_call: boolean = true
-  btn_show: boolean = false;
   //general-tab
   general_question_answer: any[] = [];
 
-  general_question_array_length: number;
   general_is_answered: boolean = false;
   is_gen_others_choice: boolean = false;
   GenothersReason: any;
@@ -65,31 +60,50 @@ export class EditProfileComponent implements OnInit {
     private notifier: NotifierService,
     private tel: TelPipe,
     private router: Router,
-
     private translateOrgSpecific: TranslateOrgSpecificPipe,) { }
 
   ngOnInit() {
-
     this.route.params.subscribe(param => {
       if (param['id']) {
 
         if (param['type']) {
           this.userId = param['id'];
           this.tabType = param['type'];
-          this.getCountyDetails();
-          this.getLibraryDocsList()
-          this.getGeneralAnswerList()
-          if (this.tabType == 'generalQuestion')
-            this.generaltabClicked = true;
-          else if (this.tabType == 'basicInfo')
-            this.infotabClicked = true;
-          else if (this.tabType == 'Docs')
-            this.doctabClicked = true;
+          this.tabClicked();
+
         }
       }
     });
 
 
+  }
+  tabClicked() {
+    if (this.tabType == 'generalQuestion') {
+      this.generaltabClicked = true;
+      this.infotabClicked = false;
+      this.doctabClicked = false;
+
+      this.getGeneralAnswerList()
+
+    }
+    else if (this.tabType == 'basicInfo') {
+      this.infotabClicked = true;
+      this.generaltabClicked = false;
+      this.doctabClicked = false;
+      this.getCountyDetails();
+
+    }
+    else if (this.tabType == 'Docs') {
+      this.doctabClicked = true;
+      this.generaltabClicked = false;
+      this.infotabClicked = false;
+      this.getLibraryDocsList()
+
+    }
+  }
+  listClicked(element) {
+    this.tabType = element;
+    this.tabClicked();
   }
   cancel() {
 
@@ -110,7 +124,6 @@ export class EditProfileComponent implements OnInit {
           this.is_image_available = true;
           this.profileimgurl = result.profileUrl
         }
-        // this.userInfo.phone = result.phoneNumber;
         this.userInfo.dob = result.dob;
         this.userInfo.countyId = result.countyId;
         this.Defaultcaseid = result.caseId;
@@ -121,35 +134,26 @@ export class EditProfileComponent implements OnInit {
   DefaultCaseAnswerAndQuestion() {
     this.userService.DefaultCaseAnswerAndQuestion(this.Defaultcaseid).subscribe((result: any) => {
       if (result) {
-
-
         this.newCaseQuestions = result;
-        this.question_array_length = this.newCaseQuestions.length;
-        var question_array = [];
-        question_array = result;
-
 
         //  Below foreach for save allready answered questions to question_answer array  
         //elementanswer== 0 means ,question have multipile answers(checkbox type)
         //elementanswer= null means ,question not answered(client created cases)
-        question_array.forEach(element => {
+        this.newCaseQuestions.forEach(element => {
           if (element.answer != null && element.answer != "") {
             if (element.answer == 0) {
               let index = 0; // index of checkbox answerlist
               element.checkboxAnswerChoiceIdList.forEach(obj => {
-
                 var a = { answer: element.answer, 'answerChoiceId': obj, 'answerText': element.checkboxAnswerTextList[index], 'issueQuestionId': element.issueQuestionId, 'remarks': element.checkboxRemarkList[index], 'isChecked': true }
                 this.question_answer.push(a);
                 index++;
               });
-              this.is_answered = true
 
             } else {
               var a = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks }
               this.question_answer.push(a);
             }
 
-            this.is_answered = true
 
           }
 
@@ -206,12 +210,7 @@ export class EditProfileComponent implements OnInit {
     })
 
   }
-  lastElement() {
-    if (this.last_element_call) {
-      this.btn_show = true;
-    }
-    this.last_element_call = false;
-  }
+
 
 
   getCountyDetails() {
@@ -230,27 +229,18 @@ export class EditProfileComponent implements OnInit {
 
 
   onChange(event) {
-
     if (event.event.answerText == Constants.Other) {
       this.is_others_choice = true;
       this.othersReason = "";
-
     }
-
-
     const qid = event.event.issueQuestionId;
     const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
+
     if (event.type == Constants.Radio) {
 
-      if (event.event.answerText != Constants.Other) {
-        // this.is_others_choice = false;
-        // this.othersReason = "";
-
-      }
-      this.is_answered = true;
-
       if (found) {
-        this.question_answer.splice(this.question_answer.indexOf(found), 1);
+        var index = this.question_answer.indexOf(found);
+        this.question_answer.splice(index, 1);
         this.question_answer.push(event.event)
       }
       else {
@@ -264,24 +254,14 @@ export class EditProfileComponent implements OnInit {
 
       if (event.event.isChecked) {
         this.question_answer.push(event.event)
-        this.is_answered = true;
 
       }
-
       else {
-        var checkbox_datafind = this.question_answer.find(ele => ele.answerChoiceId == event.event.answerChoiceId);
         if (event.event.answerText == Constants.Other) {
           this.is_others_choice = false;
         }
-
-        this.question_answer.splice(this.question_answer.indexOf(checkbox_datafind), 1);
-        var answer_found = this.question_answer.find(ele => ele.issueQuestionId == qid);
-        if (!answer_found) {
-
-          this.is_answered = false;
-
-        }
-
+        var checkbox_datafind = this.question_answer.find(ele => ele.answerChoiceId == event.event.answerChoiceId);
+        this.question_answer.splice((this.question_answer.indexOf(checkbox_datafind)), 1);
 
       }
       var others_answer_found = this.question_answer.find(ele => ele.issueQuestionId == event.event.issueQuestionId && ele.answerText == Constants.Other);
@@ -292,13 +272,10 @@ export class EditProfileComponent implements OnInit {
       }
     }
 
-
-
   }
 
 
   submit() {
-
     if (this.is_others_choice) {
       const found = this.question_answer.find(ele => ele.answerText == Constants.Other);
       const index = this.question_answer.indexOf(found)
@@ -321,7 +298,7 @@ export class EditProfileComponent implements OnInit {
       if (result) {
         this.notifier.notify('success', this.translateOrgSpecific.transform('ProfileUpdateSuccess'));
         this.getParicipantDetails();
-
+        this.question_answer = [];
       }
     });
 
@@ -386,16 +363,11 @@ export class EditProfileComponent implements OnInit {
         if (this.newCaseQuestions.length > 0) {
           this.is_general_answered = true;
         }
-        this.general_question_array_length = this.GeneralQuestions.length;
-        var gen_question_array = [];
-        gen_question_array = data;
-
-
         //  Below foreach for save allready answered questions to question_answer array  
         //elementanswer== 0 means ,question have multipile answers(checkbox type)
         //elementanswer= null means ,question not answered(client created cases)
 
-        gen_question_array.forEach(element => {
+        this.GeneralQuestions.forEach(element => {
           if (element.answer != null && element.answer != "") {
             if (element.answer == 0) {
               let index = 0; // index of checkbox answerlist
@@ -523,7 +495,6 @@ export class EditProfileComponent implements OnInit {
         other.remarks = "";
 
       }
-      // this.is_answered = true;
 
       if (found) {
         this.general_question_answer.splice(this.general_question_answer.indexOf(found), 1);
@@ -593,7 +564,7 @@ export class EditProfileComponent implements OnInit {
     var others_txtbox_filled = false;
     this.GeneralCase.client_id = this.userId;
     this.GeneralQuestions.forEach(element => {
-      if (element.remarks != ""  && element.remarks != undefined) {
+      if (element.remarks != "" && element.remarks != undefined) {
         const found = this.general_question_answer.find(ele => ele.answerText == Constants.Other && ele.issueQuestionId == element.issueQuestionId);
         if (found) {
           const index = this.general_question_answer.indexOf(found)
