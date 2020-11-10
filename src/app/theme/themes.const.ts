@@ -85,6 +85,18 @@ export const themes = {
       '--btn-close-color': '#903737',
       '--btn-hover-color':'#00694E'
     },
+    Crosswinds: {
+      '--background-primary' : '#301e80',
+      '--background-secondary' : '#FF573D',
+      '--background-tertiary' : '#301e80',
+      '--foreground-color-primary':'#301e80',
+      '--foreground-color-secondary':'#FF573D', 
+      '--btn-apportis-color': '#FF573D',
+      '--btn-apportis-secondary': '#301e80',  
+      '--btn-close-color': '#FF573D',
+    },
+    
+
     
     
   };
