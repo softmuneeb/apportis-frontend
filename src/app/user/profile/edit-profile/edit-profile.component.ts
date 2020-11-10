@@ -701,6 +701,7 @@ export class EditProfileComponent implements OnInit {
   open(id?) {
     const modalRef = this.modalService.open(ParticipantLibraryAddDocsComponent);
     modalRef.componentInstance.id = id;
+    modalRef.componentInstance.userId = this.userId;
     modalRef.result.then((result) => {
       this.getLibraryDocsList();
 

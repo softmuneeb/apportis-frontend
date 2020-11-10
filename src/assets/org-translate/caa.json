@@ -429,8 +429,8 @@
     "CasesReport": "Cases",
     "AgeandCounty": "Age & County",
     "MyLibrary": "My Library",
-    "AddDoc": "Add Documents",
-    "EditDoc": "Edit Documents",
+    "AddDoc": "Add Document",
+    "EditDoc": "Edit Document",
     "LibraryDocsDeleteed": " Document has been deleted.",
     "Nodocuments": "No documents available",
     "DeleteLibraryDocMessage": "Are you sure that you want to delete this user document?",
@@ -496,5 +496,6 @@
     "ErrorInvalidWaitingRoomCall":"You can not connect to this   Participant, has    already been attended by another case manager",
     "Accept":"Accept",
     "Reject":"Reject"
+    
 
 }
