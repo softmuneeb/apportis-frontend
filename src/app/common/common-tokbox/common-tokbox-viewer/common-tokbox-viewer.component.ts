@@ -157,7 +157,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
               if(this.publisher)
                 this.publisher.sessionDisconnect();
               setTimeout(() => {
-                window.location.replace('/app/dashboard');
+                window.location.replace('/app/dashboard/clinician');
               }, 2000);
             }
 
@@ -170,7 +170,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
               if(this.publisher)
                 this.publisher.sessionDisconnect();
               setTimeout(() => {
-                window.location.replace('/app/dashboard');
+                window.location.replace('/app/dashboard/clinician');
               }, 3000);
             }
           });
@@ -193,7 +193,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       };
     }
     else {
-      window.location.replace('/app/dashboard');
+      window.location.replace('/app/dashboard/clinician');
     }
   }
 

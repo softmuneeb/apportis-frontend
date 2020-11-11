@@ -180,7 +180,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             if (this.publisher)
                                 this.publisher.sessionDisconnect();
                             setTimeout(() => {
-                                window.location.replace('/app/dashboard');
+                                window.location.replace('/app/dashboard/patient');
                             }, 3000);
                         }
                     });
@@ -200,7 +200,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             if (this.publisher)
                                 this.publisher.sessionDisconnect();
                             setTimeout(() => {
-                                window.location.replace('/app/dashboard');
+                                window.location.replace('/app/dashboard/patient');
                             }, 3000);
                         }
                     });
@@ -284,7 +284,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
             }
             else {
-                window.location.replace('/app/dashboard');
+                window.location.replace('/app/dashboard/patient');
             }
         })
         //window resize
@@ -312,11 +312,11 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     this.router.navigate(['/app/appointment/complete', this.userService.appointmentId, 0]);
                 }
                 else {
-                    window.location.replace('/app/dashboard');
+                    window.location.replace('/app/dashboard/patient');
                 }
             }
             else {
-                window.location.replace('/app/dashboard');
+                window.location.replace('/app/dashboard/patient');
             }
         }
         else {
