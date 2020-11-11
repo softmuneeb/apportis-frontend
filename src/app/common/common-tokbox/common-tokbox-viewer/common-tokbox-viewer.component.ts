@@ -66,9 +66,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   clTimeout;
   VideoCallCloseConfirm: boolean = false;
   modalOption: NgbModalOptions = {};
-  isAudioOnly: boolean = true;
+  isAudioOnly: boolean = false;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
-  
+
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: CommonTokboxService
     , private userService: UserService
@@ -102,8 +102,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.subscriber = this.session.subscribe(event.stream, layoutContainer,
               {
                 insertMode: "append"
-                ,subscribeToAudio:true
-                ,subscribeToVideo:false
+                //,subscribeToAudio:true
+               // ,subscribeToVideo:false
               }, (err) => {
                 if (err) {
                   console.log(err);
@@ -295,12 +295,12 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
 
   public audio() {
     this.publisher.audio();
-    this.subscriber.subscribeToVideo(false);
+    //this.subscriber.subscribeToVideo(false);
     this.isAudioOnly = true;
   }
   public video() {
     this.publisher.video();
-    this.subscriber.subscribeToVideo(true);
+    //this.subscriber.subscribeToVideo(true);
       this.isAudioOnly = false;
   }
 

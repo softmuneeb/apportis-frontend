@@ -69,7 +69,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     clinicainId: number = 0;
     waitingRoomId: number = 0;
     meetingdisconnected = false;
-    isAudioOnly: boolean = true;
+    isAudioOnly: boolean = false;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -235,8 +235,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.subscriber = this.session.subscribe(event.stream, 
                                 layoutContainer, { 
                                     insertMode: "append"
-                                    ,subscribeToAudio:true,
-                                    subscribeToVideo:false
+                                  //  ,subscribeToAudio:true,
+                                   // subscribeToVideo:false
                                  }, (err) => {
                                 if (err) {
                                     console.log(err.message);
@@ -263,9 +263,9 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             },
                         });
                         this.session.on('streamDestroyed', (event) => {
-                            if (event.reason === 'networkDisconnected') {
-                                this.msgbox.alert('Your publisher lost its connection. Please check your internet connection and try publishing again.');
-                              }
+                            // if (event.reason === 'networkDisconnected') {
+                            //     this.msgbox.alert('Lost your connection. Please check your internet connection and try publishing again.');
+                            //   }
                             _this.flexlayout();
                         });
                         // this.session.on('sessionConnected', () => {
@@ -379,12 +379,12 @@ export class TokboxComponent implements OnInit, OnDestroy {
     ///
     public audio() {
         this.publisher.audio();
-        this.subscriber.subscribeToVideo(false);
+       // this.subscriber.subscribeToVideo(false);
         this.isAudioOnly = true;
       }
       public video() {
         this.publisher.video();
-        this.subscriber.subscribeToVideo(true);
+        //this.subscriber.subscribeToVideo(true);
           this.isAudioOnly = false;
       }
 }

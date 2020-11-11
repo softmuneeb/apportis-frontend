@@ -37,8 +37,6 @@ export class CommonPublisherComponent implements OnInit {
       insertMode: 'append'
       , name: this.name
       , disableAudioProcessing: true
-      ,publishAudio:true
-      ,publishVideo:false
       ,resolution: '320x240', frameRate: 7
     });
 
@@ -57,8 +55,11 @@ export class CommonPublisherComponent implements OnInit {
           case "OT_CREATE_PEER_CONNECTION_FAILED":
             this.msgbox.alert("Publishing your video failed. This could be due to a restrictive firewall.Please close the browser and try again later.");
             break;
-          default:
-            this.msgbox.alert("An unknown error occurred while trying to publish your video. Please close the browser and try again later.");
+            case "OT_TIMEOUT":
+            this.msgbox.alert("Publishing your video failed. Request timed out.");
+            break;
+          // default:
+          //   this.msgbox.alert("An unknown error occurred while trying to publish your video. Please close the browser and try again later.");
         }
         // this.publisher.destroy();
         //this.publisher = null;
