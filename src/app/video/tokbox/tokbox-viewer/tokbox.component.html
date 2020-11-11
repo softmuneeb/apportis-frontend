@@ -11,6 +11,12 @@
                 {{ 'RequestCodeForYourSubsequentSession' | translateOrgSpecific }} <br>
                <span style="color: red;font-weight: bold;">{{ secretCode }}</span> </i>
         </a>
+        <a *ngIf="!isAudioOnly" id="audio-common" class="grid-link" (click)="audio()">
+          <img class="audio-icon" src="../../assets/headphones.png" alt="image" />
+      </a>
+      <a *ngIf="isAudioOnly" id="video-common" class="grid-link" (click)="video()">
+          <img class="video-icon" src="../../assets/video-camera.png" alt="image" />
+      </a>
     </div>
 
 
@@ -29,4 +35,5 @@
           (click)="cancelCloseVideo()">{{ 'Cancel' | translateOrgSpecific }}</button>
       </div>
     </div>
-  </div>
+ </div>
+ <app-msg-box #msgbox></app-msg-box>

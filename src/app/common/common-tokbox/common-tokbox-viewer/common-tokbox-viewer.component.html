@@ -5,6 +5,12 @@
 <a id="lnkClose" class="grid-link" (click)="closeVideo()">
   <img class="video-close-cs" src="../../assets/call-disconnect.png" alt="image" />
 </a>
+<a *ngIf="!isAudioOnly" id="audio-common" class="grid-link" (click)="audio()">
+  <img class="audio-icon" src="../../assets/headphones.png" alt="image" />
+</a>
+<a *ngIf="isAudioOnly" id="video-common" class="grid-link" (click)="video()">
+  <img class="video-icon" src="../../assets/video-camera.png" alt="image" />
+</a>
 <div class="info-popup" style="width:315px; z-index: 20000;" *ngIf="VideoCallCloseConfirm">
   <div style="margin:12px;">
     <div style="margin-left:10px;">
@@ -19,3 +25,5 @@
     </div>
   </div>
 </div>
+
+<app-msg-box #msgbox></app-msg-box>

@@ -13,6 +13,7 @@ import { WaitingRoomService } from 'src/app/waiting-room/waiting-room.service';
 import { AppointmentCompletionComponent } from 'src/app/appointment/appointment-completion/appointment.comple.component';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateOrgSpecificPipe } from '../../pipes/translate-org-specific.pipe';
+import { MsgBoxComponent } from '../../msg-box';
 const initLayoutContainer = require('opentok-layout-js');
 const options = {
   maxRatio: 3 / 2,             // The narrowest ratio that will be used (default 2x3)
@@ -65,7 +66,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   clTimeout;
   VideoCallCloseConfirm: boolean = false;
   modalOption: NgbModalOptions = {};
-
+  isAudioOnly: boolean = true;
+  @ViewChild('msgbox') msgbox: MsgBoxComponent;
+  
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: CommonTokboxService
     , private userService: UserService
@@ -99,6 +102,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.subscriber = this.session.subscribe(event.stream, layoutContainer,
               {
                 insertMode: "append"
+                ,subscribeToAudio:true
+                ,subscribeToVideo:false
               }, (err) => {
                 if (err) {
                   console.log(err);
@@ -120,10 +125,11 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             },
           });
           this.session.on('streamDestroyed', (event) => {
-            this.ngZone.run(() => {
+            if (event.reason === 'networkDisconnected') {
+              this.msgbox.alert('Your publisher lost its connection. Please check your internet connection and try publishing again.');
+            }
               _this.flexlayout();
             });
-          });
         })
           .then(() => this.tokboxService.connect().then(() => {
             if (this.session['isConnected']())
@@ -286,4 +292,16 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       _this.redirect();
     }, 3000);
   }
+
+  public audio() {
+    this.publisher.audio();
+    this.subscriber.subscribeToVideo(false);
+    this.isAudioOnly = true;
+  }
+  public video() {
+    this.publisher.video();
+    this.subscriber.subscribeToVideo(true);
+      this.isAudioOnly = false;
+  }
+
 }

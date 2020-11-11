@@ -11,6 +11,7 @@ import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { WaitingRoomService } from 'src/app/waiting-room/waiting-room.service';
+import { MsgBoxComponent } from 'src/app/common/msg-box';
 const initLayoutContainer = require('opentok-layout-js');
 const options = {
     maxRatio: 3 / 2,             // The narrowest ratio that will be used (default 2x3)
@@ -57,6 +58,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     public s_id: number;
     //publisher: OT.Publisher;
     @ViewChild('publisher') publisher: PublisherComponent;
+    @ViewChild('msgbox') msgbox: MsgBoxComponent;
     // @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
     layout;
     localStream: OT.Stream;
@@ -67,6 +69,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     clinicainId: number = 0;
     waitingRoomId: number = 0;
     meetingdisconnected = false;
+    isAudioOnly: boolean = true;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -229,7 +232,12 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             var layoutContainer = document.getElementById("layoutContainer");
                             // Initialize the layout container and get a reference to the layout method
                             this.layout = initLayoutContainer(layoutContainer, options).layout;
-                            this.subscriber = this.session.subscribe(event.stream, layoutContainer, { insertMode: "append" }, (err) => {
+                            this.subscriber = this.session.subscribe(event.stream, 
+                                layoutContainer, { 
+                                    insertMode: "append"
+                                    ,subscribeToAudio:true,
+                                    subscribeToVideo:false
+                                 }, (err) => {
                                 if (err) {
                                     console.log(err.message);
                                     //  alert(err.message);
@@ -255,6 +263,9 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             },
                         });
                         this.session.on('streamDestroyed', (event) => {
+                            if (event.reason === 'networkDisconnected') {
+                                this.msgbox.alert('Your publisher lost its connection. Please check your internet connection and try publishing again.');
+                              }
                             _this.flexlayout();
                         });
                         // this.session.on('sessionConnected', () => {
@@ -364,5 +375,17 @@ export class TokboxComponent implements OnInit, OnDestroy {
             _this.redirect();
         }, 3000);
     }
+
+    ///
+    public audio() {
+        this.publisher.audio();
+        this.subscriber.subscribeToVideo(false);
+        this.isAudioOnly = true;
+      }
+      public video() {
+        this.publisher.video();
+        this.subscriber.subscribeToVideo(true);
+          this.isAudioOnly = false;
+      }
 }
 

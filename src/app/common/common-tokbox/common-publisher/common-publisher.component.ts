@@ -1,4 +1,5 @@
 import { Component, ElementRef, AfterViewInit, ViewChild, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { MsgBoxComponent } from '../../msg-box';
 import { CommonTokboxService } from '../common-tokbox-viewer/common-tokbox.service';
 
 
@@ -16,6 +17,7 @@ const publish = () => {
 })
 export class CommonPublisherComponent implements OnInit {
   @ViewChild('publisherDiv') publisherDiv: ElementRef;
+  @ViewChild('msgbox') msgbox: MsgBoxComponent;
   @Input() session: OT.Session;
   @Input("name") name: string;
   @Output() videoClosed = new EventEmitter();
@@ -35,6 +37,9 @@ export class CommonPublisherComponent implements OnInit {
       insertMode: 'append'
       , name: this.name
       , disableAudioProcessing: true
+      ,publishAudio:true
+      ,publishVideo:false
+      ,resolution: '320x240', frameRate: 7
     });
 
   }
@@ -45,8 +50,18 @@ export class CommonPublisherComponent implements OnInit {
   publish() {
     this.session.publish(this.publisher, (err) => {
       if (err) {
-        console.log(err.message);
-       // alert(err.message);
+        switch (err.name) {
+          case "OT_NOT_CONNECTED":
+            this.msgbox.alert("Publishing your video failed. You are not connected to the internet.Please close the browser and try again later.");
+            break;
+          case "OT_CREATE_PEER_CONNECTION_FAILED":
+            this.msgbox.alert("Publishing your video failed. This could be due to a restrictive firewall.Please close the browser and try again later.");
+            break;
+          default:
+            this.msgbox.alert("An unknown error occurred while trying to publish your video. Please close the browser and try again later.");
+        }
+        // this.publisher.destroy();
+        //this.publisher = null;
       } else {
         this.publishing = true;
       }
@@ -83,6 +98,6 @@ export class CommonPublisherComponent implements OnInit {
   }
   public video() {
     this.publisher.publishVideo(true);
-    this.isAudioOnly = false;
+      this.isAudioOnly = false;
   }
 }
