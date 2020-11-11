@@ -35,9 +35,9 @@ export class WaitingRoomService {
 
   GetHoldingCalls(){
     return this.http.get(this.baseUrl + "/waitingRoom/holdingCall");
-
-
   }
-
+  getDbSessionId(waitingRoomId=0,appointmentId=0){
+    return this.http.get(this.baseUrl + "/waitingRoom/get/sessionId?waitingRoomId="+waitingRoomId+"&appointmentId="+appointmentId);
+  }
 
 }

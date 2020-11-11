@@ -232,12 +232,12 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             var layoutContainer = document.getElementById("layoutContainer");
                             // Initialize the layout container and get a reference to the layout method
                             this.layout = initLayoutContainer(layoutContainer, options).layout;
-                            this.subscriber = this.session.subscribe(event.stream, 
-                                layoutContainer, { 
-                                    insertMode: "append"
-                                  //  ,subscribeToAudio:true,
-                                   // subscribeToVideo:false
-                                 }, (err) => {
+                            this.subscriber = this.session.subscribe(event.stream,
+                                layoutContainer, {
+                                insertMode: "append"
+                                //  ,subscribeToAudio:true,
+                                // subscribeToVideo:false
+                            }, (err) => {
                                 if (err) {
                                     console.log(err.message);
                                     //  alert(err.message);
@@ -342,7 +342,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
     }
     ConfirmClose() {
         this.VideoCallCloseConfirm = false;
-
         var _this = this;
         if (_this.publisher)
             _this.publisher.sessionDisconnect();
@@ -354,16 +353,23 @@ export class TokboxComponent implements OnInit, OnDestroy {
             });
         }
         else if (this.isPatient) {
-            this.patientService.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
-            });
-            if (!this.meetingdisconnected) {
-                this.patientService.clientDisconnected(this.clinicainId).subscribe((info: any) => {
-                });
+            if (this.s_id > 0)
+                this.updateDetails();
+            else {
+                this.waitingRoomService.getDbSessionId(this.waitingRoomId, this.userService.appointmentId > 0 ? this.userService.appointmentId : 0).subscribe((info: any) => {
+                    if (info > 0) {
+                        this.s_id = info;
+                        this.updateDetails();
+                    }
+                    else {
+                        if (!this.meetingdisconnected) {
+                            this.patientService.clientDisconnected(this.clinicainId).subscribe((info: any) => {
+                            });
+                        }
+                    }
+                })
             }
-        }
-        if (this.waitingRoomId > 0 && this.s_id > 0) {
-            this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
-            })
+
         }
         setTimeout(() => {
             if (_this.isAnonymous || _this.invitation) {
@@ -376,16 +382,28 @@ export class TokboxComponent implements OnInit, OnDestroy {
         }, 3000);
     }
 
+    updateDetails() {
+        this.patientService.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
+        });
+        if (!this.meetingdisconnected) {
+            this.patientService.clientDisconnected(this.clinicainId).subscribe((info: any) => {
+            });
+        }
+        if (this.waitingRoomId > 0 && this.s_id > 0) {
+            this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
+            })
+        }
+    }
     ///
     public audio() {
         this.publisher.audio();
-       // this.subscriber.subscribeToVideo(false);
+        // this.subscriber.subscribeToVideo(false);
         this.isAudioOnly = true;
-      }
-      public video() {
+    }
+    public video() {
         this.publisher.video();
         //this.subscriber.subscribeToVideo(true);
-          this.isAudioOnly = false;
-      }
+        this.isAudioOnly = false;
+    }
 }
 

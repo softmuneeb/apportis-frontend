@@ -56,7 +56,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   @Input("sessionId") sessionId: string;
   @Input("s_id") s_id: number;
   @Input("patientId") patientId: number;
-  @Input("waitingRoomId") waitingRoomId: number;
+  @Input("waitingRoomId") waitingRoomId: number = 0;
   @Input("name") name: string;
 
 
@@ -103,12 +103,12 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
               {
                 insertMode: "append"
                 //,subscribeToAudio:true
-               // ,subscribeToVideo:false
+                // ,subscribeToVideo:false
               }, (err) => {
                 if (err) {
                   console.log(err);
                   console.log(err.message);
-                 // alert(err.message);
+                  // alert(err.message);
                 }
               });
             this.layout();
@@ -128,8 +128,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             if (event.reason === 'networkDisconnected') {
               this.msgbox.alert('Your publisher lost its connection. Please check your internet connection and try publishing again.');
             }
-              _this.flexlayout();
-            });
+            _this.flexlayout();
+          });
         })
           .then(() => this.tokboxService.connect().then(() => {
             if (this.session['isConnected']())
@@ -154,7 +154,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.apportisHubservice.connection.off('patientDeclinedAppointment');
             if (obj) {
               this.notifier.notify('error', this.orgSpecific.transform("ClientDeclinedTheCall"));
-              if(this.publisher)
+              if (this.publisher)
                 this.publisher.sessionDisconnect();
               setTimeout(() => {
                 window.location.replace('/app/dashboard/clinician');
@@ -167,7 +167,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.apportisHubservice.connection.off('NoResponse');
             if (objResult) {
               this.notifier.notify('error', this.orgSpecific.transform("ClientNotResponseMsg"));
-              if(this.publisher)
+              if (this.publisher)
                 this.publisher.sessionDisconnect();
               setTimeout(() => {
                 window.location.replace('/app/dashboard/clinician');
@@ -262,6 +262,31 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   ConfirmClose() {
     this.VideoCallCloseConfirm = false;
     var _this = this;
+      if (this.s_id > 0) {
+        //    updatedetails
+        this.updateDetails();
+      }
+      else {
+        this.waitingRoomService.getDbSessionId(this.waitingRoomId, this.userService.appointmentId > 0 ? this.userService.appointmentId : 0).subscribe((info: any) => {
+         if (info > 0) {
+            this.s_id = info;
+            this.updateDetails();
+          } else {
+            if (this.patientId > 0) {
+              this.patientservice.clinicianDisconnected(this.patientId, this.userService.appointmentId != undefined && this.userService.appointmentId > 0 ? true : false).subscribe((info: any) => {
+              })
+            }
+          }
+        });
+      }
+
+
+    _this.publisher.sessionDisconnect();
+    setTimeout(() => {
+      _this.redirect();
+    }, 3000);
+  }
+  updateDetails() {
     if (this.s_id > 0) {
       // Update invite user table for  (UserSessiontoExpired) 
       this.patientservice.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
@@ -275,24 +300,13 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
 
       this.patientservice.meetingDisconnected(this.s_id, this.patientId).subscribe((info: any) => {
       })
-    }
-    else {
-      if (this.patientId > 0) {
 
-        this.patientservice.clinicianDisconnected(this.patientId, this.userService.appointmentId != undefined && this.userService.appointmentId > 0 ? true : false).subscribe((info: any) => {
+      if (this.waitingRoomId > 0 && this.s_id > 0) {
+        this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
         })
       }
     }
-    if (this.waitingRoomId > 0 && this.s_id > 0) {
-      this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
-      })
-    }
-    _this.publisher.sessionDisconnect();
-    setTimeout(() => {
-      _this.redirect();
-    }, 3000);
   }
-
   public audio() {
     this.publisher.audio();
     //this.subscriber.subscribeToVideo(false);
@@ -301,7 +315,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   public video() {
     this.publisher.video();
     //this.subscriber.subscribeToVideo(true);
-      this.isAudioOnly = false;
+    this.isAudioOnly = false;
   }
 
 }
