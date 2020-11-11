@@ -1,4 +1,5 @@
 import { Component, ElementRef, AfterViewInit, ViewChild, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { TokboxService } from '../tokbox-viewer/tokbox.service';
 
 declare var jQuery: any;
@@ -14,6 +15,7 @@ const publish = () => {
 
 export class PublisherComponent implements OnInit {
   @ViewChild('publisherDiv') publisherDiv: ElementRef;
+  @ViewChild('msgbox') msgbox: MsgBoxComponent;
   @Input() session: OT.Session;
   @Input("name") name: string;
   @Output() videoClosed = new EventEmitter();
@@ -26,7 +28,12 @@ export class PublisherComponent implements OnInit {
 
   ngOnInit() {
     const OT = this.opentokService.getOT();
-    this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, { insertMode: 'append', name: this.name, disableAudioProcessing: true });
+    this.publisher = OT.initPublisher(this.publisherDiv.nativeElement,
+       { insertMode: 'append', 
+       name: this.name,
+        disableAudioProcessing: true 
+        ,resolution: '320x240', frameRate: 7
+      });
   }
 
   public closeVideo() {
@@ -36,8 +43,21 @@ export class PublisherComponent implements OnInit {
   publish() {
     this.session.publish(this.publisher, (err) => {
       if (err) {
-        console.log(err.message);
-      //  alert(err.message);
+        switch (err.name) {
+          case "OT_NOT_CONNECTED":
+            this.msgbox.alert("Publishing your video failed. You are not connected to the internet.Please close the browser and try again later.");
+            break;
+          case "OT_CREATE_PEER_CONNECTION_FAILED":
+            this.msgbox.alert("Publishing your video failed. This could be due to a restrictive firewall.Please close the browser and try again later.");
+            break;
+            case "OT_TIMEOUT":
+            this.msgbox.alert("Publishing your video failed. Request timed out.");
+            break;
+          // default:
+          //   this.msgbox.alert("An unknown error occurred while trying to publish your video. Please close the browser and try again later.");
+        }
+        // this.publisher.destroy();
+       // this.publisher = null;
       } else {
         this.publishing = true;
       }

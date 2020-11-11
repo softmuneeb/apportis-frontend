@@ -120,7 +120,6 @@ export class CaseManagementVideoComponent implements OnInit {
             } else {
               this.s_id = 0;
             }
-            console.log(this.s_id)
             if (params['secretCode'] != 'undefined' && params['secretCode'] != undefined) {
               if (params['uniqueId'] != 'undefined' && params['uniqueId'] != undefined) {
                 this.patientService.sendSecretCode(params['secretCode'], params['uniqueId']).subscribe(x => {
@@ -189,7 +188,6 @@ export class CaseManagementVideoComponent implements OnInit {
                   } else {
                     this.county = "";
                   }
-                  console.log(this.s_id)
                   if(this.s_id==undefined || this.s_id==0 ){
                     console.log(this.s_id)
                     this.s_id = sessionId;
