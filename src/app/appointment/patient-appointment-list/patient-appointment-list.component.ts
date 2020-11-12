@@ -224,18 +224,18 @@ export class PatientAppointmentListComponent implements OnInit {
         return 'other';
     }
   }
-  //Check if the user is 30 minute or less from their appointment time
-  checkAppointmentTime(item: any) {
-    let userApptStartTime: Date = new Date(StringUtil.replaceAll(item.appointmentDt + ' ' + item.startTime, '-', '/'));
-    let userApptEndTime: Date = new Date(StringUtil.replaceAll(item.appointmentDt + ' ' + item.endTime, '-', '/'));
-    //convert everything to milisecond and compare.
+  // //Check if the user is 30 minute or less from their appointment time
+  // checkAppointmentTime(item: any) {
+  //   let userApptStartTime: Date = new Date(StringUtil.replaceAll(item.appointmentDt + ' ' + item.startTime, '-', '/'));
+  //   let userApptEndTime: Date = new Date(StringUtil.replaceAll(item.appointmentDt + ' ' + item.endTime, '-', '/'));
+  //   //convert everything to milisecond and compare.
 
-    if (new Date().getTime() + 1800000 >= userApptStartTime.getTime() && new Date().getTime() < userApptEndTime.getTime())
-      return true;
-    else
-      return false;
+  //   if (new Date().getTime() + 1800000 >= userApptStartTime.getTime() && new Date().getTime() < userApptEndTime.getTime())
+  //     return true;
+  //   else
+  //     return false;
 
-  }
+  // }
 
   public getDateValue(dt, time) {
     return StringUtil.replaceAll(dt, '-', '/') + ' ' + time;

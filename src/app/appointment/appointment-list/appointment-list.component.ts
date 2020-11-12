@@ -14,6 +14,7 @@ import { Role } from 'src/app/common';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { CasemanagerCasePopupComponent } from 'src/app/common/casemanager-case-popup/casemanager-case-popup.component';
 import { Observable, Subscription } from 'rxjs';
+import { StringUtil } from 'src/app/common/utils/string.util';
 declare var $: any;
 @Component({
   selector: 'app-appointment-list',
@@ -239,6 +240,19 @@ export class AppointmentListComponent implements OnInit {
       this.getAppointmentList();
     else if (tabname == Constants.Cancelled)
       this.getCancelledAppointmentList();
+  }
+
+   //Check if the currenttime  beteween appointment starttime and  appointment endtime
+   checkAppointmentTime(item: any) {
+    let userApptStartTime: Date = new Date(StringUtil.replaceAll(item.appointmentDt + ' ' + item.startTime, '-', '/'));
+    let userApptEndTime: Date = new Date(StringUtil.replaceAll(item.appointmentDt + ' ' + item.endTime, '-', '/'));
+    //convert everything to milisecond and compare.
+
+    if (new Date().getTime()  >= userApptStartTime.getTime() && new Date().getTime() < userApptEndTime.getTime())
+      return true;
+    else
+      return false;
+
   }
 
 }

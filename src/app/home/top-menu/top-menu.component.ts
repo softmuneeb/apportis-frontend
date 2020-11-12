@@ -143,7 +143,6 @@ export class TopMenuComponent implements OnInit {
             }
           });
           //clinician checkin
-          this.clinicianCheckIn();
         }
         if (connected)
           connected.unsubscribe();
@@ -288,88 +287,8 @@ export class TopMenuComponent implements OnInit {
     });
   }
 
-  public ClinicainCheckInConfirm() {
-    this.isclinicianCheckIn = false;
-    //get county and zip
-    var _this = this;
-    var geocoder = new google.maps.Geocoder();
-    geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
-      var zipcode = "";
-      var county = "";
-      if (results[1]) {
-        for (var i = 0; i < results.length; i++) {
-          if (results[i].types[0] === "postal_code") {
-            zipcode = results[i].address_components[0].long_name;
-          }
-          if (results[i].types[0] === "administrative_area_level_2") {
-            county = results[i].address_components[0].long_name;
-          }
-        }
-        var session = {
-          appointmentId: _this.appointmentId,
-          patientId: _this.patientId,
-          clinicianId: _this.clinicianId,
-          anonymousUserId: 0,
-          latitude: _this.patientLat,
-          longitude: _this.patientLng,
-          ipAddress: _this.userService.getIpaddress(),
-          browserType: _this.getBrowserType(),
-          secretCode: null,
-          uniqueId: _this.uniqueId
-        }
-        _this.patientService.insertSession(session).subscribe((res: any) => {
-          _this.patientService.patientConnected(zipcode, county, res.sessionId, _this.clinicianId).subscribe((info: any) => {
-            _this.userService.getUsername(_this.patientId).subscribe((data) => {
-              if (data) {
-                const name = data.name;
-                _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name]);
-              }
-            });
-          });
-        })
-      }
-      else {
-        var session = {
-          appointmentId: _this.appointmentId,
-          patientId: _this.patientId,
-          clinicianId: _this.clinicianId,
-          anonymousUserId: 0,
-          latitude: _this.patientLat,
-          longitude: _this.patientLng,
-          ipAddress: _this.userService.getIpaddress(),
-          browserType: _this.getBrowserType(),
-          secretCode: null,
-          uniqueId: _this.uniqueId
-        }
-
-        _this.patientService.insertSession(session).subscribe((res: any) => {
-
-          _this.patientService.patientConnected(zipcode, county, res.sessionId, _this.clinicianId).subscribe((info: any) => {
-
-            _this.userService.getUsername(_this.patientId).subscribe((data) => {
-              if (data) {
-                const name = data.name;
-                _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name]);
-
-              }
-            });
-
-          });
 
 
-        })
-
-      }
-
-    });
-  }
-  checkInCancel() {
-    //clearTimeout(this.timeout);
-    this.isclinicianCheckIn = false;
-    this.patientService.patientDeclinedAppointment(this.patientId, this.clinicianId).subscribe((info: any) => {
-
-    });
-  }
   ClinicainReconnectConfirm() {
     //clearTimeout(this.timeout);
     //this.isclinicianReconnect = false;
@@ -478,33 +397,10 @@ export class TopMenuComponent implements OnInit {
     }
   }
 
-  clinicianCheckIn() {
-    this.apportisService.connection.on('clinicianCheckedIn', (data: any) => {
-      this.isReconnect = false;
-      if (data) {
-        this.sessionId = data.sessionId;
-        this.clinicianId = data.clinicianId;
-        this.patientId = data.patientId;
-        this.clinicianName = data.clinicianName;
-        this.appt_date = data.appointmentDt + ' ' + data.startTime;
-        this.appointmentId = data.appointmentId;
-        if (this.apportisService.isConnected) {
-          navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
-            this.getposition(null);
-          }, { timeout: 3000 });
-        }
-        else {
-          this.msgbox.alert(this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"), '');
-        }
-      }
-      else
-        this.msgbox.alert(this.translateOrgSpecific.transform("ClientNotAvailableThisTime"), '');
-    });
 
-  }
 
   getposition(position) {
-     this.isclinicianCheckIn = true;
+    this.isclinicianCheckIn = true;
     let info: any = {};
     if (position) {
       this.patientLat = position.coords.latitude;
