@@ -492,7 +492,7 @@
     "ErrorMessageForcreateNewcaseByParticipant": "Failed to create, since you have already a reason assiociated with",
     "GeneralHours": "General Hours",
     "TodaysAvailability": "Today's Availability",
-    "ErrorInvalidWaitingRoomCall":"You can not connect to this  client . has    already been attended by another clincian",
+    "ErrorInvalidWaitingRoomCall":"You cannot connect to this  client . has   already been attended by another clincian.",
     "Accept":"Accept",
     "Reject":"Reject"
 }

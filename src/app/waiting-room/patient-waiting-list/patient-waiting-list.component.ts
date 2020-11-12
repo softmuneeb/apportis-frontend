@@ -15,8 +15,6 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 
 })
 export class PatientWaitingListComponent implements OnInit {
-
-
   appUserdata: any = [];
   orgDetails: any = [];
   clinicianId: any;
@@ -26,7 +24,6 @@ export class PatientWaitingListComponent implements OnInit {
   licencenumber: any;
   name: string;
   isCaseManagement: boolean = false;
-
   constructor(private router: Router,
     private waitingroomservice: WaitingRoomService,
     private userService: UserService,
@@ -113,20 +110,27 @@ export class PatientWaitingListComponent implements OnInit {
 
       this.waitingroomservice.GetHoldingCalls().subscribe(
         (data: any) => {
-          if (data.reconnect) {
-            this.is_patient_availabel = true;
+          if (data && data.length > 0) {
+            data.forEach(element => {
+              if (element.reconnect) {
+                this.is_patient_availabel = true;
 
-            if (this.patientList.length > 0) {
-              this.patientList.unshift(data);
+                if (this.patientList.length > 0) {
+                  this.patientList.unshift(element);
 
-            }
-            else {
-              this.patientList.push(data);
+                }
+                else {
+                  this.patientList.push(element);
 
 
-            }
+                }
 
+              }
+
+            });
           }
+
+
         });
 
     });

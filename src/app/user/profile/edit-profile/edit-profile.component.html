@@ -6,8 +6,6 @@
     </label>
   </div>
 </div>
-
-
 <div>
   <ul class="nav nav-tabs" id="myTab" role="tablist" style="cursor: pointer !important;">
     <li class="nav-item" (click)="listClicked('basicInfo')">
@@ -96,11 +94,9 @@
                 </div>
               </div>
             </div>
-
             <div class="row">
               <div class="col-md-3 form-group required">
                 <label class="control-label label-page">{{ 'County' | translateOrgSpecific }}</label>
-
               </div>
               <div class="col-md-7 form-group required">
                 <ejs-dropdownlist required #cou="ngModel" name="cou" [dataSource]='countylist'
@@ -109,19 +105,12 @@
               </div>
             </div>
             <!-- Quetion -->
-
             <div *ngFor="let ans of newCaseQuestions; let last=last ">
-
-
-
               <div class="row">
                 <div class="col-md-3">
-
                 </div>
                 <div class="col-md-9">
                   <label class="question-label" style="font-weight: bold;"> {{ans.questionText}}</label>
-
-
                   <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd"
                     [answeroptionid]=ans.answer (RadioChange)="onChange($event)">
                   </app-option-control>
@@ -131,13 +120,8 @@
                       [ngModelOptions]="{standalone: true}">
                   </div>
                 </div>
-
-
-
               </div>
-
             </div>
-            <!--     -->
             <div class="row rowaddo ">
               <div class="col-md-11 " align='right'>
                 <div>
@@ -146,7 +130,6 @@
                   <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
                     [disabled]="!userForm.form.valid ||  (is_others_choice  && !othersReason)"
                     (click)="submit()">{{'Save' | translateOrgSpecific}}</button>
-
                 </div>
               </div>
             </div>
@@ -160,29 +143,19 @@
         <div class="col-md-1 close-icon" style="cursor: pointer !important; text-align: end;  ">
           <a><i title="close" class="fas fa-times closebtn" (click)=cancel()
               style="font-size: 20px;  color: var(--background-primary);"></i></a>
-
         </div>
       </div>
-
-
     </div>
 
     <div class="tab-pane " id="generalQuestion" role="tabpanel" aria-labelledby="generalQuestion-tab"
       [ngClass]="{'show': generaltabClicked,'active': generaltabClicked}">
 
       <div class="container-fluid mt-3 row">
-
         <div class="col-md-11">
           <div *ngFor="let ans of GeneralQuestions; let last=last ">
-
-
-
             <div class="row">
-
               <div class="col-md-12">
                 <label class="question-label" style="font-weight: bold;"> {{ans.questionText}}</label>
-
-
                 <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd" [answeroptionid]=ans.answer
                   (RadioChange)="GenonChange($event,ans)">
                 </app-option-control>
@@ -190,15 +163,9 @@
                   *ngIf="ans.otherChoiceAvailable  && ans.otherTextBoxclicked">
                   <input type="text" name="GenothersReason" class="form-control" [(ngModel)]="ans.remarks"
                     [ngModelOptions]="{standalone: true}">
-
                 </div>
               </div>
-
-
-
             </div>
-            <!-- {{last ? lastElement() : '' }} -->
-
           </div>
         </div>
         <div class="col-md-1 close-icon" style="text-align: end;">
@@ -208,12 +175,6 @@
 
           </div>
         </div>
-
-
-
-
-
-
       </div>
       <div class="row rowaddo " style="padding-bottom: 20px;padding-top: 10px;">
         <div class="col-md-6 " align='right'>
@@ -221,7 +182,7 @@
             <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
               (click)=cancel()>{{ 'Cancel' | translateOrgSpecific }}</button>
             <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
-              [disabled]="!userForm.form.valid ||  (is_others_choice  && !othersReason)"
+              [disabled]="  (is_others_choice  && !othersReason)"
               (click)="submitGeneralquestions()">{{'Save' | translateOrgSpecific}}</button>
 
           </div>
@@ -264,57 +225,32 @@
                   <th scope="col" class="col2">{{ 'Description' | translateOrgSpecific }}</th>
                   <th scope="col" class="col3">{{ 'Category' | translateOrgSpecific }}</th>
                   <th scope="col" class="col6">{{'Action' | translateOrgSpecific }}</th>
-
-
                 </tr>
               </thead>
               <tbody>
-
                 <tr *ngFor="let element of userDoclist; let i = index">
                   <td class="col1"> {{element.documentTitle}} </td>
                   <td class=" col2"> {{element.description}}</td>
                   <td class=" col3"> {{element.category}}</td>
-
-
-
                   <td style="min-width: 15%; " class="col6">
                     <a title="View" class="grid-link " target="_blank"
                       routerLink="/docview/{{element.docUrl}}/clientDoc" style="padding-right: 10px;">
                       <span class="grid-icon"><i class="far fa-eye " aria-hidden="true"></i></span>
-
                     </a>
                     <a title="Edit" class="grid-link" (click)="editDocs(element.clientDocumentId)">
                       <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
                     </a>
-
                     <a title="Delete" class="grid-link" style="padding-left: 8px;">
                       <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                           (click)="confirmDelete(element)"></i></span>
                     </a>
-
                   </td>
                 </tr>
               </tbody>
             </table>
           </div>
-
-
-
-
-
         </div>
-
-
-
-
-
-
-
-
-
-
       </div>
-
 
       <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
         <div style="margin:12px;">
@@ -332,7 +268,5 @@
         </div>
       </div>
     </div>
-
-
   </div>
 </div>

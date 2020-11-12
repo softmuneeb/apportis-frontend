@@ -493,7 +493,7 @@
     "ErrorMessageForcreateNewcaseByParticipant": "Failed to create, since you have already a reason assiociated with",
     "GeneralHours": "General Hours",
     "TodaysAvailability": "Today's Availability",
-    "ErrorInvalidWaitingRoomCall":"You can not connect to this   Participant, has    already been attended by another case manager",
+    "ErrorInvalidWaitingRoomCall":"You cannot connect to this participant, has already been attended by another case manager.",
     "Accept":"Accept",
     "Reject":"Reject"
     

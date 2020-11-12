@@ -82,12 +82,16 @@ export class EditProfileComponent implements OnInit {
       this.generaltabClicked = true;
       this.infotabClicked = false;
       this.doctabClicked = false;
+      this.general_question_answer = [];
+
       this.getGeneralAnswerList()
     }
     else if (this.tabType == 'basicInfo') {
       this.infotabClicked = true;
       this.generaltabClicked = false;
       this.doctabClicked = false;
+      this.question_answer = [];
+
       this.getCountyDetails();
     }
     else if (this.tabType == 'Docs') {
@@ -269,7 +273,6 @@ export class EditProfileComponent implements OnInit {
     }
 
   }
-
 
   submit() {
     if (this.is_others_choice) {
@@ -538,19 +541,12 @@ export class EditProfileComponent implements OnInit {
         const index = this.general_question_answer.indexOf(sub_answer_available)
         this.general_question_answer[index].subAnswerId = event.event.nestedAnswerChoiceId;
         this.general_question_answer[index].subAnswerString = event.event.answerText;
-
-
-
       }
     }
-
-
-
   }
 
   //
   submitGeneralquestions() {
-
     var count_others = 0;
     var sub_other_count = 0;
     var others_txtbox_filled = false;
