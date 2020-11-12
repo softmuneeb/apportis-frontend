@@ -83,14 +83,21 @@
         }
         
         .locationlabel{
-          padding-left: 30px;
+          padding-left: 15px !important;
           padding-top: 5px;
+          font-size: 15px ;
         }
         
-        @media only screen and (max-width: 768px) {
+        @media only screen and (max-width: 500px) {
           /* For mobile phones: */
           .locationlabel{
-            padding-left: 17px;
+            padding-left: 15px;
+          }
+        }
+        @media only screen and (max-width: 1100px) {
+          /* For tab phones: */
+          .locationlabel{
+            font-size: 14px !important;
           }
         }
 

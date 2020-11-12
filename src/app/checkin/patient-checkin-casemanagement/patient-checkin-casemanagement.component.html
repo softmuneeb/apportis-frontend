@@ -42,14 +42,21 @@
             </td>
             <td class="d-none d-sm-table-cell"> {{usercheckininfo.status}} </td>
             <td>{{usercheckininfo.position}} </td>
-            <td> <span class="padright">
-                <button class="btn btn-apportis-tertiary btn-sm  grid-btn"
-                  (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
-              </span>
-              <span>
-                <button *ngIf="usercheckininfo.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn"
-                  (click)="reconnect(usercheckininfo)">{{'Reconnect' | translateOrgSpecific}}</button>
-              </span>
+            <td>
+              <div>
+              <div style="float: left; padding-right: 15px; padding-bottom: 6px;" >
+                <button  class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
+                                (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
+                               
+              </div>
+              <div>
+                <button *ngIf="usercheckininfo.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important"
+                (click)="reconnect(usercheckininfo)">{{'Reconnect' | translateOrgSpecific}}</button>
+               
+              </div>
+                            </div>
+              
+            
 
             </td>
           </tbody>
@@ -87,7 +94,7 @@
   <div style="padding: 20px;" *ngIf="firstPage">
 
     <div class="row">
-      <div class="col-md-2 form-group locationlabel">
+      <div class="col-md-2 form-group locationlabel" style="padding-right: 0px !important; ">
         <label class="control-label">{{'SelectALocation' | translateOrgSpecific}}:</label>
       </div>
       <div class="col-md-4 form-group">
