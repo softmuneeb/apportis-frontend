@@ -70,6 +70,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     waitingRoomId: number = 0;
     meetingdisconnected = false;
     isAudioOnly: boolean = false;
+    enableWaitingSign:boolean=false;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -226,6 +227,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                     window.location.replace('/error');
                                 }
                             }
+                            this.enableWaitingSign=false;
                             this.streams.push(event.stream);
                             this.localStream = event.stream;
                             //set the layout
@@ -273,8 +275,10 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         // });
                     })
                         .then(() => this.tokboxService.connect().then(() => {
-                            if (this.session['isConnected']())
+                            if (this.session['isConnected']()){
+                                this.enableWaitingSign=true;
                                 this.publisher.publish();
+                            }
                         }))
                         .catch((err) => {
                             this.notifier.notify('error', this.orgSpecific.transform("UnableConnectContactAdministrator"));

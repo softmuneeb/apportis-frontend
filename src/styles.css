@@ -542,6 +542,18 @@ app-common-publisher div{
     z-index: 5002;
     border-radius: 15px;
 }
+.waiting-sign-cs{
+    font-size: 30px;
+    position: absolute;
+    bottom: 50%;
+    color: #fff;
+    padding: 10px;
+    text-align: center;
+    z-index: 5002;
+    border-radius: 15px;
+    float: left;
+    left: 50%;
+}
 .cdk-overlay-container{
     z-index:5004!important;
 }

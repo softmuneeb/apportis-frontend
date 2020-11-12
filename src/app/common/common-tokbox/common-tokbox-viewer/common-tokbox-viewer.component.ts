@@ -68,7 +68,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   modalOption: NgbModalOptions = {};
   isAudioOnly: boolean = false;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
-
+  enableWaitingSign:boolean=false;
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: CommonTokboxService
     , private userService: UserService
@@ -95,6 +95,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           this.session = session;
           this.session.on('streamCreated', (event) => {
             this.streams.push(event.stream);
+            //disable the message
+            this.enableWaitingSign=false;
             //set the layout
             var layoutContainer = document.getElementById("layoutContainer");
             // Initialize the layout container and get a reference to the layout method
@@ -132,8 +134,10 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           });
         })
           .then(() => this.tokboxService.connect().then(() => {
-            if (this.session['isConnected']())
+            if (this.session['isConnected']()){
+              this.enableWaitingSign=true;
               this.publisher.publish();
+            }
           }))
           .catch((err) => {
             this.notifier.notify('error', 'Unable to connect. Please contact administrator.');

@@ -1,7 +1,8 @@
 <div id="layoutContainer" #subscriberDiv>
   <app-common-publisher (videoClosed)="closeVideo()" #publisher [session]="session" [name]="name">
   </app-common-publisher>
-</div>
+ </div>
+ <label *ngIf="enableWaitingSign" class="waiting-sign-cs">Please wait for the user...</label>
 <a id="lnkClose" class="grid-link" (click)="closeVideo()">
   <img class="video-close-cs" src="../../assets/call-disconnect.png" alt="image" />
 </a>
