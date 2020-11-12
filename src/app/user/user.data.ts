@@ -6,6 +6,7 @@ export interface UserData {
     isOrgSwitched: boolean;
     orgName:string;
     isCaseManagement:boolean;
+    userId: number;
 
 
 }

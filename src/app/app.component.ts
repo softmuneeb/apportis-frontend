@@ -19,6 +19,9 @@ export class AppComponent implements OnInit {
     , private http: HttpClient
     , private orgservice: OrgService) {
     this.url = window.location.hostname;
+    window.onbeforeunload = ()=>{
+        this.userService.onclosedevent(this.userService.CurrentUser ? this.userService.CurrentUser.userId : null);     
+    }
   }
 
   ngOnInit(): void {

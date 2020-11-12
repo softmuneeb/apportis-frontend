@@ -365,5 +365,16 @@ public saveGeneralCase(data: any) {
 getGeneralQuestionAndAnswer(clientId: number){
   return this.http.get(this.caseApiUrl + '/getGeneralQuestionAndAnswer?clientId='+ clientId );
 }
-//
+
+  onclosedevent(userId?){
+    fetch(this.userApiUrl + "/unRregisterUser?userId="+userId,{
+     method:"GET",
+     headers:{
+      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+     },
+     keepalive:true
+    })
+  }
+
+
 }
