@@ -146,7 +146,7 @@ export class PatientAppointmentListComponent implements OnInit {
     this.clinicianId = element.clinicianId;
     this.userService.getSessionIdForReconnect(element.clinicianId, element.appointmentId).subscribe((data) => {
       if (data) {
-        this.sessionId = data.videoSessionId;
+        this.sessionId =  element.tokBoxSessionId;
         this.dbSessionId = data.sessionId;
         if (!data.isvalidSession) {
           this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));

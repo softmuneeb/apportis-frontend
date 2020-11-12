@@ -100,7 +100,7 @@ export class AppointmentListComponent implements OnInit {
         const name = namedata.firstName + " " + namedata.lastName;
         this.userService.getSessionIdForReconnect(0, element.appointmentId).subscribe((data) => {
           if (data) {
-            var sessionId = data.videoSessionId;
+            var sessionId =  element.tokBoxSessionId;
             var sid = data.sessionId;
             var county = data.county != "" ? data.county : 0;
             var zip = data.zipcode != "" ? data.zipcode : 0;

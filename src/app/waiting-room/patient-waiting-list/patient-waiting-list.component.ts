@@ -173,7 +173,7 @@ export class PatientWaitingListComponent implements OnInit {
         const name = name_data.firstName + " " + name_data.lastName;
         this.userService.getSessionIdForReconnectWaitingRoom(element.waitingRoomId).subscribe((data) => {
           if (data) {
-            const sessionId = data.videoSessionId;
+            const sessionId = element.tokBoxSessionId;
             var sid = data.sessionId;
             if (!data.isvalidSession) {
               this.notifier.notify("error", this.orgSpecific.transform("Reconnectsessionexpired"));

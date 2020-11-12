@@ -82,23 +82,19 @@ export class EditProfileComponent implements OnInit {
       this.generaltabClicked = true;
       this.infotabClicked = false;
       this.doctabClicked = false;
-
       this.getGeneralAnswerList()
-
     }
     else if (this.tabType == 'basicInfo') {
       this.infotabClicked = true;
       this.generaltabClicked = false;
       this.doctabClicked = false;
       this.getCountyDetails();
-
     }
     else if (this.tabType == 'Docs') {
       this.doctabClicked = true;
       this.generaltabClicked = false;
       this.infotabClicked = false;
       this.getLibraryDocsList()
-
     }
   }
   listClicked(element) {
@@ -159,7 +155,7 @@ export class EditProfileComponent implements OnInit {
 
         });
 
-        // below code for question type radio buttons answer binding
+        // below code for question type radio buttons and other text  binding
         if (this.newCaseQuestions[0].questiontypeCd == Constants.RadioButtonType) {
 
           var qid = this.newCaseQuestions[0].issueQuestionId;
@@ -297,8 +293,8 @@ export class EditProfileComponent implements OnInit {
     this.userService.Updateprofile(this.userInfo).subscribe((result: any) => {
       if (result) {
         this.notifier.notify('success', this.translateOrgSpecific.transform('ProfileUpdateSuccess'));
-        this.getParicipantDetails();
         this.question_answer = [];
+        this.getParicipantDetails();
       }
     });
 
@@ -336,14 +332,10 @@ export class EditProfileComponent implements OnInit {
     this.resourceService.deleteLibraryResources(this.itemTobeDeleted.clientDocumentId, this.itemTobeDeleted.docUrl).subscribe(
       (data: any) => {
         this.getLibraryDocsList();
-
-
         this.notifier.notify('success', this.translateOrgSpecific.transform("LibraryDocsDeleteed"))
         this.getLibraryDocsList();
-
       });
     this.deleteConfirm = false;
-
   }
   confirmDelete(deleteData) {
     this.deleteConfirm = true;

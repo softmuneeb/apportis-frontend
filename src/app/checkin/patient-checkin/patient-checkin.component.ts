@@ -290,7 +290,7 @@ export class PatientCheckinComponent implements OnInit {
     this.waitingRoomId = element.waitingRoomId;
     this.userService.getSessionIdForReconnectWaitingRoom(element.waitingRoomId).subscribe((data) => {
       if (data) {
-        this.sessionId = data.videoSessionId;
+        this.sessionId = element.tokBoxSessionId;
         this.dbSessionId = data.sessionId;
         this.clinicianid = data.clinicianId;
         if (!data.isvalidSession) {
