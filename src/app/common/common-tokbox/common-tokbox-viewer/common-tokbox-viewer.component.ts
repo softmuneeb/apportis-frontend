@@ -68,7 +68,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   modalOption: NgbModalOptions = {};
   isAudioOnly: boolean = false;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
-  enableWaitingSign:boolean=false;
+  enableWaitingSign:boolean=true;
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: CommonTokboxService
     , private userService: UserService
@@ -135,9 +135,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
         })
           .then(() => this.tokboxService.connect().then(() => {
             if (this.session['isConnected']()){
-              this.enableWaitingSign=true;
               this.publisher.publish();
             }
+           // this.enableWaitingSign=true;
           }))
           .catch((err) => {
             this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
@@ -162,7 +162,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
                 this.publisher.sessionDisconnect();
               setTimeout(() => {
                 window.location.replace('/app/dashboard/clinician');
-              }, 2000);
+              }, 3000);
             }
 
           });

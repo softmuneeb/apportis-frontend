@@ -545,14 +545,15 @@ app-common-publisher div{
 .waiting-sign-cs{
     font-size: 30px;
     position: absolute;
-    bottom: 50%;
+    top:10%;
+    bottom: 35%;
     color: #fff;
     padding: 10px;
     text-align: center;
     z-index: 5002;
     border-radius: 15px;
     float: left;
-    left: 50%;
+    left: 35%;
 }
 .cdk-overlay-container{
     z-index:5004!important;

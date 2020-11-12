@@ -494,5 +494,7 @@
     "TodaysAvailability": "Today's Availability",
     "ErrorInvalidWaitingRoomCall":"You cannot connect to this  client . has   already been attended by another clincian.",
     "Accept":"Accept",
-    "Reject":"Reject"
+    "Reject":"Reject",
+    "ConnectionWaiting":"Connecting...Please wait",
+    "Document":"Document"
 }

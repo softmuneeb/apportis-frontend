@@ -495,7 +495,9 @@
     "TodaysAvailability": "Today's Availability",
     "ErrorInvalidWaitingRoomCall":"You cannot connect to this participant, has already been attended by another case manager.",
     "Accept":"Accept",
-    "Reject":"Reject"
+    "Reject":"Reject",
+    "ConnectionWaiting":"Connecting...Please wait",
+    "Document":"Document"
     
 
 }
