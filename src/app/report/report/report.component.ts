@@ -45,6 +45,7 @@ export class ReportComponent implements OnInit {
     private reportService: ReportService) { }
 
   ngOnInit() {
+    this.endDate.setDate(this.endDate.getDate() + 1);
 
     this.reporttypes = new ReportTypeConstants();
     this.apptTypeReport = this.reporttypes.type_appointmenttype;

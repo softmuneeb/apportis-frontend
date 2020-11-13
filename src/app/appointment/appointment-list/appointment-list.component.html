@@ -71,31 +71,38 @@
                         <td>{{ appt.endTime}}</td>
                         <td> {{appt.source | translateOrgSpecific}}</td>
                         <td>
-                            <span class="padright">
-                                <button
-                                    *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect ) ||(appt.reconnect && (appt.status !='Available')) || ((appt.status !='Available') && checkAppointmentTime(appt)))"
-                                    class="btn btn-apportis-tertiary btn-sm  grid-btn marg"
-                                    style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
+                            <div>
+                                <div *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect ) ||(appt.reconnect && (appt.status !='Available')) || ((appt.status !='Available') && checkAppointmentTime(appt)))" 
+                                 style="float: left; padding-right: 7px; padding-bottom: 5px;">
+                                    <button
+                                        class="btn btn-apportis-tertiary btn-sm  grid-btn btn-marg"
+                                        style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
+                                </div>
+                                <div style="float: left; "  *ngIf="checkAppointmentTime(appt) && !appt.reconnect && appt.status =='Available'">
+                                    <button
+                                       
+                                        class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="connect(appt);"
+                                        style="width: 100px !important;">Connect</button>
+                                </div>
+                                <div style="float: left; " *ngIf="appt.reconnect &&   appt.status =='Available'">
+                                    <button 
+                                        class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                        style="width: 100px !important;" (click)="Reconnect(appt);">Reconnect</button>
 
-                                <button
-                                    *ngIf="checkAppointmentTime(appt) && !appt.reconnect  && appt.status =='Available'"
-                                    class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="connect(appt);"
-                                    style="width: 100px !important;">Connect</button>
+                                </div>
+                                <div style="float: left;" *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect ) ||(appt.reconnect && (appt.status !='Available')) || ((appt.status !='Available') && checkAppointmentTime(appt)))">
+                                    <button
+                                        class="btn btn-apportis-tertiary btn-sm  grid-btn  "
+                                        style="width: 100px !important;"
+                                        (click)="cancelAppointment(appt);">Cancel</button>
 
-                                <button *ngIf="appt.reconnect  && appt.status =='Available'"
-                                    class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
-                                    (click)="Reconnect(appt);">Reconnect</button>
-                            </span>
-                            <span>
+                                </div>
 
-                                <button
-                                    *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect ) ||(appt.reconnect && (appt.status !='Available')) || ((appt.status !='Available') && checkAppointmentTime(appt)))"
-                                    class="btn btn-apportis-tertiary btn-sm  grid-btn margintop "
-                                    style="width: 100px !important;" (click)="cancelAppointment(appt);">Cancel</button>
+                            </div>
 
-                            </span>
 
                         </td>
+                   
                     </tr>
                 </tbody>
             </table>

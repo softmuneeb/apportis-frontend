@@ -68,7 +68,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   modalOption: NgbModalOptions = {};
   isAudioOnly: boolean = false;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
-  enableWaitingSign:boolean=true;
+  enableWaitingSign: boolean = true;
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: CommonTokboxService
     , private userService: UserService
@@ -96,7 +96,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           this.session.on('streamCreated', (event) => {
             this.streams.push(event.stream);
             //disable the message
-            this.enableWaitingSign=false;
+            this.enableWaitingSign = false;
             //set the layout
             var layoutContainer = document.getElementById("layoutContainer");
             // Initialize the layout container and get a reference to the layout method
@@ -134,10 +134,10 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           });
         })
           .then(() => this.tokboxService.connect().then(() => {
-            if (this.session['isConnected']()){
+            if (this.session['isConnected']()) {
               this.publisher.publish();
             }
-           // this.enableWaitingSign=true;
+            // this.enableWaitingSign=true;
           }))
           .catch((err) => {
             this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
@@ -166,6 +166,16 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             }
 
           });
+          // ClientDisconnect call
+
+          this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any) => {
+            if (objResult) {
+              this.notifier.notify('error', "Your call is being disconnected by the " + this.orgSpecific.transform("Client") + ". Please reconnect again.");
+
+            }
+          });
+
+
           ///client did not responding
           this.apportisHubservice.connection.on('NoResponse', (objResult: any, isAppointment: any) => {
             this.apportisHubservice.connection.off('NoResponse');
@@ -266,23 +276,23 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   ConfirmClose() {
     this.VideoCallCloseConfirm = false;
     var _this = this;
-      if (this.s_id > 0) {
-        //    updatedetails
-        this.updateDetails();
-      }
-      else {
-        this.waitingRoomService.getDbSessionId(this.waitingRoomId, this.userService.appointmentId > 0 ? this.userService.appointmentId : 0).subscribe((info: any) => {
-         if (info > 0) {
-            this.s_id = info;
-            this.updateDetails();
-          } else {
-            if (this.patientId > 0) {
-              this.patientservice.clinicianDisconnected(this.patientId, this.userService.appointmentId != undefined && this.userService.appointmentId > 0 ? true : false).subscribe((info: any) => {
-              })
-            }
+    if (this.s_id > 0) {
+      //    updatedetails
+      this.updateDetails();
+    }
+    else {
+      this.waitingRoomService.getDbSessionId(this.waitingRoomId, this.userService.appointmentId > 0 ? this.userService.appointmentId : 0).subscribe((info: any) => {
+        if (info > 0) {
+          this.s_id = info;
+          this.updateDetails();
+        } else {
+          if (this.patientId > 0) {
+            this.patientservice.clinicianDisconnected(this.patientId, this.userService.appointmentId != undefined && this.userService.appointmentId > 0 ? true : false).subscribe((info: any) => {
+            })
           }
-        });
-      }
+        }
+      });
+    }
 
 
     _this.publisher.sessionDisconnect();

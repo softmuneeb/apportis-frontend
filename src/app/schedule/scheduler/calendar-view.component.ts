@@ -113,13 +113,15 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public clearSchedule() {
     this.isExist = false;
     this.events = [];
-    this.startDt = null;
-    this.endDt = null;
+    this.startDt =new Date();
+    this.endDt = new Date();
     this.name = null;
     this.scheduleId = null;
     this.eventId = 0;
     this.scheduleInfo = [];
     this.isHourly = false;
+    this.endDt.setDate(this.startDt.getDate() + 1);
+
   }
 
   public saveSchedule() {

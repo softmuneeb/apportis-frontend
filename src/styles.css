@@ -554,6 +554,18 @@ app-common-publisher div{
     float: left;
     left: 35%;
 }
+@media screen and (max-width: 500px)
+{
+    .waiting-sign-cs{
+        left: 1%;
+        right: 1%;
+        text-align: center;
+    
+    
+    }
+
+}
+
 .cdk-overlay-container{
     z-index:5004!important;
 }

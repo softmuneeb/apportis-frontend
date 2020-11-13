@@ -82,12 +82,14 @@ export class ClinicAvailabilityComponent implements OnInit {
 
   public clearSchedule() {
     this.events = [];
-    this.startDt = null;
-    this.endDt = null;
+    this.startDt = new Date();
+    this.endDt=new Date();
     this.name = null;
     this.scheduleId = null;
     this.eventId = 0;
     this.scheduleInfo = [];
+    this.endDt.setDate(this.endDt.getDate() + 1);
+
   }
 
   public editSchedule(schedule) {
