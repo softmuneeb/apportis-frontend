@@ -49,6 +49,8 @@ export class ClinicAdminAppointmentComponent implements OnInit {
 
     this.appointmentListUpdate = Observable.interval(30000).subscribe(
       (val) => {
+         //hide laoding spinner
+         this.userService.isSpinnerHide.next(true);
         this.getAppointmentList();
 
       }
@@ -86,6 +88,8 @@ export class ClinicAdminAppointmentComponent implements OnInit {
   getAppointmentList() {
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
+        //show loading spinner
+        this.userService.isSpinnerHide.next(false);
         this.apptList = data;
         this.apptList.length == 0 ? this.noAvailAppointment = true : this.noAvailAppointment = false;
       }
