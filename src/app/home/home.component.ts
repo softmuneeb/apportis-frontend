@@ -161,10 +161,13 @@ export class HomeComponent implements OnInit {
         ///client disconnected
         this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any) => {
           if (objResult) {
+            var currentUrl = this.router.url;
+            if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show")) {
             this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
             this.showCheckIn = false;
             this.isReconnectAppointmentCheckIn = false;
             this.isclientReconnectWaitingRoom = false;
+            }
           }
         });
         //clinician confirm to patient waiting room reconnecting
@@ -202,6 +205,7 @@ export class HomeComponent implements OnInit {
             this.clinicianName = clinicianName;
             this.objAppt.appointmentDt = objappt.appointmentDt + ' ' + objappt.startTime;
             this.objAppt.appointmentId = objappt.appointmentId;
+            this.dbSessionId=dbSessionId;
             this.isReconnect = true;
             if (this.apportisHubservice.isConnected) {
               navigator.geolocation.getCurrentPosition(this.geoPosition.bind(this), () => {
@@ -440,7 +444,7 @@ export class HomeComponent implements OnInit {
             _this.userService.getUsername(_this.patientId).subscribe((data) => {
               if (data) {
                 const name = data.name;
-                _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name, resp.sessionId, _this.waitingRoomId]);
+                _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name, resp.sessionId, _this.waitingRoomId,_this.clinicianId]);
 
               }
             });
@@ -480,7 +484,7 @@ export class HomeComponent implements OnInit {
         _this.userService.getUsername(_this.patientId).subscribe((data) => {
           if (data) {
             const name = data.name;
-            _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name, _this.dbSessionId, _this.waitingRoomId]);
+            _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name, _this.dbSessionId, _this.waitingRoomId,_this.clinicianId]);
 
           }
         });
@@ -623,11 +627,11 @@ export class HomeComponent implements OnInit {
             county = results[i].address_components[0].long_name;
           }
         }
-        _this.patientService.patientConnected(zipcode, county, _this.sessionId, _this.clinicianId).subscribe((info: any) => {
+        _this.patientService.patientConnected(zipcode, county, _this.dbSessionId, _this.clinicianId).subscribe((info: any) => {
           _this.userService.getUsername(_this.patientId).subscribe((data) => {
             if (data) {
               const name = data.name;
-              _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name]);
+              _this.router.navigate(['/app/clientvideo/show',  _this.sessionId, name,_this.dbSessionId, _this.clinicianId]);
             }
           });
         });
@@ -637,7 +641,7 @@ export class HomeComponent implements OnInit {
           _this.userService.getUsername(_this.patientId).subscribe((data) => {
             if (data) {
               const name = data.name;
-              _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name]);
+              _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name,_this.dbSessionId, _this.clinicianId]);
             }
           });
         });
@@ -730,7 +734,7 @@ export class HomeComponent implements OnInit {
           _this.userService.getUsername(_this.patientId).subscribe((data) => {
             if (data) {
               const name = data.name;
-              _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name]);
+              _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name,res.sessionId,_this.clinicianId]);
             }
           });
         });

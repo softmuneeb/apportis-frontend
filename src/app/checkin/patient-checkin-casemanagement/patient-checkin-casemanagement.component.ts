@@ -364,7 +364,7 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
         this.userService.getUsername().subscribe((data) => {
           if (data) {
             const name = data.name;
-            this.router.navigate(['/app/clientvideo/show', this.sessionId, name, this.dbSessionId, this.waitingRoomId]);
+            this.router.navigate(['/app/clientvideo/show', this.sessionId, name, this.dbSessionId, this.waitingRoomId,this.clinicianid]);
           }
         });
       }

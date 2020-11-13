@@ -94,15 +94,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                   /// Update user status
                   this.userService.updateUserConnection().subscribe((info: any) => {
                 });
-
                 if (params['clinicianId'] != 'undefined' && params['clinicianId'] != undefined) {
                     this.clinicainId = params['clinicianId'];
                 }
                 if (params['waitingroomId'] != 'undefined' && params['waitingroomId'] != undefined) {
-                    if (params['s_id'] != 'undefined' && params['s_id'] != undefined) {
-                        this.s_id = params['s_id'];
-                    }
                     this.waitingRoomId = params['waitingroomId'];
+                }
+                if (params['s_id'] != 'undefined' && params['s_id'] != undefined) {
+                    this.s_id = params['s_id'];
                 }
                 ///get secretcode
                 if (this.apportisHubService.isConnected) {

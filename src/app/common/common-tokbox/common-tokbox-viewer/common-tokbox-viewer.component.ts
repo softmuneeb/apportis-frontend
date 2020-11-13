@@ -170,8 +170,25 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
 
           this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any) => {
             if (objResult) {
-              this.notifier.notify('error', "Your call is being disconnected by the " + this.orgSpecific.transform("Client") + ". Please reconnect again.");
-
+              if (this.waitingRoomId > 0) {
+                this.notifier.notify('error', "Your call is being disconnected by the " + this.orgSpecific.transform("Client") + ".");
+                if (this.publisher)
+                  this.publisher.sessionDisconnect();
+                setTimeout(() => {
+                  window.location.replace('/app/dashboard/clinician');
+                }, 3000);
+              }
+              else if (this.userService.appointmentId && this.userService.appointmentId > 0) {
+                this.notifier.notify('error', "Your call is being disconnected by the " + this.orgSpecific.transform("Client") + ".Please complete the appointment.");
+              }
+              else {
+                this.notifier.notify('error', "Your call is being disconnected by the " + this.orgSpecific.transform("Client") + ".");
+                if (this.publisher)
+                  this.publisher.sessionDisconnect();
+                setTimeout(() => {
+                  window.location.replace('/app/dashboard/clinician');
+                }, 3000);
+              }
             }
           });
 
