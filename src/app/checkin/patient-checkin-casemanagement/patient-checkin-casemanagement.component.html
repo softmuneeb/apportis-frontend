@@ -15,7 +15,8 @@
           <thead>
             <tr>
               <th scope="col">{{'Case' | translateOrgSpecific}}</th>
-              <th scope="col" class="d-none d-sm-table-cell">{{'County' | translateOrgSpecific}}</th>
+              <th scope="col" *ngIf="usercheckininfo.reconnect"> {{ 'Clinician' | translateOrgSpecific }} </th>
+              <th scope="col" *ngIf="!usercheckininfo.reconnect" class="d-none d-sm-table-cell">{{'County' | translateOrgSpecific}}</th>
               <th scope="col" class="d-none d-sm-table-cell">{{'Status' | translateOrgSpecific}} </th>
               <th scope="col"> {{'Position' | translateOrgSpecific}}</th>
               <th scope="col">{{'Action' | translateOrgSpecific}}</th>
@@ -31,7 +32,8 @@
                 {{ usercheckininfo.issueCgy}}
               </div>
             </td>
-            <td class="d-none d-sm-table-cell">
+            <td *ngIf="usercheckininfo.reconnect"><i class="fas fa-circle"  [ngClass]="(usercheckininfo.onlineStatus | lowercase) ? (usercheckininfo.onlineStatus | lowercase) :'offline'"></i>{{usercheckininfo.clinicianName}}</td>
+            <td class="d-none d-sm-table-cell"  *ngIf="!usercheckininfo.reconnect">
               <ng-template #toolTipCounty>
                 <div> {{ usercheckininfo.countyNames}}</div>
               </ng-template>
@@ -50,7 +52,7 @@
                                
               </div>
               <div>
-                <button *ngIf="usercheckininfo.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important"
+                <button *ngIf="usercheckininfo.reconnect && usercheckininfo.onlineStatus == 'Available'" class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important"
                 (click)="reconnect(usercheckininfo)">{{'Reconnect' | translateOrgSpecific}}</button>
                
               </div>

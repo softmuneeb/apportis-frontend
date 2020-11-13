@@ -1,0 +1,11 @@
+.available{
+    color: green;
+}
+
+.busy{
+    color: red;
+}
+
+.offline{
+    color: grey;
+}

@@ -8,6 +8,7 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Observable, Subscription } from 'rxjs';
 @Component({
   selector: 'app-patient-waiting-list',
   templateUrl: './patient-waiting-list.component.html',
@@ -24,6 +25,8 @@ export class PatientWaitingListComponent implements OnInit {
   licencenumber: any;
   name: string;
   isCaseManagement: boolean = false;
+  private waitingRoomListUpdate: Subscription;
+  
   constructor(private router: Router,
     private waitingroomservice: WaitingRoomService,
     private userService: UserService,
@@ -55,6 +58,15 @@ export class PatientWaitingListComponent implements OnInit {
       // this.getpatientList();
 
     });
+
+    this.waitingRoomListUpdate = Observable.interval(30000).subscribe(
+      (val) => {
+        //hide laoding spinner
+        this.userService.isSpinnerHide.next(true);
+        this.getpatientList();
+
+      }
+    );
 
   }
 
@@ -90,6 +102,9 @@ export class PatientWaitingListComponent implements OnInit {
     this.waitingroomservice.getpatientList(this.waitingroomlevel).subscribe((list: any) => {
       if (list) {
 
+        //show loading spinner
+        this.userService.isSpinnerHide.next(false);
+
         if (list.length > 0) {
           this.is_patient_availabel = true;
           list.forEach(wr_obj => {
@@ -106,32 +121,6 @@ export class PatientWaitingListComponent implements OnInit {
       } else {
         this.is_patient_availabel = false;
       }
-
-
-      this.waitingroomservice.GetHoldingCalls().subscribe(
-        (data: any) => {
-          if (data && data.length > 0) {
-            data.forEach(element => {
-              if (element.reconnect) {
-                this.is_patient_availabel = true;
-
-                if (this.patientList.length > 0) {
-                  this.patientList.unshift(element);
-
-                }
-                else {
-                  this.patientList.push(element);
-
-
-                }
-
-              }
-
-            });
-          }
-
-
-        });
 
     });
   }

@@ -52,13 +52,13 @@
 
 .colwidth{
   cursor: pointer;
-  width: 200px;
+  width: 135px;
 }
 
 @media  (max-width: 768px){
   .colwidth{
       cursor: pointer;
-      width: 140px;
+      width: 100px;
   }
   
 }
@@ -117,3 +117,16 @@
     }
         
     }
+
+
+  .available{
+      color: green;
+  }
+  
+  .busy{
+      color: red;
+  }
+  
+  .offline{
+      color: grey;
+  }

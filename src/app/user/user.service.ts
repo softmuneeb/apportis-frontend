@@ -376,5 +376,9 @@ getGeneralQuestionAndAnswer(clientId: number){
     })
   }
 
+  updateUserConnection(){
+    return this.http.get(this.userApiUrl + '/updateUserConnection');
+  }
+
 
 }

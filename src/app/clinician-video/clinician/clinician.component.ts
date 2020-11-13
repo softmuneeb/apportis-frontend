@@ -114,6 +114,11 @@ export class ClinicianComponent implements OnInit {
     this.route.params.subscribe(params => {
 
       if (params['sessionId']) {
+
+        /// update user connection - status
+        this.userService.updateUserConnection().subscribe((info: any) => {
+        });
+
         if (params['name'] != 'undefined' && params['name'] != undefined) {
           this.name = params['name'];
 

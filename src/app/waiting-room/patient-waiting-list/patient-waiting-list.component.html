@@ -50,9 +50,9 @@
 
 
                             <td>
-                                <div *ngIf="!isCaseManagement"> {{pList.patientName}} </div>
+                                <div *ngIf="!isCaseManagement"><i class="fas fa-circle"  [ngClass]="(pList.onlineStatus | lowercase) ? (pList.onlineStatus | lowercase) :'offline'"></i> {{pList.patientName}} </div>
 
-                                <div *ngIf="isCaseManagement"> <a
+                                <div *ngIf="isCaseManagement"> <i class="fas fa-circle"  [ngClass]="(pList.onlineStatus | lowercase) ? (pList.onlineStatus | lowercase) :'offline'"></i><a
                                         href="app/user/participant-profile/{{pList.patientId}}"
                                         style="text-decoration: underline;" class="grid-link mr-2">
                                         {{pList.patientName}} </a>
@@ -64,16 +64,16 @@
                             <td>
                                 <span class="padright">
 
-                                    <button *ngIf="!pList.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
+                                    <button *ngIf="!pList.reconnect && pList.onlineStatus == 'Available'" class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
                                         (click)="connect(pList);">{{ 'Connect' | translateOrgSpecific }}</button>
 
                                 </span>
-<span>
+                                <span>
 
-    <button *ngIf="pList.reconnect" class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
-    (click)="Reconnect(pList)">Reconnect</button>
+                                    <button *ngIf="pList.reconnect && pList.onlineStatus == 'Available'" class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
+                                    (click)="Reconnect(pList)">Reconnect</button>
 
-</span>
+                                </span>
                             
 
 
