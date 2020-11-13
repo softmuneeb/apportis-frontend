@@ -700,3 +700,15 @@ height: 20px;
     color: #5CB85C;
 font-size: 17px;
 }
+
+
+/* online or not */
+.available{
+    color: green!important;
+    }
+    .busy{
+        color:red !important;
+    }
+    .offline{
+        color: Grey !important;
+    }

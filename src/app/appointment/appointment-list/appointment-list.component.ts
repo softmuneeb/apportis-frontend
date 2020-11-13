@@ -248,8 +248,8 @@ export class AppointmentListComponent implements OnInit {
     let userApptEndTime: Date = new Date(StringUtil.replaceAll(item.appointmentDt + ' ' + item.endTime, '-', '/'));
     //convert everything to milisecond and compare.
 
-    if (new Date().getTime()  >= userApptStartTime.getTime() && new Date().getTime() < userApptEndTime.getTime())
-      return true;
+    if (new Date().getTime() + 1800000 >= userApptStartTime.getTime() && new Date().getTime() < userApptEndTime.getTime())
+    return true;
     else
       return false;
 
