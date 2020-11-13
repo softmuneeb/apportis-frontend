@@ -46,8 +46,8 @@
                         <th scope="col" class="d-none d-sm-table-cell">{{'Clinic' | translateOrgSpecific}}</th>
                         <th scope="col">{{'ClinicianName' | translateOrgSpecific}}</th>
                         <th scope="col" class="d-none d-sm-table-cell">{{'Source' | translateOrgSpecific}}</th>
-                        <th scope="col">{{'Action' | translateOrgSpecific}}</th>
-
+                        <th scope="col">
+                            <span></span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -58,28 +58,29 @@
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'shortTime'}} to {{appt.endTime}}
                         </td>
                         <td class="d-none d-sm-table-cell">{{ appt.clinicName}}</td>
-                     
-                        <td> <i class="fas fa-circle" style="padding-right: 5px;"
-                            [ngClass]="(appt.status | lowercase)  ?(appt.status | lowercase):'offline'" [title]="appt.status?appt.status:'Offline'">
 
-                        </i>{{ appt.clinicianName}}</td>
-                        
+                        <td> <i class="fas fa-circle" style="padding-right: 5px;"
+                                [ngClass]="(appt.status | lowercase)  ?(appt.status | lowercase):'offline'"
+                                [title]="appt.status?appt.status:'Offline'">
+
+                            </i>{{ appt.clinicianName}}</td>
+
                         <td class="d-none d-sm-table-cell"> {{appt.source | translateOrgSpecific }} </td>
                         <td>
-                            
+
                             <span class="padright">
                                 <button *ngIf="((!appt.reconnect) || (appt.reconnect && appt.status !='Available'))"
                                     class="btn btn-apportis-tertiary btn-sm  grid-btn marg"
                                     style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
-                             
-                                <button *ngIf="appt.reconnect  && appt.status =='Available'" class="btn btn-apportis-tertiary btn-sm  grid-btn"
-                                    style="width: 100px !important;" (click)="Reconnect(appt);">Reconnect</button>
+
+                                <button *ngIf="appt.reconnect  && appt.status =='Available'"
+                                    class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
+                                    (click)="Reconnect(appt);">Reconnect</button>
 
                             </span>
                             <span class="padright">
 
                                 <button *ngIf="((!appt.reconnect) || (appt.reconnect && appt.status !='Available'))"
-
                                     class="btn btn-apportis-tertiary btn-sm  grid-btn margintop "
                                     style="width: 100px !important;" (click)="cancelAppointment(appt)">Cancel</button>
 
@@ -98,7 +99,7 @@
             {{'NoAppointmentListMsg' | translateOrgSpecific}}
         </div>
         <div align="center" *ngIf="noAvailAppointment && !showAppointmentBtn ">
-            {{'NoScheduledAppointment' | translateOrgSpecific}}            
+            {{'NoScheduledAppointment' | translateOrgSpecific}}
         </div>
 
     </div>
@@ -206,12 +207,12 @@
                     <tr>
                         <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
                         <th scope="col" class="d-none d-sm-table-cell">{{'Case' | translateOrgSpecific}}</th>
-                        <th scope="col" class="d-none d-sm-table-cell">{{'County' | translateOrgSpecific}}</th>
+                        <!-- <th scope="col" class="d-none d-sm-table-cell">{{'County' | translateOrgSpecific}}</th> -->
                         <!-- <th scope="col">{{'Clinic' | translateOrgSpecific}}</th> -->
                         <th scope="col">{{'Clinician' | translateOrgSpecific}}</th>
                         <!-- <th scope="col">{{'Source' | translateOrgSpecific}}</th> -->
-                        <th scope="col">{{'Action' | translateOrgSpecific}}</th>
-
+                        <th scope="col">
+                            <span></span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -226,32 +227,35 @@
                                 <div> {{ appt.issueCgy}}</div>
                             </ng-template>
 
-                            <div style="cursor: pointer;width: 160px;" class="wrap-text" [ngbTooltip]="toolTipContent">
+                            <div style="cursor: pointer;width: 150px;" class="wrap-text" [ngbTooltip]="toolTipContent">
                                 {{ appt.issueCgy}}
                             </div>
                         </td>
-                        <td class="d-none d-sm-table-cell">
-                            <ng-template #toolTipCounty>
-                                <div> {{ appt.county}}</div>
-                            </ng-template>
 
-                            <div style="cursor: pointer;width: 100px;" class="wrap-text" [ngbTooltip]="toolTipCounty">
-                                {{ appt.county}}
+
+                        <td>
+                            <ng-template #CountyTooltip>
+                                <div> {{ appt.clinicianName}}</div>
+                            </ng-template>
+                            <div [ngbTooltip]="CountyTooltip" class="wrap-text" style="cursor: pointer;width: 150px;">
+                                <i class="fas fa-circle" style="padding-right: 5px;"
+                                    [ngClass]="(appt.status | lowercase)  ?(appt.status | lowercase):'offline'"
+                                    [title]="appt.status?appt.status:'Offline'">
+
+                                </i>{{ appt.clinicianName}}
                             </div>
                         </td>
-                        <td> <i class="fas fa-circle" style="padding-right: 5px;"
-                            [ngClass]="(appt.status | lowercase)  ?(appt.status | lowercase):'offline'" [title]="appt.status?appt.status:'Offline'">
 
-                        </i>{{ appt.clinicianName}}</td>                        <td>
+                        <td>
 
                             <span class="padright">
                                 <button *ngIf="((!appt.reconnect) || (appt.reconnect && appt.status !='Available'))"
-
                                     class="btn btn-apportis-tertiary btn-sm  grid-btn marg"
                                     style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
-                            
-                                <button *ngIf="appt.reconnect && appt.status =='Available'" class="btn btn-apportis-tertiary btn-sm  grid-btn"
-                                    style="width: 100px !important;" (click)="Reconnect(appt);">Reconnect</button>
+
+                                <button *ngIf="appt.reconnect && appt.status =='Available'"
+                                    class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
+                                    (click)="Reconnect(appt);">Reconnect</button>
 
                             </span>
                             <span>
@@ -274,7 +278,7 @@
             {{'NoAppointmentListMsg' | translateOrgSpecific}}
         </div>
         <div align="center" *ngIf="noAvailAppointment && !showAppointmentBtn ">
-            {{'NoScheduledAppointment' | translateOrgSpecific}}            
+            {{'NoScheduledAppointment' | translateOrgSpecific}}
         </div>
     </div>
 

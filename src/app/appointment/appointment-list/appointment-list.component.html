@@ -63,7 +63,8 @@
                         <td>{{ appt.clinicName}}</td>
 
                         <td> <i class="fas fa-circle" style="padding-right: 5px;"
-                            [ngClass]="(appt.status | lowercase)  ?(appt.status | lowercase):'offline'" [title]="appt.status?appt.status:'Offline'" >
+                                [ngClass]="(appt.status | lowercase)  ?(appt.status | lowercase):'offline'"
+                                [title]="appt.status?appt.status:'Offline'">
 
                             </i>{{ appt.patientName}}</td>
                         <td>{{ appt.startTime}}</td>
@@ -71,20 +72,24 @@
                         <td> {{appt.source | translateOrgSpecific}}</td>
                         <td>
                             <span class="padright">
-                                <button *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect ) ||(appt.reconnect && (appt.status !='Available')) || ((appt.status !='Available') && checkAppointmentTime(appt)))"
+                                <button
+                                    *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect ) ||(appt.reconnect && (appt.status !='Available')) || ((appt.status !='Available') && checkAppointmentTime(appt)))"
                                     class="btn btn-apportis-tertiary btn-sm  grid-btn marg"
                                     style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
 
-                                <button *ngIf="checkAppointmentTime(appt) && !appt.reconnect  && appt.status =='Available'"
+                                <button
+                                    *ngIf="checkAppointmentTime(appt) && !appt.reconnect  && appt.status =='Available'"
                                     class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="connect(appt);"
                                     style="width: 100px !important;">Connect</button>
 
-                                <button *ngIf="appt.reconnect  && appt.status =='Available'" class="btn btn-apportis-tertiary btn-sm  grid-btn"
-                                    style="width: 100px !important;" (click)="Reconnect(appt);">Reconnect</button>
+                                <button *ngIf="appt.reconnect  && appt.status =='Available'"
+                                    class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
+                                    (click)="Reconnect(appt);">Reconnect</button>
                             </span>
                             <span>
 
-                                <button *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect ) ||(appt.reconnect && (appt.status !='Available')) || ((appt.status !='Available') && checkAppointmentTime(appt)))"
+                                <button
+                                    *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect ) ||(appt.reconnect && (appt.status !='Available')) || ((appt.status !='Available') && checkAppointmentTime(appt)))"
                                     class="btn btn-apportis-tertiary btn-sm  grid-btn margintop "
                                     style="width: 100px !important;" (click)="cancelAppointment(appt);">Cancel</button>
 
@@ -226,7 +231,7 @@
                     <tr>
                         <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
                         <th scope="col">{{'Case' | translateOrgSpecific}}</th>
-                        <th scope="col">{{'County' | translateOrgSpecific}}</th>
+                        <!-- <th scope="col">{{'County' | translateOrgSpecific}}</th> -->
                         <th scope="col">{{'Client' | translateOrgSpecific}}</th>
                         <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
                         <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
@@ -246,53 +251,60 @@
                                 <div> {{ appt.issueCgy}}</div>
                             </ng-template>
 
-                            <div style="cursor: pointer;width: 135px;" class="wrap-text" [ngbTooltip]="CategorytoolTip">
+                            <div style="cursor: pointer;width: 120px;" class="wrap-text" [ngbTooltip]="CategorytoolTip">
                                 {{ appt.issueCgy}}
                             </div>
 
                         </td>
+                      
                         <td>
                             <ng-template #CountyTooltip>
-                                <div> {{ appt.county}}</div>
+                                <div> {{ appt.patientName}}</div>
                             </ng-template>
+                            <div [ngbTooltip]="CountyTooltip" class="wrap-text" style="cursor: pointer;width: 150px;">
+                                <i class="fas fa-circle" style="padding-right: 5px;"
+                                    [ngClass]="(appt.status | lowercase)  ?(appt.status | lowercase):'offline'"
+                                    [title]="appt.status?appt.status:'Offline'"></i> <a
+                                    href="app/user/participant-profile/{{appt.patientId}}"
+                                    style="text-decoration: underline;" class="grid-link mr-2">
 
-                            <div style="cursor: pointer;width: 75px;" class="wrap-text" [ngbTooltip]="CountyTooltip">
-                                {{ appt.county}}
+                                    {{ appt.patientName}}
+                                </a>
                             </div>
                         </td>
-                        <td> <i class="fas fa-circle" style="padding-right: 5px;"
-                            [ngClass]="(appt.status | lowercase)  ?(appt.status | lowercase):'offline'" [title]="appt.status?appt.status:'Offline'"></i> <a href="app/user/participant-profile/{{appt.patientId}}"
-                                style="text-decoration: underline;" class="grid-link mr-2">
-                                {{ appt.patientName}} </a></td>
-
-
-                             
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
 
                         <td>
+                            <div>
+                                <div *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect ) ||(appt.reconnect && (appt.status !='Available')) || ((appt.status !='Available') && checkAppointmentTime(appt)))" 
+                                 style="float: left; padding-right: 7px; padding-bottom: 5px;">
+                                    <button
+                                        class="btn btn-apportis-tertiary btn-sm  grid-btn btn-marg"
+                                        style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
+                                </div>
+                                <div style="float: left; "  *ngIf="checkAppointmentTime(appt) && !appt.reconnect && appt.status =='Available'">
+                                    <button
+                                       
+                                        class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="connect(appt);"
+                                        style="width: 100px !important;">Connect</button>
+                                </div>
+                                <div style="float: left; " *ngIf="appt.reconnect &&   appt.status =='Available'">
+                                    <button 
+                                        class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                        style="width: 100px !important;" (click)="Reconnect(appt);">Reconnect</button>
 
+                                </div>
+                                <div style="float: left;" *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect ) ||(appt.reconnect && (appt.status !='Available')) || ((appt.status !='Available') && checkAppointmentTime(appt)))">
+                                    <button
+                                        class="btn btn-apportis-tertiary btn-sm  grid-btn  "
+                                        style="width: 100px !important;"
+                                        (click)="cancelAppointment(appt);">Cancel</button>
 
-                            <span class="padright">
-                                <button *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect ) ||(appt.reconnect && (appt.status !='Available')) || ((appt.status !='Available') && checkAppointmentTime(appt)))"
-                                    class="btn btn-apportis-tertiary btn-sm  grid-btn btn-marg"
-                                    style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
-                                <button *ngIf="checkAppointmentTime(appt) && !appt.reconnect && appt.status =='Available'"
-                                    class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="connect(appt);"
-                                    style="width: 100px !important;">Connect</button>
+                                </div>
 
-                                <button *ngIf="appt.reconnect &&   appt.status =='Available'" class="btn btn-apportis-tertiary btn-sm  grid-btn"
-                                    style="width: 100px !important;" (click)="Reconnect(appt);">Reconnect</button>
+                            </div>
 
-                            </span>
-                            <span>
-
-                                <button *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect ) ||(appt.reconnect && (appt.status !='Available')) || ((appt.status !='Available') && checkAppointmentTime(appt)))"
-                                    class="btn btn-apportis-tertiary btn-sm  grid-btn margintop "
-                                    style="width: 100px !important;" (click)="cancelAppointment(appt);">Cancel</button>
-
-
-                            </span>
 
                         </td>
                     </tr>
