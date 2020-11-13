@@ -188,7 +188,7 @@
     "PleaseKeepNoteOfTheBelow": "Please keep note of the below",
     "RequestCodeForYourSubsequentSession": " request code for your subsequent session",
     "ClinicianSnoozedTheCall": "Case manager is busy, please try again after sometimes",
-    "UnableConnectContactAdministrator": "Unable to connect. Please contact administrator.",
+    "UnableConnectContactAdministrator": "Oops! something wrong with your internet connection, please logout and login again.",
     "Users": "Users",
     "FirstName": "First Name",
     "LastName": "Last Name",
