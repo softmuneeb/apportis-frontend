@@ -11,7 +11,7 @@ import { checkininfo } from '../checkin-info';
 import { NotifierService } from 'angular-notifier';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable, Subscription } from 'rxjs';
 import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.component';
 import { DatePipe } from '@angular/common';
@@ -63,7 +63,7 @@ export class PatientCheckinComponent implements OnInit {
   clinicScheduleInfo: any;
   btnDisable: boolean = false;
   isHoliday: boolean = false;
-
+  private waitingRoomListUpdate: Subscription;
 
   constructor(private router: Router,
     private adminService: AdminService,
@@ -119,6 +119,15 @@ export class PatientCheckinComponent implements OnInit {
           connected.unsubscribe();
       }
     });
+
+    this.waitingRoomListUpdate = Observable.interval(30000).subscribe(
+      (val) => {
+        //hide laoding spinner
+        this.userService.isSpinnerHide.next(true);
+        this.checkInInfo();
+
+      }
+    );
   }
 
   getUserdetails() {
@@ -144,11 +153,12 @@ export class PatientCheckinComponent implements OnInit {
     const waitingroomlevel = this.orgDetails.waitingRoomlevel
     const patientId = this.appUserdata.apportisUserId;
     this.checkinService.getCheckInInfo(patientId, waitingroomlevel).subscribe((info: any) => {
-      this.usercheckininfo = info;
+       //show loading spinner
+       this.userService.isSpinnerHide.next(false);
 
+      this.usercheckininfo = info;
       this.clinicianid = info.clinicianId;
       this.clinicId = info.clinicId;
-
       if (info.clinicianId != null) {
         this.is_availabel_checkininfo = true;
       }

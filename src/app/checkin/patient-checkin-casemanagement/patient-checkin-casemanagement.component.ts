@@ -3,6 +3,7 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
+import { Observable, Subscription } from 'rxjs';
 import { Constants } from 'src/app/app.constants';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
@@ -52,9 +53,9 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
   deleteConfirm: boolean = false;
   clinicianid: number;
   isAddCheckin: boolean = true;
-
   labelStyle: string;
-
+  private waitingRoomListUpdate: Subscription;
+  
   constructor(private router: Router,
     private adminService: AdminService,
     private appointmentService: AppointmentService,
@@ -103,6 +104,16 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
           connected.unsubscribe();
       }
     });
+
+    this.waitingRoomListUpdate = Observable.interval(30000).subscribe(
+      (val) => {
+        //hide laoding spinner
+        this.userService.isSpinnerHide.next(true);
+        this.checkInInfo();
+
+      }
+    );
+    
   }
 
 
@@ -167,6 +178,9 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
     const patientId = this.appUserdata.apportisUserId;
     this.checkinService.getCheckInInfo(patientId, waitingroomlevel).subscribe((info: any) => {
       if (info) {
+         //show loading spinner
+         this.userService.isSpinnerHide.next(false);
+
         this.usercheckininfo = info;
         this.clinicianid = info.clinicianId;
         this.clinicId = info.clinicId;

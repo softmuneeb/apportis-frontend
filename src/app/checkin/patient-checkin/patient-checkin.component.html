@@ -82,7 +82,7 @@
           </thead>
           <tbody>
             <td style="padding-left: 10px;"> {{usercheckininfo.clinicName}} </td>
-            <td *ngIf="is_clinician_level_waiting_room || usercheckininfo.reconnect"><i class="fas fa-circle"  [ngClass]="(usercheckininfo.onlineStatus | lowercase) ? (usercheckininfo.onlineStatus | lowercase) :'offline'"></i> {{usercheckininfo.clinicianName}} </td>
+            <td *ngIf="is_clinician_level_waiting_room || usercheckininfo.reconnect"><i class="fas fa-circle"  [ngClass]="(usercheckininfo.onlineStatus | lowercase) ? (usercheckininfo.onlineStatus | lowercase) :'offline'" [title]="usercheckininfo.onlineStatus ? usercheckininfo.onlineStatus:'Offline'"></i> {{usercheckininfo.clinicianName}} </td>
             <td class="d-none d-sm-table-cell"> {{usercheckininfo.status}} </td>
             <!-- <td>{{usercheckininfo.queueSize}}</td> -->
             <td>{{usercheckininfo.position}} </td>

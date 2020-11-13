@@ -50,12 +50,12 @@
 
 
                             <td>
-                                <div *ngIf="!isCaseManagement"><i class="fas fa-circle"  [ngClass]="(pList.onlineStatus | lowercase) ? (pList.onlineStatus | lowercase) :'offline'"></i> {{pList.patientName}} </div>
+                                <div *ngIf="!isCaseManagement"><i class="fas fa-circle"  [ngClass]="(pList.onlineStatus | lowercase) ? (pList.onlineStatus | lowercase) :'offline'" [title]="pList.onlineStatus ? pList.onlineStatus:'Offline'"></i> {{pList.patientName}} </div>
 
-                                <div *ngIf="isCaseManagement"> <i class="fas fa-circle"  [ngClass]="(pList.onlineStatus | lowercase) ? (pList.onlineStatus | lowercase) :'offline'"></i><a
+                                <div *ngIf="isCaseManagement"> <i class="fas fa-circle"  [ngClass]="(pList.onlineStatus | lowercase) ? (pList.onlineStatus | lowercase) :'offline'" [title]="pList.onlineStatus ? pList.onlineStatus:'Offline'"></i><a
                                         href="app/user/participant-profile/{{pList.patientId}}"
                                         style="text-decoration: underline;" class="grid-link mr-2">
-                                        {{pList.patientName}} </a>
+                                         {{pList.patientName}} </a>
 
                                 </div>
                             </td>

@@ -93,9 +93,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
                   /// Update user status
                   this.userService.updateUserConnection().subscribe((info: any) => {
-                    console.log(info,'info')
                 });
-                
+
                 if (params['clinicianId'] != 'undefined' && params['clinicianId'] != undefined) {
                     this.clinicainId = params['clinicianId'];
                 }

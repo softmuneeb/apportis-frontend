@@ -32,7 +32,7 @@
                 {{ usercheckininfo.issueCgy}}
               </div>
             </td>
-            <td *ngIf="usercheckininfo.reconnect"><i class="fas fa-circle"  [ngClass]="(usercheckininfo.onlineStatus | lowercase) ? (usercheckininfo.onlineStatus | lowercase) :'offline'"></i>{{usercheckininfo.clinicianName}}</td>
+            <td *ngIf="usercheckininfo.reconnect"><i class="fas fa-circle"  [ngClass]="(usercheckininfo.onlineStatus | lowercase) ? (usercheckininfo.onlineStatus | lowercase) :'offline'" [title]="usercheckininfo.onlineStatus ? usercheckininfo.onlineStatus:'Offline'"></i> {{usercheckininfo.clinicianName}}</td>
             <td class="d-none d-sm-table-cell"  *ngIf="!usercheckininfo.reconnect">
               <ng-template #toolTipCounty>
                 <div> {{ usercheckininfo.countyNames}}</div>
