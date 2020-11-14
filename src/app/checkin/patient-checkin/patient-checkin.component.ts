@@ -153,8 +153,8 @@ export class PatientCheckinComponent implements OnInit {
     const waitingroomlevel = this.orgDetails.waitingRoomlevel
     const patientId = this.appUserdata.apportisUserId;
     this.checkinService.getCheckInInfo(patientId, waitingroomlevel).subscribe((info: any) => {
-       //show loading spinner
-       this.userService.isSpinnerHide.next(false);
+      //show loading spinner
+      this.userService.isSpinnerHide.next(false);
 
       this.usercheckininfo = info;
       this.clinicianid = info.clinicianId;
@@ -307,9 +307,11 @@ export class PatientCheckinComponent implements OnInit {
           this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
           this.checkInInfo();
         }
-        else if(data.onlineStatusError){
-          this.notifier.notify("error", this.translateOrgSpecific.transform("Clinician") + "is " + (data.OnlineStatus?data.OnlineStatus:'offline') +"Please wait...."  );
-
+        else if (data.onlineStatusError) {
+          if (data.onlineStatus != null && data.onlineStatus != undefined)
+            this.notifier.notify("error", this.translateOrgSpecific.transform("Clinician") + "  is  " + data.onlineStatus.toLowerCase() + ".");
+          else
+            this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianNotReadyMsg"));
         }
         else {
           if (this.apportisHubservice.isConnected) {
@@ -337,7 +339,7 @@ export class PatientCheckinComponent implements OnInit {
         this.userService.getUsername().subscribe((data) => {
           if (data) {
             const name = data.name;
-            this.router.navigate(['/app/clientvideo/show', this.sessionId, name, this.dbSessionId, this.waitingRoomId,this.clinicianid]);
+            this.router.navigate(['/app/clientvideo/show', this.sessionId, name, this.dbSessionId, this.waitingRoomId, this.clinicianid]);
           }
         });
       }

@@ -55,7 +55,7 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
   isAddCheckin: boolean = true;
   labelStyle: string;
   private waitingRoomListUpdate: Subscription;
-  
+
   constructor(private router: Router,
     private adminService: AdminService,
     private appointmentService: AppointmentService,
@@ -113,7 +113,7 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
 
       }
     );
-    
+
   }
 
 
@@ -178,8 +178,8 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
     const patientId = this.appUserdata.apportisUserId;
     this.checkinService.getCheckInInfo(patientId, waitingroomlevel).subscribe((info: any) => {
       if (info) {
-         //show loading spinner
-         this.userService.isSpinnerHide.next(false);
+        //show loading spinner
+        this.userService.isSpinnerHide.next(false);
 
         this.usercheckininfo = info;
         this.clinicianid = info.clinicianId;
@@ -331,16 +331,18 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
     this.waitingRoomId = element.waitingRoomId;
     this.userService.getSessionIdForReconnectWaitingRoom(element.waitingRoomId).subscribe((data) => {
       if (data) {
-        this.sessionId =  element.tokBoxSessionId;
+        this.sessionId = element.tokBoxSessionId;
         this.dbSessionId = data.sessionId;
         this.clinicianid = data.clinicianId;
         if (!data.isvalidSession) {
           this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
           this.checkInInfo();
         }
-        else if(data.onlineStatusError){
-          this.notifier.notify("error", this.translateOrgSpecific.transform("Clinician") + "is " + (data.OnlineStatus?data.OnlineStatus:'offline'));
-
+        else if (data.onlineStatusError) {
+          if (data.onlineStatus != null && data.onlineStatus != undefined)
+            this.notifier.notify("error", this.translateOrgSpecific.transform("Clinician") + "  is " + data.onlineStatus.toLowerCase() + ".");
+          else
+            this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianNotReadyMsg"));
         }
         else {
           if (this.apportisHubservice.isConnected) {
@@ -368,7 +370,7 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
         this.userService.getUsername().subscribe((data) => {
           if (data) {
             const name = data.name;
-            this.router.navigate(['/app/clientvideo/show', this.sessionId, name, this.dbSessionId, this.waitingRoomId,this.clinicianid]);
+            this.router.navigate(['/app/clientvideo/show', this.sessionId, name, this.dbSessionId, this.waitingRoomId, this.clinicianid]);
           }
         });
       }

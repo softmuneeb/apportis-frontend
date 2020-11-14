@@ -146,15 +146,17 @@ export class PatientAppointmentListComponent implements OnInit {
     this.clinicianId = element.clinicianId;
     this.userService.getSessionIdForReconnect(element.clinicianId, element.appointmentId).subscribe((data) => {
       if (data) {
-        this.sessionId =  element.tokBoxSessionId;
+        this.sessionId = element.tokBoxSessionId;
         this.dbSessionId = data.sessionId;
         if (!data.isvalidSession) {
           this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
           this.getAppointmentList();
         }
-        else if(data.onlineStatusError){
-          this.notifier.notify("error", this.translateOrgSpecific.transform("Clinician") + "is " + (data.OnlineStatus?data.OnlineStatus:'offline') +"Please wait...."  );
-
+        else if (data.onlineStatusError) {
+          if (data.onlineStatus != null && data.onlineStatus != undefined)
+            this.notifier.notify("error", this.translateOrgSpecific.transform("Clinician") + "  is " + data.onlineStatus.toLowerCase() + ".");
+          else
+            this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianNotReadyMsg"));
         }
         else {
           if (this.apportisService.isConnected) {
@@ -181,14 +183,14 @@ export class PatientAppointmentListComponent implements OnInit {
     }
     if (this.isReconnect) {
       this.patientService.getReconnectToAppointmentByClient(this.clinicianId, this.userService.appointmentId, this.sessionId, this.dbSessionId, latitude, longitude).subscribe((info) => {
-        if(info){
-        this.userService.getUsername().subscribe((namedata) => {
-          this.router.navigate(['/app/clientvideo/show', this.sessionId, namedata.name,this.clinicianId]);
-        });
-      }
-      else{
-        this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianNotReadyMsg"));
-      }
+        if (info) {
+          this.userService.getUsername().subscribe((namedata) => {
+            this.router.navigate(['/app/clientvideo/show', this.sessionId, namedata.name, this.clinicianId]);
+          });
+        }
+        else {
+          this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianNotReadyMsg"));
+        }
       });
     }
     else {
