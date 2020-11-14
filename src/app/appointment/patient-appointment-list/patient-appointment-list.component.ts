@@ -59,8 +59,8 @@ export class PatientAppointmentListComponent implements OnInit {
     this.checkCaseManagementOrgansation();
     this.getUserRole();
     this.getAppointmentList();
-    //get  Scheduled appointment list  in every 30 seconds
-    this.appointmentListUpdate = Observable.interval(30000).subscribe(
+    //get  Scheduled appointment list  in every 15 seconds
+    this.appointmentListUpdate = Observable.interval(15000).subscribe(
       (val) => {
         //hide loading spinner
         this.userService.isSpinnerHide.next(true);
@@ -151,6 +151,10 @@ export class PatientAppointmentListComponent implements OnInit {
         if (!data.isvalidSession) {
           this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
           this.getAppointmentList();
+        }
+        else if(data.onlineStatusError){
+          this.notifier.notify("error", this.translateOrgSpecific.transform("Clinician") + "is " + (data.OnlineStatus?data.OnlineStatus:'offline') +"Please wait...."  );
+
         }
         else {
           if (this.apportisService.isConnected) {

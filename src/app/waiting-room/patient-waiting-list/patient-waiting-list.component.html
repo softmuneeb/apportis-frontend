@@ -19,7 +19,7 @@
                             <th scope="col">{{ 'Client' | translateOrgSpecific }}</th>
                             <th scope="col" *ngIf="!isCaseManagement"> {{ 'ClinicName' | translateOrgSpecific }} </th>
                             <th scope="col">{{ 'CheckInTime' | translateOrgSpecific }} </th>
-                            <th scope="col"> {{ 'Action' | translateOrgSpecific }}</th>
+                            <th scope="col">{{ 'Action' | translateOrgSpecific }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -50,12 +50,16 @@
 
 
                             <td>
-                                <div *ngIf="!isCaseManagement"><i class="fas fa-circle"  [ngClass]="(pList.onlineStatus | lowercase) ? (pList.onlineStatus | lowercase) :'offline'" [title]="pList.onlineStatus ? pList.onlineStatus:'Offline'"></i> {{pList.patientName}} </div>
+                                <div *ngIf="!isCaseManagement"><i class="fas fa-circle" style="padding-right: 6px;"
+                                        [ngClass]="(pList.onlineStatus | lowercase) ? (pList.onlineStatus | lowercase) :'offline'"
+                                        [title]="pList.onlineStatus ? pList.onlineStatus:'Offline'"></i>{{pList.patientName}} </div>
 
-                                <div *ngIf="isCaseManagement"> <i class="fas fa-circle"  [ngClass]="(pList.onlineStatus | lowercase) ? (pList.onlineStatus | lowercase) :'offline'" [title]="pList.onlineStatus ? pList.onlineStatus:'Offline'"></i><a
+                                <div *ngIf="isCaseManagement"> <i class="fas fa-circle" style="padding-right: 6px;"
+                                        [ngClass]="(pList.onlineStatus | lowercase) ? (pList.onlineStatus | lowercase) :'offline'"
+                                        [title]="pList.onlineStatus ? pList.onlineStatus:'Offline'"></i><a
                                         href="app/user/participant-profile/{{pList.patientId}}"
-                                        style="text-decoration: underline;" class="grid-link mr-2">
-                                         {{pList.patientName}} </a>
+                                        style="text-decoration: underline;" class="grid-link mr-2">{{pList.patientName}}
+                                    </a>
 
                                 </div>
                             </td>
@@ -63,18 +67,31 @@
                             <td>{{pList.checkinTime | date: 'MMM d, y, h:mm:ss a'}}</td>
                             <td>
                                 <span class="padright">
+                                    <div *ngIf="(pList.reconnect && (pList.onlineStatus !='Available')) ">
+                                        <label>
+                                            {{ 'Client' | translateOrgSpecific }} is {{pList.onlineStatus?pList.onlineStatus:'Offline' | lowercase}}. Please wait...
+                                        </label>
+                                    </div>
+                                    <div *ngIf="(!pList.reconnect && (pList.onlineStatus !='Available')) ">
+                                        <label>
+                                            {{ 'Client' | translateOrgSpecific }} is {{pList.onlineStatus?pList.onlineStatus:'Offline' | lowercase}}. Please wait...
+                                        </label>
+                                    </div>
 
-                                    <button *ngIf="!pList.reconnect && pList.onlineStatus == 'Available'" class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
+                                    <button *ngIf="!pList.reconnect && pList.onlineStatus == 'Available'"
+                                        class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                        style="width: 100px !important;"
                                         (click)="connect(pList);">{{ 'Connect' | translateOrgSpecific }}</button>
 
                                 </span>
                                 <span>
 
-                                    <button *ngIf="pList.reconnect && pList.onlineStatus == 'Available'" class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
-                                    (click)="Reconnect(pList)">Reconnect</button>
+                                    <button *ngIf="pList.reconnect && pList.onlineStatus == 'Available'"
+                                        class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                        style="width: 100px !important;" (click)="Reconnect(pList)">Reconnect</button>
 
                                 </span>
-                            
+
 
 
                             </td>

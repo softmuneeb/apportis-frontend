@@ -120,7 +120,7 @@ export class PatientCheckinComponent implements OnInit {
       }
     });
 
-    this.waitingRoomListUpdate = Observable.interval(30000).subscribe(
+    this.waitingRoomListUpdate = Observable.interval(15000).subscribe(
       (val) => {
         //hide laoding spinner
         this.userService.isSpinnerHide.next(true);
@@ -306,6 +306,10 @@ export class PatientCheckinComponent implements OnInit {
         if (!data.isvalidSession) {
           this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
           this.checkInInfo();
+        }
+        else if(data.onlineStatusError){
+          this.notifier.notify("error", this.translateOrgSpecific.transform("Clinician") + "is " + (data.OnlineStatus?data.OnlineStatus:'offline') +"Please wait...."  );
+
         }
         else {
           if (this.apportisHubservice.isConnected) {
