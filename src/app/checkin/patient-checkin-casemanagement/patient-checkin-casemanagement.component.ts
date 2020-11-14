@@ -339,7 +339,7 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
           this.checkInInfo();
         }
         else if(data.onlineStatusError){
-          this.notifier.notify("error", this.translateOrgSpecific.transform("Clinician") + "is " + (data.OnlineStatus?data.OnlineStatus:'offline')+". Please wait...."  );
+          this.notifier.notify("error", this.translateOrgSpecific.transform("Clinician") + "is " + (data.OnlineStatus?data.OnlineStatus:'offline'));
 
         }
         else {

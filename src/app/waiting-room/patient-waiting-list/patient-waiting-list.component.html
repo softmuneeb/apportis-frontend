@@ -68,13 +68,13 @@
                             <td>
                                 <span class="padright">
                                     <div *ngIf="(pList.reconnect && (pList.onlineStatus !='Available')) ">
-                                        <label>
-                                            {{ 'Client' | translateOrgSpecific }} is {{pList.onlineStatus?pList.onlineStatus:'Offline' | lowercase}}. Please wait...
+                                        <label class="status-notavail-text">
+                                            {{ 'Client' | translateOrgSpecific }} is {{pList.onlineStatus?pList.onlineStatus:'Offline' | lowercase}}
                                         </label>
                                     </div>
                                     <div *ngIf="(!pList.reconnect && (pList.onlineStatus !='Available')) ">
-                                        <label>
-                                            {{ 'Client' | translateOrgSpecific }} is {{pList.onlineStatus?pList.onlineStatus:'Offline' | lowercase}}. Please wait...
+                                        <label class="status-notavail-text">
+                                            {{ 'Client' | translateOrgSpecific }} is {{pList.onlineStatus?pList.onlineStatus:'Offline' | lowercase}}
                                         </label>
                                     </div>
 

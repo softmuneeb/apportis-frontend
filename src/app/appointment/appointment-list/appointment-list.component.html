@@ -79,8 +79,8 @@
                                         style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
                                 </div>
                                 <div *ngIf= "appt.reconnect && (appt.status !='Available') ">
-                                    <label>
-                                        {{ 'Client' | translateOrgSpecific }} is {{appt.status?appt.status:'Offline' | lowercase}}. Please wait...
+                                    <label class="status-notavail-text">
+                                        {{ 'Client' | translateOrgSpecific }} is {{appt.status?appt.status:'Offline' | lowercase}}
                                     </label>
                                 </div>
                                 <div style="float: left; "  *ngIf="checkAppointmentTime(appt) && !appt.reconnect && appt.status =='Available'">
@@ -294,8 +294,8 @@
                                        style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
                                </div>
                                <div *ngIf= "appt.reconnect && (appt.status !='Available')  ">
-                                   <label>
-                                       {{ 'Client' | translateOrgSpecific }} is {{appt.status?appt.status:'Offline' | lowercase}}. Please wait...
+                                   <label class="status-notavail-text">
+                                       {{ 'Client' | translateOrgSpecific }} is {{appt.status?appt.status:'Offline' | lowercase}}
                                    </label>
                                </div>
                                 <div style="float: left; "  *ngIf="checkAppointmentTime(appt) && !appt.reconnect && appt.status =='Available'">

@@ -724,3 +724,7 @@ font-size: 17px;
     .offline{
         color: Grey !important;
     }
+
+    .status-notavail-text{
+        font-size: 12px;
+    }
