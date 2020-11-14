@@ -83,15 +83,16 @@
               <div class="col-md-3 form-group required">
                 <label class="control-label label-page">{{ 'DateOfBirth' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-7 form-group">
+              <div class="col-md-7 form-group required">
                 <div class="input-group">
-                  <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
-                    [(ngModel)]="userInfo.dob" [ngModelOptions]="{standalone: true}">
+                  <input type="text" required placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
+                    [(ngModel)]="userInfo.dob"  #dob="ngModel" name="dob">
                   <div class="input-group-append cal-icon">
-                    <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()"
+                    <img src="../../assets/calendar-normal.png" class="date-icon-cal" (click)="d.toggle()"
                       type="button">
                   </div>
                 </div>
+
               </div>
             </div>
             <div class="row">

@@ -21,7 +21,7 @@ import { UserInfo } from '../../UserInfo';
 export class EditProfileComponent implements OnInit {
   modalOption: NgbModalOptions = {};
   userDoclist: any[] = [];
-
+  dob:any;
   userInfo: UserInfo = new UserInfo();
   userId: any = 0;
   countylist: any;
@@ -124,7 +124,7 @@ export class EditProfileComponent implements OnInit {
           this.is_image_available = true;
           this.profileimgurl = result.profileUrl
         }
-        this.userInfo.dob = result.dob;
+        this.userInfo.dob = new Date(result.dob);
         this.userInfo.countyId = result.countyId;
         this.Defaultcaseid = result.caseId;
         this.DefaultCaseAnswerAndQuestion();
