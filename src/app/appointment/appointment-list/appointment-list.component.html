@@ -72,7 +72,7 @@
                         <td> {{appt.source | translateOrgSpecific}}</td>
                         <td>
                             <div>
-                                <div *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect )  || (appt.status !='Available') && checkAppointmentTime(appt))" 
+                                <div *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect )|| ((appt.status !='Available') && checkAppointmentTime(appt) && !appt.reconnect))" 
                                  style="float: left; padding-right: 7px; padding-bottom: 5px;">
                                     <button
                                         class="btn btn-apportis-tertiary btn-sm  grid-btn btn-marg"
@@ -95,7 +95,7 @@
                                         style="width: 100px !important;" (click)="Reconnect(appt);">Reconnect</button>
 
                                 </div>
-                                <div style="float: left;" *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect ) || ((appt.status !='Available') && checkAppointmentTime(appt)))">
+                                <div style="float: left;" *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect )|| ((appt.status !='Available') && checkAppointmentTime(appt) && !appt.reconnect))">
                                     <button
                                         class="btn btn-apportis-tertiary btn-sm  grid-btn  "
                                         style="width: 100px !important;"
@@ -274,7 +274,7 @@
                                 <div> {{ appt.patientName}}</div>
                             </ng-template>
                             <div [ngbTooltip]="CountyTooltip" class="wrap-text" style="cursor: pointer;width: 150px;">
-                                <i class="fas fa-circle" style="padding-right: 5px;"
+                                <i class="fas fa-circle" style="padding-right: 7px;"
                                     [ngClass]="(appt.status | lowercase)  ?(appt.status | lowercase):'offline'"
                                     [title]="appt.status?appt.status:'Offline'"></i> <a
                                     href="app/user/participant-profile/{{appt.patientId}}"
@@ -287,13 +287,13 @@
 
                         <td>
                             <div>
-                                <div *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect )  || (appt.status !='Available') && checkAppointmentTime(appt))" 
+                                <div *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect )|| ((appt.status !='Available') && checkAppointmentTime(appt) && !appt.reconnect))" 
                                 style="float: left; padding-right: 7px; padding-bottom: 5px;">
                                    <button
                                        class="btn btn-apportis-tertiary btn-sm  grid-btn btn-marg"
                                        style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
                                </div>
-                               <div *ngIf= "appt.reconnect && (appt.status !='Available') ">
+                               <div *ngIf= "appt.reconnect && (appt.status !='Available')  ">
                                    <label>
                                        {{ 'Client' | translateOrgSpecific }} is {{appt.status?appt.status:'Offline' | lowercase}}. Please wait...
                                    </label>
@@ -310,7 +310,7 @@
                                         style="width: 100px !important;" (click)="Reconnect(appt);">Reconnect</button>
 
                                 </div>
-                                <div style="float: left;" *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect )  || ((appt.status !='Available') && checkAppointmentTime(appt)))">
+                                <div style="float: left;" *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect )|| ((appt.status !='Available') && checkAppointmentTime(appt) && !appt.reconnect))">
                                     <button
                                         class="btn btn-apportis-tertiary btn-sm  grid-btn  "
                                         style="width: 100px !important;"
