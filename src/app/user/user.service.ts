@@ -153,6 +153,12 @@ public OrgName=new BehaviorSubject<string>(null);
   getSessionItem(key:string){
     return localStorage.getItem(key);
   }
+  setSessionStorageItem(item:string,key:string){
+    sessionStorage.setItem(key, item);
+  }
+  getSessionStorageItem(key:string){
+    return sessionStorage.getItem(key);
+  }
   getUserToken(token: string) {
     return this.http.get(this.userApiUrl + "/validation/" + token);
   }

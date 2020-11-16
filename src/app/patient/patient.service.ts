@@ -261,4 +261,13 @@ export class PatientService {
     public noResponseFromClient(clinicianId,isAppointment) {
         return this.http.get(this.baseUrl + '/patient/client/noresponse?clinicianId=' + clinicianId + '&isAppointment='+ isAppointment);
     }
+    onclosedevent(userId,isClient,dbsessionId){
+        fetch(this.baseUrl + "/patient/unRregisterUser?userId="+userId+"&isClient="+isClient+"&sessionId="+dbsessionId,{
+         method:"GET",
+         headers:{
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+         },
+         keepalive:true
+        })
+      }
 }

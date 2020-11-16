@@ -122,6 +122,8 @@ export class CaseManagementVideoComponent implements OnInit {
             }
             if (params['s_id'] != 'undefined' && params['s_id'] != undefined) {
               this.s_id = params['s_id']
+              //set db sessionId into 
+              this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
             } else {
               this.s_id = 0;
             }
@@ -196,6 +198,8 @@ export class CaseManagementVideoComponent implements OnInit {
                   if(this.s_id==undefined || this.s_id==0 ){
                     console.log(this.s_id)
                     this.s_id = sessionId;
+                    //set db sessionId into 
+                    this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
                   }
                   this.patientService.getPatientNote(this.s_id).subscribe(
                     (note: any) => {

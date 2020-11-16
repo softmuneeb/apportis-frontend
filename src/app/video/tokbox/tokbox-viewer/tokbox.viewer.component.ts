@@ -12,6 +12,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { WaitingRoomService } from 'src/app/waiting-room/waiting-room.service';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
+import { Constants } from 'src/app/app.constants';
 const initLayoutContainer = require('opentok-layout-js');
 const options = {
     maxRatio: 3 / 2,             // The narrowest ratio that will be used (default 2x3)
@@ -70,7 +71,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
     waitingRoomId: number = 0;
     meetingdisconnected = false;
     isAudioOnly: boolean = false;
-    enableWaitingSign:boolean=true;
+    enableWaitingSign: boolean = true;
+    isRefreshed=false;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -91,8 +93,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
             if (params['sessionId']) {
                 this.session_id = params['sessionId'];
 
-                  /// Update user status
-                  this.userService.updateUserConnection().subscribe((info: any) => {
+                /// Update user status
+                this.userService.updateUserConnection().subscribe((info: any) => {
                 });
                 if (params['clinicianId'] != 'undefined' && params['clinicianId'] != undefined) {
                     this.clinicainId = params['clinicianId'];
@@ -102,13 +104,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 }
                 if (params['s_id'] != 'undefined' && params['s_id'] != undefined) {
                     this.s_id = params['s_id'];
+                    //set db sessionId into 
+                    this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
                 }
                 ///get secretcode
                 if (this.apportisHubService.isConnected) {
                     this.apportisHubService.connection.on('helpNowSecretCode', (code: any) => {
                         this.secretCode = code;
                     });
-
                 }
 
                 if (params['name'] != 'undefined' && params['name'] != undefined) {
@@ -146,6 +149,12 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
                                             })
                                         });
+                                        this.apportisHubService.connection.on('BrowserClose', (objResult: any) => {
+                                            this.apportisHubService.connection.off('BrowserClose');
+                                            if (objResult) {
+                                                this.notifier.notify('error', this.orgSpecific.transform("ClinicianBrowserCloseMessage"));
+                                            }
+                                        });
                                     }
                                 }
 
@@ -174,11 +183,19 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         this.isAnonymous = true;
                     }
                 }
-
+                if (this.apportisHubService.isConnected) {
+                    this.apportisHubService.connection.on('SessionCode', (code: any, clinicianId: any) => {
+                        this.s_id = code;
+                        //set db sessionId into 
+                        this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
+                        this.clinicainId = clinicianId;
+                    });
+                }
                 ///clinician snooze the call
                 if (this.apportisHubService.isConnected) {
                     this.apportisHubService.connection.on('clinicianSnoozeAppointment', (obj: any) => {
                         this.apportisHubService.connection.off('clinicianSnoozeAppointment');
+                        this.isRefreshed=true;
                         if (obj) {
                             this.notifier.notify('error', this.orgSpecific.transform("ClinicianSnoozedTheCall"));
                             if (this.publisher)
@@ -192,13 +209,20 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         this.apportisHubService.connection.off('MeetingDisconnect');
                         if (objResult) {
                             this.meetingdisconnected = true;
+                            this.isRefreshed=true;
                             this.notifier.notify('error', "Call is completed by the " + host + ".");
                             this.ConfirmClose();
                         }
                     });
-
+                    this.apportisHubService.connection.on('BrowserClose', (objResult: any) => {
+                        this.apportisHubService.connection.off('BrowserClose');
+                        if (objResult && !this.isRefreshed) {
+                            this.notifier.notify('error', this.orgSpecific.transform("ClinicianBrowserCloseMessage"));
+                        }
+                    });
                     this.apportisHubService.connection.on('NoResponse', (objResult: any, isAppointment: any) => {
                         this.apportisHubService.connection.off('NoResponse');
+                        this.isRefreshed=true;
                         if (objResult) {
                             this.notifier.notify('error', this.orgSpecific.transform("ClinicianNotResponseMsg"));
                             if (this.publisher)
@@ -230,7 +254,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                     window.location.replace('/error');
                                 }
                             }
-                            this.enableWaitingSign=false;
+                            this.enableWaitingSign = false;
                             this.streams.push(event.stream);
                             this.localStream = event.stream;
                             //set the layout
@@ -278,7 +302,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         // });
                     })
                         .then(() => this.tokboxService.connect().then(() => {
-                            if (this.session['isConnected']()){
+                            if (this.session['isConnected']()) {
                                 this.publisher.publish();
                             }
                             //this.enableWaitingSign=true;
@@ -366,6 +390,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 this.waitingRoomService.getDbSessionId(this.waitingRoomId, this.userService.appointmentId > 0 ? this.userService.appointmentId : 0).subscribe((info: any) => {
                     if (info > 0) {
                         this.s_id = info;
+                        //set db sessionId into 
+                        this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
                         this.updateDetails();
                     }
                     else {
@@ -377,6 +403,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 })
             }
 
+        }
+        else {
+            if (this.s_id > 0) {
+                if (!this.meetingdisconnected && !this.invitation) {
+                    this.patientService.clientDisconnected(this.clinicainId).subscribe((info: any) => {
+                    });
+                }
+            }
         }
         setTimeout(() => {
             if (_this.isAnonymous || _this.invitation) {

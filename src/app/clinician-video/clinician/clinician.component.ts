@@ -129,6 +129,8 @@ export class ClinicianComponent implements OnInit {
 
         if (params['s_id'] != 'undefined' && params['s_id'] != undefined) {
           this.s_id = params['s_id']
+          //set db sessionId into 
+          this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
         } else {
           this.s_id = 0;
         }
@@ -204,6 +206,9 @@ export class ClinicianComponent implements OnInit {
                 this.county = "";
               }
               this.s_id = sessionId;
+              //set db sessionId into 
+              this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
+              
               this.patientService.getPatientNote(this.s_id).subscribe(
                 (note: any) => {
                   this.getNotes(note);

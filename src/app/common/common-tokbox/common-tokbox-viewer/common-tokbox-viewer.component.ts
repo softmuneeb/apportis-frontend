@@ -69,6 +69,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   isAudioOnly: boolean = false;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   enableWaitingSign: boolean = true;
+  clientDisconnect=false;
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: CommonTokboxService
     , private userService: UserService
@@ -149,8 +150,11 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
         if (status && this.apportisHubservice.connection) {
           this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any, sessionId: any) => {
 
-            if (this.s_id == 0 || this.s_id == undefined)
+            if (this.s_id == 0 || this.s_id == undefined){
               this.s_id = sessionId;
+              //set db sessionId into 
+              this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
+            }
           });
           //client declined the call
 
@@ -167,9 +171,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
 
           });
           // ClientDisconnect call
-
           this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any) => {
             if (objResult) {
+                 this.clientDisconnect=true;
               if (this.waitingRoomId > 0) {
                 this.notifier.notify('error', this.orgSpecific.transform("Client") + " disconnected the call, the session has completed.");
                 if (this.publisher)
@@ -192,7 +196,16 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             }
           });
 
-
+          //browser close
+          this.apportisHubservice.connection.on('BrowserClose', (objResult: any,isClient:any,) => {
+            this.apportisHubservice.connection.off('BrowserClose');
+            if (objResult && !this.clientDisconnect) {
+            if(isClient)
+              this.notifier.notify('error', this.orgSpecific.transform("ClientBrowserCloseMessage"));
+            else
+              this.notifier.notify('error', this.orgSpecific.transform("AnonymousUserBrowserCloseMessage"));
+            }
+          });
           ///client did not responding
           this.apportisHubservice.connection.on('NoResponse', (objResult: any, isAppointment: any) => {
             this.apportisHubservice.connection.off('NoResponse');
@@ -301,6 +314,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       this.waitingRoomService.getDbSessionId(this.waitingRoomId, this.userService.appointmentId > 0 ? this.userService.appointmentId : 0).subscribe((info: any) => {
         if (info > 0) {
           this.s_id = info;
+          //set db sessionId into 
+          this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
           this.updateDetails();
         } else {
           if (this.patientId > 0) {
