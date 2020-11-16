@@ -19,6 +19,7 @@ import { MultipartyVideoModule } from '../multiparty-video/multiparty-video.modu
 import { InvitePopupComponent } from './invite-popup/invite-popup.component';
 import { CaseManagementVideoComponent } from './case-management-video/case-management-video.component';
 import { UserModule } from '../user/user.module';
+import { BackButtonDisableModule } from 'angular-disable-browser-back-button';
 
 
 
@@ -46,7 +47,11 @@ import { UserModule } from '../user/user.module';
     NgbModule,
     MatDialogModule,
     MatIconModule,
-    MultipartyVideoModule
+    MultipartyVideoModule,
+    BackButtonDisableModule.forRoot({
+      preserveScrollPosition: true
+    })
+
   ],
   exports: [ 
   ],
