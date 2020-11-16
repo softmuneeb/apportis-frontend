@@ -24,7 +24,7 @@
             </tr>
           </thead>
           <tbody>
-            <td>
+            <td style="width: 200px;">
               <ng-template #toolTipContent>
                 <div> {{ usercheckininfo.issueCgy}}</div>
               </ng-template>
@@ -33,7 +33,7 @@
                 {{ usercheckininfo.issueCgy}}
               </div>
             </td>
-            <td *ngIf="usercheckininfo.reconnect"><i class="fas fa-circle"
+            <td style="width: 250px;" *ngIf="usercheckininfo.reconnect"><i class="fas fa-circle"
                 [ngClass]="(usercheckininfo.onlineStatus | lowercase) ? (usercheckininfo.onlineStatus | lowercase) :'offline'"
                 [title]="usercheckininfo.onlineStatus ? usercheckininfo.onlineStatus:'Offline'"></i>
               {{usercheckininfo.clinicianName}}</td>
@@ -51,17 +51,22 @@
             <td>
               <div>
                 <div style="float: left; padding-right: 15px; padding-bottom: 6px;">
-                  <button class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
+                  <button class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 80px !important;"
                     (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
 
                 </div>
-                <div>
+                <div *ngIf="((usercheckininfo.reconnect && usercheckininfo.onlineStatus == 'Available')||( usercheckininfo.reconnect && usercheckininfo.patientSessionId == usercheckininfo.clinicianSessionId))">
                   <button
-                    *ngIf="((usercheckininfo.reconnect && usercheckininfo.onlineStatus == 'Available')||( usercheckininfo.reconnect && usercheckininfo.patientSessionId == usercheckininfo.clinicianSessionId))"
-                    class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important"
+                    
+                    class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 80px !important"
                     (click)="reconnect(usercheckininfo)">{{'Reconnect' | translateOrgSpecific}}</button>
 
                 </div>
+                <div *ngIf="(usercheckininfo.reconnect && ((usercheckininfo.onlineStatus !='Available' && usercheckininfo.onlineStatus!= 'Busy') ||(usercheckininfo.onlineStatus == 'Busy' && usercheckininfo.patientSessionId != usercheckininfo.clinicianSessionId ) )) ">
+                  <label class="status-notavail-text">
+                      {{ 'Client' | translateOrgSpecific }} is {{usercheckininfo.onlineStatus?usercheckininfo.onlineStatus:'Offline' | lowercase}}
+                  </label>
+              </div>
               </div>
 
 

@@ -80,39 +80,38 @@
               <th scope="col" *ngIf="is_clinician_level_waiting_room || usercheckininfo.reconnect">
                 {{ 'Clinician' | translateOrgSpecific }} </th>
               <th scope="col" class="d-none d-sm-table-cell">{{'Status' | translateOrgSpecific}} </th>
-              <!-- <th scope="col">Queue Size</th> -->
               <th scope="col"> {{'Position' | translateOrgSpecific}}</th>
               <th scope="col">{{'Action' | translateOrgSpecific}}</th>
             </tr>
           </thead>
           <tbody>
-            <td style="padding-left: 10px;"> {{usercheckininfo.clinicName}} </td>
-            <td *ngIf="is_clinician_level_waiting_room || usercheckininfo.reconnect"><i class="fas fa-circle"
+            <td style="padding-left: 10px; width: 200px;"> {{usercheckininfo.clinicName}} </td>
+            <td style="width: 300px;" *ngIf="is_clinician_level_waiting_room || usercheckininfo.reconnect"><i class="fas fa-circle"
                 [ngClass]="(usercheckininfo.onlineStatus | lowercase) ? (usercheckininfo.onlineStatus | lowercase) :'offline'"
                 [title]="usercheckininfo.onlineStatus ? usercheckininfo.onlineStatus:'Offline'"></i>
               {{usercheckininfo.clinicianName}} </td>
             <td class="d-none d-sm-table-cell"> {{usercheckininfo.status}} </td>
-            <!-- <td>{{usercheckininfo.queueSize}}</td> -->
             <td>{{usercheckininfo.position}} </td>
             <td>
               <div>
                 <div style="float: left; padding-right: 15px; padding-bottom: 5px;">
-                  <button class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
+                  <button class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 80px !important;"
                     (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
 
                 </div>
-                <div>
+                <div *ngIf="((usercheckininfo.reconnect && usercheckininfo.onlineStatus == 'Available') ||( usercheckininfo.reconnect && usercheckininfo.patientSessionId == usercheckininfo.clinicianSessionId) )">
                   <button
-                    *ngIf="((usercheckininfo.reconnect && usercheckininfo.onlineStatus == 'Available') ||( usercheckininfo.reconnect && usercheckininfo.patientSessionId == usercheckininfo.clinicianSessionId) )"
-                    class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important"
+                    class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 80px !important"
                     (click)="reconnect(usercheckininfo)">{{'Reconnect' | translateOrgSpecific}}</button>
 
                 </div>
+                <div *ngIf="(usercheckininfo.reconnect && ((usercheckininfo.onlineStatus !='Available' && usercheckininfo.onlineStatus!= 'Busy') ||(usercheckininfo.onlineStatus == 'Busy' && usercheckininfo.patientSessionId != usercheckininfo.clinicianSessionId ) )) ">
+                  <label class="status-notavail-text">
+                      {{ 'Client' | translateOrgSpecific }} is {{usercheckininfo.onlineStatus?usercheckininfo.onlineStatus:'Offline' | lowercase}}
+                  </label>
               </div>
-              <!-- <a *ngIf="usercheckininfo.reconnect" title="Re-connect" class="grid-link mr-2">
-                  <span class="reconnect-icon"><i class="fas fa-video 7x" aria-hidden="true"
-                      (click)="reconnect(usercheckininfo)"></i></span>
-                </a> -->
+              </div>
+           
             </td>
           </tbody>
         </table>

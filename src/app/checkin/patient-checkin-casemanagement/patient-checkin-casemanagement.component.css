@@ -52,7 +52,7 @@
 
 .colwidth{
   cursor: pointer;
-  width: 135px;
+  width: 120px;
 }
 
 @media  (max-width: 768px){
@@ -117,3 +117,12 @@
     }
         
     }
+
+    table.table tr th {
+
+      padding: 10px 10px 5px 10px;
+  }
+  table.table td th {
+
+    padding: 10px 10px 5px 10px;
+}
