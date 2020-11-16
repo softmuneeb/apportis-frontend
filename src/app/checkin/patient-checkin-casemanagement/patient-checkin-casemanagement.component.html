@@ -64,7 +64,7 @@
                 </div>
                 <div *ngIf="(usercheckininfo.reconnect && ((usercheckininfo.onlineStatus !='Available' && usercheckininfo.onlineStatus!= 'Busy') ||(usercheckininfo.onlineStatus == 'Busy' && usercheckininfo.patientSessionId != usercheckininfo.clinicianSessionId ) )) ">
                   <label class="status-notavail-text">
-                      {{ 'Client' | translateOrgSpecific }} is {{usercheckininfo.onlineStatus?usercheckininfo.onlineStatus:'Offline' | lowercase}}
+                      {{ 'Clinician' | translateOrgSpecific }} is {{usercheckininfo.onlineStatus?usercheckininfo.onlineStatus:'Offline' | lowercase}}
                   </label>
               </div>
               </div>
