@@ -66,6 +66,7 @@ export class Constants {
     public static Past = "Past";
     public static Cancelled = "Cancelled";
     public static Scheduled = "Scheduled";
+    public static Busy = "Busy";
 
 
 }

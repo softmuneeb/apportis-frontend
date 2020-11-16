@@ -72,32 +72,33 @@
                         <td> {{appt.source | translateOrgSpecific}}</td>
                         <td>
                             <div>
-                                <div *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect )|| ((appt.status !='Available') && checkAppointmentTime(appt) && !appt.reconnect))" 
-                                 style="float: left; padding-right: 7px; padding-bottom: 5px;">
-                                    <button
-                                        class="btn btn-apportis-tertiary btn-sm  grid-btn btn-marg"
+                                <div *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect )|| ((appt.status !='Available') && checkAppointmentTime(appt) && !appt.reconnect))"
+                                    style="float: left; padding-right: 7px; padding-bottom: 5px;">
+                                    <button class="btn btn-apportis-tertiary btn-sm  grid-btn btn-marg"
                                         style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
                                 </div>
-                                <div *ngIf= "appt.reconnect && (appt.status !='Available') ">
+                                <div
+                                    *ngIf="(appt.reconnect &&( (appt.status !='Available' && appt.status !='Busy' ) || (appt.status =='Busy' && appt.patientSessionId != appt.clinicianSessionId )))  ">
+
                                     <label class="status-notavail-text">
-                                        {{ 'Client' | translateOrgSpecific }} is {{appt.status?appt.status:'Offline' | lowercase}}
+                                        {{ 'Client' | translateOrgSpecific }} is
+                                        {{appt.status?appt.status:'Offline' | lowercase}}
                                     </label>
                                 </div>
-                                <div style="float: left; "  *ngIf="checkAppointmentTime(appt) && !appt.reconnect && appt.status =='Available'">
-                                    <button
-                                       
-                                        class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="connect(appt);"
+                                <div style="float: left; "
+                                    *ngIf="checkAppointmentTime(appt) && !appt.reconnect && appt.status =='Available'">
+                                    <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="connect(appt);"
                                         style="width: 100px !important;">Connect</button>
                                 </div>
-                                <div style="float: left; " *ngIf="appt.reconnect &&   appt.status =='Available'">
-                                    <button 
-                                        class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                <div style="float: left; "
+                                    *ngIf="((appt.reconnect &&   appt.status =='Available') || (appt.reconnect &&   appt.status =='Busy' && appt.patientSessionId == appt.clinicianSessionId))">
+                                    <button class="btn btn-apportis-tertiary btn-sm  grid-btn"
                                         style="width: 100px !important;" (click)="Reconnect(appt);">Reconnect</button>
 
                                 </div>
-                                <div style="float: left;" *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect )|| ((appt.status !='Available') && checkAppointmentTime(appt) && !appt.reconnect))">
-                                    <button
-                                        class="btn btn-apportis-tertiary btn-sm  grid-btn  "
+                                <div style="float: left;"
+                                    *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect )|| ((appt.status !='Available') && checkAppointmentTime(appt) && !appt.reconnect))">
+                                    <button class="btn btn-apportis-tertiary btn-sm  grid-btn  "
                                         style="width: 100px !important;"
                                         (click)="cancelAppointment(appt);">Cancel</button>
 
@@ -107,7 +108,7 @@
 
 
                         </td>
-                   
+
                     </tr>
                 </tbody>
             </table>
@@ -268,7 +269,7 @@
                             </div>
 
                         </td>
-                      
+
                         <td>
                             <ng-template #CountyTooltip>
                                 <div> {{ appt.patientName}}</div>
@@ -287,32 +288,33 @@
 
                         <td>
                             <div>
-                                <div *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect )|| ((appt.status !='Available') && checkAppointmentTime(appt) && !appt.reconnect))" 
-                                style="float: left; padding-right: 7px; padding-bottom: 5px;">
-                                   <button
-                                       class="btn btn-apportis-tertiary btn-sm  grid-btn btn-marg"
-                                       style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
-                               </div>
-                               <div *ngIf= "appt.reconnect && (appt.status !='Available')  ">
-                                   <label class="status-notavail-text">
-                                       {{ 'Client' | translateOrgSpecific }} is {{appt.status?appt.status:'Offline' | lowercase}}
-                                   </label>
-                               </div>
-                                <div style="float: left; "  *ngIf="checkAppointmentTime(appt) && !appt.reconnect && appt.status =='Available'">
-                                    <button
-                                       
-                                        class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="connect(appt);"
+                                <div *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect )|| ((appt.status !='Available') && checkAppointmentTime(appt) && !appt.reconnect))"
+                                    style="float: left; padding-right: 7px; padding-bottom: 5px;">
+                                    <button class="btn btn-apportis-tertiary btn-sm  grid-btn btn-marg"
+                                        style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
+                                </div>
+                                <div
+                                    *ngIf="(appt.reconnect &&( (appt.status !='Available' && appt.status !='Busy' ) || (appt.status =='Busy' && appt.patientSessionId != appt.clinicianSessionId )))  ">
+                                    <label class="status-notavail-text">
+                                        {{ 'Client' | translateOrgSpecific }} is
+                                        {{appt.status?appt.status:'Offline' | lowercase}}
+                                    </label>
+                                </div>
+                                <div style="float: left; "
+                                    *ngIf="checkAppointmentTime(appt) && !appt.reconnect && appt.status =='Available'">
+                                    <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="connect(appt);"
                                         style="width: 100px !important;">Connect</button>
                                 </div>
-                                <div style="float: left; " *ngIf="appt.reconnect &&   appt.status =='Available'">
-                                    <button 
-                                        class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                <div style="float: left; "
+                                    *ngIf="((appt.reconnect &&   appt.status =='Available') || (appt.reconnect &&   appt.status =='Busy' && appt.patientSessionId == appt.clinicianSessionId))">
+
+                                    <button class="btn btn-apportis-tertiary btn-sm  grid-btn"
                                         style="width: 100px !important;" (click)="Reconnect(appt);">Reconnect</button>
 
                                 </div>
-                                <div style="float: left;" *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect )|| ((appt.status !='Available') && checkAppointmentTime(appt) && !appt.reconnect))">
-                                    <button
-                                        class="btn btn-apportis-tertiary btn-sm  grid-btn  "
+                                <div style="float: left;"
+                                    *ngIf="((!checkAppointmentTime(appt) && !appt.reconnect )|| ((appt.status !='Available') && checkAppointmentTime(appt) && !appt.reconnect))">
+                                    <button class="btn btn-apportis-tertiary btn-sm  grid-btn  "
                                         style="width: 100px !important;"
                                         (click)="cancelAppointment(appt);">Cancel</button>
 

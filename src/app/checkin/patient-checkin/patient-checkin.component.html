@@ -14,31 +14,35 @@
       <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="patientCheckinData.clinicId"
         [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]=clinicLabelPlaceHolder
         (change)="getClinicScheduleInfo($event)"></ejs-dropdownlist>
-        <div style="padding-top: 10px;">
+      <div style="padding-top: 10px;">
         <div *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && clinicScheduleInfo.scheduleTime">
-        <div>
-          <label [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} - Available hrs {{clinicScheduleInfo.scheduleTime}} today</label>
+          <div>
+            <label [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} - Available hrs
+              {{clinicScheduleInfo.scheduleTime}} today</label>
+          </div>
         </div>
-      </div>
 
-      <div *ngIf="clinicScheduleInfo && !clinicScheduleInfo.clinicStatus">
-        <div>
-          <label class="Closed">{{'NotAvailableToday' | translateOrgSpecific}}</label>
+        <div *ngIf="clinicScheduleInfo && !clinicScheduleInfo.clinicStatus">
+          <div>
+            <label class="Closed">{{'NotAvailableToday' | translateOrgSpecific}}</label>
+          </div>
         </div>
-      </div>
 
-      <div *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && !isHoliday && !clinicScheduleInfo.scheduleTime ">
-        <div>
-          <label><label [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} - {{'AvailableFullHours' | translateOrgSpecific}}</label></label>
+        <div
+          *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && !isHoliday && !clinicScheduleInfo.scheduleTime ">
+          <div>
+            <label><label [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} -
+                {{'AvailableFullHours' | translateOrgSpecific}}</label></label>
+          </div>
         </div>
-      </div>
 
-      <div *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && isHoliday">
-        <div>
-          <label><label [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} - {{'HolidayToday' | translateOrgSpecific}}</label></label>
+        <div *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && isHoliday">
+          <div>
+            <label><label [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} -
+                {{'HolidayToday' | translateOrgSpecific}}</label></label>
+          </div>
         </div>
       </div>
-    </div>
 
       <label class="error-label" *ngIf="is_error && !patientCheckinData.clinicId">*
         {{'PleaseChooseClinic' | translateOrgSpecific}} </label>
@@ -73,7 +77,8 @@
           <thead>
             <tr>
               <th scope="col" *ngIf="!isCaseManagement">{{'Clinic' | translateOrgSpecific}}</th>
-              <th scope="col" *ngIf="is_clinician_level_waiting_room || usercheckininfo.reconnect"> {{ 'Clinician' | translateOrgSpecific }} </th>
+              <th scope="col" *ngIf="is_clinician_level_waiting_room || usercheckininfo.reconnect">
+                {{ 'Clinician' | translateOrgSpecific }} </th>
               <th scope="col" class="d-none d-sm-table-cell">{{'Status' | translateOrgSpecific}} </th>
               <!-- <th scope="col">Queue Size</th> -->
               <th scope="col"> {{'Position' | translateOrgSpecific}}</th>
@@ -82,28 +87,33 @@
           </thead>
           <tbody>
             <td style="padding-left: 10px;"> {{usercheckininfo.clinicName}} </td>
-            <td *ngIf="is_clinician_level_waiting_room || usercheckininfo.reconnect"><i class="fas fa-circle"  [ngClass]="(usercheckininfo.onlineStatus | lowercase) ? (usercheckininfo.onlineStatus | lowercase) :'offline'" [title]="usercheckininfo.onlineStatus ? usercheckininfo.onlineStatus:'Offline'"></i> {{usercheckininfo.clinicianName}} </td>
+            <td *ngIf="is_clinician_level_waiting_room || usercheckininfo.reconnect"><i class="fas fa-circle"
+                [ngClass]="(usercheckininfo.onlineStatus | lowercase) ? (usercheckininfo.onlineStatus | lowercase) :'offline'"
+                [title]="usercheckininfo.onlineStatus ? usercheckininfo.onlineStatus:'Offline'"></i>
+              {{usercheckininfo.clinicianName}} </td>
             <td class="d-none d-sm-table-cell"> {{usercheckininfo.status}} </td>
             <!-- <td>{{usercheckininfo.queueSize}}</td> -->
             <td>{{usercheckininfo.position}} </td>
-            <td> 
+            <td>
               <div>
-<div style="float: left; padding-right: 15px; padding-bottom: 5px;" >
-  <button  class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
-                  (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
-                 
-</div>
-<div>
-  <button *ngIf="usercheckininfo.reconnect && usercheckininfo.onlineStatus == 'Available'" class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important"
-  (click)="reconnect(usercheckininfo)">{{'Reconnect' | translateOrgSpecific}}</button>
- 
-</div>
+                <div style="float: left; padding-right: 15px; padding-bottom: 5px;">
+                  <button class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
+                    (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
+
+                </div>
+                <div>
+                  <button
+                    *ngIf="((usercheckininfo.reconnect && usercheckininfo.onlineStatus == 'Available') ||( usercheckininfo.reconnect && usercheckininfo.patientSessionId == usercheckininfo.clinicianSessionId) )"
+                    class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important"
+                    (click)="reconnect(usercheckininfo)">{{'Reconnect' | translateOrgSpecific}}</button>
+
+                </div>
               </div>
-            <!-- <a *ngIf="usercheckininfo.reconnect" title="Re-connect" class="grid-link mr-2">
+              <!-- <a *ngIf="usercheckininfo.reconnect" title="Re-connect" class="grid-link mr-2">
                   <span class="reconnect-icon"><i class="fas fa-video 7x" aria-hidden="true"
                       (click)="reconnect(usercheckininfo)"></i></span>
                 </a> -->
-             </td>
+            </td>
           </tbody>
         </table>
         <div style="text-align: center;" *ngIf="!is_availabel_checkininfo">

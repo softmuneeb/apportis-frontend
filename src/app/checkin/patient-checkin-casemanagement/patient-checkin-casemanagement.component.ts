@@ -338,6 +338,9 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
           this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
           this.checkInInfo();
         }
+        else if (data.onlineStatusError && data.onlineStatus == 'Busy' && element.patientSessionId == element.clinicianSessionId) {
+          this.GetCurrentPosition();
+        }
         else if (data.onlineStatusError) {
           if (data.onlineStatus != null && data.onlineStatus != undefined)
             this.notifier.notify("error", this.translateOrgSpecific.transform("Clinician") + "  is " + data.onlineStatus.toLowerCase() + ".");
@@ -345,18 +348,24 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
             this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianNotReadyMsg"));
         }
         else {
-          if (this.apportisHubservice.isConnected) {
-            navigator.geolocation.getCurrentPosition(this.sendConnect.bind(this), () => {
-              this.sendConnect(null);
-            }, { timeout: 3000 });
-          }
-          else {
-            this.msgbox.alert('', this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"));
-          }
+          this.GetCurrentPosition();
+
+
         }
       }
     });
   }
+  GetCurrentPosition() {
+    if (this.apportisHubservice.isConnected) {
+      navigator.geolocation.getCurrentPosition(this.sendConnect.bind(this), () => {
+        this.sendConnect(null);
+      }, { timeout: 3000 });
+    }
+    else {
+      this.msgbox.alert('', this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"));
+    }
+  }
+
 
   private sendConnect(position) {
     var latitude = 0;

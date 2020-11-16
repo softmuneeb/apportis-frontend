@@ -16,7 +16,6 @@ import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.component';
 import { DatePipe } from '@angular/common';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
-import { EmptyClinicsMsgPopoupComponent } from '../empty-clinics-msg-popoup/empty-clinics-msg-popoup.component';
 import { PatientService } from 'src/app/patient/patient.service';
 
 
@@ -307,6 +306,9 @@ export class PatientCheckinComponent implements OnInit {
           this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
           this.checkInInfo();
         }
+        else if (data.onlineStatusError && data.onlineStatus == 'Busy' && element.patientSessionId == element.clinicianSessionId) {
+          this.GetCurrentPosition();
+        }
         else if (data.onlineStatusError) {
           if (data.onlineStatus != null && data.onlineStatus != undefined)
             this.notifier.notify("error", this.translateOrgSpecific.transform("Clinician") + "  is  " + data.onlineStatus.toLowerCase() + ".");
@@ -314,18 +316,24 @@ export class PatientCheckinComponent implements OnInit {
             this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianNotReadyMsg"));
         }
         else {
-          if (this.apportisHubservice.isConnected) {
-            navigator.geolocation.getCurrentPosition(this.sendConnect.bind(this), () => {
-              this.sendConnect(null);
-            }, { timeout: 3000 });
-          }
-          else {
-            this.msgbox.alert('', this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"));
-          }
+          this.GetCurrentPosition();
         }
       }
     });
   }
+
+  GetCurrentPosition() {
+    if (this.apportisHubservice.isConnected) {
+      navigator.geolocation.getCurrentPosition(this.sendConnect.bind(this), () => {
+        this.sendConnect(null);
+      }, { timeout: 3000 });
+    }
+    else {
+      this.msgbox.alert('', this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"));
+    }
+
+  }
+
 
   private sendConnect(position) {
     var latitude = 0;

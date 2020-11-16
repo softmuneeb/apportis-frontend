@@ -68,29 +68,32 @@
                         <td class="d-none d-sm-table-cell"> {{appt.source | translateOrgSpecific }} </td>
                         <td>
                             <div>
-                                <div *ngIf="(!appt.reconnect) " style="float: left; padding-right: 5px;padding-bottom: 5px;">
-                                    <button 
-                                    class="btn btn-apportis-tertiary btn-sm  grid-btn marg"
-                                    style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
+                                <div *ngIf="(!appt.reconnect) "
+                                    style="float: left; padding-right: 5px;padding-bottom: 5px;">
+                                    <button class="btn btn-apportis-tertiary btn-sm  grid-btn marg"
+                                        style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
                                 </div>
-                                <div *ngIf="appt.reconnect && appt.status !='Available'">
-                                        <label class="status-notavail-text">
-                                            {{ 'Clinician' | translateOrgSpecific }} is {{appt.status?appt.status:'Offline' | lowercase}}
-                                        </label>
+                                <div
+                                    *ngIf="(appt.reconnect &&( (appt.status !='Available' && appt.status !='Busy' ) || (appt.status =='Busy' && appt.patientSessionId != appt.clinicianSessionId )))  ">
+
+                                    <label class="status-notavail-text">
+                                        {{ 'Clinician' | translateOrgSpecific }} is
+                                        {{appt.status?appt.status:'Offline' | lowercase}}
+                                    </label>
                                 </div>
-                                <div *ngIf="appt.reconnect && appt.status =='Available'" style="float: left;">
-                                    <button 
-                                    class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
-                                    (click)="Reconnect(appt);">Reconnect</button> 
+                                <div *ngIf="(appt.reconnect && (appt.status =='Available' || (appt.status =='Busy' && appt.patientSessionId == appt.clinicianSessionId) )) "
+                                    style="float: left;">
+                                    <button class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                        style="width: 100px !important;" (click)="Reconnect(appt);">Reconnect</button>
                                 </div>
                                 <div style="float: left;" *ngIf="(!appt.reconnect)">
-                                    <button 
-                                    class="btn btn-apportis-tertiary btn-sm  grid-btn  "
-                                    style="width: 100px !important;" (click)="cancelAppointment(appt)">Cancel</button>
+                                    <button class="btn btn-apportis-tertiary btn-sm  grid-btn  "
+                                        style="width: 100px !important;"
+                                        (click)="cancelAppointment(appt)">Cancel</button>
 
                                 </div>
                             </div>
-                            
+
 
 
                         </td>
@@ -212,8 +215,6 @@
                     <tr>
                         <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
                         <th scope="col" class="d-none d-sm-table-cell">{{'Case' | translateOrgSpecific}}</th>
-                        <!-- <th scope="col" class="d-none d-sm-table-cell">{{'County' | translateOrgSpecific}}</th> -->
-                        <!-- <th scope="col">{{'Clinic' | translateOrgSpecific}}</th> -->
                         <th scope="col">{{'Clinician' | translateOrgSpecific}}</th>
                         <th scope="col">{{ 'Action' | translateOrgSpecific }}</th>
 
@@ -252,25 +253,29 @@
 
                         <td>
                             <div>
-                                <div *ngIf="(!appt.reconnect) " style="float: left; padding-right: 5px;padding-bottom: 5px;">
-                                    <button 
-                                    class="btn btn-apportis-tertiary btn-sm  grid-btn marg"
-                                    style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
+                                <div *ngIf="(!appt.reconnect) "
+                                    style="float: left; padding-right: 5px;padding-bottom: 5px;">
+                                    <button class="btn btn-apportis-tertiary btn-sm  grid-btn marg"
+                                        style="width: 100px !important;" (click)="editAppointment(appt);">Edit</button>
                                 </div>
-                                <div *ngIf="appt.reconnect && appt.status !='Available'">
-                                        <label class="status-notavail-text">
-                                            {{ 'Clinician' | translateOrgSpecific }} is {{appt.status?appt.status:'Offline' | lowercase}}
-                                        </label>
+                                <div
+                                    *ngIf="(appt.reconnect &&( (appt.status !='Available' && appt.status !='Busy' ) || (appt.status =='Busy' && appt.patientSessionId != appt.clinicianSessionId )))  ">
+
+                                    <label class="status-notavail-text">
+                                        {{ 'Clinician' | translateOrgSpecific }} is
+                                        {{appt.status?appt.status:'Offline' | lowercase}}
+                                    </label>
                                 </div>
-                                <div *ngIf="appt.reconnect && appt.status =='Available'" style="float: left;">
-                                    <button 
-                                    class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 100px !important;"
-                                    (click)="Reconnect(appt);">Reconnect</button> 
+                                <div *ngIf="(appt.reconnect && (appt.status =='Available' || (appt.status =='Busy' && appt.patientSessionId == appt.clinicianSessionId) )) "
+                                    style="float: left;">
+
+                                    <button class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                        style="width: 100px !important;" (click)="Reconnect(appt);">Reconnect</button>
                                 </div>
                                 <div style="float: left;" *ngIf="(!appt.reconnect)">
-                                    <button 
-                                    class="btn btn-apportis-tertiary btn-sm  grid-btn  "
-                                    style="width: 100px !important;" (click)="cancelAppointment(appt)">Cancel</button>
+                                    <button class="btn btn-apportis-tertiary btn-sm  grid-btn  "
+                                        style="width: 100px !important;"
+                                        (click)="cancelAppointment(appt)">Cancel</button>
 
                                 </div>
                             </div>

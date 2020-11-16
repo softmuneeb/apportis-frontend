@@ -67,7 +67,7 @@
                             <td>{{pList.checkinTime | date: 'MMM d, y, h:mm:ss a'}}</td>
                             <td>
                                 <span class="padright">
-                                    <div *ngIf="(pList.reconnect && (pList.onlineStatus !='Available')) ">
+                                    <div *ngIf="(pList.reconnect && ((pList.onlineStatus !='Available' && pList.onlineStatus!= 'Busy') ||(pList.onlineStatus == 'Busy' && pList.patientSessionId != pList.clinicianSessionId ) )) ">
                                         <label class="status-notavail-text">
                                             {{ 'Client' | translateOrgSpecific }} is {{pList.onlineStatus?pList.onlineStatus:'Offline' | lowercase}}
                                         </label>
@@ -86,7 +86,7 @@
                                 </span>
                                 <span>
 
-                                    <button *ngIf="pList.reconnect && pList.onlineStatus == 'Available'"
+                                    <button *ngIf="((pList.reconnect && pList.onlineStatus == 'Available') || ( pList.reconnect && pList.patientSessionId == pList.clinicianSessionId && pList.onlineStatus =='Busy') )"
                                         class="btn btn-apportis-tertiary btn-sm  grid-btn"
                                         style="width: 100px !important;" (click)="Reconnect(pList)">Reconnect</button>
 
