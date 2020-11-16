@@ -73,6 +73,8 @@ export class TopMenuComponent implements OnInit {
   dbSessionId: string;
   //timeout;
   isClinicianDisconnect = false;
+  isIos: boolean = false;
+
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
     , private router: Router
@@ -152,6 +154,28 @@ export class TopMenuComponent implements OnInit {
       if (url != "" && url != undefined)
         this.profileImageUrl = url;
     })
+  }
+
+
+  ngAfterViewInit() {
+    this.isIos = [
+      'iPad Simulator',
+      'iPhone Simulator',
+      'iPod Simulator',
+      'iPad',
+      'iPhone',
+      'iPod'
+    ].includes(navigator.platform)
+      // iPad on iOS 13 detection
+    || (navigator.userAgent.includes("Mac") && "ontouchend" in document)
+    if (this.isIos == true && (navigator.userAgent.indexOf("Chrome") != -1 || navigator.userAgent.indexOf("Firefox") != -1)) {
+      setTimeout(() => {
+        this.msgbox.alert(this.translateOrgSpecific.transform("BrowserNotSupport"), 'Message', (() => {
+          this.signOut();
+          this.router.navigate(['/signin']);
+        }));
+      });
+    }
   }
 
   initializeHub() {

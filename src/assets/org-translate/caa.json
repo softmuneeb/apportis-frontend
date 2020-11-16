@@ -497,7 +497,8 @@
     "Accept":"Accept",
     "Reject":"Reject",
     "ConnectionWaiting":"Connecting...Please wait",
-    "Document":"Document"
+    "Document":"Document",
+    "BrowserNotSupport" : "Your browser is not supported.Please use the latest version of Safari browser in iOS"
     
 
 }
