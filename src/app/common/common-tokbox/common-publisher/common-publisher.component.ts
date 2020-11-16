@@ -56,7 +56,7 @@ export class CommonPublisherComponent implements OnInit {
             this.msgbox.alert("Publishing your video failed. This could be due to a restrictive firewall.Please close the browser and try again later.");
             break;
             case "OT_TIMEOUT":
-            this.msgbox.alert("Publishing your video failed. Request timed out.");
+            this.msgbox.alert("Request timed out, publishing your video failed. Please close the browser and try again later.");
             break;
           // default:
           //   this.msgbox.alert("An unknown error occurred while trying to publish your video. Please close the browser and try again later.");

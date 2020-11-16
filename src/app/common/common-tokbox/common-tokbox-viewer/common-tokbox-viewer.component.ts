@@ -140,7 +140,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             // this.enableWaitingSign=true;
           }))
           .catch((err) => {
-            this.notifier.notify('error', 'Unable to connect. Please contact administrator.');
+            this.notifier.notify('error', 'Oops! something wrong with your internet connection, please close the browser and try again later.');
           });
       })
       ///
