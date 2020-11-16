@@ -59,7 +59,7 @@ export class PatientWaitingListComponent implements OnInit {
 
     });
 
-    this.waitingRoomListUpdate = Observable.interval(30000).subscribe(
+    this.waitingRoomListUpdate = Observable.interval(15000).subscribe(
       (val) => {
         //hide laoding spinner
         this.userService.isSpinnerHide.next(true);

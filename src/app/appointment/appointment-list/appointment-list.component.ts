@@ -53,7 +53,7 @@ export class AppointmentListComponent implements OnInit {
     var time = new Date();
     this.getAppointmentList();
     this.isCaseManagementOrgansation();
-    this.appointmentListUpdate = Observable.interval(30000).subscribe(
+    this.appointmentListUpdate = Observable.interval(15000).subscribe(
       (val) => {
         //hide laoding spinner
         this.userService.isSpinnerHide.next(true);
