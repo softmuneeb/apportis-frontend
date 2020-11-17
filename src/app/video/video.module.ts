@@ -9,6 +9,7 @@ import { PublisherComponent } from './tokbox/publisher/publisher.component';
 import { SubscriberComponent } from './tokbox/subscriber/subscriber.component';
 import { ApportisCommonModule } from '../common';
 import { BackButtonDisableModule } from 'angular-disable-browser-back-button';
+import { CountdownTimerModule } from 'angular-countdown-timer';
 
 
 @NgModule({
@@ -23,6 +24,7 @@ import { BackButtonDisableModule } from 'angular-disable-browser-back-button';
         videorouting,
         MatProgressSpinnerModule,
         ApportisCommonModule,
+        CountdownTimerModule.forRoot(),
         BackButtonDisableModule.forRoot({
             preserveScrollPosition: true
           })

@@ -14,6 +14,7 @@ import { AppointmentCompletionComponent } from 'src/app/appointment/appointment-
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateOrgSpecificPipe } from '../../pipes/translate-org-specific.pipe';
 import { MsgBoxComponent } from '../../msg-box';
+import { timer } from 'rxjs';
 const initLayoutContainer = require('opentok-layout-js');
 const options = {
   maxRatio: 3 / 2,             // The narrowest ratio that will be used (default 2x3)
@@ -70,6 +71,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   enableWaitingSign: boolean = true;
   clientDisconnect=false;
+  isTimer: any;
+  counterDate:any;
   constructor(private changeDetectorRef: ChangeDetectorRef
     , private tokboxService: CommonTokboxService
     , private userService: UserService
@@ -91,6 +94,21 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
 
     var _this = this;
     if (this.sessionId) {
+         //set max time
+      this.counterDate = new Date();
+      this.counterDate.setMinutes(this.counterDate.getMinutes() + 2).toLocaleString();
+      //timeout for unable to connect the user
+      this.isTimer = timer(120000);
+      this.isTimer.subscribe(x => {
+        if(this.enableWaitingSign){
+          _this.notifier.notify('error', 'We are unable to connect due to low bandwidth, please try again..');
+          if (this.publisher)
+           this.publisher.sessionDisconnect();
+          setTimeout(() => {
+            window.location.replace('/app/dashboard/clinician');
+          }, 3000);
+        }
+      });
       this.tokboxService.getToken(this.sessionId).subscribe((info: any) => {
         this.tokboxService.initSession(info.token).then((session: OT.Session) => {
           this.session = session;

@@ -32,6 +32,7 @@
     "@syncfusion/ej2-angular-richtexteditor": "^16.4.46",
     "@types/googlemaps": "^3.30.16",
     "angular-calendar": "^0.26.4",
+    "angular-countdown-timer": "0.0.1",
     "angular-disable-browser-back-button": "^1.0.2",
     "angular-material-time-picker": "^1.0.8",
     "angular-notifier": "^4.1.1",

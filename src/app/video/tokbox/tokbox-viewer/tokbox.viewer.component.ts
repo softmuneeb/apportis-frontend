@@ -13,6 +13,7 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 import { WaitingRoomService } from 'src/app/waiting-room/waiting-room.service';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { Constants } from 'src/app/app.constants';
+import { timer } from 'rxjs';
 const initLayoutContainer = require('opentok-layout-js');
 const options = {
     maxRatio: 3 / 2,             // The narrowest ratio that will be used (default 2x3)
@@ -73,6 +74,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
     isAudioOnly: boolean = false;
     enableWaitingSign: boolean = true;
     isRefreshed = false;
+    isTimer: any;
+    counterDate:any;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -92,7 +95,21 @@ export class TokboxComponent implements OnInit, OnDestroy {
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
                 this.session_id = params['sessionId'];
-
+                //set max time
+                this.counterDate = new Date();
+                this.counterDate.setMinutes(this.counterDate.getMinutes() + 2).toLocaleString();
+                //timeout for unable to connect the user
+                this.isTimer = timer(120000);
+                this.isTimer.subscribe(x => {
+                    if (this.enableWaitingSign) {
+                        _this.notifier.notify('error', 'We are unable to connect due to low bandwidth, please try again..');
+                        if (this.publisher)
+                            this.publisher.sessionDisconnect();
+                        setTimeout(() => {
+                            window.location.replace('/app/dashboard/patient');
+                        }, 3000);
+                    }
+                });
                 /// Update user status
                 this.userService.updateUserConnection().subscribe((info: any) => {
                 });
@@ -264,7 +281,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.subscriber = this.session.subscribe(event.stream,
                                 layoutContainer, {
                                 insertMode: "append",
-                                audioVolume:80
+                                audioVolume: 80
                                 //  ,subscribeToAudio:true,
                                 // subscribeToVideo:false
                             }, (err) => {

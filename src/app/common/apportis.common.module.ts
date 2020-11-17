@@ -35,6 +35,7 @@ import { AddNotePopupComponent } from './add-note-popup/add-note-popup.component
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ParticipantProfileViewComponent } from './participant-profile-view/participant-profile-view.component';
 import { AppointmentCompletionComponent } from '../appointment/appointment-completion/appointment.comple.component';
+import { CountdownTimerModule } from 'angular-countdown-timer';
 
 @NgModule({
     declarations: [
@@ -76,7 +77,8 @@ import { AppointmentCompletionComponent } from '../appointment/appointment-compl
         DropDownListModule,
         Ng2SearchPipeModule,
         NgbModule,
-        RouterModule
+        RouterModule,
+        CountdownTimerModule.forRoot()
 
     ],
     entryComponents: [AppointmentCompletionComponent, MsgBoxPopupComponent, ClinicianPopupComponent, PatientCaseComponent, NewCaseComponent, CasemanagerCasePopupComponent, ClientListPopupComponent, AddNotePopupComponent],
