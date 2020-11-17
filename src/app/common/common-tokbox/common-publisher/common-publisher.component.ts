@@ -37,7 +37,7 @@ export class CommonPublisherComponent implements OnInit {
       insertMode: 'append'
       , name: this.name
       , disableAudioProcessing: true
-    //  ,resolution: '320x240', frameRate: 7
+      ,resolution: '320x240', frameRate: 7
     });
 
   }
