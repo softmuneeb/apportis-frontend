@@ -16,6 +16,7 @@ import { Constants } from 'src/app/app.constants';
 import { WaitingRoomService } from 'src/app/waiting-room/waiting-room.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { UserData } from 'src/app/user/user.data';
+import { Ng2DeviceService } from 'ng2-device-detector';
 
 @Component({
   selector: 'app-top-menu',
@@ -85,7 +86,10 @@ export class TopMenuComponent implements OnInit {
     , private http: HttpClient
     , private apportisHubservice: ApportisHubService
     , private translateOrgSpecific: TranslateOrgSpecificPipe
-    , private waitingroomService: WaitingRoomService) { }
+    , private waitingroomService: WaitingRoomService,
+    private deviceService: Ng2DeviceService) {
+
+  }
 
   ngOnInit() {
     if (this.userService.isHelpFromSignin == undefined || !this.userService.isHelpFromSignin) {
@@ -156,19 +160,14 @@ export class TopMenuComponent implements OnInit {
     })
   }
 
-
   ngAfterViewInit() {
+    var deviceInfo = this.deviceService.getDeviceInfo();
     this.isIos = [
-      'iPad Simulator',
-      'iPhone Simulator',
-      'iPod Simulator',
-      'iPad',
-      'iPhone',
-      'iPod'
-    ].includes(navigator.platform)
-      // iPad on iOS 13 detection
-    || (navigator.userAgent.includes("Mac") && "ontouchend" in document)
-    if (this.isIos == true && (navigator.userAgent.indexOf("Chrome") != -1 || navigator.userAgent.indexOf("Firefox") != -1)) {
+      'mac',
+      'ios'
+      
+    ].includes(deviceInfo.os)
+    if (this.isIos && (deviceInfo.browser.toLowerCase() == Constants.chrome || deviceInfo.browser.toLowerCase() == Constants.firefox)) {
       setTimeout(() => {
         this.msgbox.alert(this.translateOrgSpecific.transform("BrowserNotSupport"), 'Message', (() => {
           // this.signOut();
@@ -195,7 +194,7 @@ export class TopMenuComponent implements OnInit {
                 this.browserType = browserType;
                 this.ipAddress = ipAddress;
                 this.secretCode = secretCode;
-                this.clinicianId=this.userService!=undefined && this.userService.CurrentUser!=undefined? this.userService.CurrentUser.userId:0;
+                this.clinicianId = this.userService != undefined && this.userService.CurrentUser != undefined ? this.userService.CurrentUser.userId : 0;
                 this.showHelp = true;
                 this.apportisService.connection.on('helpNowCancelled', () => {
                   this.showHelp = false;

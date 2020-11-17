@@ -68,5 +68,11 @@ export class Constants {
     public static Scheduled = "Scheduled";
     public static Busy = "Busy";
 
+    // Browser names
+    public static chrome = "chrome";
+    public static firefox = "firefox";
+
+
+
 
 }

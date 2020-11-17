@@ -12,6 +12,7 @@ import { VideoModule } from '../video/video.module';
 import { ApportisCommonModule } from '../common';
 import { ThemeModule } from '../theme/theme.module';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { Ng2DeviceDetectorModule } from 'ng2-device-detector';
 
 @NgModule({
     declarations: [
@@ -29,7 +30,9 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
         , VideoModule
         , ApportisCommonModule
         ,ThemeModule
-        ,NgbModule
+        ,NgbModule,
+        Ng2DeviceDetectorModule.forRoot()
+
     ],
     exports: [],
     providers: [],
