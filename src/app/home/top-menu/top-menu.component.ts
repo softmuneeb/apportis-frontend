@@ -171,8 +171,8 @@ export class TopMenuComponent implements OnInit {
     if (this.isIos == true && (navigator.userAgent.indexOf("Chrome") != -1 || navigator.userAgent.indexOf("Firefox") != -1)) {
       setTimeout(() => {
         this.msgbox.alert(this.translateOrgSpecific.transform("BrowserNotSupport"), 'Message', (() => {
-          this.signOut();
-          this.router.navigate(['/signin']);
+          // this.signOut();
+          // this.router.navigate(['/signin']);
         }));
       });
     }
