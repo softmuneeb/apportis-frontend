@@ -188,7 +188,7 @@
     "PleaseKeepNoteOfTheBelow": "Please keep note of the below",
     "RequestCodeForYourSubsequentSession": " request code for your subsequent session",
     "ClinicianSnoozedTheCall": "Clinician is busy, please try again after sometime",
-    "UnableConnectContactAdministrator": "Oops! something wrong with your internet connection, please close the browser and try again later.",
+    "UnableConnectContactAdministrator": "Something wrong with your internet connection, we are unable to connect at the moment. Please close the browser and try again later.",
     "Users": "Users",
     "FirstName": "First Name",
     "LastName": "Last Name",
