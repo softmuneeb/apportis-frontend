@@ -72,7 +72,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     meetingdisconnected = false;
     isAudioOnly: boolean = false;
     enableWaitingSign: boolean = true;
-    isRefreshed=false;
+    isRefreshed = false;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -195,7 +195,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 if (this.apportisHubService.isConnected) {
                     this.apportisHubService.connection.on('clinicianSnoozeAppointment', (obj: any) => {
                         this.apportisHubService.connection.off('clinicianSnoozeAppointment');
-                        this.isRefreshed=true;
+                        this.isRefreshed = true;
                         if (obj) {
                             this.notifier.notify('error', this.orgSpecific.transform("ClinicianSnoozedTheCall"));
                             if (this.publisher)
@@ -209,7 +209,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         this.apportisHubService.connection.off('MeetingDisconnect');
                         if (objResult) {
                             this.meetingdisconnected = true;
-                            this.isRefreshed=true;
+                            this.isRefreshed = true;
                             this.notifier.notify('error', "Call is completed by the " + host + ".");
                             this.ConfirmClose();
                         }
@@ -222,7 +222,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     });
                     this.apportisHubService.connection.on('NoResponse', (objResult: any, isAppointment: any) => {
                         this.apportisHubService.connection.off('NoResponse');
-                        this.isRefreshed=true;
+                        this.isRefreshed = true;
                         if (objResult) {
                             this.notifier.notify('error', this.orgSpecific.transform("ClinicianNotResponseMsg"));
                             if (this.publisher)
@@ -263,7 +263,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.layout = initLayoutContainer(layoutContainer, options).layout;
                             this.subscriber = this.session.subscribe(event.stream,
                                 layoutContainer, {
-                                insertMode: "append"
+                                insertMode: "append",
+                                audioVolume:80
                                 //  ,subscribeToAudio:true,
                                 // subscribeToVideo:false
                             }, (err) => {
