@@ -16,6 +16,7 @@ import { TranslateOrgSpecificPipe } from '../../pipes/translate-org-specific.pip
 import { MsgBoxComponent } from '../../msg-box';
 import { timer } from 'rxjs';
 const initLayoutContainer = require('opentok-layout-js');
+
 const options = {
   maxRatio: 3 / 2,             // The narrowest ratio that will be used (default 2x3)
   minRatio: 9 / 16,            // The widest ratio that will be used (default 16x9)
@@ -94,9 +95,6 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
 
     var _this = this;
     if (this.sessionId) {
-         //set max time
-      this.counterDate = new Date();
-      this.counterDate.setMinutes(this.counterDate.getMinutes() + 2).toLocaleString();
       //timeout for unable to connect the user
       this.isTimer = timer(120000);
       this.isTimer.subscribe(x => {

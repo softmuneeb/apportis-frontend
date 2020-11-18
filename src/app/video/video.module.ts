@@ -9,7 +9,7 @@ import { PublisherComponent } from './tokbox/publisher/publisher.component';
 import { SubscriberComponent } from './tokbox/subscriber/subscriber.component';
 import { ApportisCommonModule } from '../common';
 import { BackButtonDisableModule } from 'angular-disable-browser-back-button';
-import { CountdownTimerModule } from 'angular-countdown-timer';
+//import { CountdownTimerModule } from '@innomobile/countdown-timer';
 
 
 @NgModule({
@@ -24,7 +24,7 @@ import { CountdownTimerModule } from 'angular-countdown-timer';
         videorouting,
         MatProgressSpinnerModule,
         ApportisCommonModule,
-        CountdownTimerModule.forRoot(),
+        //CountdownTimerModule,
         BackButtonDisableModule.forRoot({
             preserveScrollPosition: true
           })

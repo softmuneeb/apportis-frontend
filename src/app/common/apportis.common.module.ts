@@ -11,8 +11,6 @@ import { MultiSelectAllModule } from '@syncfusion/ej2-angular-dropdowns';
 import { DropDownListModule } from '@syncfusion/ej2-angular-dropdowns';
 import { MultiSelectDropdownComponent } from './multi-select-dropdown/multi-select-dropdown.component'
 import { MultiSelectValidator } from './multi-select-validator';
-import { CommonTokboxViewerComponent } from './common-tokbox/common-tokbox-viewer/common-tokbox-viewer.component';
-import { CommonPublisherComponent } from './common-tokbox/common-publisher/common-publisher.component';
 import { CommonSubscriberComponent } from './common-tokbox/common-subscriber/common-subscriber.component';
 import { ApportisCalendarComponent } from './calendar/apportis.calendar.component';
 import { ClinicianPopupComponent } from './clinician-popup/clinician-popup.component';
@@ -35,7 +33,6 @@ import { AddNotePopupComponent } from './add-note-popup/add-note-popup.component
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ParticipantProfileViewComponent } from './participant-profile-view/participant-profile-view.component';
 import { AppointmentCompletionComponent } from '../appointment/appointment-completion/appointment.comple.component';
-import { CountdownTimerModule } from 'angular-countdown-timer';
 
 @NgModule({
     declarations: [
@@ -45,8 +42,6 @@ import { CountdownTimerModule } from 'angular-countdown-timer';
         ComboboxComponent,
         MultiSelectDropdownComponent,
         MultiSelectValidator,
-        CommonTokboxViewerComponent,
-        CommonPublisherComponent,
         CommonSubscriberComponent,
         ApportisCalendarComponent,
         ClinicianPopupComponent,
@@ -78,8 +73,6 @@ import { CountdownTimerModule } from 'angular-countdown-timer';
         Ng2SearchPipeModule,
         NgbModule,
         RouterModule,
-        CountdownTimerModule.forRoot()
-
     ],
     entryComponents: [AppointmentCompletionComponent, MsgBoxPopupComponent, ClinicianPopupComponent, PatientCaseComponent, NewCaseComponent, CasemanagerCasePopupComponent, ClientListPopupComponent, AddNotePopupComponent],
     exports: [
@@ -89,8 +82,6 @@ import { CountdownTimerModule } from 'angular-countdown-timer';
         MultiSelectDropdownComponent,
         MultiSelectValidator,
         DropDownListModule,
-        CommonTokboxViewerComponent,
-        CommonPublisherComponent,
         CommonSubscriberComponent,
         ApportisCalendarComponent,
         TelPipe,

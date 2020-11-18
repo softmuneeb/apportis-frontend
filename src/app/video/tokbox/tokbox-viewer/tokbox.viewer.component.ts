@@ -95,9 +95,6 @@ export class TokboxComponent implements OnInit, OnDestroy {
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
                 this.session_id = params['sessionId'];
-                //set max time
-                this.counterDate = new Date();
-                this.counterDate.setMinutes(this.counterDate.getMinutes() + 2).toLocaleString();
                 //timeout for unable to connect the user
                 this.isTimer = timer(120000);
                 this.isTimer.subscribe(x => {

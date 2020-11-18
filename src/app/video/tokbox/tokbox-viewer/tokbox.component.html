@@ -5,7 +5,7 @@
         <div id="layoutContainer" #subscriberDiv>
             <app-publisher (videoClosed)="closeVideo()" #publisher [session]="session" [name]="name"></app-publisher> 
         </div>
-        <label *ngIf="enableWaitingSign" class="waiting-sign-cs"> {{'ConnectionWaiting' | translateOrgSpecific}}  <countdown-timer  [end]="counterDate"></countdown-timer></label>
+        <label *ngIf="enableWaitingSign" class="waiting-sign-cs"> {{'ConnectionWaiting' | translateOrgSpecific}}</label>
         <a id="lnkClose" class="grid-link" (click)="closeVideo()">
             <i class="fas fa-times video-close" aria-hidden="true"></i>
             <i  class="video-label" aria-hidden="true" *ngIf="isAnonymous && secretCode">{{ 'PleaseKeepNoteOfTheBelow' | translateOrgSpecific }} <br>

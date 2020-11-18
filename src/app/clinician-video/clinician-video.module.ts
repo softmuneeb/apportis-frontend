@@ -20,13 +20,13 @@ import { InvitePopupComponent } from './invite-popup/invite-popup.component';
 import { CaseManagementVideoComponent } from './case-management-video/case-management-video.component';
 import { UserModule } from '../user/user.module';
 import { BackButtonDisableModule } from 'angular-disable-browser-back-button';
-
-
-
-
-
+import { CommonTokboxViewerComponent } from '../common/common-tokbox';
+import { CommonPublisherComponent } from '../common/common-tokbox/common-publisher/common-publisher.component';
 @NgModule({
-  declarations: [ClinicianComponent, PatientRegistrationComponent, BookAppointmentComponent, InvitePopupComponent, CaseManagementVideoComponent
+  declarations: [ClinicianComponent, PatientRegistrationComponent,
+     BookAppointmentComponent, InvitePopupComponent,
+      CaseManagementVideoComponent
+      ,CommonTokboxViewerComponent,CommonPublisherComponent
   ],
   imports: [
     CommonModule,
@@ -50,8 +50,7 @@ import { BackButtonDisableModule } from 'angular-disable-browser-back-button';
     MultipartyVideoModule,
     BackButtonDisableModule.forRoot({
       preserveScrollPosition: true
-    })
-
+    }),
   ],
   exports: [ 
   ],

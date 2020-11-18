@@ -2,7 +2,7 @@
   <app-common-publisher (videoClosed)="closeVideo()" #publisher [session]="session" [name]="name">
   </app-common-publisher>
  </div>
- <label *ngIf="enableWaitingSign" class="waiting-sign-cs"> {{'ConnectionWaiting' | translateOrgSpecific}}  <countdown-timer  [end]="counterDate"></countdown-timer></label>
+ <label *ngIf="enableWaitingSign" class="waiting-sign-cs"> {{'ConnectionWaiting' | translateOrgSpecific}}</label>
  <a id="lnkClose" class="grid-link" (click)="closeVideo()">
   <img class="video-close-cs" src="../../assets/call-disconnect.png" alt="image" />
 </a>
