@@ -233,11 +233,11 @@ export class PatientService {
         return this.http.get(this.baseUrl + '/patient/caseNotebyParticipant?patientId=' + patient_id  );
     }
     
-    public clinicianDisconnected(patient_id:number,isAppointment:boolean=false) {
-        return this.http.get(this.baseUrl + '/patient/clinician/disconnect?patientId=' + patient_id + '&isAppointment=' + isAppointment );
+    public clinicianDisconnected(patient_id:number,sessionId:number=0,isAppointment:boolean=false) {
+        return this.http.get(this.baseUrl + '/patient/clinician/disconnect?patientId=' + patient_id + '&sessionId='+sessionId+'&isAppointment=' + isAppointment );
     }
-    public clientDisconnected(clinicianId:number,isAppointment:boolean=false) {
-        return this.http.get(this.baseUrl + '/patient/client/disconnect?clinicianId=' + clinicianId + '&isAppointment=' + isAppointment );
+    public clientDisconnected(clinicianId:number,sessionId:number=0,isAppointment:boolean=false) {
+        return this.http.get(this.baseUrl + '/patient/client/disconnect?clinicianId=' + clinicianId +'&sessionId='+sessionId+ '&isAppointment=' + isAppointment );
     }
     public meetingDisconnected(s_id:number,patient_id:number) {
         return this.http.get(this.baseUrl + '/patient/meeting/disconnect?sessionId=' + s_id + '&clientId=' + patient_id );

@@ -336,7 +336,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           this.updateDetails();
         } else {
           if (this.patientId > 0) {
-            this.patientservice.clinicianDisconnected(this.patientId, this.userService.appointmentId != undefined && this.userService.appointmentId > 0 ? true : false).subscribe((info: any) => {
+            this.patientservice.clinicianDisconnected(this.patientId,this.s_id, this.userService.appointmentId != undefined && this.userService.appointmentId > 0 ? true : false).subscribe((info: any) => {
             })
           }
         }

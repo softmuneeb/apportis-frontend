@@ -411,7 +411,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     }
                     else {
                         if (!this.meetingdisconnected) {
-                            this.patientService.clientDisconnected(this.clinicainId).subscribe((info: any) => {
+                            this.patientService.clientDisconnected(this.clinicainId,this.s_id).subscribe((info: any) => {
                             });
                         }
                     }
@@ -422,7 +422,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
         else {
             if (this.s_id > 0) {
                 if (!this.meetingdisconnected && !this.invitation) {
-                    this.patientService.clientDisconnected(this.clinicainId).subscribe((info: any) => {
+                    this.patientService.clientDisconnected(this.clinicainId,this.s_id).subscribe((info: any) => {
                     });
                 }
             }
@@ -442,7 +442,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
         this.patientService.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
         });
         if (!this.meetingdisconnected) {
-            this.patientService.clientDisconnected(this.clinicainId).subscribe((info: any) => {
+            this.patientService.clientDisconnected(this.clinicainId,this.s_id).subscribe((info: any) => {
             });
         }
         if (this.waitingRoomId > 0 && this.s_id > 0) {
