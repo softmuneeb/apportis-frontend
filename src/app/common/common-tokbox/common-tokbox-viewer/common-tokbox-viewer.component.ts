@@ -145,9 +145,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             },
           });
           this.session.on('streamDestroyed', (event) => {
-            // if (event.reason === 'networkDisconnected') {
-            //   this.msgbox.alert('Your publisher lost its connection. Please check your internet connection and try publishing again.');
-            // }
+            if (event.reason === 'networkDisconnected') {
+              _this.notifier.notify('error', 'User lost their internet connection,please stay on the same window until they rejoin, or disconnect the call');
+            }
             _this.flexlayout();
           });
         })
