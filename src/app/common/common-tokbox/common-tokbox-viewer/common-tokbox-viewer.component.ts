@@ -121,7 +121,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.subscriber = this.session.subscribe(event.stream, layoutContainer,
               {
                 insertMode: "append"
-                ,audioVolume:80
+                ,audioVolume:100
                 //,subscribeToAudio:true
                 // ,subscribeToVideo:false
               }, (err) => {
@@ -138,10 +138,10 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           });
           this.session.on({
             sessionReconnecting: function (event) {
-              _this.notifier.notify('error', 'Disconnected from the session. Attempting to reconnect...');
+              _this.notifier.notify('error', 'Your internet connection is too slow. Attempting to automatically reconnect...');
             },
             sessionReconnected: function (event) {
-              _this.notifier.notify('success', 'Reconnected to the session.');
+              _this.notifier.notify('success', 'Reconnected to the session...');
             },
           });
           this.session.on('streamDestroyed', (event) => {
