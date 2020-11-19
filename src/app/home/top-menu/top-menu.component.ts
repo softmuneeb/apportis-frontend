@@ -142,13 +142,23 @@ export class TopMenuComponent implements OnInit {
     let connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         if (this.apportisHubservice.connection) {
-          this.initializeHub();
+          this.initializeHub(); 
+            //clinician checkin
           this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any, is_updation: any) => {
             if (objAppt) {
               this.getPatientCount();
             }
           });
-          //clinician checkin
+                  ///client disconnected
+        this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any,isAppointment:any,sessionId:any) => {
+          if (objResult) {
+            var currentUrl = this.router.url;
+            if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show")) {
+               this.getPatientCount();
+            }
+          }
+        });
+       
         }
         if (connected)
           connected.unsubscribe();

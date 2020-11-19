@@ -96,10 +96,10 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
     var _this = this;
     if (this.sessionId) {
       //timeout for unable to connect the user
-      this.isTimer = timer(120000);
+      this.isTimer = timer(75000);
       this.isTimer.subscribe(x => {
         if(this.enableWaitingSign){
-          _this.notifier.notify('error', 'We are unable to connect due to low bandwidth, please try again..');
+          _this.notifier.notify('error', 'Your call has dropped, Please try again.Make sure you have an internet connection and try calling back.');
           if (this.publisher)
            this.publisher.sessionDisconnect();
           setTimeout(() => {
@@ -328,7 +328,8 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       this.updateDetails();
     }
     else {
-      this.waitingRoomService.getDbSessionId(this.waitingRoomId, this.userService.appointmentId > 0 ? this.userService.appointmentId : 0).subscribe((info: any) => {
+      var info=
+      this.waitingRoomService.getDbSessionId(this.waitingRoomId, this.userService.appointmentId > 0 ? this.userService.appointmentId : 0).then((info: any) => {
         if (info > 0) {
           this.s_id = info;
           //set db sessionId into 
@@ -339,14 +340,15 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.patientservice.clinicianDisconnected(this.patientId,this.s_id, this.userService.appointmentId != undefined && this.userService.appointmentId > 0 ? true : false).subscribe((info: any) => {
             })
           }
+          this.Disconnect();
         }
       });
     }
-
-
-    _this.publisher.sessionDisconnect();
+  }
+  Disconnect(){
+    this.publisher.sessionDisconnect();
     setTimeout(() => {
-      _this.redirect();
+      this.redirect();
     }, 3000);
   }
   updateDetails() {
@@ -369,6 +371,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
         })
       }
     }
+    this.Disconnect();
   }
   public audio() {
     this.publisher.audio();

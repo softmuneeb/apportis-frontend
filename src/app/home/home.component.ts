@@ -151,7 +151,7 @@ export class HomeComponent implements OnInit {
         });
         //
         ///clinician disconnected
-        this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any) => {
+        this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any,isAppointment:any,sessionId:any) => {
           if (objResult) {
             this.isclinicianCheckInWaitingRoom = false;
             this.notifier.notify('error', "Your call is being disconnected, " + this.ClinicianLabel + " will again try to reach you after sometimes.");
@@ -159,10 +159,10 @@ export class HomeComponent implements OnInit {
           }
         });
         ///client disconnected
-        this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any) => {
+        this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any,isAppointment:any,sessionId:any) => {
           if (objResult) {
             var currentUrl = this.router.url;
-            if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show")) {
+            if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show") && sessionId==0) {
             this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
             this.showCheckIn = false;
             this.isReconnectAppointmentCheckIn = false;

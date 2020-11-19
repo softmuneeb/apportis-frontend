@@ -75,7 +75,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     enableWaitingSign: boolean = true;
     isRefreshed = false;
     isTimer: any;
-    counterDate:any;
+    counterDate: any;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -99,7 +99,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 this.isTimer = timer(120000);
                 this.isTimer.subscribe(x => {
                     if (this.enableWaitingSign) {
-                        _this.notifier.notify('error', 'We are unable to connect due to low bandwidth, please try again..');
+                        _this.notifier.notify('error', 'Your call has dropped, Please try again.Make sure you have an internet connection and try calling back.');
                         if (this.publisher)
                             this.publisher.sessionDisconnect();
                         setTimeout(() => {
@@ -309,7 +309,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         this.session.on('streamDestroyed', (event) => {
                             if (event.reason === 'networkDisconnected') {
                                 _this.notifier.notify('error', 'User lost their internet connection,please stay on the same window until they rejoin, or disconnect the call');
-                              }
+                            }
                             _this.flexlayout();
                         });
                         // this.session.on('sessionConnected', () => {
@@ -389,20 +389,16 @@ export class TokboxComponent implements OnInit, OnDestroy {
     ConfirmClose() {
         this.VideoCallCloseConfirm = false;
         var _this = this;
-        if (_this.publisher)
-            _this.publisher.sessionDisconnect();
-        if (!_this.changeDetectorRef['destroyed']) {
-            _this.changeDetectorRef.detectChanges();
-        }
         if (this.invitation) {
             this.patientService.updateInviteUserSessiontoExpired(this.tokenId).subscribe((info: any) => {
             });
+            this.disconnect();
         }
         else if (this.isPatient) {
             if (this.s_id > 0)
                 this.updateDetails();
             else {
-                this.waitingRoomService.getDbSessionId(this.waitingRoomId, this.userService.appointmentId > 0 ? this.userService.appointmentId : 0).subscribe((info: any) => {
+                this.waitingRoomService.getDbSessionId(this.waitingRoomId, this.userService.appointmentId > 0 ? this.userService.appointmentId : 0).then((info: any) => {
                     if (info > 0) {
                         this.s_id = info;
                         //set db sessionId into 
@@ -411,9 +407,10 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     }
                     else {
                         if (!this.meetingdisconnected) {
-                            this.patientService.clientDisconnected(this.clinicainId,this.s_id).subscribe((info: any) => {
+                            this.patientService.clientDisconnected(this.clinicainId, this.s_id).subscribe((info: any) => {
                             });
                         }
+                        this.disconnect();
                     }
                 })
             }
@@ -422,33 +419,42 @@ export class TokboxComponent implements OnInit, OnDestroy {
         else {
             if (this.s_id > 0) {
                 if (!this.meetingdisconnected && !this.invitation) {
-                    this.patientService.clientDisconnected(this.clinicainId,this.s_id).subscribe((info: any) => {
+                    this.patientService.clientDisconnected(this.clinicainId, this.s_id).subscribe((info: any) => {
                     });
                 }
             }
+            this.disconnect();
+        }
+
+    }
+    disconnect() {
+        if (this.publisher)
+            this.publisher.sessionDisconnect();
+        if (!this.changeDetectorRef['destroyed']) {
+            this.changeDetectorRef.detectChanges();
         }
         setTimeout(() => {
-            if (_this.isAnonymous || _this.invitation) {
+            if (this.isAnonymous || this.invitation) {
                 //getting connectionId
                 var signlRurl = (this.apportisHubService.connection as any).connection.transport.webSocket.url;
                 var connectionId = this.apportisHubService.getParameterByName("id", signlRurl);
-                _this.apportisHubService.closeConenction(connectionId);
+                this.apportisHubService.closeConenction(connectionId);
             }
-            _this.redirect();
+            this.redirect();
         }, 3000);
     }
-
     updateDetails() {
         this.patientService.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
         });
         if (!this.meetingdisconnected) {
-            this.patientService.clientDisconnected(this.clinicainId,this.s_id).subscribe((info: any) => {
+            this.patientService.clientDisconnected(this.clinicainId, this.s_id).subscribe((info: any) => {
             });
         }
         if (this.waitingRoomId > 0 && this.s_id > 0) {
             this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
             })
         }
+        this.disconnect();
     }
     ///
     public audio() {
