@@ -9,6 +9,7 @@ import { BehaviorSubject } from 'rxjs/BehaviorSubject';
 import { UserToken } from '../login/UserToken';
 import { UserData } from './user.data';
 import { SignUpInfo } from '../login/signup/SignupInfo';
+import { DatePipe } from '@angular/common';
 
 
 @Injectable({
@@ -54,7 +55,8 @@ export class UserService {
 public OrgName=new BehaviorSubject<string>(null);
 
 
-  constructor(private http: HttpClient) {
+  constructor(private http: HttpClient,    public datepipe: DatePipe,
+    ) {
   }
 
   signIn(signinInfo: SignInInfo) {
@@ -93,7 +95,8 @@ public OrgName=new BehaviorSubject<string>(null);
 
   //delete user 
   deleteUser(id: number) {
-    return this.http.delete(this.userApiUrl + "/?userid=" + id);
+    var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+    return this.http.delete(this.userApiUrl + "/?userid=" + id +"&loginTime="+loginTime);
   }
 
   scheduleAppoinment(appointmentInfo: AppointmentInfo) {
@@ -311,7 +314,6 @@ getAgencyReferredList(countyId){
 getActionTypeOptions(actionTypeId){
   return this.http.get(this.caseApiUrl + "/getActionTypeOptions?actionTypeId=" + actionTypeId);
 }
-
 saveAction(actionInfo){
   return this.http.post(this.caseApiUrl + '/saveAction', actionInfo);
 
@@ -319,7 +321,8 @@ saveAction(actionInfo){
 
 
 closeCase(caseId){
-  return this.http.post(this.caseApiUrl + '/closeCase', caseId );
+  var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+  return this.http.get(this.caseApiUrl + '/closeCase?caseId='+ caseId +"&loginTime="+loginTime );
 }
 
 getSavedActionData(caseId){

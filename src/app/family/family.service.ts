@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
@@ -11,7 +12,7 @@ export class FamilyService {
   private familyApiUrl = environment.apibaseUrl + "/family";
   private userApiUrl = environment.apibaseUrl + "/user";
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient,public datepipe: DatePipe) { }
 
   getFamilyList(firstname: string, lastname: string) {
     let formdata = new FormData();
@@ -26,7 +27,8 @@ export class FamilyService {
   }
 
   deleteFamilyUser(id: number) {
-    return this.http.delete(this.familyApiUrl + "/?userid=" + id);
+    var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+    return this.http.delete(this.familyApiUrl + "/?userid=" + id +"&loginTime="+loginTime);
   }
 
   getFamilyUserInfo(id: number) {

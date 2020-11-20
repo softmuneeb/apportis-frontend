@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { HttpClient } from '@angular/common/http';
+import { DatePipe } from '@angular/common';
 
 
 @Injectable()
@@ -8,7 +9,7 @@ export class PatientService {
     private baseUrl = environment.apibaseUrl;
 
 
-    constructor(private http: HttpClient) { }
+    constructor(private http: HttpClient, public datepipe: DatePipe,) { }
 
 
     public getPatients(patient: string, clinic: number) {
@@ -68,7 +69,9 @@ export class PatientService {
     }
 
     public deletePatient(id: number) {
-        return this.http.delete(this.baseUrl + '/patient/?userid=' + id);
+
+        var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+        return this.http.delete(this.baseUrl + '/patient/?userid=' + id +"&loginTime="+loginTime);
     }
 
      public ValidCasesAvailabelwithPatient(id: number) {

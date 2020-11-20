@@ -9,7 +9,7 @@
 
       <div class="row namerow">
         <div class="col-md-3 form-group required ">
-          <label class="control-label label-page" for="firstname">{{ 'FirstName' | translateOrgSpecific }}</label>
+          <label class="control-label label-page" for="firstname">{{ 'FirstName' | translateOrgSpecific }}mdmdmm</label>
         </div>
         <div class="col-md-6 form-group ">
           <input type="text" formControlName="firstname" class="form-control-theme " id="firstname" required
@@ -46,6 +46,23 @@
             pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme " id="phone">
         </div>
       </div>
+      <div class="row" *ngIf="isPatient && isCasemanagement ">
+        <div class="col-md-3 form-group">
+            <label for="dob" class="control-label label-page">{{'DateOfBirth' | translateOrgSpecific }}</label>
+        </div>
+        <div class="col-md-6">
+          
+            <div class="input-group">
+                
+                     <input type="text" placeholder="mm/dd/yyyy" formControlName="dob"  class="form-control" id="dob" bsDatepicker #d="bsDatepicker">
+
+                <div class="input-group-append cal-icon">
+                    <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()"
+                        type="button">
+                </div>
+            </div>
+        </div>
+    </div>
 
       <div class="row" *ngIf="isClinician">
         <div class="col-md-3 form-group">

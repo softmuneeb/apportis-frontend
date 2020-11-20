@@ -31,7 +31,7 @@ export class ProfileComponent implements OnInit {
   isClientAppointmentBook: boolean = false;
   showIsClientBook: boolean = false;
   familyRelationList: any = [];
-
+isCasemanagement:boolean=false;
   constructor(
     private userService: UserService,
     private fb: FormBuilder,
@@ -48,10 +48,18 @@ export class ProfileComponent implements OnInit {
 
     this.initDefaultForm();
     this.getEmergencyContactRelationsCategoryList();
+    this.userService.getUserInfo().subscribe((info: any) => {
+      if (info) {
+this.isCasemanagement=info.isCaseManagement;  }
+});
     this.userService.getUserProfileInfo().subscribe((result: any) => {
       result.userInfo.phone = this.tel.transform(result.userInfo.phone);
       result.userInfo.emergencyPhone = this.tel.transform(result.userInfo.emergencyPhone);
+      if(result.userInfo.dob != null && result.userInfo.dob != undefined){
+        result.userInfo.dob = new Date(result.userInfo.dob);
+    
 
+      }
       this.userInfo = result.userInfo;
       this.familyRelationList = this.userInfo.relationDetail;
       this.isClinician = this.userInfo.roleName == Role.CaseManager ? true : false || this.userInfo.roleName == Role.Clinician ? true : false;  //return true Clinician or Case manger Role
@@ -114,6 +122,7 @@ export class ProfileComponent implements OnInit {
       ph = ph.split('-').join('');
       this.userInfo.phone = ph;
     }
+    this.userInfo.dob = this.userform.value.dob;
     this.userInfo.license = this.userform.value.license;
     this.userInfo.emergencyContact = this.userform.value.emergencyContact;
     this.userInfo.emergencyPhone = this.userform.value.emergencyPhone;
@@ -152,6 +161,7 @@ export class ProfileComponent implements OnInit {
       'telemedicinename': new FormControl(this.userInfo.telemedicineUsername),
       'email': new FormControl(this.userInfo.email, [Validators.required, Validators.email]),
       'phone': new FormControl(this.userInfo.phone),
+      'dob': new FormControl(this.userInfo.dob),
       'address1': new FormControl(this.addressInfo.address1),
       'address2': new FormControl(this.addressInfo.address2),
       'city': new FormControl(this.addressInfo.city),
@@ -173,6 +183,7 @@ export class ProfileComponent implements OnInit {
       'telemedicinename': new FormControl(''),
       'email': new FormControl('', [Validators.required, Validators.email]),
       'phone': new FormControl(''),
+      'dob': new FormControl(''),
       'address1': new FormControl(''),
       'address2': new FormControl(''),
       'city': new FormControl(''),
