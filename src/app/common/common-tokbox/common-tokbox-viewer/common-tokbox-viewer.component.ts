@@ -121,7 +121,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.subscriber = this.session.subscribe(event.stream, layoutContainer,
               {
                 insertMode: "append"
-                ,audioVolume:100
+                // ,audioVolume:100
                 //,subscribeToAudio:true
                 // ,subscribeToVideo:false
               }, (err) => {
