@@ -5,6 +5,7 @@ export class Role {
     public static readonly Clinician = 'Clinician';
     public static readonly Patient = 'Patient';
     public static readonly Family = 'Family';
+    public static readonly Staff = 'Staff';
 
     //CAA
     public static readonly Participants="Participant";

@@ -12,6 +12,7 @@ import { AnnouncementDisplayComponent } from './announcement-display/announcemen
 import { ClinicAdminDashboardComponent } from './clinic-admin-dashboard/clinic-admin-dashboard.component';
 import { ThemeModule } from '../theme/theme.module';
 import { FamilyDashboardComponent } from './family-dashboard/family-dashboard.component';
+import { StaffDashboardComponent } from './staff-dashboard/staff-dashboard.component';
 
 
 
@@ -23,7 +24,8 @@ import { FamilyDashboardComponent } from './family-dashboard/family-dashboard.co
         OrganizationAdminDashboardComponent,
         AnnouncementDisplayComponent,
         ClinicAdminDashboardComponent,
-        FamilyDashboardComponent
+        FamilyDashboardComponent,
+        StaffDashboardComponent
     ],
     imports: [
         CommonModule,

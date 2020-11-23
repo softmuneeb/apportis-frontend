@@ -55,6 +55,8 @@ export class DashboardComponent implements OnInit {
       this.userRole = Role.Patient;
     else if (this.userService.CurrentUser.roles.indexOf(Role.Family) > -1)
       this.userRole = Role.Family;
+      else if (this.userService.CurrentUser.roles.indexOf(Role.Staff) > -1)
+      this.userRole = Role.Staff;
   }
   setTheme() {
     this.orgService.getOrganizationTheme().subscribe((theme: any) => {
@@ -104,6 +106,9 @@ export class DashboardComponent implements OnInit {
     }
     else if (this.userRole == Role.Family) {
       this.router.navigate(["/app/dashboard/family"]);
+    }
+    else if (this.userRole == Role.Staff) {
+      this.router.navigate(["/app/dashboard/staff"]);
     }
 
   }

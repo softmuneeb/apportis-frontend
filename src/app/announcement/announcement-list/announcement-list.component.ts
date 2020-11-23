@@ -23,9 +23,7 @@ export class AnnouncementListComponent implements OnInit {
     private translateOrgSpecific: TranslateOrgSpecificPipe,) { }
 
   ngOnInit() {
-    // for (let i = 1; i < 10; i++) {
-    //   this.items.push({ 'name': 'item' + i, 'id': i })
-    // }
+
     this.getAnnouncementList();
   }
 

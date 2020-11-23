@@ -500,6 +500,6 @@
     "BrowserNotSupport" : "Your browser is not supported.Please use the latest version of Safari browser in iOS",
     "ClinicianBrowserCloseMessage":"Clinician has closed/refreshed the browser, please stay on the same window until they rejoin, or close your browser and re-connect again",
     "ClientBrowserCloseMessage":"Client has closed/refreshed the browser, please stay on the same window until they rejoin, or close your browser and re-connect again",
-    "AnonymousUserBrowserCloseMessage":"Client/User has closed/refreshed the browser, please stay on the same window until they rejoin, or close your browser and re-connect again"
-
+    "AnonymousUserBrowserCloseMessage":"Client/User has closed/refreshed the browser, please stay on the same window until they rejoin, or close your browser and re-connect again",
+    "Staff":"Staff"
 }
