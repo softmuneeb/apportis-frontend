@@ -36,8 +36,6 @@ export class CommonPublisherComponent implements OnInit {
     this.publisher = OT.initPublisher(this.publisherDiv.nativeElement, {
       insertMode: 'append'
       , name: this.name
-      , disableAudioProcessing: true
-      ,resolution: '320x240', frameRate: 7
     });
 
   }

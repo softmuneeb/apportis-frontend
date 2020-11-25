@@ -30,9 +30,7 @@ export class PublisherComponent implements OnInit {
     const OT = this.opentokService.getOT();
     this.publisher = OT.initPublisher(this.publisherDiv.nativeElement,
        { insertMode: 'append', 
-       name: this.name,
-        disableAudioProcessing: true 
-        ,resolution: '320x240', frameRate: 7
+       name: this.name
       });
   }
 
