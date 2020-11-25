@@ -162,7 +162,7 @@ export class HomeComponent implements OnInit {
         this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any,isAppointment:any,sessionId:any) => {
           if (objResult) {
             var currentUrl = this.router.url;
-            if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show") && sessionId==0) {
+            if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show")) {
             this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
             this.showCheckIn = false;
             this.isReconnectAppointmentCheckIn = false;
