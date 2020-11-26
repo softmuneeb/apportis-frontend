@@ -1,0 +1,85 @@
+<div class="row page-header">
+  <div class="col-md-9">
+    <span>{{ 'CountyEmergencyInfo' | translateOrgSpecific }}</span>
+  </div>
+
+  <div class="col-md-3 text-center">
+
+    <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="open()">
+      <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+      {{ 'CountyEmergencyInfo' | translateOrgSpecific }}</button>
+  </div>
+</div>
+
+<div class="container-fluid">
+  <div class="row" style="padding:10px 5px 0px 5px">
+    <div class="col-md-12 ">
+
+      <div class="container-fluid" style="padding-top: 15px; overflow-x:auto;">
+        <table class="table table-striped table-sm">
+          <thead>
+            <tr>
+
+              <th scope="col">{{'County' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Service' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Description' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Action' | translateOrgSpecific}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let obj of countyEmergencydata; ">
+              <td>
+                {{obj.countyName}}
+              </td>
+              <td>
+                {{obj.service}}
+              </td>
+              <td>
+                <ng-template #description>
+                  <div> {{obj.description}}
+                  </div>
+                </ng-template>
+
+                <div style="cursor: pointer; width: 350px;" class="wrap-text" [ngbTooltip]="description">
+                  {{obj.description}}
+                </div>
+
+              </td>
+
+              <td>
+                <a title="Edit" class="grid-link" (click)="editcountyEmergency(obj.countyEmergencyId)">
+                  <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
+                </a>
+                <a title="Delete" class="grid-link" style="padding-left: 8px;">
+                  <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
+                      (click)="confirmDelete(obj)"></i></span>
+                </a>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+
+
+<div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
+  <div style="margin:12px;">
+    <div style="margin-left:10px;">
+      <div>{{ 'DeleteResourceMessage' | translateOrgSpecific }}</div>
+    </div>
+    <div style="margin-top: 10px;margin-left: 10px;">
+      <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
+        (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
+      <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+        class="btn btn-apportis-primary-theme btn-block" appTeme
+        (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
+    </div>
+  </div>
+</div>

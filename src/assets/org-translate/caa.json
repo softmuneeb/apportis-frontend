@@ -503,7 +503,25 @@
     "ClientBrowserCloseMessage":"Participant has closed/refreshed the browser, please stay on the same window until they rejoin, or close your browser and re-connect again",
     "AnonymousUserBrowserCloseMessage":"Participant/User has closed/refreshed the browser, please stay on the same window until they rejoin, or close your browser and re-connect again",
     "Staff":"Staff",
-    "Timeout":"Timeout"
+    "FoodandShelters":"Food & Shelters",
+    "Timeout":"Timeout",
+    "WebsiteUrl":"Website Url ",
+    "FoodAndShelterAgencyDeleted": "Agency information has been deleted.",
+    "AddFoodandShelter":"Add Food & Shelter",
+    "EditFoodandShelter":"Edit Food & Shelter",
+    "AgencyName":"Agency Name",
+    "AgencyType":"Agency Type",
+    "Workinghours":"Working Hours",
+    "CountyEmergencyInfo":"County Emergency Info",
+    "CountyEmergencyDetailsDeleted": "County Emergency information has been deleted.",
+    "Service":"Service",
+    "AddCountyEmergencyInfo":"Add County Emergency Info",
+    "EditCountyEmergencyInfo":"Edit County Emergency Info"
+
+
+
+
+
     
 
 }

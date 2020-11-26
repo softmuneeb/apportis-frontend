@@ -1,0 +1,117 @@
+<div class="row page-header">
+  <div class="col-md-9">
+    <span>{{ 'FoodandShelters' | translateOrgSpecific }}</span>
+  </div>
+
+  <div class="col-md-3 text-center">
+
+    <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="open()">
+      <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+      {{ 'FoodandShelters' | translateOrgSpecific }}</button>
+  </div>
+</div>
+
+<div class="container-fluid">
+  <div class="row" style="padding:10px 5px 0px 5px">
+    <div class="col-md-12 ">
+
+      <div class="container-fluid" style="padding-top: 15px; overflow-x:auto;">
+        <table class="table table-striped table-sm">
+          <thead>
+            <tr>
+              <th scope="col">{{'Agency' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Type' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Location' | translateOrgSpecific}}</th>
+              <th scope="col">{{'WebsiteUrl' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Phone' | translateOrgSpecific}}</th>
+              <th scope="col">{{'County' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Services' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Eligibility' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Action' | translateOrgSpecific}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let obj of foodandshelterList; ">
+              <td>
+                {{obj.agencyName}}
+              </td>
+              <td>
+                {{obj.agencyType}}
+              </td>
+              <td>
+                {{obj.address}} {{obj.city}}
+
+
+              </td>
+              <td>
+
+                <ng-template #CategorytoolTip>
+                  <div> {{obj.websiteUrl}}
+                  </div>
+                </ng-template>
+
+                <div style="cursor: pointer; width: 150px;" class="wrap-text" [ngbTooltip]="CategorytoolTip">
+                  {{obj.websiteUrl}}
+                </div>
+              </td>
+              <td>
+                {{obj.phoneNumber}}
+              </td>
+              <td>
+                {{obj.countyName}}
+              </td>
+              <td>
+                {{obj.service}}
+
+
+              </td>
+              <td>
+
+                <ng-template #eligibilityTooltip>
+                  <div> {{obj.eligibility}}
+                  </div>
+                </ng-template>
+
+                <div style="cursor: pointer; width: 100px;" class="wrap-text" [ngbTooltip]="eligibilityTooltip">
+                  {{obj.eligibility}}
+                </div>
+              </td>
+              <td>
+                <a title="Edit" class="grid-link" (click)="editFoodAndShelter(obj.agencyId)">
+                  <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
+                </a>
+                <a title="Delete" class="grid-link" style="padding-left: 8px;">
+                  <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
+                      (click)="confirmDelete(obj)"></i></span>
+                </a>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+        <!-- <div style="text-align: center;" *ngIf="!is_patient_availabel">
+                  <label> {{ 'WaitingRoomIsEmpty' | translateOrgSpecific }}</label>
+              </div> -->
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+
+
+<div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
+  <div style="margin:12px;">
+    <div style="margin-left:10px;">
+      <div>{{ 'DeleteResourceMessage' | translateOrgSpecific }}</div>
+    </div>
+    <div style="margin-top: 10px;margin-left: 10px;">
+      <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
+        (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
+      <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+        class="btn btn-apportis-primary-theme btn-block" appTeme
+        (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
+    </div>
+  </div>
+</div>

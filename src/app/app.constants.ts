@@ -60,6 +60,7 @@ export class Constants {
     public static Both = "Both";
     public static Family = "Family";
     public static Submenu = "Submenu";
+    public static StateOhio = "Ohio";
 
     // Appointment Tabs Name
     
@@ -71,6 +72,7 @@ export class Constants {
     // Browser names
     public static chrome = "chrome";
     public static firefox = "firefox";
+
 
 
 

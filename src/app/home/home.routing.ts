@@ -8,7 +8,7 @@ export const routes: Routes = [
         path: 'app',
         component: HomeComponent,
         children: [
-          
+
             { path: '', redirectTo: '/app/dashboard', pathMatch: 'full' },
             { path: '', loadChildren: '../dashboard/dashboard.module#DashboardModule', canActivate: [AuthGuard] },
             { path: 'announcement', loadChildren: '../announcement/announcement.module#AnnouncementModule', canActivate: [AuthGuard] },
@@ -21,18 +21,20 @@ export const routes: Routes = [
             { path: 'organization', loadChildren: '../organization/organization.module#OrganizationModule', canActivate: [AuthGuard] },
             { path: 'appointmenttype', loadChildren: '../org-appointment/org-appointment.module#OrgAppointmentModule', canActivate: [AuthGuard] },
             { path: 'clientvideo', loadChildren: '../video/video.module#VideoModule' },
-            {path:'resources', loadChildren: '../resources/resources.module#ResourcesModule', canActivate: [AuthGuard]},
-            {path:'resourcescategory', loadChildren: '../resource-category-list/resource-category-list.module#ResourceCategoryListModule', canActivate: [AuthGuard]},
-            {path:'waitingroom', loadChildren: '../waiting-room/waiting-room.module#WaitingRoomModule', canActivate: [AuthGuard]},
-            {path:'checkin', loadChildren: '../checkin/checkin.module#CheckinModule', canActivate: [AuthGuard]},
-            {path:'report', loadChildren: '../report/report.module#ReportModule'},
-            {path:'emailConfig',loadChildren:'../email-config/email-config.module#EmailConfigModule', canActivate: [AuthGuard]},
-            { path:'family', loadChildren: '../family/family.module#FamilyModule', canActivate: [AuthGuard] },
-            {path:'mylibrary',loadChildren:'../my-library/my-library.module#MyLibraryModule', canActivate: [AuthGuard]},
-            { path:'clinichour', loadChildren: '../clinic-hours/clinic-hours.module#ClinicHoursModule', canActivate: [AuthGuard] },
+            { path: 'resources', loadChildren: '../resources/resources.module#ResourcesModule', canActivate: [AuthGuard] },
+            { path: 'resourcescategory', loadChildren: '../resource-category-list/resource-category-list.module#ResourceCategoryListModule', canActivate: [AuthGuard] },
+            { path: 'food-shelters', loadChildren: '../food-shelters/food-shelters.module#FoodSheltersModule', canActivate: [AuthGuard] },
+            { path: 'county-emergency-info', loadChildren: '../county-emergency-info/county-emergency-info.module#CountyEmergencyInfoModule', canActivate: [AuthGuard] },
+            { path: 'waitingroom', loadChildren: '../waiting-room/waiting-room.module#WaitingRoomModule', canActivate: [AuthGuard] },
+            { path: 'checkin', loadChildren: '../checkin/checkin.module#CheckinModule', canActivate: [AuthGuard] },
+            { path: 'report', loadChildren: '../report/report.module#ReportModule' },
+            { path: 'emailConfig', loadChildren: '../email-config/email-config.module#EmailConfigModule', canActivate: [AuthGuard] },
+            { path: 'family', loadChildren: '../family/family.module#FamilyModule', canActivate: [AuthGuard] },
+            { path: 'mylibrary', loadChildren: '../my-library/my-library.module#MyLibraryModule', canActivate: [AuthGuard] },
+            { path: 'clinichour', loadChildren: '../clinic-hours/clinic-hours.module#ClinicHoursModule', canActivate: [AuthGuard] },
 
         ]
-        
+
     }
 ];
 export const homeRouting: ModuleWithProviders = RouterModule.forChild(routes);

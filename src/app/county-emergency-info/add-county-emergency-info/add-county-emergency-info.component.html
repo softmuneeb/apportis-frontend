@@ -1,0 +1,65 @@
+<div class="modal-header">
+  <h4 class="modal-title">{{Heading}} </h4>
+  <a><i class="fas fa-times closebtn" (click)="activeModal.dismiss()"></i></a>
+</div>
+<div class="modal-body">
+  <div class="container">
+    <form style="position: relative;" #CountyEmergencyForm="ngForm" (ngSubmit)="CountyEmergencyForm.form.valid">
+
+
+
+      <div class="row ">
+        <div class="col-md-4 form-group  required">
+          <label class="control-label label-page">{{ 'County' | translateOrgSpecific }}</label>
+
+        </div>
+        <div class="col-md-7 form-group">
+          <ejs-dropdownlist #countyId="ngModel" name="countyId" required [dataSource]='caseCountyList'
+            [fields]="{text: 'name', value: 'coutyId'}" [(ngModel)]="countyEmergencyInformation.countyId"
+            placeholder="Select"></ejs-dropdownlist>
+        </div>
+
+
+      </div>
+
+      <div class="row ">
+        <div class="col-md-4 form-group required ">
+          <label class="control-label label-page" for="title">{{ 'Service' | translateOrgSpecific }}</label>
+        </div>
+
+        <div class="col-md-7 form-group">
+
+          <input type="text" class="form-control" #service="ngModel" name="service" required
+            [(ngModel)]="countyEmergencyInformation.service">
+        </div>
+      </div>
+
+
+      <div class="row ">
+        <div class="col-md-4 form-group  required ">
+          <label class="control-label label-page">{{ 'Description' | translateOrgSpecific }}</label>
+        </div>
+
+        <div class="col-md-7 form-group">
+
+          <textarea lass="form-control" #description="ngModel" name="description" rows="3" style="width: 100%;" required
+            [(ngModel)]="countyEmergencyInformation.description"></textarea>
+        </div>
+
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <div>
+    <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
+      type="submit">{{ 'Cancel' | translateOrgSpecific }}</button>
+
+    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " [disabled]="!CountyEmergencyForm.form.valid"
+      type="submit" (click)="saveCountyEmergencyInfo(); ">{{ 'Save' | translateOrgSpecific }}</button>
+  </div>
+
+
+</div>
