@@ -502,7 +502,8 @@
     "ClinicianBrowserCloseMessage":"Case Manager has closed/refreshed the browser, please stay on the same window until they rejoin, or close your browser and re-connect again",
     "ClientBrowserCloseMessage":"Participant has closed/refreshed the browser, please stay on the same window until they rejoin, or close your browser and re-connect again",
     "AnonymousUserBrowserCloseMessage":"Participant/User has closed/refreshed the browser, please stay on the same window until they rejoin, or close your browser and re-connect again",
-    "Staff":"Staff"
+    "Staff":"Staff",
+    "Timeout":"Timeout"
     
 
 }

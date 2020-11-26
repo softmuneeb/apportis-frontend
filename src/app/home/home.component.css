@@ -84,3 +84,29 @@
   width: 100%;
   bottom: 0px;
 }
+
+
+::ng-deep .msgpopupstyle .modal-lg{
+  width: 320px!important;
+  box-sizing: border-box;
+  position: fixed;
+  top: auto;
+  bottom: 20px!important;
+  right: 20px!important;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  left: auto;
+  color: #fff;
+  border-radius: 2px;
+  background-color: var(--background-primary);
+  box-shadow: 0 3px 25px 0 rgba(16,12,51,.11);
+  z-index: 2;
+}
+
+
+
+.info-popup button{
+  background-color: #fff;
+  color: #000000;
+}

@@ -15,7 +15,7 @@
     </div>
 </div>
 
-<div class="info-popup" style="width:315px;" *ngIf="showCheckIn">
+<!-- <div class="info-popup" style="width:315px;" *ngIf="showCheckIn">
     <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
     <div style="margin:12px;">
         <div style="margin-left:10px;">
@@ -33,26 +33,8 @@
                 (click)="snooze()">{{'Snooze' | translateOrgSpecific}}</button>
         </div>
     </div>
-</div>
-<div class="info-popup" style="width:315px;" *ngIf="isReconnectAppointmentCheckIn">
-    <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
-    <div style="margin:12px;">
-        <div style="margin-left:10px;">
-            <div>{{ClientLabel}} ( {{objAppt.patientName}} ) has been trying to reconnect you for
-                the appointment scheduled at {{objAppt.appointmentDt | date:'medium'}}. Do you want to Checkin now?
-            </div>
+</div> -->
 
-        </div>
-        <div style="margin-top: 10px;margin-left: 10px;">
-            <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="confirmReconnectAppointmentByClinician()">{{'Confirm' | translateOrgSpecific}}</button>
-            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="snooze()">{{'Snooze' | translateOrgSpecific}}</button>
-        </div>
-    </div>
-</div>
 <div class="info-popup" style="width:315px;" *ngIf="waiting_room_CheckIn">
     <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
 
@@ -69,95 +51,7 @@
         </div>
     </div>
 </div>
-<div *ngIf="isclinicianCheckInWaitingRoom" class="info-popup" style="width:315px;">
-    <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
-    <div style="margin:12px;">
-        <div style="margin-left:10px;">
-            <div> {{ClinicianLabel}} ( {{clinicianName}} ) has been checked in to the waiting room. Do you want to
-                check-in now?</div>
-        </div>
-        <div style="margin-top: 10px;margin-left: 10px;">
-            <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="ClinicainCheckInWaitingRoomConfirm()">{{'Accept' | translateOrgSpecific}}</button>
-            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="CheckInCancel()">{{'Reject' | translateOrgSpecific}}</button>
-        </div>
-    </div>
-</div>
-<div *ngIf="isclinicianReconnectWaitingRoom" class="info-popup" style="width:315px;">
-    <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
-    <div style="margin:12px;">
-        <div style="margin-left:10px;">
-            <div> {{ClinicianLabel}} ( {{clinicianName}} ) has been trying to reconnect you to the waiting room. Do you
-                want to
-                check-in now?</div>
-        </div>
-        <div style="margin-top: 10px;margin-left: 10px;">
-            <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="ConfirmReconnectingWaitingRoomByClient()">{{'Accept' | translateOrgSpecific}}</button>
-            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="CheckInCancel()">{{'Reject' | translateOrgSpecific}}</button>
-        </div>
-    </div>
-</div>
-<div *ngIf="isclientReconnectWaitingRoom" class="info-popup" style="width:315px;">
-    <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
-    <div style="margin:12px;">
-        <div style="margin-left:10px;">
-            <div> {{ClientLabel}} ( {{patientname}} ) has been trying to reconnect you to the waiting room. Do you want
-                to
-                check-in now?</div>
-        </div>
-        <div style="margin-top: 10px;margin-left: 10px;">
-            <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="ConfirmReconnectingWaitingRoomByClinician()">{{'Confirm' | translateOrgSpecific}}</button>
-            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="ClinicianSnoozeReconnectingCall()">{{'Snooze' | translateOrgSpecific}}</button>
-        </div>
-    </div>
-</div>
-<div *ngIf="isclinicianReconnectAppointment" class="info-popup" style="width:315px;">
-    <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
-    <div style="margin:12px;">
-        <div style="margin-left:10px;">
-            <div>{{ClinicianLabel}} ( {{clinicianName}} ) has been trying to reconnect you for the appointment scheduled
-                at {{ objAppt.appointmentDt | date:'medium' }}.Do you want to check-in now?</div>
-            <!-- <div> Do you want to check-in now?</div> -->
-        </div>
-        <div style="margin-top: 10px;margin-left: 10px;">
-            <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="ClinicainReconnectConfirm()">{{'Accept' | translateOrgSpecific}}</button>
-            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="rejectAppointment()">{{'Reject' | translateOrgSpecific}}</button>
-        </div>
-    </div>
-</div>
-<div *ngIf="isclinicianCheckInAppoitment" class="info-popup" style="width:315px;">
-    <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
-    <div style="margin:12px;">
-        <div style="margin-left:10px;">
-            <div>{{'YouHaveAnAppointmentScheduledAt' | translateOrgSpecific}}
-                {{ objAppt.appointmentDt | date:'medium' }}.</div>
-            <div>The {{ClinicianLabel | lowercase }} ( {{clinicianName}} ) has checked in. Do you want to check-in now?
-            </div>
-        </div>
-        <div style="margin-top: 10px;margin-left: 10px;">
-            <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="ClinicainCheckInConfirm()">{{'Accept' | translateOrgSpecific}}</button>
-            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="rejectAppointment()">{{'Reject' | translateOrgSpecific}}</button>
-        </div>
-    </div>
-</div>
+
+
 
 <app-msg-box #msgbox></app-msg-box>

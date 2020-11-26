@@ -33,6 +33,7 @@ import { AddNotePopupComponent } from './add-note-popup/add-note-popup.component
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ParticipantProfileViewComponent } from './participant-profile-view/participant-profile-view.component';
 import { AppointmentCompletionComponent } from '../appointment/appointment-completion/appointment.comple.component';
+import { ConfirmBoxComponent } from './confirm-box/confirm-box.component';
 
 @NgModule({
     declarations: [
@@ -59,7 +60,8 @@ import { AppointmentCompletionComponent } from '../appointment/appointment-compl
         ClientListPopupComponent,
         AddNotePopupComponent,
         ParticipantProfileViewComponent,
-        AppointmentCompletionComponent
+        AppointmentCompletionComponent,
+        ConfirmBoxComponent
     ],
     imports: [
         CommonModule,
@@ -74,7 +76,7 @@ import { AppointmentCompletionComponent } from '../appointment/appointment-compl
         NgbModule,
         RouterModule,
     ],
-    entryComponents: [AppointmentCompletionComponent, MsgBoxPopupComponent, ClinicianPopupComponent, PatientCaseComponent, NewCaseComponent, CasemanagerCasePopupComponent, ClientListPopupComponent, AddNotePopupComponent],
+    entryComponents: [AppointmentCompletionComponent, MsgBoxPopupComponent, ClinicianPopupComponent, PatientCaseComponent, NewCaseComponent, CasemanagerCasePopupComponent, ClientListPopupComponent, AddNotePopupComponent, ConfirmBoxComponent],
     exports: [
         GetHelpComponent,
         MsgBoxComponent,
