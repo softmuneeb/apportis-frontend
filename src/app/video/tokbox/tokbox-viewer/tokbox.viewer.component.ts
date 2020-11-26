@@ -96,7 +96,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
             if (params['sessionId']) {
                 this.session_id = params['sessionId'];
                 //timeout for unable to connect the user
-                this.isTimer = timer(120000);
+                this.isTimer = timer(75000);
                 this.isTimer.subscribe(x => {
                     if (this.enableWaitingSign) {
                         _this.notifier.notify('error', 'Your call has dropped, Please try again.Make sure you have an internet connection and try calling back.');
