@@ -363,7 +363,7 @@
     "Documents": "Documents",
     "Agency": "Agency",
     "Services": "Services",
-    "Eligibility": "Eligibility/Availability",
+    "Eligibility": "Eligibility",
     "Hours": "Hours",
     "FoodandShelterFacilities": "Food & Shelters Facilities",
     "ErrorMessageForEditCase": "You cannot edit this case, since there in no question available  for this case ",
