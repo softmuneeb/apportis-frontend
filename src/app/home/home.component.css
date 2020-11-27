@@ -87,21 +87,22 @@
 
 
 ::ng-deep .msgpopupstyle .modal-lg{
-  width: 320px!important;
+  width: 315px!important;
   box-sizing: border-box;
   position: fixed;
   top: auto;
-  bottom: 20px!important;
+  bottom: 0px!important;
   right: 20px!important;
   width: auto;
   max-width: 100%;
   height: auto;
   left: auto;
   color: #fff;
-  border-radius: 2px;
+  border-radius: 5px;
   background-color: var(--background-primary);
-  box-shadow: 0 3px 25px 0 rgba(16,12,51,.11);
+  /* box-shadow: 0 3px 25px 0 rgba(16,12,51,.11); */
   z-index: 2;
+
 }
 
 
