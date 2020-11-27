@@ -128,7 +128,11 @@ export class PatientAppointmentListComponent implements OnInit {
       if (data.status) {
         this.notifier.notify("error", this.translateOrgSpecific.transform("AppoinmentConnectParticipantErrorMessage"));
       }
-      else {
+      else if(data.userBusy){
+        this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
+
+
+      }      else {
         if (this.apportisService.isConnected) {
           navigator.geolocation.getCurrentPosition(this.sendConnect.bind(this), () => {
             this.sendConnect(null);
@@ -151,6 +155,10 @@ export class PatientAppointmentListComponent implements OnInit {
         if (!data.isvalidSession) {
           this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
           this.getAppointmentList();
+        }
+        else if(data.userBusy){
+          this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
+
         }
         else if (data.onlineStatusError && data.onlineStatus == 'Busy' && element.patientSessionId == element.clinicianSessionId) {
           this.GetCurrentPosition();

@@ -110,6 +110,10 @@ export class AppointmentListComponent implements OnInit {
               this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
               this.getAppointmentList();
             }
+            else if(data.userBusy){
+              this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
+
+            }
             else {
               this.patientService.getReconnectToAppointmentByClinician(element.patientId,element.appointmentId,sessionId,sid).subscribe((info: any) => {
               if(info){
@@ -159,6 +163,9 @@ export class AppointmentListComponent implements OnInit {
       if (data.status) {
         this.notifier.notify("error", this.translateOrgSpecific.transform("AppoinmentConnectCaseManagerErrorMessage"));
 
+      }
+      else if(data.userBusy){
+        this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
       }
       else {
         this.patientService.connectPatient(element).subscribe((info: any) => {

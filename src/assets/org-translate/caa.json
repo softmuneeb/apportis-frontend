@@ -518,7 +518,8 @@
     "AddCountyEmergencyInfo":"Add County Emergency Info",
     "EditCountyEmergencyInfo":"Edit County Emergency Info",
     "DeleteAgencyMessage": "Are you sure that you want to delete this agency details?",
-    "DeleteCountyEmergencyMessage": "Are you sure that you want to delete this County emergency information?"
+    "DeleteCountyEmergencyMessage": "Are you sure that you want to delete this County emergency information?",
+    "UserBusyError":"You cannot connect at the moment,you already attending another call ."
 
 
 
