@@ -63,7 +63,7 @@
                     <a title="Profile" class="grid-link" *ngIf="isCaseManagement && role == ClinicianLabel">
                         <span class="grid-icon">
 
-                            <a href="app/user/participant-profile/{{pl.patientId}}"> <i class="fas fa-user-alt"
+                            <a (click)="redirectToProfile(pl.patientId)"> <i class="fas fa-user-alt"
                                     aria-hidden="true"></i> </a>
                         </span>
                     </a>

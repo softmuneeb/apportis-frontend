@@ -278,7 +278,7 @@
                                 <i class="fas fa-circle" style="padding-right: 7px;"
                                     [ngClass]="(appt.status | lowercase)  ?(appt.status | lowercase):'offline'"
                                     [title]="appt.status?appt.status:'Offline'"></i> <a
-                                    href="app/user/participant-profile/{{appt.patientId}}"
+                                    (click)="redirectToProfile(appt.patientId)"
                                     style="text-decoration: underline;" class="grid-link mr-2">{{appt.patientName}}
                                 </a>
                             </div>
@@ -373,7 +373,7 @@
                             <div [ngbTooltip]="CountytoolTip" style="width: 80px;" class="wrap-text"> {{ appt.county}}
                             </div>
                         </td>
-                        <td> <a href="app/user/participant-profile/{{appt.patientId}}"
+                        <td> <a (click)="redirectToProfile(appt.patientId)"
                                 style="text-decoration: underline;" class="grid-link mr-2">
                                 {{ appt.patientName}} </a></td>
                         <td>{{ appt.startTime}}</td>
@@ -446,7 +446,7 @@
                             <div [ngbTooltip]="CountytoolTip" style="width: 100px;" class="wrap-text"> {{ appt.county}}
                             </div>
                         </td>
-                        <td> <a href="app/user/participant-profile/{{appt.patientId}}"
+                        <td> <a (click)="redirectToProfile(appt.patientId)"
                                 style="text-decoration: underline;" class="grid-link mr-2">
                                 {{ appt.patientName}} </a></td>
                         <td>{{ appt.startTime}}</td>

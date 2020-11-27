@@ -1,4 +1,4 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Routes, RouterModule, Router } from '@angular/router';
 import { WaitingRoomService } from '../waiting-room.service';
 import { UserService } from 'src/app/user/user.service';
@@ -17,10 +17,6 @@ import { Observable, Subscription } from 'rxjs';
 })
 
 export class PatientWaitingListComponent implements OnInit {
-  @HostListener('contextmenu', ['$event'])
-onRightClick(event) {
-  event.preventDefault();
-}
   appUserdata: any = [];
   orgDetails: any = [];
   clinicianId: any;
@@ -132,7 +128,6 @@ onRightClick(event) {
   connect(element) {
     this.patientService.connectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId).subscribe((info: any) => {
       if (info) {
-        debugger;
         if (info.userBusy) {
           this.notifier.notify("error", this.orgSpecific.transform("UserBusyError"));
         }
@@ -209,5 +204,7 @@ onRightClick(event) {
 
   }
 
-
+  redirectToProfile(patientId){
+    this.router.navigate(['/app/user/participant-profile', patientId]);
+  }
 }

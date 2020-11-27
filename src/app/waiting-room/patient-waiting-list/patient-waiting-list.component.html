@@ -57,7 +57,7 @@
                                 <div *ngIf="isCaseManagement"> <i class="fas fa-circle" style="padding-right: 6px;"
                                         [ngClass]="(pList.onlineStatus | lowercase) ? (pList.onlineStatus | lowercase) :'offline'"
                                         [title]="pList.onlineStatus ? pList.onlineStatus:'Offline'"></i><a
-                                        href="app/user/participant-profile/{{pList.patientId}}"
+                                        (click)="redirectToProfile(pList.patientId)"
                                         style="text-decoration: underline;" class="grid-link mr-2">{{pList.patientName}}
                                     </a>
 

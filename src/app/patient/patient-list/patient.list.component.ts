@@ -1,4 +1,4 @@
-import { Component, OnInit ,ChangeDetectorRef, HostListener } from '@angular/core';
+import { Component, OnInit ,ChangeDetectorRef } from '@angular/core';
 import { PatientService } from '../patient.service';
 import { Router } from '@angular/router';
 import { AdminService } from 'src/app/user/admin.service';
@@ -474,9 +474,7 @@ export class PatientListComponent implements OnInit {
     this.loadPatients();
 
   }
-  @HostListener('contextmenu', ['$event'])
-  onRightClick(event) {
-    event.preventDefault();
+  redirectToProfile(patientId){
+    this.router.navigate(['/app/user/participant-profile', patientId]);
   }
-
 }
