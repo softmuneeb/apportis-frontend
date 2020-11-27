@@ -97,8 +97,8 @@ export class TopMenuComponent implements OnInit {
         this.userService.getUserInfo().subscribe((info: any) => {
           if (info) {
             this.username = info.firstName + ' ' + info.lastName;
-            if (this.username.length > 55) {
-              this.username = this.username.substring(0, 55);
+            if (this.username.length > 35) {
+              this.username = this.username.substring(0, 35);
             }
             this.role = info.roles[0];
             ///get initialize the apportis connection

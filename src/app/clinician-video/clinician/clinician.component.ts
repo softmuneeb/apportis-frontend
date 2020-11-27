@@ -94,8 +94,8 @@ export class ClinicianComponent implements OnInit {
         this.isCaseManagement = false;
       }
       this.expandCollapse();
-      if (this.username.length > 55) {
-        this.username = this.username.substring(0, 55);
+      if (this.username.length > 35) {
+        this.username = this.username.substring(0, 35);
       }
       this.role = info.roles[0];
       this.profileImageUrl = info.profileImageUrl;
