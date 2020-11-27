@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { Routes, RouterModule, Router } from '@angular/router';
 import { WaitingRoomService } from '../waiting-room.service';
 import { UserService } from 'src/app/user/user.service';
@@ -15,7 +15,12 @@ import { Observable, Subscription } from 'rxjs';
   styleUrls: ['./patient-waiting-list.component.css'],
 
 })
+
 export class PatientWaitingListComponent implements OnInit {
+  @HostListener('contextmenu', ['$event'])
+onRightClick(event) {
+  event.preventDefault();
+}
   appUserdata: any = [];
   orgDetails: any = [];
   clinicianId: any;
