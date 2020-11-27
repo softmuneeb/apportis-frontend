@@ -236,10 +236,10 @@ export class HomeComponent implements OnInit {
            modalRef.result.then((result) => {
              if(result){
               this.modelReference = this.modelReference.filter(x=>x.userId != result.data.patientId);
-               if (result.result == 'Confirm') {                 
+               if (result.result == this.translateOrgSpecific.transform("Confirm")) {                 
                    this.ConfirmReconnectingWaitingRoomByClinician(result.data);
                }
-               else if (result.result == 'Snooze') {
+               else if (result.result == this.translateOrgSpecific.transform("Snooze")) {
                    this.ClinicianSnoozeReconnectingCall(result.data);
                }
                else if (result.result == this.translateOrgSpecific.transform("Timeout")) {
@@ -650,10 +650,10 @@ export class HomeComponent implements OnInit {
     modalRef.result.then((result) => {
       if(result){
         this.modelReference = this.modelReference.filter(x=>x.userId != result.data.clinicianId);
-        if (result.isReconnect && result.result == this.translateOrgSpecific.transform("Accept")) {          
+        if (result.data.isReconnect && result.result == this.translateOrgSpecific.transform("Accept")) {          
           this.ConfirmReconnectingWaitingRoomByClient(result.data);
         }
-        else if(!result.isReconnect && result.result == this.translateOrgSpecific.transform("Accept")){
+        else if(!result.data.isReconnect && result.result == this.translateOrgSpecific.transform("Accept")){
             this.ClinicainCheckInWaitingRoomConfirm(result.data);
         }
         else if (result.result == this.translateOrgSpecific.transform("Reject")) {
@@ -690,7 +690,7 @@ export class HomeComponent implements OnInit {
     } 
     else {
       this.confirmPopupInfo.latitude = 0;
-      this.confirmPopupInfo.longitude = 0;
+      this.confirmPopupInfo.longitude = 0; 
     }
 
     modalRef = this.modalService.open(ConfirmBoxComponent, this.modalOption);
@@ -703,14 +703,14 @@ export class HomeComponent implements OnInit {
     this.modelReference.push({model:modalRef,userId:this.confirmPopupInfo.clinicianId});
     // after popup close
     modalRef.result.then((result) => {
+
       if(result){
-        
         this.modelReference = this.modelReference.filter(x=>x.userId != result.data.clinicianId);
         
-        if (result.isReconnect && result.result == this.translateOrgSpecific.transform("Accept")) {          
+        if (result.data.isReconnect && result.result == this.translateOrgSpecific.transform("Accept")) {          
           this.ClinicainReconnectConfirm(result.data);
         }
-        else if(!result.isReconnect && result.result == this.translateOrgSpecific.transform("Accept")){
+        else if(!result.data.isReconnect && result.result == this.translateOrgSpecific.transform("Accept")){
           this.ClinicainCheckInConfirm(result.data);
         }
         else if (result.result == this.translateOrgSpecific.transform("Reject")) {

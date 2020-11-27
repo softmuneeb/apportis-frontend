@@ -55,7 +55,15 @@
                 </div>
               </td>
               <td>
-                {{obj.phoneNumber}}
+                <ng-template #CategorytoolTip>
+                  <div> {{obj.phoneNumber}}
+
+                  </div>
+                </ng-template>
+
+                <div style="cursor: pointer; width: 150px;" class="wrap-text" [ngbTooltip]="CategorytoolTip">
+                  {{obj.phoneNumber}}
+                </div>
               </td>
               <td>
                 {{obj.countyName}}
@@ -104,7 +112,7 @@
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
   <div style="margin:12px;">
     <div style="margin-left:10px;">
-      <div>{{ 'DeleteResourceMessage' | translateOrgSpecific }}</div>
+      <div>{{ 'DeleteAgencyMessage' | translateOrgSpecific }}</div>
     </div>
     <div style="margin-top: 10px;margin-left: 10px;">
       <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
@@ -115,3 +123,4 @@
     </div>
   </div>
 </div>
+
