@@ -81,7 +81,7 @@
                                         {{appt.status?appt.status:'Offline' | lowercase}}
                                     </label>
                                 </div>
-                                <div *ngIf="(appt.reconnect && (appt.status =='Available' || (appt.status =='Busy' && appt.patientSessionId == appt.clinicianSessionId) )) "
+                                <div *ngIf="(appt.reconnect && (appt.status =='Available' || (appt.status =='Busy' && appt.patientSessionId == appt.clinicianSessionId) )  && appt.loginUserStatus !='Busy') "
                                     style="float: left;">
                                     <button class="btn btn-apportis-tertiary btn-sm  grid-btn"
                                         style="width: 100px !important;" (click)="Reconnect(appt);">Reconnect</button>
@@ -266,7 +266,7 @@
                                         {{appt.status?appt.status:'Offline' | lowercase}}
                                     </label>
                                 </div>
-                                <div *ngIf="(appt.reconnect && (appt.status =='Available' || (appt.status =='Busy' && appt.patientSessionId == appt.clinicianSessionId) )) "
+                                <div *ngIf="(appt.reconnect && (appt.status =='Available' || (appt.status =='Busy' && appt.patientSessionId == appt.clinicianSessionId) )  && appt.loginUserStatus !='Busy') "
                                     style="float: left;">
 
                                     <button class="btn btn-apportis-tertiary btn-sm  grid-btn"

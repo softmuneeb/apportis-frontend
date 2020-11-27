@@ -78,7 +78,7 @@
                                         </label>
                                     </div>
 
-                                    <button *ngIf="!pList.reconnect && pList.onlineStatus == 'Available'"
+                                    <button *ngIf="!pList.reconnect && pList.onlineStatus == 'Available' && pList.loginUserStatus != 'Busy'"
                                         class="btn btn-apportis-tertiary btn-sm  grid-btn"
                                         style="width: 100px !important;"
                                         (click)="connect(pList);">{{ 'Connect' | translateOrgSpecific }}</button>
@@ -86,7 +86,7 @@
                                 </span>
                                 <span>
 
-                                    <button *ngIf="((pList.reconnect && pList.onlineStatus == 'Available') || ( pList.reconnect && pList.patientSessionId == pList.clinicianSessionId && pList.onlineStatus =='Busy') )"
+                                    <button *ngIf="((pList.reconnect && pList.onlineStatus == 'Available' && pList.loginUserStatus != 'Busy') || ( pList.reconnect && pList.patientSessionId == pList.clinicianSessionId && pList.onlineStatus =='Busy' && pList.loginUserStatus != 'Busy') )"
                                         class="btn btn-apportis-tertiary btn-sm  grid-btn"
                                         style="width: 100px !important;" (click)="Reconnect(pList)">Reconnect</button>
 

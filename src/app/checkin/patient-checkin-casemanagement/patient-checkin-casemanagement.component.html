@@ -50,12 +50,12 @@
             <td>{{usercheckininfo.position}} </td>
             <td>
               <div>
-                <div style="float: left; padding-right: 15px; padding-bottom: 6px;">
+                <div style="float: left; padding-right: 15px; padding-bottom: 6px;" *ngIf="usercheckininfo.loginUserStatus != 'Busy'">
                   <button class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 80px !important;"
                     (click)="leaveroom(usercheckininfo.waitingRoomId)">{{'Leave' | translateOrgSpecific}}</button>
 
                 </div>
-                <div *ngIf="((usercheckininfo.reconnect && usercheckininfo.onlineStatus == 'Available')||( usercheckininfo.reconnect && usercheckininfo.patientSessionId == usercheckininfo.clinicianSessionId))">
+                <div *ngIf="((usercheckininfo.reconnect && usercheckininfo.onlineStatus == 'Available' && usercheckininfo.loginUserStatus != 'Busy')||( usercheckininfo.reconnect && usercheckininfo.patientSessionId == usercheckininfo.clinicianSessionId && usercheckininfo.loginUserStatus != 'Busy'))">
                   <button
                     
                     class="btn btn-apportis-tertiary btn-sm  grid-btn" style="width: 80px !important"
