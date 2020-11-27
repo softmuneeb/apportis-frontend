@@ -211,6 +211,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         this.apportisHubService.connection.off('clinicianSnoozeAppointment');
                         this.isRefreshed = true;
                         if (obj) {
+                            if(this.s_id>0)
+                              this.userService.setSessionStorageItem("0", "SessionId");
                             this.notifier.notify('error', this.orgSpecific.transform("ClinicianSnoozedTheCall"));
                             if (this.publisher)
                                 this.publisher.sessionDisconnect();
@@ -238,6 +240,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         this.apportisHubService.connection.off('NoResponse');
                         this.isRefreshed = true;
                         if (objResult) {
+                            if(this.s_id>0)
+                              this.userService.setSessionStorageItem("0", "SessionId");
                             this.notifier.notify('error', this.orgSpecific.transform("ClinicianNotResponseMsg"));
                             if (this.publisher)
                                 this.publisher.sessionDisconnect();
