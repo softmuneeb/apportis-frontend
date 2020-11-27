@@ -302,10 +302,17 @@ export class PatientCheckinComponent implements OnInit {
         this.sessionId = element.tokBoxSessionId;
         this.dbSessionId = data.sessionId;
         this.clinicianid = data.clinicianId;
-        if (!data.isvalidSession) {
+
+         if(data.userBusy){
+          this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
+          this.checkInInfo();
+
+        }
+        else   if (!data.isvalidSession) {
           this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
           this.checkInInfo();
         }
+      
         else if (data.onlineStatusError && data.onlineStatus == 'Busy' && element.patientSessionId == element.clinicianSessionId) {
           this.GetCurrentPosition();
         }

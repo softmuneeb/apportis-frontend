@@ -26,7 +26,7 @@ export class PatientWaitingListComponent implements OnInit {
   name: string;
   isCaseManagement: boolean = false;
   private waitingRoomListUpdate: Subscription;
-  
+
   constructor(private router: Router,
     private waitingroomservice: WaitingRoomService,
     private userService: UserService,
@@ -127,7 +127,11 @@ export class PatientWaitingListComponent implements OnInit {
   connect(element) {
     this.patientService.connectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId).subscribe((info: any) => {
       if (info) {
-        if (info.validCall) {
+        debugger;
+        if (info.userBusy) {
+          this.notifier.notify("error", this.orgSpecific.transform("UserBusyError"));
+        }
+        else if (info.validCall) {
 
           this.userService.getUserLicenceNumberandName(this.clinicianId).subscribe((data) => {
             if (data) {
@@ -144,6 +148,7 @@ export class PatientWaitingListComponent implements OnInit {
             }
           });
         }
+
 
         else {
 
@@ -168,9 +173,15 @@ export class PatientWaitingListComponent implements OnInit {
           if (data) {
             const sessionId = element.tokBoxSessionId;
             var sid = data.sessionId;
-            if (!data.isvalidSession) {
+            if (data.userBusy) {
+              this.notifier.notify("error", this.orgSpecific.transform("UserBusyError"));
+              this.getpatientList();
+
+            }
+            else if (!data.isvalidSession) {
               this.notifier.notify("error", this.orgSpecific.transform("Reconnectsessionexpired"));
               this.getpatientList();
+
             }
             else {
               this.patientService.reconnectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId, sessionId, sid).subscribe((info: any) => {
