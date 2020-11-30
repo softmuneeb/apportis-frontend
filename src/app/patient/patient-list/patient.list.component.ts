@@ -94,6 +94,14 @@ export class PatientListComponent implements OnInit {
     
     this.patientService.getPatients(this.patientName, this.clinicId!=-1  ?this.clinicId:0).subscribe((data: any) => {
       this.patients = data;
+      data.forEach(element => {
+        if (element.firstName.length > 35) {
+          element.firstName = element.firstName.substring(0, 35);
+        }
+        if (element.lastName.length > 35) {
+          element.lastName = element.lastName.substring(0, 35);
+        }
+      });
     });
   }
 

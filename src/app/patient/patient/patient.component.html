@@ -12,7 +12,7 @@
                 </div>
                 <div class="col-md-4 form-group required">
                     <input name="firstName" type="text" required #firstName="ngModel"
-                        class="form-control-theme textbox-height-class" id="firstName" [(ngModel)]="userInfo.firstName"
+                        class="form-control-theme textbox-height-class" id="firstName" [(ngModel)]="userInfo.firstName" maxlength="200"
                         [class.is-invalid]="firstName.invalid && firstName.touched" style="width: 100%;"/>
                 </div>
             </div>
@@ -23,7 +23,7 @@
                 </div>
                 <div class="col-md-4 form-group required">
                     <input name="lastName" type="text" required #lastName="ngModel"
-                        class="form-control-theme textbox-height-class" id="lastname" [(ngModel)]="userInfo.lastName"
+                        class="form-control-theme textbox-height-class" id="lastname" [(ngModel)]="userInfo.lastName" maxlength="200"
                         [class.is-invalid]="lastName.invalid && lastName.touched" style="width: 100%;">
                 </div>
             </div>

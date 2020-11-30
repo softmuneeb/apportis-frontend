@@ -47,6 +47,7 @@ export class ParticipantLibraryComponent implements OnInit {
   }
 
   editDocs(id) {
+    this.deleteConfirm = false;
 
     this.open(id);
   }

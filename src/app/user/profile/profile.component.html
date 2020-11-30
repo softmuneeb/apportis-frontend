@@ -13,7 +13,7 @@
         </div>
         <div class="col-md-6 form-group ">
           <input type="text" formControlName="firstname" class="form-control-theme " id="firstname" required
-            [ngClass]="{ 'is-invalid': (f.firstname.touched||submitted)  && f.firstname.errors }">
+            [ngClass]="{ 'is-invalid': (f.firstname.touched||submitted)  && f.firstname.errors }" maxlength="200">
         </div>
       </div>
 
@@ -23,7 +23,7 @@
         </div>
         <div class="col-md-6 form-group ">
           <input type="text" formControlName="lastname" class="form-control-theme " id="lastname" required
-            [ngClass]="{ 'is-invalid': (f.lastname.touched||submitted)  && f.lastname.errors }">
+            [ngClass]="{ 'is-invalid': (f.lastname.touched||submitted)  && f.lastname.errors }" maxlength="200">
         </div>
       </div>
 

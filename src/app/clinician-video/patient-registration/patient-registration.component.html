@@ -18,7 +18,7 @@
             <label class="control-label" for="firstName">{{'FirstName' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group required">
-            <input type="text" required formControlName="firstName" style="width: 100%;" class="form-control-theme"
+            <input type="text" required formControlName="firstName" style="width: 100%;" class="form-control-theme" maxlength="200"
               [ngClass]="{ 'is-invalid': (f.firstName.touched||submitted)  && f.firstName.errors }" />
           </div>
         </div>
@@ -27,7 +27,7 @@
             <label class="control-label" for="lastName">{{'LastName' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group required">
-            <input type="text" required formControlName="lastName" style="width: 100%;" class="form-control-theme"
+            <input type="text" required formControlName="lastName" style="width: 100%;" class="form-control-theme" maxlength="200"
               [ngClass]="{ 'is-invalid': (f.lastName.touched||submitted)  && f.lastName.errors }" />
           </div>
         </div>

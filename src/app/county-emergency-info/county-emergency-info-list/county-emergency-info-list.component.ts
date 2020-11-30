@@ -71,6 +71,7 @@ export class CountyEmergencyInfoListComponent implements OnInit {
     });
   }
   editcountyEmergency(id) {
+    this.deleteConfirm = false;
 
     this.open(id);
   }

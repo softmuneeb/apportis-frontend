@@ -243,6 +243,7 @@ export class ResourcesListComponent implements OnInit {
   }
 
   editResource(id) {
+    this.deleteConfirm = false;
 
     this.open(id);
   }

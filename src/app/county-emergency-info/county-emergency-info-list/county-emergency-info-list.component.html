@@ -28,25 +28,19 @@
           </thead>
           <tbody>
             <tr *ngFor="let obj of countyEmergencydata; ">
-              <td>
+              <td style="width: 100px;">
                 {{obj.countyName}}
               </td>
-              <td>
+              <td style="width: 100px;">
                 {{obj.service}}
               </td>
               <td>
-                <ng-template #description>
-                  <div> {{obj.description}}
-                  </div>
-                </ng-template>
 
-                <div style="cursor: pointer; width: 350px;" class="wrap-text" [ngbTooltip]="description">
-                  {{obj.description}}
-                </div>
+                {{obj.description}}
 
               </td>
 
-              <td>
+              <td style="width: 200px;">
                 <a title="Edit" class="grid-link" (click)="editcountyEmergency(obj.countyEmergencyId)">
                   <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
                 </a>
@@ -59,7 +53,9 @@
             </tr>
           </tbody>
         </table>
-
+        <div style="text-align: center;" *ngIf="foodandshelterList.length == 0">
+          <label> {{ 'Nocountyemergencyinfo' | translateOrgSpecific }}</label>
+        </div>
       </div>
     </div>
 

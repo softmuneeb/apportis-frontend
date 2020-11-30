@@ -42,7 +42,7 @@
               <div class="col-md-7 form-group">
                 <input name="firstName" type="text" required #firstName="ngModel"
                   class="form-control-theme textbox-height-class" id="firstName" [(ngModel)]="userInfo.firstName"
-                  [class.is-invalid]="firstName.invalid && firstName.touched" style="width: 100%;">
+                  [class.is-invalid]="firstName.invalid && firstName.touched" style="width: 100%;" maxlength="200">
               </div>
 
             </div>
@@ -52,7 +52,7 @@
               </div>
               <div class="col-md-7 form-group">
                 <input name="lastName" type="text" required #lastName="ngModel"
-                  class="form-control-theme textbox-height-class" id="lastName" [(ngModel)]="userInfo.lastName"
+                  class="form-control-theme textbox-height-class" id="lastName" [(ngModel)]="userInfo.lastName" maxlength="200"
                   [class.is-invalid]="lastName.invalid && lastName.touched" style="width: 100%;">
               </div>
             </div>

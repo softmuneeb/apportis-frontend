@@ -21,70 +21,32 @@
             <tr>
               <th scope="col">{{'Agency' | translateOrgSpecific}}</th>
               <th scope="col">{{'Type' | translateOrgSpecific}}</th>
-              <th scope="col">{{'Location' | translateOrgSpecific}}</th>
-              <th scope="col">{{'WebsiteUrl' | translateOrgSpecific}}</th>
-              <th scope="col">{{'Phone' | translateOrgSpecific}}</th>
               <th scope="col">{{'County' | translateOrgSpecific}}</th>
               <th scope="col">{{'Services' | translateOrgSpecific}}</th>
-              <th scope="col">{{'Eligibility' | translateOrgSpecific}}</th>
               <th scope="col">{{'Action' | translateOrgSpecific}}</th>
             </tr>
           </thead>
           <tbody>
             <tr *ngFor="let obj of foodandshelterList; ">
-              <td>
+              <td style="width: 200px;">
                 {{obj.agencyName}}
               </td>
-              <td>
+              <td style="width: 150px;">
                 {{obj.agencyType}}
               </td>
-              <td>
-                {{obj.address}} {{obj.city}}
 
-
-              </td>
-              <td>
-
-                <ng-template #CategorytoolTip>
-                  <div> {{obj.websiteUrl}}
-                  </div>
-                </ng-template>
-
-                <div style="cursor: pointer; width: 150px;" class="wrap-text" [ngbTooltip]="CategorytoolTip">
-                  {{obj.websiteUrl}}
-                </div>
-              </td>
-              <td>
-                <ng-template #CategorytoolTip>
-                  <div> {{obj.phoneNumber}}
-
-                  </div>
-                </ng-template>
-
-                <div style="cursor: pointer; width: 150px;" class="wrap-text" [ngbTooltip]="CategorytoolTip">
-                  {{obj.phoneNumber}}
-                </div>
-              </td>
-              <td>
+              <td style="width: 100px;">
                 {{obj.countyName}}
               </td>
               <td>
+
+
+
                 {{obj.service}}
 
-
               </td>
-              <td>
 
-                <ng-template #eligibilityTooltip>
-                  <div> {{obj.eligibility}}
-                  </div>
-                </ng-template>
-
-                <div style="cursor: pointer; width: 100px;" class="wrap-text" [ngbTooltip]="eligibilityTooltip">
-                  {{obj.eligibility}}
-                </div>
-              </td>
-              <td>
+              <td style="width: 200px;">
                 <a title="Edit" class="grid-link" (click)="editFoodAndShelter(obj.agencyId)">
                   <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
                 </a>
@@ -97,9 +59,9 @@
             </tr>
           </tbody>
         </table>
-        <!-- <div style="text-align: center;" *ngIf="!is_patient_availabel">
-                  <label> {{ 'WaitingRoomIsEmpty' | translateOrgSpecific }}</label>
-              </div> -->
+        <div style="text-align: center;" *ngIf="foodandshelterList.length == 0">
+          <label> {{ 'NoFoodAndShelter' | translateOrgSpecific }}</label>
+        </div>
       </div>
     </div>
 
@@ -123,4 +85,3 @@
     </div>
   </div>
 </div>
-

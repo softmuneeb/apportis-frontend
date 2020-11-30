@@ -73,6 +73,7 @@ export class FoodSheltersListComponent implements OnInit {
     });
   }
   editFoodAndShelter(id) {
+    this.deleteConfirm = false;
 
     this.open(id);
   }
