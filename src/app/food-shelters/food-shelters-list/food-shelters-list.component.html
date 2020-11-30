@@ -7,11 +7,18 @@
 
     <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="open()">
       <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
-      {{ 'FoodandShelters' | translateOrgSpecific }}</button>
+      {{ 'FoodandShelter' | translateOrgSpecific }}</button>
   </div>
 </div>
 
 <div class="container-fluid">
+  <div class=" search-box-align">
+    <div class="input-icons">
+      <i class="fas fa-search icon-padding "></i>
+      <input class="search-txt-box form-control  " type="text" style="width: 45%;" [(ngModel)]="searchText"
+        autocomplete="true">
+    </div>
+  </div>
   <div class="row" style="padding:10px 5px 0px 5px">
     <div class="col-md-12 ">
 
@@ -27,7 +34,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let obj of foodandshelterList; ">
+            <tr *ngFor="let obj of foodandshelterList | foodAndShelterAdminSearchfilter:searchText ">
               <td style="width: 200px;">
                 {{obj.agencyName}}
               </td>
@@ -39,11 +46,7 @@
                 {{obj.countyName}}
               </td>
               <td>
-
-
-
                 {{obj.service}}
-
               </td>
 
               <td style="width: 200px;">

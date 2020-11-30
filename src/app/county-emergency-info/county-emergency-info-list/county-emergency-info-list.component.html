@@ -1,17 +1,27 @@
 <div class="row page-header">
-  <div class="col-md-9">
-    <span>{{ 'CountyEmergencyInfo' | translateOrgSpecific }}</span>
+
+  <div class="col-md-12">
+    <div style="float: left;">
+      <span>{{ 'CountyEmergencyInfo' | translateOrgSpecific }}</span>
+
+    </div>
+    <div>
+      <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="open()">
+        <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+        {{ 'CountyEmergencyInfo' | translateOrgSpecific }}</button>
+    </div>
   </div>
 
-  <div class="col-md-3 text-center">
-
-    <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="open()">
-      <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
-      {{ 'CountyEmergencyInfo' | translateOrgSpecific }}</button>
-  </div>
 </div>
 
 <div class="container-fluid">
+  <div class=" search-box-align">
+    <div class="input-icons">
+      <i class="fas fa-search icon-padding "></i>
+      <input class="search-txt-box form-control  " type="text" style="width: 45%;" [(ngModel)]="searchText"
+        autocomplete="true">
+    </div>
+  </div>
   <div class="row" style="padding:10px 5px 0px 5px">
     <div class="col-md-12 ">
 
@@ -27,7 +37,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let obj of countyEmergencydata; ">
+            <tr *ngFor="let obj of countyEmergencydata | countyEmergencyInfoSearchfilter:searchText ">
               <td style="width: 100px;">
                 {{obj.countyName}}
               </td>

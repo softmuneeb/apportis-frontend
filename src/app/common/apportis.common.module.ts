@@ -34,6 +34,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ParticipantProfileViewComponent } from './participant-profile-view/participant-profile-view.component';
 import { AppointmentCompletionComponent } from '../appointment/appointment-completion/appointment.comple.component';
 import { ConfirmBoxComponent } from './confirm-box/confirm-box.component';
+import { CountyEmergencyInfoSearchfilterPipe } from './pipes/county-emergency-info-searchfilter.pipe';
+import { FoodAndShelterAdminSearchfilterPipe } from './pipes/food-and-shelter-admin-searchfilter.pipe';
 
 @NgModule({
     declarations: [
@@ -61,7 +63,9 @@ import { ConfirmBoxComponent } from './confirm-box/confirm-box.component';
         AddNotePopupComponent,
         ParticipantProfileViewComponent,
         AppointmentCompletionComponent,
-        ConfirmBoxComponent
+        ConfirmBoxComponent,
+        CountyEmergencyInfoSearchfilterPipe,
+        FoodAndShelterAdminSearchfilterPipe
     ],
     imports: [
         CommonModule,
@@ -93,7 +97,9 @@ import { ConfirmBoxComponent } from './confirm-box/confirm-box.component';
         ResourceSearchfilterPipe,
         CaseSearchfilterPipe,
         FoodShelterSearchfilterPipe,
-        ParticipantProfileViewComponent
+        ParticipantProfileViewComponent,
+        CountyEmergencyInfoSearchfilterPipe,
+        FoodAndShelterAdminSearchfilterPipe
     ],
     providers: [TelPipe,
         TranslateOrgSpecificPipe,

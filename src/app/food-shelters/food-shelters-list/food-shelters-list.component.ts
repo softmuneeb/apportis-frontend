@@ -25,7 +25,7 @@ export class FoodSheltersListComponent implements OnInit {
   itemTobeDeleted: any;
   foodandshelterList: any[] = [];
   modalOption: NgbModalOptions = {};
-
+  searchText: any;
   ngOnInit() {
     this.getFoodandShelterDetails();
 
@@ -63,7 +63,7 @@ export class FoodSheltersListComponent implements OnInit {
     this.modalOption.keyboard = false;
     this.modalOption.size = 'lg'
 
-    const modalRef = this.modalService.open(AddFoodSheltersComponent,this.modalOption);
+    const modalRef = this.modalService.open(AddFoodSheltersComponent, this.modalOption);
     modalRef.componentInstance.id = id;
     modalRef.result.then((result) => {
       this.getFoodandShelterDetails();

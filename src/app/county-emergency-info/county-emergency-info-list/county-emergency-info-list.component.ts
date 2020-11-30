@@ -24,6 +24,7 @@ export class CountyEmergencyInfoListComponent implements OnInit {
   itemTobeDeleted: any;
   countyEmergencydata: any[] = [];
   modalOption: NgbModalOptions = {};
+  searchText: any;
 
   ngOnInit() {
     this.getCountyEmergencyInfo();
