@@ -55,7 +55,7 @@
 
       </div>
       <div class="col-md-8 form-group">
-        <ejs-dropdownlist required name="timeZone" [dataSource]='categoryList'
+        <ejs-dropdownlist required  [dataSource]='categoryList'
           [fields]="{text: 'categoryName', value: 'resourceCategoryId'}" placeholder="Select" #category="ngModel"
           name="category" required [(ngModel)]="resourceInfo.categoryCd">
         </ejs-dropdownlist>
@@ -67,7 +67,7 @@
 
       </div>
       <div class="col-md-8 form-group">
-        <ejs-dropdownlist required name="timeZone" [dataSource]='resourceTypeList' (change)="onTypeChange($event)"
+        <ejs-dropdownlist required  [dataSource]='resourceTypeList' (change)="onTypeChange($event)"
           [fields]="{text: 'value', value: 'codeId'}" placeholder="Select" #type="ngModel"
           name="type" required [(ngModel)]="resourceInfo.type">
         </ejs-dropdownlist>

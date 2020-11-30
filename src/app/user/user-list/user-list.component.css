@@ -35,7 +35,13 @@
 }
 
 }
+@media  (max-width: 700px){
+  .col-mob-hide{
 
+    display: none;
+  }
+
+}
 
 /* filter based css */
 

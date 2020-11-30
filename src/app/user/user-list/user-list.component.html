@@ -27,7 +27,7 @@
         <thead>
           <tr>
             <th scope="col">{{ 'Name' | translateOrgSpecific }}</th>
-            <th scope="col">{{ 'Email' | translateOrgSpecific }}</th>
+            <th scope="col" class="col-mob-hide">{{ 'Email' | translateOrgSpecific }}</th>
             <th scope="col" *ngIf="showCol">{{ 'Role' | translateOrgSpecific }}</th>
             <th scope="col" *ngIf="showCol">{{ 'Status' | translateOrgSpecific }}</th>
             <th scope="col" class="Action-css">{{ 'Action' | translateOrgSpecific }}</th>
@@ -39,7 +39,7 @@
         </div>
           <tr *ngFor="let ulObj of userList; index as i">
             <td> {{ulObj.firstName}} {{ulObj.lastName}} </td>
-            <td> {{ulObj.email}} </td>
+            <td class="col-mob-hide"> {{ulObj.email}} </td>
             <td *ngIf="showCol"> {{ulObj.roleName | translateOrgSpecific}} </td>
             <td *ngIf="showCol"> {{ulObj.isActive?"Active":"Inactive"}} </td>
             <td style="width: 200px;">
