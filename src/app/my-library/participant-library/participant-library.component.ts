@@ -53,6 +53,8 @@ export class ParticipantLibraryComponent implements OnInit {
   }
 
   open(id?) {
+    this.deleteConfirm = false;
+
     const modalRef = this.modalService.open(ParticipantLibraryAddDocsComponent);
     modalRef.componentInstance.id = id;
     modalRef.result.then((result) => {
