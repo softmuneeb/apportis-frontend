@@ -24,17 +24,20 @@ export class AppComponent implements OnInit {
     this.url = window.location.hostname;
     window.onbeforeunload = ()=>{
       var currentUrl = this.router.url;
-      if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show") && !currentUrl.includes("clientvideo/show")) {
-        this.userService.onclosedevent(this.userService.CurrentUser ? this.userService.CurrentUser.userId : null); 
-      }else{
-       var role=this.userService!=undefined && this.userService.CurrentUser!=undefined?this.userService.CurrentUser.roles[0]:"";
-       var isClient=false;
-       if(role!="" && role!=undefined){
-         isClient=role==Role.Patient || role==Role.Participants?true:false;
-        }
-        var sessionId=this.userService.getSessionStorageItem("SessionId");
-        this.patientService.onclosedevent(this.userService.CurrentUser ? this.userService.CurrentUser.userId : null,isClient,sessionId);
-      }    
+      if(!currentUrl.includes("clinicianvideo/participantprofile/")){
+        if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show") && !currentUrl.includes("clientvideo/show")) {
+          this.userService.onclosedevent(this.userService.CurrentUser ? this.userService.CurrentUser.userId : null); 
+        }else{
+         var role=this.userService!=undefined && this.userService.CurrentUser!=undefined?this.userService.CurrentUser.roles[0]:"";
+         var isClient=false;
+         if(role!="" && role!=undefined){
+           isClient=role==Role.Patient || role==Role.Participants?true:false;
+          }
+          var sessionId=this.userService.getSessionStorageItem("SessionId");
+          this.patientService.onclosedevent(this.userService.CurrentUser ? this.userService.CurrentUser.userId : null,isClient,sessionId);
+        } 
+      }
+    
     }
   }
 
