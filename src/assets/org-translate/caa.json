@@ -361,7 +361,7 @@
     "CreateBy": "Created by",
     "UserDeleteerrorrelatedCases": "You cannot delete this user, since the user is already associated with existing case(s)!",
     "ErrorMessageForEditCase": "You cannot edit this case.since there in no question available  for this case ",
-    "FoodandShelter": "Food & Shelters",
+    "FoodandShelter": "Food & Shelter",
     "Documents": "Documents",
     "Agency": "Agency",
     "Services": "Services",
