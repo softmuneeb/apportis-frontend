@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef, ViewChild, OnDestroy, NgZone, ViewChildren, ElementRef, Input } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, ViewChild, OnDestroy, NgZone, ViewChildren, ElementRef, Input, Output, EventEmitter } from '@angular/core';
 import * as OT from '@opentok/client';
 import { UserService } from 'src/app/user/user.service';
 import { Router, ActivatedRoute } from '@angular/router';
@@ -60,7 +60,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   @Input("patientId") patientId: number;
   @Input("waitingRoomId") waitingRoomId: number = 0;
   @Input("name") name: string;
-
+  @Output() callConnect: EventEmitter<any> = new EventEmitter();
 
   public height = 100;
   subscriber: OT.Subscriber;
@@ -114,6 +114,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
             this.streams.push(event.stream);
             //disable the message
             this.enableWaitingSign = false;
+            this.callConnect.emit(true);
             //set the layout
             var layoutContainer = document.getElementById("layoutContainer");
             // Initialize the layout container and get a reference to the layout method

@@ -65,6 +65,8 @@ export class CaseManagementVideoComponent implements OnInit {
   isNotesEmpty: boolean = true;
   @ViewChild('videocall') videocall: CommonTokboxViewerComponent;
   isCaseManagement: boolean = true;
+  showLinks: boolean = false;
+
   constructor(private userService: UserService,
     private modalService: NgbModal,
     private orgService: OrgService,
@@ -444,6 +446,11 @@ export class CaseManagementVideoComponent implements OnInit {
         else {
           this.isNotesEmpty = false;
         }
+      }
+
+
+      onCallConnect(event){
+        this.showLinks = event == true ? true : false;
       }
     
     

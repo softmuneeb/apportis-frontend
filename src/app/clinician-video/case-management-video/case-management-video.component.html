@@ -9,7 +9,7 @@
   <div id="topMenuContent" class="navbar-collapse collapse">
 
     <div class="ml-auto">
-      <label class="btnclass inviteLink" (click)="invitepopup()">{{'Invite' | translateOrgSpecific}}</label>
+      <label class="btnclass inviteLink" (click)="invitepopup()" *ngIf="showLinks">{{'Invite' | translateOrgSpecific}}</label>
 
       <ul class="navbar-nav ml-auto" style="display: inline-block;">
 
@@ -45,7 +45,7 @@
         <span class="title-color fontstyle" style="padding-left:1rem!important;float: left;">
           {{patientTitle}}
         </span>
-        <span class="timercount">
+        <span class="timercount"  *ngIf="showLinks">
           <countup-timer [countUpTimerConfig]="timerConfig" style="color: red;"></countup-timer>
         </span>
 
@@ -60,9 +60,9 @@
        
 
         <span>
-          <label class="view-profile-btnclass" *ngIf="patientId==0" (click)="onRegister()" style="padding-right: 25px;">{{'Register' | translateOrgSpecific}}</label>
+          <label class="view-profile-btnclass" *ngIf="patientId==0 && showLinks" (click)="onRegister()" style="padding-right: 25px;">{{'Register' | translateOrgSpecific}}</label>
           
-          <a  href="app/user/participant-profile/{{patientId}}" title="Participant Profile" target="_blank" *ngIf="patientId > 0"> 
+          <a  href="app/user/participant-profile/{{patientId}}" title="Participant Profile" target="_blank" *ngIf="patientId > 0 && showLinks"> 
             <label class="view-profile-btnclass" style="margin-bottom:0px !important;color: #ffffff !important">
               {{'ViewProfile' | translateOrgSpecific}}
             </label> 
@@ -84,7 +84,7 @@
 
     <div class="row video-info-height">
       <div class="col-md-12">
-        <app-common-tokbox [sessionId]="sessionId" [s_id]="s_id" [waitingRoomId]="waitingRoomId"
+        <app-common-tokbox [sessionId]="sessionId" [s_id]="s_id" [waitingRoomId]="waitingRoomId" (callConnect)="onCallConnect($event)"
            [name]="name" [patientId]="patientId" #videocall>
         </app-common-tokbox>
         <!-- <app-video-viewer [sessionId]="sessionId"> </app-video-viewer> -->
