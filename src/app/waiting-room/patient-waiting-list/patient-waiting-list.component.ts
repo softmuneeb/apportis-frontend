@@ -205,6 +205,7 @@ export class PatientWaitingListComponent implements OnInit {
   }
 
   redirectToProfile(patientId){
-    this.router.navigate(['/app/user/participant-profile', patientId]);
+    window.open('/clinicianvideo/participantprofile/'+patientId)
+
   }
 }

@@ -62,7 +62,7 @@
         <span>
           <label class="view-profile-btnclass" *ngIf="patientId==0 && showLinks" (click)="onRegister()" style="padding-right: 25px;">{{'Register' | translateOrgSpecific}}</label>
           
-          <a  href="app/user/participant-profile/{{patientId}}" title="Participant Profile" target="_blank" *ngIf="patientId > 0 && showLinks"> 
+          <a href="/clinicianvideo/participantprofile/{{patientId}}" title="Participant Profile" target="_blank" *ngIf="patientId > 0"> 
             <label class="view-profile-btnclass" style="margin-bottom:0px !important;color: #ffffff !important">
               {{'ViewProfile' | translateOrgSpecific}}
             </label> 

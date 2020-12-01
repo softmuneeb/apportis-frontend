@@ -262,7 +262,8 @@ export class AppointmentListComponent implements OnInit {
 
   }
   redirectToProfile(patientId){
-    this.router.navigate(['/app/user/participant-profile', patientId]);
+    window.open('/clinicianvideo/participantprofile/'+patientId)
+    
   }
 
 }

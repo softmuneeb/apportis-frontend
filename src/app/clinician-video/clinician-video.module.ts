@@ -22,11 +22,12 @@ import { UserModule } from '../user/user.module';
 import { BackButtonDisableModule } from 'angular-disable-browser-back-button';
 import { CommonTokboxViewerComponent } from '../common/common-tokbox';
 import { CommonPublisherComponent } from '../common/common-tokbox/common-publisher/common-publisher.component';
+import { ParticipantProfileComponent } from './participant-profile/participant-profile.component';
 @NgModule({
   declarations: [ClinicianComponent, PatientRegistrationComponent,
      BookAppointmentComponent, InvitePopupComponent,
       CaseManagementVideoComponent
-      ,CommonTokboxViewerComponent,CommonPublisherComponent
+      ,CommonTokboxViewerComponent,CommonPublisherComponent, ParticipantProfileComponent
   ],
   imports: [
     CommonModule,
