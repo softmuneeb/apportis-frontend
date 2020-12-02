@@ -728,3 +728,11 @@ font-size: 17px;
     .status-notavail-text{
         font-size: 12px;
     }
+
+    .tabel-uniform-style{
+        padding-top: 15px; overflow-x:auto;
+    }
+    .action-move-rightside{
+        text-align: center;
+         padding-right: 10px;
+    }

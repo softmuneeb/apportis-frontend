@@ -25,11 +25,11 @@ export class AppointmentListComponent implements OnInit {
   deleteConfirm: boolean = false;
   itemTobeDeleted: any;
   public displayedColumns: string[] = ['appointmentDt', 'patientName', 'startTime', 'endTime', 'isPatientCheckedIn', 'appointmentId', 'appointmentdl'];
-  public apptList: any[];
+  public apptList: any[]=[];
   public noAvailAppointment: boolean;
   public pastApptList: any[] = [];
   public noPastAppointment: boolean;
-  public cancelledapptList: any[];
+  public cancelledapptList: any[]=[];
   public noCancelAppointment: boolean;
   public is_case_mgmt: boolean = false;
   public CaseMgmtApptList: any = [];

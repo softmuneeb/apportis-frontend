@@ -10,14 +10,15 @@
   </div>
 </div>
 
-<div style="margin:15px; overflow-x:auto;">
+  <div class="container-fluid  tabel-uniform-style">
+
   <table class="table table-striped table-sm ">
     <thead>
       <tr>
         <th scope="col">{{'Name' | translateOrgSpecific}}</th>
         <th scope="col">{{'City' | translateOrgSpecific}}</th>
         <th scope="col">{{'State' | translateOrgSpecific}}</th>
-        <th scope="col">{{'Action' | translateOrgSpecific}}</th>
+        <th scope="col" class="action-move-rightside">{{'Action' | translateOrgSpecific}}</th>
       </tr>
     </thead>
     <tbody>
@@ -28,7 +29,7 @@
         <td> {{clList.clinicName}} </td>
         <td><label *ngIf="clList.address"> {{clList.address.city}} </label></td>
         <td><label *ngIf="clList.address"> {{clList.address.state}} </label></td>
-        <td>
+        <td class="action-move-rightside">
           <a title="Edit" class="grid-link mr-2">
             <span class="grid-icon"><i class="fas fa-edit" aria-hidden="true" (click)="edit(clList)"></i></span>
           </a>
