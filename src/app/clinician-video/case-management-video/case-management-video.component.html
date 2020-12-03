@@ -76,7 +76,7 @@
 
       </div>
 
-      <div class="col-md-1" id="leftslide1" style="font-size:18px;cursor: pointer;">
+      <div class="col-md-1" id="leftslide1" [ngClass]="showLinks == true ? 'showflyoutIcon':'hideflyout'">
         <i class="fas fa-angle-double-left title-color" style="float: right;padding-top: 8px;"
           (click)="infoclick()"></i>
       </div>

@@ -264,3 +264,12 @@ max-height: 80px;
       padding-right: 93px;
     }
 }
+
+.hideflyout{
+  display: none;
+}
+
+.showflyoutIcon{
+  font-size:18px;
+  cursor: pointer;
+}
