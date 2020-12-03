@@ -20,24 +20,23 @@ export class AppComponent implements OnInit {
     , private userService: UserService
     , private http: HttpClient
     , private orgservice: OrgService
-    ,private patientService:PatientService) {
+    , private patientService: PatientService) {
     this.url = window.location.hostname;
-    window.onbeforeunload = ()=>{
+    window.onbeforeunload = () => {
       var currentUrl = this.router.url;
-      if(!currentUrl.includes("clinicianvideo/participantprofile/")){
+      if (!currentUrl.includes("clinicianvideo/participantprofile/") && !currentUrl.includes("docview/") && !currentUrl.includes("signin")) {
         if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show") && !currentUrl.includes("clientvideo/show")) {
-          this.userService.onclosedevent(this.userService.CurrentUser ? this.userService.CurrentUser.userId : null); 
-        }else{
-         var role=this.userService!=undefined && this.userService.CurrentUser!=undefined?this.userService.CurrentUser.roles[0]:"";
-         var isClient=false;
-         if(role!="" && role!=undefined){
-           isClient=role==Role.Patient || role==Role.Participants?true:false;
+          this.userService.onclosedevent(this.userService.CurrentUser ? this.userService.CurrentUser.userId : null);
+        } else {
+          var role = this.userService != undefined && this.userService.CurrentUser != undefined ? this.userService.CurrentUser.roles[0] : "";
+          var isClient = false;
+          if (role != "" && role != undefined) {
+            isClient = role == Role.Patient || role == Role.Participants ? true : false;
           }
-          var sessionId=this.userService.getSessionStorageItem("SessionId");
-          this.patientService.onclosedevent(this.userService.CurrentUser ? this.userService.CurrentUser.userId : null,isClient,sessionId);
-        } 
+          var sessionId = this.userService.getSessionStorageItem("SessionId");
+          this.patientService.onclosedevent(this.userService.CurrentUser ? this.userService.CurrentUser.userId : null, isClient, sessionId);
+        }
       }
-    
     }
   }
 
@@ -68,10 +67,10 @@ export class AppComponent implements OnInit {
         this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
       });
     }
-    else{
+    else {
       var cname = { "cname": this.url }
       this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
-        if ( res.clinicalOrgName == Constants.LancasterFairfieldCAA) {
+        if (res.clinicalOrgName == Constants.LancasterFairfieldCAA) {
           json = Constants.CAA;
         }
         this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
