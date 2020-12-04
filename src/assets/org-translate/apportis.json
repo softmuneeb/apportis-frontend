@@ -528,12 +528,13 @@
     "SecondVaccinationCompletedDate":"Second vaccination completed date",
     "SecondVaccinationDate":"Second vaccination date",
     "NoCovidDetails":"No covid details",
-    "COVIDvaccination":"COVID vaccination",
+    "COVIDvaccination":"COVID Vaccination",
     "DidClientAlreadyHaveCovid":"Did the client already have COVID",
     "Typeofvaccine":"Type of vaccine",
     "DateFieldOfFirstShot":"Date  of first shot",
     "DateSecondShotCompleted":"Date to have second shot completed",
-    "SecondShotCompletedDate":"Second shot completed date"
+    "SecondShotCompletedDate":"Second shot completed date",
+    "CovidTrackingDetailsDeleted": "COVID  information has been deleted."
 
 
 

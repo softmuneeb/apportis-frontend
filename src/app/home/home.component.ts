@@ -824,11 +824,11 @@ export class HomeComponent implements OnInit {
       { icon: 'fas fa-envelope', menu: this.translateOrgSpecific.transform("EmailConfiguration"), route: '/app/emailConfig/list', role: Role.SysAdmin },
       
     ];
-// if(this.is_enable_covid_tracking){
-//   this.allMenuItems.push(   
-//     { icon: 'fas fa-clipboard-list', menu: this.translateOrgSpecific.transform("CovidTrackingMenu"), route: '/app/covidtracking', role: Role.Clinician+Role.CaseManager},
-//   )
-// }
+if(this.is_enable_covid_tracking){
+  this.allMenuItems.push(   
+    { icon: 'fas fa-clipboard-list', menu: this.translateOrgSpecific.transform("CovidTrackingMenu"), route: '/app/covidtracking', role: Role.Clinician+Role.CaseManager},
+  )
+}
     if (this.is_caa) {
       this.allMenuItems.push(   { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("FoodandShelters"), route: '/app/food-shelters', role: Role.OrgAdmin + Role.ClinicAdmin },
       { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("CountyEmergencyInfo"), route: '/app/county-emergency-info', role: Role.OrgAdmin + Role.ClinicAdmin },

@@ -22,12 +22,22 @@ export class CovidTrackingService {
     return this.http.post(this.baseUrl + "/patient/covid/tracking/save",details);
 
   }
+  deleteCovidTracking(CovidTrackingId: number) {
+    return this.http.delete(this.baseUrl + "/patient/covid/tracking/delete?covidTrackingId=" + CovidTrackingId);
+    
+  }
 
+getCovidTrackingdetails(CovidTrackingId){
+
+  return this.http.get(this.baseUrl + "/patient/covid/tracking/edit?covidTrackingId=" + CovidTrackingId);
+}
+
+getPatientListforCovidTracking(patientId){
+  return this.http.get(this.baseUrl + "/patient/covid/tracking/patientList?patientId=" + patientId);
 
 }
 
 
 
 
-
-
+}

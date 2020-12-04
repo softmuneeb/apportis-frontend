@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { ExportService } from 'src/app/export.service';
 import { AddCovidTrackingDetailsComponent } from '../add-covid-tracking-details/add-covid-tracking-details.component';
 import { CovidTrackingService } from '../covid-tracking.service';
 
@@ -11,39 +12,87 @@ import { CovidTrackingService } from '../covid-tracking.service';
   styleUrls: ['./covid-tracking-details-list.component.css']
 })
 export class CovidTrackingDetailsListComponent implements OnInit {
-  searchText:any;
-  usercovidDetails:any[]=[];
+  searchText: any;
+  usercovidDetails: any[] = [];
   modalOption: NgbModalOptions = {};
-
+  deleteConfirm = false;
+  itemTobeDeleted: any;
+  editPatientId: number = 0;
+  clientName: string = this.orgSpecificPipe.transform("Patient");
   constructor(private modalService: NgbModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
-    private covidTrackingServices: CovidTrackingService,    
+    private covidTrackingServices: CovidTrackingService
+    , private exportService: ExportService,
     private notifier: NotifierService) { }
 
   ngOnInit() {
     this.getCovidDetails();
 
   }
-  getCovidDetails(){
-    debugger
+  getCovidDetails() {
     this.covidTrackingServices.getPatientCovidTrackingList().subscribe((data: any) => {
       this.usercovidDetails = data;
-      console.log("data",data)
+      console.log(data);
     });
   }
 
 
 
-  open() {
+  open(id?) {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
-    this.modalOption.size='lg';
+    this.modalOption.size = 'lg';
     const modalRef = this.modalService.open(AddCovidTrackingDetailsComponent, this.modalOption);
+    modalRef.componentInstance.id = id;
+    modalRef.componentInstance.editclientId = this.editPatientId;
+
     modalRef.result.then((result) => {
       this.getCovidDetails();
 
     }).catch((error) => {
       this.getCovidDetails();
     });
+  }
+
+  delete() {
+    this.covidTrackingServices.deleteCovidTracking(this.itemTobeDeleted.covidTrackingId).subscribe(
+      (data: any) => {
+        this.getCovidDetails();
+
+        this.notifier.notify('success', this.orgSpecificPipe.transform("CovidTrackingDetailsDeleted"))
+
+        this.deleteConfirm = false;
+      });
+  }
+  confirmDelete(deleteData) {
+    this.deleteConfirm = true;
+    this.itemTobeDeleted = deleteData;
+  }
+  cancelDelete() {
+    this.deleteConfirm = false;
+  }
+  editCovidTracking(obj) {
+    this.deleteConfirm = false;
+    this.editPatientId = obj.patientId;
+    this.open(obj.covidTrackingId);
+
+  }
+  exportXL(): void {
+    let obj: any = {};
+    var newlist: any[] = [];
+    if (this.usercovidDetails) {
+      for (let i = 0; i < this.usercovidDetails.length; i++) {
+        obj = {
+          [this.clientName]: this.usercovidDetails[i].displayName,
+          'Already have covid': this.usercovidDetails[i].alreadyHaveCovid,
+          'Vaccin': this.usercovidDetails[i].nameOfVacine,
+          'First vaccination date': this.usercovidDetails[i].firstShotCompletedDate ? this.usercovidDetails[i].firstShotCompletedDate : "",
+          'Second vaccination date': this.usercovidDetails[i].secondShotDate ? this.usercovidDetails[i].secondShotDate : "",
+          'Second vaccination completed date': this.usercovidDetails[i].secondShotCompletedDate ? this.usercovidDetails[i].secondShotCompletedDate : ""
+        }
+        newlist.push(obj);
+      }
+      this.exportService.exportAsExcelFile(newlist, 'Covid Tracking List');
+    }
   }
 }

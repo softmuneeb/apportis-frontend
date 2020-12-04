@@ -66,15 +66,11 @@ export class AddCountyEmergencyInfoComponent implements OnInit {
           this.countyEmergencyInformation.service = data.service;
           this.countyEmergencyInformation.description = data.description;
           this.countyEmergencyInformation.countyEmergencyId = data.countyEmergencyId;
-
-
-
         }
 
       });
 
   }
-
   saveCountyEmergencyInfo() {
 
     this.countyEmergencyservice.SaveCountyEmergencyInfo(this.countyEmergencyInformation).subscribe(

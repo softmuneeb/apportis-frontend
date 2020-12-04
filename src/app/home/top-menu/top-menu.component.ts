@@ -96,7 +96,6 @@ export class TopMenuComponent implements OnInit {
       if (this.userService.getAuthToken()) {
         this.userService.getUserInfo().subscribe((info: any) => {
           if (info) {
-            console.log("info",info);
             this.username = info.firstName + ' ' + info.lastName;
             if (this.username.length > 35) {
               this.username = this.username.substring(0, 35);
@@ -143,23 +142,23 @@ export class TopMenuComponent implements OnInit {
     let connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         if (this.apportisHubservice.connection) {
-          this.initializeHub(); 
-            //clinician checkin
+          this.initializeHub();
+          //clinician checkin
           this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any, is_updation: any) => {
             if (objAppt) {
               this.getPatientCount();
             }
           });
-                  ///client disconnected
-        this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any,isAppointment:any,sessionId:any) => {
-          if (objResult) {
-            var currentUrl = this.router.url;
-            if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show")) {
-               this.getPatientCount();
+          ///client disconnected
+          this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any, isAppointment: any, sessionId: any) => {
+            if (objResult) {
+              var currentUrl = this.router.url;
+              if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show")) {
+                this.getPatientCount();
+              }
             }
-          }
-        });
-       
+          });
+
         }
         if (connected)
           connected.unsubscribe();
@@ -176,7 +175,7 @@ export class TopMenuComponent implements OnInit {
     this.isIos = [
       'mac',
       'ios'
-      
+
     ].includes(deviceInfo.os)
     if (this.isIos && (deviceInfo.browser.toLowerCase() == Constants.chrome || deviceInfo.browser.toLowerCase() == Constants.firefox)) {
       setTimeout(() => {

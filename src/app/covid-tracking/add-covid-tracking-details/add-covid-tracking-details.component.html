@@ -15,103 +15,106 @@
         </div>
         <div class="col-md-7 form-group">
           <ejs-dropdownlist #patientId="ngModel" name="patientId" required [dataSource]='patientlist'
-            [fields]="{text: 'displayName', value: 'patientId'}"  [(ngModel)]="covidtrackingInformations.patientId"
-            placeholder="Select"></ejs-dropdownlist>
+            [disabled]="is_edit" [fields]="{text: 'displayName', value: 'patientId'}"
+            [(ngModel)]="covidtrackingInformations.patientId" placeholder="Select"></ejs-dropdownlist>
         </div>
       </div>
       <div class="row ">
         <div class="col-md-5 form-group required ">
-          <label class="control-label label-page" >{{ 'DidClientAlreadyHaveCovid' | translateOrgSpecific }}</label>
+          <label class="control-label label-page">{{ 'DidClientAlreadyHaveCovid' | translateOrgSpecific }}</label>
         </div>
 
-      
+        <div class="col-md-7 form-group " style="margin-top: 15px;">
 
-    
-     
-        <div class="col-md-7 form-group">
-
-          <label style="padding-right: 10px;" >
-          <input type="radio"  name="covid" [(ngModel)]="covidtrackingInformations.isAlreadyHaveCovid"
-            (change)="onChange(covidtrackingInformations.isAlreadyHaveCovid)" [value]="true"> {{ 'Yes' | translateOrgSpecific }}
-        </label>
-        <label >
-          <input type="radio" name="covid" [(ngModel)]="covidtrackingInformations.isAlreadyHaveCovid"
-            (change)="onChange(covidtrackingInformations.isAlreadyHaveCovid)" [value]="false"> {{ 'No' | translateOrgSpecific }}
-        </label> 
+          <label style="padding-right: 10px;">
+            <input type="radio" name="covid" [(ngModel)]="covidtrackingInformations.isAlreadyHaveCovid"
+              (change)="onChange(covidtrackingInformations.isAlreadyHaveCovid)" [value]="true">
+            {{ 'Yes' | translateOrgSpecific }}
+          </label>
+          <label>
+            <input type="radio" name="covid" [(ngModel)]="covidtrackingInformations.isAlreadyHaveCovid"
+              (change)="onChange(covidtrackingInformations.isAlreadyHaveCovid)" [value]="false">
+            {{ 'No' | translateOrgSpecific }}
+          </label>
         </div>
       </div>
       <div class="row ">
-        <div class="col-md-5 form-group  required">
+        <div class="col-md-5 form-group  ">
           <label class="control-label label-page">{{ 'Typeofvaccine' | translateOrgSpecific }}</label>
 
         </div>
         <div class="col-md-7 form-group">
-          <ejs-dropdownlist #typeofvaccine="ngModel" name="typeofvaccine" required  [dataSource]='vaccineTypeList' [disabled]="isalreadyhavecovid"
-            [fields]="{text: 'value', value: 'codeId'}"  [(ngModel)]="covidtrackingInformations.typeOfVacine" (change)="VaccinChange()"
-            placeholder="Select"></ejs-dropdownlist>
+          <ejs-dropdownlist #typeofvaccine="ngModel" name="typeofvaccine" [dataSource]='vaccineTypeList'
+            [disabled]="isalreadyhavecovid" [fields]="{text: 'value', value: 'codeId'}"
+            [(ngModel)]="covidtrackingInformations.typeOfVacine" placeholder="Select">
+          </ejs-dropdownlist>
         </div>
       </div>
- 
+
       <div class="row ">
         <div class="col-md-5 form-group  ">
-          <label class="control-label label-page" >{{ 'DateFieldOfFirstShot' | translateOrgSpecific }}</label>
+          <label class="control-label label-page">{{ 'DateFieldOfFirstShot' | translateOrgSpecific }}</label>
         </div>
 
         <div class="col-md-7 form-group">
 
           <div class="input-group  ">
-            <input type="text" placeholder="mm/dd/yyyy" class="form-control"  bsDatepicker #fscd="bsDatepicker" [disabled]="isalreadyhavecovid"
-              [(ngModel)]="covidtrackingInformations.fiCoDate" #firstShotdate="ngModel" name="firstShotdate" >
-    
-            <div class="input-group-append cal-icon">
+            <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #fscd="bsDatepicker"
+              [disabled]="isalreadyhavecovid" [(ngModel)]="covidtrackingInformations.fiCoDate" #firstShotdate="ngModel" (ngModelChange)="changeFirstvaccinDate($event)"
+              name="firstShotdate">
+
+            <div class="input-group-append cal-icon" *ngIf="!isalreadyhavecovid">
               <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="fscd.toggle()"
                 type="button">
-    
+
             </div>
           </div>
         </div>
       </div>
       <div class="row ">
         <div class="col-md-5 form-group  ">
-          <label class="control-label label-page" >{{ 'DateSecondShotCompleted' | translateOrgSpecific }}</label>
+          <label class="control-label label-page">{{ 'DateSecondShotCompleted' | translateOrgSpecific }}</label>
         </div>
 
         <div class="col-md-7 form-group">
 
           <div class="input-group ">
-            <input type="text" placeholder="mm/dd/yyyy" class="form-control"  bsDatepicker #ssd="bsDatepicker" [disabled]="isalreadyhavecovid"
-              [(ngModel)]="covidtrackingInformations.seDate" #secondShotdate="ngModel" name="secondShotdate" [minDate]="covidtrackingInformations.seDate" (click)="test()" >
-    
-            <div class="input-group-append cal-icon">
+            <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ssd="bsDatepicker"
+              [disabled]="isalreadyhavecovid" [(ngModel)]="covidtrackingInformations.seDate" #secondShotdate="ngModel"
+              name="secondShotdate" [minDate]="covidtrackingInformations.fiCoDate"  >
+
+            <div class="input-group-append cal-icon" *ngIf="!isalreadyhavecovid">
               <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="ssd.toggle()"
                 type="button">
-            
+
             </div>
           </div>
         </div>
       </div>
       <div class="row ">
         <div class="col-md-5 form-group  ">
-          <label class="control-label label-page" >{{ 'SecondShotCompletedDate' | translateOrgSpecific }}</label>
+          <label class="control-label label-page">{{ 'SecondShotCompletedDate' | translateOrgSpecific }}</label>
         </div>
 
         <div class="col-md-7 form-group">
 
-          <div class="input-group ">
-            <input type="text" placeholder="mm/dd/yyyy" class="form-control"  bsDatepicker #sscd="bsDatepicker" [disabled]="isalreadyhavecovid" style="z-index: 20000;"
-              [(ngModel)]="covidtrackingInformations.seCoDate" #secondShotCompleteddate="ngModel" name="secondShotCompleteddate" [minDate]="covidtrackingInformations.seDate" >
-    
-            <div class="input-group-append cal-icon">
-              <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="sscd.toggle()"
+          <div class="input-group " >
+            <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #sscd="bsDatepicker"
+              [disabled]="isalreadyhavecovid" [(ngModel)]="covidtrackingInformations.seCoDate"
+              #secondShotCompleteddate="ngModel" name="secondShotCompleteddate" 
+              [minDate]="covidtrackingInformations.fiCoDate">
+
+            <div class="input-group-append cal-icon" *ngIf="!isalreadyhavecovid">
+              <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="sscd.toggle()" 
                 type="button">
-    
+
             </div>
           </div>
         </div>
       </div>
 
-  
-  
+
+
 
     </form>
   </div>
@@ -122,8 +125,9 @@
     <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
       type="submit">{{ 'Cancel' | translateOrgSpecific }}</button>
 
-    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " [disabled]="(!CovidVaccinationForm.form.valid || (vaccinadded && !covidtrackingInformations.seDate  ) )"
-      type="submit" (click)="saveCovidTrackingInfo(); ">{{ 'Save' | translateOrgSpecific }}</button>
+    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary "
+      [disabled]="!CovidVaccinationForm.form.valid " type="submit"
+      (click)="saveCovidTrackingInfo(); ">{{ 'Save' | translateOrgSpecific }}</button>
   </div>
 
 

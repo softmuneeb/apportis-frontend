@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { PatientService } from 'src/app/patient/patient.service';
@@ -12,14 +12,14 @@ import { covidtrackinginfo } from '../covidtrackinginfo';
   styleUrls: ['./add-covid-tracking-details.component.css']
 })
 export class AddCovidTrackingDetailsComponent implements OnInit {
-
+  @Input() public id;
+  @Input() public editclientId;
+  is_edit: boolean = false;
   Heading: string = this.orgSpecificPipe.transform("COVIDvaccination");
   patientlist: any[] = [];
   vaccineTypeList: any[] = [];
-  public patientName: string = '';
-  public clinicId: number = 0;
   covidtrackingInformations = new covidtrackinginfo;
-  minDateSecondVaccine: Date;
+  minDateSecondVaccinecompleteddate: Date;
 
   isalreadyhavecovid: boolean = false;
   vaccinadded: boolean = false;
@@ -33,19 +33,54 @@ export class AddCovidTrackingDetailsComponent implements OnInit {
   ) { }
   ngOnInit() {
     this.covidtrackingInformations.isAlreadyHaveCovid = false;
-    console.log("s", Date());
-    this.getpatientlist();
+
+
     this.getVaccintypelist();
+
+    if (this.id != null) {
+      this.is_edit = true;
+      this.getpatientlist();
+
+    }
+    else {
+      this.getpatientlist();
+
+    }
   }
   getpatientlist() {
-    this.patientService.getPatients(this.patientName, this.clinicId).subscribe((data: any) => {
+    this.covidTrackingServices.getPatientListforCovidTracking(this.editclientId).subscribe((data: any) => {
       this.patientlist = data;
       data.forEach(element => {
         if (element.displayName.length > 50) {
           element.displayName = element.displayName.substring(0, 50);
         }
-
+        if (this.id > 0) {
+          this.GetCovidtrackingdetailsbyid();
+        }
       });
+    });
+  }
+  GetCovidtrackingdetailsbyid() {
+    this.covidTrackingServices.getCovidTrackingdetails(this.id).subscribe((data: any) => {
+      if (data) {
+        this.covidtrackingInformations.patientId = data.patientId;
+        this.covidtrackingInformations.covidTrackingId = data.covidTrackingId;
+        this.covidtrackingInformations.isAlreadyHaveCovid = data.isAlreadyHaveCovid ? true : false;
+        if (!data.isAlreadyHaveCovid) {
+          this.covidtrackingInformations.typeOfVacine = data.typeOfVacine > 0 ? data.typeOfVacine : undefined;
+          if (data.firstShotCompletedDate != undefined && data.firstShotCompletedDate != null && data.firstShotCompletedDate != "")
+            this.covidtrackingInformations.fiCoDate = new Date(data.firstShotCompletedDate);
+          if (data.secondShotDate != undefined && data.secondShotDate != null && data.secondShotDate != "")
+            this.covidtrackingInformations.seDate = new Date(data.secondShotDate);
+          if (data.secondShotCompletedDate != undefined && data.secondShotCompletedDate != null && data.secondShotCompletedDate != "")
+            this.covidtrackingInformations.seCoDate = new Date(data.secondShotCompletedDate);
+
+        }
+        else {
+          this.isalreadyhavecovid = true;
+        }
+
+      }
     });
   }
   getVaccintypelist() {
@@ -65,10 +100,24 @@ export class AddCovidTrackingDetailsComponent implements OnInit {
     if (this.covidtrackingInformations.seCoDate != null || this.covidtrackingInformations.seCoDate != undefined)
       this.covidtrackingInformations.secondShotCompletedDate = this.datepipe.transform(new Date(this.covidtrackingInformations.seCoDate), 'yyyy-MM-dd');
 
-      this.covidTrackingServices.savePatientCovidTrackingdetails( this.covidtrackingInformations).subscribe((data: any) => {
-      });
+    this.covidTrackingServices.savePatientCovidTrackingdetails(this.covidtrackingInformations).subscribe((data: any) => {
+      this.closeModal();
+    });
   }
-  VaccinChange(){
-    this.vaccinadded  =true;
-   }
+
+
+  closeModal() {
+    this.activeModal.close('Modal Closed');
+  }
+  changeFirstvaccinDate(event: Date) {
+    if (event != null) {
+      this.covidtrackingInformations.seDate = new Date();
+      this.covidtrackingInformations.seDate.setDate(event.getDate() + 28);
+    }
+    else {
+      this.covidtrackingInformations.seDate = undefined;
+    }
+
+  }
+
 }
