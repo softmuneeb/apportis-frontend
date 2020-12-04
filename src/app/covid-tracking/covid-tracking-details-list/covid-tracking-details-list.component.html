@@ -1,0 +1,100 @@
+<div class="row page-header">
+
+  <div class="col-md-12">
+    <div style="float: left;">
+      <span>{{ 'CovidTrackingMenu' | translateOrgSpecific }}</span>
+
+    </div>
+    <div>
+      <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="open()">
+        <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+        {{ 'CovidTrackingMenu' | translateOrgSpecific }}</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="container-fluid">
+  <div class=" search-box-align">
+    <div class="input-icons">
+      <i class="fas fa-search icon-padding "></i>
+      <input class="search-txt-box form-control  " type="text" style="width: 45%;" [(ngModel)]="searchText"
+        autocomplete="true">
+    </div>
+  </div>
+  <div class="row" >
+    <div class="col-md-12 ">
+
+        <div class="container-fluid  tabel-uniform-style">
+
+        <table class="table table-striped table-sm">
+          <thead>
+            <tr>
+
+              <th scope="col">{{'User' | translateOrgSpecific}}</th>
+              <th scope="col">{{'AlreadyHaveCovid' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Vaccin' | translateOrgSpecific}}</th>
+              <th scope="col">{{'FirstVaccinationDate' | translateOrgSpecific}}</th>
+              <th scope="col">{{'SecondVaccinationDate' | translateOrgSpecific}}</th>
+              <th scope="col">{{'SecondVaccinationCompletedDate' | translateOrgSpecific}}</th>
+
+          
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let obj of usercovidDetails | covidTrackingSearchfilter:searchText ">
+              <td >
+                {{obj.displayName}}
+              </td>
+              <td >
+                <div *ngIf="obj.isAlreadyHaveCovid">
+                  {{'yes' | translateOrgSpecific}}
+                </div>
+                <div *ngIf="!obj.isAlreadyHaveCovid">
+                  {{'No' | translateOrgSpecific}}
+                </div>
+
+              </td>
+              <td>
+
+                {{obj.nameOfVacine}}
+
+              </td>
+              <td>
+                {{obj.firstShotCompletedDate}}
+
+                
+              </td>
+              <td>
+                {{obj.secondShotDate}}
+
+                
+              </td>
+              <td>
+                {{obj.secondShotCompletedDate}}
+
+                
+              </td>
+
+              <!-- <td >
+                <a title="Edit" class="grid-link" (click)="editcountyEmergency(obj.countyEmergencyId)">
+                  <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
+                </a>
+                <a title="Delete" class="grid-link" style="padding-left: 8px;">
+                  <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
+                      (click)="confirmDelete(obj)"></i></span>
+                </a>
+              </td> -->
+
+            </tr>
+          </tbody>
+        </table>
+        <div style="text-align: center;" *ngIf="usercovidDetails.length == 0">
+          <label> {{ 'NoCovidDetails' | translateOrgSpecific }}</label>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>

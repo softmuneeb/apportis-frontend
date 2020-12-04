@@ -96,6 +96,7 @@ export class TopMenuComponent implements OnInit {
       if (this.userService.getAuthToken()) {
         this.userService.getUserInfo().subscribe((info: any) => {
           if (info) {
+            console.log("info",info);
             this.username = info.firstName + ' ' + info.lastName;
             if (this.username.length > 35) {
               this.username = this.username.substring(0, 35);

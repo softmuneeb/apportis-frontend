@@ -736,3 +736,14 @@ font-size: 17px;
         text-align: center;
          padding-right: 10px;
     }
+
+    .bs-datepicker-container, .bs-daterangepicker-container {
+        z-index: 20000 !important;
+    }
+    .datepicker {
+        z-index: 15000 !important; /* has to be larger than 1050 */
+      }
+      .bs-datepicker {
+        z-index: 16000 !important;
+      }
+      

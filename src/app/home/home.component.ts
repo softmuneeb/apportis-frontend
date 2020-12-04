@@ -51,6 +51,7 @@ export class HomeComponent implements OnInit {
   ClinicianLabel: string = Constants.Clinician;
   is_caa: boolean = false;
   isUniversity: boolean = false;
+ is_enable_covid_tracking: boolean = false;
   dbSessionId: any;
   isReconnect = false;
  // isclinicianReconnectAppointment = false;
@@ -301,6 +302,7 @@ export class HomeComponent implements OnInit {
       this.ClinicianLabel = Constants.CaseManager;
       this.is_caa = true;
     }
+    this.is_enable_covid_tracking=userInfo.isCovidTracking;
     if (userInfo.orgType == Constants.University) {
       this.isUniversity = true;
     }
@@ -820,7 +822,13 @@ export class HomeComponent implements OnInit {
       { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("Resources"), route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family + Role.Staff},
       { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("ResourceCategories"), route: '/app/resourcescategory', role: Role.OrgAdmin },
       { icon: 'fas fa-envelope', menu: this.translateOrgSpecific.transform("EmailConfiguration"), route: '/app/emailConfig/list', role: Role.SysAdmin },
+      
     ];
+// if(this.is_enable_covid_tracking){
+//   this.allMenuItems.push(   
+//     { icon: 'fas fa-clipboard-list', menu: this.translateOrgSpecific.transform("CovidTrackingMenu"), route: '/app/covidtracking', role: Role.Clinician+Role.CaseManager},
+//   )
+// }
     if (this.is_caa) {
       this.allMenuItems.push(   { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("FoodandShelters"), route: '/app/food-shelters', role: Role.OrgAdmin + Role.ClinicAdmin },
       { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("CountyEmergencyInfo"), route: '/app/county-emergency-info', role: Role.OrgAdmin + Role.ClinicAdmin },

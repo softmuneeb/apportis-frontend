@@ -32,7 +32,9 @@ export const routes: Routes = [
             { path: 'family', loadChildren: '../family/family.module#FamilyModule', canActivate: [AuthGuard] },
             { path: 'mylibrary', loadChildren: '../my-library/my-library.module#MyLibraryModule', canActivate: [AuthGuard] },
             { path: 'clinichour', loadChildren: '../clinic-hours/clinic-hours.module#ClinicHoursModule', canActivate: [AuthGuard] },
+            { path: 'covidtracking', loadChildren: '../covid-tracking/covid-tracking.module#CovidTrackingModule', canActivate: [AuthGuard] },
 
+            
         ]
 
     }

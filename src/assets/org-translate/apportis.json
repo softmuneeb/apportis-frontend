@@ -519,5 +519,22 @@
     "DeleteCountyEmergencyMessage": "Are you sure that you want to delete this county emergency information?",
     "UserBusyError": "You are already in call, you cannot start another.",
     "NoFoodAndShelter": " Food and Shelter details are empty !",
-    "Nocountyemergencyinfo": "No county emergency informations."
+    "Nocountyemergencyinfo": "No county emergency informations.",
+    "CovidTracking":"Covid Tracking",
+    "CovidTrackingMenu":"Covid Tracking",
+    "AlreadyHaveCovid":"Already have covid",
+    "Vaccin":"Vaccin",
+    "FirstVaccinationDate":"First vaccination date",
+    "SecondVaccinationCompletedDate":"Second vaccination completed date",
+    "SecondVaccinationDate":"Second vaccination date",
+    "NoCovidDetails":"No covid details",
+    "COVIDvaccination":"COVID vaccination",
+    "DidClientAlreadyHaveCovid":"Did the client already have COVID",
+    "Typeofvaccine":"Type of vaccine",
+    "DateFieldOfFirstShot":"Date  of first shot",
+    "DateSecondShotCompleted":"Date to have second shot completed",
+    "SecondShotCompletedDate":"Second shot completed date"
+
+
+
 }
