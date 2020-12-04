@@ -11,29 +11,29 @@ export class CovidTrackingService {
   constructor(private http: HttpClient) { }
 
   getvaccinTypeList() {
-    return this.http.get(this.baseUrl + "/patient/covid/vaccinType/list");
+    return this.http.get(this.baseUrl + "/covidtracking/vaccinType/list");
 
   }
   getPatientCovidTrackingList() {
-    return this.http.get(this.baseUrl + "/patient/covid/tracking/list");
+    return this.http.get(this.baseUrl + "/covidtracking/list");
 
   }
   savePatientCovidTrackingdetails(details) {
-    return this.http.post(this.baseUrl + "/patient/covid/tracking/save",details);
+    return this.http.post(this.baseUrl + "/covidtracking/save",details);
 
   }
   deleteCovidTracking(CovidTrackingId: number) {
-    return this.http.delete(this.baseUrl + "/patient/covid/tracking/delete?covidTrackingId=" + CovidTrackingId);
+    return this.http.delete(this.baseUrl + "/covidtracking/delete?covidTrackingId=" + CovidTrackingId);
     
   }
 
 getCovidTrackingdetails(CovidTrackingId){
 
-  return this.http.get(this.baseUrl + "/patient/covid/tracking/edit?covidTrackingId=" + CovidTrackingId);
+  return this.http.get(this.baseUrl + "/covidtracking/edit?covidTrackingId=" + CovidTrackingId);
 }
 
 getPatientListforCovidTracking(patientId){
-  return this.http.get(this.baseUrl + "/patient/covid/tracking/patientList?patientId=" + patientId);
+  return this.http.get(this.baseUrl + "/covidtracking/patientList?patientId=" + patientId);
 
 }
 
