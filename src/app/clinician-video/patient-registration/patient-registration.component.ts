@@ -24,16 +24,16 @@ export class PatientRegistrationComponent implements OnInit {
   public patientRegisterform: FormGroup;
   public userInfo: UserInfo = new UserInfo();
   submitted = false;
- // ClientLabel: string=Constants.Client;
+  emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+
   constructor(private fb: FormBuilder,
     private patientService: PatientService,
     private notifier: NotifierService,
     private userService :UserService,
     private translateOrgSpecific: TranslateOrgSpecificPipe,
-    // public dialogRef: MatDialogRef<PatientRegistrationComponent>,
     public activeModal: NgbActiveModal
    ) {
-    //dialogRef.disableClose = true;
+    
     }
 
   ngOnInit() {
@@ -41,7 +41,7 @@ export class PatientRegistrationComponent implements OnInit {
     this.patientRegisterform = this.fb.group({
       firstName: new FormControl(null, Validators.required),
       lastName: new FormControl(null, Validators.required),
-      email: new FormControl(null, [Validators.required, Validators.email]),
+      email: new FormControl(null, [Validators.required]),
       phone: new FormControl(null),
       address1: new FormControl(null),
       address2: new FormControl(null),
