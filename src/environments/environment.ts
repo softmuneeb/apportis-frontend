@@ -6,6 +6,6 @@ export const environment = {
   apibaseUrl: "http://localhost:55555/api",
   hubUrl: "http://localhost:55555/apportis-devhub",
   apiKey: "AIzaSyA2uQfzGV-XLYWnExvVJRpgPIY7ayQec8M",
-  tokboxApiKey: "46762622",
+  tokboxApiKey: "46276492",
   ipaddress:'https://jsonip.com'
 };
