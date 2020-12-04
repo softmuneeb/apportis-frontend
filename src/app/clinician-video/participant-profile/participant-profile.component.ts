@@ -254,7 +254,7 @@ this.GetUserDetails();
 
 
   editProfile(tabType) {
-    this.router.navigate(["/app/user/edit-profile/", this.patientId, tabType]);
+    this.router.navigate(["/clinicianvideo/editparticipantprofile/", this.patientId, tabType]);
   }
 
 }

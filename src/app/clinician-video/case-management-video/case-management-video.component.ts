@@ -99,9 +99,7 @@ export class CaseManagementVideoComponent implements OnInit {
     
     
           this.userService.CurrentUser = info;
-          // if(this.apportisHubservice.isConnected==undefined || this.apportisHubservice.isConnected==null){
-          //   this.apportisHubservice.iniitializeHub();
-          // }
+        
         });
         this.getOrganizationLogo();
         this.themeService.orgLogoImageUrl.subscribe(logo => {
