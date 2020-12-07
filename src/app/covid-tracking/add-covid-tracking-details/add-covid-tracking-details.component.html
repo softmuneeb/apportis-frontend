@@ -9,22 +9,22 @@
 
 
       <div class="row ">
-        <div class="col-md-5 form-group  required">
-          <label class="control-label label-page">{{ 'Patient' | translateOrgSpecific }}</label>
+        <div class="col-md-5  form-group  required" style="margin-bottom: 0px;">
+          <label class="control-label label-page" style="padding-top: 3%">{{ 'Patient' | translateOrgSpecific }}</label>
 
         </div>
-        <div class="col-md-7 form-group">
+        <div class="col-md-7 " style="margin-bottom: 4px!important;" style="margin-bottom: 0px;">
           <ejs-dropdownlist #patientId="ngModel" name="patientId" required [dataSource]='patientlist'
             [disabled]="is_edit" [fields]="{text: 'displayName', value: 'patientId'}"
             [(ngModel)]="covidtrackingInformations.patientId" placeholder="Select"></ejs-dropdownlist>
         </div>
       </div>
       <div class="row ">
-        <div class="col-md-5 form-group required ">
+        <div class="col-md-5  required  ">
           <label class="control-label label-page">{{ 'DidClientAlreadyHaveCovid' | translateOrgSpecific }}</label>
         </div>
 
-        <div class="col-md-7 form-group " style="margin-top: 15px;">
+        <div class="col-md-7  " style="margin-top: 9px;">
 
           <label style="padding-right: 10px;">
             <input type="radio" name="covid" [(ngModel)]="covidtrackingInformations.isAlreadyHaveCovid"
@@ -39,7 +39,7 @@
         </div>
       </div>
       <div class="row ">
-        <div class="col-md-5 form-group  ">
+        <div class="col-md-5 form-group colpadding  ">
           <label class="control-label label-page">{{ 'Typeofvaccine' | translateOrgSpecific }}</label>
 
         </div>
@@ -52,17 +52,17 @@
       </div>
 
       <div class="row ">
-        <div class="col-md-5 form-group  ">
+        <div class="col-md-5 form-group colpadding  ">
           <label class="control-label label-page">{{ 'DateFieldOfFirstShot' | translateOrgSpecific }}</label>
         </div>
 
         <div class="col-md-7 form-group">
 
           <div class="input-group  ">
-            <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #fscd="bsDatepicker"
+            <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #fscd="bsDatepicker" 
               [disabled]="isalreadyhavecovid" [(ngModel)]="covidtrackingInformations.fiCoDate" #firstShotdate="ngModel" (ngModelChange)="changeFirstvaccinDate($event)"
               name="firstShotdate">
-
+ 
             <div class="input-group-append cal-icon" *ngIf="!isalreadyhavecovid">
               <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="fscd.toggle()"
                 type="button">
@@ -72,14 +72,14 @@
         </div>
       </div>
       <div class="row ">
-        <div class="col-md-5 form-group  ">
+        <div class="col-md-5 form-group colpadding ">
           <label class="control-label label-page">{{ 'DateSecondShotCompleted' | translateOrgSpecific }}</label>
         </div>
 
         <div class="col-md-7 form-group">
 
           <div class="input-group ">
-            <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ssd="bsDatepicker"
+            <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ssd="bsDatepicker" 
               [disabled]="isalreadyhavecovid" [(ngModel)]="covidtrackingInformations.seDate" #secondShotdate="ngModel"
               name="secondShotdate" [minDate]="covidtrackingInformations.fiCoDate"  >
 
@@ -92,14 +92,14 @@
         </div>
       </div>
       <div class="row ">
-        <div class="col-md-5 form-group  ">
+        <div class="col-md-5 form-group colpadding ">
           <label class="control-label label-page">{{ 'SecondShotCompletedDate' | translateOrgSpecific }}</label>
         </div>
 
         <div class="col-md-7 form-group">
 
           <div class="input-group " >
-            <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #sscd="bsDatepicker"
+            <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #sscd="bsDatepicker" placement="top"
               [disabled]="isalreadyhavecovid" [(ngModel)]="covidtrackingInformations.seCoDate"
               #secondShotCompleteddate="ngModel" name="secondShotCompleteddate" 
               [minDate]="covidtrackingInformations.fiCoDate">
@@ -112,10 +112,6 @@
           </div>
         </div>
       </div>
-
-
-
-
     </form>
   </div>
 </div>

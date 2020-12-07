@@ -85,7 +85,7 @@ export class CovidTrackingDetailsListComponent implements OnInit {
         obj = {
           [this.clientName]: this.usercovidDetails[i].displayName,
           'Already have covid': this.usercovidDetails[i].alreadyHaveCovid,
-          'Vaccin': this.usercovidDetails[i].nameOfVacine,
+          'Vaccine': this.usercovidDetails[i].nameOfVacine,
           'First vaccination date': this.usercovidDetails[i].firstShotCompletedDate ? this.usercovidDetails[i].firstShotCompletedDate : "",
           'Second vaccination date': this.usercovidDetails[i].secondShotDate ? this.usercovidDetails[i].secondShotDate : "",
           'Second vaccination completed date': this.usercovidDetails[i].secondShotCompletedDate ? this.usercovidDetails[i].secondShotCompletedDate : ""
