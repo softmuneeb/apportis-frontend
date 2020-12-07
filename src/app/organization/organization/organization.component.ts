@@ -36,12 +36,18 @@ export class OrganizationComponent implements OnInit {
     themId: number;
 
     selectedFile: File = null;
+    selectedSponsorFile: File = null;
     imageUrl: string = "assets/logo.png";
+    imageSponsorUrl: string = "assets/logo.png";
     isImageSet: boolean = false;
+    isSponsorImageSet: boolean = false;
     public _profileImageUrl: string;
+    public _sponsorImageUrl: string;
     organisationTypeList: any = [];
     waitingRoomleveltype: any = [];
     critical_hospital_id: number;
+    university_id: number;
+    school_id: number;
     isClientAppointmentBook: boolean = true;
     isEnableClientMap: boolean = false;
     isCovidTracking: boolean = false;
@@ -53,6 +59,14 @@ export class OrganizationComponent implements OnInit {
     appLogoWidthError: boolean = false;
     loginLogoHeightError: boolean =false;
     loginLogoWidthError: boolean = false;
+    university: string = Constants.University;
+    school: string = Constants.School;
+    orgType: string = null;
+    sponsorLogoList: any[] = [];
+   // removedSponsorList: any[] =[];
+    removedSponsorIdList: any[] = [];
+    websiteUrl: string = null;
+    isEnableSponsor: boolean = false;
 
     get profileImageUrl(): any {
         return this._profileImageUrl;
@@ -62,8 +76,26 @@ export class OrganizationComponent implements OnInit {
         this.isImageSet = true;
     }
 
+    get sponsorImageUrl(): any {
+        return this._sponsorImageUrl;
+    }
+    set sponsorImageUrl(user: any) {
+        this._sponsorImageUrl = user;
+        this.isSponsorImageSet = true;
+    }
+
     imageClicked() {
         var elem = document.getElementById('profileFile');
+        if (elem && document.createEvent) {
+            var evt = document.createEvent("MouseEvents");
+            evt.initEvent("click", true, false);
+            elem.dispatchEvent(evt);
+        }
+    }
+
+
+    sponsorImageClicked() {
+        var elem = document.getElementById('sponsorFile');
         if (elem && document.createEvent) {
             var evt = document.createEvent("MouseEvents");
             evt.initEvent("click", true, false);
@@ -103,6 +135,41 @@ export class OrganizationComponent implements OnInit {
             }
         }
     }
+
+
+    sponsorfileChanged(files, e) {
+        var _the = this;
+        var mimeType = files[0].type;
+        if (mimeType.match(/image\/*/) == null) {
+            this.notifier.notify('error', this.translateOrgSpecific.transform("UploadedFileShouldBeImage"));
+        }
+        else {
+            if (files && files[0]) {
+                //2MB checking
+                if (files[0].size < 2097152) {
+                    var reader = new FileReader();
+                    reader.onload = function (e: any) {
+                        _the.isSponsorImageSet = true;
+                        _the.imageSponsorUrl = e.target.result;
+                    }
+
+                    reader.readAsDataURL(files[0]);
+                    this.selectedSponsorFile = files[0];
+                    this.isSponsorImageSet = true;
+                    reader.onload = (_event) => {
+                        this.sponsorImageUrl = reader.result;
+                    }
+
+                }
+                else {
+                    console.log("Image size error");
+                    this.notifier.notify('error', this.translateOrgSpecific.transform("FailedToUploadImage"));
+
+                }
+            }
+        }
+    }
+
 
     constructor(private route: ActivatedRoute
         , private orgService: OrgService
@@ -158,6 +225,8 @@ export class OrganizationComponent implements OnInit {
                             this.appLogowidth = data.appLogoWidth;
                             this.loginLogoHeight = data.loginLogoHeight;
                             this.loginLogoWidth = data.loginLogoWidth;
+                            this.orgType = data.organizationType;
+                            this.isEnableSponsor = data.isEnableSponsor;
                         }
     
                         if (data.themeId == null) {
@@ -182,6 +251,15 @@ export class OrganizationComponent implements OnInit {
                         if (data["orgLogoUrl"] != "")
                             this.profileImageUrl = data["orgLogoUrl"];
                         this.themService.orgLogoImageUrl.next(this.profileImageUrl);
+                        if(data.clinicalOrgSponsorLogoList && data.clinicalOrgSponsorLogoList.length>0){
+                            this.sponsorLogoList = data.clinicalOrgSponsorLogoList;
+                           // this.sponsorLogoList = data.sponsorLogoList;
+                         /// for(let i=0; i<data.clinicalOrgSponsorLogoList.length; i++){
+                           // this.sponsorLogoList.push({sponsorLogoUrl: data.clinicalOrgSponsorLogoList[i].sponsorLogoUrl, websiteUrl: data.clinicalOrgSponsorLogoList[i].websiteUrl, sponsorId: data.clinicalOrgSponsorLogoList[i].sponsorId});
+
+                        //  }
+        
+                        }
     
                     }
                 );
@@ -203,7 +281,8 @@ export class OrganizationComponent implements OnInit {
                         this.appLogowidth = data.appLogoWidth;
                         this.loginLogoHeight = data.loginLogoHeight;
                         this.loginLogoWidth = data.loginLogoWidth;
-    
+                        this.orgType = data.organizationType;
+                        this.isEnableSponsor = data.isEnableSponsor;
                     }
                 )
             }
@@ -240,7 +319,7 @@ export class OrganizationComponent implements OnInit {
     onOrgSave() {
         this.isPageLoad = false;
             if (this.clinicOrgName) {
-                this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList, this.themId.toString(), this.organizationTypeId, this.waitingRoomlevelId, this.isClientAppointmentBook, this.isEnableClientMap, this.appLogoheight, this.appLogowidth, this.loginLogoHeight, this.loginLogoWidth,this.isCovidTracking).subscribe((data: HttpResponse<any>) => {
+                this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList, this.themId.toString(), this.organizationTypeId, this.waitingRoomlevelId, this.isClientAppointmentBook, this.isEnableClientMap, this.appLogoheight, this.appLogowidth, this.loginLogoHeight, this.loginLogoWidth,this.isCovidTracking,this.isEnableSponsor,this.sponsorLogoList,this.removedSponsorIdList).subscribe((data: HttpResponse<any>) => {
                     this.orgService.orgListLoad = true;
                     //only navigate to organization list if user role is System admin.
                     //Otherwise, stay in the current routes
@@ -289,6 +368,12 @@ export class OrganizationComponent implements OnInit {
             const filterdata = this.organisationTypeList.filter(obj => (obj.value == Constants.Opi_org));
             this.critical_hospital_id = filterdata[0].codeId;
 
+            const filter = this.organisationTypeList.filter(obj => (obj.value == Constants.University));
+            this.university_id = filter[0].codeId;
+
+            const details = this.organisationTypeList.filter(obj => (obj.value == Constants.School));
+            this.school_id = details[0].codeId;
+
             this.getWaitingRoomLevelType();
         });
     }
@@ -330,6 +415,23 @@ export class OrganizationComponent implements OnInit {
         else{
             this.loginLogoWidthError = false;
         }
+    }
+
+
+    addSponsorDetails(){
+        let data = {sponsorLogoUrl: this.sponsorImageUrl, websiteUrl: this.websiteUrl, sponsorLogoImage: this.selectedSponsorFile};
+        this.sponsorLogoList.push({sponsorLogoUrl: this.sponsorImageUrl, websiteUrl: this.websiteUrl, sponsorLogoImage: this.selectedSponsorFile});
+        
+        this.sponsorImageUrl = null;
+        this.websiteUrl = null;
+        this.isSponsorImageSet = false;
+    }
+
+    removeSponsorData(index, data){
+            if(data.sponsorId){
+                this.removedSponsorIdList.push(data.sponsorId);
+            }
+            this.sponsorLogoList.splice(index, 1);
     }
 
 }

@@ -73,7 +73,7 @@ export class Constants {
     public static chrome = "chrome";
     public static firefox = "firefox";
 
-
+    public static School = "School";
 
 
 

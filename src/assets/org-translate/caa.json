@@ -537,8 +537,9 @@
     "DateSecondShotCompleted":"Date to have second shot completed",
     "SecondShotCompletedDate":"Second shot completed date",
     "CovidTrackingDetailsDeleted": "COVID  information has been deleted.",
-    "NextCOVIDVaccinationon":"Next COVID-19 Vaccination on : "
-
+    "NextCOVIDVaccinationon":"Next COVID-19 Vaccination on : ",
+    "SponserLogoImage": "Sponser Logo",
+    "ClickToSponsorLogoUpload": "Click here to upload logo (Recommended 300px by 250px for best image quality)"
 
 
 
