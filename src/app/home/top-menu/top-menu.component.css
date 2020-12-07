@@ -24,7 +24,9 @@ margin-bottom: 5px;
     font-weight: bold;
 margin-bottom: 15px;
 }
-
+.text-color{
+    color: var(--background-primary)!important;   
+  } 
 
 
 @media  (max-width: 720px){

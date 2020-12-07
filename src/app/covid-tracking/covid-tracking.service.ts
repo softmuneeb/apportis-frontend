@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
+import { DatePipe } from '@angular/common';
 @Injectable({
   providedIn: 'root'
 })
@@ -8,7 +9,7 @@ export class CovidTrackingService {
   private baseUrl = environment.apibaseUrl;
 
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, public datepipe: DatePipe) { }
 
   getvaccinTypeList() {
     return this.http.get(this.baseUrl + "/covidtracking/vaccinType/list");
@@ -36,7 +37,12 @@ getPatientListforCovidTracking(patientId){
   return this.http.get(this.baseUrl + "/covidtracking/patientList?patientId=" + patientId);
 
 }
+getNextCovidVaccinationDate() {
+  var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
 
+  return this.http.get(this.baseUrl + "/covidtracking/nextvaccinationDate?loginTime="+loginTime);
+
+}
 
 
 

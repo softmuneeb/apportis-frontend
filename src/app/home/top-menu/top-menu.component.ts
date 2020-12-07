@@ -17,6 +17,7 @@ import { WaitingRoomService } from 'src/app/waiting-room/waiting-room.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { UserData } from 'src/app/user/user.data';
 import { Ng2DeviceService } from 'ng2-device-detector';
+import { CovidTrackingService } from 'src/app/covid-tracking/covid-tracking.service';
 
 @Component({
   selector: 'app-top-menu',
@@ -50,7 +51,8 @@ export class TopMenuComponent implements OnInit {
   orgLogoImageUrl: string;
   public isHelpNowRequested: boolean = false;
   is_university: boolean = false;
-
+  public secondShotDetailsavailable: boolean = false;
+secondShotdate:string;
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
@@ -87,6 +89,7 @@ export class TopMenuComponent implements OnInit {
     , private apportisHubservice: ApportisHubService
     , private translateOrgSpecific: TranslateOrgSpecificPipe
     , private waitingroomService: WaitingRoomService,
+    private covidtrackingservices : CovidTrackingService,
     private deviceService: Ng2DeviceService) {
 
   }
@@ -125,6 +128,16 @@ export class TopMenuComponent implements OnInit {
               this.PatientLabel = Constants.Participants;
               this.ClinicianLabel = Constants.CaseManager;
               this.is_Caa = true;
+            }
+            //Covid Tracking Info
+            if(info.isCovidTracking && (this.role==Role.Patient || this.role==Role.Participants) ){
+            
+              this.covidtrackingservices.getNextCovidVaccinationDate().subscribe((data: any) => {
+                if (data && data.isValidDate) {
+                  this.secondShotDetailsavailable=true;
+                  this.secondShotdate=data.secondShotDate;
+                }
+              });
             }
             this.isClinician = this.role == this.ClinicianLabel ? true : false;
             this.profileImageUrl = info.profileImageUrl;

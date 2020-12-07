@@ -536,7 +536,9 @@
     "DateFieldOfFirstShot":"Date  of first shot",
     "DateSecondShotCompleted":"Date to have second shot completed",
     "SecondShotCompletedDate":"Second shot completed date",
-    "CovidTrackingDetailsDeleted": "COVID  information has been deleted."
+    "CovidTrackingDetailsDeleted": "COVID  information has been deleted.",
+    "NextCOVIDVaccinationon":"Next COVID-19 Vaccination on : "
+
 
 
 
