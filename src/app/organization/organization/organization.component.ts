@@ -50,7 +50,6 @@ export class OrganizationComponent implements OnInit {
     school_id: number;
     isClientAppointmentBook: boolean = true;
     isEnableClientMap: boolean = false;
-    isCovidTracking: boolean = false;
     appLogoheight: any;
     appLogowidth: any;
     loginLogoHeight: any;
@@ -218,7 +217,6 @@ export class OrganizationComponent implements OnInit {
                             this.waitingRoomlevelId = data.waitingRoomlevelId;
                             this.organizationTypeId = data.organizationTypeId;
                             this.isClientAppointmentBook = data.isClientAppointmentBook;
-                            this.isCovidTracking=data.isCovidTracking;
                             this.isEnableClientMap = data.isEnableClientMap
                             this.showDetails = true;
                             this.appLogoheight = data.appLogoHeight;
@@ -270,7 +268,6 @@ export class OrganizationComponent implements OnInit {
                         this.waitingRoomlevelId = data.waitingRoomlevelId;
                         this.organizationTypeId = data.organizationTypeId;
                         this.isClientAppointmentBook = data.isClientAppointmentBook;
-                        this.isCovidTracking=data.isCovidTracking;
                         this.isEnableClientMap = data.isEnableClientMap;
                         this.appLogoheight = data.appLogoHeight;
                         this.appLogowidth = data.appLogoWidth;
@@ -314,7 +311,7 @@ export class OrganizationComponent implements OnInit {
     onOrgSave() {
         this.isPageLoad = false;
             if (this.clinicOrgName) {
-                this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList, this.themId.toString(), this.organizationTypeId, this.waitingRoomlevelId, this.isClientAppointmentBook, this.isEnableClientMap, this.appLogoheight, this.appLogowidth, this.loginLogoHeight, this.loginLogoWidth,this.isCovidTracking,this.isEnableSponsor,this.sponsorLogoList,this.removedSponsorIdList).subscribe((data: HttpResponse<any>) => {
+                this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList, this.themId.toString(), this.organizationTypeId, this.waitingRoomlevelId, this.isClientAppointmentBook, this.isEnableClientMap, this.appLogoheight, this.appLogowidth, this.loginLogoHeight, this.loginLogoWidth,this.isEnableSponsor,this.sponsorLogoList,this.removedSponsorIdList).subscribe((data: HttpResponse<any>) => {
                     this.orgService.orgListLoad = true;
                     //only navigate to organization list if user role is System admin.
                     //Otherwise, stay in the current routes

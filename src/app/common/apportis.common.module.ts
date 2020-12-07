@@ -37,6 +37,7 @@ import { ConfirmBoxComponent } from './confirm-box/confirm-box.component';
 import { CountyEmergencyInfoSearchfilterPipe } from './pipes/county-emergency-info-searchfilter.pipe';
 import { FoodAndShelterAdminSearchfilterPipe } from './pipes/food-and-shelter-admin-searchfilter.pipe';
 import { CovidTrackingSearchfilterPipe } from './pipes/covid-tracking-searchfilter.pipe';
+import { CovidTrackingOrglistSearchfilterPipe } from './pipes/covid-tracking-orglist-searchfilter.pipe';
 
 @NgModule({
     declarations: [
@@ -67,7 +68,8 @@ import { CovidTrackingSearchfilterPipe } from './pipes/covid-tracking-searchfilt
         ConfirmBoxComponent,
         CountyEmergencyInfoSearchfilterPipe,
         FoodAndShelterAdminSearchfilterPipe,
-        CovidTrackingSearchfilterPipe
+        CovidTrackingSearchfilterPipe,
+        CovidTrackingOrglistSearchfilterPipe
     ],
     imports: [
         CommonModule,
@@ -102,7 +104,8 @@ import { CovidTrackingSearchfilterPipe } from './pipes/covid-tracking-searchfilt
         ParticipantProfileViewComponent,
         CountyEmergencyInfoSearchfilterPipe,
         FoodAndShelterAdminSearchfilterPipe,
-        CovidTrackingSearchfilterPipe
+        CovidTrackingSearchfilterPipe,
+        CovidTrackingOrglistSearchfilterPipe
     ],
     providers: [TelPipe,
         TranslateOrgSpecificPipe,

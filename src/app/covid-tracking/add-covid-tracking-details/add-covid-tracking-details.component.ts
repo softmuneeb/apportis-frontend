@@ -28,7 +28,6 @@ export class AddCovidTrackingDetailsComponent implements OnInit {
     public activeModal: NgbActiveModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
     private covidTrackingServices: CovidTrackingService,
-    private patientService: PatientService,
     private datepipe: DatePipe,
   ) { }
   ngOnInit() {

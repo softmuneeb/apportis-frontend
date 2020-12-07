@@ -43,7 +43,14 @@ getNextCovidVaccinationDate() {
   return this.http.get(this.baseUrl + "/covidtracking/nextvaccinationDate?loginTime="+loginTime);
 
 }
+EnablecovidTrackingOrginfo(orgId,isCovidTracking){
 
+  const details = new FormData();
+  details.append('clinicalOrgId', orgId);
+  details.append('isCovidTracking',isCovidTracking);
+  return this.http.post(this.baseUrl + "/covidtracking/updateEnableCovidTrackingInfo", details);
+
+}
 
 
 }

@@ -7,6 +7,8 @@ import { routing } from './covid-tracking.routing';
 import { ApportisCommonModule } from '../common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { CovidTrackingOrgInfoComponent } from './covid-tracking-org-info/covid-tracking-org-info.component';
+import { AddCovidTrackingOrgInfoComponent } from './add-covid-tracking-org-info/add-covid-tracking-org-info.component';
 
 @NgModule({
   imports: [
@@ -19,8 +21,8 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
       BsDatepickerModule.forRoot()
                                         
   ],
-  declarations: [CovidTrackingDetailsListComponent, AddCovidTrackingDetailsComponent],
-  entryComponents: [ AddCovidTrackingDetailsComponent,]
+  declarations: [CovidTrackingDetailsListComponent, AddCovidTrackingDetailsComponent, CovidTrackingOrgInfoComponent, AddCovidTrackingOrgInfoComponent],
+  entryComponents: [ AddCovidTrackingDetailsComponent,AddCovidTrackingOrgInfoComponent]
 
 })
 export class CovidTrackingModule { }

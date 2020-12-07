@@ -539,7 +539,11 @@
     "CovidTrackingDetailsDeleted": "COVID  information has been deleted.",
     "NextCOVIDVaccinationon":"Next COVID-19 Vaccination on : ",
     "SponserLogoImage": "Sponser Logo",
-    "ClickToSponsorLogoUpload": "Click here to upload logo (Recommended 300px by 250px for best image quality)"
+    "ClickToSponsorLogoUpload": "Click here to upload logo (Recommended 300px by 250px for best image quality)",
+    "NoOrgdetails":"No organisation details",
+    "EnableCovidTracking":"Enable COVID Tracking",
+    "OrgCovidConfigSavedSuccess":"Enable COVID tracking saved successfully."
+
 
 
 
