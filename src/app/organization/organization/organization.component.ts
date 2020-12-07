@@ -253,12 +253,7 @@ export class OrganizationComponent implements OnInit {
                         this.themService.orgLogoImageUrl.next(this.profileImageUrl);
                         if(data.clinicalOrgSponsorLogoList && data.clinicalOrgSponsorLogoList.length>0){
                             this.sponsorLogoList = data.clinicalOrgSponsorLogoList;
-                           // this.sponsorLogoList = data.sponsorLogoList;
-                         /// for(let i=0; i<data.clinicalOrgSponsorLogoList.length; i++){
-                           // this.sponsorLogoList.push({sponsorLogoUrl: data.clinicalOrgSponsorLogoList[i].sponsorLogoUrl, websiteUrl: data.clinicalOrgSponsorLogoList[i].websiteUrl, sponsorId: data.clinicalOrgSponsorLogoList[i].sponsorId});
-
-                        //  }
-        
+                                  
                         }
     
                     }

@@ -70,28 +70,18 @@ export class OrgService {
 
   getOrganizationType() {
     return this.http.get(this.orgApiUrl + "/organizationType");
-
-
   }
+
   getWaitingRoomLevelType() {
     return this.http.get(this.orgApiUrl + "/waitingRoomLeveltype");
-
-
   }
 
   public checkorgansiationtype(cname) {
     return this.http.post(this.orgApiUrl + "/checkorgansiationtype", cname);
   }
 
-
-
-
-
-
   getMappingClinicianList(clinicIds) {
     return this.http.post(this.orgApiUrl + "/mappingClinicianList", clinicIds);
-
-
   }
 
 }
