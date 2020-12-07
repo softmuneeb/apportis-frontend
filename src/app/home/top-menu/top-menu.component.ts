@@ -539,7 +539,7 @@ secondShotdate:string;
           this.is_hospital_organisation = true;
           this.is_university = false;
         }
-        else if (this.userOrganizationType == Constants.University) {
+        else if (this.userOrganizationType == Constants.University || this.userOrganizationType == Constants.School) {
           this.is_hospital_organisation = false;
           this.is_university = true;
         }

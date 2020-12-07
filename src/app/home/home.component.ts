@@ -303,7 +303,7 @@ export class HomeComponent implements OnInit {
       this.is_caa = true;
     }
     this.is_enable_covid_tracking=userInfo.isCovidTracking;
-    if (userInfo.orgType == Constants.University) {
+    if (userInfo.orgType == Constants.University || userInfo.orgType == Constants.School) {
       this.isUniversity = true;
     }
     this.isMenu = true;
