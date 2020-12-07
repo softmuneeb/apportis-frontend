@@ -20,7 +20,7 @@ export class CovidTrackingOrgInfoComponent implements OnInit {
 
   orgList: any[] = [];
   modalOption: NgbModalOptions = {};
-
+  searchText:any;
   ngOnInit() {
     this.getOrganizationList();
   }
