@@ -89,4 +89,8 @@ export class OrgService {
     return this.http.post(this.orgApiUrl + "/mappingClinicianList", clinicIds);
   }
 
+  getSponsorLogoList(){
+    return this.http.get(this.orgApiUrl + '/sponsorLogoList' );
+  }
+
 }

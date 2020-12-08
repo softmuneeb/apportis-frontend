@@ -17,6 +17,7 @@ import { timer } from 'rxjs';
 import { ConfirmPopupInfo } from './confirm-popup-info';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { ConfirmBoxComponent } from '../common/confirm-box/confirm-box.component';
+import { OrgService } from '../organization/org.service';
 
 @Component({
   selector: 'app-home',
@@ -38,10 +39,6 @@ export class HomeComponent implements OnInit {
   public isMenu = false;
   public allMenuItems: any[];
   patientname: any;
-  // isclinicianCheckInWaitingRoom: boolean = false;
-  // isclinicianReconnectWaitingRoom: boolean = false;
-  // isclientReconnectWaitingRoom: boolean = false;
- // isReconnectAppointmentCheckIn = false;
   clinicianName: any;
   sessionId: any;
   waitingRoomId: any;
@@ -54,12 +51,12 @@ export class HomeComponent implements OnInit {
  is_enable_covid_tracking: boolean = false;
   dbSessionId: any;
   isReconnect = false;
- // isclinicianReconnectAppointment = false;
   isTimer: any;
-//  isclinicianCheckInAppoitment: boolean = false;
   confirmPopupInfo = new ConfirmPopupInfo();
   modalOption: NgbModalOptions = {};
   modelReference:any=[];
+  imageObject: any[]=[];
+  footerlogoList: any[]=[];
 
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
@@ -71,9 +68,11 @@ export class HomeComponent implements OnInit {
     , private translateOrgSpecific: TranslateOrgSpecificPipe
     , private notifier: NotifierService
     , private modalService: NgbModal
+    , private orgService: OrgService
   ) { }
 
   ngOnInit() {
+
     let connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         // this.apportisHubservice.connection.on('patientCheckedIn', (objAppt: any) => {
@@ -295,6 +294,9 @@ export class HomeComponent implements OnInit {
   }
 
   userInfoLoaded(userInfo) {
+    if(userInfo.orgType == Constants.University || userInfo.orgType == Constants.School){
+      this.getSponsorLogoList();
+    }
     var _this = this
     this.userService.CurrentUser = userInfo;
     if (userInfo.isCaseManagement) {
@@ -902,6 +904,21 @@ if(this.is_enable_covid_tracking){
         });
       })
     });
+  }
+
+
+  getSponsorLogoList(){
+    this.orgService.getSponsorLogoList().subscribe((info: any) => {
+      this.footerlogoList = info;
+      info.forEach(element => {
+        this.imageObject.push({image:element.sponsorLogoUrl,thumbImage: element.sponsorLogoUrl})
+      });
+    });
+  }
+
+  imageClickHandler(event,x){
+    let url = this.footerlogoList.filter(obj => (obj.sponsorLogoUrl == x.image));
+    window.open( url[0].websiteUrl, "_blank");
   }
 
 }

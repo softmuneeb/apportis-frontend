@@ -13,6 +13,7 @@ import { ApportisCommonModule } from '../common';
 import { ThemeModule } from '../theme/theme.module';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { Ng2DeviceDetectorModule } from 'ng2-device-detector';
+import { NgImageSliderModule } from 'ng-image-slider';
 
 @NgModule({
     declarations: [
@@ -32,6 +33,7 @@ import { Ng2DeviceDetectorModule } from 'ng2-device-detector';
         ,ThemeModule
         ,NgbModule,
         Ng2DeviceDetectorModule.forRoot()
+        , NgImageSliderModule
 
     ],
     exports: [],

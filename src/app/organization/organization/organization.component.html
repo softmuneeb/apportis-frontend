@@ -137,7 +137,7 @@
         </div>
         <div class="col-md-4" *ngIf="showDetails">
             <a (click)="sponsorImageClicked()">
-                <span id="nosponsorImg" class="logospan" *ngIf="!isSponsorImageSet">{{'ClickToLogoUpload' | translateOrgSpecific}}</span>
+                <span id="nosponsorImg" class="logospan" *ngIf="!isSponsorImageSet">{{'ClickToSponsorLogoUpload' | translateOrgSpecific}}</span>
                 <img id="img3" src={{sponsorImageUrl}} class="img-fluid"
                     style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;"
                     *ngIf="isSponsorImageSet">
@@ -149,7 +149,7 @@
         </div>
 
         <div class="col-md-3" *ngIf="showDetails">
-            <input name="sponsorUrl" #sponsorUrl="ngModel" style="width: 100%;" type="text"
+            <input name="sponsorUrl" #sponsorUrl="ngModel" style="width: 100%;" type="text" placeholder="Website url"
             [(ngModel)]="websiteUrl" class="form-control-theme textbox-height-class"
             required>
         </div>

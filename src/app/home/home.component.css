@@ -111,3 +111,10 @@
   background-color: #fff;
   color: #000000;
 }
+
+
+ ::ng-deep.ng-image-slider{
+    position: absolute !important;
+    width: 70% !important;
+} 
+
