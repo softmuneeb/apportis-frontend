@@ -10,15 +10,17 @@
 </div>
 
 <div style="border-top: 1px solid #ddd;">
-    <div style="padding-left: 20%;padding-top: 10px;width: 100%;" *ngIf="imageObject.length>0">
-        <ng-image-slider #nav [images]="imageObject" [imagePopup]="false"
-            [infinite]="imageObject.length>1 ? true : false" [autoSlide]="1" [imageSize]="{width: 80, height: 80}"
-            [showArrow]="false" [animationSpeed]="2" slideImage="1"
+    <div style="padding-top: 10px;width: 80%;float: left;text-align:center;">
+       <div class="imagesliderpadding">
+        <ng-image-slider style="cursor: pointer;"  *ngIf="imageObject.length>0" #nav [images]="imageObject" [imagePopup]="false"
+            [infinite]="imageObject.length>1 ? true : false" [autoSlide]="1" [imageSize]="{width: 195, height: 70,space:4}"
+            [showArrow]="false" [animationSpeed]="3" slideImage="1"
             (imageClick)="imageClickHandler($event,imageObject[$event])"></ng-image-slider>
-
-    </div>
-    <div style="padding-top: 10px;">
-        <app-footer class="footer"></app-footer>
+   </div> 
+</div>
+    <div style="padding-top: 10px;width:20%;float: left;">
+        <img src="../../assets/apportis-new-logo.png" alt="logo-dark" style="max-width:180px;max-height:65px; float: right;padding-right: 5px;">
+        <!-- <app-footer class="footer"></app-footer> -->
     </div>
 </div>
 
