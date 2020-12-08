@@ -32,7 +32,12 @@ export class CovidTrackingDetailsListComponent implements OnInit {
   getCovidDetails() {
     this.covidTrackingServices.getPatientCovidTrackingList().subscribe((data: any) => {
       this.usercovidDetails = data;
-      console.log(data);
+      data.forEach(element => {
+        if (element.displayName.length > 35) {
+          element.displayName = element.displayName.substring(0, 35) + "...";
+        }
+      });
+
     });
   }
 
@@ -44,7 +49,10 @@ export class CovidTrackingDetailsListComponent implements OnInit {
     this.modalOption.size = 'lg';
     const modalRef = this.modalService.open(AddCovidTrackingDetailsComponent, this.modalOption);
     modalRef.componentInstance.id = id;
-    modalRef.componentInstance.editclientId = this.editPatientId;
+    if (id > 0) {
+      modalRef.componentInstance.editclientId = this.editPatientId;
+
+    }
 
     modalRef.result.then((result) => {
       this.getCovidDetails();
@@ -59,8 +67,7 @@ export class CovidTrackingDetailsListComponent implements OnInit {
       (data: any) => {
         this.getCovidDetails();
 
-        this.notifier.notify('success', this.orgSpecificPipe.transform("CovidTrackingDetailsDeleted"))
-
+        this.notifier.notify('success', this.orgSpecificPipe.transform("CovidTrackingDetailsDeleted"));
         this.deleteConfirm = false;
       });
   }

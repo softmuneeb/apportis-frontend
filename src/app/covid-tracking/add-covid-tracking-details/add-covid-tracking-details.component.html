@@ -63,10 +63,11 @@
               [disabled]="isalreadyhavecovid" [(ngModel)]="covidtrackingInformations.fiCoDate" #firstShotdate="ngModel" (ngModelChange)="changeFirstvaccinDate($event)"
               name="firstShotdate">
  
-            <div class="input-group-append cal-icon" *ngIf="!isalreadyhavecovid">
-              <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="fscd.toggle()"
+            <div class="input-group-append cal-icon">
+              <img *ngIf="!isalreadyhavecovid" src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="fscd.toggle()"
                 type="button">
-
+                <img *ngIf="isalreadyhavecovid" src="../../assets/calendar-normal.png" width="20px" height="20px" 
+                type="button">
             </div>
           </div>
         </div>
@@ -79,14 +80,15 @@
         <div class="col-md-7 form-group">
 
           <div class="input-group ">
-            <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ssd="bsDatepicker" 
-              [disabled]="isalreadyhavecovid" [(ngModel)]="covidtrackingInformations.seDate" #secondShotdate="ngModel"
+            <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ssd="bsDatepicker"  (ngModelChange)="changeSecondcvaccinDate($event)"
+              [disabled]="isalreadyhavecovid  || dateDisabled" [(ngModel)]="covidtrackingInformations.seDate" #secondShotdate="ngModel"
               name="secondShotdate" [minDate]="covidtrackingInformations.fiCoDate"  >
 
-            <div class="input-group-append cal-icon" *ngIf="!isalreadyhavecovid">
-              <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="ssd.toggle()"
+            <div class="input-group-append cal-icon" >
+              <img *ngIf="!dateDisabled && !isalreadyhavecovid" src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="ssd.toggle()"
                 type="button">
-
+                <img *ngIf="dateDisabled || isalreadyhavecovid" src="../../assets/calendar-normal.png" width="20px" height="20px"
+                type="button">
             </div>
           </div>
         </div>
@@ -100,14 +102,15 @@
 
           <div class="input-group " >
             <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #sscd="bsDatepicker" placement="top"
-              [disabled]="isalreadyhavecovid" [(ngModel)]="covidtrackingInformations.seCoDate"
+              [disabled]="isalreadyhavecovid || dateDisabled || secondCompleteddateDisabled" [(ngModel)]="covidtrackingInformations.seCoDate" (ngModelChange)="changeSecondcompletedvaccinDate($event)"
               #secondShotCompleteddate="ngModel" name="secondShotCompleteddate" 
               [minDate]="covidtrackingInformations.fiCoDate">
 
-            <div class="input-group-append cal-icon" *ngIf="!isalreadyhavecovid">
-              <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="sscd.toggle()" 
+            <div class="input-group-append cal-icon" >
+              <img  *ngIf="!dateDisabled && !secondCompleteddateDisabled && !isalreadyhavecovid" src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="sscd.toggle()" 
                 type="button">
-
+                <img *ngIf="dateDisabled || secondCompleteddateDisabled || isalreadyhavecovid" src="../../assets/calendar-normal.png" width="20px" height="20px" 
+                type="button">
             </div>
           </div>
         </div>

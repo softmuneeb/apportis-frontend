@@ -519,6 +519,7 @@
     "EditCountyEmergencyInfo":"Edit County Emergency Info",
     "DeleteAgencyMessage": "Are you sure that you want to delete this agency details?",
     "DeleteCountyEmergencyMessage": "Are you sure that you want to delete this county emergency information?",
+    "DeleteCovidTrackingMessage": "Are you sure that you want to delete this COVID tracking information?",
     "UserBusyError":"You are already in call, you cannot start another.",
     "NoFoodAndShelter": " Food and Shelter details are empty !",
     "Nocountyemergencyinfo": "No county emergency informations.",
@@ -529,20 +530,22 @@
     "FirstVaccinationDate":"1st Vaccination ",
     "SecondVaccinationCompletedDate":"2nd Vaccination Completed",
     "SecondVaccinationDate":"2nd Vaccination ",
-    "NoCovidDetails":"No covid details",
+    "NoCovidDetails":"No COVID details",
     "COVIDvaccination":"COVID Vaccination",
     "DidClientAlreadyHaveCovid":"Did the participant already have COVID",
     "Typeofvaccine":"Type of vaccine",
     "DateFieldOfFirstShot":"Date  of first shot",
     "DateSecondShotCompleted":"Date to have second shot completed",
     "SecondShotCompletedDate":"Second shot completed date",
-    "CovidTrackingDetailsDeleted": "COVID  information has been deleted.",
+    "CovidTrackingDetailsDeleted": "COVID tracking information has been deleted..",
     "NextCOVIDVaccinationon":"Next COVID-19 Vaccination on : ",
     "SponserLogoImage": "Sponser Logo",
     "ClickToSponsorLogoUpload": "Click here to upload logo (Recommended 300px by 250px for best image quality)",
     "NoOrgdetails":"No organisation details",
     "EnableCovidTracking":"Enable COVID Tracking",
-    "OrgCovidConfigSavedSuccess":"Enable COVID tracking saved successfully."
+    "OrgCovidConfigSavedSuccess":"Enable COVID tracking saved successfully.",
+    "CovidTrackingDetailsSavedSuccess": "COVID tracking information  has been saved."
+
 
 
 
