@@ -75,24 +75,7 @@ export class HomeComponent implements OnInit {
 
     let connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
-        // this.apportisHubservice.connection.on('patientCheckedIn', (objAppt: any) => {
-        //   if (objAppt) {
-        //     this.objAppt = objAppt;
-        //     this.patientId = objAppt.patientId;
-        //     let appDt = this.datepipe.transform(new Date(objAppt.appointmentDt), 'M/d/yy');
-        //     this.objAppt.appointmentDt = new Date(appDt + ',' + objAppt.startTime)
-        //     this.showCheckIn = true;
-        //     this.isTimer = timer(30000);
-        //     this.isTimer.subscribe(x => {
-        //       if (this.showCheckIn) {
-        //         this.showCheckIn = false;
-        //         this.patientService.noResponseFromClinician(this.patientId, true).subscribe((info: any) => {
-        //         });
-        //       }
-        //     });
-        //   }
-        // });
-        
+       
         //Connect appointment
         this.apportisHubservice.connection.on('clinicianCheckedIn', (data: any) => {
           this.confirmPopupInfo = new ConfirmPopupInfo();

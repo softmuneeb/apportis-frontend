@@ -11,42 +11,16 @@
 
 <div style="border-top: 1px solid #ddd;">
     <div style="padding-left: 20%;padding-top: 10px;width: 100%;" *ngIf="imageObject.length>0">
-        <ng-image-slider #nav
-        [images]="imageObject"
-        [imagePopup]="false"
-        [infinite]="imageObject.length>1 ? true : false"
-        [autoSlide]="1"
-        [imageSize]="{width: 80, height: 80}"
-        [showArrow]= "false"
-        [animationSpeed]="2"
-        slideImage="1"
-        (imageClick)="imageClickHandler($event,imageObject[$event])"></ng-image-slider>  
+        <ng-image-slider #nav [images]="imageObject" [imagePopup]="false"
+            [infinite]="imageObject.length>1 ? true : false" [autoSlide]="1" [imageSize]="{width: 80, height: 80}"
+            [showArrow]="false" [animationSpeed]="2" slideImage="1"
+            (imageClick)="imageClickHandler($event,imageObject[$event])"></ng-image-slider>
 
     </div>
     <div style="padding-top: 10px;">
         <app-footer class="footer"></app-footer>
     </div>
 </div>
-
-<!-- <div class="info-popup" style="width:315px;" *ngIf="showCheckIn">
-    <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
-    <div style="margin:12px;">
-        <div style="margin-left:10px;">
-            <div>You have an appointment scheduled at {{objAppt.appointmentDt | date:'medium'}}. The
-                {{ClientLabel | lowercase}} ( {{objAppt.patientName}} ) has checked in. Do you want to Checkin now?
-            </div>
-
-        </div>
-        <div style="margin-top: 10px;margin-left: 10px;">
-            <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="confirmCheckIn()">{{'Confirm' | translateOrgSpecific}}</button>
-            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="snooze()">{{'Snooze' | translateOrgSpecific}}</button>
-        </div>
-    </div>
-</div> -->
 
 <div class="info-popup" style="width:315px;" *ngIf="waiting_room_CheckIn">
     <audio control loop id="audio" src="../../assets/sounds/video-call-alert.wav" autoplay="true"></audio>
