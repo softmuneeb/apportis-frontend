@@ -66,7 +66,8 @@ export class OrganizationComponent implements OnInit {
     removedSponsorIdList: any[] = [];
     websiteUrl: string = null;
     isEnableSponsor: boolean = false;
-
+    isEnableDonation:boolean=false;
+    paymentUrl:string;
     get profileImageUrl(): any {
         return this._profileImageUrl;
     }
@@ -225,6 +226,8 @@ export class OrganizationComponent implements OnInit {
                             this.loginLogoWidth = data.loginLogoWidth;
                             this.orgType = data.organizationType;
                             this.isEnableSponsor = data.isEnableSponsor;
+                            this.isEnableDonation=data.isEnableDonation;
+                            this.paymentUrl=data.paymentUrl;
                         }
     
                         if (data.themeId == null) {
@@ -285,6 +288,9 @@ export class OrganizationComponent implements OnInit {
     onChange() {
         this.clinicOrgName = this.clinicOrgName.trim();
     }
+    onpaymenturlChange(){
+        this.paymentUrl=this.paymentUrl.trim();
+    }
     onchangeLevel() {
         if (this.waitingRoomlevelId != undefined && this.isEnableClientMap) {
             const filterdata = this.waitingRoomleveltype.filter(obj => (obj.codeId == this.waitingRoomlevelId));
@@ -311,7 +317,12 @@ export class OrganizationComponent implements OnInit {
     onOrgSave() {
         this.isPageLoad = false;
             if (this.clinicOrgName) {
-                this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile, this.appointmentTypesList, this.themId.toString(), this.organizationTypeId, this.waitingRoomlevelId, this.isClientAppointmentBook, this.isEnableClientMap, this.appLogoheight, this.appLogowidth, this.loginLogoHeight, this.loginLogoWidth,this.isEnableSponsor,this.sponsorLogoList,this.removedSponsorIdList).subscribe((data: HttpResponse<any>) => {
+                this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile,
+                     this.appointmentTypesList, this.themId.toString(), this.organizationTypeId, 
+                     this.waitingRoomlevelId, this.isClientAppointmentBook, this.isEnableClientMap, 
+                     this.appLogoheight, this.appLogowidth, this.loginLogoHeight, 
+                     this.loginLogoWidth,this.isEnableSponsor,this.sponsorLogoList,
+                     this.removedSponsorIdList,this.isEnableDonation,this.paymentUrl).subscribe((data: HttpResponse<any>) => {
                     this.orgService.orgListLoad = true;
                     //only navigate to organization list if user role is System admin.
                     //Otherwise, stay in the current routes

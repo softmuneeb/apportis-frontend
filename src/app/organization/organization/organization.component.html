@@ -80,7 +80,25 @@
             <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box">
         </div>
     </div>
-
+    <div class="row" *ngIf="showDetails && (university_id == organizationTypeId || school_id == organizationTypeId)" >
+        <div class="col-md-3 form-group " >
+            <label class="control-label label-page" >{{'AcceptDonation' | translateOrgSpecific}}</label>
+        </div>
+        <div class="col-md-6 form-group">
+            <input type="checkbox" name="donation" [(ngModel)]="isEnableDonation" class="chk-box">
+        </div>
+    </div>
+    <div class="row" *ngIf="isEnableDonation">
+        <div class="col-md-3 form-group required " *ngIf="showDetails">
+            <label class="control-label label-page" for="PaymentUrl">{{'PaymentUrl' | translateOrgSpecific}}</label>
+        </div>
+        <div class="col-md-6 form-group" *ngIf="showDetails">
+            <input name="payment" #payment="ngModel" style="width: 100%; "
+                [ngClass]="{'not-valid': !paymentUrl && (!isPageLoad||payment.touched)}" type="text"
+                [(ngModel)]="paymentUrl" class="form-control-theme textbox-height-class"  (change)="onpaymenturlChange()"
+                required>
+        </div>
+    </div>
     <div class="row">
         <div class="col-md-3" *ngIf="showDetails">
             <label class="control-label label-page" for="ClinicOrgImage">{{'OrganizationLogoImage' | translateOrgSpecific}}</label>
@@ -168,59 +186,6 @@
         </table>  
       </div>
 
-
-
-    <!-- <div class="row" *ngIf="showDetails && isImageSet">
-        <div class="col-md-3 form-group dimension">
-            <label class="control-label label-page">{{'ApplicationLogo' | translateOrgSpecific}}</label>
-        </div>
-        <div class="col-md-8 form-group">
-            <div class="row">
-                <div class="col-md-4 form-group">
-                    <label class="control-label label-page">{{'WidthIinPixels' | translateOrgSpecific}}</label>
-                    <input name="wt" #wt="ngModel" style="width: 100%; " type="number" (input)="onChangeDimension()"
-                    [(ngModel)]="appLogowidth" class="form-control-theme textbox-height-class " >
-                    <span class="control-label label-page" *ngIf="appLogoWidthError" style="color: red;">* {{'AppLogoWidthtErr' | translateOrgSpecific}} </span>
-                </div>
-            <div class="col-md-4 form-group">
-                <label class="control-label label-page">{{'HeightInPixels' | translateOrgSpecific}}</label>
-                <input name="ht" #ht="ngModel" style="width: 100%; " type="number" (input)="onChangeDimension()"
-                [(ngModel)]="appLogoheight" class="form-control-theme textbox-height-class " >
-                <span class="control-label label-page" *ngIf="applogoHeightError" style="color: red;">* {{'AppLogoHeightErr' | translateOrgSpecific}} </span>
-            </div>
-            
-        </div>
-        </div>
-    </div>
-
-
-
-    <div class="row" *ngIf="showDetails && isImageSet">
-        <div class="col-md-3 form-group dimension">
-            <label class="control-label label-page">{{'SignInLogo' | translateOrgSpecific}}</label>
-        </div>
-        <div class="col-md-8 form-group">
-            <div class="row">
-                <div class="col-md-4 form-group">
-                    <label class="control-label label-page">{{'WidthIinPixels' | translateOrgSpecific}}</label>
-                    <input name="s_wt" #s_wt="ngModel" style="width: 100%; " type="number" (input)="onChangeDimension()"
-                    [(ngModel)]="loginLogoWidth" class="form-control-theme textbox-height-class " >
-                    <span class="control-label label-page" *ngIf="loginLogoWidthError" style="color: red;">* {{'SignInWidthErr' | translateOrgSpecific}} </span>
-                </div>
-            <div class="col-md-4 form-group">
-                <label class="control-label label-page">{{'HeightInPixels' | translateOrgSpecific}}</label>
-                <input name="s_ht" #s_ht="ngModel" style="width: 100%; " type="number" (input)="onChangeDimension()"
-                [(ngModel)]="loginLogoHeight" class="form-control-theme textbox-height-class " >
-                <span class="control-label label-page" *ngIf="loginLogoHeightError" style="color: red;">* {{'SignInHeightErr' | translateOrgSpecific}} </span>
-            </div>
-            
-        </div>
-        </div>
-    </div> -->
-
-
-
-
     <br><br>
     <div class="row" *ngIf="role == 'System Admin' && showDetails">
 
@@ -229,7 +194,7 @@
                 <button (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary btn-cancel">{{'Cancel' | translateOrgSpecific}}</button>
 
                 <button
-                    [disabled]="!clinicOrgName || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId )|| !organizationTypeId || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
+                    [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation) || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId )|| !organizationTypeId || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
                     (click)="onOrgSave()" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
 
                    
@@ -240,7 +205,7 @@
 
     <div class="row" *ngIf="role == 'Organization Admin' && showDetails">
         <div class="col-md-9" align='right' style="padding-bottom: 15px;">
-            <button [disabled]="!clinicOrgName || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError" (click)="onOrgSave()" style="width:100px;"
+            <button [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation) || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError" (click)="onOrgSave()" style="width:100px;"
                 class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
         </div>
     </div>

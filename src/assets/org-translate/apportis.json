@@ -542,9 +542,9 @@
     "NoOrgdetails":"No organisation details",
     "EnableCovidTracking":"Enable COVID Tracking",
     "OrgCovidConfigSavedSuccess":"Enable COVID tracking saved successfully.",
-    "CovidTrackingDetailsSavedSuccess": "COVID tracking information  has been saved."
-
-
+    "CovidTrackingDetailsSavedSuccess": "COVID tracking information  has been saved.",
+     "AcceptDonation":"Accept Donation",
+    "PaymentUrl":"Payment Url"
 
 
 
