@@ -28,7 +28,7 @@
   <div id="topMenuContent" class="navbar-collapse collapse">
   
     <div class="ml-auto">
-      <label style="margin-left:15px; margin-right: 25px;" class="text-color"  *ngIf="(secondShotDetailsavailable && (role == 'Patient' || role == 'Participant')) "  >{{'NextCOVIDVaccinationon'  | translateOrgSpecific}}  {{secondShotdate}}
+      <label  class="text-color covid-info"  *ngIf="(secondShotDetailsavailable && (role == 'Patient' || role == 'Participant')) "  >{{'NextCOVIDVaccinationon'  | translateOrgSpecific}}  {{secondShotdate}}
       </label>  
       <button [disabled]="isHelpNowRequested"
         *ngIf="role == PatientLabel && !is_hospital_organisation && profileImageUrl && !is_university "

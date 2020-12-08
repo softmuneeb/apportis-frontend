@@ -79,9 +79,43 @@ margin-bottom: 15px;
 
     }
 
+    .covid-info{
+        margin-left:0px !important;
+
+        margin-right: 0px !important;
+  
+        font-size: 8px !important;
+    }
 
 
 }
+@media  (max-width: 500px){
+    .covid-info{
+        margin-left:0px !important;
+
+        margin-right: 0px !important;
+  
+        font-size: 10px !important;
+    }
+
+
+
+}
+@media  (max-width: 380px){
+    .covid-info{
+        margin-left:0px !important;
+
+        margin-right: 0px !important;
+  
+        font-size: 9px !important;
+    }
+
+
+
+}
+
+
+
 
 
 
@@ -127,3 +161,7 @@ margin-bottom: 15px;
     background-color: black ;
 } */
 
+.covid-info{
+    margin-left:15px; 
+    margin-right: 25px;
+}
