@@ -77,6 +77,8 @@ secondShotdate:string;
   //timeout;
   isClinicianDisconnect = false;
   isIos: boolean = false;
+  isEnableDonation: boolean = false;
+  paymentUrl: any = null;
 
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
@@ -533,6 +535,10 @@ secondShotdate:string;
       (data: any) => {
         this.waitingRoomlevel = data.waitingRoomlevel;
         this.userOrganizationType = data.organizationType;
+        if(data.isEnableDonation){
+          this.isEnableDonation = data.isEnableDonation;
+          this.paymentUrl = data.paymentUrl;
+        }
         if (this.role == Role.Clinician || this.role == Constants.CaseManager)
           this.getPatientCount();
         if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (hospital)//
@@ -624,6 +630,10 @@ secondShotdate:string;
       });
     });
     return promise;
+  }
+
+  onDonate(){
+    window.open(this.paymentUrl);
   }
 
 }
