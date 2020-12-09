@@ -88,7 +88,7 @@
             <input type="checkbox" name="donation" [(ngModel)]="isEnableDonation" class="chk-box">
         </div>
     </div>
-    <div class="row" *ngIf="isEnableDonation">
+    <div class="row" *ngIf="isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)">
         <div class="col-md-3 form-group required " *ngIf="showDetails">
             <label class="control-label label-page" for="PaymentUrl">{{'PaymentUrl' | translateOrgSpecific}}</label>
         </div>
@@ -194,7 +194,7 @@
                 <button (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary btn-cancel">{{'Cancel' | translateOrgSpecific}}</button>
 
                 <button
-                    [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation) || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId )|| !organizationTypeId || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
+                    [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)) || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId )|| !organizationTypeId || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
                     (click)="onOrgSave()" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
 
                    
@@ -205,7 +205,7 @@
 
     <div class="row" *ngIf="role == 'Organization Admin' && showDetails">
         <div class="col-md-9" align='right' style="padding-bottom: 15px;">
-            <button [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation) || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError" (click)="onOrgSave()" style="width:100px;"
+            <button [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)) || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError" (click)="onOrgSave()" style="width:100px;"
                 class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
         </div>
     </div>
