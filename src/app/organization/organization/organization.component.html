@@ -94,7 +94,7 @@
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
             <input name="payment" #payment="ngModel" style="width: 100%; "
-                [ngClass]="{'not-valid': !paymentUrl && (!isPageLoad||payment.touched)}" type="text"
+                [ngClass]="{'not-valid': !paymentUrl && (!isPageLoad||payment.touched)}" type="text" maxlength="255"
                 [(ngModel)]="paymentUrl" class="form-control-theme textbox-height-class"  (change)="onpaymenturlChange()"
                 required>
         </div>
@@ -150,7 +150,7 @@
 
         <div class="col-md-3" *ngIf="showDetails">
             <input name="sponsorUrl" #sponsorUrl="ngModel" style="width: 100%;" type="text" placeholder="Website url"
-            [(ngModel)]="websiteUrl" class="form-control-theme textbox-height-class"
+            [(ngModel)]="websiteUrl" class="form-control-theme textbox-height-class" maxlength="255"
             required>
         </div>
 

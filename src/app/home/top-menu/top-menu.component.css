@@ -171,3 +171,7 @@ margin-bottom: 15px;
     vertical-align: super;
     margin-right: 15px;
 }
+
+.btn-apportis-tertiary:hover{
+    color: #ffffff;
+   }
