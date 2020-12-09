@@ -44,10 +44,11 @@
         <span *ngIf="isHelpNowRequested" style="padding-left:2px;">
           <i class="fas fa-spinner fa-spin"></i>
         </span> </button>
-        
-        <a title="Donate" class="grid-link" *ngIf="isEnableDonation && (role == 'Patient' || role ==  PatientLabel || role == ClinicianLabel  || role == 'Family' || role == 'Staff')" style="padding-right: 10px;vertical-align: super;">
-          <img src="../../assets/filter.png" width="22px" height="22px" type="button" (click)="onDonate()">
-        </a>
+
+        <button
+          *ngIf="isEnableDonation && (role == 'Patient' || role ==  PatientLabel || role == ClinicianLabel  || role == 'Family' || role == 'Staff')"
+          class="btn btn-sm btn-apportis-tertiary donate-btn" type="submit"
+          (click)="onDonate()">{{ 'Donate' | translateOrgSpecific }}</button>
 
       <label *ngIf="is_count_available &&  role == ClinicianLabel" style="padding-right: 60px;">
         {{'QueueSize' | translateOrgSpecific}} :

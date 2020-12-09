@@ -165,3 +165,9 @@ margin-bottom: 15px;
     margin-left:15px; 
     margin-right: 25px;
 }
+
+.donate-btn{
+    width:65px;
+    vertical-align: super;
+    margin-right: 15px;
+}

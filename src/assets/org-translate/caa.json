@@ -546,8 +546,8 @@
     "OrgCovidConfigSavedSuccess":"Enable COVID tracking saved successfully.",
     "CovidTrackingDetailsSavedSuccess": "COVID tracking information  has been saved.",
     "AcceptDonation":"Accept Donation",
-    "PaymentUrl":"Payment Url"
-
+    "PaymentUrl":"Payment Url",
+    "Donate":"Donate"
 
 
 
