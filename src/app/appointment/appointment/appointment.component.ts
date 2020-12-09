@@ -24,9 +24,9 @@ import { NotifierService } from 'angular-notifier';
 })
 export class AppointmentComponent implements OnInit {
 
-  public patients: any[]=[];
+  public patients: any[] = [];
   public clinician: number = 0;
-  public patientId: number=0;
+  public patientId: number = 0;
   public selectedDate = new Date();
   public schedules: any[] = [];
   public appointmentTypes: any[];
@@ -42,7 +42,7 @@ export class AppointmentComponent implements OnInit {
   clinicianlist: any = [];
   //Variables for setting appointmentType on a clinic level
   clinicList: any[];
-  clinicId: number=0;
+  clinicId: number = 0;
   appointmentTypeList: any[];
   role: string;
   is_client: boolean = false;
@@ -56,6 +56,8 @@ export class AppointmentComponent implements OnInit {
   isCaseManagement: boolean;
   caseIdList: any;
   selectedCases: any;
+  is_UniversityorSchoolOrg: boolean = false;
+  isVirtual: boolean = true;
   modalOption: NgbModalOptions = {};
   heading: string = this.translateOrgSpecific.transform("NewAppointment");
   clinicLabelPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
@@ -94,7 +96,6 @@ export class AppointmentComponent implements OnInit {
       }
     });
 
-    // this.loadAppointmentTypes();
 
   }
 
@@ -142,12 +143,13 @@ export class AppointmentComponent implements OnInit {
   getUserRole() {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
+        if (info.orgType == Constants.University || info.orgType == Constants.School)
+          this.is_UniversityorSchoolOrg = true;
         this.role = info.roles[0];
         this.appUserId = info.apportisUserId;
         if (this.role == Constants.Patient || this.role == Constants.Participants) {
           this.is_client = true
-            this.patientId = this.appUserId;
-          
+          this.patientId = this.appUserId;
         }
         else if (this.role == Constants.Cliadmin) {
           this.is_admin = true
@@ -168,16 +170,18 @@ export class AppointmentComponent implements OnInit {
         this.caseIdList = info.caseIdList;
         this.getSelectedCaseDetails(this.caseIdList);
       }
+      this.isVirtual = info.isVirtual;
+
       let d = <CalendarDate>{};
       d.mDate = moment(new Date(info.appointmentDt));
       this.dateSaved = d;
       this.selectedDate = new Date(info.appointmentDt);
       this.time = info.startTime + ' - ' + info.endTime;
-      if(info.patientId > 0)
-      this.patientId = info.patientId;
+      if (info.patientId > 0)
+        this.patientId = info.patientId;
 
-      if(info.clinicId > 0)
-      this.clinicId = info.clinicId;
+      if (info.clinicId > 0)
+        this.clinicId = info.clinicId;
 
       this.typeId = info.typeId;
       this.typeChanged();
@@ -192,16 +196,16 @@ export class AppointmentComponent implements OnInit {
   private loadPatients() {
     this.appointmentService.getPatientslookup().subscribe((patients: any) => {
       this.patients = patients;
-      if(this.isCaseManagement  && this.patients.length == 0){
-        this.notifier.notify('error',this.translateOrgSpecific.transform("ParticipantVisibilityerror"));
+      if (this.isCaseManagement && this.patients.length == 0) {
+        this.notifier.notify('error', this.translateOrgSpecific.transform("ParticipantVisibilityerror"));
       }
-      else{
+      else {
         if (this.is_client)
-        this.getClinicList();
-      else
-        this.loadAppointmentTypes();
+          this.getClinicList();
+        else
+          this.loadAppointmentTypes();
       }
-     
+
     })
   }
 
@@ -257,7 +261,7 @@ export class AppointmentComponent implements OnInit {
       let slots = [];
       let today = new Date();
       today.setMinutes(today.getMinutes() + 15);
-      
+
       this.appointmentService.getAppointmentSlots(sDate, slotSize, this.clinician).subscribe((info: any) => {
         if (info) {
           for (let i = 0; i < info.slots.length; i++) {
@@ -305,6 +309,7 @@ export class AppointmentComponent implements OnInit {
       this.appointmentService.AppointmentInfo.appointmentId = this.appointmentId;
       this.appointmentService.AppointmentInfo.clinicId = this.clinicId;
       this.appointmentService.AppointmentInfo.role = this.role;
+      this.appointmentService.AppointmentInfo.isvirtual = this.isVirtual;
       this.clinicname = this.clinicList.filter(obj => obj.clinicId == this.clinicId);
 
       if (this.role == Constants.Patient || this.role == Constants.Participants || this.role == Constants.Cliadmin) {
@@ -451,7 +456,7 @@ export class AppointmentComponent implements OnInit {
 
   }
 
-  onClinicianChange(){
+  onClinicianChange() {
     this.slotChanged();
   }
 

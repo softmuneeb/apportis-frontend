@@ -3,7 +3,10 @@
     font-weight: bold;
     color: var(--background-primary);
 }
-
+.chk-box{
+    width: 20px;
+    height: 20px;
+}
 
 .schedule_main{
     max-height: 280px;

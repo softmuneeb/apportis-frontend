@@ -10,6 +10,7 @@ import { NotifierService } from 'angular-notifier';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { DatePipe } from '@angular/common';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Constants } from 'src/app/app.constants';
 @Component({
   selector: 'app-book-appointment',
   templateUrl: './book-appointment.component.html',
@@ -17,7 +18,7 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 })
 export class BookAppointmentComponent implements OnInit {
   @Input() public data;
-  clinicLabelPlaceHolder=this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
+  clinicLabelPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
 
   patientDetails: any;
   public appointmentTypes: any[];
@@ -36,7 +37,8 @@ export class BookAppointmentComponent implements OnInit {
   selectedTime: any;
   viewConfirm: boolean = false;
   savedata: any;
-
+  isVirtual: boolean = true;
+  is_UniversityorSchoolOrg: boolean = false;
   constructor(
     // @Inject(MAT_DIALOG_DATA) public data: any,
     public patientService: PatientService,
@@ -53,18 +55,22 @@ export class BookAppointmentComponent implements OnInit {
     this.appointmentId = this.data.appointment_id ? this.data.appointment_id : 0;
     this.getClinicList();
     this.getPatientDetails();
-    // this.loadAppointmentTypes();
+    this.loadAppointmentTypes();
   }
 
   getPatientDetails() {
     var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-    this.patientService.getPatientInfo(this.data.patient_id, date,0).subscribe((patientinfo: any) => {
+    this.patientService.getPatientInfo(this.data.patient_id, date, 0).subscribe((patientinfo: any) => {
+      if (patientinfo.orgType == Constants.University || patientinfo.orgType == Constants.School)
+        this.is_UniversityorSchoolOrg = true;
       this.patientDetails = patientinfo;
+
     });
   }
 
   private loadAppointment() {
     this.appointmentService.getAppointment(this.appointmentId).subscribe((info: any) => {
+      this.isVirtual = info.isVirtual;
       let d = <CalendarDate>{};
       d.mDate = moment(new Date(info.appointmentDt));
       this.dateSaved = d;
@@ -76,6 +82,8 @@ export class BookAppointmentComponent implements OnInit {
       this.typeChanged();
       this.slotSizeId = info.slotId;
       this.loadSchedules();
+      this.isVirtual = info.isVirtual;
+
     });
   }
 
@@ -221,7 +229,7 @@ export class BookAppointmentComponent implements OnInit {
     appt.clinicId = this.clinicId;
     let date = this.selectedDate;
     appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
-
+    appt.isVirtual = this.isVirtual;
     this.appointmentService.createAppointment(appt).subscribe((data) => {
       this.notifier.getConfig().behaviour.autoHide = 5000;
       this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentHasBeenSavedMsg"));

@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef} from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { AppointmentInfo } from 'src/app/schedule/AppointmentInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Router } from '@angular/router';
@@ -25,16 +25,17 @@ export class AppointmentListComponent implements OnInit {
   deleteConfirm: boolean = false;
   itemTobeDeleted: any;
   public displayedColumns: string[] = ['appointmentDt', 'patientName', 'startTime', 'endTime', 'isPatientCheckedIn', 'appointmentId', 'appointmentdl'];
-  public apptList: any[]=[];
+  public apptList: any[] = [];
   public noAvailAppointment: boolean;
   public pastApptList: any[] = [];
   public noPastAppointment: boolean;
-  public cancelledapptList: any[]=[];
+  public cancelledapptList: any[] = [];
   public noCancelAppointment: boolean;
   public is_case_mgmt: boolean = false;
   public CaseMgmtApptList: any = [];
   public is_case_manger: boolean = false;
   public scroll_hidden: boolean = false;
+  is_UniversityorSchoolOrg: boolean = false;
 
   modalOption: NgbModalOptions = {};
   private appointmentListUpdate: Subscription;
@@ -68,16 +69,25 @@ export class AppointmentListComponent implements OnInit {
       if (this.userService.CurrentUser.isCaseManagement)
         this.is_case_mgmt = true;
 
+      if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School)
+        this.is_UniversityorSchoolOrg = true;
+
+
     }
     else {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
+
           if (this.userService.CurrentUser.isCaseManagement)
             this.is_case_mgmt = true;
+
+          if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School)
+            this.is_UniversityorSchoolOrg = true;
           userLoaded.unsubscribe();
         }
       })
     }
+
 
   }
 
@@ -101,7 +111,7 @@ export class AppointmentListComponent implements OnInit {
         const name = namedata.firstName + " " + namedata.lastName;
         this.userService.getSessionIdForReconnect(0, element.appointmentId).subscribe((data) => {
           if (data) {
-            var sessionId =  element.tokBoxSessionId;
+            var sessionId = element.tokBoxSessionId;
             var sid = data.sessionId;
             var county = data.county != "" ? data.county : 0;
             var zip = data.zipcode != "" ? data.zipcode : 0;
@@ -110,23 +120,23 @@ export class AppointmentListComponent implements OnInit {
               this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
               this.getAppointmentList();
             }
-            else if(data.userBusy){
+            else if (data.userBusy) {
               this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
 
             }
             else {
-              this.patientService.getReconnectToAppointmentByClinician(element.patientId,element.appointmentId,sessionId,sid).subscribe((info: any) => {
-              if(info){
-                if (this.is_case_mgmt) {
-                  this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, 0, sid, 0, element.patientId, zip, county, name,element.appointmentId]);
+              this.patientService.getReconnectToAppointmentByClinician(element.patientId, element.appointmentId, sessionId, sid).subscribe((info: any) => {
+                if (info) {
+                  if (this.is_case_mgmt) {
+                    this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, 0, sid, 0, element.patientId, zip, county, name, element.appointmentId]);
+                  }
+                  else {
+                    this.router.navigate(['/clinicianvideo/show', sessionId, 0, sid, 0, element.patientId, zip, county, name, element.appointmentId]);
+                  }
                 }
                 else {
-                  this.router.navigate(['/clinicianvideo/show', sessionId, 0, sid, 0, element.patientId, zip, county, name,element.appointmentId]);
+                  this.notifier.notify("error", this.translateOrgSpecific.transform("ClientNotReadyMsg"));
                 }
-              }
-              else{
-                this.notifier.notify("error", this.translateOrgSpecific.transform("ClientNotReadyMsg"));
-              }
               });
             }
           }
@@ -164,7 +174,7 @@ export class AppointmentListComponent implements OnInit {
         this.notifier.notify("error", this.translateOrgSpecific.transform("AppoinmentConnectCaseManagerErrorMessage"));
 
       }
-      else if(data.userBusy){
+      else if (data.userBusy) {
         this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
       }
       else {
@@ -174,11 +184,11 @@ export class AppointmentListComponent implements OnInit {
               if (data) {
                 const name = data.firstName + " " + data.lastName;
                 if (this.is_case_mgmt) {
-                  this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name,element.appointmentId]);
+                  this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name, element.appointmentId]);
 
                 }
                 else {
-                  this.router.navigate(['/clinicianvideo/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name,element.appointmentId]);
+                  this.router.navigate(['/clinicianvideo/show', info.sessionId, 0, 0, 0, element.patientId, 0, 0, name, element.appointmentId]);
 
                 }
               }
@@ -249,21 +259,21 @@ export class AppointmentListComponent implements OnInit {
       this.getCancelledAppointmentList();
   }
 
-   //Check if the currenttime  beteween appointment starttime and  appointment endtime
-   checkAppointmentTime(item: any) {
+  //Check if the currenttime  beteween appointment starttime and  appointment endtime
+  checkAppointmentTime(item: any) {
     let userApptStartTime: Date = new Date(StringUtil.replaceAll(item.appointmentDt + ' ' + item.startTime, '-', '/'));
     let userApptEndTime: Date = new Date(StringUtil.replaceAll(item.appointmentDt + ' ' + item.endTime, '-', '/'));
     //convert everything to milisecond and compare.
 
     if (new Date().getTime() + 1800000 >= userApptStartTime.getTime() && new Date().getTime() < userApptEndTime.getTime())
-    return true;
+      return true;
     else
       return false;
 
   }
-  redirectToProfile(patientId){
-    window.open('/clinicianvideo/participantprofile/'+patientId)
-    
+  redirectToProfile(patientId) {
+    window.open('/clinicianvideo/participantprofile/' + patientId)
+
   }
 
 }

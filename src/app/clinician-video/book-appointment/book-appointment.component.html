@@ -14,7 +14,7 @@
       <div *ngIf="patientDetails">
         <label for="name" *ngIf="patientDetails.displayName !='' "><b>{{patientDetails.displayName}}</b></label><br />
         <label for="address" *ngIf="patientDetails.address1 !='' ">{{patientDetails.address1}},</label><br />
-        <label for="" >
+        <label for="">
           <label *ngIf="patientDetails.city !='' ">
             {{patientDetails.city}},
 
@@ -27,7 +27,7 @@
             {{patientDetails.zipCode}},
 
           </label>
-       </label><br />
+        </label><br />
 
         <label for="email" *ngIf="patientDetails.email !='' ">{{patientDetails.email}}</label><br />
         <label for="phone" *ngIf="patientDetails.phone !='' ">{{patientDetails.phone | tel}}</label>
@@ -80,11 +80,11 @@
   <hr>
 
   <div class="row" style="margin-top:20px;">
-    <div class="col-md-6" style="padding-right: 50px!important;">
+    <div class="col-md-5" style="padding-right: 50px!important;">
       <app-apportis-calendar [dateSelected]="dateSaved" (onSelectDate)="dateSelected($event)">
       </app-apportis-calendar>
     </div>
-    <div class="col-md-6" style="margin-top: 12px;">
+    <div class="col-md-5" style="margin-top: 12px;">
       <div style="padding-left: 40px;">
         <div *ngIf="schedules.length>0" class="schedule_main">
           <div class="schedule" *ngFor="let schedule of schedules">
@@ -104,17 +104,31 @@
         </div>
       </div>
     </div>
+    <div class="col-md-2 form-group" style="font-size: 10px;" *ngIf="is_UniversityorSchoolOrg">
+      <div style="float: left; padding-top: 3px; padding-right: 7px;">
+        <input type="checkbox" name="virtual" [(ngModel)]="isVirtual" class="chk-box">
+      </div>
+      <div>
+        <label style="font-size: 16px; padding-bottom: .3rem; ">
+          {{'Virtual' | translateOrgSpecific}}
+        </label>
+      </div>
+      {{'VirtualCheckBoxComment' | translateOrgSpecific}}
+
+    </div>
   </div>
 
   <hr>
   <div *ngIf="patientDetails ">
     <div class="row confirm" *ngIf="viewConfirm || appointmentId">
       <div class="col-md-10">
-        <label for="">{{'AppointmentFor' | translateOrgSpecific}} {{patientDetails.displayName}} {{'On' | translateOrgSpecific}} {{selectedDate | date:'d MMM, y'}}
+        <label for="">{{'AppointmentFor' | translateOrgSpecific}} {{patientDetails.displayName}}
+          {{'On' | translateOrgSpecific}} {{selectedDate | date:'d MMM, y'}}
           {{time}}</label>
       </div>
       <div class="col-md-2">
-        <button class="btn btn-apportis-primary-theme" style="float: right;" (click)="onConfirm()">{{'Confirm' | translateOrgSpecific}}</button>
+        <button class="btn btn-apportis-primary-theme" style="float: right;"
+          (click)="onConfirm()">{{'Confirm' | translateOrgSpecific}}</button>
       </div>
     </div>
   </div>

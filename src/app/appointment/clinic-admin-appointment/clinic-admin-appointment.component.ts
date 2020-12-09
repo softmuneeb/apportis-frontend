@@ -28,7 +28,7 @@ export class ClinicAdminAppointmentComponent implements OnInit {
   public pastApptList: any[] = [];
   public noPastAppointment: boolean;
   public is_case_mgmt: boolean = false;
-
+  is_UniversityorSchoolOrg: boolean = false
   private appointmentListUpdate: Subscription;
 
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
@@ -45,12 +45,12 @@ export class ClinicAdminAppointmentComponent implements OnInit {
   ngOnInit() {
     this.getAppointmentList();
     this.isCaseManagementOrgansation();
-        //get  Scheduled appointment list  in every 30 seconds
+    //get  Scheduled appointment list  in every 30 seconds
 
     this.appointmentListUpdate = Observable.interval(30000).subscribe(
       (val) => {
-         //hide laoding spinner
-         this.userService.isSpinnerHide.next(true);
+        //hide laoding spinner
+        this.userService.isSpinnerHide.next(true);
         this.getAppointmentList();
 
       }
@@ -66,7 +66,8 @@ export class ClinicAdminAppointmentComponent implements OnInit {
         this.is_case_mgmt = true;
 
       }
-
+      if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School)
+        this.is_UniversityorSchoolOrg = true;
     }
     else {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
@@ -75,7 +76,8 @@ export class ClinicAdminAppointmentComponent implements OnInit {
             this.is_case_mgmt = true;
 
           }
-
+          if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School)
+            this.is_UniversityorSchoolOrg = true;
           userLoaded.unsubscribe();
         }
       })

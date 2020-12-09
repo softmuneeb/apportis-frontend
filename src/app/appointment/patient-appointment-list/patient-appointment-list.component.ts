@@ -42,7 +42,7 @@ export class PatientAppointmentListComponent implements OnInit {
   isReconnect = false;
   sessionId: any;
   private appointmentListUpdate: Subscription;
-
+  is_UniversityorSchoolOrg: boolean = false;
   dbSessionId: any;
   constructor(private userService: UserService
     , private appointmentService: AppointmentService
@@ -74,13 +74,16 @@ export class PatientAppointmentListComponent implements OnInit {
     if (this.userService.CurrentUser) {
       if (this.userService.CurrentUser.isCaseManagement)
         this.caseManagement = true;
-
+      if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School)
+        this.is_UniversityorSchoolOrg = true;
     }
     else {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
           if (this.userService.CurrentUser.isCaseManagement)
             this.caseManagement = true;
+          if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School)
+            this.is_UniversityorSchoolOrg = true;
           userLoaded.unsubscribe();
         }
       })
@@ -128,11 +131,11 @@ export class PatientAppointmentListComponent implements OnInit {
       if (data.status) {
         this.notifier.notify("error", this.translateOrgSpecific.transform("AppoinmentConnectParticipantErrorMessage"));
       }
-      else if(data.userBusy){
+      else if (data.userBusy) {
         this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
 
 
-      }      else {
+      } else {
         if (this.apportisService.isConnected) {
           navigator.geolocation.getCurrentPosition(this.sendConnect.bind(this), () => {
             this.sendConnect(null);
@@ -156,7 +159,7 @@ export class PatientAppointmentListComponent implements OnInit {
           this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
           this.getAppointmentList();
         }
-        else if(data.userBusy){
+        else if (data.userBusy) {
           this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
 
         }

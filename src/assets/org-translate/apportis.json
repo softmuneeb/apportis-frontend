@@ -545,7 +545,16 @@
     "CovidTrackingDetailsSavedSuccess": "COVID tracking information  has been saved.",
     "AcceptDonation":"Accept Donation",
     "PaymentUrl":"Payment Url",
-    "Donate":"Donate"
+    "Donate":"Donate",
+    "Facetoface":"Face to face",
+    "Virtual":"Virtual",
+    "VirtualCheckBoxComment":"Uncheck  to mark this appointment as face to face",
+    "FtoF":"F to F",
+    "FtoFAppointment":"Face to Face Appointment"
+
+
+
+
 
 
 

@@ -17,7 +17,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
     public appointmentDate: Date;
     public description: string;
     public is_client_appoinment: boolean = false;
-    public is_admin:boolean=false;
+    public is_admin: boolean = false;
     public clinicName: string;
     public clinicianName: string;
     constructor(private appointmentService: AppointmentService, private router: Router,
@@ -27,7 +27,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
     ) { }
     ngOnInit() {
         this.is_client_appoinment = this.data.source;
-        this.is_admin=this.data.isAdmin;
+        this.is_admin = this.data.isAdmin;
         this.clinicName = this.data.clinicName;
         this.clinicianName = this.data.clinicianName;
         if (!this.appointmentService.AppointmentInfo)
@@ -53,6 +53,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         appt.appointmentId = this.appointmentService.AppointmentInfo.appointmentId;
         appt.clinicId = this.appointmentService.AppointmentInfo.clinicId;
         appt.clinicianId = this.appointmentService.AppointmentInfo.clinicianId;
+        appt.isVirtual = this.appointmentService.AppointmentInfo.isvirtual;
         let date = this.appointmentService.AppointmentInfo.date;
         appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
         appt.caseIdList = this.data.caseIdList;
@@ -74,7 +75,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
                 this.router.navigate(['app/appointment/clinicadminlist']);
             })
         }
-        
+
         this.dialogRef.close();
 
     }

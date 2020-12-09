@@ -9,4 +9,5 @@ export interface Appointment {
     clinicId: number;
     clinicianId:number;
     role?:string;
+    isvirtual:boolean;
 }

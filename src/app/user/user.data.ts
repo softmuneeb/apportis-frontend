@@ -7,6 +7,7 @@ export interface UserData {
     orgName:string;
     isCaseManagement:boolean;
     userId: number;
+    orgType:string;
 
 
 }

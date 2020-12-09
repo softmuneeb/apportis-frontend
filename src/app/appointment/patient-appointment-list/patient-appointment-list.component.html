@@ -45,7 +45,11 @@
                         <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
                         <th scope="col" class="d-none d-sm-table-cell">{{'Clinic' | translateOrgSpecific}}</th>
                         <th scope="col">{{'ClinicianName' | translateOrgSpecific}}</th>
-                        <th scope="col" class="d-none d-sm-table-cell">{{'Source' | translateOrgSpecific}}</th>
+                        <th scope="col" class="d-none d-sm-table-cell" *ngIf="!is_UniversityorSchoolOrg">
+                            {{'Source' | translateOrgSpecific}}</th>
+                        <th scope="col" class="d-none d-sm-table-cell" *ngIf="is_UniversityorSchoolOrg">
+                            {{'Type' | translateOrgSpecific}}</th>
+
                         <th scope="col">{{ 'Action' | translateOrgSpecific }}</th>
 
                     </tr>
@@ -65,7 +69,18 @@
 
                             </i>{{ appt.clinicianName}}</td>
 
-                        <td class="d-none d-sm-table-cell"> {{appt.source | translateOrgSpecific }} </td>
+                        <td class="d-none d-sm-table-cell" *ngIf="!is_UniversityorSchoolOrg">
+                            {{appt.source | translateOrgSpecific}}</td>
+                        <td class="d-none d-sm-table-cell" *ngIf="is_UniversityorSchoolOrg">
+                            <div *ngIf=!appt.isVirtual>
+                                {{ 'FtoF' | translateOrgSpecific}}
+                            </div>
+                            <div *ngIf=appt.isVirtual>
+                                {{ 'Virtual' | translateOrgSpecific}}
+                            </div>
+                        </td>
+
+
                         <td>
                             <div>
                                 <div *ngIf="(!appt.reconnect) "
@@ -121,7 +136,11 @@
                         <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
                         <th scope="col" class="d-none d-sm-table-cell">{{'Clinic' | translateOrgSpecific}}</th>
                         <th scope="col">{{'ClinicianName' | translateOrgSpecific}}</th>
-                        <th scope="col" class="d-none d-sm-table-cell">{{'Source' | translateOrgSpecific}}</th>
+                        <th scope="col" class="d-none d-sm-table-cell" *ngIf="!is_UniversityorSchoolOrg">
+                            {{'Source' | translateOrgSpecific}}</th>
+                        <th scope="col" class="d-none d-sm-table-cell" *ngIf="is_UniversityorSchoolOrg">
+                            {{'Type' | translateOrgSpecific}}</th>
+
                         <th scope="col">{{'Status' | translateOrgSpecific}}</th>
 
                     </tr>
@@ -135,7 +154,16 @@
                         </td>
                         <td class="d-none d-sm-table-cell">{{ appt.clinicName}}</td>
                         <td>{{ appt.clinicianName}}</td>
-                        <td class="d-none d-sm-table-cell"> {{appt.source | translateOrgSpecific}}</td>
+                        <td class="d-none d-sm-table-cell" *ngIf="!is_UniversityorSchoolOrg">
+                            {{appt.source | translateOrgSpecific}}</td>
+                        <td class="d-none d-sm-table-cell" *ngIf="is_UniversityorSchoolOrg">
+                            <div *ngIf=!appt.isVirtual>
+                                {{ 'FtoF' | translateOrgSpecific}}
+                            </div>
+                            <div *ngIf=appt.isVirtual>
+                                {{ 'Virtual' | translateOrgSpecific}}
+                            </div>
+                        </td>
                         <td>
                             <div *ngIf="appt.isCompleted">
 
@@ -174,7 +202,10 @@
                         <th scope="col">{{'ApptDate' | translateOrgSpecific}}</th>
                         <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
                         <th scope="col">{{'ClinicianName' | translateOrgSpecific}}</th>
-                        <th scope="col">{{'Source' | translateOrgSpecific}}</th>
+                        <th scope="col" class="d-none d-sm-table-cell" *ngIf="!is_UniversityorSchoolOrg">
+                            {{'Source' | translateOrgSpecific}}</th>
+                        <th scope="col" class="d-none d-sm-table-cell" *ngIf="is_UniversityorSchoolOrg">
+                            {{'Type' | translateOrgSpecific}}</th>
 
                     </tr>
                 </thead>
@@ -188,8 +219,16 @@
                         <td>{{ appt.clinicName}}</td>
                         <td> {{appt.clinicianName}} </td>
 
-                        <td>{{appt.source | translateOrgSpecific}}</td>
-
+                        <td class="d-none d-sm-table-cell" *ngIf="!is_UniversityorSchoolOrg">
+                            {{appt.source | translateOrgSpecific}}</td>
+                        <td class="d-none d-sm-table-cell" *ngIf="is_UniversityorSchoolOrg">
+                            <div *ngIf=!appt.isVirtual>
+                                {{ 'FtoF' | translateOrgSpecific}}
+                            </div>
+                            <div *ngIf=appt.isVirtual>
+                                {{ 'Virtual' | translateOrgSpecific}}
+                            </div>
+                        </td>
 
                     </tr>
                 </tbody>
