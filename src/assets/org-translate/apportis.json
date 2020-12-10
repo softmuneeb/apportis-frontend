@@ -538,7 +538,7 @@
     "CovidTrackingDetailsDeleted": "COVID tracking information has been deleted..",
     "NextCOVIDVaccinationon":"Next COVID-19 Vaccination on : ",
     "SponserLogoImage": "Sponsor Logo",
-    "ClickToSponsorLogoUpload": "Click here to upload logo (Recommended 300px by 250px for best image quality)",
+    "ClickToSponsorLogoUpload": "Click here to upload logo (Recommended 180px by 50px for best image quality)",
     "NoOrgdetails":"No organisation details",
     "EnableCovidTracking":"Enable COVID Tracking",
     "OrgCovidConfigSavedSuccess":"Enable COVID tracking saved successfully.",
@@ -550,7 +550,9 @@
     "Virtual":"Virtual",
     "VirtualCheckBoxComment":"Uncheck  to mark this appointment as face to face",
     "FtoF":"FTF",
-    "FtoFAppointment":"Face to Face Appointment"
+    "FtoFAppointment":"Face to Face Appointment",
+    "EnableSponsorLogo":"Enable Sponsor logo"
+
 
 
 

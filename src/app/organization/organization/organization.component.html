@@ -8,7 +8,8 @@
 <div class="container-fluid mt-3">
     <div class="row">
         <div class="col-md-3 form-group required " *ngIf="showDetails">
-            <label class="control-label label-page" for="ClinicOrgName">{{'OrganizationName' | translateOrgSpecific}}</label>
+            <label class="control-label label-page"
+                for="ClinicOrgName">{{'OrganizationName' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
             <input name="orgName" #orgName="ngModel" style="width: 100%; "
@@ -19,7 +20,8 @@
     </div>
     <div class="row">
         <div class="col-md-3 form-group" *ngIf="showAppointmentTypes">
-            <label class="control-label label-page" for="appointmentTypes">{{'AppointmentTypes' | translateOrgSpecific}}</label>
+            <label class="control-label label-page"
+                for="appointmentTypes">{{'AppointmentTypes' | translateOrgSpecific}}</label>
 
         </div>
         <div class="col-md-6 form-group" *ngIf="showAppointmentTypes">
@@ -41,7 +43,8 @@
     </div>
     <div class="row">
         <div class="col-md-3 form-group required " *ngIf="showDetails">
-            <label class="control-label label-page" for="organizationType">{{'OrganizationType' | translateOrgSpecific}}</label>
+            <label class="control-label label-page"
+                for="organizationType">{{'OrganizationType' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
             <ejs-dropdownlist required #organizationType="ngModel" name="organizationType"
@@ -52,7 +55,8 @@
     </div>
     <div class="row" *ngIf="showDetails">
         <div class="col-md-3 form-group ">
-            <label class="control-label label-page" for="is_enable_client_map">{{'ClientVisibility' | translateOrgSpecific}} </label>
+            <label class="control-label label-page"
+                for="is_enable_client_map">{{'ClientVisibility' | translateOrgSpecific}} </label>
         </div>
         <div class="col-md-6 form-group">
             <input type="checkbox" name="clientNote" [(ngModel)]="isEnableClientMap" (change)="checkboxChange()"
@@ -61,7 +65,8 @@
     </div>
     <div class="row" *ngIf="critical_hospital_id != organizationTypeId">
         <div class="col-md-3 form-group required " *ngIf="showDetails">
-            <label class="control-label label-page" for="waitingRoomlevel">{{'WaitingRoomLevel' | translateOrgSpecific}}</label>
+            <label class="control-label label-page"
+                for="waitingRoomlevel">{{'WaitingRoomLevel' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
 
@@ -74,38 +79,31 @@
 
     <div class="row" *ngIf="showDetails">
         <div class="col-md-3 form-group ">
-            <label class="control-label label-page" for="isClientAppointmentBook">{{'ClientAppointment' | translateOrgSpecific}}</label>
+            <label class="control-label label-page"
+                for="isClientAppointmentBook">{{'ClientAppointment' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group">
             <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box">
         </div>
     </div>
-    <div class="row" *ngIf="showDetails && (university_id == organizationTypeId || school_id == organizationTypeId)" >
-        <div class="col-md-3 form-group " >
-            <label class="control-label label-page" >{{'AcceptDonation' | translateOrgSpecific}}</label>
+    <div class="row" *ngIf="showDetails && (university_id == organizationTypeId || school_id == organizationTypeId)">
+        <div class="col-md-3 form-group ">
+            <label class="control-label label-page">{{'AcceptDonation' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group">
             <input type="checkbox" name="donation" [(ngModel)]="isEnableDonation" class="chk-box">
         </div>
     </div>
-    <div class="row" *ngIf="isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)">
-        <div class="col-md-3 form-group required " *ngIf="showDetails">
-            <label class="control-label label-page" for="PaymentUrl">{{'PaymentUrl' | translateOrgSpecific}}</label>
+
+    <div class="row">
+        <div class="col-md-3 form-group" *ngIf="showDetails">
+            <label class="control-label label-page"
+                for="ClinicOrgImage">{{'OrganizationLogoImage' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
-            <input name="payment" #payment="ngModel" style="width: 100%; "
-                [ngClass]="{'not-valid': !paymentUrl && (!isPageLoad||payment.touched)}" type="text" maxlength="255"
-                [(ngModel)]="paymentUrl" class="form-control-theme textbox-height-class"  (change)="onpaymenturlChange()"
-                required>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-3" *ngIf="showDetails">
-            <label class="control-label label-page" for="ClinicOrgImage">{{'OrganizationLogoImage' | translateOrgSpecific}}</label>
-        </div>
-        <div class="col-md-6" *ngIf="showDetails">
             <a (click)="imageClicked()">
-                <span id="noImg" class="logospan" *ngIf="!isImageSet">{{'ClickToLogoUpload' | translateOrgSpecific}}</span>
+                <span id="noImg" class="logospan"
+                    *ngIf="!isImageSet">{{'ClickToLogoUpload' | translateOrgSpecific}}</span>
                 <img id="img2" src={{profileImageUrl}} class="img-fluid"
                     style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;"
                     *ngIf="isImageSet">
@@ -117,31 +115,46 @@
 
         </div>
     </div>
-
-
-
-    <div class="row" *ngIf="showDetails && (university_id == organizationTypeId || school_id == organizationTypeId)" >
-        <div class="col-md-3 form-group " >
-            <label class="control-label label-page" >Enable Sponsor logo</label>
+    <div class="row"
+        *ngIf="isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)">
+        <div class="col-md-3 form-group required " *ngIf="showDetails">
+            <label class="control-label label-page" for="PaymentUrl">{{'PaymentUrl' | translateOrgSpecific}}</label>
         </div>
-        <div class="col-md-6 form-group">
+        <div class="col-md-6 form-group" *ngIf="showDetails">
+            <input name="payment" #payment="ngModel" style="width: 100%; "
+                [ngClass]="{'not-valid': !paymentUrl && (!isPageLoad||payment.touched)}" type="text" maxlength="255"
+                [(ngModel)]="paymentUrl" class="form-control-theme textbox-height-class" (change)="onpaymenturlChange()"
+                required>
+        </div>
+    </div>
+
+
+
+    <div class="row" *ngIf="showDetails && (university_id == organizationTypeId || school_id == organizationTypeId)">
+        <div class="col-md-3  ">
+            <label class="control-label label-page">{{'EnableSponsorLogo' | translateOrgSpecific}} </label>
+        </div>
+        <div class="col-md-6">
             <input type="checkbox" name="sponsor" [(ngModel)]="isEnableSponsor" class="chk-box">
         </div>
     </div>
 
 
 
-    <div class="row" *ngIf="isEnableSponsor && (university_id == organizationTypeId || school_id == organizationTypeId)" style="padding-top: 20px;">
+    <div class="row" *ngIf="isEnableSponsor && (university_id == organizationTypeId || school_id == organizationTypeId)"
+        style="padding-top: 20px;">
         <div class="col-md-3" *ngIf="showDetails">
             <label class="control-label label-page">{{'SponserLogoImage' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-4" *ngIf="showDetails">
             <a (click)="sponsorImageClicked()">
-                <span id="nosponsorImg" class="logospan" *ngIf="!isSponsorImageSet">{{'ClickToSponsorLogoUpload' | translateOrgSpecific}}</span>
+                <span id="nosponsorImg" class="logospan"
+                    *ngIf="!isSponsorImageSet">{{'ClickToSponsorLogoUpload' | translateOrgSpecific}}</span>
                 <img id="img3" src={{sponsorImageUrl}} class="img-fluid"
                     style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;"
                     *ngIf="isSponsorImageSet">
-                <img src="#" [hidden]="true" class="img-circle img-display" id="sponsorImage" (click)="sponsorImageClicked()"
+                <img src="#" [hidden]="true" class="img-circle img-display" id="sponsorImage"
+                    (click)="sponsorImageClicked()"
                     style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;">
             </a>
             <input style="display:none; " accept="image/*" type="file" id="sponsorFile" #sponsorFile
@@ -150,54 +163,59 @@
 
         <div class="col-md-3" *ngIf="showDetails">
             <input name="sponsorUrl" #sponsorUrl="ngModel" style="width: 100%;" type="text" placeholder="Website url"
-            [(ngModel)]="websiteUrl" class="form-control-theme textbox-height-class" maxlength="255"
-            required>
+                [(ngModel)]="websiteUrl" class="form-control-theme textbox-height-class" maxlength="255" required>
         </div>
 
         <div class="col-md-2" *ngIf="showDetails">
-            <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addSponsorDetails()" [disabled]="(websiteUrl == null || websiteUrl == '') || (sponsorImageUrl == null || sponsorImageUrl == '')">
-              <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
-              Add</button>
-          </div>
+            <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addSponsorDetails()"
+                [disabled]="(websiteUrl == null || websiteUrl == '') || (sponsorImageUrl == null || sponsorImageUrl == '')">
+                <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+                Add</button>
+        </div>
 
     </div>
 
 
-    <div style="margin-bottom: 15px;overflow-x:auto;margin-top: 10px;" *ngIf="isEnableSponsor && (university_id == organizationTypeId || school_id == organizationTypeId) && sponsorLogoList.length>0">
+    <div style="margin-bottom: 15px;overflow-x:auto;margin-top: 10px;"
+        *ngIf="isEnableSponsor && (university_id == organizationTypeId || school_id == organizationTypeId) && sponsorLogoList.length>0">
         <table class="table table-striped table-sm ">
-          <thead>
-            <tr>
-              <th scope="col">Sponsor Logo</th>
-              <th scope="col">Url</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>  
-            <div *ngIf="sponsorLogoList.length == 0" style="padding-left: 15px;">
-              {{ 'NoRecordsFound' | translateOrgSpecific }}
-          </div>
-            <tr *ngFor="let ulObj of sponsorLogoList; index as i">
-              <td> <img id="img3" src={{ulObj.sponsorLogoUrl}} class="img-fluid"
-                style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;"></td>
-              <td> {{ulObj.websiteUrl}} </td>
-              <td> <span class="grid-icon" (click)="removeSponsorData(i,ulObj)"><i class="fas fa-times closebtn"></i></span> </td>
-            </tr>
-          </tbody>
-        </table>  
-      </div>
+            <thead>
+                <tr>
+                    <th scope="col">Sponsor Logo</th>
+                    <th scope="col">Url</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <div *ngIf="sponsorLogoList.length == 0" style="padding-left: 15px;">
+                    {{ 'NoRecordsFound' | translateOrgSpecific }}
+                </div>
+                <tr *ngFor="let ulObj of sponsorLogoList; index as i">
+                    <td> <img id="img3" src={{ulObj.sponsorLogoUrl}} class="img-fluid"
+                            style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;">
+                    </td>
+                    <td> {{ulObj.websiteUrl}} </td>
+                    <td> <span class="grid-icon" (click)="removeSponsorData(i,ulObj)"><i
+                                class="fas fa-times closebtn"></i></span> </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 
     <br><br>
     <div class="row" *ngIf="role == 'System Admin' && showDetails">
 
         <div class="col-md-9" align='right' style="padding-bottom: 15px;">
             <div>
-                <button (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary btn-cancel">{{'Cancel' | translateOrgSpecific}}</button>
+                <button (click)="onCancel()"
+                    class="btn btn-sm btn-apportis-tertiary btn-cancel">{{'Cancel' | translateOrgSpecific}}</button>
 
                 <button
                     [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)) || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId )|| !organizationTypeId || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
-                    (click)="onOrgSave()" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
+                    (click)="onOrgSave()" style="width:100px;"
+                    class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
 
-                   
+
             </div>
         </div>
     </div>
@@ -205,7 +223,9 @@
 
     <div class="row" *ngIf="role == 'Organization Admin' && showDetails">
         <div class="col-md-9" align='right' style="padding-bottom: 15px;">
-            <button [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)) || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError" (click)="onOrgSave()" style="width:100px;"
+            <button
+                [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)) || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
+                (click)="onOrgSave()" style="width:100px;"
                 class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
         </div>
     </div>
