@@ -120,7 +120,8 @@ export class CaseManagementVideoComponent implements OnInit {
             else {
               this.name = "";
             }
-            if (params['s_id'] != 'undefined' && params['s_id'] != undefined) {
+
+            if (params['s_id'] != 'undefined' && params['s_id'] != undefined && params['s_id'] != 0) {
               this.s_id = params['s_id']
               //set db sessionId into 
               this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
@@ -195,11 +196,11 @@ export class CaseManagementVideoComponent implements OnInit {
                   } else {
                     this.county = "";
                   }
-                  if(this.s_id==undefined || this.s_id==0 ){
-                    console.log(this.s_id)
+                  if(this.s_id ==undefined || this.s_id==0 ){
                     this.s_id = sessionId;
                     //set db sessionId into 
-                    this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
+                    this.userService.setSessionStorageItem(this.s_id.toString(),"SessionId");
+
                   }
                   this.patientService.getPatientNote(this.s_id).subscribe(
                     (note: any) => {
@@ -407,10 +408,10 @@ export class CaseManagementVideoComponent implements OnInit {
       }
     
       invitepopup() {
-        var sessionId = this.userService.getSessionStorageItem("SessionId")
-        if (this.s_id != undefined && this.s_id == 0) {
-    
-          this.s_id = Number(sessionId);
+        if (this.s_id == 0) {
+          var sessionId = this.userService.getSessionStorageItem("SessionId");
+          if (sessionId != "" && sessionId != null && sessionId != undefined)
+            this.s_id = Number(sessionId);
         }
         if(this.s_id){
         const dialogRef = this.modalService.open(InvitePopupComponent, { size: 'lg', windowClass: 'invitestyle' });

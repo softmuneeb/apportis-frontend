@@ -61,11 +61,21 @@
                         </td>
                         <td>{{ appt.clinicName}}</td>
 
-                        <td> <i class="fas fa-circle" style="padding-right: 5px;"
-                                [ngClass]="(appt.status | lowercase)  ?(appt.status | lowercase):'offline'"
-                                [title]="appt.status?appt.status:'Offline'">
+                        <td>
+                            <ng-template #patientToolTip>
+                                <div> {{ appt.patientName}}</div>
+                            </ng-template>
+                            <div [ngbTooltip]="patientToolTip" style="width: 160px;" class="wrap-text">
+                                <i class="fas fa-circle" style="padding-right: 5px;"
+                                    [ngClass]="(appt.status | lowercase)  ?(appt.status | lowercase):'offline'"
+                                    [title]="appt.status?appt.status:'Offline'">
 
-                            </i>{{ appt.patientName}}</td>
+                                </i>{{ appt.patientName}}
+
+                            </div>
+                        </td>
+
+
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
                         <td *ngIf="!is_UniversityorSchoolOrg"> {{appt.source | translateOrgSpecific}}</td>
@@ -166,7 +176,16 @@
                             {{ appt.appointmentDt | date }}
                         </td>
                         <td>{{ appt.clinicName}}</td>
-                        <td>{{ appt.patientName}}</td>
+                        <td>
+                            <ng-template #ApportisPatientname>
+                                <div> {{ appt.patientName}}</div>
+                            </ng-template>
+                            <div [ngbTooltip]="ApportisPatientname" style="width: 150px;" class="wrap-text">
+                                {{ appt.patientName}}
+                            </div>
+
+
+                        </td>
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
                         <td *ngIf="!is_UniversityorSchoolOrg"> {{appt.source | translateOrgSpecific}}</td>
@@ -234,7 +253,14 @@
                             {{ appt.appointmentDt | date }}
                         </td>
                         <td>{{ appt.clinicName}}</td>
-                        <td>{{ appt.patientName}}</td>
+                        <td>
+                            <ng-template #ApportisCanPatientname>
+                                <div> {{ appt.patientName}}</div>
+                            </ng-template>
+                            <div [ngbTooltip]="ApportisCanPatientname" style="width: 150px;" class="wrap-text">
+                                {{ appt.patientName}}
+                            </div>
+                        </td>
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
                         <td *ngIf="!is_UniversityorSchoolOrg"> {{appt.source | translateOrgSpecific}}</td>
@@ -403,9 +429,18 @@
                             <div [ngbTooltip]="CountytoolTip" style="width: 80px;" class="wrap-text"> {{ appt.county}}
                             </div>
                         </td>
-                        <td> <a (click)="redirectToProfile(appt.patientId)" style="text-decoration: underline;"
-                                class="grid-link mr-2">
-                                {{ appt.patientName}} </a></td>
+                        <td>
+                            <ng-template #pastPatientName>
+                                <div> {{ appt.patientName}}</div>
+                            </ng-template>
+
+
+                            <div [ngbTooltip]="pastPatientName" class="wrap-text" style="cursor: pointer;width: 150px;">
+                                <a (click)="redirectToProfile(appt.patientId)" style="text-decoration: underline;"
+                                    class="grid-link mr-2">
+                                    {{ appt.patientName}} </a>
+                            </div>
+                        </td>
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
                         <td>
@@ -476,9 +511,20 @@
                             <div [ngbTooltip]="CountytoolTip" style="width: 100px;" class="wrap-text"> {{ appt.county}}
                             </div>
                         </td>
-                        <td> <a (click)="redirectToProfile(appt.patientId)" style="text-decoration: underline;"
-                                class="grid-link mr-2">
-                                {{ appt.patientName}} </a></td>
+                        <td>
+
+                            <ng-template #canceledPatientName>
+                                <div> {{ appt.patientName}}</div>
+                            </ng-template>
+                            <div [ngbTooltip]="canceledPatientName" class="wrap-text"
+                                style="cursor: pointer;width: 150px;">
+                                <a (click)="redirectToProfile(appt.patientId)" style="text-decoration: underline;"
+                                    class="grid-link mr-2">
+                                    {{ appt.patientName}} </a>
+                            </div>
+
+                        </td>
+
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
                         <!-- <td> {{appt.source | translateOrgSpecific}}</td> -->

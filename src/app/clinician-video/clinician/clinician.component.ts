@@ -128,7 +128,7 @@ export class ClinicianComponent implements OnInit {
           this.name = "";
         }
 
-        if (params['s_id'] != 'undefined' && params['s_id'] != undefined) {
+        if (params['s_id'] != 'undefined' && params['s_id'] != undefined  && params['s_id'] != 0) {
           this.s_id = params['s_id']
 
           //set db sessionId into 
@@ -317,10 +317,10 @@ export class ClinicianComponent implements OnInit {
 
   saveNotes() {
     this.toeditNotes = this.notes;
-    var sessionId = this.userService.getSessionStorageItem("SessionId")
-    if (this.s_id != undefined && this.s_id == 0) {
-
-      this.s_id = Number(sessionId);
+    if (this.s_id == 0) {
+      var sessionId = this.userService.getSessionStorageItem("SessionId");
+      if (sessionId != "" && sessionId != null && sessionId != undefined)
+        this.s_id = Number(sessionId);
     }
     var notesdetails = {
       sessionID: this.s_id,
@@ -351,11 +351,7 @@ export class ClinicianComponent implements OnInit {
         this.enableEdit = true;
         this.isNotesEmpty = true;
         this.notes = "";
-        if (this.s_id != undefined && this.s_id == 0) {
-          var sessionId = this.userService.getSessionStorageItem("SessionId")
 
-          this.s_id = Number(sessionId);
-        }
         this.patientService.getPatientNote(this.s_id).subscribe(
           (note: any) => {
             this.getNotes(note);
@@ -417,10 +413,10 @@ export class ClinicianComponent implements OnInit {
   }
 
   invitepopup() {
-    var sessionId = this.userService.getSessionStorageItem("SessionId")
-    if (this.s_id != undefined && this.s_id == 0) {
-
-      this.s_id = Number(sessionId);
+    if (this.s_id == 0) {
+      var sessionId = this.userService.getSessionStorageItem("SessionId");
+      if (sessionId != "" && sessionId != null && sessionId != undefined)
+        this.s_id = Number(sessionId);
     }
     if (this.s_id) {
       const dialogRef = this.modalService.open(InvitePopupComponent, { size: 'lg', windowClass: 'invitestyle' });
