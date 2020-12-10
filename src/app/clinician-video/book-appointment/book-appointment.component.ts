@@ -75,13 +75,20 @@ export class BookAppointmentComponent implements OnInit {
       d.mDate = moment(new Date(info.appointmentDt));
       this.dateSaved = d;
       this.selectedDate = new Date(info.appointmentDt);
+      if(info.startTime)
       this.time = info.startTime + ' - ' + info.endTime;
       this.clinicId = info.clinicId;
-      this.typeId = info.typeId;
+      this.appointmentService.getClinicAppointmentType(info.clinicId).subscribe(
+        (data: any) => {
+          this.appointmentTypeList = data;
+          this.typeId = info.typeId;
+          this.typeChanged();
+          this.slotSizeId = info.slotId;
+          this.loadSchedules();
+        });
       this.patientId = info.patientId;
-      this.typeChanged();
-      this.slotSizeId = info.slotId;
-      this.loadSchedules();
+     
+     
       this.isVirtual = info.isVirtual;
 
     });

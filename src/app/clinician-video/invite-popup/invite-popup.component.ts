@@ -32,6 +32,7 @@ export class InvitePopupComponent implements OnInit {
   ) { }
 
   ngOnInit() {
+    if(this.data)
     this.sessionId = this.data.sessionId;
     this.s_id = this.data.s_id;
     if (this.data.uniqueId != undefined)

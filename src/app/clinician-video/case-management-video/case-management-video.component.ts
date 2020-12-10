@@ -407,6 +407,11 @@ export class CaseManagementVideoComponent implements OnInit {
       }
     
       invitepopup() {
+        var sessionId = this.userService.getSessionStorageItem("SessionId")
+        if (this.s_id != undefined && this.s_id == 0) {
+    
+          this.s_id = Number(sessionId);
+        }
         if(this.s_id){
         const dialogRef = this.modalService.open(InvitePopupComponent, { size: 'lg', windowClass: 'invitestyle' });
         dialogRef.componentInstance.data = { sessionId: this.sessionId, s_id: this.s_id, uniqueId: this.uniqueId };

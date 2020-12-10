@@ -114,7 +114,6 @@ export class ClinicianComponent implements OnInit {
       this.orgLogoImageUrl = logo;
     });
     this.route.params.subscribe(params => {
-
       if (params['sessionId']) {
 
         /// update user connection - status
@@ -131,10 +130,12 @@ export class ClinicianComponent implements OnInit {
 
         if (params['s_id'] != 'undefined' && params['s_id'] != undefined) {
           this.s_id = params['s_id']
+
           //set db sessionId into 
           this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
         } else {
           this.s_id = 0;
+
         }
 
         if (params['secretCode'] != 'undefined' && params['secretCode'] != undefined) {
@@ -210,7 +211,7 @@ export class ClinicianComponent implements OnInit {
               this.s_id = sessionId;
               //set db sessionId into 
               this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
-              
+
               this.patientService.getPatientNote(this.s_id).subscribe(
                 (note: any) => {
                   this.getNotes(note);
@@ -294,7 +295,7 @@ export class ClinicianComponent implements OnInit {
         $("#navInfo").css("width", "25%");
         $('#leftslide1').hide();
         $(".timer-alignment").css("float", "right");
-        $("#navInfo").css("display","block")
+        $("#navInfo").css("display", "block")
       });
       $('#rightslide1').click(function () {
         $("#navInfo").css("width", "0");
@@ -316,7 +317,11 @@ export class ClinicianComponent implements OnInit {
 
   saveNotes() {
     this.toeditNotes = this.notes;
+    var sessionId = this.userService.getSessionStorageItem("SessionId")
+    if (this.s_id != undefined && this.s_id == 0) {
 
+      this.s_id = Number(sessionId);
+    }
     var notesdetails = {
       sessionID: this.s_id,
       notes: this.notes,
@@ -346,6 +351,11 @@ export class ClinicianComponent implements OnInit {
         this.enableEdit = true;
         this.isNotesEmpty = true;
         this.notes = "";
+        if (this.s_id != undefined && this.s_id == 0) {
+          var sessionId = this.userService.getSessionStorageItem("SessionId")
+
+          this.s_id = Number(sessionId);
+        }
         this.patientService.getPatientNote(this.s_id).subscribe(
           (note: any) => {
             this.getNotes(note);
@@ -407,6 +417,11 @@ export class ClinicianComponent implements OnInit {
   }
 
   invitepopup() {
+    var sessionId = this.userService.getSessionStorageItem("SessionId")
+    if (this.s_id != undefined && this.s_id == 0) {
+
+      this.s_id = Number(sessionId);
+    }
     if (this.s_id) {
       const dialogRef = this.modalService.open(InvitePopupComponent, { size: 'lg', windowClass: 'invitestyle' });
       dialogRef.componentInstance.data = { sessionId: this.sessionId, s_id: this.s_id, uniqueId: this.uniqueId };
@@ -445,7 +460,7 @@ export class ClinicianComponent implements OnInit {
   }
 
 
-  onCallConnect(event){
+  onCallConnect(event) {
     this.showLinks = event == true ? true : false;
   }
 
