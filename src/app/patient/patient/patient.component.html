@@ -4,7 +4,7 @@
     </div>
 </div>
 <div class="container-fluid mt-3">
-    <form #userform="ngForm">
+    <form #userform="ngForm" (keydown.enter)="$event.preventDefault()">
         <div class="form-group">
             <div class="row">
                 <div class="col-md-2 form-group required">
