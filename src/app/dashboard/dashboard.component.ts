@@ -69,6 +69,8 @@ export class DashboardComponent implements OnInit {
             themeName = Constants.DarkRed;
           else if (theme.name == Constants.OhioUniversityFromDB)
             themeName = Constants.OhioUniversity;
+          else if (theme.name == Constants.ClaymontSchoolsFromDB)
+            themeName=Constants.ClaymontSchools;
           else
             themeName = theme.name;
 

@@ -6,6 +6,8 @@ export class Constants {
     public static DarkRedFromDB = "Dark Red";
     public static OhioUniversityFromDB="Ohio University";
     public static OhioUniversity="OhioUniversity";
+    public static ClaymontSchoolsFromDB="Claymont Schools";
+    public static ClaymontSchools="ClaymontSchools";
     public static Orgadmin="Organization Admin";
     public static Cliadmin="Clinic Admin";
     public static Patient="Patient";
