@@ -231,6 +231,13 @@ textarea:focus {
   height: 690px!important;
 
 }
+
+
+::ng-deep .modal-dialog {
+
+  width: 700px!important;
+ 
+}
 /* .my-class .modal-dialog { 
      max-width: 80%;
      width: 80%;

@@ -39,6 +39,9 @@ export class BookAppointmentComponent implements OnInit {
   savedata: any;
   isVirtual: boolean = true;
   is_UniversityorSchoolOrg: boolean = false;
+  editStartTime:any;
+  editEndTime:any;
+
   constructor(
     // @Inject(MAT_DIALOG_DATA) public data: any,
     public patientService: PatientService,
@@ -76,6 +79,8 @@ export class BookAppointmentComponent implements OnInit {
       this.dateSaved = d;
       this.selectedDate = new Date(info.appointmentDt);
       if(info.startTime)
+      this.editStartTime=info.startTime;
+      this.editEndTime=info.endTime;
       this.time = info.startTime + ' - ' + info.endTime;
       this.clinicId = info.clinicId;
       this.appointmentService.getClinicAppointmentType(info.clinicId).subscribe(
@@ -230,8 +235,17 @@ export class BookAppointmentComponent implements OnInit {
     //appt.description = this.description;
     appt.slotId = _the.slotSizeId;
     appt.patientId = this.data.patient_id;
-    appt.startTime = this.savedata.startTime;
+  if(this.savedata ){
+    appt.startTime = this.savedata.startTime
     appt.endTime = this.savedata.endTime;
+
+  }
+  else{
+    appt.startTime = this.editStartTime;
+    appt.endTime = this.editEndTime;
+
+  }
+ 
     appt.appointmentId = this.appointmentId;
     appt.clinicId = this.clinicId;
     let date = this.selectedDate;
