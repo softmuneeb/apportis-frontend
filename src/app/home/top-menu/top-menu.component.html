@@ -16,7 +16,7 @@
       *ngIf="role == 'Patient' || role ==  PatientLabel || role == ClinicianLabel  || role == 'Organization Admin' || role == 'Clinic Admin'"
       src={{orgLogoImageUrl}} alt="logo-dark" [ngStyle]="{'width': logoWidth+'px', 'height': logoHeight+'px'}"> -->
     <img
-      *ngIf="role == 'Patient' || role ==  PatientLabel || role == ClinicianLabel  || role == 'Organization Admin' || role == 'Clinic Admin'"
+      *ngIf="role != 'System Admin'"
       src={{orgLogoImageUrl}} alt="logo-dark" style="max-width: 100%;max-height: 100%;">
   </div>
 

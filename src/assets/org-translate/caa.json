@@ -553,7 +553,9 @@
     "VirtualCheckBoxComment":"Uncheck  to mark this appointment as face to face",
     "FtoF":"FTF",
     "FtoFAppointment":"Face to Face Appointment",
-    "EnableSponsorLogo":"Enable Sponsor logo"
+    "EnableSponsorLogo":"Enable Sponsor logo",
+    "Upload":"Upload"
+
 
 
 
