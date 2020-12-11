@@ -86,15 +86,6 @@
             <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box">
         </div>
     </div>
-    <div class="row" *ngIf="showDetails && (university_id == organizationTypeId || school_id == organizationTypeId)">
-        <div class="col-md-3 form-group ">
-            <label class="control-label label-page">{{'AcceptDonation' | translateOrgSpecific}}</label>
-        </div>
-        <div class="col-md-6 form-group">
-            <input type="checkbox" name="donation" [(ngModel)]="isEnableDonation" class="chk-box">
-        </div>
-    </div>
-
     <div class="row">
         <div class="col-md-3 form-group" *ngIf="showDetails">
             <label class="control-label label-page"
@@ -115,6 +106,14 @@
 
         </div>
     </div>
+    <div class="row" *ngIf="showDetails && (university_id == organizationTypeId || school_id == organizationTypeId)">
+        <div class="col-md-3 form-group ">
+            <label class="control-label label-page">{{'AcceptDonation' | translateOrgSpecific}}</label>
+        </div>
+        <div class="col-md-6 form-group">
+            <input type="checkbox" name="donation" [(ngModel)]="isEnableDonation" class="chk-box">
+        </div>
+    </div>
     <div class="row"
         *ngIf="isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)">
         <div class="col-md-3 form-group required " *ngIf="showDetails">
@@ -128,8 +127,6 @@
         </div>
     </div>
 
-
-
     <div class="row" *ngIf="showDetails && (university_id == organizationTypeId || school_id == organizationTypeId)">
         <div class="col-md-3  ">
             <label class="control-label label-page">{{'EnableSponsorLogo' | translateOrgSpecific}} </label>
@@ -138,8 +135,6 @@
             <input type="checkbox" name="sponsor" [(ngModel)]="isEnableSponsor" class="chk-box">
         </div>
     </div>
-
-
 
     <div class="row" *ngIf="isEnableSponsor && (university_id == organizationTypeId || school_id == organizationTypeId)"
         style="padding-top: 20px;">
