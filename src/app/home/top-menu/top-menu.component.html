@@ -54,7 +54,7 @@
         {{'QueueSize' | translateOrgSpecific}} :
         {{count}}</label>
       <mat-slide-toggle class="topMenuToggle" (change)="emergencyChanged()"
-        *ngIf="role == ClinicianLabel && !is_CaseManagement" [(ngModel)]="isReadyForEmergency" style="margin-left:0px;"
+        *ngIf="role == ClinicianLabel && !is_CaseManagement && !university_school" [(ngModel)]="isReadyForEmergency" style="margin-left:0px;"
         [checked]="false">
         <span *ngIf="!isReadyForEmergency "
           style="font-size:13px; display: inline-block; width: 80px; text-align: center;">{{'NotAvailable' | translateOrgSpecific}}</span>

@@ -71,6 +71,7 @@ secondShotdate:string;
   is_CaseManagement: boolean = true;
   logoHeight: any = 50;
   logoWidth: any = 130;
+  university_school:boolean=false;
 
   isReconnect = false;
   dbSessionId: string;
@@ -101,6 +102,10 @@ secondShotdate:string;
       if (this.userService.getAuthToken()) {
         this.userService.getUserInfo().subscribe((info: any) => {
           if (info) {
+            if(info.orgType == Constants.University || info.orgType == Constants.School  ) 
+              this.university_school=true;
+            
+            console.log("info",info);
             this.username = info.firstName + ' ' + info.lastName;
             if (this.username.length > 35) {
               this.username = this.username.substring(0, 35);
