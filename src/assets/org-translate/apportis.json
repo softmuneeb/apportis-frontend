@@ -541,7 +541,7 @@
     "ClickToSponsorLogoUpload": "Click here to upload logo ",
     "NoOrgdetails":"No organisation details",
     "EnableCovidTracking":"Enable COVID Tracking",
-    "OrgCovidConfigSavedSuccess":"Enable COVID tracking saved successfully.",
+    "OrgCovidConfigSavedSuccess":"Data saved successfully.",
     "CovidTrackingDetailsSavedSuccess": "COVID tracking information  has been saved.",
     "AcceptDonation":"Accept Donation",
     "PaymentUrl":"Payment Url",
