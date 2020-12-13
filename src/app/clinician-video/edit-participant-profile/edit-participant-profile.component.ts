@@ -7,6 +7,7 @@ import { NewCase } from 'src/app/common/new-case/new-case';
 import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { ParticipantLibraryAddDocsComponent } from 'src/app/my-library/participant-library-add-docs/participant-library-add-docs.component';
+import { OrgService } from 'src/app/organization/org.service';
 import { ResourcesService } from 'src/app/resources/resources.service';
 import { AddGeneralQuestionComponent } from 'src/app/user/add-general-question/add-general-question.component';
 import { UserService } from 'src/app/user/user.service';
@@ -56,7 +57,7 @@ export class EditParticipantProfileComponent implements OnInit {
   isCaseManagement: boolean = false;
   topMenuprofileImageUrl: string;
   role: string;
-
+  orgLogoImageUrl: string
   constructor(private resourceService: ResourcesService
     , private modalService: NgbModal
     , private route: ActivatedRoute
@@ -64,7 +65,8 @@ export class EditParticipantProfileComponent implements OnInit {
     private notifier: NotifierService,
     private tel: TelPipe,
     private router: Router,
-    private translateOrgSpecific: TranslateOrgSpecificPipe,) { }
+    private translateOrgSpecific: TranslateOrgSpecificPipe,
+    private orgService: OrgService) { }
 
   ngOnInit() {
     this.route.params.subscribe(param => {
@@ -78,7 +80,7 @@ export class EditParticipantProfileComponent implements OnInit {
         }
       }
     });
-
+    this.getOrganizationDetails();
     this.GetUserDetails();
   }
   GetUserDetails() {
@@ -97,7 +99,6 @@ export class EditParticipantProfileComponent implements OnInit {
       }
       this.topMenuprofileImageUrl = info.profileImageUrl;
       this.userService.CurrentUser = info;
-
     });
   }
   tabClicked() {
@@ -107,7 +108,8 @@ export class EditParticipantProfileComponent implements OnInit {
       this.doctabClicked = false;
       this.general_question_answer = [];
 
-      this.getGeneralAnswerList()
+      this.getGeneralAnswerList();
+      this.getParicipantDetails();
     }
     else if (this.tabType == 'basicInfo') {
       this.infotabClicked = true;
@@ -121,7 +123,8 @@ export class EditParticipantProfileComponent implements OnInit {
       this.doctabClicked = true;
       this.generaltabClicked = false;
       this.infotabClicked = false;
-      this.getLibraryDocsList()
+      this.getLibraryDocsList();
+      this.getParicipantDetails();
     }
   }
   listClicked(element) {
@@ -133,7 +136,19 @@ export class EditParticipantProfileComponent implements OnInit {
     this.router.navigate(["/clinicianvideo/participantprofile/", this.userId]);
 
   }
-
+  getOrganizationDetails() {
+    this.orgService.getCurrentOrganizationDetails().subscribe(
+      (data: any) => {
+        if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
+          this.orgLogoImageUrl = data.orgLogoUrl;
+        }
+        else {
+          //setting this as a default image for now. We will need to replace University_Hospital with a generic placeholder image if the organization doesn't have a logo.
+          this.orgLogoImageUrl = '../../assets/logo.png';
+        }
+      }
+    )
+  }
   getParicipantDetails() {
     this.userService.getParicipantDetails(this.userId).subscribe((result: any) => {
       if (result) {

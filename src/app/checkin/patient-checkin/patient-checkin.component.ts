@@ -154,7 +154,6 @@ export class PatientCheckinComponent implements OnInit {
     this.checkinService.getCheckInInfo(patientId, waitingroomlevel).subscribe((info: any) => {
       //show loading spinner
       this.userService.isSpinnerHide.next(false);
-
       this.usercheckininfo = info;
       this.clinicianid = info.clinicianId;
       this.clinicId = info.clinicId;

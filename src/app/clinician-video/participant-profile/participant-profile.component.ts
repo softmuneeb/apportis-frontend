@@ -5,10 +5,10 @@ import { NewCaseComponent } from 'src/app/common/new-case/new-case.component';
 import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-import { ResourcesService } from 'src/app/resources/resources.service';
 import { UserService } from 'src/app/user/user.service';
 import { AddNotesPopupComponent } from 'src/app/user/profile/add-notes-popup/add-notes-popup.component';
 import { CaseActionComponent } from 'src/app/user/profile/case-action/case-action.component';
+import { OrgService } from 'src/app/organization/org.service';
 
 @Component({
   selector: 'app-participant-profile',
@@ -37,17 +37,18 @@ export class ParticipantProfileComponent implements OnInit {
   isButtonDisabled: boolean = false;
   caseQuestionAndAnswer: any[] = [];
   assistanceHistory: any[] = [];
-  profileImageUrl:string;
-  username:string;
-  isCaseManagement:boolean=false;
-  role:string;
+  profileImageUrl: string;
+  username: string;
+  isCaseManagement: boolean = false;
+  role: string;
+  orgLogoImageUrl:string;
   constructor(private router: Router
     , private modalService: NgbModal
     , private route: ActivatedRoute
     , private userService: UserService
     , private notifier: NotifierService
-    , private translateOrgSpecific: TranslateOrgSpecificPipe,
-    private resourceService: ResourcesService) { }
+    , private translateOrgSpecific: TranslateOrgSpecificPipe
+    , private orgService: OrgService) { }
 
   ngOnInit() {
     this.route.params.subscribe(params => {
@@ -58,13 +59,12 @@ export class ParticipantProfileComponent implements OnInit {
       }
       this.getParicipantDetails();
       this.getParicipantCaseDetails();
-this.GetUserDetails();
-
-
+      this.getOrganizationDetails();
+      this.GetUserDetails();
     })
   }
 
-  GetUserDetails(){
+  GetUserDetails() {
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
       if (info.isCaseManagement) {
@@ -79,7 +79,6 @@ this.GetUserDetails();
       this.role = info.roles[0];
       this.profileImageUrl = info.profileImageUrl;
       this.userService.CurrentUser = info;
-  
     });
   }
 
@@ -137,7 +136,20 @@ this.GetUserDetails();
     this.countyId = this.caseDetailsList[i].county_id;
     this.isButtonDisabled = this.caseDetailsList[i].caseStatus == Constants.Closed ? true : false
   }
-
+  getOrganizationDetails() {
+    this.orgService.getCurrentOrganizationDetails().subscribe(
+      (data: any) => {
+        debugger;
+        if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
+          this.orgLogoImageUrl = data.orgLogoUrl;
+        }
+        else {
+          //setting this as a default image for now. We will need to replace University_Hospital with a generic placeholder image if the organization doesn't have a logo.
+          this.orgLogoImageUrl = '../../assets/logo.png';
+        }
+      }
+    )
+  }
   onClick(index, data) {
     this.selectedIndex = index;
     if (data.questionAndAnswer) {
