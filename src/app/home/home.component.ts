@@ -18,6 +18,7 @@ import { ConfirmPopupInfo } from './confirm-popup-info';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { ConfirmBoxComponent } from '../common/confirm-box/confirm-box.component';
 import { OrgService } from '../organization/org.service';
+declare let gtag: Function;
 
 @Component({
   selector: 'app-home',
@@ -926,6 +927,12 @@ export class HomeComponent implements OnInit {
   }
 
   imageClickHandler(event, x) {
+    gtag('send', 'event', {
+      eventCategory: "sponsorLogo",
+      eventLabel: "sponsorLogo",
+      eventAction: "click_sponsor_logo",
+      eventValue: "University"
+    });
     let url = this.footerlogoList.filter(obj => (obj.sponsorLogoUrl == x.image));
     window.open(url[0].websiteUrl, "_blank");
   }

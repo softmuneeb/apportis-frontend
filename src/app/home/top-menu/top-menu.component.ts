@@ -52,7 +52,7 @@ export class TopMenuComponent implements OnInit {
   public isHelpNowRequested: boolean = false;
   is_university: boolean = false;
   public secondShotDetailsavailable: boolean = false;
-secondShotdate:string;
+  secondShotdate: string;
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
@@ -71,7 +71,7 @@ secondShotdate:string;
   is_CaseManagement: boolean = true;
   logoHeight: any = 50;
   logoWidth: any = 130;
-  university_school:boolean=false;
+  university_school: boolean = false;
 
   isReconnect = false;
   dbSessionId: string;
@@ -92,7 +92,7 @@ secondShotdate:string;
     , private apportisHubservice: ApportisHubService
     , private translateOrgSpecific: TranslateOrgSpecificPipe
     , private waitingroomService: WaitingRoomService,
-    private covidtrackingservices : CovidTrackingService,
+    private covidtrackingservices: CovidTrackingService,
     private deviceService: Ng2DeviceService) {
 
   }
@@ -102,10 +102,8 @@ secondShotdate:string;
       if (this.userService.getAuthToken()) {
         this.userService.getUserInfo().subscribe((info: any) => {
           if (info) {
-            if(info.orgType == Constants.University || info.orgType == Constants.School  ) 
-              this.university_school=true;
-            
-            console.log("info",info);
+            if (info.orgType == Constants.University || info.orgType == Constants.School)
+              this.university_school = true;
             this.username = info.firstName + ' ' + info.lastName;
             if (this.username.length > 35) {
               this.username = this.username.substring(0, 35);
@@ -137,12 +135,12 @@ secondShotdate:string;
               this.is_Caa = true;
             }
             //Covid Tracking Info
-            if(info.isCovidTracking && (this.role==Role.Patient || this.role==Role.Participants) ){
-            
+            if (info.isCovidTracking && (this.role == Role.Patient || this.role == Role.Participants)) {
+
               this.covidtrackingservices.getNextCovidVaccinationDate().subscribe((data: any) => {
                 if (data && data.isValidDate) {
-                  this.secondShotDetailsavailable=true;
-                  this.secondShotdate=data.secondShotDate;
+                  this.secondShotDetailsavailable = true;
+                  this.secondShotdate = data.secondShotDate;
                 }
               });
             }
@@ -540,7 +538,7 @@ secondShotdate:string;
       (data: any) => {
         this.waitingRoomlevel = data.waitingRoomlevel;
         this.userOrganizationType = data.organizationType;
-        if(data.isEnableDonation){
+        if (data.isEnableDonation) {
           this.isEnableDonation = data.isEnableDonation;
           this.paymentUrl = data.paymentUrl;
         }
@@ -637,7 +635,7 @@ secondShotdate:string;
     return promise;
   }
 
-  onDonate(){
+  onDonate() {
     window.open(this.paymentUrl);
   }
 
