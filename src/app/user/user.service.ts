@@ -10,7 +10,7 @@ import { UserToken } from '../login/UserToken';
 import { UserData } from './user.data';
 import { SignUpInfo } from '../login/signup/SignupInfo';
 import { DatePipe } from '@angular/common';
-
+declare let gtag: Function;
 
 @Injectable({
   providedIn: 'root'
@@ -52,11 +52,11 @@ export class UserService {
     this.userInfoLoaded.next(user);
   }
 
-public OrgName=new BehaviorSubject<string>(null);
+  public OrgName = new BehaviorSubject<string>(null);
 
 
-  constructor(private http: HttpClient,    public datepipe: DatePipe,
-    ) {
+  constructor(private http: HttpClient, public datepipe: DatePipe,
+  ) {
   }
 
   signIn(signinInfo: SignInInfo) {
@@ -96,7 +96,7 @@ public OrgName=new BehaviorSubject<string>(null);
   //delete user 
   deleteUser(id: number) {
     var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-    return this.http.delete(this.userApiUrl + "/?userid=" + id +"&loginTime="+loginTime);
+    return this.http.delete(this.userApiUrl + "/?userid=" + id + "&loginTime=" + loginTime);
   }
 
   scheduleAppoinment(appointmentInfo: AppointmentInfo) {
@@ -150,16 +150,16 @@ public OrgName=new BehaviorSubject<string>(null);
         return 'other';
     }
   }
-  setSessionItem(item:string,key:string){
+  setSessionItem(item: string, key: string) {
     localStorage.setItem(key, item);
   }
-  getSessionItem(key:string){
+  getSessionItem(key: string) {
     return localStorage.getItem(key);
   }
-  setSessionStorageItem(item:string,key:string){
+  setSessionStorageItem(item: string, key: string) {
     sessionStorage.setItem(key, item);
   }
-  getSessionStorageItem(key:string){
+  getSessionStorageItem(key: string) {
     return sessionStorage.getItem(key);
   }
   getUserToken(token: string) {
@@ -188,11 +188,11 @@ public OrgName=new BehaviorSubject<string>(null);
     return this.http.post(this.userApiUrl + '/TeleMedicineEnable?enable=' + enable, null);
   }
 
-  resendInvitation(user: any){
+  resendInvitation(user: any) {
     return this.http.post(this.userApiUrl + "/resendInvitation", user);
   }
 
-  
+
 
   public getSessionId(): any {
     return this.http.get(this.userApiUrl + "/SessionId");
@@ -202,163 +202,163 @@ public OrgName=new BehaviorSubject<string>(null);
     return this.http.get(this.userApiUrl + "/timezone");
   }
 
-  public getIPAddress()  
-  {  
-    return this.http.get("http://api.ipify.org/?format=json");  
-  } 
+  public getIPAddress() {
+    return this.http.get("http://api.ipify.org/?format=json");
+  }
 
 
   public getUserLicenceNumberandName(clinicianId?): any {
-    if(clinicianId==undefined||clinicianId==null)
-      clinicianId=0;
-    return this.http.get(this.userApiUrl + "/LicencenumberandName?clinicianId="+ clinicianId);
+    if (clinicianId == undefined || clinicianId == null)
+      clinicianId = 0;
+    return this.http.get(this.userApiUrl + "/LicencenumberandName?clinicianId=" + clinicianId);
   }
-  public getUsername(clientId?:number): any {
-    if(clientId==undefined||clientId==0){
-      clientId=0;
+  public getUsername(clientId?: number): any {
+    if (clientId == undefined || clientId == 0) {
+      clientId = 0;
     }
-    return this.http.get(this.userApiUrl + "/clientName?clientId="+ clientId);
+    return this.http.get(this.userApiUrl + "/clientName?clientId=" + clientId);
   }
 
-  
- 
+
+
   public getRelationList(): any {
     return this.http.get(this.userApiUrl + "/relations");
   }
 
-  public getStateList(){
+  public getStateList() {
     return this.http.get(this.userApiUrl + "/stateList");
   }
 
-  saveLicense(licenseInfo){
-      return this.http.post(this.userApiUrl + "/licenseInfo", licenseInfo);
+  saveLicense(licenseInfo) {
+    return this.http.post(this.userApiUrl + "/licenseInfo", licenseInfo);
   }
 
-  getLicenseList(){
+  getLicenseList() {
     return this.http.get(this.userApiUrl + "/licenseList");
   }
 
-  deleteLicense(id: number){
+  deleteLicense(id: number) {
     return this.http.delete(this.userApiUrl + "/deleteLicense?licenseInfoId=" + id);
   }
 
-  getLicenseInfoById(id: number){console.log(id,'id')
+  getLicenseInfoById(id: number) {
+    console.log(id, 'id')
     return this.http.get(this.userApiUrl + "/licenseInfo?licenseInfoId=" + id);
   }
 
-  updateLicense(licenseInfo){
-    return this.http.put(this.userApiUrl + "/updateLicense", licenseInfo );
+  updateLicense(licenseInfo) {
+    return this.http.put(this.userApiUrl + "/updateLicense", licenseInfo);
   }
-   
+
   public checkUnmappedClinicianWithPatient(userId, clinics) {
     let info: any = {
-        ApportisUserId: userId,
-        Clinics: clinics,
-         };
-   return this.http.post(this.userApiUrl + '/checkUnmappedClinicianWithPatient', info);
+      ApportisUserId: userId,
+      Clinics: clinics,
+    };
+    return this.http.post(this.userApiUrl + '/checkUnmappedClinicianWithPatient', info);
 
-}
+  }
 
-//SignupService
+  //SignupService
 
-public getNeedAssistanceIssueCategory(orgId) {
-  return this.http.get(this.userApiUrl + '/NeedAssistanceIssueCategory/' + orgId);
+  public getNeedAssistanceIssueCategory(orgId) {
+    return this.http.get(this.userApiUrl + '/NeedAssistanceIssueCategory/' + orgId);
 
-}   
-public GetDefaultQuestionAnswer(orgid) {
-  return this.http.get(this.userApiUrl + '/GetDefaultQuestionAnswer/'+ orgid );
+  }
+  public GetDefaultQuestionAnswer(orgid) {
+    return this.http.get(this.userApiUrl + '/GetDefaultQuestionAnswer/' + orgid);
 
-}   
-public getcountyDetails(orgid) {
-  return this.http.get(this.userApiUrl + '/Countydetails/'+ orgid );
+  }
+  public getcountyDetails(orgid) {
+    return this.http.get(this.userApiUrl + '/Countydetails/' + orgid);
 
-}   
+  }
 
-public getcountyList() {
-  return this.http.get(this.userApiUrl + '/CountyList/' );
-} 
+  public getcountyList() {
+    return this.http.get(this.userApiUrl + '/CountyList/');
+  }
 
-public SignupUser(userInfo: SignUpInfo) {
-  return this.http.post(this.userApiUrl  + '/signup/', userInfo);
-}
+  public SignupUser(userInfo: SignUpInfo) {
+    return this.http.post(this.userApiUrl + '/signup/', userInfo);
+  }
 
-getParicipantDetails(patientId: number){
-  return this.http.get(this.caseApiUrl + '/participantInfo?participantId='+ patientId );
-}
+  getParicipantDetails(patientId: number) {
+    return this.http.get(this.caseApiUrl + '/participantInfo?participantId=' + patientId);
+  }
 
-getParicipantCaseDetails(patientId: number){
-  return this.http.get(this.caseApiUrl + '/profilecaselist?participantId='+ patientId );
-}
+  getParicipantCaseDetails(patientId: number) {
+    return this.http.get(this.caseApiUrl + '/profilecaselist?participantId=' + patientId);
+  }
 
-saveCaseNotes(noteInfo){
-  return this.http.post(this.baseUrl + '/patient/createcasenote', noteInfo);
+  saveCaseNotes(noteInfo) {
+    return this.http.post(this.baseUrl + '/patient/createcasenote', noteInfo);
 
-}
+  }
 
-Casequestionandanswer(caseId: number){
-  return this.http.get(this.caseApiUrl + 'case/questionandanswer?caseId='+ caseId );
-}
+  Casequestionandanswer(caseId: number) {
+    return this.http.get(this.caseApiUrl + 'case/questionandanswer?caseId=' + caseId);
+  }
 
-refreshCaseNoteList(caseId){
-  return this.http.get(this.caseApiUrl + "/caseNoteList?caseId=" + caseId);
-}
+  refreshCaseNoteList(caseId) {
+    return this.http.get(this.caseApiUrl + "/caseNoteList?caseId=" + caseId);
+  }
 
-getActionTypeList(caseId){
-  return this.http.get(this.caseApiUrl + "/getActionTypeList?caseId=" + caseId);
-}
+  getActionTypeList(caseId) {
+    return this.http.get(this.caseApiUrl + "/getActionTypeList?caseId=" + caseId);
+  }
 
-getAgencyReferredList(countyId){
-  return this.http.get(this.caseApiUrl + "/getAgencyReferredList?countyId=" + countyId);
-}
+  getAgencyReferredList(countyId) {
+    return this.http.get(this.caseApiUrl + "/getAgencyReferredList?countyId=" + countyId);
+  }
 
-getActionTypeOptions(actionTypeId){
-  return this.http.get(this.caseApiUrl + "/getActionTypeOptions?actionTypeId=" + actionTypeId);
-}
-saveAction(actionInfo){
-  return this.http.post(this.caseApiUrl + '/saveAction', actionInfo);
+  getActionTypeOptions(actionTypeId) {
+    return this.http.get(this.caseApiUrl + "/getActionTypeOptions?actionTypeId=" + actionTypeId);
+  }
+  saveAction(actionInfo) {
+    return this.http.post(this.caseApiUrl + '/saveAction', actionInfo);
 
-}
-
-
-closeCase(caseId){
-  var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-  return this.http.get(this.caseApiUrl + '/closeCase?caseId='+ caseId +"&loginTime="+loginTime );
-}
-
-getSavedActionData(caseId){
-  return this.http.get(this.caseApiUrl + '/caseActionInfo?caseId='+ caseId );
-}
+  }
 
 
-//Reconnect
-public   getSessionIdForReconnect(clinicianId,appoinmentID): any {
-  return this.http.get(this.userApiUrl + "/getsessionId?clinicianId="+ clinicianId +"&appoinmentID="+appoinmentID);
-}
+  closeCase(caseId) {
+    var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+    return this.http.get(this.caseApiUrl + '/closeCase?caseId=' + caseId + "&loginTime=" + loginTime);
+  }
 
-public   getSessionIdForReconnectWaitingRoom(waitingRoomId): any {
-  return this.http.get(this.userApiUrl + "/getsessionIdReconnectwaitingroom?waitingRoomId="+ waitingRoomId);
-}
-
-//edit profile
-
-DefaultCaseAnswerAndQuestion(caseid: number){
-  return this.http.get(this.caseApiUrl + '/DefaultCaseAnswerAndQuestion?caseid='+ caseid );
-}
+  getSavedActionData(caseId) {
+    return this.http.get(this.caseApiUrl + '/caseActionInfo?caseId=' + caseId);
+  }
 
 
-Updateprofile(userinfo: UserInfo) {
-  return this.http.post(this.caseApiUrl + "/update/profile", userinfo);
-}
+  //Reconnect
+  public getSessionIdForReconnect(clinicianId, appoinmentID): any {
+    return this.http.get(this.userApiUrl + "/getsessionId?clinicianId=" + clinicianId + "&appoinmentID=" + appoinmentID);
+  }
+
+  public getSessionIdForReconnectWaitingRoom(waitingRoomId): any {
+    return this.http.get(this.userApiUrl + "/getsessionIdReconnectwaitingroom?waitingRoomId=" + waitingRoomId);
+  }
+
+  //edit profile
+
+  DefaultCaseAnswerAndQuestion(caseid: number) {
+    return this.http.get(this.caseApiUrl + '/DefaultCaseAnswerAndQuestion?caseid=' + caseid);
+  }
 
 
-getGeneralquestions(){
-  return this.http.get(this.caseApiUrl + '/getGeneralquestions' );
-}
+  Updateprofile(userinfo: UserInfo) {
+    return this.http.post(this.caseApiUrl + "/update/profile", userinfo);
+  }
 
 
-public saveGeneralCase(data: any) {
-  return this.http.post(this.caseApiUrl + '/saveGeneralCase', data);
-}
+  getGeneralquestions() {
+    return this.http.get(this.caseApiUrl + '/getGeneralquestions');
+  }
+
+
+  public saveGeneralCase(data: any) {
+    return this.http.post(this.caseApiUrl + '/saveGeneralCase', data);
+  }
 
 
 
@@ -366,28 +366,36 @@ public saveGeneralCase(data: any) {
   createConnection(id: string) {
     return this.http.get(this.userApiUrl + "/registerUser?connectionId=" + id);
   }
- //delete connection id for  user 
- deleteConnection(id?) {
-  return this.http.get(this.userApiUrl + "/unRregisterUser?userId="+id);
-}
+  //delete connection id for  user 
+  deleteConnection(id?) {
+    return this.http.get(this.userApiUrl + "/unRregisterUser?userId=" + id);
+  }
 
-getGeneralQuestionAndAnswer(clientId: number){
-  return this.http.get(this.caseApiUrl + '/getGeneralQuestionAndAnswer?clientId='+ clientId );
-}
+  getGeneralQuestionAndAnswer(clientId: number) {
+    return this.http.get(this.caseApiUrl + '/getGeneralQuestionAndAnswer?clientId=' + clientId);
+  }
 
-  onclosedevent(userId?){
-    fetch(this.userApiUrl + "/unRregisterUser?userId="+userId,{
-     method:"GET",
-     headers:{
-      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-     },
-     keepalive:true
+  onclosedevent(userId?) {
+    fetch(this.userApiUrl + "/unRregisterUser?userId=" + userId, {
+      method: "GET",
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+      },
+      keepalive: true
     })
   }
 
-  updateUserConnection(){
+  updateUserConnection() {
     return this.http.get(this.userApiUrl + '/updateUserConnection');
   }
-
+  gaEventEmitter(eventName, eventCategory, eventLabel, eventAction, eventValue, Organization) {
+    gtag('event', eventName, {
+      eventCategory: eventCategory,
+      eventLabel: eventLabel,
+      eventAction: eventAction,
+      eventValue: eventValue,
+      organization: Organization
+    });
+  }
 
 }

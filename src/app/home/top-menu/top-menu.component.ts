@@ -636,6 +636,7 @@ export class TopMenuComponent implements OnInit {
   }
 
   onDonate() {
+    this.userService.gaEventEmitter('donate_click',"Donate","Donate","click",1,this.orgName);
     window.open(this.paymentUrl);
   }
 
