@@ -58,7 +58,7 @@ export class HomeComponent implements OnInit {
   modelReference: any = [];
   imageObject: any[] = [];
   footerlogoList: any[] = [];
-
+  orgName: string;
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
     , private patientService: PatientService
@@ -296,6 +296,7 @@ export class HomeComponent implements OnInit {
   }
 
   userInfoLoaded(userInfo) {
+    this.orgName=userInfo.orgName;
     if (userInfo.orgType == Constants.University || userInfo.orgType == Constants.School) {
       this.getSponsorLogoList();
     }
@@ -927,13 +928,13 @@ export class HomeComponent implements OnInit {
   }
 
   imageClickHandler(event, x) {
-    gtag('send', 'event', {
-      eventCategory: "SponsorLogo",
-      eventLabel: "sponsorLogo",
-      eventAction: "click",
-      eventValue: 1
-    });
     let url = this.footerlogoList.filter(obj => (obj.sponsorLogoUrl == x.image));
+    gtag('event', 'sponsor_logo_click', {
+      eventCategory: "SponsorLogo",
+      logoUrl: url[0].websiteUrl,
+      eventAction: "click",
+      organization: this.orgName
+    });
     window.open(url[0].websiteUrl, "_blank");
   }
 
