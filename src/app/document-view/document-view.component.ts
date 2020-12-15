@@ -3,6 +3,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { ResourcesService } from '../resources/resources.service';
 import { Constants } from '../app.constants';
 import { Console } from 'console';
+import { UserService } from '../user/user.service';
 
 @Component({
   selector: 'app-document-view',
@@ -11,18 +12,19 @@ import { Console } from 'console';
 })
 export class DocumentViewComponent implements OnInit {
 
-  constructor(private router: Router, private route: ActivatedRoute, private resourceService: ResourcesService) { }
+  constructor(private router: Router, private route: ActivatedRoute,
+     private resourceService: ResourcesService,private userService:UserService) { }
   Fileurl: string;
   url_available: boolean = false;
   is_image_or_video: boolean = false;
   is_word_doc: boolean = false;
   is_pdf: boolean = false;
-  invalid:boolean=false;
+  invalid: boolean = false;
   imageTypes: string[] = ['jpg', 'jpeg', 'png'];
   videoTypes: string[] = ['mp4'];
   wordDocTypes: string[] = ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx'];
   pdfType = Constants.pdfType;
-  Doc_view_source:string;
+  Doc_view_source: string;
   ngOnInit() {
     var fileName, fileExtension;
     this.route.params.subscribe(param => {
@@ -50,20 +52,22 @@ export class DocumentViewComponent implements OnInit {
           this.is_pdf = true;
 
         }
-        else{
+        else {
 
-this.invalid=true;
+          this.invalid = true;
         }
         if (param['source']) {
-          this.Doc_view_source=  param['source'];
+          this.Doc_view_source = param['source'];
         }
-        else{
-          this.Doc_view_source= "";
+        else {
+          this.Doc_view_source = "";
 
         }
 
         this.resourceService.getUrl(param['fileUrl'], this.Doc_view_source).subscribe(data => {
           if (data) {
+            //send to google analytics
+            this.userService.gaEventEmitter("view_resource","resource","view","click",data["fileUrl"]);
             var link = data["fileUrl"];
             this.Fileurl = link;
             this.url_available = true;
