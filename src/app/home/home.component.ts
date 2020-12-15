@@ -928,10 +928,10 @@ export class HomeComponent implements OnInit {
 
   imageClickHandler(event, x) {
     gtag('send', 'event', {
-      eventCategory: "sponsorLogo",
+      eventCategory: "SponsorLogo",
       eventLabel: "sponsorLogo",
-      eventAction: "click_sponsor_logo",
-      eventValue: "University"
+      eventAction: "click",
+      eventValue: 1
     });
     let url = this.footerlogoList.filter(obj => (obj.sponsorLogoUrl == x.image));
     window.open(url[0].websiteUrl, "_blank");

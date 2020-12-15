@@ -7,7 +7,7 @@ import { HttpClient } from '@angular/common/http';
 import { OrgService } from './organization/org.service';
 import { PatientService } from './patient/patient.service';
 import { Role } from './common';
-
+declare let gtag: Function;
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html'
@@ -38,6 +38,17 @@ export class AppComponent implements OnInit {
         }
       }
     }
+
+        // subscribe to router events and send page views to Google Analytics
+        this.router.events.subscribe(event => {
+
+          if (event instanceof NavigationEnd) {
+            gtag('set', 'page', event.urlAfterRedirects);
+            gtag('send', 'pageview');
+    
+          }
+    
+        });
   }
 
   ngOnInit(): void {

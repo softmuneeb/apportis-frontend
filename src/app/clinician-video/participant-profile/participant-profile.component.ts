@@ -139,7 +139,6 @@ export class ParticipantProfileComponent implements OnInit {
   getOrganizationDetails() {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
-        debugger;
         if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
           this.orgLogoImageUrl = data.orgLogoUrl;
         }
