@@ -39,18 +39,19 @@ export class ResourcesService {
     details.append('type', resourceInfo.type);
     details.append('externalLink', resourceInfo.externalLink);
 
-
-    resourceInfo.clinicId.forEach(element => {
-      details.append('clinicId', JSON.stringify(element));
-    });
+    if(resourceInfo.clinicId){
+      resourceInfo.clinicId.forEach(element => {
+        details.append('clinicId', JSON.stringify(element));
+      });
+    }
 
     return this.http.post(this.baseUrl + "/resources/save", details);
 
   }
 
-  editResource(r_id) {
+  editResource(r_id,isMovedResource) {
 
-    return this.http.get(this.baseUrl + "/resources/details/" + r_id);
+    return this.http.get(this.baseUrl + "/resources/details/" + r_id +"/"+ isMovedResource);
 
   }
 
@@ -123,6 +124,10 @@ updateParticipantDocs(rid, resourceInfo) {
   }
   deleteLibraryResources(resourceId, docUrl) {
     return this.http.delete(this.baseUrl + '/resources/library/delete?docId=' + resourceId + "&docUrl=" + docUrl);
+  }
+
+  pushResource(pushResourceList, orgId){
+    return this.http.post(this.baseUrl + '/resources/pushResource?orgId=' + orgId, pushResourceList);
   }
   
 }

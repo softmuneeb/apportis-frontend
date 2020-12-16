@@ -9,5 +9,6 @@ export class ResourceCategoryDto{
     updateUserId:number;
     updateTs:Date;
     type:number;
-
+    isMovedData: boolean;
+    resourceCategoryFromSystemId: number;
 }

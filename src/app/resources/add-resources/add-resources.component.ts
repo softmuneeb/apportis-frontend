@@ -9,6 +9,7 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 import { Constants } from 'src/app/app.constants';
 import { NotifierService } from 'angular-notifier';
 import { OrgService } from 'src/app/organization/org.service';
+import { UserService } from 'src/app/user/user.service';
 
 @Component({
   selector: 'app-add-resources',
@@ -17,6 +18,7 @@ import { OrgService } from 'src/app/organization/org.service';
 })
 export class AddResourcesComponent implements OnInit {
   @Input() public id;
+  @Input() public isMovedResource;
   selectedFile: File = null;
   clinicList: any;
   categoryList: any;
@@ -27,6 +29,8 @@ export class AddResourcesComponent implements OnInit {
   resourceTargetList: any[] = [];
   resourceTypeList: any[] = [];
   filetypes: string[] = ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'jpg', 'jpeg', 'png', 'pdf', 'mp4'];
+  role: string;
+  isSystemAdmin: boolean = true;
 
   constructor(private modalService: NgbModal,
     private router: Router,
@@ -35,7 +39,8 @@ export class AddResourcesComponent implements OnInit {
     private resourceService: ResourcesService,
     private orgService: OrgService,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
-    private notifier: NotifierService
+    private notifier: NotifierService,
+    private userService: UserService
 
   ) { }
 
@@ -56,6 +61,9 @@ export class AddResourcesComponent implements OnInit {
   //
 
   ngOnInit() {
+
+    this.role = this.userService.CurrentUser.roles[0];
+    this.isSystemAdmin = this.role == Constants.sysadmin ? true : false;
 
     if (this.id != null) {
       this.Heading = this.orgSpecificPipe.transform("EditResource");
@@ -105,7 +113,12 @@ export class AddResourcesComponent implements OnInit {
   getResourceType() {
 
     this.resourceService.getResourceType().subscribe((list: any) => {
-      this.resourceTypeList = list;
+      if(this.isSystemAdmin){
+        this.resourceTypeList = list.filter(obj => (obj.value == Constants.Document))
+      }
+      else{
+        this.resourceTypeList = list;
+      }
       if (!this.is_edit) {
         var a = this.resourceTypeList.find(e => e.value == Constants.Document)
         this.resourceInfo.type = a.codeId;
@@ -205,17 +218,14 @@ export class AddResourcesComponent implements OnInit {
 
       else {
         this.resourceInfo.docUrl = '';
-
       }
-
-
     }
   }
   getDetails(r_id) {
 
-    this.resourceService.editResource(r_id).subscribe((details: any) => {
+    this.resourceService.editResource(r_id,this.isMovedResource).subscribe((details: any) => {
       this.resourceDetailsById = details;
-
+      
       if (details) {
         this.resourceInfo.documentTitle = details.documentTitle;
         this.resourceInfo.description = details.description;
@@ -225,12 +235,9 @@ export class AddResourcesComponent implements OnInit {
         this.resourceInfo.clinicsNotinAppuser = details.clinicsNotinAppuser;
         this.resourceInfo.type = details.type;
         this.resourceInfo.externalLink = details.externalLink;
-
-
-
+        this.resourceInfo.isMovedResource = this.isMovedResource;
+        this.resourceInfo.resourceFromSystemId = details.resourceFromSystemId;
       }
-
-
     });
 
   }

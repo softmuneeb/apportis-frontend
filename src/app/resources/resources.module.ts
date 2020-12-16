@@ -9,6 +9,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import {NgxPaginationModule} from 'ngx-pagination';
 import { AppModule } from '../app.module';
+import { MoveResourceComponent } from './move-resource/move-resource.component';
 
 @NgModule({
   imports: [
@@ -26,6 +27,7 @@ import { AppModule } from '../app.module';
   declarations: [
     AddResourcesComponent,
     ResourcesListComponent,
+    MoveResourceComponent,
 
   ],
   bootstrap: [ResourcesListComponent,],

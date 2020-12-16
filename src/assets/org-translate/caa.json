@@ -554,8 +554,12 @@
     "FtoF":"FTF",
     "FtoFAppointment":"Face to Face Appointment",
     "EnableSponsorLogo":"Enable Sponsor logo",
-    "Upload":"Upload"
-
+    "Upload":"Upload",
+    "MoveResources":"Move Resources",
+    "Push" : "Push",
+    "ResourcePushedSuccess" : "Resource(s) pushed successfully",
+    "ResourceCannotdelete" : "Resource cannot be delete, since it is moved to organizations",
+    "ResourceCategoryCannotdelete" : "Resource category cannot be delete, since it is moved to organizations"
 
 
 

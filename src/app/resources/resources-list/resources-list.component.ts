@@ -39,7 +39,7 @@ export class ResourcesListComponent implements OnInit {
   isvisible:boolean=false;
   ishidden:boolean=false;
   externalLinkList: any[] = [];
-
+  isSystemAdmin: boolean = false;
 
   constructor(private router: Router,
     private userService: UserService,
@@ -94,8 +94,8 @@ export class ResourcesListComponent implements OnInit {
         }
         else{
           this.is_Org_or_Cli_admin = false;
-
         }
+        this.isSystemAdmin = this.role == Constants.sysadmin ? true : false;
       });
   }
 
@@ -220,8 +220,12 @@ export class ResourcesListComponent implements OnInit {
       (data: any) => {
         this.getResourceList();
         this.ExternalLinkList();
-
-        this.notifier.notify('success', this.orgSpecificPipe.transform("ResourcedeletedSuccessmessage"))
+        if(data){
+          this.notifier.notify('error', this.orgSpecificPipe.transform("ResourceCannotdelete"));
+        }
+        else{
+          this.notifier.notify('success', this.orgSpecificPipe.transform("ResourcedeletedSuccessmessage"));
+        } 
 
         this.deleteConfirm = false;
       });
@@ -246,6 +250,21 @@ export class ResourcesListComponent implements OnInit {
     this.deleteConfirm = false;
 
     this.open(id);
+  }
+
+  editDocumentResource(id,isMovedResource){
+    this.deleteConfirm = false;
+    const modalRef = this.modalService.open(AddResourcesComponent);
+    modalRef.componentInstance.id = id;
+    modalRef.componentInstance.isMovedResource = isMovedResource;
+    modalRef.result.then((result) => {
+      this.getResourceList();
+      this.ExternalLinkList();
+
+    }).catch((error) => {
+      this.getResourceList();
+      this.ExternalLinkList();
+    });
   }
 
   onSearchChange(searchValue: string): void {  

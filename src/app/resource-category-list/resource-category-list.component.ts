@@ -26,6 +26,8 @@ export class ResourceCategoryListComponent implements OnInit {
   resourceCategoryTypes: any[] = [];
   isCaseManagement: boolean = false;
   public categoryInfo = new ResourceCategoryDto;
+  isMovedData: boolean = false;
+  resourceCategoryFromSystemId: number = 0;
 
   constructor(private resourceCategory: ResourceCategoryListService,
     private modalService: NgbModal,
@@ -105,6 +107,8 @@ export class ResourceCategoryListComponent implements OnInit {
     this.categoryName = info.categoryName;
     this.description = info.description;
     this.Type = info.type;
+    this.isMovedData = info.isMovedData;
+    this.resourceCategoryFromSystemId = info.resourceCategoryFromSystemId;
     this.nameExist = false;
     this.modalService.open(content, { centered: true }).result.then((result) => {
 
@@ -155,6 +159,9 @@ export class ResourceCategoryListComponent implements OnInit {
       this.categoryInfo.categoryName = this.categoryName;
       this.categoryInfo.description = this.description
       this.categoryInfo.type = this.Type;
+      this.categoryInfo.isMovedData = this.isMovedData;
+      this.categoryInfo.resourceCategoryFromSystemId = this.resourceCategoryFromSystemId;
+      
       this.resourceCategory.checkCategoryNameExist(this.categoryInfo).subscribe((res: any) => {
         if (res == true) {
           this.nameExist = true;
@@ -186,7 +193,15 @@ export class ResourceCategoryListComponent implements OnInit {
       }
       else {
         this.resourceCategory.deleteresourcesCategory(this.itemTobeDeleted.resourceCategoryId).subscribe((res: any) => {
-          this.notifier.notify('success', this.translateOrgSpecific.transform("ResourceCategoryDeleted"))
+          if(res == true){
+            this.notifier.notify('error', this.translateOrgSpecific.transform("ResourceCategoryCannotdelete"));
+          }
+          else if(res.status == 'failed'){
+            this.notifier.notify('error', this.translateOrgSpecific.transform("ResourceCategoryUsedInCategory"));
+          }
+          else {
+            this.notifier.notify('success', this.translateOrgSpecific.transform("ResourceCategoryDeleted"))
+          } 
           this.deleteConfirm = false;
           this.getResourceCategoryList();
 
