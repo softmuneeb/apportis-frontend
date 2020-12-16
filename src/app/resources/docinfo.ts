@@ -11,6 +11,6 @@ export class docinfo {
     clinicsNotinAppuser?: number[]; 
     externalLink:string;
     type:number;
-    isMovedResource: boolean;
+    isResourceFromSystem: boolean;
     resourceFromSystemId : number;
 }

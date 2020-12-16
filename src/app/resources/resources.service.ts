@@ -49,9 +49,9 @@ export class ResourcesService {
 
   }
 
-  editResource(r_id,isMovedResource) {
+  editResource(r_id,isResourceFromSystem) {
 
-    return this.http.get(this.baseUrl + "/resources/details/" + r_id +"/"+ isMovedResource);
+    return this.http.get(this.baseUrl + "/resources/details/" + r_id +"/"+ isResourceFromSystem);
 
   }
 
@@ -127,7 +127,7 @@ updateParticipantDocs(rid, resourceInfo) {
   }
 
   pushResource(pushResourceList, orgId){
-    return this.http.post(this.baseUrl + '/resources/pushResource?orgId=' + orgId, pushResourceList);
+    return this.http.post(this.baseUrl + '/resources/push?orgId=' + orgId, pushResourceList);
   }
   
 }

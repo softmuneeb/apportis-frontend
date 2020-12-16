@@ -26,7 +26,7 @@ export class ResourceCategoryListComponent implements OnInit {
   resourceCategoryTypes: any[] = [];
   isCaseManagement: boolean = false;
   public categoryInfo = new ResourceCategoryDto;
-  isMovedData: boolean = false;
+  isCategoryFromSystem: boolean = false;
   resourceCategoryFromSystemId: number = 0;
 
   constructor(private resourceCategory: ResourceCategoryListService,
@@ -107,7 +107,7 @@ export class ResourceCategoryListComponent implements OnInit {
     this.categoryName = info.categoryName;
     this.description = info.description;
     this.Type = info.type;
-    this.isMovedData = info.isMovedData;
+    this.isCategoryFromSystem = info.isCategoryFromSystem;
     this.resourceCategoryFromSystemId = info.resourceCategoryFromSystemId;
     this.nameExist = false;
     this.modalService.open(content, { centered: true }).result.then((result) => {
@@ -159,7 +159,7 @@ export class ResourceCategoryListComponent implements OnInit {
       this.categoryInfo.categoryName = this.categoryName;
       this.categoryInfo.description = this.description
       this.categoryInfo.type = this.Type;
-      this.categoryInfo.isMovedData = this.isMovedData;
+      this.categoryInfo.isCategoryFromSystem = this.isCategoryFromSystem;
       this.categoryInfo.resourceCategoryFromSystemId = this.resourceCategoryFromSystemId;
       
       this.resourceCategory.checkCategoryNameExist(this.categoryInfo).subscribe((res: any) => {

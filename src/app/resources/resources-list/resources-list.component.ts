@@ -252,11 +252,11 @@ export class ResourcesListComponent implements OnInit {
     this.open(id);
   }
 
-  editDocumentResource(id,isMovedResource){
+  editDocumentResource(id,isResourceFromSystem){
     this.deleteConfirm = false;
     const modalRef = this.modalService.open(AddResourcesComponent);
     modalRef.componentInstance.id = id;
-    modalRef.componentInstance.isMovedResource = isMovedResource;
+    modalRef.componentInstance.isResourceFromSystem = isResourceFromSystem;
     modalRef.result.then((result) => {
       this.getResourceList();
       this.ExternalLinkList();

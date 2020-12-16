@@ -20,7 +20,7 @@ export class ResourceCategoryListService {
     }
 
     checkCategorylinked(categoryname) {
-        return this.http.post(this.baseUrl + "/resources/checkcategorylinked",categoryname);
+        return this.http.post(this.baseUrl + "/resources/category/exists",categoryname);
     }
 
     saveResourceCategory(categoryInfo) {

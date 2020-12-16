@@ -18,7 +18,7 @@ import { UserService } from 'src/app/user/user.service';
 })
 export class AddResourcesComponent implements OnInit {
   @Input() public id;
-  @Input() public isMovedResource;
+  @Input() public isResourceFromSystem;
   selectedFile: File = null;
   clinicList: any;
   categoryList: any;
@@ -223,7 +223,7 @@ export class AddResourcesComponent implements OnInit {
   }
   getDetails(r_id) {
 
-    this.resourceService.editResource(r_id,this.isMovedResource).subscribe((details: any) => {
+    this.resourceService.editResource(r_id,this.isResourceFromSystem).subscribe((details: any) => {
       this.resourceDetailsById = details;
       
       if (details) {
@@ -235,7 +235,7 @@ export class AddResourcesComponent implements OnInit {
         this.resourceInfo.clinicsNotinAppuser = details.clinicsNotinAppuser;
         this.resourceInfo.type = details.type;
         this.resourceInfo.externalLink = details.externalLink;
-        this.resourceInfo.isMovedResource = this.isMovedResource;
+        this.resourceInfo.isResourceFromSystem = this.isResourceFromSystem;
         this.resourceInfo.resourceFromSystemId = details.resourceFromSystemId;
       }
     });
