@@ -24,6 +24,7 @@ export class BulkDataUploadComponent implements OnInit {
   fileUrl: string = "";
   isFileSet: boolean = false;
   is_edit: boolean = false;
+  is_valid: boolean = false;
   is_externalLink: boolean = false;
   public _resourceFileUrl: string;
   is_university: boolean = false;
@@ -39,6 +40,7 @@ export class BulkDataUploadComponent implements OnInit {
     this.GetUserRoles();
   }
   fileChanged(files, e) {
+    debugger;
     var _the = this;
 
     var fileName, fileExtension;
@@ -46,6 +48,8 @@ export class BulkDataUploadComponent implements OnInit {
     if (files && files[0]) {
 
       fileName = files[0].name;
+      this.docUrl=fileName;
+
       fileExtension = fileName.replace(/^.*\./, '');
       if (this.filetypes.find(ele => ele == fileExtension)) {
         if (files[0].size < 5242880) {
@@ -56,6 +60,8 @@ export class BulkDataUploadComponent implements OnInit {
           reader.readAsDataURL(files[0]);
           this.selectedFile = files[0];
           this.isFileSet = true;
+          this.is_valid=true;
+
           reader.onload = (_event) => {
             this.resourceFileUrl = reader.result;
           }
@@ -64,18 +70,33 @@ export class BulkDataUploadComponent implements OnInit {
           this.notifier.notify("error", this.orgSpecificPipe.transform("FailedToUploadFile"));
 
           this.docUrl = '';
+          this.is_valid=false;
 
         }
       }
 
       else {
         this.docUrl = '';
+        this.is_valid=false;
 
       }
 
 
     }
   }
+
+  sponsorImageClicked() {
+    debugger
+    var elem = document.getElementById('sponsorFile');
+    if (elem && document.createEvent) {
+      debugger
+        var evt = document.createEvent("MouseEvents");
+        evt.initEvent("click", true, false);
+        elem.dispatchEvent(evt);
+    }
+}
+
+
   GetUserRoles() {
     this.dataUploadServices.getuserRolelist().subscribe(
       (data: any) => {
@@ -85,7 +106,7 @@ export class BulkDataUploadComponent implements OnInit {
   saveUploadInfo() {
     this.dataUploadServices.uploadBulkData(this.uploadFor, this.docUrl, this.selectedFile).subscribe(
       (data: any) => {
-        this.notifier.notify("success", this.orgSpecificPipe.transform("UploadSuccessfully"));
+        // this.notifier.notify("success", this.orgSpecificPipe.transform("UploadSuccessfully"));
 
         this.closeModal();
 

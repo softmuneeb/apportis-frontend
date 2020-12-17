@@ -1,0 +1,15 @@
+.logospan{
+    display: flex;
+    font-style: italic;
+    border: solid #ced4da 1px; 
+    border-radius: .25rem; 
+    padding-left: 10px;
+    padding-right: 6px;
+    padding-top: 8px;
+
+    padding-bottom: 8px;
+      width:100%;
+    font-size: 11px;
+    height:  calc(2.25rem + 2px);
+    align-items: center;
+}
