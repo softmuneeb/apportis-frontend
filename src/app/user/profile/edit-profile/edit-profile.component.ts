@@ -124,6 +124,7 @@ export class EditProfileComponent implements OnInit {
           this.is_image_available = true;
           this.profileimgurl = result.profileUrl
         }
+        if(result.dob)
         this.userInfo.dob = new Date(result.dob);
         this.userInfo.countyId = result.countyId;
         this.Defaultcaseid = result.caseId;

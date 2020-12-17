@@ -76,7 +76,6 @@ export class BulkDataUploadListComponent implements OnInit {
   GetuploadDetails() {
     this.dataUploadServices.getUplaodDetails().subscribe(
       (data: any) => {
-        console.log("data", data)
         this.uploadDetails = data;
       });
   }
