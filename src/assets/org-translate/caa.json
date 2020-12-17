@@ -568,10 +568,9 @@
     "TotalRecords":"Total Records",
     "SucessRecords":"Sucess Records",
     "FailedRecords":"Failed Records",
-    "BulkDataSupportOnly5Mb":"** Files Supported Formats: .xls, .xlsx. Maximum File Size: 5 MB"
-
-
-
+    "BulkDataSupportOnly5Mb":"** Files Supported Formats: .xls, .xlsx. Maximum File Size: 5 MB",
+    "UploadSuccessfully":"Upload data successfully.",
+    "FailedToUploadFile":"Failed to upload a file . The file maximum size is 5MB !"
 
 
 

@@ -61,7 +61,7 @@ export class BulkDataUploadComponent implements OnInit {
           }
         }
         else {
-          this.notifier.notify('error', 'Failed to upload a file . The file maximum size is 5MB !');
+          this.notifier.notify("error", this.orgSpecificPipe.transform("FailedToUploadFile"));
 
           this.docUrl = '';
 
@@ -85,7 +85,10 @@ export class BulkDataUploadComponent implements OnInit {
   saveUploadInfo() {
     this.dataUploadServices.uploadBulkData(this.uploadFor, this.docUrl, this.selectedFile).subscribe(
       (data: any) => {
+        this.notifier.notify("success", this.orgSpecificPipe.transform("UploadSuccessfully"));
+
         this.closeModal();
+
       });
   }
   //closePopup
