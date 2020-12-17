@@ -5,4 +5,6 @@ export class FamilyInfo {
     lastName: string;
     email: any;
     relatonDetails: RelationDetail[];
+    clinics: number[];
+    clinicsNotinAppuser?: number[]; 
 }

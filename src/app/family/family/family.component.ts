@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotifierService } from 'angular-notifier';
+import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { PatientService } from 'src/app/patient/patient.service';
+import { AdminService } from 'src/app/user/admin.service';
 import { UserService } from 'src/app/user/user.service';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { FamilyService } from '../family.service';
@@ -25,6 +27,7 @@ export class FamilyComponent implements OnInit {
   public clinicId: number = 0;
   details: any[] = [];
   familyUserId: any;
+  public clinicList: ClinicInfo[];
 
   constructor(private orgSpecificPipe: TranslateOrgSpecificPipe
     , private router: Router
@@ -32,9 +35,11 @@ export class FamilyComponent implements OnInit {
     , private patientService: PatientService
     , private notifier: NotifierService
     , private familyService: FamilyService
-    , private route: ActivatedRoute) { }
+    , private route: ActivatedRoute
+    , private adminService: AdminService) { }
 
   ngOnInit() {
+    this.getClinicList();
     this.getRelationList();
     this.getClientList();
 
@@ -47,6 +52,14 @@ export class FamilyComponent implements OnInit {
       }
     });
   }
+
+
+  getClinicList() {
+    this.adminService.getClinicList().subscribe(
+        (data: any) => {
+            this.clinicList = data;
+        })
+}
 
 
   getRelationList() {
@@ -63,6 +76,11 @@ export class FamilyComponent implements OnInit {
 
   saveFamily() {
     
+    if (this.familyInfo.clinicsNotinAppuser != undefined && this.familyInfo.clinicsNotinAppuser.length > 0) {
+      this.familyInfo.clinicsNotinAppuser.forEach(element => {
+          this.familyInfo.clinics.push(element);
+      });
+  }
     this.familyInfo.relationDetail = this.clientRelation;
     this.familyService.createFamily(this.familyInfo).subscribe(
       (data: any) => {
@@ -126,6 +144,8 @@ export class FamilyComponent implements OnInit {
         this.familyInfo.firstName = data.firstName;
         this.familyInfo.lastName = data.lastName;
         this.familyInfo.email = data.email;
+        this.familyInfo.clinics = data.clinics;
+        this.familyInfo.clinicsNotinAppuser = data.clinicsNotinAppuser;
         this.familyInfo.apportisUserId = data.apportisUserId;
         this.familyInfo.relationDetail = data.relationDetail;
         this.clientRelation = data.relationDetail;
