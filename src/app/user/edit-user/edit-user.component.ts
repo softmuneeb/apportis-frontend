@@ -156,6 +156,16 @@ export class EditUserComponent implements OnInit {
         }
       );
     }
+    else if (strRoleName == Role.Family || strRoleName == Role.Staff){
+      this.adminService.getClinicList().subscribe(
+        (data: any) => {
+          this.clinicList = data;
+          this.showClinicField = true;
+          this.showTimeZoneField = false;
+          this.showLicenceField = false;
+        }
+      );
+    }
     else {
       this.showClinicField = false;
       this.showTimeZoneField = false;

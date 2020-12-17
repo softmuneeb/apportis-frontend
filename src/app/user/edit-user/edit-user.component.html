@@ -50,18 +50,6 @@
             (ngModelChange)="showRoleSelect()" [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist>
         </div>
       </div>
-
-      <!-- <div class="row" *ngIf="showLicenceField">
-        <div class="col-md-2 form-group required">
-          <label class="control-label label-page">License No.</label>
-        </div>
-        <div class="col-md-5 form-group">
-          <input name="license" type="text" required #license="ngModel" class="form-control-theme textbox-height-class" id="license"
-            [(ngModel)]="userInfo.license" [class.is-invalid]="license.invalid && license.touched"
-            style="width: 100%;">
-        </div>
-      </div> -->
-
       <div class="row">
         <div class="col-md-2 form-group required" *ngIf="showClinicField">
           <label class="control-label label-page" for="role">{{ 'Clinics' | translateOrgSpecific }}</label>
