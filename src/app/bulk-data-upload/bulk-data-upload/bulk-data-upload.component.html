@@ -24,7 +24,7 @@
           <label class="control-label label-page">{{ 'File' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-9 form-group" style="margin-top:2px">
-          <input type="file" id="profileFile" #file (change)="fileChanged(file.files,$event)" #file="ngModel" style="font-size: 12px;"
+          <input type="file" id="profileFile" #file (change)="fileChanged(file.files,$event)" #file="ngModel" style="font-size: 13.5px;"
             name="file" required [(ngModel)]="docUrl" accept=".xls,.xlsx">
           <div style="color: red; font-size: 10px;margin-top: 10px;">
             <label>
