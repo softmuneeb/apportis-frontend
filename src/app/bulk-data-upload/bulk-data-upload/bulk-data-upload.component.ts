@@ -1,4 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
+import { NotifierService } from 'angular-notifier';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { BulkDataUploadService } from '../bulk-data-upload.service';
 
 @Component({
   selector: 'app-bulk-data-upload',
@@ -7,9 +11,86 @@ import { Component, OnInit } from '@angular/core';
 })
 export class BulkDataUploadComponent implements OnInit {
 
-  constructor() { }
+  constructor(public activeModal: NgbActiveModal,
+    private orgSpecificPipe: TranslateOrgSpecificPipe,
+    private dataUploadServices: BulkDataUploadService,
+    private notifier: NotifierService
+  ) { }
+  uploadFor: number;
+  docUrl: string;
+  selectedFile: File = null;
+  roleList: any[] = [];
+  filetypes: string[] = ['xls', 'xlsx'];
+  fileUrl: string = "";
+  isFileSet: boolean = false;
+  is_edit: boolean = false;
+  is_externalLink: boolean = false;
+  public _resourceFileUrl: string;
+  is_university: boolean = false;
+  get resourceFileUrl(): any {
+    return this._resourceFileUrl;
+  }
+  set resourceFileUrl(user: any) {
+    this._resourceFileUrl = user;
+    this.isFileSet = true;
+  }
 
   ngOnInit() {
+    this.GetUserRoles();
+  }
+  fileChanged(files, e) {
+    var _the = this;
+
+    var fileName, fileExtension;
+
+    if (files && files[0]) {
+
+      fileName = files[0].name;
+      fileExtension = fileName.replace(/^.*\./, '');
+      if (this.filetypes.find(ele => ele == fileExtension)) {
+        if (files[0].size < 5242880) {
+          var reader = new FileReader();
+          reader.onload = function (e: any) {
+            _the.fileUrl = e.target.result;
+          }
+          reader.readAsDataURL(files[0]);
+          this.selectedFile = files[0];
+          this.isFileSet = true;
+          reader.onload = (_event) => {
+            this.resourceFileUrl = reader.result;
+          }
+        }
+        else {
+          this.notifier.notify('error', 'Failed to upload a file . The file maximum size is 5MB !');
+
+          this.docUrl = '';
+
+        }
+      }
+
+      else {
+        this.docUrl = '';
+
+      }
+
+
+    }
+  }
+  GetUserRoles() {
+    this.dataUploadServices.getuserRolelist().subscribe(
+      (data: any) => {
+        this.roleList = data;
+      });
+  }
+  saveUploadInfo() {
+    this.dataUploadServices.uploadBulkData(this.uploadFor, this.docUrl, this.selectedFile).subscribe(
+      (data: any) => {
+        this.closeModal();
+      });
+  }
+  //closePopup
+  closeModal() {
+    this.activeModal.close('Modal Closed');
   }
 
 }

@@ -1,3 +1,141 @@
-<p>
-  bulk-data-upload-list works!
-</p>
+<div class="row page-header">
+
+  <div class="col-md-12">
+    <div style="float: left;">
+      <span>{{ 'Upload' | translateOrgSpecific }}</span>
+
+    </div>
+
+    <div class="float-right">
+
+      <div style="float: left;">
+        <button class="btn btn-sm  btn-apportis-tertiary" type="submit" (click)="open()">
+          <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+          {{ 'Upload' | translateOrgSpecific }}</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="container-fluid">
+  <div class=" search-box-align">
+    <div class="input-icons">
+      <i class="fas fa-search icon-padding "></i>
+      <input class="search-txt-box form-control  " type="text" style="width: 45%;" [(ngModel)]="searchText"
+        autocomplete="true">
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12 ">
+
+      <div class="container-fluid  tabel-uniform-style">
+
+        <table class="table table-striped table-sm">
+          <thead>
+            <tr>
+
+              <th scope="col">{{'FileName' | translateOrgSpecific}}</th>
+              <th scope="col">{{'UploadFor' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Status' | translateOrgSpecific}}</th>
+              <th scope="col"  class="d-none d-sm-table-cell">{{'TotalRecords' | translateOrgSpecific}}</th>
+              <th scope="col"  class="d-none d-sm-table-cell">{{'SucessRecords' | translateOrgSpecific}}</th>
+              <th scope="col"  class="d-none d-sm-table-cell">{{'FailedRecords' | translateOrgSpecific}}</th>
+              <th scope="col" >{{'Action' | translateOrgSpecific}}</th>
+
+
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let obj of uploadDetails | bulkUploadSearchfilter:searchText ">
+              <td>
+                {{obj.fileName}}
+              </td>
+              <td>
+                {{obj.uploadForName}}
+
+
+              </td>
+              <td>
+
+
+                <ng-template #failedToolTip>
+                  <div> {{ obj.reason}}</div>
+                </ng-template>
+
+                <div *ngIf="obj.statusName == 'Failed'" style="cursor: pointer;" [ngbTooltip]="failedToolTip">
+                  {{ obj.statusName}}
+                </div>
+
+                <div *ngIf="obj.statusName != 'Failed'" >
+                  {{ obj.statusName}}
+                </div>
+
+              </td>
+              <td  class="d-none d-sm-table-cell">
+                <div *ngIf="obj.totalRecord>0">
+                  {{obj.totalRecord}}
+
+                </div>
+
+
+              </td>
+
+              <td  class="d-none d-sm-table-cell">
+                <div *ngIf="obj.successRecord > 0">
+                  {{obj.successRecord}}
+
+                </div>
+
+
+              </td>
+              <td  class="d-none d-sm-table-cell">
+                <div *ngIf="obj.failedRecord>0">
+                  {{obj.failedRecord}}
+
+                </div>
+
+
+              </td>
+
+              <td>
+                <a title="Refresh" class="grid-link mr-2"
+                  *ngIf="(obj.statusName != 'Failed' && obj.statusName != 'Completed')">
+                  <span class="grid-icon"><i class="fas fa-sync" aria-hidden="true"
+                      (click)=" RefreshCurrentRow(obj)"></i></span>
+                </a>
+                <a title="Download" class="grid-link mr-2" *ngIf="obj.errorFileUrl && obj.statusName == 'Completed'">
+                  <span class="grid-icon"><i class="fas fa-download" aria-hidden="true"
+                      (click)=" downloadFile(obj.errorFileUrl)"></i></span>
+                </a>
+
+
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+        <div style="text-align: center;" *ngIf="uploadDetails.length == 0">
+          <label> {{ 'NoUploadDetails' | translateOrgSpecific }}</label>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+<div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
+  <div style="margin:12px;">
+    <div style="margin-left:10px;">
+      <div>{{ 'DeleteUploadDataMessage' | translateOrgSpecific }}</div>
+    </div>
+    <div style="margin-top: 10px;margin-left: 10px;">
+      <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
+        (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
+      <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+        class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{ 'Cancel' |
+        translateOrgSpecific }}</button>
+    </div>
+  </div>
+</div>

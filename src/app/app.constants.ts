@@ -76,7 +76,8 @@ export class Constants {
     public static firefox = "firefox";
 
     public static School = "School";
+    public static ErrorFile = "ErrorFile";
 
-
+    
 
 }

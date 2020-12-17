@@ -1,3 +1,52 @@
-<p>
-  bulk-data-upload works!
-</p>
+<div class="modal-header">
+  <h4 class="modal-title">{{ 'UploadBulkData' | translateOrgSpecific }} </h4>
+  <a><i class="fas fa-times closebtn" (click)="activeModal.dismiss()"></i></a>
+</div>
+<div class="modal-body">
+  <div class="container">
+    <form style="position: relative;">
+
+
+      <div class="row ">
+        <div class="col-md-5 form-group required ">
+          <label class="control-label label-page" for="title">{{ 'UploadFor' | translateOrgSpecific }}</label>
+        </div>
+
+        <div class="col-md-7 form-group">
+
+          <ejs-dropdownlist required name="UploadFor" [dataSource]='roleList'
+            [fields]="{text: 'role_name', value: 'application_role_id'}" [(ngModel)]="uploadFor"></ejs-dropdownlist>
+        </div>
+      </div>
+
+      <div class="row ">
+        <div class="col-md-5 form-group  required">
+          <label class="control-label label-page">{{ 'File' | translateOrgSpecific }}</label>
+        </div>
+        <div class="col-md-7 form-group">
+          <input type="file" id="profileFile" #file (change)="fileChanged(file.files,$event)" #file="ngModel"
+            name="file" required [(ngModel)]="docUrl" accept=".xls,.xlsx">
+          <div style="color: red; font-size: 10px;margin-top: 10px;">
+            <label>
+              {{ 'BulkDataSupportOnly5Mb' | translateOrgSpecific }}
+              
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-footer">
+  <div>
+    <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit">{{
+      'Cancel' | translateOrgSpecific }}</button>
+
+    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
+      [disabled]="!uploadFor  || !docUrl" (click)="saveUploadInfo(); ">{{ 'Save' | translateOrgSpecific }}</button>
+  </div>
+
+
+</div>

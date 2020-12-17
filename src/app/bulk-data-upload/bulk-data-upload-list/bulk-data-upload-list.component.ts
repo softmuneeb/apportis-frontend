@@ -1,4 +1,12 @@
 import { Component, OnInit } from '@angular/core';
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { NotifierService } from 'angular-notifier';
+import { Constants } from 'src/app/app.constants';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { ResourcesService } from 'src/app/resources/resources.service';
+import { UserService } from 'src/app/user/user.service';
+import { BulkDataUploadService } from '../bulk-data-upload.service';
+import { BulkDataUploadComponent } from '../bulk-data-upload/bulk-data-upload.component';
 
 @Component({
   selector: 'app-bulk-data-upload-list',
@@ -7,9 +15,88 @@ import { Component, OnInit } from '@angular/core';
 })
 export class BulkDataUploadListComponent implements OnInit {
 
-  constructor() { }
-
+  constructor(private modalService: NgbModal,
+    private orgSpecificPipe: TranslateOrgSpecificPipe,
+    private dataUploadServices: BulkDataUploadService,
+    private notifier: NotifierService,
+    private resourceService: ResourcesService,
+    private userService: UserService) { }
+  uploadDetails: any[] = [];
+  searchText: any;
+  modalOption: NgbModalOptions = {};
+  deleteConfirm = false;
+  itemTobeDeleted: any;
+  editPatientId: number = 0;
   ngOnInit() {
+    this.GetuploadDetails();
+  }
+
+  open(id?) {
+    this.modalOption.backdrop = 'static';
+    this.modalOption.keyboard = false;
+    this.modalOption.size = 'lg';
+    const modalRef = this.modalService.open(BulkDataUploadComponent, this.modalOption);
+    modalRef.componentInstance.id = id;
+    if (id > 0) {
+      modalRef.componentInstance.editclientId = this.editPatientId;
+
+    }
+
+    modalRef.result.then((result) => {
+      this.GetuploadDetails();
+
+    }).catch((error) => {
+      this.GetuploadDetails();
+    });
+  }
+
+  delete() {
+    // this.dataUploadServices.deleteCovidTracking(this.itemTobeDeleted.covidTrackingId).subscribe(
+    //   (data: any) => {
+    //     this.GetuploadDetails();
+
+    //     this.notifier.notify('success', this.orgSpecificPipe.transform("CovidTrackingDetailsDeleted"));
+    //     this.deleteConfirm = false;
+    //   });
+  }
+  confirmDelete(deleteData) {
+    this.deleteConfirm = true;
+    this.itemTobeDeleted = deleteData;
+  }
+  cancelDelete() {
+    this.deleteConfirm = false;
+  }
+  editUploadDetails(obj) {
+    this.deleteConfirm = false;
+    this.editPatientId = obj.patientId;
+    this.open(obj.covidTrackingId);
+
+  }
+
+  GetuploadDetails() {
+    this.dataUploadServices.getUplaodDetails().subscribe(
+      (data: any) => {
+        console.log("data", data)
+        this.uploadDetails = data;
+      });
+  }
+  downloadFile(fileUrl) {
+    this.resourceService.getUrl(fileUrl, Constants.ErrorFile).subscribe(data => {
+      window.open(data["fileUrl"], "_blank");
+    });
+  }
+  RefreshCurrentRow(event) {
+    this.userService.isSpinnerHide.next(true);
+
+    this.dataUploadServices.RefreshCurrentRow(event.processRequestId).subscribe(
+      (data: any) => {
+        this.userService.isSpinnerHide.next(false);
+        var array_index = this.uploadDetails.findIndex(d => d.processRequestId === data.processRequestId);
+        this.uploadDetails[array_index] = data;
+
+      });
+
+
   }
 
 }

@@ -559,7 +559,17 @@
     "Push" : "Push",
     "ResourcePushedSuccess" : "Resource(s) pushed successfully",
     "ResourceCannotdelete" : "Resource cannot be delete, since it is moved to organizations",
-    "ResourceCategoryCannotdelete" : "Resource category cannot be delete, since it is moved to organizations"
+    "ResourceCategoryCannotdelete" : "Resource category cannot be delete, since it is moved to organizations",
+    "FileName":"File Name",
+    "UploadFor":"Upload For",
+    "NoUploadDetails":"No upload informations",
+    "DeleteUploadDataMessage":"Are you sure that you want to delete this upload information?",
+    "UploadBulkData":"Upload Bulk Data",
+    "TotalRecords":"Total Records",
+    "SucessRecords":"Sucess Records",
+    "FailedRecords":"Failed Records",
+    "BulkDataSupportOnly5Mb":"** Files Supported Formats: .xls, .xlsx. Maximum File Size: 5 MB"
+
 
 
 

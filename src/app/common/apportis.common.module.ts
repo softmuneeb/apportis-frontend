@@ -38,6 +38,7 @@ import { CountyEmergencyInfoSearchfilterPipe } from './pipes/county-emergency-in
 import { FoodAndShelterAdminSearchfilterPipe } from './pipes/food-and-shelter-admin-searchfilter.pipe';
 import { CovidTrackingSearchfilterPipe } from './pipes/covid-tracking-searchfilter.pipe';
 import { CovidTrackingOrglistSearchfilterPipe } from './pipes/covid-tracking-orglist-searchfilter.pipe';
+import { BulkUploadSearchfilterPipe } from './pipes/bulk-upload-searchfilter.pipe';
 
 @NgModule({
     declarations: [
@@ -69,7 +70,8 @@ import { CovidTrackingOrglistSearchfilterPipe } from './pipes/covid-tracking-org
         CountyEmergencyInfoSearchfilterPipe,
         FoodAndShelterAdminSearchfilterPipe,
         CovidTrackingSearchfilterPipe,
-        CovidTrackingOrglistSearchfilterPipe
+        CovidTrackingOrglistSearchfilterPipe,
+        BulkUploadSearchfilterPipe
     ],
     imports: [
         CommonModule,
@@ -105,7 +107,8 @@ import { CovidTrackingOrglistSearchfilterPipe } from './pipes/covid-tracking-org
         CountyEmergencyInfoSearchfilterPipe,
         FoodAndShelterAdminSearchfilterPipe,
         CovidTrackingSearchfilterPipe,
-        CovidTrackingOrglistSearchfilterPipe
+        CovidTrackingOrglistSearchfilterPipe,
+        BulkUploadSearchfilterPipe
     ],
     providers: [TelPipe,
         TranslateOrgSpecificPipe,

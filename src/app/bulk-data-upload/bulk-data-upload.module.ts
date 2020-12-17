@@ -16,6 +16,8 @@ import { routing } from './bulk-data-upload.routing';
       FormsModule,
       ReactiveFormsModule,
   ],
-  declarations: [BulkDataUploadListComponent, BulkDataUploadComponent]
+  declarations: [BulkDataUploadListComponent, BulkDataUploadComponent],
+  entryComponents: [ BulkDataUploadComponent]
+
 })
 export class BulkDataUploadModule { }
