@@ -34,7 +34,6 @@ export class BulkDataUploadListComponent implements OnInit {
   open(id?) {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
-    this.modalOption.size = 'lg';
     const modalRef = this.modalService.open(BulkDataUploadComponent, this.modalOption);
     modalRef.componentInstance.id = id;
     if (id > 0) {
