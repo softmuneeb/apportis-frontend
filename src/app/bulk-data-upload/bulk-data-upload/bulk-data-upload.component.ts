@@ -40,7 +40,6 @@ export class BulkDataUploadComponent implements OnInit {
     this.GetUserRoles();
   }
   fileChanged(files, e) {
-    debugger;
     var _the = this;
 
     var fileName, fileExtension;
@@ -48,7 +47,7 @@ export class BulkDataUploadComponent implements OnInit {
     if (files && files[0]) {
 
       fileName = files[0].name;
-      this.docUrl=fileName;
+      this.docUrl = fileName;
 
       fileExtension = fileName.replace(/^.*\./, '');
       if (this.filetypes.find(ele => ele == fileExtension)) {
@@ -60,7 +59,7 @@ export class BulkDataUploadComponent implements OnInit {
           reader.readAsDataURL(files[0]);
           this.selectedFile = files[0];
           this.isFileSet = true;
-          this.is_valid=true;
+          this.is_valid = true;
 
           reader.onload = (_event) => {
             this.resourceFileUrl = reader.result;
@@ -70,14 +69,14 @@ export class BulkDataUploadComponent implements OnInit {
           this.notifier.notify("error", this.orgSpecificPipe.transform("FailedToUploadFile"));
 
           this.docUrl = '';
-          this.is_valid=false;
+          this.is_valid = false;
 
         }
       }
 
       else {
         this.docUrl = '';
-        this.is_valid=false;
+        this.is_valid = false;
 
       }
 
@@ -86,15 +85,13 @@ export class BulkDataUploadComponent implements OnInit {
   }
 
   sponsorImageClicked() {
-    debugger
     var elem = document.getElementById('sponsorFile');
     if (elem && document.createEvent) {
-      debugger
-        var evt = document.createEvent("MouseEvents");
-        evt.initEvent("click", true, false);
-        elem.dispatchEvent(evt);
+      var evt = document.createEvent("MouseEvents");
+      evt.initEvent("click", true, false);
+      elem.dispatchEvent(evt);
     }
-}
+  }
 
 
   GetUserRoles() {
