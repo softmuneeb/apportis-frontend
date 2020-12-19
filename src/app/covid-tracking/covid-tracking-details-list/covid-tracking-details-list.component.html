@@ -52,6 +52,9 @@
             </tr>
           </thead>
           <tbody>
+            <div style="padding-left: 15px;" *ngIf="usercovidDetails.length == 0">
+              <label> {{ 'NoCovidDetails' | translateOrgSpecific }}</label>
+            </div>
             <tr *ngFor="let obj of usercovidDetails | covidTrackingSearchfilter:searchText ">
               <td>
                 {{obj.displayName}}
@@ -95,9 +98,7 @@
             </tr>
           </tbody>
         </table>
-        <div style="text-align: center;" *ngIf="usercovidDetails.length == 0">
-          <label> {{ 'NoCovidDetails' | translateOrgSpecific }}</label>
-        </div>
+     
       </div>
     </div>
 

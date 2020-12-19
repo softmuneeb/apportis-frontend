@@ -32,7 +32,9 @@
           </tr>
         </thead>
         <tbody>
-
+          <div  *ngIf="familyList.length == 0 " style="padding-left: 15px;">
+            {{'NoRecordsFound' | translateOrgSpecific}}
+        </div>
           <tr *ngFor="let ulObj of familyList; index as i">
             <td> {{ulObj.firstName}} {{ulObj.lastName}} </td>
             <td> {{ulObj.email}} </td>
@@ -56,9 +58,7 @@
       </table>
     </div>
 
-    <div align="center" *ngIf="noAvailFamilyList ">
-      {{'NoFamilyListMsg' | translateOrgSpecific}}
-  </div>
+  
 
     </div>
 

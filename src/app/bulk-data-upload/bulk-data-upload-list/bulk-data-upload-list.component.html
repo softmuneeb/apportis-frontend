@@ -48,6 +48,10 @@
             </tr>
           </thead>
           <tbody>
+          
+            <div  style="padding-left: 15px;" *ngIf="uploadDetails.length == 0">
+              <label> {{ 'NoUploadDetails' | translateOrgSpecific }}</label>
+            </div>
             <tr *ngFor="let obj of uploadDetails | bulkUploadSearchfilter:searchText ">
               <td>
                 {{obj.fileName}}
@@ -116,9 +120,7 @@
             </tr>
           </tbody>
         </table>
-        <div style="text-align: center;" *ngIf="uploadDetails.length == 0">
-          <label> {{ 'NoUploadDetails' | translateOrgSpecific }}</label>
-        </div>
+      
       </div>
     </div>
 
