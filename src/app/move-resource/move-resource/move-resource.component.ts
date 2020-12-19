@@ -2,7 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { OrgService } from 'src/app/organization/org.service';
-import { ResourcesService } from '../resources.service';
+import { ResourcesService } from 'src/app/resources/resources.service';
+import { MoveResourceService } from '../move-resource.service';
 
 @Component({
   selector: 'app-move-resource',
@@ -18,6 +19,7 @@ export class MoveResourceComponent implements OnInit {
   pushResourceList: any[] = [];
 
   constructor(private resourceService: ResourcesService
+    , private moveResourceService: MoveResourceService
     , private orgService: OrgService
     , private notifier: NotifierService
     , private translateOrgSpecific: TranslateOrgSpecificPipe) { }
@@ -57,7 +59,7 @@ export class MoveResourceComponent implements OnInit {
   }
 
   onResourcePush(){
-    this.resourceService.pushResource(this.pushResourceList, this.organizationId).subscribe((list: any) => {
+    this.moveResourceService.pushResource(this.pushResourceList, this.organizationId).subscribe((list: any) => {
       this.pushResourceList = [];
       if(list && list.result){
         this.notifier.notify('warning', list.result + " already pushed to selected organization");

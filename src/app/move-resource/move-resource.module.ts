@@ -1,0 +1,25 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+import { MoveResourceComponent } from './move-resource/move-resource.component';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { ApportisCommonModule } from '../common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { Ng2SearchPipeModule } from 'ng2-search-filter';
+import { NgxPaginationModule } from 'ngx-pagination';
+import { routing } from './move-resource-routing.module';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    NgbModule,
+    ApportisCommonModule,
+    routing,
+    FormsModule,
+    ReactiveFormsModule,
+    Ng2SearchPipeModule,
+    NgxPaginationModule,
+  ],
+  declarations: [MoveResourceComponent]
+})
+export class MoveResourceModule { }

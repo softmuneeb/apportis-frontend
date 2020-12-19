@@ -164,11 +164,7 @@ export class AddResourcesComponent implements OnInit {
   //submit to api
   saveResources(rid?) {
     if (rid != null) {
-      if (this.resourceInfo.clinicsNotinAppuser != undefined && this.resourceInfo.clinicsNotinAppuser.length > 0) {
-        this.resourceInfo.clinicsNotinAppuser.forEach(element => {
-          this.resourceInfo.clinicId.push(element)
-        });
-      }
+     
       this.resourceService.updateResource(rid, this.resourceInfo).subscribe((list: any) => {
         this.resourceDetails = list;
         this.closeModal();
@@ -232,7 +228,7 @@ export class AddResourcesComponent implements OnInit {
         this.resourceInfo.clinicId = details.clinicId;
         this.resourceInfo.categoryCd = details.categoryCd;
         this.resourceInfo.targetTypeId = details.targetTypeId;
-        this.resourceInfo.clinicsNotinAppuser = details.clinicsNotinAppuser;
+      //  this.resourceInfo.clinicsNotinAppuser = details.clinicsNotinAppuser;
         this.resourceInfo.type = details.type;
         this.resourceInfo.externalLink = details.externalLink;
         this.resourceInfo.isResourceFromSystem = this.isResourceFromSystem;

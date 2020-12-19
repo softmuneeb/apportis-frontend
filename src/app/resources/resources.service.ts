@@ -126,8 +126,5 @@ updateParticipantDocs(rid, resourceInfo) {
     return this.http.delete(this.baseUrl + '/resources/library/delete?docId=' + resourceId + "&docUrl=" + docUrl);
   }
 
-  pushResource(pushResourceList, orgId){
-    return this.http.post(this.baseUrl + '/resources/push?orgId=' + orgId, pushResourceList);
-  }
   
 }
