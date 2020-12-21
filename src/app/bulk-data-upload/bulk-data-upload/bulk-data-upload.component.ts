@@ -103,7 +103,7 @@ export class BulkDataUploadComponent implements OnInit {
   saveUploadInfo() {
     this.dataUploadServices.uploadBulkData(this.uploadFor, this.docUrl, this.selectedFile).subscribe(
       (data: any) => {
-        // this.notifier.notify("success", this.orgSpecificPipe.transform("UploadSuccessfully"));
+        this.notifier.notify("success", this.orgSpecificPipe.transform("UploadSuccessfully"));
 
         this.closeModal();
 
