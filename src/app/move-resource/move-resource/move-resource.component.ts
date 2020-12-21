@@ -17,6 +17,7 @@ export class MoveResourceComponent implements OnInit {
   organizationId: number = 0;
   resourceIdList: number[] = [];
   pushResourceList: any[] = [];
+  selectAll: boolean = false;
 
   constructor(private resourceService: ResourcesService
     , private moveResourceService: MoveResourceService
@@ -49,18 +50,23 @@ export class MoveResourceComponent implements OnInit {
   }
 
   checkBoxClick(element){  
-      let filter = this.pushResourceList.filter(obj => obj == element);
-      if(filter.length){
-        this.pushResourceList = this.pushResourceList.filter(obj => obj != element);
-      }
-      else{
-        this.pushResourceList.push(element);
-      }
+
+  var totalSelected =  0;
+      this.resourceList.forEach(element => {
+          if(element.checked){
+            totalSelected++;
+          }
+        });
+    this.selectAll = totalSelected === this.resourceList.length;
+  this.pushResourceList = this.resourceList.filter(obj => obj.checked == true);
+  return true;
+
   }
 
   onResourcePush(){
     this.moveResourceService.pushResource(this.pushResourceList, this.organizationId).subscribe((list: any) => {
       this.pushResourceList = [];
+      this.selectAll = false;
       if(list && list.result){
         this.notifier.notify('warning', list.result + " already pushed to selected organization");
       }
@@ -70,6 +76,14 @@ export class MoveResourceComponent implements OnInit {
       this.getResourceList();
     })
 
+  }
+
+  onSelectAll(){
+      this.selectAll = !this.selectAll;
+      this.resourceList.forEach(element => {
+        element.checked = this.selectAll;
+      });  
+      this.pushResourceList = this.resourceList.filter(obj => obj.checked == true);
   }
 
 }

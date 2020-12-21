@@ -31,7 +31,10 @@
           <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
           <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific }}</th>
           <th scope="col" class="d-none d-sm-table-cell">{{ 'Category' | translateOrgSpecific }}</th>
-          <th scope="col" class="col6">{{ 'Action' | translateOrgSpecific }}</th>
+          <th scope="col" class="col6">
+            <!-- {{ 'Action' | translateOrgSpecific }} -->
+            <input *ngIf="resourceList.length>0" type="checkbox" name="select" class="chk-box" (change)="onSelectAll()" [checked]="selectAll">
+          </th>
         </tr>
       </thead>
       <tbody>
