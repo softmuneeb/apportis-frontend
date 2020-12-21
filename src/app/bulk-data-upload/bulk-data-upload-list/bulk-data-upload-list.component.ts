@@ -77,12 +77,12 @@ export class BulkDataUploadListComponent implements OnInit {
   GetuploadDetails() {
     this.dataUploadServices.getUplaodDetails().subscribe(
       (data: any) => {
-       data.forEach(obj => {
-         let tempDate = new Date(new Date(obj.uploadedDate).toLocaleString("en-US") + ' UTC');
-         obj.uploadedDate=  this.datepipe.transform(tempDate, 'MM/dd/yyyy hh:mm a');
+        data.forEach(obj => {
+          let tempDate = new Date(new Date(obj.uploadedDate).toLocaleString("en-US") + ' UTC');
+          obj.uploadedDate = this.datepipe.transform(tempDate, 'MM/dd/yyyy hh:mm a');
 
-         
-       });
+
+        });
         this.uploadDetails = data;
       });
   }
@@ -97,6 +97,9 @@ export class BulkDataUploadListComponent implements OnInit {
     this.dataUploadServices.RefreshCurrentRow(event.processRequestId).subscribe(
       (data: any) => {
         this.userService.isSpinnerHide.next(false);
+        let tempDate = new Date(new Date(data.uploadedDate).toLocaleString("en-US") + ' UTC');
+        data.uploadedDate = this.datepipe.transform(tempDate, 'MM/dd/yyyy hh:mm a');
+
         var array_index = this.uploadDetails.findIndex(d => d.processRequestId === data.processRequestId);
         this.uploadDetails[array_index] = data;
 
