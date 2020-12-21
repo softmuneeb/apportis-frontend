@@ -560,7 +560,7 @@
     "ResourceCategoryCannotdelete" : "Resource category cannot be deleted, selected resource category is already been used by other organization(s)",
     "FileName":"File Name",
     "UploadFor":"Upload For",
-    "NoUploadDetails":"No upload informations",
+    "NoUploadDetails":"No import informations",
     "DeleteUploadDataMessage":"Are you sure that you want to delete this upload information?",
     "UploadBulkData":"Upload Bulk Data",
     "TotalRecords":"Total",
