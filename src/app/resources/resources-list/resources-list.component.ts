@@ -39,7 +39,7 @@ export class ResourcesListComponent implements OnInit {
   isvisible:boolean=false;
   ishidden:boolean=false;
   externalLinkList: any[] = [];
-  isSystemAdmin: boolean = false;
+  isSystemAdmin: boolean = true;
 
   constructor(private router: Router,
     private userService: UserService,

@@ -294,7 +294,7 @@
     "CategoryNameAlreadyExist": "Category name already exist!",
     "EditCategory": "Edit Category",
     "ConfirmationMessageForDeleteCategory": "Are you sure that you want to delete this category?",
-    "ResourceCategoryUsedInCategory": "Resource Category has been used in Resources, Cannot Delete",
+    "ResourceCategoryUsedInCategory": "Cannot delete this resource category since it is used with one or more resources",
     "ResourceCategoryDeleted": "Successfully deleted",
     "Report": "Report",
     "Submit": "Submit",
@@ -553,8 +553,8 @@
     "FtoFAppointment":"Face to Face Appointment",
     "EnableSponsorLogo":"Enable Sponsor logo",
     "Upload":"Upload",
-    "MoveResources":"Move Resources",
-    "Push" : "Push",
+    "MoveResources":"Resource Library",
+    "Copy" : "Copy",
     "ResourcePushedSuccess" : "Resource(s) copied successfully",
     "ResourceCannotdelete" : "Resource cannot be deleted, selected resource is already been used by other organization(s)",
     "ResourceCategoryCannotdelete" : "Resource category cannot be deleted, selected resource category is already been used by other organization(s)",
@@ -573,8 +573,8 @@
     "ImportUsers":"Import Users",
     "SelectTheRole":"Select the Role",
     "Import":"Import",
-    "UploadedDate":"Imported Date"
-
+    "UploadedDate":"Imported Date",
+    "SelectOrganizationToCopy":"Select the organization to copy"
 
 
 

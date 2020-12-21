@@ -2,14 +2,17 @@
   <div class="col-md-9">
     <span>{{'MoveResources' | translateOrgSpecific }}</span>
   </div>
+  <div class="col-md-3 text-center">
+    <button [disabled]="!organizationId || pushResourceList.length == 0" (click)="onResourcePush()" style="width:100px;" class="btn btn-sm float-right btn-apportis-tertiary">{{'Copy' | translateOrgSpecific}}</button>
+</div>
 </div>
 
 <div>
 
   <div class="container-fluid mt-4 form-group" >
     <div class="row ">
-      <div class="col-md-2 form-group  required">
-        <label class="control-label label-page">{{ 'Organization' | translateOrgSpecific }}</label>
+      <div class="col-md-3 form-group  required">
+        <label class="control-label label-page">{{ 'SelectOrganizationToCopy' | translateOrgSpecific }}</label>
 
       </div>
       <div class="col-md-4 form-group">
@@ -45,11 +48,6 @@
         </tr>
       </tbody>
     </table>
-  </div>
-
-  <div  class="col-md-12" style="margin-bottom: 20px;" align='right'>
-    <button [disabled]="!organizationId || pushResourceList.length == 0" (click)="onResourcePush()" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">{{'Push' | translateOrgSpecific}}</button>
-
   </div>
 
 </div>
