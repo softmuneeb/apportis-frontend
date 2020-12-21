@@ -1,5 +1,5 @@
 <div class="modal-header">
-  <h4 class="modal-title">{{ 'UploadBulkData' | translateOrgSpecific }} </h4>
+  <h4 class="modal-title">{{ 'ImportUsers' | translateOrgSpecific }} </h4>
   <a><i class="fas fa-times closebtn" (click)="activeModal.dismiss()"></i></a>
 </div>
 <div class="modal-body">
@@ -8,11 +8,11 @@
 
 
       <div class="row ">
-        <div class="col-md-3 form-group required ">
-          <label class="control-label label-page" for="title">{{ 'UploadFor' | translateOrgSpecific }}</label>
+        <div class="col-md-4 form-group required ">
+          <label class="control-label label-page" for="title">{{ 'SelectTheRole' | translateOrgSpecific }}</label>
         </div>
 
-        <div class="col-md-9 form-group">
+        <div class="col-md-8 form-group">
 
           <ejs-dropdownlist required name="UploadFor" [dataSource]='roleList'
             [fields]="{text: 'role_name', value: 'application_role_id'}" [(ngModel)]="uploadFor"></ejs-dropdownlist>
@@ -20,10 +20,10 @@
       </div>
 
       <div class="row ">
-        <div class="col-md-3 form-group  required">
+        <div class="col-md-4 form-group  required">
           <label class="control-label label-page">{{ 'File' | translateOrgSpecific }}</label>
         </div>
-        <div class="col-md-9 form-group" style="margin-top:3px">
+        <div class="col-md-8 form-group" style="margin-top:3px">
           <a (click)="sponsorImageClicked()">
             <span id="nosponsorImg" class="logospan" *ngIf="!is_valid"
                >{{'ClickToBulkUploadFile' | translateOrgSpecific}}</span>
@@ -56,7 +56,7 @@
       'Cancel' | translateOrgSpecific }}</button>
 
     <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
-      [disabled]="!uploadFor  || !docUrl" (click)="saveUploadInfo(); ">{{ 'Save' | translateOrgSpecific }}</button>
+      [disabled]="!uploadFor  || !docUrl" (click)="saveUploadInfo(); ">{{ 'Submit' | translateOrgSpecific }}</button>
   </div>
 
 

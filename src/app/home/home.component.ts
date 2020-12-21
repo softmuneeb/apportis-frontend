@@ -837,7 +837,7 @@ export class HomeComponent implements OnInit {
       { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("MoveResources"), route: '/app/moveresource', role:  Role.SysAdmin },
       { icon: 'fas fa-envelope', menu: this.translateOrgSpecific.transform("EmailConfiguration"), route: '/app/emailConfig/list', role: Role.SysAdmin },
       { icon: 'fas fa-clipboard-list', menu: this.translateOrgSpecific.transform("CovidTrackingMenu"), route: '/app/covidtracking/orglist', role: Role.SysAdmin },
-      { icon: 'fas fa-upload', menu: this.translateOrgSpecific.transform("Upload"), route: '/app/upload', role: Role.OrgAdmin },
+      { icon: 'fas fa-upload', menu: this.translateOrgSpecific.transform("ImportUsers"), route: '/app/upload', role: Role.OrgAdmin },
     ];
     if (this.is_enable_covid_tracking) {
       this.allMenuItems.push(

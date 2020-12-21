@@ -2,7 +2,7 @@
 
   <div class="col-md-12">
     <div style="float: left;">
-      <span>{{ 'Upload' | translateOrgSpecific }}</span>
+      <span>{{ 'ImportUsers' | translateOrgSpecific }}</span>
 
     </div>
 
@@ -11,7 +11,7 @@
       <div style="float: left;">
         <button class="btn btn-sm  btn-apportis-tertiary" type="submit" (click)="open()">
           <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
-          {{ 'Upload' | translateOrgSpecific }}</button>
+          {{ 'Import' | translateOrgSpecific }}</button>
       </div>
 
     </div>
@@ -37,11 +37,12 @@
             <tr>
 
               <th scope="col">{{'FileName' | translateOrgSpecific}}</th>
-              <th scope="col">{{'UploadFor' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Role' | translateOrgSpecific}}</th>
               <th scope="col">{{'Status' | translateOrgSpecific}}</th>
               <th scope="col"  class="d-none d-sm-table-cell">{{'TotalRecords' | translateOrgSpecific}}</th>
               <th scope="col"  class="d-none d-sm-table-cell">{{'SucessRecords' | translateOrgSpecific}}</th>
               <th scope="col"  class="d-none d-sm-table-cell">{{'FailedRecords' | translateOrgSpecific}}</th>
+              <th scope="col"  class="d-none d-sm-table-cell">{{'UploadedDate' | translateOrgSpecific}}</th>
               <th scope="col" >{{'Action' | translateOrgSpecific}}</th>
 
 
@@ -102,7 +103,9 @@
 
 
               </td>
-
+              <td  class="d-none d-sm-table-cell">
+                {{obj.uploadedDate}}
+              </td>
               <td>
                 <a title="Refresh" class="grid-link mr-2"
                   *ngIf="(obj.statusName != 'Failed' && obj.statusName != 'Completed')">

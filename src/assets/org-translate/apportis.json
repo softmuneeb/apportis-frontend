@@ -563,13 +563,19 @@
     "NoUploadDetails":"No upload informations",
     "DeleteUploadDataMessage":"Are you sure that you want to delete this upload information?",
     "UploadBulkData":"Upload Bulk Data",
-    "TotalRecords":"Total Records",
-    "SucessRecords":"Sucess Records",
-    "FailedRecords":"Failed Records",
+    "TotalRecords":"Total",
+    "SucessRecords":"Sucess",
+    "FailedRecords":"Failed",
     "BulkDataSupportOnly5Mb":"** Files Supported Formats: .xls, .xlsx. Maximum File Size: 5 MB",
     "UploadSuccessfully":"Successfully imported user.",
     "FailedToUploadFile":"Failed to upload a file . The file maximum size is 5MB !",
-    "ClickToBulkUploadFile":"Click here to upload document"
+    "ClickToBulkUploadFile":"Click here to upload document",
+    "ImportUsers":"Import Users",
+    "SelectTheRole":"Select the Role",
+    "Import":"Import",
+    "UploadedDate":"Imported Date"
+
+
 
 
 

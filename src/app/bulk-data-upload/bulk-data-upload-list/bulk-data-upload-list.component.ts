@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
@@ -20,7 +21,8 @@ export class BulkDataUploadListComponent implements OnInit {
     private dataUploadServices: BulkDataUploadService,
     private notifier: NotifierService,
     private resourceService: ResourcesService,
-    private userService: UserService) { }
+    private userService: UserService,
+    private datepipe: DatePipe) { }
   uploadDetails: any[] = [];
   searchText: any;
   modalOption: NgbModalOptions = {};
@@ -75,6 +77,12 @@ export class BulkDataUploadListComponent implements OnInit {
   GetuploadDetails() {
     this.dataUploadServices.getUplaodDetails().subscribe(
       (data: any) => {
+       data.forEach(obj => {
+         let tempDate = new Date(new Date(obj.uploadedDate).toLocaleString("en-US") + ' UTC');
+         obj.uploadedDate=  this.datepipe.transform(tempDate, 'MM/dd/yyyy hh:mm a');
+
+         
+       });
         this.uploadDetails = data;
       });
   }
