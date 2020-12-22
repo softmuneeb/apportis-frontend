@@ -10,7 +10,7 @@ import { UserToken } from '../login/UserToken';
 import { UserData } from './user.data';
 import { SignUpInfo } from '../login/signup/SignupInfo';
 import { DatePipe } from '@angular/common';
-declare let gtag: Function;
+//declare let gtag: Function;
 
 @Injectable({
   providedIn: 'root'
@@ -388,23 +388,23 @@ export class UserService {
   updateUserConnection() {
     return this.http.get(this.userApiUrl + '/updateUserConnection');
   }
-  gaEventEmitter(eventName, eventCategory, eventLabel, eventAction, eventValue, Organization = "") {
-    if (Organization != "") {
-      gtag('event', eventName, {
-        eventCategory: eventCategory,
-        eventLabel: eventLabel,
-        eventAction: eventAction,
-        eventValue: eventValue,
-        organization: Organization
-      });
-    } else {
-      gtag('event', eventName, {
-        eventCategory: eventCategory,
-        eventLabel: eventLabel,
-        eventAction: eventAction,
-        eventValue: eventValue
-      });
-    }
-  }
+  // gaEventEmitter(eventName, eventCategory, eventLabel, eventAction, eventValue, Organization = "") {
+  //   if (Organization != "") {
+  //     gtag('event', eventName, {
+  //       eventCategory: eventCategory,
+  //       eventLabel: eventLabel,
+  //       eventAction: eventAction,
+  //       eventValue: eventValue,
+  //       organization: Organization
+  //     });
+  //   } else {
+  //     gtag('event', eventName, {
+  //       eventCategory: eventCategory,
+  //       eventLabel: eventLabel,
+  //       eventAction: eventAction,
+  //       eventValue: eventValue
+  //     });
+  //   }
+  // }
 
 }

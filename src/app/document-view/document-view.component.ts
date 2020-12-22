@@ -67,7 +67,7 @@ export class DocumentViewComponent implements OnInit {
         this.resourceService.getUrl(param['fileUrl'], this.Doc_view_source).subscribe(data => {
           if (data) {
             //send to google analytics
-            this.userService.gaEventEmitter("view_resource","resource","view","click",data["fileUrl"]);
+           // this.userService.gaEventEmitter("view_resource","resource","view","click",data["fileUrl"]);
             var link = data["fileUrl"];
             this.Fileurl = link;
             this.url_available = true;
