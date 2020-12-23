@@ -100,7 +100,7 @@ export class CaseReportComponent implements OnInit {
     this.reportService.getPregnentOptions().subscribe(
       (data: any) => {
         this.pregnentOptList = data;
-        this.pregnentOptList.push({ codeId: 0, value: 'All' });
+        this.pregnentOptList.unshift({ codeId: 0, value: 'All' });
       })
   }
 
@@ -108,6 +108,8 @@ export class CaseReportComponent implements OnInit {
     this.appointmentService.getissueCategoryList().subscribe(
       (data: any) => {
         this.caseTypeList = data;
+        this.caseTypeList.sort((a, b) => a.issueCategoryName.localeCompare(b.issueCategoryName));
+
       }
     )
   }
@@ -141,7 +143,8 @@ export class CaseReportComponent implements OnInit {
     this.reportService.getCaseStatusList().subscribe(
       (data: any) => {
         this.caseStatusList = data;
-        this.caseStatusList.push({ codeId: 0, value: 'All' });
+        this.caseStatusList.unshift({ codeId: 0, value: 'All' });
+
       })
   }
 

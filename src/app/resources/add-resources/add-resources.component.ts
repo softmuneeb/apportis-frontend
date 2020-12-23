@@ -142,7 +142,7 @@ export class AddResourcesComponent implements OnInit {
     this.resourceService.getTargetList().subscribe((list: any) => {
       if (list) {
         this.resourceTargetList = list;
-
+        this.resourceTargetList.sort((a, b) => a.value.localeCompare(b.value));
       }
       //load category
       this.getCategoryList();

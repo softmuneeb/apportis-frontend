@@ -108,6 +108,8 @@ export class EditUserComponent implements OnInit {
           element.role_name = this.orgSpecificPipe.transform(element.role_name)
         });
         this.roleList = data;
+        this.roleList.sort((a, b) => a.role_name.localeCompare(b.role_name));
+
       }
     )
   }
@@ -157,7 +159,7 @@ export class EditUserComponent implements OnInit {
       );
     }
     else if (strRoleName == Role.Family || strRoleName == Role.Staff){
-      this.adminService.getClinicList().subscribe(
+        this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;
           this.showClinicField = true;

@@ -353,6 +353,8 @@ export class AppointmentComponent implements OnInit {
       this.appointmentService.getClinicAppointmentType(event.itemData.clinicId).subscribe(
         (data: any) => {
           this.appointmentTypeList = data;
+          this.appointmentTypeList.sort((a, b) => a.typeName.localeCompare(b.typeName));
+
           this.typeChanged();
 
         }

@@ -120,7 +120,7 @@ export class PatientListComponent implements OnInit {
       (data: any) => {
         if(data){
           this.clinicList = data;
-          this.clinicList.push(allClinics);
+          this.clinicList.unshift(allClinics);
           var index = this.clinicList.indexOf(allClinics)
         this.clinicId=this.clinicList[index].clinicId;
           

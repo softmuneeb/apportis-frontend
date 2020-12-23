@@ -35,7 +35,7 @@ export class UserListComponent implements OnInit {
   resendInvitationConfirm: boolean = false;
   userData: any = null;
   roleList: any[];
-  statusList: any[] = [{ id: 1, value: 'Active' }, { id: 2, value: 'Inactive' }, { id: 3, value: 'All' }];
+  statusList: any[] = [ { id: 3, value: 'All' },{ id: 1, value: 'Active' }, { id: 2, value: 'Inactive' }];
   showCol: boolean = true;
 
   constructor(
@@ -100,13 +100,7 @@ export class UserListComponent implements OnInit {
         else {
           this.role = this.roleList[0].application_role_id;
         }
-
-
-
-
-
-
-
+        this.roleList.sort((a, b) => a.role_name.localeCompare(b.role_name));
       }
     );
   }

@@ -67,6 +67,8 @@ export class EditAnnoucementComponent implements OnInit {
     this.resourceService.getTargetList().subscribe((list: any) => {
       if (list) {
         this.announcementTarget = list;
+        this.announcementTarget.sort((a, b) => a.value.localeCompare(b.value));
+
       }
       this.getClinicList();
 

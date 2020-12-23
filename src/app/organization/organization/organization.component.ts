@@ -393,7 +393,9 @@ export class OrganizationComponent implements OnInit {
             list.forEach(element => {
                 element.value = this.translateOrgSpecific.transform(element.value)
             });
+
             this.waitingRoomleveltype = list;
+        this.waitingRoomleveltype.sort((a, b) => a.value.localeCompare(b.value));
 
 
             this.getDetails();

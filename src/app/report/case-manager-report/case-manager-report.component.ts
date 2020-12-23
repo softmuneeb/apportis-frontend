@@ -74,7 +74,7 @@ export class CaseManagerReportComponent implements OnInit {
     this.reportService.getPregnentOptions().subscribe(
       (data: any) => {
         this.pregnentOptList = data;
-        this.pregnentOptList.push({ codeId: 0, value: 'All' });
+        this.pregnentOptList.unshift({ codeId: 0, value: 'All' });
       })
   }
 
@@ -82,6 +82,8 @@ export class CaseManagerReportComponent implements OnInit {
     this.appointmentService.getissueCategoryList().subscribe(
       (data: any) => {
         this.caseTypeList = data;
+        this.caseTypeList.sort((a, b) => a.issueCategoryName.localeCompare(b.issueCategoryName));
+
       }
     )
   }

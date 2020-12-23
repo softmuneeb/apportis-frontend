@@ -98,6 +98,8 @@ export class BulkDataUploadComponent implements OnInit {
     this.dataUploadServices.getuserRolelist().subscribe(
       (data: any) => {
         this.roleList = data;
+        this.roleList.sort((a, b) => a.role_name.localeCompare(b.role_name));
+
       });
   }
   saveUploadInfo() {
