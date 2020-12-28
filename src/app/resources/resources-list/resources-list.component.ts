@@ -272,7 +272,7 @@ export class ResourcesListComponent implements OnInit {
   view_document(element) {
     if (element) {
       var orgName=this.userService.CurrentUser?this.userService.CurrentUser.orgName:"";
-      this.userService.gaEventEmitter("ViewResource","Resource","View","click",element.category,orgName);
+      this.userService.gaEventEmitter("view_resource_click","resource","view","click",element.category,orgName);
     }
   }
 
