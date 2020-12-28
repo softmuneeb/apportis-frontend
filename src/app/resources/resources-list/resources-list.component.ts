@@ -31,13 +31,13 @@ export class ResourcesListComponent implements OnInit {
   groupfoodandshelterList: any[] = [];
   countyEmergencyInfo: any[] = [];
   p: number = 1;
-  agencyType: any[]=[];
-  public selectedagent: number ;
+  agencyType: any[] = [];
+  public selectedagent: number;
   searchText: any;
-  caseCountyList: any[]=[];
+  caseCountyList: any[] = [];
   selectedCounty: any;
-  isvisible:boolean=false;
-  ishidden:boolean=false;
+  isvisible: boolean = false;
+  ishidden: boolean = false;
   externalLinkList: any[] = [];
   isSystemAdmin: boolean = true;
 
@@ -60,8 +60,8 @@ export class ResourcesListComponent implements OnInit {
 
     this.getCaseCountyList();
     this.getagencyTypeList();
-  
-   
+
+
     //assigning the first data as default in county dropdown
 
   }
@@ -92,7 +92,7 @@ export class ResourcesListComponent implements OnInit {
         if (this.role == Constants.Orgadmin || this.role == Constants.Cliadmin) {
           this.is_Org_or_Cli_admin = true;
         }
-        else{
+        else {
           this.is_Org_or_Cli_admin = false;
         }
         this.isSystemAdmin = this.role == Constants.sysadmin ? true : false;
@@ -131,32 +131,32 @@ export class ResourcesListComponent implements OnInit {
     });
   }
 
-  
+
   onChangeCounty(event) {
-    if(event.itemData != undefined){
-    this.county = event.itemData.coutyId;
-    this.selectedCounty = event.itemData.name;
-    if(this.agencyType.length>0){
-      this.selectedagent=this.agencyType[0].agencyTypeId;
-    }
-    this.getfoodandsheelterDetails(this.county,0);
-    this.getCountyEmergencyInfo(this.county);
+    if (event.itemData != undefined) {
+      this.county = event.itemData.coutyId;
+      this.selectedCounty = event.itemData.name;
+      if (this.agencyType.length > 0) {
+        this.selectedagent = this.agencyType[0].agencyTypeId;
+      }
+      this.getfoodandsheelterDetails(this.county, 0);
+      this.getCountyEmergencyInfo(this.county);
     }
   }
 
   onChangeAgency(event) {
-    if(event.itemData != undefined){
+    if (event.itemData != undefined) {
       this.selectedagent = event.itemData.agencyTypeId;
-      this.getfoodandsheelterDetails(this.county,this.selectedagent);
+      this.getfoodandsheelterDetails(this.county, this.selectedagent);
     }
-    
-    
-  
+
+
+
   }
 
   //get food and shelterdetails
-  getfoodandsheelterDetails(cid,agencytype_id) {
-    this.resourceService.getFoodandShelterDetails(cid,agencytype_id).subscribe(
+  getfoodandsheelterDetails(cid, agencytype_id) {
+    this.resourceService.getFoodandShelterDetails(cid, agencytype_id).subscribe(
       (data: any) => {
         this.foodandshelterList = data;
 
@@ -185,13 +185,12 @@ export class ResourcesListComponent implements OnInit {
     this.appointmentService.getCaseCountyList().subscribe(
       (data: any) => {
         this.caseCountyList = data;
-     if(this.caseCountyList.length >0)
-    {
-    this.county = data[0].coutyId;
-    this.selectedCounty = data[0].name;
+        if (this.caseCountyList.length > 0) {
+          this.county = data[0].coutyId;
+          this.selectedCounty = data[0].name;
 
-    }
-        this.getfoodandsheelterDetails(this.county,0);
+        }
+        this.getfoodandsheelterDetails(this.county, 0);
         this.getCountyEmergencyInfo(this.county);
       }
     )
@@ -199,19 +198,19 @@ export class ResourcesListComponent implements OnInit {
   getagencyTypeList() {
     this.resourceService.getagencyTypelist().subscribe(
       (data: any) => {
-       // this.agencyType = data;
-       this.agencyType.push({agencyTypeId:-1,agencyTypeName:"All"})
-       data.forEach(g =>
-        this.agencyType.push({
-          agencyTypeId: g.agencyTypeId,
-          agencyTypeName: g.agencyTypeName
-        }
-        ));
-        if(this.agencyType.length >0)
-        this.selectedagent =  this.agencyType[0].agencyTypeId;
+        // this.agencyType = data;
+        this.agencyType.push({ agencyTypeId: -1, agencyTypeName: "All" })
+        data.forEach(g =>
+          this.agencyType.push({
+            agencyTypeId: g.agencyTypeId,
+            agencyTypeName: g.agencyTypeName
+          }
+          ));
+        if (this.agencyType.length > 0)
+          this.selectedagent = this.agencyType[0].agencyTypeId;
       }
     )
-    
+
   }
 
   //To delete resource from list
@@ -220,12 +219,12 @@ export class ResourcesListComponent implements OnInit {
       (data: any) => {
         this.getResourceList();
         this.ExternalLinkList();
-        if(data){
+        if (data) {
           this.notifier.notify('error', this.orgSpecificPipe.transform("ResourceCannotdelete"));
         }
-        else{
+        else {
           this.notifier.notify('success', this.orgSpecificPipe.transform("ResourcedeletedSuccessmessage"));
-        } 
+        }
 
         this.deleteConfirm = false;
       });
@@ -252,7 +251,7 @@ export class ResourcesListComponent implements OnInit {
     this.open(id);
   }
 
-  editDocumentResource(id,isResourceFromSystem){
+  editDocumentResource(id, isResourceFromSystem) {
     this.deleteConfirm = false;
     const modalRef = this.modalService.open(AddResourcesComponent);
     modalRef.componentInstance.id = id;
@@ -267,8 +266,14 @@ export class ResourcesListComponent implements OnInit {
     });
   }
 
-  onSearchChange(searchValue: string): void {  
-    var list=this.foodandshelterList.filter(i => i.agencyType === searchValue )   
+  onSearchChange(searchValue: string): void {
+    var list = this.foodandshelterList.filter(i => i.agencyType === searchValue)
   }
-  
+  view_document(element) {
+    if (element) {
+      var orgName=this.userService.CurrentUser?this.userService.CurrentUser.orgName:"";
+      this.userService.gaEventEmitter("ViewResource","Resource","View","click",element.category,orgName);
+    }
+  }
+
 }

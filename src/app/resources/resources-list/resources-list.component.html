@@ -90,7 +90,7 @@
                                         <span class="grid-icon"><i class="fas fa-download" aria-hidden="true"
                                                 (click)=" downloadFile(element.docUrl)"></i></span>
                                     </a> -->
-                                    <a title="View" class="grid-link" target="_blank" routerLink="/docview/{{element.docUrl}}" style="padding-right:10px;" >
+                                    <a title="View" class="grid-link" target="_blank" (click)="view_document(element)" routerLink="/docview/{{element.docUrl}}" style="padding-right:10px;" >
                                         <span class="grid-icon"><i class="far fa-eye " aria-hidden="true"
                                             ></i></span>
                                                
@@ -371,7 +371,7 @@
                                 </td>
 
                                 <td style="width:100px;" class="col6">
-                                    <a title="View" class="grid-link " target="_blank" routerLink="/docview/{{element.docUrl}}" style="padding-right: 10px;" >
+                                    <a title="View" class="grid-link " target="_blank" (click)="view_document(element)" routerLink="/docview/{{element.docUrl}}" style="padding-right: 10px;" >
                                         <span class="grid-icon"><i class="far fa-eye " aria-hidden="true"
                                             ></i></span>
                                                
