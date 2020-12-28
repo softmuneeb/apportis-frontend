@@ -78,6 +78,12 @@ export class Constants {
     public static School = "School";
     public static ErrorFile = "ErrorFile";
 
+    //Inactive and active tabs
+    public static Active = "Active";
+    public static Deleted = "Deleted";
+
+    
+
     
 
 }

@@ -38,7 +38,7 @@ export class UserInfo {
     dob: any;
     cliniciansNotInAppUser?: number[]; 
     orgType: string;
-
+    displayName: string;
      // family
      relationDetail: any[];
      family_clients: any;

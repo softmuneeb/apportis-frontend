@@ -7,7 +7,6 @@ import { RoleInfo } from '../RoleInfo';
 import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-import { Role } from 'src/app/common';
 declare var $: any;
 
 @Component({
@@ -20,8 +19,7 @@ export class UserListComponent implements OnInit {
 
 
   userList: UserInfo[] = [];
-  // roleList: RoleInfo[] = [];
-
+  deletedUserList: UserInfo[] = [];
   firstName: string = '';
   lastName: string = '';
   role: string = '';
@@ -35,9 +33,10 @@ export class UserListComponent implements OnInit {
   resendInvitationConfirm: boolean = false;
   userData: any = null;
   roleList: any[];
-  statusList: any[] = [ { id: 3, value: 'All' },{ id: 1, value: 'Active' }, { id: 2, value: 'Inactive' }];
+  statusList: any[] = [{ id: 3, value: 'All' }, { id: 1, value: 'Active' }, { id: 2, value: 'Inactive' }];
   showCol: boolean = true;
-
+  isOrgAdmin: boolean = false;
+  is_ActiveUserlist: boolean = true;
   constructor(
     private userService: UserService
     , private adminService: AdminService
@@ -48,15 +47,19 @@ export class UserListComponent implements OnInit {
 
   ngOnInit() {
     this.userinfo();
-    this.getUserList();
     this.expandCollapse();
+    this.getUserList();
+
   }
   //  To get Appuser Role
   userinfo() {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
         this.app_user_role = info.roles[0];
+        if (this.app_user_role == Constants.Orgadmin)
+          this.isOrgAdmin = true;
         this.getApplicationRole();
+
       });
   }
 
@@ -67,19 +70,35 @@ export class UserListComponent implements OnInit {
     }
     this.adminService.getUserList(this.firstName, this.lastName, this.role, this.status).subscribe(
       (data: any) => {
-        data.forEach(element => {
-          if (element.firstName.length > 30) {
-            element.firstName = element.firstName.substring(0, 30);
-          }
-          if (element.lastName.length > 30) {
-            element.lastName = element.lastName.substring(0, 30);
-          }
-        });
-        
-        this.userList = data;
-        this.displayColumn();
+        if(data){
+          data.forEach(element => {
+            if (element.displayName.length > 45) {
+              element.displayName = element.displayName.substring(0, 45);
+            }
+          });
+          this.userList = data;
+  
+          this.displayColumn();
+        }
+       
       }
     )
+  }
+  getDeletedUserList() {
+    this.adminService.getdeletedUserList(this.firstName, this.lastName, this.role, this.status).subscribe(
+      (data: any) => {
+        if(data){
+          data.forEach(element => {
+            if (element.displayName.length > 45) {
+              element.displayName = element.displayName.substring(0, 45);
+            }
+  
+          });
+        }
+        this.deletedUserList = data;
+      }
+    )
+
   }
 
   getApplicationRole() {
@@ -194,6 +213,41 @@ export class UserListComponent implements OnInit {
 
   onClickRight() {
     this.showCol = !this.showCol;
+  }
+  activateUser(event) {
+
+    this.userService.activateUser(event.apportisUserId, event.email).subscribe(
+      (data: any) => {
+        if (data == Constants.Success) {
+          this.notifier.notify('success', this.orgSpecificPipe.transform("UserActivated"));
+          this.getDeletedUserList();
+        }
+        else {
+          this.notifier.notify('error', this.orgSpecificPipe.transform("UserActivationfailed"));
+        }
+
+      });
+
+  }
+
+  onClick(tabName) {
+    if (tabName == Constants.Active) {
+      this.is_ActiveUserlist = true;
+      this.getUserList();
+
+    }
+    else if (tabName == Constants.Deleted) {
+      this.is_ActiveUserlist = false;
+      this.getDeletedUserList();
+    }
+  }
+  filterUserList() {
+    if (this.is_ActiveUserlist) {
+      this.getUserList();
+    }
+    else {
+      this.getDeletedUserList();
+    }
   }
 
 }

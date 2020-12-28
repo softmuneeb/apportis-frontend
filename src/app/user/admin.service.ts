@@ -53,6 +53,17 @@ export class AdminService {
     return this.http.post(this.userApiUrl + "/list", formdata);
   }
 
+  getdeletedUserList(firstname: string, lastname: string, role: string, status: string) {
+    let formdata = new FormData();
+    formdata.append('firstname', firstname);
+    formdata.append('lastname', lastname);
+    formdata.append('role', role.toString());
+    formdata.append('status', status);
+    return this.http.post(this.userApiUrl + "/deleted/list", formdata);
+  }
+  
+
+
   getApplicationRole() {
     return this.http.get(this.roleApiUrl);
   } 
@@ -61,5 +72,6 @@ export class AdminService {
   getClientAppointmentBook(){
     return this.http.get(this.orgApiUrl + "/clientAppointmentBooking");
   }
+
   
 }
