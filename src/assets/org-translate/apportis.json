@@ -578,7 +578,7 @@
     "Active": "Active",
     "Inactive": "Inactive",
     "UserActivated": "Successfully restored user.",
-    "UserActivationfailed": "You cannot restore this user, since  email address already exists.",
+    "UserActivationfailed": "You cannot restore this user, since  email address is already exists.",
     "Deleted": "Deleted",
     "Activate":"Activate",
     "Restore":"Restore"
