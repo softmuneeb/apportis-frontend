@@ -50,9 +50,7 @@ export class ResourcesService {
   }
 
   editResource(r_id,isResourceFromSystem) {
-
     return this.http.get(this.baseUrl + "/resources/details/" + r_id +"/"+ isResourceFromSystem);
-
   }
 
   deleteresources(resourceId, docUrl) {

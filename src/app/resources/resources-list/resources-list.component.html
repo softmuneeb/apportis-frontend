@@ -42,7 +42,7 @@
                 <a class="nav-link active heading" id="document-tab" data-toggle="tab" href="#document" role="tab"
                     aria-controls="document" aria-selected="true">{{'Documents' | translateOrgSpecific}}</a>
             </li>
-            <li class="nav-item"  *ngIf="!isSystemAdmin">
+            <li class="nav-item">
                 <a class="nav-link heading" id="externalLink-tab" data-toggle="tab" href="#externalLink" role="tab"
                     aria-controls="externalLink" aria-selected="false">{{'ExternalLinks' | translateOrgSpecific}}</a>
             </li>
@@ -112,7 +112,7 @@
                 </div>
 
             </div>
-            <div class="tab-pane fade " id="externalLink" role="tabpanel" aria-labelledby="externalLink-tab" *ngIf="!isSystemAdmin">
+            <div class="tab-pane fade " id="externalLink" role="tabpanel" aria-labelledby="externalLink-tab">
                 <div class=" search-box-align" >
                     <div class="input-icons">
                         <i class="fas fa-search icon-padding "></i>
@@ -164,10 +164,10 @@
                                     </a>
 
                                     <a title="Edit" class="grid-link" (click)="editResource(element.resourceId)"
-                                        *ngIf="is_Org_or_Cli_admin">
+                                        *ngIf="is_Org_or_Cli_admin || isSystemAdmin">
                                         <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
                                     </a>
-                                    <a title="Delete" class="grid-link" *ngIf="is_Org_or_Cli_admin"
+                                    <a title="Delete" class="grid-link" *ngIf="is_Org_or_Cli_admin || isSystemAdmin"
                                         style="padding-left: 8px;">
                                         <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                                                 (click)="confirmDelete(element)"></i></span>
@@ -219,7 +219,7 @@
                 <a class="nav-link heading" id="document-tab" data-toggle="tab" href="#document" role="tab"
                     aria-controls="document" aria-selected="false">{{'Documents' | translateOrgSpecific}}</a>
             </li>
-            <li class="nav-item"  *ngIf="!isSystemAdmin">
+            <li class="nav-item">
                 <a class="nav-link heading" id="externalLink-tab" data-toggle="tab" href="#externalLink" role="tab"
                     aria-controls="externalLink" aria-selected="false">{{'ExternalLinks' | translateOrgSpecific}}</a>
             </li>
@@ -394,7 +394,7 @@
                 </div>
 
             </div>
-            <div class="tab-pane fade " id="externalLink" role="tabpanel" aria-labelledby="externalLink-tab" *ngIf="!isSystemAdmin">
+            <div class="tab-pane fade " id="externalLink" role="tabpanel" aria-labelledby="externalLink-tab">
                 <div class=" search-box-align" >
                     <div class="input-icons">
                         <i class="fas fa-search  icon-padding" ></i>
@@ -443,10 +443,10 @@
                                     </a>
 
                                     <a title="Edit" class="grid-link" (click)="editResource(element.resourceId)"
-                                        *ngIf="is_Org_or_Cli_admin">
+                                        *ngIf="is_Org_or_Cli_admin || isSystemAdmin">
                                         <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
                                     </a>
-                                    <a title="Delete" class="grid-link" *ngIf="is_Org_or_Cli_admin"
+                                    <a title="Delete" class="grid-link" *ngIf="is_Org_or_Cli_admin || isSystemAdmin"
                                         style="padding-left: 8px;">
                                         <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                                                 (click)="confirmDelete(element)"></i></span>

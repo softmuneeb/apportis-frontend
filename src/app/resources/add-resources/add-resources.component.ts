@@ -113,12 +113,13 @@ export class AddResourcesComponent implements OnInit {
   getResourceType() {
 
     this.resourceService.getResourceType().subscribe((list: any) => {
-      if(this.isSystemAdmin){
-        this.resourceTypeList = list.filter(obj => (obj.value == Constants.Document))
-      }
-      else{
-        this.resourceTypeList = list;
-      }
+      this.resourceTypeList = list;
+      // if(this.isSystemAdmin){
+      //   this.resourceTypeList = list.filter(obj => (obj.value == Constants.Document))
+      // }
+      // else{
+      //   this.resourceTypeList = list;
+      // }
       if (!this.is_edit) {
         var a = this.resourceTypeList.find(e => e.value == Constants.Document)
         this.resourceInfo.type = a.codeId;
@@ -164,7 +165,6 @@ export class AddResourcesComponent implements OnInit {
   //submit to api
   saveResources(rid?) {
     if (rid != null) {
-     
       this.resourceService.updateResource(rid, this.resourceInfo).subscribe((list: any) => {
         this.resourceDetails = list;
         this.closeModal();
@@ -221,7 +221,6 @@ export class AddResourcesComponent implements OnInit {
 
     this.resourceService.editResource(r_id,this.isResourceFromSystem).subscribe((details: any) => {
       this.resourceDetailsById = details;
-      
       if (details) {
         this.resourceInfo.documentTitle = details.documentTitle;
         this.resourceInfo.description = details.description;
