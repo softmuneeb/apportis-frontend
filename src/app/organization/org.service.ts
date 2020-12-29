@@ -93,4 +93,8 @@ export class OrgService {
     return this.http.get(this.orgApiUrl + '/sponsorLogoList' );
   }
 
+  markOrgActiveOrInactive(OrgId, isActiveInactive){
+    return this.http.get(this.orgApiUrl + '/markOrgActiveInactive?orgId=' + OrgId + '&isActiveInactive=' + isActiveInactive);
+  }
+
 }

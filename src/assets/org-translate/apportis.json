@@ -581,5 +581,7 @@
     "UserActivationfailed": "You cannot restore this user, since  email address is already exists.",
     "Deleted": "Deleted",
     "Activate":"Activate",
-    "Restore":"Restore"
+    "Restore":"Restore",
+    "MarkAsInactive":"Mark As Inactive",
+    "MarkAsActive":"Mark As Active"
 }

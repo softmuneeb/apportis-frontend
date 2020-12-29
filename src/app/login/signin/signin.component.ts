@@ -264,7 +264,13 @@ export class SigninComponent implements OnInit {
       this.userService.signIn(this.signinInfo).subscribe((data: HttpResponse<any>) => {
         this.onSigninSuccess(data);
       }, ((err: HttpErrorResponse) => {
-        this.onSignInFail();
+        if(err.error == "InactiveOrg"){
+          this.notifier.notify('error', 'Login failed, your organization is inactive, please contact administrator');
+        }
+        else{
+          this.onSignInFail();
+        }
+        
       })
       )
     }
@@ -292,7 +298,6 @@ export class SigninComponent implements OnInit {
   }
 
   onSignInFail() {
-
     this.notifier.notify('error', 'Wrong username or password. Please try again!');
   }
   get f() { return this.signinForm.controls; }

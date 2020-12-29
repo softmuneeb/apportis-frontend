@@ -73,4 +73,14 @@ export class OrgListComponent implements OnInit {
             }
         );
     }
+
+    markAsInactive(clinicalOrgId,flag){
+        this.orgService.markOrgActiveOrInactive(clinicalOrgId,flag).subscribe((data: any) => {
+                if(data){
+                    this.notifier.notify('success', this.translateOrgSpecific.transform("YourInformationHasBeenSaved"));
+                    this.getOrganizationList();
+                }
+            }
+        )
+    }
 }
