@@ -930,7 +930,7 @@ export class HomeComponent implements OnInit {
 
   imageClickHandler(event, x) {
     let url = this.footerlogoList.filter(obj => (obj.sponsorLogoUrl == x.image));
-    this.userService.gaEventEmitter("sponsor_logo_click","sponsor logo","sponsor logo","click",url[0].websiteUrl,this.orgName);
+    //this.userService.gaEventEmitter("sponsor_logo_click","sponsor logo","sponsor logo","click",url[0].websiteUrl,this.orgName);
     window.open(url[0].websiteUrl, "_blank");
   }
 

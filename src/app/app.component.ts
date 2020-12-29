@@ -39,12 +39,12 @@ export class AppComponent implements OnInit {
       }
     }
      // subscribe to router events and send page views to Google Analytics
-     this.router.events.subscribe(event => {
-      if (event instanceof NavigationEnd) {
-        gtag('set', 'page', event.urlAfterRedirects);
-        gtag('send', 'pageview');
-      }
-    });
+    //  this.router.events.subscribe(event => {
+    //   if (event instanceof NavigationEnd) {
+    //     gtag('set', 'page', event.urlAfterRedirects);
+    //     gtag('send', 'pageview');
+    //   }
+    // });
   }
 
   ngOnInit(): void {
