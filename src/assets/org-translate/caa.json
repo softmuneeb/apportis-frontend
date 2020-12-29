@@ -586,8 +586,8 @@
     "Restore":"Restore",
     "MarkAsInactive":"Mark As Inactive",
     "MarkAsActive":"Mark As Active",
-    "InactiveAlert":"Are you sure that you want to inactive this organization",
-    "ActiveAlert":"Are you sure that you want to active this organization"
+    "InactiveAlert":"Are you sure that you want to make this organization inactive?",
+    "ActiveAlert":"Are you sure that you want to make this organization active?"
 
     
 }
