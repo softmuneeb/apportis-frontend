@@ -18,6 +18,9 @@ export class MoveResourceComponent implements OnInit {
   resourceIdList: number[] = [];
   pushResourceList: any[] = [];
   selectAll: boolean = false;
+  selectAllExternalLink: boolean = false;
+  externalLinkList: any[] = [];
+  pushExternalList: any[] = [];
 
   constructor(private resourceService: ResourcesService
     , private moveResourceService: MoveResourceService
@@ -28,6 +31,7 @@ export class MoveResourceComponent implements OnInit {
   ngOnInit() {
     this.getOrganizationList();
     this.getResourceList();
+    this.getExternalLinkList();
   }
 
   getOrganizationList() {
@@ -49,6 +53,14 @@ export class MoveResourceComponent implements OnInit {
     });
   }
 
+  getExternalLinkList() {
+    this.resourceService.ExternalLinkList().subscribe((list: any) => {
+      if (list) {
+        this.externalLinkList = list;
+      }
+    });
+  }
+
   checkBoxClick(element){  
 
   var totalSelected =  0;
@@ -64,9 +76,13 @@ export class MoveResourceComponent implements OnInit {
   }
 
   onResourcePush(){
-    this.moveResourceService.pushResource(this.pushResourceList, this.organizationId).subscribe((list: any) => {
+    let pushList: any[] =[];
+    pushList = this.pushResourceList.concat(this.pushExternalList);
+    this.moveResourceService.pushResource(pushList, this.organizationId).subscribe((list: any) => {
       this.pushResourceList = [];
+      this.pushExternalList = [];
       this.selectAll = false;
+      this.selectAllExternalLink = false;
       if(list && list.result){
         this.notifier.notify('warning', list.result + " already pushed to selected organization");
       }
@@ -74,6 +90,7 @@ export class MoveResourceComponent implements OnInit {
         this.notifier.notify('success', this.translateOrgSpecific.transform("ResourcePushedSuccess"));
       }
       this.getResourceList();
+      this.getExternalLinkList();
     })
 
   }
@@ -84,6 +101,26 @@ export class MoveResourceComponent implements OnInit {
         element.checked = this.selectAll;
       });  
       this.pushResourceList = this.resourceList.filter(obj => obj.checked == true);
+  }
+
+  selectExternalLink(element) {
+    var totalSelected = 0;
+    this.externalLinkList.forEach(element => {
+      if (element.checked) {
+        totalSelected++;
+      }
+    });
+    this.selectAllExternalLink = totalSelected === this.externalLinkList.length;
+    this.pushExternalList = this.externalLinkList.filter(obj => obj.checked == true);
+    return true;
+  }
+
+  onSelectAllExternalLink(){
+    this.selectAllExternalLink = !this.selectAllExternalLink;
+    this.externalLinkList.forEach(element => {
+      element.checked = this.selectAllExternalLink;
+    });  
+    this.pushExternalList = this.externalLinkList.filter(obj => obj.checked == true);
   }
 
 }
