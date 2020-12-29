@@ -163,7 +163,7 @@
                                                
                                     </a>
 
-                                    <a title="Edit" class="grid-link" (click)="editResource(element.resourceId)"
+                                    <a title="Edit" class="grid-link" (click)="editDocumentResource(element.resourceId,element.isResourceFromSystem)"
                                         *ngIf="is_Org_or_Cli_admin || isSystemAdmin">
                                         <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
                                     </a>
@@ -442,7 +442,7 @@
                                                
                                     </a>
 
-                                    <a title="Edit" class="grid-link" (click)="editResource(element.resourceId)"
+                                    <a title="Edit" class="grid-link" (click)="editDocumentResource(element.resourceId,element.isResourceFromSystem)"
                                         *ngIf="is_Org_or_Cli_admin || isSystemAdmin">
                                         <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
                                     </a>
