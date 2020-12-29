@@ -13,7 +13,10 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 })
 export class OrgListComponent implements OnInit {
     orgList: any[] = [];
-
+    deleteConfirm: boolean = false;
+    clinicalOrgId: any;
+    activeinacvtiveFlag:boolean=false;
+    IsactiveAlert:boolean=false;
     constructor(private userService: UserService, private orgService: OrgService, private router: Router
         , private notifier: NotifierService, private themService: ThemeService, private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
@@ -74,13 +77,26 @@ export class OrgListComponent implements OnInit {
         );
     }
 
-    markAsInactive(clinicalOrgId,flag){
-        this.orgService.markOrgActiveOrInactive(clinicalOrgId,flag).subscribe((data: any) => {
+    markAsInactive(){
+        this.orgService.markOrgActiveOrInactive(this.clinicalOrgId,this.activeinacvtiveFlag).subscribe((data: any) => {
                 if(data){
+                    this.deleteConfirm = false;
+
                     this.notifier.notify('success', this.translateOrgSpecific.transform("YourInformationHasBeenSaved"));
                     this.getOrganizationList();
                 }
             }
         )
     }
+
+    confirmActive(clinicalOrgId,flag) {
+        debugger;
+        this.IsactiveAlert=flag;
+        this.deleteConfirm = true;
+        this.clinicalOrgId = clinicalOrgId;
+        this.activeinacvtiveFlag=flag;
+      }
+      cancelDelete() {
+        this.deleteConfirm = false;
+      }
 }

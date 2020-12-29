@@ -4,7 +4,8 @@
     </div>
     <div class="col-md-3 text-center">
         <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="saveOrganization()">
-            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{'Organization' | translateOrgSpecific}}</button>
+            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{'Organization' |
+            translateOrgSpecific}}</button>
     </div>
 </div>
 
@@ -15,9 +16,16 @@
                 <th scope="col">{{'OrganizationName' | translateOrgSpecific}}</th>
 
                 <th scope="col">
-                    <span></span></th>
+                    <span></span>
+                </th>
+
                 <th scope="col">
-                    <span></span></th>
+                    <span></span>
+                </th>
+                <th scope="col">
+                    <span></span>
+                </th>
+
             </tr>
         </thead>
         <tbody>
@@ -25,24 +33,52 @@
             <tr *ngFor="let ele of orgList; index as i">
                 <td> {{ele.clinicalOrgName}}</td>
 
-                <td *ngIf="!ele.isActive"> <button class="btn btn-sm btn-apportis-tertiary" type="submit" 
-                    (click)="markAsInactive(ele.clinicalOrgId,true)">
-                    {{'MarkAsActive' | translateOrgSpecific}}</button> </td>
 
-                <td *ngIf="ele.isActive"> <button class="btn btn-sm btn-apportis-tertiary" type="submit" 
-                    (click)="markAsInactive(ele.clinicalOrgId,!ele.isActive)">
-                    {{'MarkAsInactive' | translateOrgSpecific}}</button> </td>
-
-                <td> <button class="btn btn-sm btn-apportis-tertiary" type="submit" *ngIf="ele.isActive"
-                        (click)="switchOrganization(ele.clinicalOrgId)">
+                <td style="text-align: center;">
+                    <button class="btn btn-sm btn-apportis-tertiary" type="submit" *ngIf="ele.isActive"
+                        style="width: 80px;" (click)="switchOrganization(ele.clinicalOrgId)">
                         {{'Select' | translateOrgSpecific}}</button> </td>
-                        
-                <td>
-                    <a title="Edit" class="grid-link" *ngIf="ele.isActive">
-                        <span class="grid-icon"><i class="fas fa-edit" aria-hidden="true"  (click)="editOrganization(ele.clinicalOrgId)"></i></span>
-                    </a>
+
+                <td style="text-align: center;">
+                    <button class="btn btn-sm btn-apportis-tertiary" type="submit" *ngIf="ele.isActive"
+                        style="width: 80px;" (click)="editOrganization(ele.clinicalOrgId)">
+                        {{'Edit' | translateOrgSpecific}}</button>
+          
                 </td>
+                <td style="text-align: center;">
+                    <button class="btn btn-sm btn-apportis-tertiary" type="submit" 
+                        style="width: 120px;" (click)="confirmActive(ele.clinicalOrgId,!ele.isActive)">
+                        <span  *ngIf="!ele.isActive">
+                            {{'MarkAsActive' | translateOrgSpecific}}
+                        </span>
+                        <span  *ngIf="ele.isActive">
+                            {{'MarkAsInactive' | translateOrgSpecific}}
+                        </span>
+                    
+                    </button>
+                </td>
+
+
             </tr>
         </tbody>
     </table>
+</div>
+
+
+<div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
+    <div style="margin:12px;">
+        <div style="margin-left:10px;">
+            <div *ngIf="IsactiveAlert">{{ 'ActiveAlert' | translateOrgSpecific }}</div>
+            <div *ngIf="!IsactiveAlert">{{ 'InactiveAlert' | translateOrgSpecific }}</div>
+
+        </div>
+        <div style="margin-top: 10px;margin-left: 10px;">
+            <button style="width:100px;display: inline-block;margin-top:0px;"
+                class="btn btn-apportis-primary-theme btn-block" (click)="markAsInactive()">{{ 'Confirm' |
+                translateOrgSpecific }}</button>
+            <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{ 'Cancel' |
+                translateOrgSpecific }}</button>
+        </div>
+    </div>
 </div>
