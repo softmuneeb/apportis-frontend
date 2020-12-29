@@ -46,7 +46,7 @@
           
                 </td>
                 <td style="text-align: center;">
-                    <button class="btn btn-sm btn-apportis-tertiary" type="submit" 
+                    <button class="btn btn-sm btn-apportis-tertiary" type="submit"  [ngClass]="{'active-btn': !ele.isActive,'inactive-btn':ele.isActive}"
                         style="width: 120px;" (click)="confirmActive(ele.clinicalOrgId,!ele.isActive)">
                         <span  *ngIf="!ele.isActive">
                             {{'MarkAsActive' | translateOrgSpecific}}
