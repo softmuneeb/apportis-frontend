@@ -639,7 +639,7 @@ export class TopMenuComponent implements OnInit {
   }
 
   onDonate() {
-    this.userService.gaEventEmitter('donate_button_click',"donate","donate","click",this.paymentUrl,this.orgName);
+    //this.userService.gaEventEmitter('donate_button_click',"donate","donate","click",this.paymentUrl,this.orgName);
     window.open(this.paymentUrl);
   }
 
