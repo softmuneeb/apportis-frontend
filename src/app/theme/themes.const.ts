@@ -101,6 +101,19 @@ export const themes = {
     '--btn-apportis-secondary': '#f26722',
     '--btn-close-color': '#4f2800',
   },
+  WrightState: {
+    '--background-primary': '#046A38',
+    '--background-secondary': '#CBA052',
+    '--background-tertiary': '#046A38',
+    '--foreground-color-primary': '#046A38',
+    '--foreground-color-secondary': '#CBA052',
+    '--btn-apportis-color': '#CBA052',
+    '--btn-apportis-secondary': '#046A38',
+    '--btn-close-color': '#CBA052',
+  },
+
+
+  
 
 
 };
