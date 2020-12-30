@@ -151,7 +151,10 @@ export class TopMenuComponent implements OnInit {
             // this.userInfoLoaded.emit(info);
             this.getOrganizationDetails();
             this.themeService.orgLogoImageUrl.subscribe(logo => {
-              this.orgLogoImageUrl = logo;
+              if(logo!=undefined && logo!=null)
+                this.orgLogoImageUrl = logo;
+                else
+                this.orgLogoImageUrl = '../../assets/logo.png'
             });
           }
         });
@@ -636,7 +639,7 @@ export class TopMenuComponent implements OnInit {
   }
 
   onDonate() {
-    //this.userService.gaEventEmitter('donate_button_click',"donate","donate","click",this.paymentUrl,this.orgName);
+    this.userService.gaEventEmitter('donate_button_click',"donate","donate","click",this.paymentUrl,this.orgName);
     window.open(this.paymentUrl);
   }
 
