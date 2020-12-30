@@ -31,6 +31,9 @@ import { TokboxService } from './video/tokbox/tokbox-viewer/tokbox.service';
 import { DocumentViewComponent } from './document-view/document-view.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
 import { ImageViewerModule } from "ngx-image-viewer";
+import { InternalErrorPageComponent } from './internal-error-page/internal-error-page.component';
+import { UnauthorizedErrorPageComponent } from './unauthorized-error-page/unauthorized-error-page.component';
+import { PageNotFoundErrorComponent } from './page-not-found-error/page-not-found-error.component';
 
 
 const customNotifierOptions: NotifierOptions = {
@@ -80,6 +83,9 @@ const customNotifierOptions: NotifierOptions = {
     AppComponent,
     LandingScreenComponent,
     DocumentViewComponent,
+    InternalErrorPageComponent,
+    UnauthorizedErrorPageComponent,
+    PageNotFoundErrorComponent,
 
  
   ],

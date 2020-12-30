@@ -19,16 +19,16 @@ export class TokenInterceptor implements HttpInterceptor {
   ]
 
   constructor(private userService: UserService, private spinnerService: Ng4LoadingSpinnerService
-              , private router: Router,private apportisHubservice: ApportisHubService) {}
+    , private router: Router, private apportisHubservice: ApportisHubService) { }
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     this.spinnerCount += 1;
-    if(!this.userService.isSpinnerHide.value)
-       this.spinnerService.show();
+    if (!this.userService.isSpinnerHide.value)
+      this.spinnerService.show();
 
     const token = localStorage.getItem('AuthToken');
 
-    if(token && token != null && !this.excludeHosts.includes(this.parseHostname(request.url))){
+    if (token && token != null && !this.excludeHosts.includes(this.parseHostname(request.url))) {
       request = request.clone({
         setHeaders: {
           Authorization: `Bearer ${token}`
@@ -39,42 +39,50 @@ export class TokenInterceptor implements HttpInterceptor {
     return next.handle(request)
       .pipe(
         tap(event => {
-          if(event instanceof HttpResponse){
+          if (event instanceof HttpResponse) {
             this.spinnerCount -= 1;
-            if(this.spinnerCount == 0){
+            if (this.spinnerCount == 0) {
               this.spinnerService.hide();
             }
           }
         }, err => {
-          if( err instanceof HttpErrorResponse){
+          if (err instanceof HttpErrorResponse) {
             this.spinnerCount -= 1;
-            if(this.spinnerCount == 0){
+            if (this.spinnerCount == 0) {
               this.spinnerService.hide();
             }
           }
           if (err.status == 401) {
-             this.signOut();
+            this.signOut();
             //session expired
-            window.location.replace('/signin');
-           // this.router.navigate(["/signin"]);
-        }
+            // window.location.replace('/signin');
+            window.location.replace('/unauthorized');
+
+          }
+          if (err.status == 500) {
+            this.signOut();
+            window.location.replace('/internal-error');
+          }
+
+
+
         }),
       );
   }
 
   // returns the hostname of the url passed.
-  parseHostname(url: string){
+  parseHostname(url: string) {
     var match = url.match(/:\/\/(www[0-9]?\.)?(.[^/:]+)/i);
     if (match != null && match.length > 2 && typeof match[2] === 'string' && match[2].length > 0) {
-    return match[2];
+      return match[2];
     }
     else {
-        return null;
+      return null;
     }
   }
 
   public signOut() {
-    if(this.apportisHubservice!=undefined && this.apportisHubservice.connection!=undefined)
+    if (this.apportisHubservice != undefined && this.apportisHubservice.connection != undefined)
       this.apportisHubservice.closeConenction();
     this.userService.CurrentUser = null;
     localStorage.clear();
