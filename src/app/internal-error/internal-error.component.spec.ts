@@ -1,20 +1,20 @@
 import { async, ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PageNotFoundErrorComponent } from './page-not-found-error.component';
+import { InternalErrorComponent } from './internal-error.component';
 
-describe('PageNotFoundErrorComponent', () => {
-  let component: PageNotFoundErrorComponent;
-  let fixture: ComponentFixture<PageNotFoundErrorComponent>;
+describe('InternalErrorComponent', () => {
+  let component: InternalErrorComponent;
+  let fixture: ComponentFixture<InternalErrorComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ PageNotFoundErrorComponent ]
+      declarations: [ InternalErrorComponent ]
     })
     .compileComponents();
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(PageNotFoundErrorComponent);
+    fixture = TestBed.createComponent(InternalErrorComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
