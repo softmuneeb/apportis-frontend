@@ -7,10 +7,13 @@ export class Role {
     public static readonly Family = 'Family';
     public static readonly Staff = 'Staff';
 
-    //CAA
+    //CAA and OhioUniversity
     public static readonly Participants="Participant";
     public static readonly CaseManager="Case Manager";
     public static readonly LocationAdmin="Location Admin";
+
+    public static readonly Student="Student";
+    public static readonly Counsellor="Counsellor";
 
 }
 

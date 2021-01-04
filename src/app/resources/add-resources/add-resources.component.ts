@@ -142,6 +142,9 @@ export class AddResourcesComponent implements OnInit {
   getTargetList() {
     this.resourceService.getTargetList().subscribe((list: any) => {
       if (list) {
+        list.forEach(element => {
+          element.value = this.orgSpecificPipe.transform(element.value)
+        });
         this.resourceTargetList = list;
         this.resourceTargetList.sort((a, b) => a.value.localeCompare(b.value));
       }

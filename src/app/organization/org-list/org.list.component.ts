@@ -90,7 +90,6 @@ export class OrgListComponent implements OnInit {
     }
 
     confirmActive(clinicalOrgId,flag) {
-        debugger;
         this.IsactiveAlert=flag;
         this.deleteConfirm = true;
         this.clinicalOrgId = clinicalOrgId;

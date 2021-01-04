@@ -104,6 +104,7 @@ export class EditUserComponent implements OnInit {
   getApplicationRole() {
     this.adminService.getApplicationRole().subscribe(
       (data: any) => {
+        debugger;
         data.forEach(element => {
           element.role_name = this.orgSpecificPipe.transform(element.role_name)
         });
@@ -128,7 +129,7 @@ export class EditUserComponent implements OnInit {
         break;
       }
     }
-    this.isClinician = strRoleName == Role.Clinician ? true : false || strRoleName == Role.CaseManager ? true : false;
+    this.isClinician = strRoleName == Role.Clinician ? true : false || strRoleName == Role.CaseManager ? true : false || strRoleName == Role.Counsellor ? true : false;
     if (strRoleName == Role.ClinicAdmin || strRoleName == Role.LocationAdmin) {
       this.isClientAppointmentBook = false;
       this.adminService.getClinicList().subscribe(
@@ -144,7 +145,7 @@ export class EditUserComponent implements OnInit {
         }
       );
     }
-    else if (strRoleName == Role.Clinician || strRoleName == Role.CaseManager) {
+    else if (strRoleName == Role.Clinician || strRoleName == Role.CaseManager || strRoleName == Role.Counsellor) {
       this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;
