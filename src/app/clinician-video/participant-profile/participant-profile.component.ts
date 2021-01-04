@@ -77,6 +77,8 @@ export class ParticipantProfileComponent implements OnInit {
         this.username = this.username.substring(0, 35);
       }
       this.role = info.roles[0];
+      this.role=this.translateOrgSpecific.transform(this.role);
+
       this.profileImageUrl = info.profileImageUrl;
       this.userService.CurrentUser = info;
     });

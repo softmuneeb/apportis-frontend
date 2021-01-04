@@ -87,6 +87,7 @@ export class EditParticipantProfileComponent implements OnInit {
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
       this.role = info.roles[0];
+      this.role=this.translateOrgSpecific.transform(this.role);
 
       if (info.isCaseManagement) {
         this.isCaseManagement = true;
