@@ -57,7 +57,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         let date = this.appointmentService.AppointmentInfo.date;
         appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
         appt.caseIdList = this.data.caseIdList;
-        if (this.appointmentService.AppointmentInfo.role == this.translateOrgSpecific.transform(Constants.Clinician)) {
+        if (this.translateOrgSpecific.transform(this.appointmentService.AppointmentInfo.role) == this.translateOrgSpecific.transform(Constants.Clinician)) {
             this.appointmentService.createAppointment(appt).subscribe(() => {
                 this.router.navigate(['app/appointment/list']);
             })

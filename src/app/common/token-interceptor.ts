@@ -55,8 +55,8 @@ export class TokenInterceptor implements HttpInterceptor {
           if (err.status == 401) {
             this.signOut();
             //session expired
-            // window.location.replace('/signin');
-            window.location.replace('/unauthorized');
+             window.location.replace('/signin');
+            //window.location.replace('/unauthorized');
 
           }
           if (err.status == 500) {
