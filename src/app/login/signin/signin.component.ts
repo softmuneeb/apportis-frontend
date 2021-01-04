@@ -309,6 +309,9 @@ export class SigninComponent implements OnInit {
       json = Constants.CAA;
       this.Is_Caa = true;
     }
+    else if(orgName == Constants.OhioUniversityOrgName){
+      json=Constants.Ohio;
+    }
     this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
       this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
     });

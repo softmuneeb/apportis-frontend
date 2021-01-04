@@ -629,6 +629,9 @@ export class TopMenuComponent implements OnInit {
       if (orgName == Constants.LancasterFairfieldCAA) {
         json = Constants.CAA;
       }
+      else if(orgName == Constants.OhioUniversityOrgName){
+        json=Constants.Ohio;
+      }
       this.http.get("assets/org-translate/" + json + ".json").toPromise().then(data => {
         this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
         this.userInfoLoaded.emit(info);

@@ -51,10 +51,12 @@ export class Constants {
     public static DropInCenter="drop-in center";
     //CAA ORGS
     public static LancasterFairfieldCAA="Lancaster-Fairfield Community Action Agency";
-    
+    public static OhioUniversityOrgName="OHIO University";
+
     //constant for resource file
     public static CAA="caa";
     public static Apportis="apportis";
+    public static Ohio="ohio-university";
 
     public static OrgSpecificResource="OrgSpecificResource";
     public static ByAge="By Age";

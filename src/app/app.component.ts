@@ -70,6 +70,9 @@ export class AppComponent implements OnInit {
       if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
         json = Constants.CAA;
       }
+      else if(this.userService.CurrentUser.orgName == Constants.OhioUniversityOrgName){
+        json=Constants.Ohio;
+      }
       this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
         this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
       });
@@ -79,6 +82,9 @@ export class AppComponent implements OnInit {
       this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
         if (res.clinicalOrgName == Constants.LancasterFairfieldCAA) {
           json = Constants.CAA;
+        }
+        else if(res.clinicalOrgName == Constants.OhioUniversityOrgName){
+          json=Constants.Ohio;
         }
         this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
           this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
