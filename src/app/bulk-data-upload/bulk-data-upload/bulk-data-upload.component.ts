@@ -97,6 +97,9 @@ export class BulkDataUploadComponent implements OnInit {
   GetUserRoles() {
     this.dataUploadServices.getuserRolelist().subscribe(
       (data: any) => {
+        data.forEach(element => {
+          element.role_name = this.orgSpecificPipe.transform(element.role_name)
+        });
         this.roleList = data;
         this.roleList.sort((a, b) => a.role_name.localeCompare(b.role_name));
 
