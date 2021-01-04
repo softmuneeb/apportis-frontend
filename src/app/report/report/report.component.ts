@@ -6,6 +6,7 @@ import { ReportparameterDto } from '../reportparameterDto';
 import { ChartOptions, ChartType, ChartDataSets } from 'chart.js';
 import { Label } from 'ng2-charts';
 import { ReportTypeConstants } from './reportTypeConstants';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-report',
@@ -42,7 +43,9 @@ export class ReportComponent implements OnInit {
   apptTypeReport: string;
   reporttypes: ReportTypeConstants;
   constructor(private adminService: AdminService,
-    private reportService: ReportService) { }
+    private reportService: ReportService,
+    private orgSpecificPipe: TranslateOrgSpecificPipe,
+    ) { }
 
   ngOnInit() {
     this.endDate.setDate(this.endDate.getDate() + 1);
@@ -65,7 +68,11 @@ export class ReportComponent implements OnInit {
   getReportTypeList() {
     this.reportService.getReportTypeList().subscribe(
       (data: any) => {
-        this.reportTypeList = data;
+        data.forEach(element => {
+          element = this.orgSpecificPipe.transform(element);
+          this.reportTypeList.push(element);
+        });
+
       })
   }
 
@@ -130,7 +137,7 @@ export class ReportComponent implements OnInit {
       this.data.clinicId = this.clinicId;
       this.getAppointmentTypeReport(this.data)
     }
-    else if (this.reportType == this.reporttypes.type_client || this.reportType == this.reporttypes.type_participant){
+    else if (this.reportType == this.reporttypes.type_client || this.reportType == this.reporttypes.type_participant || this.reportType == this.reporttypes.type_students){
       this.getClientReport(this.data);
     }
   }

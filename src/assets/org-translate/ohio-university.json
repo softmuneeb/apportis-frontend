@@ -585,6 +585,8 @@
     "MarkAsInactive":"Mark As Inactive",
     "MarkAsActive":"Mark As Active",
     "InactiveAlert":"Are you sure that you want to make this organization inactive?",
-    "ActiveAlert":"Are you sure that you want to make this organization active?"
+    "ActiveAlert":"Are you sure that you want to make this organization active?",
+    "Appointment Types":"Appointment Types"
+
 
 }
