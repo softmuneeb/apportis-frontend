@@ -59,7 +59,7 @@
         <div class="col-md-10 form-group">   
           <div class="row">
             <div class="col-md-4">
-              <label class="control-label label-page">Clients</label>
+              <label class="control-label label-page">{{ 'Clients' | translateOrgSpecific }}</label>
               <multi-select-dropdown MultiSelectRequired #client="ngModel" name="client" id="client" [ngModelOptions]="{standalone: true}" [textField]="'displayName'"
             [valueField]="'patientId'" [dataSource]="clientList" [(ngModel)]="familyInfo.family_clients" 
              [showSelectAll]="true"></multi-select-dropdown>
