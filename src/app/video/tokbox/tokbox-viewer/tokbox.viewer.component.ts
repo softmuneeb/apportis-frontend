@@ -226,7 +226,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         if (objResult) {
                             this.meetingdisconnected = true;
                             this.isRefreshed = true;
-                            this.notifier.notify('error', "Call is completed by the " + host + ".");
+                            this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(host) + ".");
                             this.ConfirmClose();
                         }
                     });
