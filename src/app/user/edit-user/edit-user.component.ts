@@ -104,7 +104,6 @@ export class EditUserComponent implements OnInit {
   getApplicationRole() {
     this.adminService.getApplicationRole().subscribe(
       (data: any) => {
-        debugger;
         data.forEach(element => {
           element.role_name = this.orgSpecificPipe.transform(element.role_name)
         });
