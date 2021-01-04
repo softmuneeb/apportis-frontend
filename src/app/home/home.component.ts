@@ -125,7 +125,7 @@ export class HomeComponent implements OnInit {
             this.setUpModel();
 
             modalRef = this.modalService.open(ConfirmBoxComponent, this.modalOption);
-            modalRef.componentInstance.data = { message: this.ClientLabel + ' (' + this.confirmPopupInfo.patientname + ') has been trying to reconnect you for the appointment scheduled at ' + this.datepipe.transform(new Date(this.confirmPopupInfo.appointmentDt), 'MMM d, y h:mm:ss a') + '. Do you want to Checkin now?', user: this.ClinicianLabel, popupdata: this.confirmPopupInfo };
+            modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform(this.ClientLabel) + ' (' + this.confirmPopupInfo.patientname + ') has been trying to reconnect you for the appointment scheduled at ' + this.datepipe.transform(new Date(this.confirmPopupInfo.appointmentDt), 'MMM d, y h:mm:ss a') + '. Do you want to Checkin now?', user: this.ClinicianLabel, popupdata: this.confirmPopupInfo };
 
             this.modelReference.push({ model: modalRef, userId: this.confirmPopupInfo.patientId });
 
@@ -171,7 +171,7 @@ export class HomeComponent implements OnInit {
             this.modelReference.forEach(element => {
               if (element.userId == userId) {
                 element.model.close();
-                this.notifier.notify('error', "Your call is being disconnected, " + this.ClinicianLabel + " will again try to reach you after sometimes.");
+                this.notifier.notify('error', "Your call is being disconnected, " + this.translateOrgSpecific.transform(this.ClinicianLabel) + " will again try to reach you after sometimes.");
               }
             })
             this.modelReference = this.modelReference.filter(x => x.userId != userId);
@@ -187,7 +187,7 @@ export class HomeComponent implements OnInit {
               this.modelReference.forEach(element => {
                 if (element.userId == userId) {
                   element.model.close();
-                  this.notifier.notify('error', "Your call is being disconnected by the " + this.ClientLabel + ". Please reconnect again.");
+                  this.notifier.notify('error', "Your call is being disconnected by the " + this.translateOrgSpecific.transform(this.ClientLabel) + ". Please reconnect again.");
                 }
               })
               this.modelReference = this.modelReference.filter(x => x.userId != userId);
@@ -214,7 +214,7 @@ export class HomeComponent implements OnInit {
             this.setUpModel();
 
             modalRef = this.modalService.open(ConfirmBoxComponent, this.modalOption);
-            modalRef.componentInstance.data = { message: this.ClientLabel + ' (' + this.confirmPopupInfo.patientname + ') has been trying to reconnect you to the waiting room. Do you want to check-in now?', user: this.ClinicianLabel, popupdata: this.confirmPopupInfo };
+            modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform(this.ClientLabel) + ' (' + this.confirmPopupInfo.patientname + ') has been trying to reconnect you to the waiting room. Do you want to check-in now?', user: this.ClinicianLabel, popupdata: this.confirmPopupInfo };
 
             this.modelReference.push({ model: modalRef, userId: this.confirmPopupInfo.patientId });
 
@@ -650,10 +650,10 @@ export class HomeComponent implements OnInit {
     if (!isSessionSame) {
       modalRef = this.modalService.open(ConfirmBoxComponent, this.modalOption);
       if (this.confirmPopupInfo.isReconnect) {
-        modalRef.componentInstance.data = { message: this.ClinicianLabel + ' (' + this.confirmPopupInfo.clinicianName + ') has been trying to reconnect you to the waiting room. Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
+        modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform(this.ClinicianLabel) + ' (' + this.confirmPopupInfo.clinicianName + ') has been trying to reconnect you to the waiting room. Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
       }
       else {
-        modalRef.componentInstance.data = { message: this.ClinicianLabel + ' (' + this.confirmPopupInfo.clinicianName + ') has been checked in to the waiting room. Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
+        modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform(this.ClinicianLabel) + ' (' + this.confirmPopupInfo.clinicianName + ') has been checked in to the waiting room. Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
       }
 
       this.modelReference.push({ model: modalRef, userId: this.confirmPopupInfo.clinicianId });
@@ -709,10 +709,10 @@ export class HomeComponent implements OnInit {
     if (!isSessionSame) {
       modalRef = this.modalService.open(ConfirmBoxComponent, this.modalOption);
       if (this.confirmPopupInfo.isReconnect) {
-        modalRef.componentInstance.data = { message: this.ClinicianLabel + ' (' + this.confirmPopupInfo.clinicianName + ') has been trying to reconnect you for the appointment scheduled at ' + this.datepipe.transform(new Date(this.confirmPopupInfo.appointmentDt), 'MMM d, y h:mm:ss a') + '.Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
+        modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform(this.ClinicianLabel) + ' (' + this.confirmPopupInfo.clinicianName + ') has been trying to reconnect you for the appointment scheduled at ' + this.datepipe.transform(new Date(this.confirmPopupInfo.appointmentDt), 'MMM d, y h:mm:ss a') + '.Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
       }
       else {
-        modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform("YouHaveAnAppointmentScheduledAt") + ' ' + this.datepipe.transform(new Date(this.confirmPopupInfo.appointmentDt), 'MMM d, y h:mm:ss a') + '.' + this.ClinicianLabel + ' (' + this.confirmPopupInfo.clinicianName + ') has checked in. Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
+        modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform("YouHaveAnAppointmentScheduledAt") + ' ' + this.datepipe.transform(new Date(this.confirmPopupInfo.appointmentDt), 'MMM d, y h:mm:ss a') + '.' + this.translateOrgSpecific.transform(this.ClinicianLabel) + ' (' + this.confirmPopupInfo.clinicianName + ') has checked in. Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
       }
       this.modelReference.push({ model: modalRef, userId: this.confirmPopupInfo.clinicianId });
       // after popup close

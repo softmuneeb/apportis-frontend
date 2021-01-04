@@ -156,7 +156,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                                 this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any, host: any) => {
                                                     this.apportisHubService.connection.off('MeetingDisconnect');
                                                     if (objResult) {
-                                                        this.notifier.notify('error', "Call is completed by the " + host + ".");
+                                                        this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(host) + ".");
                                                         this.ConfirmClose();
                                                     }
                                                 });
