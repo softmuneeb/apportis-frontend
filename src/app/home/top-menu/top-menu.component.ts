@@ -634,6 +634,7 @@ export class TopMenuComponent implements OnInit {
       }
       this.http.get("assets/org-translate/" + json + ".json").toPromise().then(data => {
         this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
+        this.role=this.translateOrgSpecific.transform(this.role)
         this.userInfoLoaded.emit(info);
         resolve();
       });
