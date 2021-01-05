@@ -44,6 +44,13 @@ export class PatientAppointmentListComponent implements OnInit {
   private appointmentListUpdate: Subscription;
   is_UniversityorSchoolOrg: boolean = false;
   dbSessionId: any;
+  public currentpage: any;
+  public past_CurrentPage: any;
+  public cancel_CurrentPage: any;
+  public page_schedule: any;
+  public page_past: any;
+  public page_cancelled: any;
+
   constructor(private userService: UserService
     , private appointmentService: AppointmentService
     , private router: Router

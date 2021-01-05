@@ -44,7 +44,7 @@
             <div *ngIf="patients.length == 0" style="padding-left: 15px;">
                 {{ 'NoRecordsFound' | translateOrgSpecific }}
             </div>
-            <tr *ngFor="let pl of patients; index as i">
+            <tr *ngFor="let pl of patients | paginate: { itemsPerPage: 10, currentPage: currentpage }; index as i">
                 <td> {{pl.firstName}} </td>
                 <td> {{pl.lastName}} </td>
                 <td class="col3"> {{pl.email}} </td>
@@ -80,6 +80,11 @@
             </tr>
         </tbody>
     </table>
+
+    <div style="text-align: right;">    
+        <pagination-controls (pageChange)="currentpage = $event"  (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+    </div>
+
 </div>
 </div>
 

@@ -36,9 +36,15 @@ export class AppointmentListComponent implements OnInit {
   public is_case_manger: boolean = false;
   public scroll_hidden: boolean = false;
   is_UniversityorSchoolOrg: boolean = false;
-
+  public currentpage: any;
+  public past_CurrentPage: any;
+  public cancel_CurrentPage: any;
   modalOption: NgbModalOptions = {};
   private appointmentListUpdate: Subscription;
+  public page_schedule: any;
+  public page_past: any;
+  public page_cancelled: any;
+
 
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   constructor(private appointmentService: AppointmentService

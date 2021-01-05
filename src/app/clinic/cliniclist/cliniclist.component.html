@@ -25,7 +25,7 @@
       <div *ngIf="clinicList.length == 0" style="padding-left: 15px;">
         {{ 'NoRecordsFound' | translateOrgSpecific }}
     </div>
-      <tr *ngFor="let clList of clinicList; index as i">
+      <tr *ngFor="let clList of clinicList | paginate: { itemsPerPage: 10, currentPage: currentpage }; index as i">
         <td> {{clList.clinicName}} </td>
         <td><label *ngIf="clList.address"> {{clList.address.city}} </label></td>
         <td><label *ngIf="clList.address"> {{clList.address.state}} </label></td>
@@ -41,6 +41,11 @@
       </tr>
     </tbody>
   </table>
+
+  <div style="text-align: right;">    
+    <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+</div>
+
 </div>
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">

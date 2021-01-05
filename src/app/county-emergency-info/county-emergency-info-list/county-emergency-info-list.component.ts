@@ -14,6 +14,8 @@ import { CountyEmergencyInfoService } from '../county-emergency-info.service';
 })
 export class CountyEmergencyInfoListComponent implements OnInit {
 
+  public currentpage: any;
+
   constructor(private router: Router, private resourceService: ResourcesService,
     private countyEmergencyService: CountyEmergencyInfoService,
     private modalService: NgbModal,

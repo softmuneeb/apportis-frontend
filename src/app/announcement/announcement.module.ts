@@ -11,6 +11,7 @@ import { RichTextEditorAllModule} from '@syncfusion/ej2-angular-richtexteditor';
 import { MatFormFieldModule, MatInputModule } from '@angular/material';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { NgxPaginationModule } from "ngx-pagination";
 
 @NgModule({
     declarations: [
@@ -28,8 +29,8 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
         MatInputModule,
         MatDatepickerModule,
         RichTextEditorAllModule,
-        BsDatepickerModule.forRoot()
-
+        BsDatepickerModule.forRoot(),
+        NgxPaginationModule
     ],
 
     exports: [

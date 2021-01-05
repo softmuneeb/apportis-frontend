@@ -9,6 +9,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { CovidTrackingOrgInfoComponent } from './covid-tracking-org-info/covid-tracking-org-info.component';
 import { AddCovidTrackingOrgInfoComponent } from './add-covid-tracking-org-info/add-covid-tracking-org-info.component';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
   imports: [
@@ -18,7 +19,8 @@ import { AddCovidTrackingOrgInfoComponent } from './add-covid-tracking-org-info/
       routing,
       FormsModule,
       ReactiveFormsModule,
-      BsDatepickerModule.forRoot()
+      BsDatepickerModule.forRoot(),
+      NgxPaginationModule
                                         
   ],
   declarations: [CovidTrackingDetailsListComponent, AddCovidTrackingDetailsComponent, CovidTrackingOrgInfoComponent, AddCovidTrackingOrgInfoComponent],

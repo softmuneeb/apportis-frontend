@@ -56,7 +56,7 @@
                   <div *ngIf="userList.length == 0" style="padding-left: 15px;">
                     {{ 'NoRecordsFound' | translateOrgSpecific }}
                   </div>
-                  <tr *ngFor="let ulObj of userList; index as i">
+                  <tr *ngFor="let ulObj of userList | paginate: { id: 'users', itemsPerPage: 10, currentPage: currentpage }; index as i">
                     <td> {{ulObj.displayName}}  </td>
                     <td class="col-mob-hide"> {{ulObj.email}} </td>
                     <td *ngIf="showCol"> {{ulObj.roleName | translateOrgSpecific}} </td>
@@ -79,6 +79,11 @@
                   </tr>
                 </tbody>
               </table>
+
+              <div style="text-align: right;">    
+                <pagination-controls id="users" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+            </div>
+
             </div>
 
           </div>
@@ -98,7 +103,7 @@
                   <div *ngIf="deletedUserList.length == 0" style="padding-left: 15px;">
                     {{ 'NoRecordsFound' | translateOrgSpecific }}
                   </div>
-                  <tr *ngFor="let ulObj of deletedUserList; index as i">
+                  <tr *ngFor="let ulObj of deletedUserList | paginate: { id: 'del_users', itemsPerPage: 10, currentPage: inactive_curPage }; index as i">
                     <td> {{ulObj.displayName}}  </td>
                     <td class="col-mob-hide"> {{ulObj.email}} </td>
                     <td *ngIf="showCol"> {{ulObj.roleName | translateOrgSpecific}} </td>
@@ -112,6 +117,11 @@
                   </tr>
                 </tbody>
               </table>
+
+              <div style="text-align: right;">    
+                <pagination-controls id="del_users" (pageChange)="inactive_curPage = $event" (pageBoundsCorrection)="inactive_curPage = $event"></pagination-controls>
+            </div>
+
             </div>
 
           </div>
@@ -141,7 +151,7 @@
           <div *ngIf="userList.length == 0" style="padding-left: 15px;">
             {{ 'NoRecordsFound' | translateOrgSpecific }}
           </div>
-          <tr *ngFor="let ulObj of userList; index as i">
+          <tr *ngFor="let ulObj of userList | paginate: { id: 'user_list', itemsPerPage: 10, currentPage: active_curpage }; index as i">
             <td> {{ulObj.displayName}}  </td>
             <td class="col-mob-hide"> {{ulObj.email}} </td>
             <td *ngIf="showCol"> {{ulObj.roleName | translateOrgSpecific}} </td>
@@ -164,6 +174,9 @@
         </tbody>
       </table>
 
+      <div style="text-align: right;">    
+        <pagination-controls id="user_list" (pageChange)="active_curpage = $event" (pageBoundsCorrection)="active_curpage = $event"></pagination-controls>
+    </div>
 
     </div>
 

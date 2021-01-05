@@ -74,7 +74,7 @@
                             <div *ngIf="resourceList.length == 0" style="padding-left: 15px;">
                                 {{ 'NoResource' | translateOrgSpecific }}
                             </div>
-                            <tr *ngFor="let element of resourceList  | resourceSearchfilter:searchText">
+                            <tr *ngFor="let element of resourceList  | resourceSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
                                 <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
                                 <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.description}}</td>
                                 <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.category }}</td>
@@ -109,6 +109,11 @@
                             </tr>
                         </tbody>
                     </table>
+
+                    <div style="text-align: right;">    
+                        <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+                    </div>
+
                 </div>
 
             </div>
@@ -139,7 +144,7 @@
                             <div *ngIf="externalLinkList.length == 0" style="padding-left: 15px;">
                                 {{ 'NoResource' | translateOrgSpecific }}
                             </div>
-                            <tr *ngFor="let element of externalLinkList  | resourceSearchfilter:searchText">
+                            <tr *ngFor="let element of externalLinkList  | resourceSearchfilter:searchText | paginate: { id: 'link', itemsPerPage: 10, currentPage: link_currentpage }">
                                 <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
                                 <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.description}}</td>
                                 <td style="max-width: 12%;" class="d-none d-sm-table-cell"> {{element.category }}</td>
@@ -176,6 +181,11 @@
                             </tr>
                         </tbody>
                     </table>
+
+                    <div style="text-align: right;">    
+                        <pagination-controls id="link" (pageChange)="link_currentpage = $event" (pageBoundsCorrection)="link_currentpage = $event"></pagination-controls>
+                    </div>
+
                 </div>
 
             </div>
@@ -358,7 +368,7 @@
                             <div *ngIf="resourceList.length == 0" style="padding-left: 15px;">
                                 {{ 'NoResource' | translateOrgSpecific }}
                             </div>
-                            <tr *ngFor="let element of resourceList  | resourceSearchfilter:searchText">
+                            <tr *ngFor="let element of resourceList  | resourceSearchfilter:searchText | paginate: { id: 'caa_doc', itemsPerPage: 10, currentPage: doc_currentPage }">
                                 <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
                                 <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.description}}</td>
                                 <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.category }}</td>
@@ -391,6 +401,11 @@
                             </tr>
                         </tbody>
                     </table>
+
+                    <div style="text-align: right;">    
+                        <pagination-controls id="caa_doc" (pageChange)="doc_currentPage = $event"  (pageBoundsCorrection)="doc_currentPage = $event"></pagination-controls>
+                    </div>
+
                 </div>
 
             </div>
@@ -421,7 +436,7 @@
                             <div *ngIf="externalLinkList.length == 0" style="padding-left: 15px;">
                                 {{ 'NoResource' | translateOrgSpecific }}
                             </div>
-                            <tr *ngFor="let element of externalLinkList  | resourceSearchfilter:searchText">
+                            <tr *ngFor="let element of externalLinkList  | resourceSearchfilter:searchText | paginate: { id: 'caa_link', itemsPerPage: 10, currentPage: caselink_page }">
                                 <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
                                 <td style="max-width: 10%;"  class="d-none d-sm-table-cell"> {{element.description}}</td>
                                 <td style="max-width: 10%;"  class="d-none d-sm-table-cell"> {{element.category }}</td>
@@ -455,6 +470,10 @@
                             </tr>
                         </tbody>
                     </table>
+                    
+                    <div style="text-align: right;">
+                        <pagination-controls id="caa_link" (pageChange)="caselink_page = $event" (pageBoundsCorrection)="caselink_page = $event"></pagination-controls>
+                    </div>
                 </div>
 
             </div>

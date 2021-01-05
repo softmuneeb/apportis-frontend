@@ -13,6 +13,7 @@ import {
     MatInputModule,
     MatTableModule
   } from '@angular/material';
+import { NgxPaginationModule } from 'ngx-pagination';
   
 @NgModule({
     declarations: [
@@ -28,7 +29,8 @@ import {
         MatIconModule,
         MatButtonModule,
         MatInputModule,
-        ApportisCommonModule
+        ApportisCommonModule,
+        NgxPaginationModule
       ]
     ,
     exports: [],

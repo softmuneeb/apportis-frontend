@@ -25,7 +25,9 @@ export class UserListComponent implements OnInit {
   role: string = '';
   status: string = '';
   disColumn: boolean;
-
+  public currentpage: any;
+  public inactive_curPage: any;
+  public active_curpage: any;
   app_user_role: string;
   //Check and item for delete
   deleteConfirm: boolean = false;

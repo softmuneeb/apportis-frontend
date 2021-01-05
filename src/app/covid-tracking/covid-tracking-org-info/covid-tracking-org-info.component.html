@@ -30,7 +30,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let ele of orgList | covidTrackingOrglistSearchfilter:searchText">
+            <tr *ngFor="let ele of orgList | covidTrackingOrglistSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
               <td> {{ele.clinicalOrgName}}</td>
               <td> {{ele.alreadyHaveCovidEnabeled}}</td>
               <td>
@@ -46,6 +46,12 @@
         <div style="text-align: center;" *ngIf="orgList.length == 0">
           <label> {{ 'NoOrgdetails' | translateOrgSpecific }}</label>
         </div>
+
+        <div style="text-align: right;">    
+          <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+      </div>
+
+
       </div>
     </div>
 

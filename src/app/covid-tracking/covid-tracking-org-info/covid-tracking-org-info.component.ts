@@ -14,6 +14,8 @@ import { AddCovidTrackingOrgInfoComponent } from '../add-covid-tracking-org-info
 })
 export class CovidTrackingOrgInfoComponent implements OnInit {
 
+  public currentpage: any;
+
   constructor(private orgService: OrgService,
     private translateOrgSpecific: TranslateOrgSpecificPipe,
     private modalService: NgbModal) { }

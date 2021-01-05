@@ -5,6 +5,7 @@ import { ApportisCommonModule } from '../common';
 import { routing } from './waiting-room.routing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgxPaginationModule } from 'ngx-pagination';
 @NgModule({
   imports: [
     CommonModule,
@@ -12,7 +13,8 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     routing,
     FormsModule,
     ReactiveFormsModule,   
-    NgbModule 
+    NgbModule,
+    NgxPaginationModule
   ],
   declarations: [
     PatientWaitingListComponent]

@@ -22,6 +22,8 @@ export class MoveResourceComponent implements OnInit {
   externalLinkList: any[] = [];
   pushExternalList: any[] = [];
   searchText: any;
+  public currentpage: any;
+  public link_currentpage: any;
 
   constructor(private resourceService: ResourcesService
     , private moveResourceService: MoveResourceService

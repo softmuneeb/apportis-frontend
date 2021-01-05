@@ -7,6 +7,7 @@ import { ApportisCommonModule } from '../common';
 import { EditClinicComponent } from './edit-clinic/edit-clinic.component';
 import { FormsModule } from '@angular/forms';
 import { MatTableModule } from '@angular/material/table';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
     declarations: [
@@ -18,7 +19,8 @@ import { MatTableModule } from '@angular/material/table';
         routing,
         ApportisCommonModule,
         FormsModule,
-        MatTableModule
+        MatTableModule,
+        NgxPaginationModule
     ],
     exports: [],
     providers: [

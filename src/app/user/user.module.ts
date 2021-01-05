@@ -18,6 +18,7 @@ import { EditProfileComponent } from './profile/edit-profile/edit-profile.compon
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { AddGeneralQuestionComponent } from './add-general-question/add-general-question.component';
 import { MyLibraryModule } from '../my-library/my-library.module';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
     declarations: [
@@ -43,7 +44,8 @@ import { MyLibraryModule } from '../my-library/my-library.module';
         ApportisCommonModule,
         NgbModule,
         BsDatepickerModule.forRoot(),
-        MyLibraryModule
+        MyLibraryModule,
+        NgxPaginationModule
     ],
     exports: [ParticipantProfileComponent,AddGeneralQuestionComponent],
     providers: [],

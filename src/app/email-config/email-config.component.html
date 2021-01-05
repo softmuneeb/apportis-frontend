@@ -22,7 +22,7 @@
             </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let element of emailConfigList  ">
+            <tr *ngFor="let element of emailConfigList | paginate: { itemsPerPage: 10, currentPage: currentpage }">
                 <td > {{element.orgName}} </td>
                 <td > {{element.fromName}}</td>
                 <td > {{element.fromEmailAddress }}</td>
@@ -43,6 +43,10 @@
 
 <div align="center" *ngIf="emailConfigList.length == 0">
     {{'NoEmailConfigListFound' | translateOrgSpecific}}
+</div>
+
+<div style="text-align: right;">    
+    <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event" autoHide="true"></pagination-controls>
 </div>
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">

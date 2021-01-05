@@ -13,7 +13,7 @@ export class AnnouncementListComponent implements OnInit {
 
   items: any[] = [];
   announcementList: AnnouncementInfo[]=[];
-
+  currentpage: any;
   deleteConfirm: boolean = false;
   itemTobeDeleted: AnnouncementInfo;
   delete_content_name:String;

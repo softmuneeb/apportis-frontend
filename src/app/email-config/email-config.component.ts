@@ -15,6 +15,7 @@ export class EmailConfigComponent implements OnInit {
   emailConfigList:any=[];
   itemTobeDeleted: any;
   deleteConfirm: boolean = false;
+  public currentpage: any;
   
   constructor(public emailconfigService:EmailConfigService,private modalService: NgbModal,private notifier: NotifierService,private orgSpecificPipe: TranslateOrgSpecificPipe) { }
 

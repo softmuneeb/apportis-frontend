@@ -30,7 +30,7 @@
         </thead>
         <tbody>
 
-            <tr *ngFor="let ele of orgList; index as i">
+            <tr *ngFor="let ele of orgList | paginate: { id: 'org', itemsPerPage: 10, currentPage: currentpage }; index as i">
                 <td> {{ele.clinicalOrgName}}</td>
 
 
@@ -62,6 +62,11 @@
             </tr>
         </tbody>
     </table>
+
+    <div style="text-align: right;">    
+        <pagination-controls id="org" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+    </div>
+
 </div>
 
 

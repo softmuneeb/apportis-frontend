@@ -14,7 +14,7 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 })
 export class ClinicListComponent implements OnInit {
 
-
+  public currentpage: any;
   clinicList: ClinicInfo[]=[];
 
   //confirmation check and item for deleting clinic

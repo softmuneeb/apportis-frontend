@@ -30,7 +30,6 @@ export class ResourcesListComponent implements OnInit {
   foodandshelterList: any[] = [];
   groupfoodandshelterList: any[] = [];
   countyEmergencyInfo: any[] = [];
-  p: number = 1;
   agencyType: any[] = [];
   public selectedagent: number;
   searchText: any;
@@ -40,6 +39,10 @@ export class ResourcesListComponent implements OnInit {
   ishidden: boolean = false;
   externalLinkList: any[] = [];
   isSystemAdmin: boolean = true;
+  public currentpage: any = 1;
+  public doc_currentPage: any = 1;
+  public caselink_page: any = 1;
+  public link_currentpage: any = 1;
 
   constructor(private router: Router,
     private userService: UserService,

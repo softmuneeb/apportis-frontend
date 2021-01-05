@@ -27,6 +27,7 @@ export class PatientListComponent implements OnInit {
   public patientName: string = '';
   public clinicId: number = 0;
   public patientNote: any = [];
+  public currentpage: any;
   layout;
   clTimeout;
 

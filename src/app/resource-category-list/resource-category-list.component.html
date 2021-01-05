@@ -27,7 +27,7 @@
       <div *ngIf="resourceCategoryList.length == 0" style="padding-left: 15px;">
         {{ 'NoRecordsFound' | translateOrgSpecific }}
     </div>
-      <tr *ngFor="let element of resourceCategoryList; let i = index">
+      <tr *ngFor="let element of resourceCategoryList | paginate: { itemsPerPage: 10, currentPage: currentpage }; let i = index">
         <td class="col1"> {{element.categoryName}} </td>
         <td class=" col2"> {{element.description}}</td>
         <td class=" col2" *ngIf="isCaseManagement"> {{element.documentType}}</td>
@@ -49,6 +49,11 @@
       </tr>
     </tbody>
   </table>
+
+  <div style="text-align: right;">    
+    <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+</div>
+
 </div>
 
 <ng-template #add let-modal>

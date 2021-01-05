@@ -5,6 +5,7 @@ import { emailConfigRouting } from './email-config.routing';
 import { EmailConfigComponent } from './email-config.component';
 import { EmailConfigPopupComponent } from './email-config-popup/email-config-popup.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
   imports: [
@@ -12,7 +13,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms'
     ApportisCommonModule,
     emailConfigRouting,
     FormsModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    NgxPaginationModule
   ],
   declarations: [EmailConfigComponent, EmailConfigPopupComponent],
   entryComponents: [EmailConfigPopupComponent]

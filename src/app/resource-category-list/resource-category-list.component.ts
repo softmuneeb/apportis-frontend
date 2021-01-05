@@ -29,6 +29,7 @@ export class ResourceCategoryListComponent implements OnInit {
   isCategoryFromSystem: boolean = false;
   resourceCategoryFromSystemId: number = 0;
 delete_content_name:string;
+public currentpage: any;
   constructor(private resourceCategory: ResourceCategoryListService,
     private modalService: NgbModal,
     private notifier: NotifierService,

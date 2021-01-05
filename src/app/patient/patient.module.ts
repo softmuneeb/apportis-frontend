@@ -10,6 +10,7 @@ import { MatTableModule } from '@angular/material';
 import { ApportisCommonModule } from "../common";
 import { PatientNoteComponent } from './patient-note/patient-note.component';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { NgxPaginationModule } from 'ngx-pagination';
 //import { ClinicianVideoModule } from '../clinician-video/clinician-video.module';
 
 @NgModule({
@@ -25,6 +26,7 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
         ReactiveFormsModule,
         MatTableModule,
         ApportisCommonModule,
+        NgxPaginationModule,
      //   ClinicianVideoModule
         BsDatepickerModule.forRoot()
     ],

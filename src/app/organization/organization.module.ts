@@ -6,6 +6,7 @@ import { MatTableModule } from '@angular/material/table';
 import { OrganizationComponent } from './organization/organization.component';
 import { FormGroup, FormBuilder, Validators, FormControl,ReactiveFormsModule, FormsModule  } from '@angular/forms';
 import { ApportisCommonModule } from "../common";
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
     declarations: [
@@ -18,7 +19,8 @@ import { ApportisCommonModule } from "../common";
         MatTableModule,
         FormsModule,
         ReactiveFormsModule,
-        ApportisCommonModule
+        ApportisCommonModule,
+        NgxPaginationModule
       ]
     ,
     exports: [],

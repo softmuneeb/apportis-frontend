@@ -70,7 +70,7 @@
                 <div *ngIf="resourceList.length == 0" style="padding-left: 15px;">
                   {{ 'NoResource' | translateOrgSpecific }}
                 </div>
-                <tr *ngFor="let element of resourceList | resourceSearchfilter:searchText">
+                <tr *ngFor="let element of resourceList | resourceSearchfilter:searchText | paginate: { id: 'doc', itemsPerPage: 10, currentPage: currentpage }">
                   <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
                   <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.description}}</td>
                   <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.category }}</td>
@@ -81,6 +81,11 @@
                 </tr>
               </tbody>
             </table>
+
+            <div style="text-align: right;">    
+              <pagination-controls id="doc" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+          </div>
+
           </div>
 
         </div>
@@ -110,7 +115,7 @@
                 <div *ngIf="externalLinkList.length == 0" style="padding-left: 15px;">
                   {{ 'NoResource' | translateOrgSpecific }}
                 </div>
-                <tr *ngFor="let element of externalLinkList | resourceSearchfilter:searchText">
+                <tr *ngFor="let element of externalLinkList | resourceSearchfilter:searchText | paginate: { id: 'link', itemsPerPage: 10, currentPage: link_currentpage }">
                   <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
                   <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.description}}</td>
                   <td style="max-width: 12%;" class="d-none d-sm-table-cell"> {{element.category }}</td>
@@ -121,6 +126,11 @@
                 </tr>
               </tbody>
             </table>
+
+            <div style="text-align: right;">    
+              <pagination-controls id="link" (pageChange)="link_currentpage = $event" (pageBoundsCorrection)="link_currentpage = $event"></pagination-controls>
+          </div>
+
           </div>
 
         </div>

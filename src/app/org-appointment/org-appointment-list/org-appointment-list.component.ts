@@ -26,6 +26,7 @@ export class OrgAppointmentListComponent implements OnInit {
     orgAppointmentDetailList: any[] = [];
     appointmentTypeId: string;
     delete_content_name:string;
+    public currentpage: any;
     isExpansionDetailRow = (i: number, row: Object) => row.hasOwnProperty('detailRow');
     expandedElement: any;
     //Check and item for delete

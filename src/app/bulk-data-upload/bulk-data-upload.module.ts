@@ -6,6 +6,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ApportisCommonModule } from '../common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { routing } from './bulk-data-upload.routing';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
   imports: [
@@ -15,6 +16,7 @@ import { routing } from './bulk-data-upload.routing';
       routing,
       FormsModule,
       ReactiveFormsModule,
+      NgxPaginationModule
   ],
   declarations: [BulkDataUploadListComponent, BulkDataUploadComponent],
   entryComponents: [ BulkDataUploadComponent]

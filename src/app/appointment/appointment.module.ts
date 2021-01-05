@@ -16,6 +16,7 @@ import { AppointmentConfirmationPopupComponent } from './appointment-confirmatio
 import { ClinicAdminAppointmentComponent } from './clinic-admin-appointment/clinic-admin-appointment.component';
 import { TooltipModule } from "ngx-tooltip";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
+import { NgxPaginationModule } from "ngx-pagination";
 
 
 @NgModule({
@@ -39,7 +40,8 @@ import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
         MatTooltipModule,
         VideoModule,
         TooltipModule,
-        NgbModule
+        NgbModule,
+        NgxPaginationModule
     ],
     exports: [],
     providers: [

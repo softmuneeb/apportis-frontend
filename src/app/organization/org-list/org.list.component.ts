@@ -17,6 +17,8 @@ export class OrgListComponent implements OnInit {
     clinicalOrgId: any;
     activeinacvtiveFlag:boolean=false;
     IsactiveAlert:boolean=false;
+    public currentpage: any;
+    
     constructor(private userService: UserService, private orgService: OrgService, private router: Router
         , private notifier: NotifierService, private themService: ThemeService, private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 

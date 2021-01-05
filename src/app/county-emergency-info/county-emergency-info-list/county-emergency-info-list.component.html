@@ -42,7 +42,7 @@
             <div style="padding-left: 15px;" *ngIf="countyEmergencydata.length == 0">
               <label> {{ 'Nocountyemergencyinfo' | translateOrgSpecific }}</label>
             </div>
-            <tr *ngFor="let obj of countyEmergencydata | countyEmergencyInfoSearchfilter:searchText ">
+            <tr *ngFor="let obj of countyEmergencydata | countyEmergencyInfoSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
               <td style="width: 100px;">
                 {{obj.countyName}}
               </td>
@@ -69,6 +69,10 @@
           </tbody>
         </table>
        
+        <div style="text-align: right;">    
+          <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+      </div>
+
       </div>
     </div>
 

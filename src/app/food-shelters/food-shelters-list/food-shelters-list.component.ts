@@ -14,6 +14,8 @@ import { FoodSheltersService } from '../food-shelters.service';
 })
 export class FoodSheltersListComponent implements OnInit {
 
+  public currentpage: any;
+
   constructor(private router: Router, private resourceService: ResourcesService,
     private foodShelterServices: FoodSheltersService,
     private modalService: NgbModal,

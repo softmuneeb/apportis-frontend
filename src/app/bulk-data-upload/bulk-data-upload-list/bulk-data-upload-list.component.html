@@ -53,7 +53,7 @@
             <div  style="padding-left: 15px;" *ngIf="uploadDetails.length == 0">
               <label> {{ 'NoUploadDetails' | translateOrgSpecific }}</label>
             </div>
-            <tr *ngFor="let obj of uploadDetails | bulkUploadSearchfilter:searchText ">
+            <tr *ngFor="let obj of uploadDetails | bulkUploadSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
               <td>
                 {{obj.fileName}}
               </td>
@@ -123,6 +123,10 @@
             </tr>
           </tbody>
         </table>
+
+        <div style="text-align: right;">    
+          <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+      </div>
       
       </div>
     </div>

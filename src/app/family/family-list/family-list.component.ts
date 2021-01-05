@@ -23,6 +23,7 @@ export class FamilyListComponent implements OnInit {
   resendInvitationConfirm: boolean = false;
   userData: any = null;
   public noAvailFamilyList: boolean;
+  public currentpage: any;
 
   constructor(private orgSpecificPipe: TranslateOrgSpecificPipe
     , private router: Router

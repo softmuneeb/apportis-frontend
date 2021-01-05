@@ -6,6 +6,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ApportisCommonModule } from '../common';
 import { routing } from './county-emergency-info.routing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
   imports: [
@@ -15,6 +16,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     routing,
     FormsModule,
     ReactiveFormsModule,
+    NgxPaginationModule
   ],
   declarations: [AddCountyEmergencyInfoComponent, CountyEmergencyInfoListComponent],
   entryComponents: [ AddCountyEmergencyInfoComponent,]

@@ -55,7 +55,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let appt of apptList; index as i">
+                    <tr *ngFor="let appt of apptList | paginate: { id: 'schedule', itemsPerPage: 10, currentPage: currentpage }; index as i">
                         <td>
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'mediumDate'}}
                             &nbsp;
@@ -125,6 +125,10 @@
             {{'NoScheduledAppointment' | translateOrgSpecific}}
         </div>
 
+        <div style="text-align: right;">    
+            <pagination-controls id="schedule" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+        </div>
+
     </div>
 
     <div class="tab-pane fade" id="past" role="tabpanel" *ngIf="!caseManagement" aria-labelledby="past-tab">
@@ -146,7 +150,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let appt of pastApptList; index as i">
+                    <tr *ngFor="let appt of pastApptList | paginate: { id: 'past', itemsPerPage: 10, currentPage: past_CurrentPage }; index as i">
                         <td>
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'mediumDate'}}
                             &nbsp;
@@ -192,6 +196,10 @@
             {{'NoPastAppointmentListMsg' | translateOrgSpecific}}
         </div>
 
+        <div style="text-align: right;">    
+            <pagination-controls id="past" (pageChange)="past_CurrentPage = $event" (pageBoundsCorrection)="past_CurrentPage = $event"></pagination-controls>
+        </div>
+
     </div>
     <div class="tab-pane fade" id="cancelled" role="tabpanel" *ngIf="!caseManagement" aria-labelledby="cancelled-tab">
         <div class="container-fluid table-responsive tabel-uniform-style">
@@ -210,7 +218,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let appt of cancelledapptList; index as i">
+                    <tr *ngFor="let appt of cancelledapptList | paginate: { id: 'cancelled', itemsPerPage: 10, currentPage: cancel_CurrentPage }; index as i">
                         <td>
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'mediumDate'}}
                             &nbsp;
@@ -240,6 +248,10 @@
             {{'NoCancelledAppointmentListMsg' | translateOrgSpecific}}
         </div>
 
+        <div style="text-align: right;">    
+            <pagination-controls id="cancelled" (pageChange)="cancel_CurrentPage = $event"  (pageBoundsCorrection)="cancel_CurrentPage = $event"></pagination-controls>
+        </div>
+
     </div>
 
 
@@ -260,7 +272,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let appt of apptList; index as i">
+                    <tr *ngFor="let appt of apptList | paginate: { id: 'case_schedule', itemsPerPage: 10, currentPage: page_schedule }; index as i">
                         <td>
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'mediumDate'}}
                             &nbsp;
@@ -331,6 +343,11 @@
         <div align="center" *ngIf="noAvailAppointment && !showAppointmentBtn ">
             {{'NoScheduledAppointment' | translateOrgSpecific}}
         </div>
+
+        <div style="text-align: right;">    
+            <pagination-controls id="case_schedule" (pageChange)="page_schedule = $event" (pageBoundsCorrection)="page_schedule = $event"></pagination-controls>
+        </div>
+
     </div>
 
     <div class="tab-pane fade" id="past" role="tabpanel" *ngIf="caseManagement" aria-labelledby="past-tab">
@@ -348,7 +365,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let appt of pastApptList; index as i">
+                    <tr *ngFor="let appt of pastApptList | paginate: { id: 'case_past', itemsPerPage: 10, currentPage: page_past }; index as i">
                         <td>
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'mediumDate'}}
                             &nbsp;
@@ -401,6 +418,10 @@
             {{'NoPastAppointmentListMsg' | translateOrgSpecific}}
         </div>
 
+        <div style="text-align: right;">    
+            <pagination-controls id="case_past" (pageChange)="page_past = $event" (pageBoundsCorrection)="page_past = $event"></pagination-controls>
+        </div>
+
     </div>
     <div class="tab-pane fade" id="cancelled" role="tabpanel" *ngIf="caseManagement" aria-labelledby="cancelled-tab">
         <div class="container-fluid table-responsive tabel-uniform-style">
@@ -416,7 +437,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let appt of cancelledapptList; index as i">
+                    <tr *ngFor="let appt of cancelledapptList | paginate: { id: 'case_cancel', itemsPerPage: 10, currentPage: page_cancelled }; index as i">
                         <td>
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'mediumDate'}}
                             &nbsp;
@@ -452,6 +473,10 @@
 
         <div align="center" *ngIf="noCancelAppointment">
             {{'NoCancelledAppointmentListMsg' | translateOrgSpecific}}
+        </div>
+
+        <div style="text-align: right;">    
+            <pagination-controls id="case_cancel" (pageChange)="page_cancelled = $event" (pageBoundsCorrection)="page_cancelled = $event"></pagination-controls>
         </div>
 
     </div>

@@ -16,6 +16,8 @@ import { BulkDataUploadComponent } from '../bulk-data-upload/bulk-data-upload.co
 })
 export class BulkDataUploadListComponent implements OnInit {
 
+  public currentpage: any;
+
   constructor(private modalService: NgbModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
     private dataUploadServices: BulkDataUploadService,

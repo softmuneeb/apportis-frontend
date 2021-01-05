@@ -22,7 +22,7 @@
             <div *ngIf="announcementList.length == 0" style="padding-left: 15px;">
                 {{ 'NoRecordsFound' | translateOrgSpecific }}
             </div>
-            <tr *ngFor="let anList of announcementList; index as i">
+            <tr *ngFor="let anList of announcementList | paginate: { itemsPerPage: 10, currentPage: currentpage }; index as i">
                 <td>
                     <div class="cut-text"> {{anList.title}} </div>
                 </td>
@@ -41,6 +41,11 @@
             </tr>
         </tbody>
     </table>
+
+    <div style="text-align: right;">    
+        <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+    </div>
+
 </div>
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">

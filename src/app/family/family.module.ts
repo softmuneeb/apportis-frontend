@@ -6,6 +6,7 @@ import { FamilyRouting } from './family-routing.module';
 import { FormsModule } from '@angular/forms';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ApportisCommonModule } from '../common';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
   imports: [
@@ -13,7 +14,8 @@ import { ApportisCommonModule } from '../common';
     FamilyRouting,
     FormsModule,
     ApportisCommonModule,
-    NgbModule
+    NgbModule,
+    NgxPaginationModule
   ],
   declarations: [FamilyComponent, FamilyListComponent]
 })

@@ -5,6 +5,7 @@ import { routing } from './resource-category-list.routing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ApportisCommonModule } from '../common';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
   imports: [
@@ -14,6 +15,7 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
     ReactiveFormsModule,
     routing,
     NgbModule,
+    NgxPaginationModule
   ],
   declarations: [
     ResourceCategoryListComponent

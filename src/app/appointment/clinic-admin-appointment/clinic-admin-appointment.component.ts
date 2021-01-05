@@ -30,6 +30,9 @@ export class ClinicAdminAppointmentComponent implements OnInit {
   public is_case_mgmt: boolean = false;
   is_UniversityorSchoolOrg: boolean = false
   private appointmentListUpdate: Subscription;
+  public currentpage: any;
+  public past_CurrentPage: any;
+  public cancel_CurrentPage: any;
 
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
 
