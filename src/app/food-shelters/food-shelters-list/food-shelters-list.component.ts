@@ -53,7 +53,7 @@ export class FoodSheltersListComponent implements OnInit {
       });
   }
   confirmDelete(deleteData) {
-    this.delete_content_name="("+deleteData.agencyName+") ?";
+    this.delete_content_name="("+deleteData.agencyName+") ";
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }
