@@ -47,7 +47,7 @@ export class SigninComponent implements OnInit {
   logoHeight: any ;
   logoWidth: any;
   is_casemanagement: boolean = false;
-
+  resourceFilePath:string;
   constructor(private userService: UserService
     , private fb: FormBuilder
     , private router: Router
@@ -75,6 +75,10 @@ export class SigninComponent implements OnInit {
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
       this.is_casemanagement = res.isCasemanagement;
+      if(this.is_casemanagement){
+        this.Is_Caa = true;
+      }
+      this.resourceFilePath=res.resourceFilePath;
       if(res.loginLogoHeight){
         this.logoHeight = res.loginLogoHeight;
       }
@@ -85,7 +89,7 @@ export class SigninComponent implements OnInit {
       this.orgName = res.clinicalOrgName;
       this.userService.OrgName.next(this.orgName);
       //redaing orgSpecific label json
-      this.readingJson(this.orgName);
+      this.readingJson(this.resourceFilePath);
       if (res.isShowHelpNow == true) {
         this.enableHelpnow = true;
       }
@@ -302,15 +306,13 @@ export class SigninComponent implements OnInit {
   }
   get f() { return this.signinForm.controls; }
 
-  readingJson(orgName) {
-    //reading jason
+  readingJson(resourceFilePath) {
+    //reading json
     var json = Constants.Apportis;
-    if (orgName == Constants.LancasterFairfieldCAA) {
-      json = Constants.CAA;
-      this.Is_Caa = true;
-    }
-    else if(orgName == Constants.OhioUniversityOrgName){
-      json=Constants.Ohio;
+  
+    if(resourceFilePath != "" && resourceFilePath != null  && resourceFilePath != undefined ){
+      json =resourceFilePath;
+
     }
     this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
       this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);

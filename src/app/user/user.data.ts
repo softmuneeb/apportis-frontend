@@ -8,6 +8,7 @@ export interface UserData {
     isCaseManagement:boolean;
     userId: number;
     orgType:string;
+    resourceFilePath:string;
 
 
 }

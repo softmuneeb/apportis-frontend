@@ -66,13 +66,8 @@ export class AppComponent implements OnInit {
   readingJson() {
     //reading jason
     var json = Constants.Apportis;
-    if (this.userService.CurrentUser != undefined && this.userService.CurrentUser.orgName != undefined) {
-      if (this.userService.CurrentUser.orgName == Constants.LancasterFairfieldCAA) {
-        json = Constants.CAA;
-      }
-      else if(this.userService.CurrentUser.orgName == Constants.OhioUniversityOrgName){
-        json=Constants.Ohio;
-      }
+    if (this.userService.CurrentUser != undefined && this.userService.CurrentUser.resourceFilePath != undefined && this.userService.CurrentUser.resourceFilePath != "") {
+        json = this.userService.CurrentUser.resourceFilePath;
       this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
         this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
       });

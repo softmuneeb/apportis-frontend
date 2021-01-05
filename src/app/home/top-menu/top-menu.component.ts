@@ -72,7 +72,7 @@ export class TopMenuComponent implements OnInit {
   logoHeight: any = 50;
   logoWidth: any = 130;
   university_school: boolean = false;
-
+  ResourceFilePath:string;
   isReconnect = false;
   dbSessionId: string;
   //timeout;
@@ -102,12 +102,14 @@ export class TopMenuComponent implements OnInit {
       if (this.userService.getAuthToken()) {
         this.userService.getUserInfo().subscribe((info: any) => {
           if (info) {
+            console.log("info",info);
             if (info.orgType == Constants.University || info.orgType == Constants.School)
               this.university_school = true;
             this.username = info.firstName + ' ' + info.lastName;
             if (this.username.length > 35) {
               this.username = this.username.substring(0, 35);
             }
+            this.ResourceFilePath=info.resourceFilePath?info.resourceFilePath:"";
             this.role = info.roles[0];
             ///get initialize the apportis connection
             if (this.role == Role.Patient || this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Constants.Participants) {
@@ -126,7 +128,7 @@ export class TopMenuComponent implements OnInit {
               }
             }
             //reading Json
-            this.readingJson(this.orgName, info);
+            this.readingJson(this.ResourceFilePath, info);
             // CAA labels
             if (this.is_CaseManagement) {
               this.ClientLabel = Constants.Participants;
@@ -622,15 +624,12 @@ export class TopMenuComponent implements OnInit {
 
   }
 
-  readingJson(orgName, info) {
+  readingJson(resourceFilePath, info) {
     //reading jason
     let promise = new Promise((resolve, reject) => {
       var json = Constants.Apportis;
-      if (orgName == Constants.LancasterFairfieldCAA) {
-        json = Constants.CAA;
-      }
-      else if(orgName == Constants.OhioUniversityOrgName){
-        json=Constants.Ohio;
+      if (resourceFilePath != null && resourceFilePath != undefined  && resourceFilePath != "") {
+        json = resourceFilePath;
       }
       this.http.get("assets/org-translate/" + json + ".json").toPromise().then(data => {
         this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
