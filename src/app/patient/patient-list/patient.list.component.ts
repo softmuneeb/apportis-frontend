@@ -21,6 +21,7 @@ declare var $: any;
   styleUrls: ['./patient.list.component.css']
 })
 export class PatientListComponent implements OnInit {
+  delete_content_name:string;
   public clinicList: any[] = [];
   public patients: any[]=[];
   public patientName: string = '';
@@ -228,6 +229,7 @@ export class PatientListComponent implements OnInit {
 
 
   confirmDelete(patient) {
+      this.delete_content_name="("+patient.firstName+" " + patient.lastName+") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = patient;
   }

@@ -21,6 +21,7 @@ export class EditParticipantProfileComponent implements OnInit {
   modalOption: NgbModalOptions = {};
   userDoclist: any[] = [];
   dob: any;
+  delete_content_name:string;
   userInfo: UserInfo = new UserInfo();
   userId: any = 0;
   countylist: any;
@@ -381,6 +382,7 @@ export class EditParticipantProfileComponent implements OnInit {
     this.deleteConfirm = false;
   }
   confirmDelete(deleteData) {
+    this.delete_content_name="("+deleteData.documentTitle+") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }

@@ -20,7 +20,7 @@ export class ClinicListComponent implements OnInit {
   //confirmation check and item for deleting clinic
   deleteConfirm: boolean = false;
   itemTobeDeleted: ClinicInfo;
-
+  delete_content_name:string;
   constructor(private userService: UserService, private adminService: AdminService, private router: Router, private notifier: NotifierService, private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
   isOrgAdmin(): boolean {
@@ -59,6 +59,7 @@ export class ClinicListComponent implements OnInit {
   }
 
   confirmDelete(clinic: ClinicInfo) {
+    this.delete_content_name="("+clinic.clinicName+") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = clinic;
   }

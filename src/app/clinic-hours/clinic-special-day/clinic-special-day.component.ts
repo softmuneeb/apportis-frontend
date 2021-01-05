@@ -17,7 +17,7 @@ import { ClinicSchedulePopupComponent } from '../clinic-schedule-popup/clinic-sc
   styleUrls: ['./clinic-special-day.component.css']
 })
 export class ClinicSpecialDayComponent implements OnInit {
-
+  delete_content_name:string;
   @Input('clinic')
   set clinic(clinic: any) {
     if (clinic > 0) {
@@ -277,6 +277,7 @@ export class ClinicSpecialDayComponent implements OnInit {
   }
   public deleteSpecialDay(specialDay, e) {
     e.stopPropagation();
+    this.delete_content_name="("+specialDay.name+") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = specialDay.specialDayId;
   }

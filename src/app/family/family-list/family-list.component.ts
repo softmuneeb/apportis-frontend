@@ -14,7 +14,7 @@ declare var $: any;
   styleUrls: ['./family-list.component.css']
 })
 export class FamilyListComponent implements OnInit {
-
+  delete_content_name:string;
   firstName: string = '';
   lastName: string = '';
   familyList: any[] = []; 
@@ -97,6 +97,8 @@ export class FamilyListComponent implements OnInit {
   }
 
   confirmDelete(user: UserInfo) {
+
+    this.delete_content_name="("+user.firstName+" "+user.lastName+") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = user;
   }

@@ -53,6 +53,8 @@ export class EditProfileComponent implements OnInit {
   doctabClicked: boolean = false;
   fullName: string;
   age: string;
+  delete_content_name:string;
+
   constructor(private resourceService: ResourcesService
     , private modalService: NgbModal
     , private route: ActivatedRoute
@@ -342,6 +344,7 @@ export class EditProfileComponent implements OnInit {
     this.deleteConfirm = false;
   }
   confirmDelete(deleteData) {
+    this.delete_content_name="("+deleteData.documentTitle+") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }

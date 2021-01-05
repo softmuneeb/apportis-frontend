@@ -16,7 +16,7 @@ export class AnnouncementListComponent implements OnInit {
 
   deleteConfirm: boolean = false;
   itemTobeDeleted: AnnouncementInfo;
-
+  delete_content_name:String;
   constructor(private announcementService: AnnouncementService, 
     private router: Router, 
     private notifier: NotifierService,
@@ -50,6 +50,7 @@ export class AnnouncementListComponent implements OnInit {
   }
 
   confirmDelete(announcement: AnnouncementInfo) {
+    this.delete_content_name="("+announcement.title+") ?"
     this.deleteConfirm = true;
     this.itemTobeDeleted = announcement;
   }

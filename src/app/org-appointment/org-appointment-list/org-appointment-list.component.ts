@@ -25,7 +25,7 @@ export class OrgAppointmentListComponent implements OnInit {
     orgAppointmentList: any[] = [];
     orgAppointmentDetailList: any[] = [];
     appointmentTypeId: string;
-
+    delete_content_name:string;
     isExpansionDetailRow = (i: number, row: Object) => row.hasOwnProperty('detailRow');
     expandedElement: any;
     //Check and item for delete
@@ -87,6 +87,7 @@ export class OrgAppointmentListComponent implements OnInit {
     }
 
     confirmDelete(element: any) {
+        this.delete_content_name="("+element.appointmentTypeName+") ?";
         this.deleteConfirm = true;
         this.itemTobeDeleted = element.appointmentTypeId;
     }

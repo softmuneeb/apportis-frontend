@@ -19,6 +19,7 @@ export class FoodSheltersListComponent implements OnInit {
     private modalService: NgbModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
     private notifier: NotifierService) { }
+    delete_content_name:string;
   countyId: number = 0;
   agencyType: number = 0;
   deleteConfirm: boolean = false;
@@ -52,6 +53,7 @@ export class FoodSheltersListComponent implements OnInit {
       });
   }
   confirmDelete(deleteData) {
+    this.delete_content_name="("+deleteData.agencyName+") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }

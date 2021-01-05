@@ -18,6 +18,7 @@ export class CovidTrackingDetailsListComponent implements OnInit {
   deleteConfirm = false;
   itemTobeDeleted: any;
   editPatientId: number = 0;
+  delete_content_name:string;
   clientName: string = this.orgSpecificPipe.transform("Patient");
   constructor(private modalService: NgbModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
@@ -72,6 +73,7 @@ export class CovidTrackingDetailsListComponent implements OnInit {
       });
   }
   confirmDelete(deleteData) {
+    this.delete_content_name="("+deleteData.displayName+") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }

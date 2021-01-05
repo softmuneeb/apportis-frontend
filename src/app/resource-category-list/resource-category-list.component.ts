@@ -28,7 +28,7 @@ export class ResourceCategoryListComponent implements OnInit {
   public categoryInfo = new ResourceCategoryDto;
   isCategoryFromSystem: boolean = false;
   resourceCategoryFromSystemId: number = 0;
-
+delete_content_name:string;
   constructor(private resourceCategory: ResourceCategoryListService,
     private modalService: NgbModal,
     private notifier: NotifierService,
@@ -214,6 +214,7 @@ export class ResourceCategoryListComponent implements OnInit {
   }
 
   confirmDelete(deleteData) {
+    this.delete_content_name="("+deleteData.categoryName+") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }

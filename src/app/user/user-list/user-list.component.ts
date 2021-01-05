@@ -32,6 +32,7 @@ export class UserListComponent implements OnInit {
   itemTobeDeleted: UserInfo;
   resendInvitationConfirm: boolean = false;
   userData: any = null;
+  delete_content_name:string;
   roleList: any[];
   statusList: any[] = [{ id: 3, value: 'All' }, { id: 1, value: 'Active' }, { id: 2, value: 'Inactive' }];
   showCol: boolean = true;
@@ -150,6 +151,7 @@ export class UserListComponent implements OnInit {
   }
 
   confirmDelete(user: UserInfo) {
+    this.delete_content_name="("+user.displayName+") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = user;
   }

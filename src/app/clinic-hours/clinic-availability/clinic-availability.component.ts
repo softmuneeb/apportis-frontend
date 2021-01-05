@@ -45,6 +45,7 @@ export class ClinicAvailabilityComponent implements OnInit {
   public deleteConfirm: boolean = false;
   public itemTobeDeleted: any;
   private dialogRef;
+  delete_content_name:string;
   private color: any = 'blue';
   private schedule: any = {};
   delItem: any = {};
@@ -112,6 +113,8 @@ export class ClinicAvailabilityComponent implements OnInit {
 
   public deleteSchedule(schedule, e) {
     e.stopPropagation();
+    this.delete_content_name="("+schedule.name+") ?" ;
+       this.deleteConfirm = true;
     this.deleteConfirm = true;
     this.itemTobeDeleted = schedule.scheduleId;
   }

@@ -22,7 +22,7 @@ export class ResourcesListComponent implements OnInit {
   //check for app user details
   role: string;
   is_Org_or_Cli_admin: boolean = true;
-
+  delete_content_name:string;
   //Check and item for delete
   deleteConfirm: boolean = false;
   itemTobeDeleted: any;
@@ -230,6 +230,7 @@ export class ResourcesListComponent implements OnInit {
       });
   }
   confirmDelete(deleteData) {
+    this.delete_content_name="("+deleteData.documentTitle+") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }

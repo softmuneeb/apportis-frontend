@@ -24,6 +24,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public endDt: Date = new Date();
   sdate: Date;
   edate: Date;
+  delete_content_name:string;
   public schedules: any = [];
   public name: string;
   public isHourly: boolean = false;
@@ -102,6 +103,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   public deleteSchedule(schedule, e) {
     e.stopPropagation();
+    this.delete_content_name="("+schedule.name+") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = schedule.scheduleId;
   }

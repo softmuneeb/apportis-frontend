@@ -24,6 +24,7 @@ export class SpecialDayComponent implements OnInit {
     public isHoliday: boolean = false;
     public name: string;
     public specialDt: Date;
+    delete_content_name:string;
 
     public sdate: Date;
     public events: CalendarEvent[];
@@ -194,6 +195,7 @@ export class SpecialDayComponent implements OnInit {
     }
     public deleteSpecialDay(specialDay, e) {
         e.stopPropagation();
+        this.delete_content_name="("+specialDay.name+") ?";
         this.deleteConfirm = true;
         this.itemTobeDeleted = specialDay.specialDayId;
     }

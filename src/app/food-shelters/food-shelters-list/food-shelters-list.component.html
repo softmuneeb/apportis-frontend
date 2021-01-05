@@ -36,7 +36,7 @@
           <tbody>
           
           <div style="padding-left: 15px;" *ngIf="foodandshelterList.length == 0">
-            <label> {{ 'NoFoodAndShelter' | translateOrgSpecific }}</label>
+            <label> {{ 'NoFoodAndShelter' | translateOrgSpecific }} </label>
           </div>
             <tr *ngFor="let obj of foodandshelterList | foodAndShelterAdminSearchfilter:searchText ">
               <td style="width: 200px;">
@@ -79,7 +79,7 @@
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
   <div style="margin:12px;">
     <div style="margin-left:10px;">
-      <div>{{ 'DeleteAgencyMessage' | translateOrgSpecific }}</div>
+      <div>{{ 'DeleteAgencyMessage' | translateOrgSpecific }} {{delete_content_name}}</div>
     </div>
     <div style="margin-top: 10px;margin-left: 10px;">
       <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
