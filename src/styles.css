@@ -747,3 +747,6 @@ font-size: 17px;
         z-index: 16000 !important;
       }
       
+    .ngx-pagination .current {
+        background: var(--background-primary) !important;
+    }
