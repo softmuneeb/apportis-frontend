@@ -755,6 +755,11 @@ font-size: 17px;
         font-size: 14px !important;
         padding-right: 15px !important;
     }
+    .closebtn,.img-fluid{
+        cursor:pointer !important;
+    }
+
+    
 
     .ngx-pagination a {
         color: var(--background-primary) !important;

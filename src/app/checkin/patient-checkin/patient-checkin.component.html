@@ -14,6 +14,8 @@
       <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="patientCheckinData.clinicId"
         [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]=clinicLabelPlaceHolder
         (change)="getClinicScheduleInfo($event)"></ejs-dropdownlist>
+        <label class="error-label" *ngIf="is_error && !patientCheckinData.clinicId">*
+          {{'PleaseChooseClinic' | translateOrgSpecific}} </label>
       <div style="padding-top: 10px;">
         <div *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && clinicScheduleInfo.scheduleTime">
           <div>
@@ -44,8 +46,7 @@
         </div>
       </div>
 
-      <label class="error-label" *ngIf="is_error && !patientCheckinData.clinicId">*
-        {{'PleaseChooseClinic' | translateOrgSpecific}} </label>
+     
     </div>
     <div class="col-md-3" *ngIf="is_clinician_level_waiting_room">
       <label>{{ 'Clinician' | translateOrgSpecific }}:</label>

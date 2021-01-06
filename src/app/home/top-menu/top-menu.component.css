@@ -168,7 +168,7 @@ margin-bottom: 15px;
 
 .donate-btn{
     width:65px;
-    vertical-align: super;
+    /* vertical-align: super; */
     margin-right: 15px;
 }
 
