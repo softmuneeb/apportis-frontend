@@ -13,13 +13,15 @@ import { ParticipantLibraryAddDocsComponent } from '../participant-library-add-d
 })
 export class ParticipantLibraryComponent implements OnInit {
 
+  public currentpage: any;
+
   constructor(private router: Router,
     private userService: UserService,
     private resourceService: MyLibraryService,
     private modalService: NgbModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
     private notifier: NotifierService) { }
-    delete_content_name:string;
+  delete_content_name: string;
   resourceList: any[] = [];
   deleteConfirm: boolean = false;
   itemTobeDeleted: any;
@@ -80,7 +82,7 @@ export class ParticipantLibraryComponent implements OnInit {
 
   }
   confirmDelete(deleteData) {
-    this.delete_content_name="("+deleteData.documentTitle+") ?";
+    this.delete_content_name = "(" + deleteData.documentTitle + ") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }

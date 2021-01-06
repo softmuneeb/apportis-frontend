@@ -55,7 +55,7 @@
             <div style="padding-left: 15px;" *ngIf="usercovidDetails.length == 0">
               <label> {{ 'NoCovidDetails' | translateOrgSpecific }}</label>
             </div>
-            <tr *ngFor="let obj of usercovidDetails | covidTrackingSearchfilter:searchText ">
+            <tr *ngFor="let obj of usercovidDetails | covidTrackingSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
               <td>
                 {{obj.displayName}}
               </td>
@@ -99,6 +99,10 @@
           </tbody>
         </table>
      
+        <div style="text-align: right;">    
+          <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+      </div>
+
       </div>
     </div>
 

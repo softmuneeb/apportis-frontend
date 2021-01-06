@@ -28,7 +28,7 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let element of resourceList; let i = index">
+      <tr *ngFor="let element of resourceList | paginate: { itemsPerPage: 10, currentPage: currentpage }; let i = index">
         <td class="col1"> {{element.documentTitle}} </td>
         <td class=" col2"> {{element.description}}</td>
         <td class=" col2"> {{element.category}}</td>
@@ -55,6 +55,9 @@
   </table>
   <div align="center" *ngIf="resourceList.length==0" >
     {{'Nodocuments' | translateOrgSpecific}}
+</div>
+<div style="text-align: right;">    
+  <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
 </div>
 </div>
 

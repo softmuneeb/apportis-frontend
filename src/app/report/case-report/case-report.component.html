@@ -79,7 +79,7 @@
           </thead>
           <tbody>
 
-            <tr *ngFor="let rl of reportList; index as i">
+            <tr *ngFor="let rl of reportList | paginate: { itemsPerPage: 10, currentPage: currentpage }; index as i">
               <td>{{rl.participantname}}</td>
               <td> {{rl.age}} </td>
               <td>{{rl.caseType }}</td>
@@ -97,6 +97,10 @@
       <div *ngIf="reportList.length == 0" style="margin:15px;">
         <label>No results found</label>
       </div>
+
+      <div style="text-align: right;">    
+        <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+    </div>
 
     </div>
 

@@ -40,7 +40,7 @@ export class CaseManagerReportComponent implements OnInit {
   assistance: any;
   totalCount: number = 0;
   peopleCountBy: string = Constants.ByBoth;
-
+  public currentpage: any;
 
   constructor(private appointmentService: AppointmentService
     , private reportService: ReportService

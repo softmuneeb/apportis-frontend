@@ -44,7 +44,7 @@ export class EditProfileComponent implements OnInit {
   last_element_call: boolean = true
   //general-tab
   general_question_answer: any[] = [];
-
+  public currentpage: any;
   general_is_answered: boolean = false;
   is_gen_others_choice: boolean = false;
   GenothersReason: any;

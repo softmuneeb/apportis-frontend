@@ -20,6 +20,8 @@ export class CovidTrackingDetailsListComponent implements OnInit {
   editPatientId: number = 0;
   delete_content_name:string;
   clientName: string = this.orgSpecificPipe.transform("Patient");
+  public currentpage: any;
+  
   constructor(private modalService: NgbModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
     private covidTrackingServices: CovidTrackingService

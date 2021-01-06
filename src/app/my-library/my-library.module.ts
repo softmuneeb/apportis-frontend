@@ -7,6 +7,7 @@ import { ParticipantLibraryAddDocsComponent } from './participant-library-add-do
 import { ApportisCommonModule } from '../common';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { NgxPaginationModule } from 'ngx-pagination';
 
 @NgModule({
   imports: [
@@ -17,7 +18,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     ApportisCommonModule,
     FormsModule,
     ReactiveFormsModule,
-
+    NgxPaginationModule
   ],
   declarations: [ParticipantLibraryComponent, ParticipantLibraryAddDocsComponent],
   // bootstrap: [ResourcesListComponent,],

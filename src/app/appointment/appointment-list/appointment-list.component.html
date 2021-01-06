@@ -136,15 +136,14 @@
                     </tr>
                 </tbody>
             </table>
-
-            <div style="text-align: right;">    
-                <pagination-controls id="schedule" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
-            </div>
-
         </div>
 
         <div align="center" *ngIf="apptList.length==0 ">
             {{'NoAppointmentListMsg' | translateOrgSpecific}}
+        </div>
+
+        <div style="text-align: right;">    
+            <pagination-controls id="schedule" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
         </div>
 
     </div>
