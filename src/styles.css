@@ -750,3 +750,16 @@ font-size: 17px;
     .ngx-pagination .current {
         background: var(--background-primary) !important;
     }
+
+    .ngx-pagination {
+        font-size: 14px !important;
+        padding-right: 15px !important;
+    }
+
+    .ngx-pagination a {
+        color: var(--background-primary) !important;
+    }
+
+
+  
+    
