@@ -15,8 +15,12 @@
 
 
 .gobtn{
-    margin-top: 44px;
-}
+    margin-top: 20px;
+  }
+  .form-group{
+   margin-bottom: 0.1rem !important;
+ }
+
 
 .submitBtn{
      text-align: end;

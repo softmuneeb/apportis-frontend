@@ -97,10 +97,13 @@
       }  
 
 
- .gobtn{
-   margin-top: 40px;
- }
-
+      .gobtn{
+        margin-top: 20px;
+      }
+      .form-group{
+       margin-bottom: 0.1rem !important;
+     }
+   
  .rightSlideborder{
   border-right: solid;
   border-right-color: var(--background-primary);
