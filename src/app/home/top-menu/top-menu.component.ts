@@ -48,7 +48,7 @@ export class TopMenuComponent implements OnInit {
   private sessionId;
   private appointmentId;
   profileImageUrl: any;
-  orgLogoImageUrl: string;
+  orgLogoImageUrl: string='../../assets/logo.png';
   public isHelpNowRequested: boolean = false;
   is_university: boolean = false;
   public secondShotDetailsavailable: boolean = false;
