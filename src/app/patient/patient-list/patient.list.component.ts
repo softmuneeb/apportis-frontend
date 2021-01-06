@@ -246,7 +246,8 @@ export class PatientListComponent implements OnInit {
           this.isCaseManagement = true;
         }
         this.appUserdata = info;
-        this.role = info.roles[0];
+        debugger;
+        this.role = this.translateOrgSpecific.transform(info.roles[0]);
       }
     });
   }
