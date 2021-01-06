@@ -759,7 +759,9 @@ font-size: 17px;
         cursor:pointer !important;
     }
 
-    
+    .chartjs-render-monitor{
+        cursor: pointer !important
+    }
 
     .ngx-pagination a {
         color: var(--background-primary) !important;
