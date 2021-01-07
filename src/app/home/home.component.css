@@ -22,7 +22,7 @@
   overflow-y: hidden;
   overflow-x: hidden;
   background:var(--background-primary);
-  border-right: 1px solid #e2e2e2;
+  /* border-right: 1px solid #e2e2e2; */
   -moz-transition: all 0.5s;
   -webkit-transition: all 0.5s;
   transition: all 0.5s;

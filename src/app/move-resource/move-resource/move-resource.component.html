@@ -61,7 +61,7 @@
                   <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific }}</th>
                   <th scope="col" class="d-none d-sm-table-cell">{{ 'Category' | translateOrgSpecific }}</th>
                   <th scope="col" class="col6">
-                    <input *ngIf="resourceList.length>0" type="checkbox" name="select" class="chk-box"
+                    <input *ngIf="resourceList.length>0" type="checkbox" name="select" class="chk-box regular-checkbox"
                       (change)="onSelectAll()" [checked]="selectAll">
                   </th>
                 </tr>
@@ -75,7 +75,7 @@
                   <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.description}}</td>
                   <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.category }}</td>
                   <td style="width: 100px; " class="col6">
-                    <input type="checkbox" name="move" [(ngModel)]="element.checked" class="chk-box"
+                    <input type="checkbox" name="move" [(ngModel)]="element.checked" class="chk-box regular-checkbox"
                       (change)="checkBoxClick(element)">
                   </td>
                 </tr>
@@ -106,7 +106,7 @@
                   <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific }}</th>
                   <th scope="col" class="d-none d-sm-table-cell">{{ 'Category' | translateOrgSpecific }}</th>
                   <th scope="col" class="col6">
-                    <input *ngIf="resourceList.length>0" type="checkbox" name="select" class="chk-box"
+                    <input *ngIf="resourceList.length>0" type="checkbox" name="select" class="chk-box regular-checkbox "
                       (change)="onSelectAllExternalLink()" [checked]="selectAllExternalLink">
                   </th>
                 </tr>
@@ -120,7 +120,7 @@
                   <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.description}}</td>
                   <td style="max-width: 12%;" class="d-none d-sm-table-cell"> {{element.category }}</td>
                   <td style="width: 100px; " class="col6">
-                    <input type="checkbox" name="move" [(ngModel)]="element.checked" class="chk-box"
+                    <input type="checkbox" name="move" [(ngModel)]="element.checked" class="chk-box regular-checkbox"
                       (change)="selectExternalLink(element)">
                   </td>
                 </tr>

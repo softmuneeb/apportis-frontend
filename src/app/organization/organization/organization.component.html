@@ -60,7 +60,7 @@
         </div>
         <div class="col-md-6 form-group">
             <input type="checkbox" name="clientNote" [(ngModel)]="isEnableClientMap" (change)="checkboxChange()"
-                class="chk-box">
+                class="chk-box regular-checkbox">
         </div>
     </div>
     <div class="row" *ngIf="hospital_orgtype_id == organizationTypeId">
@@ -83,7 +83,7 @@
                 for="isClientAppointmentBook">{{'ClientAppointment' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group">
-            <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box">
+            <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box regular-checkbox">
         </div>
     </div>
     <div class="row">
@@ -111,7 +111,7 @@
             <label class="control-label label-page">{{'AcceptDonation' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group">
-            <input type="checkbox" name="donation" [(ngModel)]="isEnableDonation" class="chk-box">
+            <input type="checkbox" name="donation" [(ngModel)]="isEnableDonation" class="chk-box regular-checkbox">
         </div>
     </div>
     <div class="row"
@@ -132,7 +132,7 @@
             <label class="control-label label-page">{{'EnableSponsorLogo' | translateOrgSpecific}} </label>
         </div>
         <div class="col-md-6">
-            <input type="checkbox" name="sponsor" [(ngModel)]="isEnableSponsor" class="chk-box">
+            <input type="checkbox" name="sponsor" [(ngModel)]="isEnableSponsor" class="chk-box regular-checkbox">
         </div>
     </div>
 

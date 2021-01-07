@@ -65,13 +65,20 @@
                 <div style="padding-top: 0.9rem;">
 
                     <div style="float: left; padding-right: 1.5rem;">
-                        <input type="checkbox" name="hour" [(ngModel)]="isHoliday" class="chk-box"
-                            tabindex="3">{{ 'Holiday' | translateOrgSpecific }}
+                        <input type="checkbox" name="hour" [(ngModel)]="isHoliday"  class="chk-box regular-checkbox"
+                            tabindex="3"> <span>
+                                {{ 'Holiday' | translateOrgSpecific }}
+                            </span>
 
                     </div>
                     <div>
                         <input type="checkbox" name="hour" (change)="hourlyChange()" [(ngModel)]="isHourly"
-                            class="chk-box" tabindex="4">{{ 'Hourly' | translateOrgSpecific }}
+                            class="chk-box regular-checkbox" tabindex="4">
+                            <span>
+                                {{ 'Hourly' | translateOrgSpecific }}
+                            </span>
+                            
+                            
 
                     </div>
                 </div>

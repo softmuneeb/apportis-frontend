@@ -124,7 +124,7 @@
         </span>
       </div>
     </div>
-    <div class="row flyoutBody" id="rowbody">
+    <div class="row flyoutBody label-font-size" id="rowbody">
       <div class="col-md-11 form-group" *ngIf="isCountyFilter">
         <label class="control-label labels">{{'County' | translateOrgSpecific }}</label>
         <multi-select-dropdown MultiSelectRequired #county="ngModel" name="county" [textField]="'name'"

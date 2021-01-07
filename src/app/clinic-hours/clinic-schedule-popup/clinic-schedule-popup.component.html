@@ -2,14 +2,14 @@
     <span class="popupHeading"><b>{{ 'AddSchedule' | translateOrgSpecific }}</b></span>
     <div style="border-bottom: 1px solid #ddd"></div>
     <div style="margin-top:10px;" *ngIf="!hideWeekDays">
-        <input type="checkbox" name="sunday" [value]="true" [(ngModel)]="sun"
+        <input type="checkbox" name="sunday" [value]="true" [(ngModel)]="sun" class="regular-checkbox"
             style="font-size:13px;margin-right: 5px;">Sun
-        <input type="checkbox" name="monday" [value]="true" [(ngModel)]="mon" class="week-chk">Mon
-        <input type="checkbox" name="tueday" [value]="true" [(ngModel)]="tue" class="week-chk">Tue
-        <input type="checkbox" name="wednesday" [value]="true" [(ngModel)]="wed" class="week-chk">Wed
-        <input type="checkbox" name="thursday" [value]="true" [(ngModel)]="thu" class="week-chk">Thu
-        <input type="checkbox" name="friday" [value]="true" [(ngModel)]="fri" class="week-chk">Fri
-        <input type="checkbox" name="saturday" [value]="true" [(ngModel)]="sat" class="week-chk">Sat
+        <input type="checkbox" name="monday" [value]="true" [(ngModel)]="mon" class="week-chk regular-checkbox">Mon
+        <input type="checkbox" name="tueday" [value]="true" [(ngModel)]="tue" class="week-chk regular-checkbox">Tue
+        <input type="checkbox" name="wednesday" [value]="true" [(ngModel)]="wed" class="week-chk regular-checkbox">Wed
+        <input type="checkbox" name="thursday" [value]="true" [(ngModel)]="thu" class="week-chk regular-checkbox">Thu
+        <input type="checkbox" name="friday" [value]="true" [(ngModel)]="fri" class="week-chk regular-checkbox">Fri
+        <input type="checkbox" name="saturday" [value]="true" [(ngModel)]="sat" class="week-chk regular-checkbox">Sat
 
     </div>
 
@@ -38,7 +38,7 @@
         </span>
     </div>
 
-    <div [ngStyle]="{'marginTop': (!showMessage && !showOverlappingMessage)?'40px':'10px'}">
+    <div [ngStyle]="{'marginTop': (!showMessage && !showOverlappingMessage)?'40px':'10px'}" style="text-align: right;">
         <div style="display:inline-block;width:54px;">
             <button class="btn btn-apportis-primary-theme btn-block"
                 (click)="addSchedule()">{{ 'Add' | translateOrgSpecific  }}</button>

@@ -61,7 +61,7 @@
 
   </div>
   <hr *ngIf="isCaseManagement">
-  <div class="patient-header row align-top" style="padding-right: 10px;">
+  <div class="patient-header row align-top label-font-size" style="padding-right: 10px;">
     <div class="col-md-3  " *ngIf="!is_client && !isCaseManagement">
       <label>{{ 'Client' | translateOrgSpecific }}:</label>
       <ejs-dropdownlist [dataSource]='patients' [(ngModel)]="patientId"
@@ -72,7 +72,7 @@
 
 
     <div class="col-md-3">
-      <label class="control-label" for="role">{{'Clinics' | translateOrgSpecific}}:</label>
+      <label class="control-label " for="role">{{'Clinics' | translateOrgSpecific}}:</label>
       <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
         [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]=clinicLabelPlaceHolder
         (change)="getClinicAppointmentType($event)"></ejs-dropdownlist>
@@ -145,7 +145,7 @@
     </div>
     <div class="col-md-3 form-group" *ngIf="is_UniversityorSchoolOrg">
       <div style="float: left; padding-top: 3px; padding-right: 7px;">
-        <input type="checkbox" name="virtual" [(ngModel)]="isVirtual" class="chk-box">
+        <input type="checkbox" name="virtual" [(ngModel)]="isVirtual" class="chk-box regular-checkbox">
       </div>
       <div>
         <label style="font-size: 16px; padding-bottom: .3rem; ">
@@ -164,7 +164,7 @@
       <span>{{'Appointment' | translateOrgSpecific }}</span>
     </div>
   </div>
-  <div class="patient-header align-top" style="padding-right: 10px;">
+  <div class="patient-header align-top label-font-size" style="padding-right: 10px;">
     <div class="row">
       <div class="col-md-4  ">
         <label>{{ 'Client' | translateOrgSpecific }}:</label>
@@ -174,7 +174,7 @@
       </div>
 
       <div class="col-md-4">
-        <label class="control-label" for="role">{{'Clinics' | translateOrgSpecific}}:</label>
+        <label class="control-label " for="role">{{'Clinics' | translateOrgSpecific}}:</label>
         <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
           [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]=clinicLabelPlaceHolder
           (change)="getClinicAppointmentType($event)"></ejs-dropdownlist>
@@ -250,7 +250,7 @@
     </div>
     <div class="col-md-3 form-group" *ngIf="is_UniversityorSchoolOrg">
       <div style="float: left; padding-bottom: 3px; padding-right: 7px;">
-        <input type="checkbox" name="virtual" [(ngModel)]="isVirtual" class="chk-box">
+        <input type="checkbox" name="virtual" [(ngModel)]="isVirtual" class="chk-box regular-checkbox">
       </div>
       <div>
         <label style="font-size: 16px; padding-bottom: .3rem;">

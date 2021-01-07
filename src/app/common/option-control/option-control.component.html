@@ -40,7 +40,7 @@
     <div *ngFor="let option of options">
 
       <label style="font-size: 16px; padding-bottom: .3rem;" [ngClass]="{'color-checked':option.isChecked}">
-        <input type="checkbox" name="{{option.issueQuestionId}}" [(ngModel)]="option.isChecked"
+        <input type="checkbox" name="{{option.issueQuestionId}}" [(ngModel)]="option.isChecked" class="regular-checkbox"
           (change)="onChange(option,'Check')"> {{option.answerText}}
       </label> <br>
       <div *ngIf="option.isShow">
