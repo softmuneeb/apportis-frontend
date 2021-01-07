@@ -1,32 +1,9 @@
-.padright{
-    padding-right: 10px!important;
-    }
-    
-    .margintop{
-        margin-top: 0px!important;
-        } 
-    
+
         .heading{
             font-weight: bold;
             font-size: 14px;
         }
-    
 
-        @media (max-width: 1024px) {
-            .margintop{
-                margin-top: 5px!important;
-                }
-        }
-        @media (max-width: 768px) {
-            .margintop{
-                margin-top: 5px!important;
-                }
-        }
-        @media (max-width: 1260px) {
-            .margintop{
-                margin-top: 6px!important;
-                }
-        }
     .source-img{
         height: 1.4vw;
     width: 1.4vw;

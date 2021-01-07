@@ -43,7 +43,8 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let appt of apptList | paginate: { id: 'schedule', itemsPerPage: 10, currentPage: currentpage }; index as i">
+                    <tr
+                        *ngFor="let appt of apptList | paginate: { id: 'schedule', itemsPerPage: 10, currentPage: currentpage }; index as i">
                         <td>
                             {{ appt.appointmentDt | date }}
                         </td>
@@ -75,14 +76,21 @@
                             </div>
                         </td>
                         <td>
-                            <span class="padright">
-                                <button *ngIf="appt.isActive" class="btn btn-apportis-tertiary btn-sm  grid-btn"
-                                    style="width: 100px !important; margin-right: 5px !important;"
-                                    (click)="editAppointment(appt);">Edit</button>
-                                <button class="btn btn-apportis-tertiary btn-sm  grid-btn margintop "
-                                    style="width: 100px !important;" (click)="cancelAppointment(appt);">Cancel</button>
 
-                            </span>
+                            <div style="width: 250px;">
+                                <div style="float: left; padding-right: 5px;padding-bottom: 5px;  ">
+                                    <button *ngIf="appt.isActive" class="btn btn-apportis-tertiary btn-sm  grid-btn"
+                                        style="width: 100px !important; margin-right: 5px !important;"
+                                        (click)="editAppointment(appt);"> {{ 'Edit' | translateOrgSpecific}}</button>
+                                </div>
+                                <div>
+                                    <button class="btn btn-apportis-tertiary btn-sm  grid-btn  "
+                                        style="width: 100px !important;" (click)="cancelAppointment(appt);"> {{ 'Cancel'
+                                        | translateOrgSpecific}}</button>
+
+                                </div>
+                            </div>
+
 
 
 
@@ -97,8 +105,9 @@
             {{'NoAppointmentListMsg' | translateOrgSpecific}}
         </div>
 
-        <div style="text-align: right;">    
-            <pagination-controls id="schedule" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+        <div style="text-align: right;">
+            <pagination-controls id="schedule" (pageChange)="currentpage = $event"
+                (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
         </div>
 
     </div>
@@ -124,7 +133,8 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let appt of pastApptList | paginate: { id: 'past', itemsPerPage: 10, currentPage: past_CurrentPage }; index as i">
+                    <tr
+                        *ngFor="let appt of pastApptList | paginate: { id: 'past', itemsPerPage: 10, currentPage: past_CurrentPage }; index as i">
                         <td>
                             {{ appt.appointmentDt | date }}
                         </td>
@@ -181,8 +191,9 @@
             {{'NoPastAppointmentListMsg' | translateOrgSpecific}}
         </div>
 
-        <div style="text-align: right;">    
-            <pagination-controls id="past" (pageChange)="past_CurrentPage = $event" (pageBoundsCorrection)="past_CurrentPage = $event"></pagination-controls>
+        <div style="text-align: right;">
+            <pagination-controls id="past" (pageChange)="past_CurrentPage = $event"
+                (pageBoundsCorrection)="past_CurrentPage = $event"></pagination-controls>
         </div>
 
     </div>
@@ -200,13 +211,14 @@
                         <th scope="col">{{'ClientName' | translateOrgSpecific}}</th>
                         <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
                         <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
-                        <th scope="col" *ngIf="!is_UniversityorSchoolOrg">{{'Source' | translateOrgSpecific}}</th>
+                        <th scope="col" *ngIf="!is_UniversityorSchoolOrg" class="d-none d-sm-table-cell">{{'Source' | translateOrgSpecific}}</th>
                         <th scope="col" *ngIf="is_UniversityorSchoolOrg">{{'Type' | translateOrgSpecific}}</th>
 
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let appt of cancelledapptList | paginate: { id: 'cancelled', itemsPerPage: 10, currentPage: cancel_CurrentPage }; index as i">
+                    <tr
+                        *ngFor="let appt of cancelledapptList | paginate: { id: 'cancelled', itemsPerPage: 10, currentPage: cancel_CurrentPage }; index as i">
                         <td>
                             {{ appt.appointmentDt | date }}
                         </td>
@@ -226,7 +238,7 @@
                         </td>
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
-                        <td *ngIf="!is_UniversityorSchoolOrg"> {{appt.source | translateOrgSpecific}}</td>
+                        <td *ngIf="!is_UniversityorSchoolOrg" class="d-none d-sm-table-cell"> {{appt.source | translateOrgSpecific}}</td>
                         <td *ngIf="is_UniversityorSchoolOrg">
                             <div *ngIf=!appt.isVirtual>
                                 {{ 'FtoF' | translateOrgSpecific}}
@@ -246,8 +258,9 @@
             {{'NoCancelledAppointmentListMsg' | translateOrgSpecific}}
         </div>
 
-        <div style="text-align: right;">    
-            <pagination-controls id="cancelled" (pageChange)="cancel_CurrentPage = $event" (pageBoundsCorrection)="cancel_CurrentPage = $event"></pagination-controls>
+        <div style="text-align: right;">
+            <pagination-controls id="cancelled" (pageChange)="cancel_CurrentPage = $event"
+                (pageBoundsCorrection)="cancel_CurrentPage = $event"></pagination-controls>
         </div>
 
     </div>
@@ -261,11 +274,11 @@
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="delete()">{{'Confirm' | translateOrgSpecific}}</button>
+                class="btn btn-apportis-primary-theme btn-block" (click)="delete()">{{'Confirm' |
+                translateOrgSpecific}}</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block" appTeme
-                (click)="cancelDelete()">{{'Cancel' | translateOrgSpecific}}</button>
+                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{'Cancel' |
+                translateOrgSpecific}}</button>
         </div>
     </div>
 </div>
