@@ -43,6 +43,7 @@ export class ResourcesListComponent implements OnInit {
   public doc_currentPage: any = 1;
   public caselink_page: any = 1;
   public link_currentpage: any = 1;
+  public food_currentPage: any;
 
   constructor(private router: Router,
     private userService: UserService,

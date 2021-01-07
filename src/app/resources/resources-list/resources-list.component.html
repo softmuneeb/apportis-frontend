@@ -296,12 +296,12 @@
                                             {{'Eligibility' | translateOrgSpecific}}</th>
                                     </tr>
                                 </thead>
-                                <tbody *ngFor="let list of groupfoodandshelterList">
+                                <tbody *ngFor="let list of groupfoodandshelterList  | foodShelterSearchfilter:searchfsText | paginate: { id: 'food', itemsPerPage: 3, currentPage: food_currentPage }">
                                     <tr>
                                         <td colspan="6" style="color: red;background-color: white;">{{list.name}}</td>
 
                                     </tr>
-                                    <tr *ngFor="let value of list.values| foodShelterSearchfilter:searchfsText ">
+                                    <tr *ngFor="let value of list.values">
                                         <td>
                                             {{ value.agencyName}}<br>
                                             {{value.websiteUrl}}
@@ -318,6 +318,10 @@
                                 </tbody>
 
                             </table>
+
+                            <div style="text-align: right;">    
+                                <pagination-controls id="food" (pageChange)="food_currentPage = $event"  (pageBoundsCorrection)="food_currentPage = $event"></pagination-controls>
+                            </div>
 
                         </div>
                     </div>
