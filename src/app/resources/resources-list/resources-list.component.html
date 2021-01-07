@@ -111,7 +111,7 @@
                     </table>
 
                     <div style="text-align: right;">    
-                        <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+                        <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event" autoHide="resourceList.length == 0 ? true : false"></pagination-controls>
                     </div>
 
                 </div>
@@ -183,7 +183,7 @@
                     </table>
 
                     <div style="text-align: right;">    
-                        <pagination-controls id="link" (pageChange)="link_currentpage = $event" (pageBoundsCorrection)="link_currentpage = $event"></pagination-controls>
+                        <pagination-controls id="link" (pageChange)="link_currentpage = $event" (pageBoundsCorrection)="link_currentpage = $event" autoHide="externalLinkList.length == 0 ? true : false"></pagination-controls>
                     </div>
 
                 </div>
@@ -320,7 +320,7 @@
                             </table>
 
                             <div style="text-align: right;">    
-                                <pagination-controls id="food" (pageChange)="food_currentPage = $event"  (pageBoundsCorrection)="food_currentPage = $event"></pagination-controls>
+                                <pagination-controls id="food" (pageChange)="food_currentPage = $event"  (pageBoundsCorrection)="food_currentPage = $event" autoHide="groupfoodandshelterList.length == 0 ? true : false"></pagination-controls>
                             </div>
 
                         </div>
@@ -407,7 +407,7 @@
                     </table>
 
                     <div style="text-align: right;">    
-                        <pagination-controls id="caa_doc" (pageChange)="doc_currentPage = $event"  (pageBoundsCorrection)="doc_currentPage = $event"></pagination-controls>
+                        <pagination-controls id="caa_doc" (pageChange)="doc_currentPage = $event"  (pageBoundsCorrection)="doc_currentPage = $event" autoHide="resourceList.length == 0 ? true : false"></pagination-controls>
                     </div>
 
                 </div>
@@ -476,7 +476,7 @@
                     </table>
                     
                     <div style="text-align: right;">
-                        <pagination-controls id="caa_link" (pageChange)="caselink_page = $event" (pageBoundsCorrection)="caselink_page = $event"></pagination-controls>
+                        <pagination-controls id="caa_link" (pageChange)="caselink_page = $event" (pageBoundsCorrection)="caselink_page = $event" autoHide="externalLinkList.length == 0 ? true : false"></pagination-controls>
                     </div>
                 </div>
 

@@ -99,7 +99,7 @@
       </div>
 
       <div style="text-align: right;">    
-        <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+        <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event" autoHide="reportList.length == 0 ? true : false"></pagination-controls>
     </div>
 
     </div>
