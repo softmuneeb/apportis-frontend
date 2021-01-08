@@ -33,7 +33,7 @@
              [(ngModel)]="email" >
         </div>
         <div class="col-md-3">
-          <button class="btn btn-sm float-right btn-apportis-tertiary" (click)=invite()
+          <button class="btn btn-sm float-right btn-apportis-tertiary inviteBtnDiv" (click)=invite() style="margin-top: 7px;"
             [disabled]="inviteForm.invalid">
             {{'Invite' | translateOrgSpecific}}</button>
         </div>

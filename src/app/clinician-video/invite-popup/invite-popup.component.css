@@ -38,3 +38,9 @@
     overflow-y: scroll;
     overflow-x: hidden;
   }
+
+  @media (max-width: 768px ) { 
+    .inviteBtnDiv{
+      font-size: 13px !important;
+    }
+  }
