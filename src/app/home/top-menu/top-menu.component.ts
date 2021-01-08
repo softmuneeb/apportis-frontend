@@ -102,7 +102,6 @@ export class TopMenuComponent implements OnInit {
       if (this.userService.getAuthToken()) {
         this.userService.getUserInfo().subscribe((info: any) => {
           if (info) {
-            console.log("info",info);
             if (info.orgType == Constants.University || info.orgType == Constants.School)
               this.university_school = true;
             this.username = info.firstName + ' ' + info.lastName;

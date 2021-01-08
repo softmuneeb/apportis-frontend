@@ -242,7 +242,6 @@ export class UserService {
   }
 
   getLicenseInfoById(id: number) {
-    console.log(id, 'id')
     return this.http.get(this.userApiUrl + "/licenseInfo?licenseInfoId=" + id);
   }
 
