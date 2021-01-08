@@ -8,7 +8,7 @@
   <div class="container-fluid mt-4 form-group" >
     <div class="row">
       <div class="col-md-2 form-group required">
-        <label class="control-label" for="name">{{'Name' | translateOrgSpecific}}</label>
+        <label class="control-label  label-page" for="name">{{'Name' | translateOrgSpecific}}</label>
       </div>
       <div class="col-md-4 form-group">
         <input name="name" type="text" class="form-control-theme textbox-height-class textwidth"  id="name"
@@ -20,7 +20,7 @@
 
     <div class="row">
       <div class="col-md-2 form-group " >
-        <label class="control-label" for="appointmentTypes">{{'AppointmentTypes' | translateOrgSpecific}}</label>
+        <label class="control-label  label-page" for="appointmentTypes">{{'AppointmentTypes' | translateOrgSpecific}}</label>
       </div>
       <div class="col-md-4 form-group" >
         <multi-select-dropdown MultiSelectRequired name="appointmentTypes" [textField]="'appointmentTypeName'"
@@ -33,7 +33,7 @@
     </div>
     <div class="row"  *ngIf="showClientBook">
       <div class="col-md-2 form-group " >
-        <label class="control-label" for="isClientAppointmentBook">{{'ClientAppointment' | translateOrgSpecific}}</label>
+        <label class="control-label  label-page" for="isClientAppointmentBook">{{'ClientAppointment' | translateOrgSpecific}}</label>
       </div>
       <div class="col-md-4 form-group" >
         <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box regular-checkbox" >
@@ -42,7 +42,7 @@
     </div>
     <div class="row">
       <div class="col-md-2 form-group required" >
-        <label class="control-label" for="address">{{'Address' | translateOrgSpecific}}</label>
+        <label class="control-label  label-page" for="address">{{'Address' | translateOrgSpecific}}</label>
       </div>
       <div class="col-md-4 form-group">
         <input name="address" type="text" class="form-control-theme textbox-height-class textwidth" id="address" #addressEl required

@@ -57,9 +57,9 @@
         *ngIf="role == ClinicianLabel && !is_CaseManagement && !university_school" [(ngModel)]="isReadyForEmergency" style="margin-left:0px;"
         [checked]="false">
         <span *ngIf="!isReadyForEmergency "
-          style="font-size:13px; display: inline-block; width: 80px; text-align: center;">{{'NotAvailable' | translateOrgSpecific}}</span>
+          style="font-size:14px; display: inline-block; width: 90px; text-align: center;">{{'NotAvailable' | translateOrgSpecific}}</span>
         <span *ngIf="isReadyForEmergency "
-          style="font-size:13px; display: inline-block; width: 80px; text-align: center;">{{'Available' | translateOrgSpecific}}</span>
+          style="font-size:14px; display: inline-block; width: 90px; text-align: center;">{{'Available' | translateOrgSpecific}}</span>
       </mat-slide-toggle>
 
 
