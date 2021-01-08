@@ -277,3 +277,19 @@ max-height: 80px;
   font-size:18px;
   cursor: pointer;
 }
+
+
+
+
+
+@media (min-width: 576px){
+
+  ::ng-deep .modal-dialog {
+    max-width: 671px;
+}
+}
+::ng-deep .modal-open .modal{
+overflow-y: hidden;
+overflow-x: hidden;
+}
+

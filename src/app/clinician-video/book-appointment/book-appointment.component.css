@@ -83,3 +83,12 @@
   border-right: none;
   transform: rotate(-45deg);
 }
+.popup-scroll{
+    overflow-y: scroll !important;
+    height: 650px !important;
+    
+    }
+
+  .bottom-space{
+      padding-bottom: 5px;
+  }  
