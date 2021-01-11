@@ -14,12 +14,8 @@
       <div class="col-md-1 " id="leftslide" style="font-size:18px;cursor: pointer;padding-top: 8px">
         <img src="../../assets/filter.png" width="20px" height="20px" type="button"
           style="float: right;">
-
       </div>
-
-
     </div>
-
     <div class="container-fluid  tabel-uniform-style">
       <div>
       <table class="table table-striped table-sm ">
@@ -32,9 +28,6 @@
           </tr>
         </thead>
         <tbody>
-          <div  *ngIf="familyList.length == 0 " style="padding-left: 15px;">
-            {{'NoRecordsFound' | translateOrgSpecific}}
-        </div>
           <tr *ngFor="let ulObj of familyList | paginate: { itemsPerPage: 10, currentPage: currentpage }; index as i">
             <td> {{ulObj.firstName}} {{ulObj.lastName}} </td>
             <td> {{ulObj.email}} </td>
@@ -57,17 +50,15 @@
         </tbody>
       </table>
 
+      <div  *ngIf="familyList.length == 0 " style="text-align: center;">
+        {{'NoRecordsFound' | translateOrgSpecific}}
+    </div>
+
       <div style="text-align: right;" *ngIf="familyList.length > 0">    
         <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
     </div>
-
     </div>
-
-  
-
     </div>
-
-
   </div>
 
   <div class="nopadding" id="navInfo" style="float: right;background-color: #eae9e9;">
@@ -76,13 +67,11 @@
         <span id="rightslide">
           <!-- <img src="../../assets/filter.png" width="20px" height="20px" type="button" (click)="onClickRight()"> -->
           <i class="fas fa-times closebtn" style="font-size: 20px;"></i>
-
         </span>
       </div>
     </div>
     <div class="row" id="rowbody" style="display:none;padding-bottom: 10px;padding-left: 15px; ">
       <div>
-
         <div class="col-md-11 form-group">
           <label for="firstName" class="control-label label-page">{{ 'FirstName' | translateOrgSpecific }}</label>
           <input name="firstName" type="text" class="form-control" id="firstName" [(ngModel)]="firstName">
@@ -97,12 +86,9 @@
           <button style="width:85px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
             (click)="getFamilyList()">{{ 'Filter' | translateOrgSpecific  |titlecase}}</button>
         </div>
-
       </div>
-
     </div>
   </div>
-
 </div>
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">

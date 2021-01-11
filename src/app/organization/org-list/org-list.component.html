@@ -14,36 +14,22 @@
         <thead>
             <tr>
                 <th scope="col">{{'OrganizationName' | translateOrgSpecific}}</th>
-
-                <th scope="col">
-                    <span></span>
-                </th>
-
-                <th scope="col">
-                    <span></span>
-                </th>
-                <th scope="col">
-                    <span></span>
-                </th>
-
+                <th scope="col"><span></span></th>
+                <th scope="col"><span></span></th>
+                <th scope="col"><span></span></th>
             </tr>
         </thead>
         <tbody>
-
             <tr *ngFor="let ele of orgList | paginate: { id: 'org', itemsPerPage: 10, currentPage: currentpage }; index as i">
                 <td> {{ele.clinicalOrgName}}</td>
-
-
                 <td style="text-align: center;">
                     <button class="btn btn-sm btn-apportis-tertiary" type="submit" *ngIf="ele.isActive"
                         style="width: 80px;" (click)="switchOrganization(ele.clinicalOrgId)">
                         {{'Select' | translateOrgSpecific}}</button> </td>
-
                 <td style="text-align: center;">
                     <button class="btn btn-sm btn-apportis-tertiary" type="submit" *ngIf="ele.isActive"
                         style="width: 80px;" (click)="editOrganization(ele.clinicalOrgId)">
-                        {{'Edit' | translateOrgSpecific}}</button>
-          
+                        {{'Edit' | translateOrgSpecific}}</button>          
                 </td>
                 <td style="text-align: center;">
                     <button class="btn btn-sm btn-apportis-tertiary" type="submit"  [ngClass]="{'active-btn': !ele.isActive,'inactive-btn':ele.isActive}"
@@ -53,29 +39,25 @@
                         </span>
                         <span  *ngIf="ele.isActive">
                             {{'MarkAsInactive' | translateOrgSpecific}}
-                        </span>
-                    
+                        </span>                    
                     </button>
                 </td>
-
-
             </tr>
         </tbody>
     </table>
-
+    <div align="center" *ngIf="orgList.length == 0">
+        {{ 'NoRecordsFound' | translateOrgSpecific }}
+      </div>
     <div style="text-align: right;" *ngIf="orgList.length > 0">    
         <pagination-controls id="org" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
     </div>
-
 </div>
-
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
     <div style="margin:12px;">
         <div style="margin-left:10px;">
             <div *ngIf="IsactiveAlert">{{ 'ActiveAlert' | translateOrgSpecific }}</div>
             <div *ngIf="!IsactiveAlert">{{ 'InactiveAlert' | translateOrgSpecific }}</div>
-
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"

@@ -448,8 +448,6 @@
                             <ng-template #pastPatientName>
                                 <div> {{ appt.patientName}}</div>
                             </ng-template>
-
-
                             <div [ngbTooltip]="pastPatientName" class="wrap-text" style="cursor: pointer;width: 150px;">
                                 <a (click)="redirectToProfile(appt.patientId)" style="text-decoration: underline;"
                                     class="grid-link mr-2">
@@ -460,26 +458,18 @@
                         <td>{{ appt.endTime}}</td>
                         <td>
                             <div *ngIf="appt.isCompleted">
-
                                 {{'Completed' | translateOrgSpecific}}
-
                             </div>
                             <div *ngIf="!appt.isCompleted && !appt.isDisconnected ">
-
                                 {{'Scheduled' | translateOrgSpecific}}
-
                             </div>
                             <div *ngIf="!appt.isCompleted && appt.isDisconnected ">
-
                                 {{'Disconnected' | translateOrgSpecific}}
-
                             </div>
                         </td>
-
                     </tr>
                 </tbody>
             </table>
-
         </div>
 
         <div align="center" *ngIf="pastApptList.length==0">
@@ -489,14 +479,12 @@
         <div style="text-align: right;"  *ngIf="pastApptList.length > 0">    
             <pagination-controls id="case_past" (pageChange)="page_past = $event" (pageBoundsCorrection)="page_past = $event"></pagination-controls>
         </div>
-
     </div>
 
 
     <!-- Cancelled with Case mgmt -->
     <div class="tab-pane fade" id="cancelled" role="tabpanel" aria-labelledby="cancelled-tab" *ngIf="is_case_mgmt">
         <div class="container-fluid table-responsive tabel-uniform-style">
-
             <table class="table table-striped table-sm" *ngIf="cancelledapptList">
                 <thead>
                     <tr>
@@ -507,8 +495,6 @@
                         <th scope="col">{{'StartTime' | translateOrgSpecific}}</th>
                         <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
                         <!-- <th scope="col">{{'Source' | translateOrgSpecific}}</th> -->
-
-
                     </tr>
                 </thead>
                 <tbody>
@@ -531,7 +517,6 @@
                             </div>
                         </td>
                         <td>
-
                             <ng-template #canceledPatientName>
                                 <div> {{ appt.patientName}}</div>
                             </ng-template>
@@ -541,18 +526,13 @@
                                     class="grid-link mr-2">
                                     {{ appt.patientName}} </a>
                             </div>
-
                         </td>
-
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
                         <!-- <td> {{appt.source | translateOrgSpecific}}</td> -->
-
-
                     </tr>
                 </tbody>
             </table>
-
         </div>
 
         <div align="center" *ngIf="cancelledapptList.length==0">
@@ -562,10 +542,7 @@
         <div style="text-align: right;" *ngIf="cancelledapptList.length > 0">    
             <pagination-controls id="case_cancel" (pageChange)="page_cancelled = $event" (pageBoundsCorrection)="page_cancelled = $event"></pagination-controls>
         </div>
-
     </div>
-
-
 </div>
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">

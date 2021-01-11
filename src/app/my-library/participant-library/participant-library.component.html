@@ -2,12 +2,8 @@
   <div class="col-md-12">
     <div style="float: left;">
       <span>{{ 'MyLibrary' | translateOrgSpecific }}</span>
-
     </div>
-
-
     <div class=" text-center">
-
       <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addDoc()">
         <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
         {{ 'Document' | translateOrgSpecific }}</button>
@@ -15,9 +11,7 @@
   </div>
 </div>
 
-
 <div class="container-fluid  tabel-uniform-style">
-  <!-- <div class="table-responsive" style="padding:15px;"></div> -->
   <table class="table table-striped table-sm ">
     <thead>
       <tr>
@@ -32,16 +26,11 @@
         <td class="col1"> {{element.documentTitle}} </td>
         <td class=" col2"> {{element.description}}</td>
         <td class=" col2"> {{element.category}}</td>
-
-
-
         <td style="min-width: 15%; " class="col6">
           <a title="View" class="grid-link " target="_blank" routerLink="/docview/{{element.docUrl}}/clientDoc"
             style="padding-right: 10px;">
             <span class="grid-icon"><i class="far fa-eye " aria-hidden="true"></i></span>
-
           </a>
-
           <a title="Edit" class="grid-link" (click)="editDocs(element.clientDocumentId)">
             <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
           </a>
@@ -60,8 +49,6 @@
   <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
 </div>
 </div>
-
-
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
   <div style="margin:12px;">

@@ -4,40 +4,28 @@
   </div>
 
   <div class="col-md-3 text-center">
-
     <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="open(add)">
       <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i> {{'Category' | translateOrgSpecific }}</button>
   </div>
 </div>
 
 <div class="container-fluid  table-responsive tabel-uniform-style">
-
-
   <table class="table table-striped table-sm ">
     <thead>
       <tr>
         <th scope="col" class="col1">{{'Name' | translateOrgSpecific }}</th>
         <th scope="col" class="col2">{{'Description' | translateOrgSpecific }}</th>
         <th scope="col" class="col2" *ngIf="isCaseManagement">{{'Type' | translateOrgSpecific }}</th>
-
         <th scope="col" class="col6 action-move-rightside">{{'Action' | translateOrgSpecific }}</th>
       </tr>
     </thead>
     <tbody>
-      <div *ngIf="resourceCategoryList.length == 0" style="padding-left: 15px;">
-        {{ 'NoRecordsFound' | translateOrgSpecific }}
-    </div>
       <tr *ngFor="let element of resourceCategoryList | paginate: { itemsPerPage: 10, currentPage: currentpage }; let i = index">
         <td class="col1"> {{element.categoryName}} </td>
         <td class=" col2"> {{element.description}}</td>
         <td class=" col2" *ngIf="isCaseManagement"> {{element.documentType}}</td>
-
-
         <td style="min-width: 25%; " class="col6 action-move-rightside">
-       
-
-          <a title="Edit" class="grid-link" (click)="onEdit(edit,element,i)"
-          >
+           <a title="Edit" class="grid-link" (click)="onEdit(edit,element,i)">
           <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
       </a>
       <a title="Delete" class="grid-link"
@@ -49,11 +37,12 @@
       </tr>
     </tbody>
   </table>
-
+  <div *ngIf="resourceCategoryList.length == 0" style="text-align: center;">
+    {{ 'NoRecordsFound' | translateOrgSpecific }}
+  </div>
   <div style="text-align: right;"  *ngIf="resourceCategoryList.length > 0">    
     <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
 </div>
-
 </div>
 
 <ng-template #add let-modal>
@@ -63,7 +52,6 @@
           <span aria-hidden="true">&times;</span>
       </button> -->
       <a><i class="fas fa-times closebtn" (click)="modal.dismiss()"></i></a>
-
   </div>
 
   <div class="modal-body">
@@ -112,9 +100,7 @@
           <button type="button" style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="onSave()"
               [disabled]="!categoryName  || !description || (!Type && isCaseManagement)">{{'Save' | translateOrgSpecific }}</button>
       </div>
-
   </div>
-
 </ng-template>
 
 <ng-template #edit let-modal>
@@ -124,7 +110,6 @@
           <span aria-hidden="true">&times;</span>
       </button> -->
       <a><i class="fas fa-times closebtn" (click)="modal.dismiss()"></i></a>
-
   </div>
 
   <div class="modal-body">
@@ -163,7 +148,6 @@
       </form>
   </div>
 
-
   <div class="modal-footer">
       <div>
           <button (click)="modal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
@@ -172,9 +156,7 @@
           <button type="button" style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="onUpdate()"
               [disabled]="!categoryName  || !description">{{'Update' | translateOrgSpecific }}</button>
       </div>
-
   </div>
-
 </ng-template>
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">

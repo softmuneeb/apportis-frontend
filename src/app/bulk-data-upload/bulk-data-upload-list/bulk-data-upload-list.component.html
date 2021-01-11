@@ -3,20 +3,16 @@
   <div class="col-md-12">
     <div style="float: left;">
       <span>{{ 'ImportUsers' | translateOrgSpecific }}</span>
-
     </div>
 
     <div class="float-right">
-
       <div style="float: left;">
         <button class="btn btn-sm  btn-apportis-tertiary" type="submit" (click)="open()">
           <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
           {{ 'Import' | translateOrgSpecific }}</button>
       </div>
-
     </div>
   </div>
-
 </div>
 
 <div class="container-fluid">
@@ -29,81 +25,56 @@
   </div>
   <div class="row">
     <div class="col-md-12 ">
-
       <div class="container-fluid  tabel-uniform-style">
-
         <table class="table table-striped table-sm">
           <thead>
             <tr>
-
               <th scope="col">{{'FileName' | translateOrgSpecific}}</th>
               <th scope="col">{{'Role' | translateOrgSpecific}}</th>
               <th scope="col">{{'Status' | translateOrgSpecific}}</th>
-              <th scope="col"  class="d-none d-sm-table-cell">{{'TotalRecords' | translateOrgSpecific}}</th>
-              <th scope="col"  class="d-none d-sm-table-cell">{{'SucessRecords' | translateOrgSpecific}}</th>
-              <th scope="col"  class="d-none d-sm-table-cell">{{'FailedRecords' | translateOrgSpecific}}</th>
-              <th scope="col"  class="d-none d-sm-table-cell">{{'UploadedDate' | translateOrgSpecific}}</th>
-              <th scope="col" >{{'Action' | translateOrgSpecific}}</th>
-
-
+              <th scope="col" class="d-none d-sm-table-cell">{{'TotalRecords' | translateOrgSpecific}}</th>
+              <th scope="col" class="d-none d-sm-table-cell">{{'SucessRecords' | translateOrgSpecific}}</th>
+              <th scope="col" class="d-none d-sm-table-cell">{{'FailedRecords' | translateOrgSpecific}}</th>
+              <th scope="col" class="d-none d-sm-table-cell">{{'UploadedDate' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Action' | translateOrgSpecific}}</th>
             </tr>
           </thead>
           <tbody>
-          
-            <div  style="padding-left: 15px;" *ngIf="uploadDetails.length == 0">
-              <label> {{ 'NoUploadDetails' | translateOrgSpecific }}</label>
-            </div>
-            <tr *ngFor="let obj of uploadDetails | bulkUploadSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
+            <tr
+              *ngFor="let obj of uploadDetails | bulkUploadSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
               <td>
                 {{obj.fileName}}
               </td>
               <td>
                 {{obj.uploadForName | translateOrgSpecific}}
-
-
               </td>
               <td>
-
-
                 <ng-template #failedToolTip>
                   <div> {{ obj.reason}}</div>
                 </ng-template>
-
                 <div *ngIf="obj.statusName == 'Failed'" style="cursor: pointer;" [ngbTooltip]="failedToolTip">
                   {{ obj.statusName}}
                 </div>
-
-                <div *ngIf="obj.statusName != 'Failed'" >
+                <div *ngIf="obj.statusName != 'Failed'">
                   {{ obj.statusName}}
                 </div>
-
               </td>
-              <td  class="d-none d-sm-table-cell">
+              <td class="d-none d-sm-table-cell">
                 <div *ngIf="obj.totalRecord>0">
                   {{obj.totalRecord}}
-
                 </div>
-
-
               </td>
-
-              <td  class="d-none d-sm-table-cell">
+              <td class="d-none d-sm-table-cell">
                 <div *ngIf="obj.successRecord > 0">
                   {{obj.successRecord}}
-
                 </div>
-
-
               </td>
-              <td  class="d-none d-sm-table-cell">
+              <td class="d-none d-sm-table-cell">
                 <div *ngIf="obj.failedRecord>0">
                   {{obj.failedRecord}}
-
                 </div>
-
-
               </td>
-              <td  class="d-none d-sm-table-cell">
+              <td class="d-none d-sm-table-cell">
                 {{obj.uploadedDate}}
               </td>
               <td>
@@ -116,22 +87,21 @@
                   <span class="grid-icon"><i class="fas fa-download" aria-hidden="true"
                       (click)=" downloadFile(obj.errorFileUrl)"></i></span>
                 </a>
-
-
               </td>
-
             </tr>
           </tbody>
         </table>
 
-        <div style="text-align: right;"  *ngIf="uploadDetails.length > 0">    
-          <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
-      </div>
-      
+        <div align="center" *ngIf="uploadDetails.length == 0">
+          <label> {{ 'NoUploadDetails' | translateOrgSpecific }}</label>
+        </div>
+
+        <div style="text-align: right;" *ngIf="uploadDetails.length > 0">
+          <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event">
+          </pagination-controls>
+        </div>
       </div>
     </div>
-
-
   </div>
 </div>
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">

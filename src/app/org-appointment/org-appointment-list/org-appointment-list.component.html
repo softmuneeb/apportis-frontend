@@ -75,7 +75,9 @@
         </div>
     </div>
 </div>
-
+<div *ngIf="orgAppointmentList.length == 0" style="text-align: center;">
+    {{ 'NoRecordsFound' | translateOrgSpecific }}
+</div>
 <div style="text-align: right;"  *ngIf="orgAppointmentList.length > 0">    
     <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
 </div>

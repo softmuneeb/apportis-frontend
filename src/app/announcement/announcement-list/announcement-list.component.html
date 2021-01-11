@@ -19,9 +19,6 @@
             </tr>
         </thead>
         <tbody>
-            <div *ngIf="announcementList.length == 0" style="padding-left: 15px;">
-                {{ 'NoRecordsFound' | translateOrgSpecific }}
-            </div>
             <tr *ngFor="let anList of announcementList | paginate: { itemsPerPage: 10, currentPage: currentpage }; index as i">
                 <td>
                     <div class="cut-text"> {{anList.title}} </div>
@@ -41,6 +38,10 @@
             </tr>
         </tbody>
     </table>
+
+    <div align="center" *ngIf="announcementList.length == 0">
+        {{ 'NoRecordsFound' | translateOrgSpecific }}
+    </div>
 
     <div style="text-align: right;" *ngIf="announcementList.length > 0">    
         <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>

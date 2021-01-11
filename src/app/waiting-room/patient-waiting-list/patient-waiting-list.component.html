@@ -6,8 +6,7 @@
 
 <div class="container-fluid">
     <div class="row" style="padding:10px 5px 0px 5px">
-        <div class="col-md-12 ">
-
+        <div class="col-md-12">
             <div class="container-fluid  table-responsive tabel-uniform-style">
                 <table class="table table-striped table-sm" *ngIf="is_patient_availabel">
                     <thead>
@@ -15,7 +14,6 @@
                             <th>{{ 'SlNo' | translateOrgSpecific }}</th>
                             <th scope="col" *ngIf="isCaseManagement">{{'Case' | translateOrgSpecific}}</th>
                             <th scope="col" *ngIf="isCaseManagement">{{'County' | translateOrgSpecific}}</th>
-
                             <th scope="col">{{ 'Client' | translateOrgSpecific }}</th>
                             <th scope="col" *ngIf="!isCaseManagement"> {{ 'ClinicName' | translateOrgSpecific }} </th>
                             <th scope="col">{{ 'CheckInTime' | translateOrgSpecific }} </th>
@@ -25,30 +23,24 @@
                     <tbody>
                         <tr *ngFor="let pList of patientList; let i = index">
                             <td> {{i+1}} </td>
-
                             <td *ngIf="isCaseManagement">
                                 <ng-template #CategorytoolTip>
                                     <div> {{pList.issueCgy}}</div>
                                 </ng-template>
-
                                 <div style="cursor: pointer; width: 200px;" class="wrap-text"
                                     [ngbTooltip]="CategorytoolTip">
                                     {{ pList.issueCgy}}
                                 </div>
-
                             </td>
                             <td *ngIf="isCaseManagement">
                                 <ng-template #CountyTooltip>
                                     <div> {{pList.countyNames}}</div>
                                 </ng-template>
-
                                 <div style="cursor: pointer; width: 100px;" class="wrap-text"
                                     [ngbTooltip]="CountyTooltip">
                                     {{pList.countyNames}}
                                 </div>
                             </td>
-
-
                             <td>
                                 <div *ngIf="!isCaseManagement"><i class="fas fa-circle" style="padding-right: 6px;"
                                         [ngClass]="(pList.onlineStatus | lowercase) ? (pList.onlineStatus | lowercase) :'offline'"
@@ -60,7 +52,6 @@
                                         (click)="redirectToProfile(pList.patientId)"
                                         style="text-decoration: underline;" class="grid-link mr-2">{{pList.patientName}}
                                     </a>
-
                                 </div>
                             </td>
                             <td *ngIf="!isCaseManagement">{{pList.clinicName}}</td>
@@ -82,18 +73,12 @@
                                         class="btn btn-apportis-tertiary btn-sm  grid-btn"
                                         style="width: 100px !important;"
                                         (click)="connect(pList);">{{ 'Connect' | translateOrgSpecific }}</button>
-
                                 </span>
                                 <span>
-
                                     <button *ngIf="((pList.reconnect && pList.onlineStatus == 'Available' && pList.loginUserStatus != 'Busy') || ( pList.reconnect && pList.patientSessionId == pList.clinicianSessionId && pList.onlineStatus =='Busy' && pList.loginUserStatus != 'Busy') )"
                                         class="btn btn-apportis-tertiary btn-sm  grid-btn"
                                         style="width: 100px !important;" (click)="Reconnect(pList)">Reconnect</button>
-
                                 </span>
-
-
-
                             </td>
                         </tr>
                     </tbody>
@@ -103,7 +88,5 @@
                 </div>
             </div>
         </div>
-
-
     </div>
 </div>

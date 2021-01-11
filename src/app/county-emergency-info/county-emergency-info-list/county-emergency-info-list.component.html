@@ -1,9 +1,7 @@
 <div class="row page-header">
-
   <div class="col-md-12">
     <div style="float: left;">
       <span>{{ 'CountyEmergencyInfo' | translateOrgSpecific }}</span>
-
     </div>
     <div>
       <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="open()">
@@ -11,7 +9,6 @@
         {{ 'CountyEmergencyInfo' | translateOrgSpecific }}</button>
     </div>
   </div>
-
 </div>
 
 <div class="container-fluid">
@@ -24,14 +21,10 @@
   </div>
   <div class="row" style="padding:10px 5px 0px 5px">
     <div class="col-md-12 ">
-
         <div class="container-fluid  tabel-uniform-style">
-
         <table class="table table-striped table-sm">
-          <thead>
-           
+          <thead>           
             <tr>
-
               <th scope="col">{{'County' | translateOrgSpecific}}</th>
               <th scope="col">{{'Service' | translateOrgSpecific}}</th>
               <th scope="col">{{'Description' | translateOrgSpecific}}</th>
@@ -39,9 +32,6 @@
             </tr>
           </thead>
           <tbody>
-            <div style="padding-left: 15px;" *ngIf="countyEmergencydata.length == 0">
-              <label> {{ 'Nocountyemergencyinfo' | translateOrgSpecific }}</label>
-            </div>
             <tr *ngFor="let obj of countyEmergencydata | countyEmergencyInfoSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
               <td style="width: 100px;">
                 {{obj.countyName}}
@@ -50,11 +40,8 @@
                 {{obj.service}}
               </td>
               <td>
-
                 {{obj.description}}
-
               </td>
-
               <td >
                 <a title="Edit" class="grid-link" (click)="editcountyEmergency(obj.countyEmergencyId)">
                   <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
@@ -64,19 +51,17 @@
                       (click)="confirmDelete(obj)"></i></span>
                 </a>
               </td>
-
             </tr>
           </tbody>
         </table>
-       
+        <div align="center" *ngIf="countyEmergencydata.length == 0">
+          <label> {{ 'Nocountyemergencyinfo' | translateOrgSpecific }}</label>
+        </div>
         <div style="text-align: right;" *ngIf="countyEmergencydata.length > 0">    
           <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
       </div>
-
       </div>
     </div>
-
-
   </div>
 </div>
 
