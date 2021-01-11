@@ -33,9 +33,9 @@
     </div>
     <div class="row"  *ngIf="showClientBook">
       <div class="col-md-2 form-group " >
-        <label class="control-label  label-page" for="isClientAppointmentBook">{{'ClientAppointment' | translateOrgSpecific}}</label>
+        <label class="control-label  label-font-size" for="isClientAppointmentBook">{{'ClientAppointment' | translateOrgSpecific}}</label>
       </div>
-      <div class="col-md-4 form-group" >
+      <div class="col-md-4 form-group" style="padding-top: 5px;" >
         <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box regular-checkbox" >
 
       </div>

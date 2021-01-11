@@ -56,8 +56,6 @@ export class HomeComponent implements OnInit {
   confirmPopupInfo = new ConfirmPopupInfo();
   modalOption: NgbModalOptions = {};
   modelReference: any = [];
-  imageObject: any[] = [];
-  footerlogoList: any[] = [];
   orgName: string;
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
@@ -69,7 +67,6 @@ export class HomeComponent implements OnInit {
     , private translateOrgSpecific: TranslateOrgSpecificPipe
     , private notifier: NotifierService
     , private modalService: NgbModal
-    , private orgService: OrgService
   ) { }
 
   ngOnInit() {
@@ -298,7 +295,7 @@ export class HomeComponent implements OnInit {
   userInfoLoaded(userInfo) {
     this.orgName=userInfo.orgName;
     if (userInfo.orgType == Constants.University || userInfo.orgType == Constants.School) {
-      this.getSponsorLogoList();
+      // this.getSponsorLogoList();
     }
     var _this = this
     this.userService.CurrentUser = userInfo;
@@ -916,22 +913,6 @@ export class HomeComponent implements OnInit {
         });
       })
     });
-  }
-
-
-  getSponsorLogoList() {
-    this.orgService.getSponsorLogoList().subscribe((info: any) => {
-      this.footerlogoList = info;
-      info.forEach(element => {
-        this.imageObject.push({ image: element.sponsorLogoUrl, thumbImage: element.sponsorLogoUrl })
-      });
-    });
-  }
-
-  imageClickHandler(event, x) {
-    let url = this.footerlogoList.filter(obj => (obj.sponsorLogoUrl == x.image));
-    //this.userService.gaEventEmitter("sponsor_logo_click","sponsor logo","sponsor logo","click",url[0].websiteUrl,this.orgName);
-    window.open(url[0].websiteUrl, "_blank");
   }
 
 }

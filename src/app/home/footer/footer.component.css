@@ -1,0 +1,54 @@
+
+.imagesliderpadding{
+    padding-left: 40%;
+    width:100%;
+  }
+  
+  @media screen and (min-width: 950px) and (max-width: 991px) {
+    .imagesliderpadding{
+      padding-left: 15%;
+    }
+  }
+  @media screen and (min-width: 880px) and (max-width: 949px) {
+    .imagesliderpadding{
+      padding-left: 8%;
+    }
+  }
+  
+  @media screen and (max-width: 879px) {
+    .imagesliderpadding{
+      padding-left: 1%;
+    }
+  }
+  
+  @media screen and (min-width: 720px) and (max-width: 824px) {
+    .imagesliderpadding{
+      padding-left: 5%;
+      width:90%
+    }
+  }
+  @media screen and (min-width: 550px) and (max-width: 719px) {
+    .imagesliderpadding{
+      padding-left: 5%;
+      width:80%
+    }
+  }
+  @media screen and (min-width: 500px) and (max-width: 549px) {
+    .imagesliderpadding{
+      padding-left: 5%;
+      width:75%
+    }
+  }
+  @media screen and (min-width: 400px) and (max-width: 499px) {
+    .imagesliderpadding{
+      padding-left: 5%;
+      width:65%
+    }
+  }
+  
+  @media screen and (max-width: 399px) {
+    .imagesliderpadding{
+      padding-left: 0%;
+      width:63%
+    }
+  }
