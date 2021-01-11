@@ -82,8 +82,8 @@
               </tbody>
             </table>
 
-            <div style="text-align: right;">    
-              <pagination-controls id="doc" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event" autoHide="resourceList.length == 0 ? true : false"></pagination-controls>
+            <div style="text-align: right;" *ngIf="resourceList.length > 0">    
+              <pagination-controls id="doc" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
           </div>
 
           </div>
@@ -127,8 +127,8 @@
               </tbody>
             </table>
 
-            <div style="text-align: right;">    
-              <pagination-controls id="link" (pageChange)="link_currentpage = $event" (pageBoundsCorrection)="link_currentpage = $event"  autoHide="externalLinkList.length == 0 ? true : false"></pagination-controls>
+            <div style="text-align: right;" *ngIf="externalLinkList.length > 0">    
+              <pagination-controls id="link" (pageChange)="link_currentpage = $event" (pageBoundsCorrection)="link_currentpage = $event"></pagination-controls>
           </div>
 
           </div>

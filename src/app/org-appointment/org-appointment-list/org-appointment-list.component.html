@@ -76,8 +76,8 @@
     </div>
 </div>
 
-<div style="text-align: right;">    
-    <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"  autoHide="orgAppointmentList.length == 0 ? true : false"></pagination-controls>
+<div style="text-align: right;"  *ngIf="orgAppointmentList.length > 0">    
+    <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
 </div>
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">

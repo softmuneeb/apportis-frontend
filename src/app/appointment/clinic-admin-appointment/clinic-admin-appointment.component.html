@@ -105,9 +105,9 @@
             {{'NoAppointmentListMsg' | translateOrgSpecific}}
         </div>
 
-        <div style="text-align: right;">
+        <div style="text-align: right;" *ngIf="apptList.length > 0">
             <pagination-controls id="schedule" (pageChange)="currentpage = $event"
-                (pageBoundsCorrection)="currentpage = $event" autoHide="apptList.length == 0 ? true : false"></pagination-controls>
+                (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
         </div>
 
     </div>
@@ -191,9 +191,9 @@
             {{'NoPastAppointmentListMsg' | translateOrgSpecific}}
         </div>
 
-        <div style="text-align: right;">
+        <div style="text-align: right;" *ngIf="pastApptList.length > 0">
             <pagination-controls id="past" (pageChange)="past_CurrentPage = $event"
-                (pageBoundsCorrection)="past_CurrentPage = $event" autoHide="pastApptList.length == 0 ? true : false"></pagination-controls>
+                (pageBoundsCorrection)="past_CurrentPage = $event"></pagination-controls>
         </div>
 
     </div>
@@ -258,9 +258,9 @@
             {{'NoCancelledAppointmentListMsg' | translateOrgSpecific}}
         </div>
 
-        <div style="text-align: right;">
+        <div style="text-align: right;"  *ngIf="cancelledapptList.length > 0">
             <pagination-controls id="cancelled" (pageChange)="cancel_CurrentPage = $event"
-                (pageBoundsCorrection)="cancel_CurrentPage = $event" autoHide="cancelledapptList.length == 0 ? true : false"></pagination-controls>
+                (pageBoundsCorrection)="cancel_CurrentPage = $event"></pagination-controls>
         </div>
 
     </div>

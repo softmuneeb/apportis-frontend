@@ -80,8 +80,8 @@
                 </tbody>
               </table>
 
-              <div style="text-align: right;">    
-                <pagination-controls id="users" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event" autoHide="userList.length == 0 ? true : false"></pagination-controls>
+              <div style="text-align: right;" *ngIf="userList.length > 0">    
+                <pagination-controls id="users" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
             </div>
 
             </div>
@@ -118,8 +118,8 @@
                 </tbody>
               </table>
 
-              <div style="text-align: right;">    
-                <pagination-controls id="del_users" (pageChange)="inactive_curPage = $event" (pageBoundsCorrection)="inactive_curPage = $event" autoHide="deletedUserList.length == 0 ? true : false"></pagination-controls>
+              <div style="text-align: right;" *ngIf="deletedUserList.length > 0">    
+                <pagination-controls id="del_users" (pageChange)="inactive_curPage = $event" (pageBoundsCorrection)="inactive_curPage = $event"></pagination-controls>
             </div>
 
             </div>
@@ -174,8 +174,8 @@
         </tbody>
       </table>
 
-      <div style="text-align: right;">    
-        <pagination-controls id="user_list" (pageChange)="active_curpage = $event" (pageBoundsCorrection)="active_curpage = $event" autoHide="userList.length == 0 ? true : false"></pagination-controls>
+      <div style="text-align: right;" *ngIf="userList.length > 0">    
+        <pagination-controls id="user_list" (pageChange)="active_curpage = $event" (pageBoundsCorrection)="active_curpage = $event"></pagination-controls>
     </div>
 
     </div>

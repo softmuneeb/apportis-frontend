@@ -250,8 +250,8 @@
               </tbody>
             </table>
 
-            <div style="text-align: right;">    
-              <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"  autoHide="userDoclist.length == 0 ? true : false"></pagination-controls>
+            <div style="text-align: right;" *ngIf="userDoclist.length > 0">    
+              <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
             </div>
 
           </div>
