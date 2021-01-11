@@ -31,7 +31,9 @@ export class CovidTrackingOrgInfoComponent implements OnInit {
   getOrganizationList() {
     this.orgService.getOrganizationList().subscribe(
       (data: any) => {
-        this.orgList = data;
+      if(data){
+        this.orgList = data.filter(obj => obj.isActive == true);
+      }
       }
     )
   };

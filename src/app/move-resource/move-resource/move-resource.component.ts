@@ -40,7 +40,7 @@ export class MoveResourceComponent implements OnInit {
   getOrganizationList() {
     this.orgService.getOrganizationList().subscribe(
         (data: any) => {
-            this.organizationList = data;
+            this.organizationList = data.filter(obj => obj.isActive == true);
             if(this.organizationList.length){
               this.organizationId = this.organizationList[0].clinicalOrgId;
             }

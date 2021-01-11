@@ -53,7 +53,7 @@ export class EmailConfigPopupComponent implements OnInit {
     if(this.id){
       this.orgService.getOrganizationList().subscribe(
         (data: any) => {
-          this.orgList = data;  
+          this.orgList = data.filter(obj => obj.isActive == true);  
           if (this.is_edit) {  
             this.getEmailConfigList(this.id);  
           }
