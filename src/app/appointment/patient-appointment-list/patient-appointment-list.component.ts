@@ -23,13 +23,13 @@ declare var $: any;
 })
 export class PatientAppointmentListComponent implements OnInit {
 
-  public apptList: any[];
+  public apptList: any[]=[];
   public noAvailAppointment: boolean;
   private browserType;
   private ipAddress;
   deleteConfirm: boolean = false;
   itemTobeDeleted: any;
-  public cancelledapptList: any[];
+  public cancelledapptList: any[] = [];
   public noCancelAppointment: boolean;
   public pastApptList: any[] = [];
   public noPastAppointment: boolean;

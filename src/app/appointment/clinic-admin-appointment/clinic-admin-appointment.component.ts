@@ -21,9 +21,9 @@ export class ClinicAdminAppointmentComponent implements OnInit {
   deleteConfirm: boolean = false;
   itemTobeDeleted: any;
   public displayedColumns: string[] = ['appointmentDt', 'patientName', 'startTime', 'endTime', 'isPatientCheckedIn', 'appointmentId', 'appointmentdl'];
-  public apptList: any[];
+  public apptList: any[] = [];
   public noAvailAppointment: boolean;
-  public cancelledapptList: any[];
+  public cancelledapptList: any[]=[];
   public noCancelAppointment: boolean;
   public pastApptList: any[] = [];
   public noPastAppointment: boolean;
