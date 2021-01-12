@@ -76,6 +76,8 @@ export class EditParticipantProfileComponent implements OnInit {
         if (param['type']) {
           this.userId = param['id'];
           this.tabType = param['type'];
+          this.getParicipantDetails();
+
           this.tabClicked();
 
         }
