@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { OrgService } from 'src/app/organization/org.service';
+import { UserService } from 'src/app/user/user.service';
 
 @Component({
   selector: 'app-footer',
@@ -10,7 +11,7 @@ export class FooterComponent implements OnInit {
   footerlogoList: any[] = [];
   imageObject: any[] = [];
 
-  constructor(   private orgService: OrgService
+  constructor(   private orgService: OrgService,private userService:UserService
     ) { }
 
   ngOnInit() {
@@ -18,7 +19,8 @@ export class FooterComponent implements OnInit {
   }
   imageClickHandler(event, x) {
     let url = this.footerlogoList.filter(obj => (obj.sponsorLogoUrl == x.image));
-    //this.userService.gaEventEmitter("sponsor_logo_click","sponsor logo","sponsor logo","click",url[0].websiteUrl,this.orgName);
+    var orgName=this.userService.CurrentUser?this.userService.CurrentUser.orgName:"";
+    //this.userService.gaEventEmitter("sponsor_logo_click","sponsor logo","sponsor logo","click",url[0].websiteUrl,orgName);
     window.open(url[0].websiteUrl, "_blank");
   }
   getSponsorLogoList() {
