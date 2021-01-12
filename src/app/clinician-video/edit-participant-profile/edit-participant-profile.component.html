@@ -263,7 +263,7 @@
                 </thead>
                 <tbody>
                   
-                  <tr *ngFor="let element of userDoclist; let i = index">
+                  <tr *ngFor="let element of userDoclist | paginate: { itemsPerPage: 10, currentPage: currentpage}; let i = index">
                     <td class="col1"> {{element.documentTitle}} </td>
                     <td class=" col2"> {{element.description}}</td>
                     <td class=" col3"> {{element.category}}</td>
@@ -286,6 +286,9 @@
               
           <div *ngIf="userDoclist.length == 0" class="nodocumentsdiv col-md-11 ">
             {{ 'NoRecordsFound' | translateOrgSpecific }}
+          </div>
+          <div style="text-align: right;" *ngIf="userDoclist.length > 0">    
+            <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
           </div>
             </div>
           </div>

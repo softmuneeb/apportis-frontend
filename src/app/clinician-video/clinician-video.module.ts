@@ -26,6 +26,7 @@ import { ParticipantProfileComponent } from './participant-profile/participant-p
 import { EditParticipantProfileComponent } from './edit-participant-profile/edit-participant-profile.component';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { MyLibraryModule } from '../my-library/my-library.module';
+import { NgxPaginationModule } from 'ngx-pagination';
 @NgModule({
   declarations: [ClinicianComponent, PatientRegistrationComponent,
     BookAppointmentComponent, InvitePopupComponent,
@@ -57,6 +58,7 @@ import { MyLibraryModule } from '../my-library/my-library.module';
     MatCheckboxModule,
     BsDatepickerModule.forRoot(),
     MyLibraryModule,
+    NgxPaginationModule,
     BackButtonDisableModule.forRoot({
       preserveScrollPosition: true
     }),

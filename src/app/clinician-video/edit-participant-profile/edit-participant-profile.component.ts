@@ -59,6 +59,8 @@ export class EditParticipantProfileComponent implements OnInit {
   topMenuprofileImageUrl: string;
   role: string;
   orgLogoImageUrl: string
+  public currentpage: any;
+  
   constructor(private resourceService: ResourcesService
     , private modalService: NgbModal
     , private route: ActivatedRoute

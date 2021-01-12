@@ -248,7 +248,7 @@
             [disabled]="isButtonDisabled || caseId == 0">{{'AddNotes' | translateOrgSpecific}}</button>
         </div>
         <div *ngIf="caseNotes.length == 0">
-          {{'NoNotesAvailable' | translateOrgSpecific}}
+          {{'NoRecordsFound' | translateOrgSpecific}}
         </div>
         <div *ngFor="let data of caseNotes; index as i" style="margin-top: 5px;">
           <label *ngIf="data.isAppoinment">{{'AppointmentCompletedOn' | translateOrgSpecific}}
@@ -275,7 +275,7 @@
         </div>
 
         <div *ngIf="assistanceHistory.length == 0">
-          {{'NoAssistance' | translateOrgSpecific}}
+          {{'NoRecordsFound' | translateOrgSpecific}}
         </div>
         <div *ngFor="let data of assistanceHistory; index as i" style="margin-top: 15px;">
           <div class="row">
