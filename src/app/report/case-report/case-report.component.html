@@ -86,7 +86,7 @@
       </div>
 
       <div *ngIf="reportList.length == 0" style="text-align: center;">
-        <label>No records found.</label>
+        <label>{{ 'NoRecordsFound' | translateOrgSpecific }}</label>
       </div>
 
       <div style="text-align: right;"  *ngIf="reportList.length > 0">    

@@ -43,7 +43,7 @@
     </tbody>
   </table>
   <div align="center" *ngIf="resourceList.length==0" >
-    {{'Nodocuments' | translateOrgSpecific}}
+    {{ 'NoRecordsFound' | translateOrgSpecific }}
 </div>
 <div style="text-align: right;" *ngIf="resourceList.length > 0">    
   <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>

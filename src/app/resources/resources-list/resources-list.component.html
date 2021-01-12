@@ -99,7 +99,7 @@
                         </tbody>
                     </table>
                     <div *ngIf="resourceList.length == 0" style="text-align: center;">
-                        {{ 'NoResource' | translateOrgSpecific }}
+                        {{ 'NoRecordsFound' | translateOrgSpecific }}
                     </div>
                     <div style="text-align: right;" *ngIf="resourceList.length > 0">    
                         <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
@@ -157,7 +157,7 @@
                         </tbody>
                     </table>
                     <div *ngIf="externalLinkList.length == 0" style="text-align: center;">
-                        {{ 'NoResource' | translateOrgSpecific }}
+                        {{ 'NoRecordsFound' | translateOrgSpecific }}
                     </div>
                     <div style="text-align: right;" *ngIf="externalLinkList.length > 0">    
                         <pagination-controls id="link" (pageChange)="link_currentpage = $event" (pageBoundsCorrection)="link_currentpage = $event"></pagination-controls>
@@ -341,9 +341,6 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <div *ngIf="resourceList.length == 0" style="padding-left: 15px;">
-                                {{ 'NoResource' | translateOrgSpecific }}
-                            </div>
                             <tr *ngFor="let element of resourceList  | resourceSearchfilter:searchText | paginate: { id: 'caa_doc', itemsPerPage: 10, currentPage: doc_currentPage }">
                                 <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
                                 <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.description}}</td>
@@ -377,7 +374,9 @@
                             </tr>
                         </tbody>
                     </table>
-
+                    <div *ngIf="resourceList.length == 0" style="text-align: center;">
+                        {{ 'NoRecordsFound' | translateOrgSpecific }}
+                    </div>
                     <div style="text-align: right;" *ngIf="resourceList.length > 0">    
                         <pagination-controls id="caa_doc" (pageChange)="doc_currentPage = $event"  (pageBoundsCorrection)="doc_currentPage = $event"></pagination-controls>
                     </div>
@@ -409,9 +408,6 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <div *ngIf="externalLinkList.length == 0" style="padding-left: 15px;">
-                                {{ 'NoResource' | translateOrgSpecific }}
-                            </div>
                             <tr *ngFor="let element of externalLinkList  | resourceSearchfilter:searchText | paginate: { id: 'caa_link', itemsPerPage: 10, currentPage: caselink_page }">
                                 <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
                                 <td style="max-width: 10%;"  class="d-none d-sm-table-cell"> {{element.description}}</td>
@@ -423,14 +419,10 @@
                                     <div [ngbTooltip]="CategorytoolTip" style="width: 180px;" class="wrap-text">
                                         {{ element.clinicName}}</div>
                                 </td>
-                       
-
-
                                 <td style="width:100px;" class="col6">
                                     <a title="View" class="grid-link " target="_blank" href="{{element.externalLink}}" style="padding-right: 10px;">
                                         <span class="grid-icon"><i class="far fa-eye" aria-hidden="true"
-                                            ></i></span>
-                                               
+                                            ></i></span>                                               
                                     </a>
 
                                     <a title="Edit" class="grid-link" (click)="editDocumentResource(element.resourceId,element.isResourceFromSystem)"
@@ -446,7 +438,9 @@
                             </tr>
                         </tbody>
                     </table>
-                    
+                    <div *ngIf="externalLinkList.length == 0" style="text-align: center;">
+                        {{ 'NoRecordsFound' | translateOrgSpecific }}
+                    </div>
                     <div style="text-align: right;" *ngIf="externalLinkList.length > 0">
                         <pagination-controls id="caa_link" (pageChange)="caselink_page = $event" (pageBoundsCorrection)="caselink_page = $event"></pagination-controls>
                     </div>
@@ -455,8 +449,6 @@
             </div>
         </div>
     </div>
-
-
 </div>
 
 

@@ -55,7 +55,7 @@
           </tbody>
         </table>
         <div align="center" *ngIf="countyEmergencydata.length == 0">
-          <label> {{ 'Nocountyemergencyinfo' | translateOrgSpecific }}</label>
+          <label> {{ 'NoRecordsFound' | translateOrgSpecific }}</label>
         </div>
         <div style="text-align: right;" *ngIf="countyEmergencydata.length > 0">    
           <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>

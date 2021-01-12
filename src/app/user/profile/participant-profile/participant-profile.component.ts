@@ -27,7 +27,7 @@ export class ParticipantProfileComponent implements OnInit {
   age: number;
   gender: string;
   caseDetailsList: any[] = [];
-  caseDetails: any;
+  caseDetails: any[]=[];
   caseName: string;
   caseCode: string;
   caseNotes: any[] = [];

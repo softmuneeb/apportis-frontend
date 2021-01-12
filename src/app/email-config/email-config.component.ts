@@ -12,7 +12,7 @@ import { TranslateOrgSpecificPipe } from '../common/pipes/translate-org-specific
 })
 export class EmailConfigComponent implements OnInit {
 
-  emailConfigList:any=[];
+  emailConfigList:any[]=[];
   itemTobeDeleted: any;
   deleteConfirm: boolean = false;
   public currentpage: any;

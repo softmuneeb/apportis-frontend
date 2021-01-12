@@ -59,7 +59,7 @@
         </table>
     
         <div style="text-align: center;" *ngIf="foodandshelterList.length == 0">
-          <label> {{ 'NoFoodAndShelter' | translateOrgSpecific }} </label>
+          <label> {{ 'NoRecordsFound' | translateOrgSpecific }} </label>
         </div>
         <div style="text-align: right;" *ngIf="foodandshelterList.length > 0">    
           <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>

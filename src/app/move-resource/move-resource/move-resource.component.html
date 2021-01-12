@@ -4,8 +4,7 @@
   </div>
   <div class="col-md-3 text-center">
     <button [disabled]="!organizationId || (pushResourceList.length == 0 && pushExternalList.length == 0)"
-      (click)="onResourcePush()" style="width:100px;" class="btn btn-sm float-right btn-apportis-tertiary">{{'Copy' |
-      translateOrgSpecific}}</button>
+      (click)="onResourcePush()" style="width:100px;" class="btn btn-sm float-right btn-apportis-tertiary">{{'Copy' | translateOrgSpecific}}</button>
   </div>
 </div>
 <div>
@@ -67,7 +66,7 @@
               </tbody>
             </table>
             <div *ngIf="resourceList.length == 0" style="text-align: center;">
-              {{ 'NoResource' | translateOrgSpecific }}
+              {{ 'NoRecordsFound' | translateOrgSpecific }}
             </div>
             <div style="text-align: right;" *ngIf="resourceList.length > 0">    
               <pagination-controls id="doc" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
@@ -107,8 +106,8 @@
                 </tr>
               </tbody>
             </table>
-            <div *ngIf="externalLinkList.length == 0" style="padding-left: 15px;">
-              {{ 'NoResource' | translateOrgSpecific }}
+            <div *ngIf="externalLinkList.length == 0" style="text-align: center;">
+              {{ 'NoRecordsFound' | translateOrgSpecific }}
             </div>
             <div style="text-align: right;" *ngIf="externalLinkList.length > 0">    
               <pagination-controls id="link" (pageChange)="link_currentpage = $event" (pageBoundsCorrection)="link_currentpage = $event"></pagination-controls>

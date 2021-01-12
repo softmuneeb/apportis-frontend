@@ -88,7 +88,7 @@
           </tbody>
         </table>
         <div align="center" *ngIf="usercovidDetails.length == 0">
-          <label> {{ 'NoCovidDetails' | translateOrgSpecific }}</label>
+          <label> {{ 'NoRecordsFound' | translateOrgSpecific }}</label>
         </div>
         <div style="text-align: right;" *ngIf="usercovidDetails.length > 0">    
           <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>

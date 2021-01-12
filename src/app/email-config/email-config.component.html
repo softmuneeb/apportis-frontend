@@ -39,7 +39,7 @@
 </div>
 
 <div align="center" *ngIf="emailConfigList.length == 0">
-    {{'NoEmailConfigListFound' | translateOrgSpecific}}
+    {{ 'NoRecordsFound' | translateOrgSpecific }}
 </div>
 
 <div style="text-align: right;" *ngIf="emailConfigList.length > 0">    
