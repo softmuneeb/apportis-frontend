@@ -208,6 +208,7 @@ export class PatientComponent implements OnInit {
                 this.router.navigate(['app/patient/list']);
             }
             else if (data == "exists") {
+              this.userInfo.phone=  this.tel.transform(userInfo.phone);
                 this.notifier.notify('error',this.translateOrgSpecific.transform("EmailAlreadyExists") );
             }
         });
