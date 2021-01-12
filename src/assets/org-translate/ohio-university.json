@@ -489,7 +489,7 @@
     "ChooseReasonForVisit": "Choose reasons for your visit",
     "ClinicianNotResponseMsg": "Counsellor is not responding to your request at the moment. Please try again after sometime.",
     "ClientNotResponseMsg": "Student is  not responding to your request at the moment. Please try again after sometime.",
-    "ErrorMessageForcreateNewcaseByParticipant": "Failed to create, since you have already a reason assiociated with",
+    "ErrorMessageForcreateNewcaseByParticipant": "Failed to create, since you have already a reason associated with",
     "GeneralHours": "General Hours",
     "TodaysAvailability": "Today's Availability",
     "ErrorInvalidWaitingRoomCall": "You cannot connect at the moment, the student has already been connected to a different Counsellor.",
