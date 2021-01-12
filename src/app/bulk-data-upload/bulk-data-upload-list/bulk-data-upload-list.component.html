@@ -52,7 +52,7 @@
                 <ng-template #failedToolTip>
                   <div> {{ obj.reason}}</div>
                 </ng-template>
-                <div *ngIf="obj.statusName == 'Failed'" style="cursor: pointer;" [ngbTooltip]="failedToolTip">
+                <div *ngIf="obj.statusName == 'Failed'"  [ngbTooltip]="failedToolTip">
                   {{ obj.statusName}}
                 </div>
                 <div *ngIf="obj.statusName != 'Failed'">

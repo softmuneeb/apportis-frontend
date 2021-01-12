@@ -57,13 +57,13 @@
               <div> {{notlst.noteText }}</div>
              </ng-template>
 
-            <div style="cursor: pointer;"  
+            <div   
                *ngIf="20 > notlst.noteText.length   ">
 
 
               {{notlst.noteText }} 
             </div>
-            <div *ngIf="notlst.noteText.length > 19" style="cursor: pointer;"  class="cut-text"
+            <div *ngIf="notlst.noteText.length > 19"   class="cut-text"
             [ngbTooltip]="notestoolTip">
 
 

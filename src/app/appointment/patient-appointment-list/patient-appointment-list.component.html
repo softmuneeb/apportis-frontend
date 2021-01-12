@@ -283,7 +283,7 @@
                                 <div> {{ appt.issueCgy}}</div>
                             </ng-template>
 
-                            <div style="cursor: pointer;width: 150px;" class="wrap-text" [ngbTooltip]="toolTipContent">
+                            <div style="width: 150px;" class="wrap-text" [ngbTooltip]="toolTipContent">
                                 {{ appt.issueCgy}}
                             </div>
                         </td>
@@ -293,7 +293,7 @@
                             <ng-template #CountyTooltip>
                                 <div> {{ appt.clinicianName}}</div>
                             </ng-template>
-                            <div [ngbTooltip]="CountyTooltip" class="wrap-text" style="cursor: pointer;width: 150px;">
+                            <div [ngbTooltip]="CountyTooltip" class="wrap-text" style="width: 150px;">
                                 <i class="fas fa-circle" style="padding-right: 5px;"
                                     [ngClass]="(appt.status | lowercase)  ?(appt.status | lowercase):'offline'"
                                     [title]="appt.status?appt.status:'Offline'">
@@ -376,7 +376,7 @@
                                 <div> {{ appt.issueCgy}}</div>
                             </ng-template>
 
-                            <div style="cursor: pointer;width: 135px;" class="wrap-text" [ngbTooltip]="toolTipContent">
+                            <div style="width: 135px;" class="wrap-text" [ngbTooltip]="toolTipContent">
                                 {{ appt.issueCgy}}
                             </div>
                         </td>
@@ -385,7 +385,7 @@
                                 <div> {{ appt.county}}</div>
                             </ng-template>
 
-                            <div style="cursor: pointer;width: 85px;" class="wrap-text" [ngbTooltip]="toolTipCounty">
+                            <div style="width: 85px;" class="wrap-text" [ngbTooltip]="toolTipCounty">
                                 {{ appt.county}}
                             </div>
                         </td>
@@ -448,7 +448,7 @@
                                 <div> {{ appt.issueCgy}}</div>
                             </ng-template>
 
-                            <div style="cursor: pointer;width: 160px;" class="wrap-text" [ngbTooltip]="toolTipContent">
+                            <div style="width: 160px;" class="wrap-text" [ngbTooltip]="toolTipContent">
                                 {{ appt.issueCgy}}
                             </div>
                         </td>
@@ -457,7 +457,7 @@
                                 <div> {{ appt.county}}</div>
                             </ng-template>
 
-                            <div style="cursor: pointer;width: 100px;" class="wrap-text" [ngbTooltip]="toolTipCounty">
+                            <div style="width: 100px;" class="wrap-text" [ngbTooltip]="toolTipCounty">
                                 {{ appt.county}}
                             </div>
                         </td>
