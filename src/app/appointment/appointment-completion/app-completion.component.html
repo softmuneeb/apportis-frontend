@@ -7,15 +7,15 @@
     <form #completeForm="ngForm">
         <div style="margin:50px;">
             <div class="row" style="margin-top:10px;">
-                <div class="col-md-5">
-                    <span>{{ 'Client' | translateOrgSpecific }}:</span>
+                <div class="col-md-5 label-font-size">
+                    <span>{{'Client' | translateOrgSpecific}}:</span>
                 </div>
                 <div class="col-md-7">
                     <span>{{appt.patientName}}</span>
                 </div>
             </div>
             <div class="row" style="margin-top:10px;">
-                <div class="col-md-5">
+                <div class="col-md-5 label-font-size">
                     <span>{{'AppointmentTime' | translateOrgSpecific}}:</span>
                 </div>
                 <div class="col-md-7" *ngIf="appt.apptTime">
@@ -27,7 +27,7 @@
                 </div>
             </div>
             <div class="row" style="margin-top:10px;">
-                <div class="col-md-5">
+                <div class="col-md-5 label-font-size">
                     <span>{{'Appointment' | translateOrgSpecific}} {{'StartTime' | translateOrgSpecific}}:</span>
                 </div>
                 <div class="col-md-7" *ngIf="appt.apptTime">
@@ -37,7 +37,7 @@
                 </div>
             </div>
             <div class="row" style="margin-top:10px;">
-                <div class="col-md-5">
+                <div class="col-md-5 label-font-size">
                     <span>{{'Appointment' | translateOrgSpecific}} {{'EndTime' | translateOrgSpecific}}:</span>
                 </div>
                 <div class="col-md-7" *ngIf="appt.apptTime">
@@ -47,7 +47,7 @@
                 </div>
             </div>
             <div class="row" style="margin-top:10px;">
-                <div class="col-md-5">
+                <div class="col-md-5 label-font-size">
                     <span>{{'DurationOfCall' | translateOrgSpecific}}:</span>
                 </div>
                 <div class="col-md-7" *ngIf="appt.apptTime">
@@ -57,7 +57,7 @@
                 </div>
             </div>
             <div class="row" style="margin-top:10px;">
-                <div class="col-md-5">
+                <div class="col-md-5 label-font-size">
                     <span>{{'NextAppoinmentOn' | translateOrgSpecific}}:</span>
                 </div>
                 <div class="col-md-7" *ngIf="sessionDetails.nextApptAvailabel">
@@ -74,7 +74,7 @@
 
             <div class="row" style="margin-top:10px;">
                 <div class="col-md-5 form-group required ">
-                    <span class="control-label label-page">{{'Notes' | translateOrgSpecific}}: </span>
+                    <span class="control-label label-page label-font-size">{{'Notes' | translateOrgSpecific}}: </span>
                 </div>
                 <div class="col-md-7" *ngIf="appt.apptTime">
                     <textarea #note="ngModel" id="note" name="note" [(ngModel)]="notes" class="form-control-theme"
@@ -83,7 +83,7 @@
                 </div>
             </div>
             <div class="row" style="margin-top:20px;">
-                <div class="col-md-5">
+                <div class="col-md-5 label-font-size">
                 </div>
                 <div class="col-md-7">
                     <button *ngIf="appt.apptTime" style="width:80px;display: inline-block;"
