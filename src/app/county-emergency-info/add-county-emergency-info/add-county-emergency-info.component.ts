@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NotifierService } from 'angular-notifier';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { FoodSheltersService } from 'src/app/food-shelters/food-shelters.service';
@@ -28,7 +29,7 @@ export class AddCountyEmergencyInfoComponent implements OnInit {
     private appointmentService: AppointmentService,
     private userService: UserService,
     private countyEmergencyservice: CountyEmergencyInfoService,
-
+    private notifier: NotifierService,
   ) { }
 
   ngOnInit() {
@@ -40,19 +41,15 @@ export class AddCountyEmergencyInfoComponent implements OnInit {
     }
     else {
       this.getCaseCountyList();
-
     }
-
   }
   getCaseCountyList() {
     this.appointmentService.getCaseCountyList().subscribe(
       (data: any) => {
         this.caseCountyList = data;
         if (this.is_edit) {
-
           this.getdetails();
         }
-
       }
     )
   }
@@ -67,23 +64,19 @@ export class AddCountyEmergencyInfoComponent implements OnInit {
           this.countyEmergencyInformation.description = data.description;
           this.countyEmergencyInformation.countyEmergencyId = data.countyEmergencyId;
         }
-
       });
-
   }
   saveCountyEmergencyInfo() {
-
     this.countyEmergencyservice.SaveCountyEmergencyInfo(this.countyEmergencyInformation).subscribe(
       (data: any) => {
+        this.notifier.notify('success', this.orgSpecificPipe.transform("CountyEmergencyInfoSaved"));
         this.closeModal();
       }
     );
-
   }
+  
   closeModal() {
     this.activeModal.close('Modal Closed');
   }
-
-
 
 }

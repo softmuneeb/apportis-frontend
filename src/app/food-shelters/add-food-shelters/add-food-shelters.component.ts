@@ -1,6 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
@@ -30,7 +31,7 @@ export class AddFoodSheltersComponent implements OnInit {
     private appointmentService: AppointmentService,
     private userService: UserService,
     private foodShelterServices: FoodSheltersService,
-
+    private notifier: NotifierService,
   ) { }
 
   ngOnInit() {
@@ -41,23 +42,17 @@ export class AddFoodSheltersComponent implements OnInit {
     }
     else {
       this.initilize();
-
     }
   }
   initilize() {
     this.getAgencytypes();
     this.getStateList();
     this.getCaseCountyList();
-
-
-
-
   }
   getCaseCountyList() {
     this.appointmentService.getCaseCountyList().subscribe(
       (data: any) => {
         this.caseCountyList = data;
-
         this.getDetails();
       }
     )
@@ -68,7 +63,6 @@ export class AddFoodSheltersComponent implements OnInit {
         this.agencyTypeList = data;
       }
     );
-
   }
   getStateList() {
     this.userService.getStateList().subscribe((result: any) => {
@@ -80,6 +74,7 @@ export class AddFoodSheltersComponent implements OnInit {
   saveAgency() {
     this.foodShelterServices.SaveFoodAndShelters(this.foodshelterinformation).subscribe(
       (data: any) => {
+        this.notifier.notify('success', this.orgSpecificPipe.transform("FoodAndShelterSaved"));
         this.closeModal();
       }
     );
@@ -107,9 +102,6 @@ export class AddFoodSheltersComponent implements OnInit {
             this.foodshelterinformation.hours = data.hours;
             this.foodshelterinformation.service = data.service;
             this.foodshelterinformation.agencyTypeId = data.agencyTypeId;
-
-
-
           }
         }
       );

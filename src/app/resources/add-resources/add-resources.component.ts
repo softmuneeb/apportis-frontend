@@ -73,19 +73,14 @@ export class AddResourcesComponent implements OnInit {
     else {
       this.initilize();
     }
-
-
-
   }
   GetOrgType() {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
         if (data.organizationType == Constants.University || data.organizationType == Constants.School) {
           this.is_university = true;
-
         }
         this.getTargetList();
-
       });
   }
 
@@ -105,26 +100,17 @@ export class AddResourcesComponent implements OnInit {
       (data: any) => {
         this.clinicList = data;
         //load target
-
       });
   }
 
 
   getResourceType() {
-
     this.resourceService.getResourceType().subscribe((list: any) => {
       this.resourceTypeList = list;
-      // if(this.isSystemAdmin){
-      //   this.resourceTypeList = list.filter(obj => (obj.value == Constants.Document))
-      // }
-      // else{
-      //   this.resourceTypeList = list;
-      // }
       if (!this.is_edit) {
         var a = this.resourceTypeList.find(e => e.value == Constants.Document)
         this.resourceInfo.type = a.codeId;
       }
-
     });
   }
 
@@ -134,9 +120,7 @@ export class AddResourcesComponent implements OnInit {
     }
     else if (e.element.textContent == Constants.Link) {
       this.is_externalLink = true;
-
     }
-
   }
 
   getTargetList() {
@@ -170,6 +154,7 @@ export class AddResourcesComponent implements OnInit {
     if (rid != null) {
       this.resourceService.updateResource(rid, this.resourceInfo).subscribe((list: any) => {
         this.resourceDetails = list;
+        this.notifier.notify('success', this.orgSpecificPipe.transform("ResourceSavedMessage"));
         this.closeModal();
       });
     }
@@ -177,11 +162,10 @@ export class AddResourcesComponent implements OnInit {
       this.resourceInfo.resourceFile = this.selectedFile;
       this.resourceService.saveResource(this.resourceInfo).subscribe((list: any) => {
         this.resourceDetails = list;
+        this.notifier.notify('success', this.orgSpecificPipe.transform("ResourceSavedMessage"));
         this.closeModal();
       });
     }
-
-
   }
 
   // file event: for convert  file to  url format
@@ -239,6 +223,5 @@ export class AddResourcesComponent implements OnInit {
     });
 
   }
-
 
 }

@@ -31,7 +31,7 @@
 <hr>
 <div class="modal-body">
 
-<div *ngIf="participantlist.length  == 0"> <label>{{'NoCasesFound' | translateOrgSpecific}}</label></div>
+<div *ngIf="participantlist.length  == 0" style="text-align: center;"> <label>{{'NoCasesFound' | translateOrgSpecific}}</label></div>
 
   <div class="card-data d-flex" style="height: 200px;overflow: auto;">
     <div *ngFor="let ele of participantlist   | caseSearchfilter:searchText" class="case-list">

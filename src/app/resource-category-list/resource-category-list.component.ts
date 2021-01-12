@@ -138,7 +138,8 @@ public currentpage: any;
       }
       else {
         this.resourceCategory.saveResourceCategory(this.categoryInfo).subscribe((res: any) => {
-          this.modalService.dismissAll()
+          this.modalService.dismissAll();
+          this.notifier.notify('success', this.translateOrgSpecific.transform("ResourceCategorySaved"));
           this.getResourceCategoryList();
 
         });
@@ -170,9 +171,9 @@ public currentpage: any;
         }
         else {
           this.resourceCategory.saveResourceCategory(this.categoryInfo).subscribe((res: any) => {
-            this.modalService.dismissAll()
+            this.modalService.dismissAll();
+            this.notifier.notify('success', this.translateOrgSpecific.transform("ResourceCategorySaved"));
             this.getResourceCategoryList();
-
           });
         }
       });

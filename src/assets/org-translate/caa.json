@@ -18,7 +18,7 @@
     "DeleteAnnouncementConfirmMessage": "Are you sure that you want to delete this announcement",
     "Confirm": "Confirm",
     "Cancel": "Cancel",
-    "AnnouncementDeletedMessage": "Announcement has been deleted",
+    "AnnouncementDeletedMessage": "Announcement has been deleted.",
     "Target": "Target",
     "Clinics": "Locations",
     "Save": "Save",
@@ -59,7 +59,7 @@
     "NoCancelledAppointmentListMsg": "You don't have any cancelled appointment.",
     "CancelConfirmationMsg": "Are you sure that you want to cancel this appointment",
     "ClientNotReadyMsg": "Participant is not ready yet. Please try again after some time.",
-    "AppointmentCancelledMsg": "Appointment information has been cancelled",
+    "AppointmentCancelledMsg": "Appointment information has been cancelled.",
     "ClinicianName": "Case Manager Name",
     "ClinicianNotReadyMsg": "Case Manager not found. Please try again after some time.",
     "ConnectionNotEstablishedMsg": "Connection to the server is not established. Please try again after some time.",
@@ -74,7 +74,7 @@
     "ClinicianMeetingWithOtherParticipantsMsg": "The case manager is currently meeting with other participants, please schedule an appointment for a different date or try again later.",
     "CliniciansMeetingWithOtherParticipantsMsg": "The case managers are currently meeting with other participants, please schedule an appointment for a different date or try again later.",
     "DeleteClinicConfirmMsg": "Are you sure that you want to delete this location",
-    "ClinicDeletedMsg": "Location has been deleted",
+    "ClinicDeletedMsg": "Location has been deleted.",
     "AppointmentTypes": "Appointment Types",
     "Address": "Address",
     "SelectedAppointmentTypes": "Selected Appointment Types",
@@ -128,7 +128,7 @@
     "SlotSize": "Slot Size",
     "DeleteThisAppointmentTypeConfirmMsg": "Are you sure that you want to delete this appointment type",
     "YouCannotDeleteThisAppointmentType": "You cannot delete this appointment type, since it is already associated with existing appointment(s)!",
-    "AppointmentTypeInfoDeletedMsg": "Appointment type information has been deleted",
+    "AppointmentTypeInfoDeletedMsg": "Appointment type information has been deleted.",
     "Organizations": "Organizations",
     "Organization": "Organization",
     "OrganizationName": "Organization Name",
@@ -591,6 +591,10 @@
     "InactiveAlert":"Are you sure that you want to make this organization inactive?",
     "ActiveAlert":"Are you sure that you want to make this organization active?",
     "Appointment Types":"Appointment Types",
-    "Location Admin":"Location Admin"
+    "Location Admin":"Location Admin",
+    "ResourceCategorySaved": "Resource category has been saved!",
+    "ResourceSavedMessage": "Resource saved successfully.",
+    "FoodAndShelterSaved": "Food and shelters saved successfully.",
+    "CountyEmergencyInfoSaved": "County emergency info saved successfully."
     
 }
