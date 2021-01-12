@@ -196,9 +196,7 @@
       [ngClass]="{'active': doctabClicked,'show': doctabClicked}">
 
       <div class="container-fluid mt-3 row">
-        <div *ngIf="userDoclist.length == 0" class="NodocumentsDiv col-md-11 ">
-          {{ 'NoRecordsFound' | translateOrgSpecific }}
-        </div>
+     
         <div class="col-md-12 close-icon" style="text-align: end;">
           <div style="cursor: pointer !important ; float: right;">
             <a><i title="close" class="fas fa-times closebtn" (click)=cancel()
@@ -214,7 +212,7 @@
 
         </div>
 
-        <div class="col-md-12" *ngIf="userDoclist.length>0 ">
+        <div class="col-md-12" >
 
 
 
@@ -249,7 +247,9 @@
                 </tr>
               </tbody>
             </table>
-
+            <div *ngIf="userDoclist.length == 0" class="nodocumentsdiv col-md-11 ">
+              {{ 'NoRecordsFound' | translateOrgSpecific }}
+            </div>
             <div style="text-align: right;" *ngIf="userDoclist.length > 0">    
               <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
             </div>

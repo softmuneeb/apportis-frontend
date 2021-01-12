@@ -16,7 +16,9 @@
  height: 20px; 
  margin-top: 12px
 }
-
+.nodocumentsdiv{
+  text-align: center;
+}
 
 @media  (max-width: 500px){
   .pimg-class{
