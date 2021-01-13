@@ -39,6 +39,7 @@ import { FoodAndShelterAdminSearchfilterPipe } from './pipes/food-and-shelter-ad
 import { CovidTrackingSearchfilterPipe } from './pipes/covid-tracking-searchfilter.pipe';
 import { CovidTrackingOrglistSearchfilterPipe } from './pipes/covid-tracking-orglist-searchfilter.pipe';
 import { BulkUploadSearchfilterPipe } from './pipes/bulk-upload-searchfilter.pipe';
+import { OrganizationSearchfilterPipe } from './pipes/organization-searchfilter.pipe';
 
 @NgModule({
     declarations: [
@@ -71,7 +72,8 @@ import { BulkUploadSearchfilterPipe } from './pipes/bulk-upload-searchfilter.pip
         FoodAndShelterAdminSearchfilterPipe,
         CovidTrackingSearchfilterPipe,
         CovidTrackingOrglistSearchfilterPipe,
-        BulkUploadSearchfilterPipe
+        BulkUploadSearchfilterPipe,
+        OrganizationSearchfilterPipe
     ],
     imports: [
         CommonModule,
@@ -108,7 +110,8 @@ import { BulkUploadSearchfilterPipe } from './pipes/bulk-upload-searchfilter.pip
         FoodAndShelterAdminSearchfilterPipe,
         CovidTrackingSearchfilterPipe,
         CovidTrackingOrglistSearchfilterPipe,
-        BulkUploadSearchfilterPipe
+        BulkUploadSearchfilterPipe,
+        OrganizationSearchfilterPipe
     ],
     providers: [TelPipe,
         TranslateOrgSpecificPipe,

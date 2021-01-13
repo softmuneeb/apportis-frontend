@@ -122,7 +122,7 @@ export class HomeComponent implements OnInit {
             this.setUpModel();
 
             modalRef = this.modalService.open(ConfirmBoxComponent, this.modalOption);
-            modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform(this.ClientLabel) + ' (' + this.confirmPopupInfo.patientname + ') has been trying to reconnect you for the appointment scheduled at ' + this.datepipe.transform(new Date(this.confirmPopupInfo.appointmentDt), 'MMM d, y h:mm:ss a') + '. Do you want to Checkin now?', user: this.ClinicianLabel, popupdata: this.confirmPopupInfo };
+            modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform(this.ClientLabel) + ' (' + this.confirmPopupInfo.patientname + ') has been trying to reconnect you for the appointment scheduled at ' + this.datepipe.transform(new Date(this.confirmPopupInfo.appointmentDt), 'MMM d, y h:mm:ss a') + '. Do you want to check-in now?', user: this.ClinicianLabel, popupdata: this.confirmPopupInfo };
 
             this.modelReference.push({ model: modalRef, userId: this.confirmPopupInfo.patientId });
 

@@ -18,6 +18,7 @@ export class OrgListComponent implements OnInit {
     activeinacvtiveFlag:boolean=false;
     IsactiveAlert:boolean=false;
     public currentpage: any;
+    searchText: any;
     
     constructor(private userService: UserService, private orgService: OrgService, private router: Router
         , private notifier: NotifierService, private themService: ThemeService, private translateOrgSpecific: TranslateOrgSpecificPipe) { }

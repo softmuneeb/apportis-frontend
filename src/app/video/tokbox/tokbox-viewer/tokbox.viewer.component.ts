@@ -304,7 +304,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                 _this.notifier.notify('error', 'Your internet connection is too slow. Attempting to automatically reconnect...');
                             },
                             sessionReconnected: function (event) {
-                                _this.notifier.notify('success', 'Reconnected to the session...');
+                                _this.notifier.notify('success', 'Reconnected to the session.');
                             },
                         });
                         this.session.on('streamDestroyed', (event) => {

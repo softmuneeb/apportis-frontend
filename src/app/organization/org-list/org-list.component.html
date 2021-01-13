@@ -9,6 +9,13 @@
     </div>
 </div>
 
+<div class="search-box-align" >
+    <div class="input-icons">
+        <i class="fas fa-search icon-padding"></i>
+        <input class="search-txt-box form-control" type="text" style="width: 50%;" [(ngModel)]="searchText" autocomplete="true">
+    </div>
+</div>
+
 <div class="container-fluid  table-responsive tabel-uniform-style">
     <table class="table table-striped table-sm ">
         <thead>
@@ -20,7 +27,7 @@
             </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let ele of orgList | paginate: { id: 'org', itemsPerPage: 10, currentPage: currentpage }; index as i">
+            <tr *ngFor="let ele of orgList | organizationSearchfilter:searchText | paginate: { id: 'org', itemsPerPage: 10, currentPage: currentpage }; index as i">
                 <td> {{ele.clinicalOrgName}}</td>
                 <td style="text-align: center;">
                     <button class="btn btn-sm btn-apportis-tertiary" type="submit" *ngIf="ele.isActive"
