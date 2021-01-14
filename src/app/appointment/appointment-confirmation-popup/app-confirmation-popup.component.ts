@@ -4,6 +4,7 @@ import { AppointmentService } from '../appointment.service';
 import { Router } from '@angular/router';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
     selector: 'app-appt-confirmation-popup',
@@ -24,6 +25,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         @Inject(MAT_DIALOG_DATA) public data: any
         , public dialogRef: MatDialogRef<AppointmentConfirmationPopupComponent>
         , private translateOrgSpecific: TranslateOrgSpecificPipe
+        , private notifier: NotifierService
     ) { }
     ngOnInit() {
         this.is_client_appoinment = this.data.source;
@@ -59,19 +61,20 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         appt.caseIdList = this.data.caseIdList;
         if (this.translateOrgSpecific.transform(this.appointmentService.AppointmentInfo.role) == this.translateOrgSpecific.transform(Constants.Clinician)) {
             this.appointmentService.createAppointment(appt).subscribe(() => {
+                this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentSavedSuccess"));
                 this.router.navigate(['app/appointment/list']);
             })
         }
         else if (this.appointmentService.AppointmentInfo.role == Constants.Patient || this.appointmentService.AppointmentInfo.role == Constants.Participants) {
-
             this.appointmentService.createAppointment(appt).subscribe(() => {
+                this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentSavedSuccess"));
                 this.router.navigate(['app/appointment/patientlist']);
             })
         }
 
         else if (this.appointmentService.AppointmentInfo.role == Constants.Cliadmin) {
-
             this.appointmentService.createAppointment(appt).subscribe(() => {
+                this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentSavedSuccess"));
                 this.router.navigate(['app/appointment/clinicadminlist']);
             })
         }

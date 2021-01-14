@@ -168,7 +168,7 @@ export class HomeComponent implements OnInit {
             this.modelReference.forEach(element => {
               if (element.userId == userId) {
                 element.model.close();
-                this.notifier.notify('error', "Your call is being disconnected, " + this.translateOrgSpecific.transform(this.ClinicianLabel) + " will again try to reach you after sometimes.");
+                this.notifier.notify('error', "Your call is being disconnected, " + this.translateOrgSpecific.transform(this.ClinicianLabel) + " will again try to reach you after sometimes");
               }
             })
             this.modelReference = this.modelReference.filter(x => x.userId != userId);
@@ -184,7 +184,7 @@ export class HomeComponent implements OnInit {
               this.modelReference.forEach(element => {
                 if (element.userId == userId) {
                   element.model.close();
-                  this.notifier.notify('error', "Your call is being disconnected by the " + this.translateOrgSpecific.transform(this.ClientLabel) + ". Please reconnect again.");
+                  this.notifier.notify('error', "Your call is being disconnected by the " + this.translateOrgSpecific.transform(this.ClientLabel) + ". Please reconnect again");
                 }
               })
               this.modelReference = this.modelReference.filter(x => x.userId != userId);

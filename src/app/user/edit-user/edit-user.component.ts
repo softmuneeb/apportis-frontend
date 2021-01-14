@@ -198,14 +198,14 @@ export class EditUserComponent implements OnInit {
                 this.saveUserConfirm();
               }
               else {
-                this.notifier.notify('error', this.orgSpecificPipe.transform("UnmapClinicsWithMappedPatientErrorMessage") + ' ' + data + '.');
+                this.notifier.notify('error', this.orgSpecificPipe.transform("UnmapClinicsWithMappedPatientErrorMessage") + ' ' + data + '');
 
               }
             })
           }
           else {
 
-            this.notifier.notify('error', this.orgSpecificPipe.transform("UnmapClinicsWithMappedAppointmentErrorMessage") + ' ' + clinicsdata + '.');
+            this.notifier.notify('error', this.orgSpecificPipe.transform("UnmapClinicsWithMappedAppointmentErrorMessage") + ' ' + clinicsdata + '');
 
           }
 

@@ -156,7 +156,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                                 this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any, host: any) => {
                                                     this.apportisHubService.connection.off('MeetingDisconnect');
                                                     if (objResult) {
-                                                        this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(host) + ".");
+                                                        this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(host) + " ");
                                                         this.ConfirmClose();
                                                     }
                                                 });
@@ -226,7 +226,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         if (objResult) {
                             this.meetingdisconnected = true;
                             this.isRefreshed = true;
-                            this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(host) + ".");
+                            this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(host));
                             this.ConfirmClose();
                         }
                     });
@@ -304,7 +304,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                 _this.notifier.notify('error', 'Your internet connection is too slow! Attempting to reconnect automatically');
                             },
                             sessionReconnected: function (event) {
-                                _this.notifier.notify('success', 'Reconnected to the session.');
+                                _this.notifier.notify('success', 'Reconnected to the session');
                             },
                         });
                         this.session.on('streamDestroyed', (event) => {

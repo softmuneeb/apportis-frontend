@@ -65,11 +65,11 @@
     "ConnectionNotEstablishedMsg": "Connection to the server is not established. Please try again after some time",
     "PleaseChooseClinic": "Please choose location",
     "PleaseChooseClinician": "Please choose case manager",
-    "CheckIn": "Check-In",
+    "CheckIn": "Check-in",
     "Position": "Position",
     "Leave": "Leave",
     "LeaveWaitingRoomConfirmMsg": "Are you sure you want to leave this waiting room?",
-    "SelectClinician": "Select case manager",
+    "SelectClinician": "Select Case Manager",
     "CheckinSavedMsg": "Your check-in has been saved!",
     "ClinicianMeetingWithOtherParticipantsMsg": "The case manager is currently meeting with other participants, please schedule an appointment for a different date or try again later",
     "CliniciansMeetingWithOtherParticipantsMsg": "The case managers are currently meeting with other participants, please schedule an appointment for a different date or try again later",
@@ -536,9 +536,9 @@
     "COVIDvaccination": "COVID Vaccination",
     "DidClientAlreadyHaveCovid": "Did the participant already have COVID?",
     "Typeofvaccine": "Type of vaccine",
-    "DateFieldOfFirstShot": "1st Shot Date",
-    "DateSecondShotCompleted": "2nd Shot Due Date",
-    "SecondShotCompletedDate": "2nd Shot Actual Date",
+    "DateFieldOfFirstShot": "1st shot date",
+    "DateSecondShotCompleted": "2nd shot due date",
+    "SecondShotCompletedDate": "2nd shot actual date",
     "CovidTrackingDetailsDeleted": "COVID tracking information has been deleted!",
     "NextCOVIDVaccinationon": "Next COVID-19 Vaccination on: ",
     "SponserLogoImage": "Sponsor Logo",
@@ -595,6 +595,7 @@
     "ResourceCategorySaved": "Resource category has been saved!",
     "ResourceSavedMessage": "Resource saved successfully!",
     "FoodAndShelterSaved": "Food and shelters saved successfully!",
-    "CountyEmergencyInfoSaved": "County emergency info saved successfully!"
-    
+    "CountyEmergencyInfoSaved": "County emergency info saved successfully!",
+    "ClinicsSavedSuccess": "Location has been saved!",
+    "AppointmentSavedSuccess": "Appointment has been saved!"
 }

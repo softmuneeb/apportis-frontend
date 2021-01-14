@@ -176,9 +176,9 @@ export class SigninComponent implements OnInit {
           else {
             //this.apportisHubService.closeConenction();
             if (this.is_casemanagement)
-              this.msgbox.alert('No case manager available this time. Please try again after sometime.', '');
+              this.msgbox.alert('No case manager available this time. Please try again after sometime', '');
             else
-              this.alert('No clinician available this time. Please try again after sometime.', '');
+              this.alert('No clinician available this time. Please try again after sometime', '');
           }
         });
         let info: any = {};
@@ -203,11 +203,11 @@ export class SigninComponent implements OnInit {
           if (!status) {
             this.isHelpNowRequested = false;
             this.apportisHubService.connection.off('ClinicianAvailable');
-            this.msgbox.alert('Error occured. Please try again after sometime.', '');
+            this.msgbox.alert('Error occured. Please try again after sometime', '');
             this.apportisHubService.closeConenction(connectionId);
           }
         }, (err => {
-          this.msgbox.alert('Error occured. Please try again after sometime.', '');
+          this.msgbox.alert('Error occured. Please try again after sometime', '');
           this.apportisHubService.connection.off('ClinicianAvailable');
           this.isHelpNowRequested = false;
           this.apportisHubService.closeConenction(connectionId);

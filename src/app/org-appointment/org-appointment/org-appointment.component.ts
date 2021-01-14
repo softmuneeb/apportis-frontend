@@ -144,7 +144,7 @@ export class OrgAppointmentComponent implements OnInit {
                 (data: any) => {
                     if (data.status != '') {
                         if (this.is_clinic_admin) {
-                            this.notifier.notify('error', 'Appointment type is already existing for '+ data.status +' clinic(s).Please provide a unique name.');
+                            this.notifier.notify('error', 'Appointment type is already existing for '+ data.status +' clinic(s).Please provide a unique name');
                             
                         }
                         else {
@@ -172,7 +172,7 @@ export class OrgAppointmentComponent implements OnInit {
             this.apptService.existAnyAppoinmentsRelatedtoAppoinmentType(this.apptInfo).subscribe(
                 (data: any) => {
                     if (data.status != '') {
-                        this.notifier.notify('error', 'You can not edit appointment type, since it is already associated with     ' + data.status + ' existing appointments !');
+                        this.notifier.notify('error', 'You can not edit appointment type, since it is already associated with  ' + data.status + ' existing appointments !');
                     }
                     else {
                         this.saveOrganisationAppoinment();

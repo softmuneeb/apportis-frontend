@@ -201,6 +201,7 @@ export class EditClinicComponent implements OnInit {
     this.clinicInfo.isClientAppointmentBook = this.isClientAppointmentBook;
     this.adminService.saveClinic(this.clinicInfo).subscribe(
       (data: any) => {
+        this.notifier.notify('success', this.translateOrgSpecific.transform("ClinicsSavedSuccess"));
         this.router.navigate(["/app/clinics"]);
       }
     )
