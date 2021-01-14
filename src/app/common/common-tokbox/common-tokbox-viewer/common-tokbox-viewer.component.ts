@@ -99,7 +99,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       this.isTimer = timer(75000);
       this.isTimer.subscribe(x => {
         if(this.enableWaitingSign){
-          _this.notifier.notify('error', 'Your call has dropped, Please try again.Make sure you have an internet connection and try calling back.');
+          _this.notifier.notify('error', 'Your call has dropped, please make sure you have an internet connection and try again!');
           if (this.publisher)
            this.publisher.sessionDisconnect();
           setTimeout(() => {
@@ -136,7 +136,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
           });
           this.session.on({
             sessionReconnecting: function (event) {
-              _this.notifier.notify('error', 'Your internet connection is too slow. Attempting to automatically reconnect...');
+              _this.notifier.notify('error', 'Your internet connection is too slow! Attempting to reconnect automatically');
             },
             sessionReconnected: function (event) {
               _this.notifier.notify('success', 'Reconnected to the session.');

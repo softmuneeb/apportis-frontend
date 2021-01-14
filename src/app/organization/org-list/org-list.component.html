@@ -28,7 +28,7 @@
         </thead>
         <tbody>
             <tr *ngFor="let ele of orgList | organizationSearchfilter:searchText | paginate: { id: 'org', itemsPerPage: 10, currentPage: currentpage }; index as i">
-                <td> {{ele.clinicalOrgName}}</td>
+                <td style="width: 50%;"> {{ele.clinicalOrgName}}</td>
                 <td style="text-align: center;">
                     <button class="btn btn-sm btn-apportis-tertiary" type="submit" *ngIf="ele.isActive"
                         style="width: 80px;" (click)="switchOrganization(ele.clinicalOrgId)">
