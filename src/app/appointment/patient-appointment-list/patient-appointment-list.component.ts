@@ -213,7 +213,7 @@ export class PatientAppointmentListComponent implements OnInit {
       this.patientService.getReconnectToAppointmentByClient(this.clinicianId, this.userService.appointmentId, this.sessionId, this.dbSessionId, latitude, longitude).subscribe((info) => {
         if (info) {
           this.userService.getUsername().subscribe((namedata) => {
-            this.router.navigate(['/app/clientvideo/show', this.sessionId, namedata.name, this.clinicianId]);
+            this.router.navigate(['/clientvideo/show', this.sessionId, namedata.name, this.clinicianId]);
           });
         }
         else {
@@ -227,7 +227,7 @@ export class PatientAppointmentListComponent implements OnInit {
           this.userService.getUsername().subscribe((data) => {
             if (data) {
               const name = data.name;
-              this.router.navigate(['/app/clientvideo/show', info.sessionId, name, this.clinicianId]);
+              this.router.navigate(['/clientvideo/show', info.sessionId, name, this.clinicianId]);
             }
           });
         }

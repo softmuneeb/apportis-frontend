@@ -528,7 +528,7 @@ export class HomeComponent implements OnInit {
                   _this.CheckInCancel(details);
                 }
                 else {
-                  _this.router.navigate(['/app/clientvideo/show', details.sessionId, name, resp.sessionId, details.waitingRoomId, details.clinicianId]);
+                  _this.router.navigate(['/clientvideo/show', details.sessionId, name, resp.sessionId, details.waitingRoomId, details.clinicianId]);
                 }
 
               }
@@ -572,7 +572,7 @@ export class HomeComponent implements OnInit {
               _this.CheckInCancel(details);
             }
             else {
-              _this.router.navigate(['/app/clientvideo/show', details.sessionId, name, details.dbSessionId, details.waitingRoomId, details.clinicianId]);
+              _this.router.navigate(['/clientvideo/show', details.sessionId, name, details.dbSessionId, details.waitingRoomId, details.clinicianId]);
             }
           }
         });
@@ -779,7 +779,7 @@ export class HomeComponent implements OnInit {
                 _this.rejectAppointment(details);
               }
               else {
-                _this.router.navigate(['/app/clientvideo/show', details.sessionId, name, details.dbSessionId, details.clinicianId]);
+                _this.router.navigate(['/clientvideo/show', details.sessionId, name, details.dbSessionId, details.clinicianId]);
               }
 
             }
@@ -795,7 +795,7 @@ export class HomeComponent implements OnInit {
                 _this.rejectAppointment(details);
               }
               else {
-                _this.router.navigate(['/app/clientvideo/show', details.sessionId, name, details.dbSessionId, details.clinicianId]);
+                _this.router.navigate(['/clientvideo/show', details.sessionId, name, details.dbSessionId, details.clinicianId]);
               }
             }
           });
@@ -906,7 +906,7 @@ export class HomeComponent implements OnInit {
                 _this.rejectAppointment(details);
               }
               else {
-                _this.router.navigate(['/app/clientvideo/show', details.sessionId, name, res.sessionId, details.clinicianId]);
+                _this.router.navigate(['/clientvideo/show', details.sessionId, name, res.sessionId, details.clinicianId]);
               }
             }
           });

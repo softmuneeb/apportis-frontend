@@ -298,7 +298,7 @@ export class TopMenuComponent implements OnInit {
 
                 }
               });
-              // _this.router.navigate(['/app/clientvideo/show', info.sessionId]);
+              // _this.router.navigate(['/clientvideo/show', info.sessionId]);
             })
 
           }
@@ -367,7 +367,7 @@ export class TopMenuComponent implements OnInit {
           _this.userService.getUsername(_this.patientId).subscribe((data) => {
             if (data) {
               const name = data.name;
-              _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name]);
+              _this.router.navigate(['/clientvideo/show', _this.sessionId, name]);
             }
           });
         });
@@ -377,7 +377,7 @@ export class TopMenuComponent implements OnInit {
           _this.userService.getUsername(_this.patientId).subscribe((data) => {
             if (data) {
               const name = data.name;
-              _this.router.navigate(['/app/clientvideo/show', _this.sessionId, name]);
+              _this.router.navigate(['/clientvideo/show', _this.sessionId, name]);
             }
           });
         });
@@ -475,7 +475,7 @@ export class TopMenuComponent implements OnInit {
         this.userService.getUsername(this.patientId).subscribe((info) => {
           if (info) {
             const name = info.name;
-            this.router.navigate(['/app/clientvideo/show', data.sessionId, name]);
+            this.router.navigate(['/clientvideo/show', data.sessionId, name]);
 
           }
         });

@@ -171,7 +171,7 @@ export class SigninComponent implements OnInit {
           this.isHelpNowRequested = false;
           if (data.status) {
             this.userService.isHelpFromSignin = true;
-            this.router.navigate(['/app/clientvideo/show', data.sessionId, "Anonymous"])
+            this.router.navigate(['/clientvideo/show', data.sessionId, "Anonymous"])
           }
           else {
             //this.apportisHubService.closeConenction();

@@ -20,7 +20,6 @@ export const routes: Routes = [
             { path: 'patient', loadChildren: '../patient/patient.module#PatientModule', canActivate: [AuthGuard] },
             { path: 'organization', loadChildren: '../organization/organization.module#OrganizationModule', canActivate: [AuthGuard] },
             { path: 'appointmenttype', loadChildren: '../org-appointment/org-appointment.module#OrgAppointmentModule', canActivate: [AuthGuard] },
-            { path: 'clientvideo', loadChildren: '../video/video.module#VideoModule' },
             { path: 'resources', loadChildren: '../resources/resources.module#ResourcesModule', canActivate: [AuthGuard] },
             { path: 'resourcescategory', loadChildren: '../resource-category-list/resource-category-list.module#ResourceCategoryListModule', canActivate: [AuthGuard] },
             { path: 'food-shelters', loadChildren: '../food-shelters/food-shelters.module#FoodSheltersModule', canActivate: [AuthGuard] },
