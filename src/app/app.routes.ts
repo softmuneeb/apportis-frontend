@@ -10,7 +10,7 @@ export const AppRoutes: Routes = [
     { path: 'index', component: LandingScreenComponent },
     { path: '', loadChildren: './login/login.module#LoginModule' },
     { path: 'clinicianvideo', loadChildren: './clinician-video/clinician-video.module#ClinicianVideoModule' },
-    { path: 'clientvideo', loadChildren: '../video/video.module#VideoModule' },
+    { path: 'clientvideo', loadChildren: './video/video.module#VideoModule' },
     { path: 'docview/:fileUrl', component: DocumentViewComponent },
     { path: 'docview/:fileUrl/:source', component: DocumentViewComponent },
     { path: 'internal-error', component: InternalErrorComponent },
