@@ -113,12 +113,12 @@
 .listColHide{
    display: none;
 }
-label {
+/* label {
 
   color: var(--background-primary) !important;
   font-weight: 500 !important;
   margin-top: 6px !important;
-}
+} */
 
 .flyout{
   float: right;

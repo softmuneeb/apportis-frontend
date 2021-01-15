@@ -90,14 +90,14 @@
             </span>
         </div>
     </div> -->
-    <div class="row flyoutBody">
-                <div class="col-md-11">
-                    <label>{{ClientLabel}}  {{'Name' | translateOrgSpecific}}</label>
-                    <input  [(ngModel)]="patientName" style="width:100%" type="text"
+    <div class="row flyoutBody" id="rowbody">
+                <div class="col-md-11 form-group">
+                    <label class="control-label label-page">{{ClientLabel}}  {{'Name' | translateOrgSpecific}}</label>
+                    <input  [(ngModel)]="patientName" class="form-control" type="text"
                         class="form-control">
                 </div>
-                <div class="col-md-11" *ngIf="clinicList != null">
-                    <label>{{'Clinic' | translateOrgSpecific}}:</label>
+                <div class="col-md-11 form-group" *ngIf="clinicList != null">
+                    <label class="control-label label-page">{{'Clinic' | translateOrgSpecific}}:</label>
                     <ejs-dropdownlist  [dataSource]='clinicList' [(ngModel)]="clinicId"
                         [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]="'All'"></ejs-dropdownlist>
                 </div>
