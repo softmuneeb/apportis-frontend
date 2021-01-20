@@ -40,6 +40,8 @@ import { CovidTrackingSearchfilterPipe } from './pipes/covid-tracking-searchfilt
 import { CovidTrackingOrglistSearchfilterPipe } from './pipes/covid-tracking-orglist-searchfilter.pipe';
 import { BulkUploadSearchfilterPipe } from './pipes/bulk-upload-searchfilter.pipe';
 import { OrganizationSearchfilterPipe } from './pipes/organization-searchfilter.pipe';
+import { RichtextboxEditorComponent } from './richtextbox-editor/richtextbox-editor.component';
+import { EditorModule } from '@tinymce/tinymce-angular';
 
 @NgModule({
     declarations: [
@@ -74,8 +76,10 @@ import { OrganizationSearchfilterPipe } from './pipes/organization-searchfilter.
         CovidTrackingOrglistSearchfilterPipe,
         BulkUploadSearchfilterPipe,
         OrganizationSearchfilterPipe
+        RichtextboxEditorComponent
     ],
     imports: [
+        EditorModule,
         CommonModule,
         FormsModule,
         MatDialogModule,
@@ -111,6 +115,7 @@ import { OrganizationSearchfilterPipe } from './pipes/organization-searchfilter.
         CovidTrackingSearchfilterPipe,
         CovidTrackingOrglistSearchfilterPipe,
         BulkUploadSearchfilterPipe,
+        RichtextboxEditorComponent
         OrganizationSearchfilterPipe
     ],
     providers: [TelPipe,

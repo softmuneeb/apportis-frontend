@@ -27,4 +27,14 @@ export class AnnouncementService {
   deleteAnnouncement(id: number) {
     return this.http.delete(this.apiUrl + "/?announcementid=" + id);
   }
+saveAnnouncementImages(announcementImageFile){
+  const FileDetails = new FormData();
+  FileDetails.append('resourceFile', announcementImageFile);
+  return this.http.post(this.apiUrl + "/saveAnnouncementImages", FileDetails);
+
+
+
+}
+
+
 }

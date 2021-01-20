@@ -7,5 +7,6 @@ export const environment = {
   hubUrl: "http://localhost:55555/apportis-devhub",
   apiKey: "AIzaSyA2uQfzGV-XLYWnExvVJRpgPIY7ayQec8M",
   tokboxApiKey: "46276492",
-  ipaddress:'https://jsonip.com'
+  ipaddress:'https://jsonip.com',
+  tinyMceKey:"nf7v90it3ed3az8x7bqnmy464ixjxtvzqiy634petxn40j2y"
 };

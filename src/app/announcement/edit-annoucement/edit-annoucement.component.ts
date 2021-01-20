@@ -1,5 +1,4 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { RichTextEditorComponent, ToolbarService, LinkService, ImageService, HtmlEditorService } from '@syncfusion/ej2-angular-richtexteditor';
 import { AdminService } from 'src/app/user/admin.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
@@ -9,7 +8,6 @@ import { NotifierService } from 'angular-notifier';
 import { DatePipe } from '@angular/common';
 import { Constants } from 'src/app/app.constants';
 import { UserService } from 'src/app/user/user.service';
-import { Role } from 'src/app/common';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { OrgService } from 'src/app/organization/org.service';
 import { ResourcesService } from 'src/app/resources/resources.service';
@@ -18,22 +16,12 @@ import { ResourcesService } from 'src/app/resources/resources.service';
   selector: 'app-edit-annoucement',
   templateUrl: './edit-annoucement.component.html',
   styleUrls: ['./edit-annoucement.component.css'],
-  providers: [ToolbarService, LinkService, ImageService, HtmlEditorService]
 })
 export class EditAnnoucementComponent implements OnInit {
+  content: string = "";
 
-  @ViewChild('toolsRTE') public rteObj: RichTextEditorComponent;
   startDate: Date = new Date();
   endDate: Date = new Date();
-  public tools: object = {
-    items: ['Bold', 'Italic', 'Underline',
-      'FontName', 'FontSize', 'FontColor', 'BackgroundColor',
-      'LowerCase', 'UpperCase', '|',
-      'Formats', 'Alignments', 'OrderedList', 'UnorderedList',
-      'Outdent', 'Indent', '|',
-      'CreateTable', 'CreateLink', '|', 'Undo', 'Redo']
-  };
-
   header: any = this.translateOrgSpecific.transform("NewAnnouncement");
   clinicList: ClinicInfo[] = [];
 
@@ -49,18 +37,18 @@ export class EditAnnoucementComponent implements OnInit {
   ) { }
 
   ngOnInit() {
+    this.announcementInfo.announcementText = "";
+
     // add a day for end date 
     this.endDate.setDate(this.endDate.getDate() + 1);
 
     this.route.params.subscribe(param => {
-
       if (param['id']) {
         this.anouncementId = param['id'];
         this.header = this.translateOrgSpecific.transform("EditAnnouncement");
       }
     });
     this.getOrgType();
-
   }
 
   getTargetList() {
@@ -73,9 +61,6 @@ export class EditAnnoucementComponent implements OnInit {
         this.announcementTarget.sort((a, b) => a.value.localeCompare(b.value));
       }
       this.getClinicList();
-
-
-
     });
   }
 
@@ -115,7 +100,6 @@ export class EditAnnoucementComponent implements OnInit {
       )
     }
   }
-
   getAnnouncement(id: number) {
     this.announcementService.getAnnouncement(id).subscribe(
       (data: any) => {
@@ -143,5 +127,4 @@ export class EditAnnoucementComponent implements OnInit {
       }
     );
   }
-
 }

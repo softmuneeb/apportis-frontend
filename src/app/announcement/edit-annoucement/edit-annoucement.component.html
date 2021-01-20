@@ -4,23 +4,23 @@
   </div>
 </div>
 
-<div class="container label-font-size" >
+<div class="container label-font-size">
 
 
   <form #userForm="ngForm">
     <div class="form-group required">
       <div class="row" style="padding: 10px;">
         <div class="col-md-6" style="padding-bottom: 10px;">
-          <label class="control-label" for="title"
-            style="padding-bottom: 5px;">{{'Title' | translateOrgSpecific}}</label>
+          <label class="control-label" for="title" style="padding-bottom: 5px;">{{'Title' |
+            translateOrgSpecific}}</label>
           <input name="title" type="text" class="form-control textbox-add-css" id="title"
             [(ngModel)]="announcementInfo.title" required #title="ngModel"
             [class.is-invalid]="title.invalid && title.touched" tabindex="1">
         </div>
 
         <div class="col-md-6" style="padding-bottom: 10px;">
-          <label class="control-label" for="role"
-            style="padding-bottom: 5px;">{{'Target' | translateOrgSpecific }}</label>
+          <label class="control-label" for="role" style="padding-bottom: 5px;">{{'Target' | translateOrgSpecific
+            }}</label>
           <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='announcementTarget'
             [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="announcementInfo.targetType"
             [class.is-invalid]="role.invalid && role.touched" tabindex="2" placeholder="Select"></ejs-dropdownlist>
@@ -66,8 +66,8 @@
       </div>
 
       <div class="col-md-6 form-group required clinic-padding">
-        <label class="control-label" for="role"
-          style="margin-bottom: 14px;">{{'Clinics' | translateOrgSpecific}}</label>
+        <label class="control-label" for="role" style="margin-bottom: 14px;">{{'Clinics' |
+          translateOrgSpecific}}</label>
         <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
           [valueField]="'clinicId'" [dataSource]="clinicList" [showSelectAll]="true"
           [(ngModel)]="announcementInfo.clinics" [class.is-invalid]="clinics.invalid && clinics.touched" tabindex="5">
@@ -75,22 +75,12 @@
 
       </div>
     </div>
+    <div style="padding: 5px 10px 10px 10px ;">
+      <app-richtextbox-editor [(ngModel)]="announcementInfo.announcementText" [ngModelOptions]="{standalone: true}">
+      </app-richtextbox-editor>
 
-
-
-    <div style="padding: 12px;">
-      <!-- <ejs-richtexteditor #toolsRTE id='alltoolRTE'>
-        <ng-template #valueTemplate>
-          <p>The rich text editor is WYSIWYG ("what you see is what you get") editor useful to create and edit content, and
-            return the valid <a href="https://ej2.syncfusion.com/home/" target="_blank">HTML markup</a> or <a href="https://ej2.syncfusion.com/home/"
-              target="_blank">markdown</a> of the content</p>
-    
-          <p><b>Toolbar</b></p>
-        </ng-template>
-      </ejs-richtexteditor> -->
-      <ejs-richtexteditor [toolbarSettings]='tools' [(ngModel)]="announcementInfo.announcementText"
-        name="announcementText" required tabindex="6"></ejs-richtexteditor>
     </div>
+
   </form>
   <div class="row justify-content-end" style="padding:10px;" align='right'>
     <div class="col-md-12 ">
@@ -98,7 +88,8 @@
         routerLink="/app/announcement">{{'Cancel' | translateOrgSpecific}} </button>
 
       <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="saveAnnoucement()"
-        [disabled]="!userForm.form.valid">{{'Save' | translateOrgSpecific}}</button>
+        [disabled]="!userForm.form.valid || announcementInfo.announcementText==''">{{'Save' |
+        translateOrgSpecific}}</button>
     </div>
   </div>
 </div>
