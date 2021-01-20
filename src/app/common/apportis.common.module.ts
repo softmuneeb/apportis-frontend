@@ -75,7 +75,7 @@ import { EditorModule } from '@tinymce/tinymce-angular';
         CovidTrackingSearchfilterPipe,
         CovidTrackingOrglistSearchfilterPipe,
         BulkUploadSearchfilterPipe,
-        OrganizationSearchfilterPipe
+        OrganizationSearchfilterPipe,
         RichtextboxEditorComponent
     ],
     imports: [
@@ -115,7 +115,7 @@ import { EditorModule } from '@tinymce/tinymce-angular';
         CovidTrackingSearchfilterPipe,
         CovidTrackingOrglistSearchfilterPipe,
         BulkUploadSearchfilterPipe,
-        RichtextboxEditorComponent
+        RichtextboxEditorComponent,
         OrganizationSearchfilterPipe
     ],
     providers: [TelPipe,
