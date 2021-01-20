@@ -128,7 +128,7 @@ export class EditUserComponent implements OnInit {
         break;
       }
     }
-    this.isClinician = strRoleName == Role.Clinician ? true : false || strRoleName == Role.CaseManager ? true : false || strRoleName == Role.Counsellor ? true : false;
+    this.isClinician = strRoleName == this.orgSpecificPipe.transform(Role.Clinician) ? true : false;
     if (strRoleName == Role.ClinicAdmin || strRoleName == Role.LocationAdmin) {
       this.isClientAppointmentBook = false;
       this.adminService.getClinicList().subscribe(
@@ -144,7 +144,7 @@ export class EditUserComponent implements OnInit {
         }
       );
     }
-    else if (strRoleName == Role.Clinician || strRoleName == Role.CaseManager || strRoleName == Role.Counsellor) {
+    else if (strRoleName == this.orgSpecificPipe.transform(Role.Clinician)) {
       this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;
