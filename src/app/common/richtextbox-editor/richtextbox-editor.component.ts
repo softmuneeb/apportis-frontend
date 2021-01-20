@@ -23,12 +23,14 @@ export class RichtextboxEditorComponent implements OnInit {
   public content: string = '';
   public config: any = {
     menubar: true,
+
     statusbar: false,
     branding: false,
+    height : "300",
     plugins: [
       'advlist autolink lists link image charmap print preview anchor',
-      'searchreplace visualblocks code fullscreen',
-      'insertdatetime media table paste code help imagetools'
+      'searchreplace visualblocks code  textcolor',
+      'insertdatetime media table paste code  imagetools'
     ],
     default_link_target: '_blank',
     images_upload_handler: this.uploadImage.bind(this),
@@ -36,9 +38,9 @@ export class RichtextboxEditorComponent implements OnInit {
     relative_urls: false,
     paste_data_images: true,
     toolbar:
-      'undo redo | link image  anchor | code |fontselect fontsizeselect formatselect | bold italic backcolor forecolor | \
+      'undo redo | link image | code | fontselect fontsizeselect formatselect |   bold italic backcolor forecolor | \
        alignleft aligncenter alignright alignjustify | table \
-       bullist numlist outdent indent | removeformat | help',
+       bullist numlist outdent indent | removeformat ',
     setup: function (editor) {
       var context = this;
       editor.on('init', function (e) {
