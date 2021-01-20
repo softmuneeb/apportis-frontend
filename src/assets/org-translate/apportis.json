@@ -595,5 +595,6 @@
     "FoodAndShelterSaved": "Food and shelters saved successfully!",
     "CountyEmergencyInfoSaved": "County emergency info saved successfully!",
     "ClinicsSavedSuccess": "Clinic has been saved!",
-    "AppointmentSavedSuccess": "Appointment has been saved!"
+    "AppointmentSavedSuccess": "Appointment has been saved!",
+    "PrecallTest": "Pre-call Test"
 }
