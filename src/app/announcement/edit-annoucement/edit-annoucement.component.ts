@@ -18,7 +18,6 @@ import { ResourcesService } from 'src/app/resources/resources.service';
   styleUrls: ['./edit-annoucement.component.css'],
 })
 export class EditAnnoucementComponent implements OnInit {
-  content: string = "";
 
   startDate: Date = new Date();
   endDate: Date = new Date();
