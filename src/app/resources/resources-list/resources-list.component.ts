@@ -34,6 +34,7 @@ export class ResourcesListComponent implements OnInit {
   agencyType: any[] = [];
   public selectedagent: number;
   searchText: any;
+  searchLinkText: any;
   caseCountyList: any[] = [];
   selectedCounty: any;
   isvisible: boolean = false;
