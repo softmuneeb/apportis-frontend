@@ -92,3 +92,15 @@
   .bottom-space{
       padding-bottom: 5px;
   }  
+  .padding-bottom-btn{
+    padding-bottom: 5px;
+}
+
+
+  @-moz-document url-prefix() {
+    .padding-bottom-btn{
+        padding-bottom: 10px;
+    }
+
+
+}
