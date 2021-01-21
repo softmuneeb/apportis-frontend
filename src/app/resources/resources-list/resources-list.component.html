@@ -49,7 +49,7 @@
                 <div class=" search-box-align" >
                     <div class="input-icons">
                         <i class="fas fa-search icon-padding "></i>
-                        <input class="search-txt-box form-control  " type="text" style="width: 50%;" [(ngModel)]="searchText" autocomplete="true">
+                        <input class="search-txt-box form-control  " type="text" style="width: 50%;" [(ngModel)]="searchText" autocomplete="true" (input)="onChange($event.target.value)">
                     </div>
                 </div>
                     <div class="container-fluid  table-responsive tabel-uniform-style">
@@ -58,17 +58,19 @@
                             <tr>
                                 <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
                                 <th scope="col"  class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific }}</th>
-                                <th scope="col"  class="d-none d-sm-table-cell">{{ 'Category' | translateOrgSpecific }}</th>
+                                <th scope="col"  class="d-none d-sm-table-cell" (click)="sort('doc')" style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}
+                                    <i class="fas fa-sort"></i>
+                                </th>
                                 <th scope="col" class="col4" *ngIf="is_Org_or_Cli_admin && !isSystemAdmin">
                                     {{ 'Clinic' | translateOrgSpecific }}</th>
                                 <th scope="col" class="col6">{{ 'Action' | translateOrgSpecific }}</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let element of resourceList  | resourceSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
-                                <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
-                                <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.description}}</td>
-                                <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.category }}</td>
+                            <tr *ngFor="let element of searchedDocItems | paginate: { itemsPerPage: 10, currentPage: currentpage }">
+                                <td  class="col1 tblrow"> {{element.documentTitle}} </td>
+                                <td  class="d-none d-sm-table-cell tblrow"> {{element.description}}</td>
+                                <td  class="d-none d-sm-table-cell tblrow"> {{element.category }}</td>
                                 <td *ngIf="is_Org_or_Cli_admin && !isSystemAdmin">
                                     <ng-template #CategorytoolTip>
                                         <div> {{ element.clinicName}}</div>
@@ -110,7 +112,7 @@
                 <div class=" search-box-align" >
                     <div class="input-icons">
                         <i class="fas fa-search icon-padding "></i>
-                        <input class="search-txt-box form-control  " type="text" style="width: 50%;" [(ngModel)]="searchText" autocomplete="true">
+                        <input class="search-txt-box form-control  " type="text" style="width: 50%;" [(ngModel)]="searchText" autocomplete="true" (input)="onLinkChange($event.target.value)">
                     </div>
                 </div>
                 <div class="container-fluid  table-responsive tabel-uniform-style">
@@ -119,7 +121,9 @@
                             <tr>
                                 <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
                                 <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific }}</th>
-                                <th scope="col" class="d-none d-sm-table-cell">{{ 'Category' | translateOrgSpecific }}</th>
+                                <th scope="col" class="d-none d-sm-table-cell" style="cursor: pointer;" (click)="sort('link')">{{ 'Category' | translateOrgSpecific }}
+                                    <i class="fas fa-sort"></i>
+                                </th>
                                 <th scope="col" class="col4" *ngIf="is_Org_or_Cli_admin">
                                     {{ 'Clinic' | translateOrgSpecific }}</th>
                                 <th scope="col" class="col6" >
@@ -127,10 +131,10 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let element of externalLinkList  | resourceSearchfilter:searchText | paginate: { id: 'link', itemsPerPage: 10, currentPage: link_currentpage }">
-                                <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
-                                <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.description}}</td>
-                                <td style="max-width: 12%;" class="d-none d-sm-table-cell"> {{element.category }}</td>
+                            <tr *ngFor="let element of searchedLinkItems | paginate: { id: 'link', itemsPerPage: 10, currentPage: link_currentpage }">
+                                <td class="col1 tblrow"> {{element.documentTitle}} </td>
+                                <td class="d-none d-sm-table-cell tblrow"> {{element.description}}</td>
+                                <td class="d-none d-sm-table-cell tblrow"> {{element.category }}</td>
                                 <td *ngIf="is_Org_or_Cli_admin">
                                     <ng-template #CategorytoolTip>
                                         <div> {{ element.clinicName}}</div>
@@ -323,7 +327,7 @@
                 <div class=" search-box-align" >
                     <div class="input-icons">
                         <i class="fas fa-search icon-padding "></i>
-                        <input class="search-txt-box form-control  " type="text" style="width: 50%;" [(ngModel)]="searchText" autocomplete="true">
+                        <input class="search-txt-box form-control  " type="text" style="width: 50%;" [(ngModel)]="searchText" autocomplete="true" (input)="onChange($event.target.value)">
                     </div>
         
         
@@ -334,17 +338,17 @@
                             <tr>
                                 <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
                                 <th scope="col"  class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific }}</th>
-                                <th scope="col"  class="d-none d-sm-table-cell">{{ 'Category' | translateOrgSpecific }}</th>
+                                <th scope="col"  class="d-none d-sm-table-cell" (click)="sort('doc')" style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}</th>
                                 <th scope="col" class="col4" *ngIf="is_Org_or_Cli_admin && !isSystemAdmin">
                                     {{ 'Clinic' | translateOrgSpecific }}</th>
                                 <th scope="col" class="col6">{{ 'Action' | translateOrgSpecific }}</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let element of resourceList  | resourceSearchfilter:searchText | paginate: { id: 'caa_doc', itemsPerPage: 10, currentPage: doc_currentPage }">
-                                <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
-                                <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.description}}</td>
-                                <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.category }}</td>
+                            <tr *ngFor="let element of searchedDocItems | paginate: { id: 'caa_doc', itemsPerPage: 10, currentPage: doc_currentPage }">
+                                <td  class="col1 tblrow"> {{element.documentTitle}} </td>
+                                <td  class="d-none d-sm-table-cell tblrow"> {{element.description}}</td>
+                                <td  class="d-none d-sm-table-cell tblrow"> {{element.category }}</td>
                                 <td *ngIf="is_Org_or_Cli_admin && !isSystemAdmin">
                                     <ng-template #CategorytoolTip>
                                         <div> {{ element.clinicName}}</div>
@@ -388,7 +392,7 @@
                 <div class=" search-box-align" >
                     <div class="input-icons">
                         <i class="fas fa-search  icon-padding" ></i>
-                        <input class="search-txt-box form-control  " style="width:50%;" type="text" [(ngModel)]="searchText" autocomplete="true">
+                        <input class="search-txt-box form-control  " style="width:50%;" type="text" [(ngModel)]="searchText" autocomplete="true" (input)="onLinkChange($event.target.value)">
                     </div>
         
         
@@ -399,7 +403,7 @@
                             <tr>
                                 <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
                                 <th scope="col"  class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific }}</th>
-                                <th scope="col"  class="d-none d-sm-table-cell">{{ 'Category' | translateOrgSpecific }}</th>
+                                <th scope="col"  class="d-none d-sm-table-cell" (click)="sort('link')" style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}</th>
                                 <th scope="col" class="col4" *ngIf="is_Org_or_Cli_admin">
                                     {{ 'Clinic' | translateOrgSpecific }}</th>
 
@@ -408,10 +412,10 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let element of externalLinkList  | resourceSearchfilter:searchText | paginate: { id: 'caa_link', itemsPerPage: 10, currentPage: caselink_page }">
-                                <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
-                                <td style="max-width: 10%;"  class="d-none d-sm-table-cell"> {{element.description}}</td>
-                                <td style="max-width: 10%;"  class="d-none d-sm-table-cell"> {{element.category }}</td>
+                            <tr *ngFor="let element of searchedLinkItems | paginate: { id: 'caa_link', itemsPerPage: 10, currentPage: caselink_page }">
+                                <td  class="col1 tblrow"> {{element.documentTitle}} </td>
+                                <td  class="d-none d-sm-table-cell tblrow"> {{element.description}}</td>
+                                <td  class="d-none d-sm-table-cell tblrow"> {{element.category }}</td>
                                 <td *ngIf="is_Org_or_Cli_admin">
                                     <ng-template #CategorytoolTip>
                                         <div> {{ element.clinicName}}</div>

@@ -231,3 +231,14 @@ th,td{
 }
 
 
+.tblrow{
+    width: 200px;
+}
+
+
+@media screen and (max-width: 1024px) and (min-width: 767px) {
+    .tblrow{
+        width: 180px;
+    }
+
+}

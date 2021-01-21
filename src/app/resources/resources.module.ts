@@ -9,6 +9,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import {NgxPaginationModule} from 'ngx-pagination';
 import { AppModule } from '../app.module';
+import { ResourceSearchfilterPipe } from '../common/pipes/resource-searchfilter.pipe';
 
 @NgModule({
   imports: [
@@ -29,7 +30,7 @@ import { AppModule } from '../app.module';
 
   ],
   bootstrap: [ResourcesListComponent,],
-
+  providers:[ResourceSearchfilterPipe],
   entryComponents: [ AddResourcesComponent,]
 
 })

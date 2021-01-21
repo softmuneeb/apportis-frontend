@@ -8,7 +8,8 @@ import { ResourcesService } from '../resources.service';
 import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
-
+import { ResourceSearchfilterPipe } from 'src/app/common/pipes/resource-searchfilter.pipe';
+declare var $: any;
 
 @Component({
   selector: 'app-resources-list',
@@ -44,6 +45,9 @@ export class ResourcesListComponent implements OnInit {
   public caselink_page: any = 1;
   public link_currentpage: any = 1;
   public food_currentPage: any;
+  public ascNumberSort = true;
+  searchedDocItems: any[]=[];
+  searchedLinkItems: any[]=[];
 
   constructor(private router: Router,
     private userService: UserService,
@@ -51,7 +55,8 @@ export class ResourcesListComponent implements OnInit {
     private modalService: NgbModal,
     private appointmentService: AppointmentService,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
-    private notifier: NotifierService) { }
+    private notifier: NotifierService,
+    private searchPipe: ResourceSearchfilterPipe) { }
 
   ngOnInit() {
 
@@ -122,7 +127,7 @@ export class ResourcesListComponent implements OnInit {
     this.resourceService.getResourceList().subscribe((list: any) => {
       if (list) {
         this.resourceList = list;
-
+        this.searchedDocItems = list;
       }
     });
   }
@@ -131,6 +136,7 @@ export class ResourcesListComponent implements OnInit {
     this.resourceService.ExternalLinkList().subscribe((list: any) => {
       if (list) {
         this.externalLinkList = list;
+        this.searchedLinkItems = list;
       }
     });
   }
@@ -279,6 +285,35 @@ export class ResourcesListComponent implements OnInit {
       var orgName=this.userService.CurrentUser?this.userService.CurrentUser.orgName:"";
       //this.userService.gaEventEmitter("view_resource_click","resource","view","click",element.category,orgName);
     }
+  }
+
+
+  sort(data) {
+    this.ascNumberSort = !this.ascNumberSort;
+    if (this.ascNumberSort) {
+      if(data == 'doc'){
+        this.searchedDocItems.sort((a, b) => a.category.localeCompare(b.category));
+      }
+      else{
+        this.searchedLinkItems.sort((a, b) => a.category.localeCompare(b.category));
+      }      
+    }
+    else {
+      if(data == 'doc'){
+      this.searchedDocItems.sort((a, b) => b.category.localeCompare(a.category));
+      }
+      else{
+        this.searchedLinkItems.sort((a, b) => b.category.localeCompare(a.category));
+      }
+    }
+  }
+
+  onChange(value) {
+    this.searchedDocItems = this.searchPipe.transform(this.resourceList, value);
+
+  }
+  onLinkChange(value){
+    this.searchedLinkItems = this.searchPipe.transform(this.externalLinkList, value);
   }
 
 }
