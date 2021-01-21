@@ -48,6 +48,7 @@ export class SigninComponent implements OnInit {
   logoWidth: any;
   is_casemanagement: boolean = false;
   resourceFilePath:string;
+  is_ohiounversity:boolean=false;
   constructor(private userService: UserService
     , private fb: FormBuilder
     , private router: Router
@@ -73,6 +74,7 @@ export class SigninComponent implements OnInit {
     this.themService.setActiveThem(Constants.Default);
     var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
+      debugger;
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
       this.is_casemanagement = res.isCasemanagement;
       if(this.is_casemanagement){
@@ -87,6 +89,8 @@ export class SigninComponent implements OnInit {
       }
       this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
       this.orgName = res.clinicalOrgName;
+      if( res.clinicalOrgName == Constants.OhioUniversityOrgName)
+      this.is_ohiounversity=true;
       this.userService.OrgName.next(this.orgName);
       //redaing orgSpecific label json
       this.readingJson(this.resourceFilePath);

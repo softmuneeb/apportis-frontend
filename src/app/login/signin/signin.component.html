@@ -31,6 +31,22 @@
                 <button (click)="onSubmit()" style="width:100%;display: inline-block;" [disabled]="signinForm.invalid"
                     class="btn btn-apportis-primary btn-block mb-3">Login</button>
             </form>
+            <div *ngIf="is_ohiounversity" style="padding-bottom: 5px;">
+                <video  controls autoplay style="width:100% ;">
+                    <source src="https://apportisprod.blob.core.windows.net/sign-in-doc/ohio-university.mp4" type="video/mp4">
+
+                        
+                    Your browser does not support HTML video.
+                  </video>
+            </div>
+          
+            
+        
+            
+    
+
+
+
             <div class="mb-3" align="center" *ngIf="Is_Caa"> <a class="SignUpLabel"
                     routerLink="/signup">Sign Up</a>
             </div>
