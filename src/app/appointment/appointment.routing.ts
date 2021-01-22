@@ -15,5 +15,5 @@ const routes: Routes = [
     { path: 'complete/:id/:s_id', component: AppointmentCompletionComponent }
 ]
 
-export const routing: ModuleWithProviders = RouterModule.forChild(routes);
+export const routing: ModuleWithProviders<any> = RouterModule.forChild(routes);
 

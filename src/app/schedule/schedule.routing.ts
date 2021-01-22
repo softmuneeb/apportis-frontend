@@ -10,4 +10,4 @@ const routes: Routes = [
     }
 ]
 
-export const scheduleRouting: ModuleWithProviders = RouterModule.forChild(routes);
+export const scheduleRouting: ModuleWithProviders<any> = RouterModule.forChild(routes);

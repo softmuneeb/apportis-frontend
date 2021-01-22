@@ -10,4 +10,4 @@ const routes: Routes = [
     { path: 'info/:org-id', component: OrganizationComponent }
 ]
 
-export const OrgRouting: ModuleWithProviders = RouterModule.forChild(routes);
+export const OrgRouting: ModuleWithProviders<any> = RouterModule.forChild(routes);

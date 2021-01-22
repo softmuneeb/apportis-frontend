@@ -21,4 +21,4 @@ const routes: Routes = [
 
 ]
 
-export const userRouting: ModuleWithProviders = RouterModule.forChild(routes);
+export const userRouting: ModuleWithProviders<any> = RouterModule.forChild(routes);

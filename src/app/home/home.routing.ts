@@ -38,5 +38,5 @@ export const routes: Routes = [
 
     }
 ];
-export const homeRouting: ModuleWithProviders = RouterModule.forChild(routes);
+export const homeRouting: ModuleWithProviders<any> = RouterModule.forChild(routes);
 

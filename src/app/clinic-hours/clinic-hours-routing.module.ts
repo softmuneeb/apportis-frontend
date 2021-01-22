@@ -6,5 +6,5 @@ const routes: Routes = [
   { path: 'clinicHours', component: ClinicHoursComponent},
 ]
 
-export const ClinicHourRouting: ModuleWithProviders = RouterModule.forChild(routes);
+export const ClinicHourRouting: ModuleWithProviders<any> = RouterModule.forChild(routes);
  

@@ -9,5 +9,5 @@ const routes: Routes = [
      { path: 'info/:apptId', component: OrgAppointmentComponent }
 ]
 
-export const OrgAppointmentRouting: ModuleWithProviders = RouterModule.forChild(routes);
+export const OrgAppointmentRouting: ModuleWithProviders<any> = RouterModule.forChild(routes);
  

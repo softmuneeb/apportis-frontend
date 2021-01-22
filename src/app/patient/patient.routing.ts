@@ -11,4 +11,4 @@ const routes: Routes = [
     { path: 'note/:id', component: PatientNoteComponent}
 ]
 
-export const patientRouting: ModuleWithProviders = RouterModule.forChild(routes);
+export const patientRouting: ModuleWithProviders<any> = RouterModule.forChild(routes);

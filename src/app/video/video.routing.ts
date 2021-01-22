@@ -15,5 +15,5 @@ const routes: Routes = [
     // { path: 'twilio', component: VideoPopupComponent }
 ]
 
-export const videorouting: ModuleWithProviders = RouterModule.forChild(routes);
+export const videorouting: ModuleWithProviders<any> = RouterModule.forChild(routes);
 

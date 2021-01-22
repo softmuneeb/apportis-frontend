@@ -9,4 +9,4 @@ const routes: Routes = [
     {path: 'editannouncement/:id', component: EditAnnoucementComponent}
 ]
 
-export const routing: ModuleWithProviders = RouterModule.forChild(routes);
+export const routing: ModuleWithProviders<any> = RouterModule.forChild(routes);

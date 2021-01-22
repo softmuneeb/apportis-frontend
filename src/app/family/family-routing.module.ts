@@ -9,4 +9,4 @@ const routes: Routes = [
   { path: 'editFamily/:userid', component: FamilyComponent},
 ]
 
-export const FamilyRouting: ModuleWithProviders = RouterModule.forChild(routes);
+export const FamilyRouting: ModuleWithProviders<any> = RouterModule.forChild(routes);

@@ -8,4 +8,4 @@ const routes: Routes = [
     { path: 'waiting', component: WaitingComponent }
 ]
 
-export const roomRouting: ModuleWithProviders = RouterModule.forChild(routes);
+export const roomRouting: ModuleWithProviders<any> = RouterModule.forChild(routes);

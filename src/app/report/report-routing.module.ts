@@ -13,5 +13,5 @@ const routes: Routes = [
 ];
 
 
-export const reportRouting: ModuleWithProviders = RouterModule.forChild(routes);
+export const reportRouting: ModuleWithProviders<any> = RouterModule.forChild(routes);
 

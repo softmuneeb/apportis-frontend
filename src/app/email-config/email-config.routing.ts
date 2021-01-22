@@ -6,4 +6,4 @@ const routes: Routes = [
     { path: 'list', component: EmailConfigComponent },
 ]
 
-export const emailConfigRouting: ModuleWithProviders = RouterModule.forChild(routes);
+export const emailConfigRouting: ModuleWithProviders<any> = RouterModule.forChild(routes);

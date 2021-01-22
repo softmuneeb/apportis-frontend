@@ -9,5 +9,5 @@ const routes: Routes = [
     { path: 'editclinic/:clinic-id', component: EditClinicComponent}
 ]
 
-export const routing: ModuleWithProviders = RouterModule.forChild(routes);
+export const routing: ModuleWithProviders<any> = RouterModule.forChild(routes);
 

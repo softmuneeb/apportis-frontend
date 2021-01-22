@@ -6,4 +6,4 @@ const routes: Routes = [
     { path: 'show/:sessionId', component: VideoViewerComponent },
 ]
 
-export const multivideorouting: ModuleWithProviders = RouterModule.forChild(routes);
+export const multivideorouting: ModuleWithProviders<any> = RouterModule.forChild(routes);
