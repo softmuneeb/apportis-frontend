@@ -6,7 +6,7 @@ import { PatientListComponent } from './patient-list';
 import { HttpClientModule } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { PatientService } from './patient.service';
-import { MatTableModule } from '@angular/material';
+import { MatTableModule } from '@angular/material/table';
 import { ApportisCommonModule } from "../common";
 import { PatientNoteComponent } from './patient-note/patient-note.component';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';

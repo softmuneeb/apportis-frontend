@@ -9,7 +9,7 @@ import { ResetPasswordComponent } from './reset-password/reset-password.componen
 import { RedirectComponent } from './redirect/redirect.component';
 import { SecretcodePopupComponent } from './signin/secretcode-popup/secretcode-popup.component';
 import {MatButtonModule} from '@angular/material/button'; 
-import { MatDividerModule } from '@angular/material';
+import { MatDividerModule } from '@angular/material/divider';
 import { ErrorPageComponent } from './error-page/error-page.component';
 import { SignupComponent } from './signup/signup.component';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';

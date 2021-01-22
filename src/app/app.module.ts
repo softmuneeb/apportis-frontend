@@ -7,7 +7,13 @@ import { Ng4LoadingSpinnerModule } from 'ng4-loading-spinner';
 import { TokenInterceptor } from './common/token-interceptor';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
-import { MatDatepickerModule, MatInputModule, MatNativeDateModule, MatSelectModule, MatTableModule, MatFormFieldModule, MatDividerModule } from '@angular/material';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatInputModule  } from '@angular/material/input';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatSelectModule } from '@angular/material/select';
+import { MatTableModule } from '@angular/material/table';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { DatePipe } from '@angular/common';
 
@@ -22,7 +28,7 @@ import { NumericTextBoxModule } from '@syncfusion/ej2-angular-inputs';
 import { MultiSelectAllModule } from '@syncfusion/ej2-angular-dropdowns';
 import { ThemeModule } from './theme/theme.module';
 import {MatExpansionModule} from '@angular/material/expansion';
-import {MatSidenavModule} from '@angular/material';
+import {MatSidenavModule} from '@angular/material/sidenav';
 import {MatRadioModule} from '@angular/material/radio';
 import { AvatarModule } from 'ngx-avatar';
 import { NgxTimerModule } from 'ngx-timer';

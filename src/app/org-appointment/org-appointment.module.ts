@@ -6,13 +6,10 @@ import { OrgAppointmentRouting } from './org-appointment.routing';
 import { OrgAppointmentListComponent } from './org-appointment-list/org-appointment-list.component';
 import { OrgAppointmentComponent } from './org-appointment/org-appointment.component';
 import { ApportisCommonModule } from "../common";
-
-import {
-    MatIconModule,
-    MatButtonModule,
-    MatInputModule,
-    MatTableModule
-  } from '@angular/material';
+import { MatIconModule } from '@angular/material/icon';
+  import { MatButtonModule} from '@angular/material/button';
+  import { MatInputModule} from '@angular/material/input';
+  import { MatTableModule } from '@angular/material/table';
 import { NgxPaginationModule } from 'ngx-pagination';
   
 @NgModule({

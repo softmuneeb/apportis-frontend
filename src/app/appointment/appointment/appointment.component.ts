@@ -4,7 +4,7 @@ import { Appointment } from '../appointment';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CalendarDate } from '../../common/calendar/apportis.calendar.component';
 import * as moment from 'moment';
-import { MatDialog } from '@angular/material';
+import { MatDialog } from '@angular/material/dialog';
 import { AppointmentConfirmationPopupComponent } from '../appointment-confirmation-popup/app-confirmation-popup.component';
 import { AdminService } from 'src/app/user/admin.service';
 import { debug } from 'util';

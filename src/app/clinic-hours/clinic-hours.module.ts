@@ -9,7 +9,8 @@ import { ClinicSpecialDayComponent } from './clinic-special-day/clinic-special-d
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ApportisCommonModule } from '../common';
 import { FormsModule } from '@angular/forms';
-import { MatTableModule, MatTabsModule } from '@angular/material';
+import { MatTableModule } from '@angular/material/table';
+import { MatTabsModule } from '@angular/material/tabs';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 

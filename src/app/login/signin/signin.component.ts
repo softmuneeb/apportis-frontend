@@ -14,8 +14,7 @@ import { Constants } from 'src/app/app.constants';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/environments/environment';
 import { SecretcodePopupComponent } from './secretcode-popup/secretcode-popup.component';
-import { MatDialog } from '@angular/material';
-import { Location } from '@angular/common';
+import { MatDialog } from '@angular/material/dialog';
 import { OrgService } from 'src/app/organization/org.service';
 
 @Component({

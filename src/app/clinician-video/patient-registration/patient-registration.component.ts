@@ -2,7 +2,6 @@ import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { PatientService } from 'src/app/patient/patient.service';
-import { MatDialogRef } from '@angular/material';
 import { NotifierService } from 'angular-notifier';
 import { AddressInfo } from 'src/app/user/AddressInfo';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';

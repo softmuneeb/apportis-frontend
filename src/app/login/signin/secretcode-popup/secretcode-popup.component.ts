@@ -1,6 +1,5 @@
 import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
-import { MatDialogRef } from '@angular/material';
-import { MsgBoxComponent } from 'src/app/common/msg-box';
+import { MatDialogRef } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-secretcode-popup',

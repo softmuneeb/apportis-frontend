@@ -1,6 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { SchedulePopupComponent } from '../schedule-popup';
-import { MatDialog } from '@angular/material';
+import { MatDialog } from '@angular/material/dialog';
 import { CalendarEvent } from 'angular-calendar';
 import { Subject } from 'rxjs';
 import { ScheduleService } from '../ScheduleService';
