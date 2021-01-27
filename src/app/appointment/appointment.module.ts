@@ -13,9 +13,9 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { VideoModule } from "../video/video.module";
 import { AppointmentConfirmationPopupComponent } from './appointment-confirmation-popup/app-confirmation-popup.component';
 import { ClinicAdminAppointmentComponent } from './clinic-admin-appointment/clinic-admin-appointment.component';
-import { TooltipModule } from "ngx-tooltip";
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { NgxPaginationModule } from "ngx-pagination";
+import { TooltipModule } from "ngx-bootstrap/tooltip";
 
 
 @NgModule({
@@ -38,7 +38,7 @@ import { NgxPaginationModule } from "ngx-pagination";
         MatSelectModule,
         MatTooltipModule,
         VideoModule,
-        TooltipModule,
+        TooltipModule.forRoot(),
         NgbModule,
         NgxPaginationModule
     ],

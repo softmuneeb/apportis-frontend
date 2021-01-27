@@ -6,9 +6,10 @@ import { routing } from './checkin.routing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppointmentService } from '../appointment/appointment.service';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { TooltipModule } from 'ngx-tooltip';
 import { EmptyClinicsMsgPopoupComponent } from './empty-clinics-msg-popoup/empty-clinics-msg-popoup.component';
 import { PatientCheckinCasemanagementComponent } from './patient-checkin-casemanagement/patient-checkin-casemanagement.component';
+import { TooltipModule } from 'ngx-bootstrap/tooltip';
+
 @NgModule({
   imports: [
     CommonModule,
@@ -16,7 +17,7 @@ import { PatientCheckinCasemanagementComponent } from './patient-checkin-caseman
     routing,
     FormsModule,
     ReactiveFormsModule,  
-    TooltipModule,
+    TooltipModule.forRoot(),
     NgbModule
   ],
   declarations: [
