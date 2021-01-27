@@ -16,7 +16,7 @@ import { PatientService } from '../patient/patient.service';
 import { ApportisCommonModule } from '../common/apportis.common.module';
 import { AvatarModule } from 'ngx-avatar';
 import { NgxTimerModule } from 'ngx-timer';
-import { TooltipModule } from "ngx-tooltip";
+// import { TooltipModule } from "ngx-tooltip";
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { PatientRegistrationComponent } from './patient-registration/patient-registration.component';
 import { BookAppointmentComponent } from './book-appointment/book-appointment.component';
@@ -33,6 +33,7 @@ import { EditParticipantProfileComponent } from './edit-participant-profile/edit
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { MyLibraryModule } from '../my-library/my-library.module';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { TooltipModule } from 'ngx-bootstrap/tooltip';
 @NgModule({
   declarations: [ClinicianComponent, PatientRegistrationComponent,
     BookAppointmentComponent, InvitePopupComponent,
@@ -53,7 +54,8 @@ import { NgxPaginationModule } from 'ngx-pagination';
     AvatarModule,
     MatDividerModule,
     NgxTimerModule,
-    TooltipModule,
+    // TooltipModule,
+    TooltipModule.forRoot(),
     NgbModule,
     MatDialogModule,
     MatIconModule,
