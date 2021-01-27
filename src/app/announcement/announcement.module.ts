@@ -1,7 +1,7 @@
 import { NgModule } from "@angular/core";
 import { AnnouncementListComponent } from './announcement-list/announcement-list.component';
 import { CommonModule } from "@angular/common";
-import { routing } from "../announcement/announcement.routing";
+import { familyRoutes } from "../announcement/announcement.routing";
 import { ApportisCommonModule } from "../common";
 import { FormsModule } from "@angular/forms";
 import { MatTableModule } from "@angular/material/table";
@@ -13,6 +13,7 @@ import {  MatInputModule } from '@angular/material/input';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { NgxPaginationModule } from "ngx-pagination";
+import { RouterModule } from "@angular/router";
 
 @NgModule({
     declarations: [
@@ -21,7 +22,7 @@ import { NgxPaginationModule } from "ngx-pagination";
     ],
     imports: [
         CommonModule,
-        routing,
+        RouterModule.forChild(familyRoutes),
         ApportisCommonModule,
         FormsModule,
         MatTableModule,
@@ -29,7 +30,6 @@ import { NgxPaginationModule } from "ngx-pagination";
         MatFormFieldModule,
         MatInputModule,
         MatDatepickerModule,
-        // RichTextEditorAllModule,
         BsDatepickerModule.forRoot(),
         NgxPaginationModule
     ],
