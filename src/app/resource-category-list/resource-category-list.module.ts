@@ -1,11 +1,12 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ResourceCategoryListComponent } from './resource-category-list.component';
-import { routing } from './resource-category-list.routing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ApportisCommonModule } from '../common';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { RouterModule } from '@angular/router';
+import { resourceCategoryRoutes } from './resource-category-list.routing';
 
 @NgModule({
   imports: [
@@ -13,7 +14,7 @@ import { NgxPaginationModule } from 'ngx-pagination';
     ApportisCommonModule,
     FormsModule,
     ReactiveFormsModule,
-    routing,
+    RouterModule.forRoot(resourceCategoryRoutes),
     NgbModule,
     NgxPaginationModule
   ],

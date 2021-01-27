@@ -3,10 +3,9 @@ import { ModuleWithProviders } from "@angular/core";
 import { BulkDataUploadListComponent } from "./bulk-data-upload-list/bulk-data-upload-list.component";
 
 
-const routes: Routes = [
+export const BulkuploadRoutes: Routes = [
     {path: '', component: BulkDataUploadListComponent},
 
 ];
 
 
-export const routing: ModuleWithProviders<any> = RouterModule.forChild(routes);

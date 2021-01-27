@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { DashboardComponent } from './dashboard.component';
 import { ClinicianDashboardComponent } from './clinician-dashboard';
 import { PatientDashboardComponent } from './patient-dashboard/patient-dashboard.component';
-import { routing } from './dashboard.routing';
+import { dashboardRoutes } from './dashboard.routing';
 import { VideoCallService } from '../common/video-call.service';
 import { ApportisCommonModule } from '../common';
 import { OrganizationAdminDashboardComponent } from './organization-admin-dashboard/organization-admin-dashboard.component';
@@ -13,6 +13,7 @@ import { ClinicAdminDashboardComponent } from './clinic-admin-dashboard/clinic-a
 import { ThemeModule } from '../theme/theme.module';
 import { FamilyDashboardComponent } from './family-dashboard/family-dashboard.component';
 import { StaffDashboardComponent } from './staff-dashboard/staff-dashboard.component';
+import { RouterModule } from '@angular/router';
 
 
 
@@ -29,7 +30,7 @@ import { StaffDashboardComponent } from './staff-dashboard/staff-dashboard.compo
     ],
     imports: [
         CommonModule,
-        routing,
+        RouterModule.forRoot(dashboardRoutes),
         ApportisCommonModule,
         FormsModule,
         ThemeModule

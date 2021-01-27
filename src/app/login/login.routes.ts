@@ -1,6 +1,5 @@
-import { Routes, RouterModule, } from '@angular/router';
+import { Routes } from '@angular/router';
 import { SigninComponent } from './signin/signin.component';
-import { ModuleWithProviders } from '@angular/core';
 import { NewPasswordComponent } from './new-password/new-password.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { RedirectComponent } from './redirect/redirect.component';
@@ -9,7 +8,7 @@ import { SignupComponent } from './signup/signup.component';
 import { SignupCaseQuestionAnswerComponent } from './signup-case-question-answer/signup-case-question-answer.component';
 import { AnonymousGuard } from '../common/anonymous.guard';
 
-const routes: Routes = [
+export const loginRoutes: Routes = [
     { path: 'signin', component: SigninComponent,canActivate:[AnonymousGuard] },
     { path: 'newpassword', component: NewPasswordComponent,canActivate:[AnonymousGuard]},
     { path: 'resetpassword', component: ResetPasswordComponent,canActivate:[AnonymousGuard]},
@@ -21,4 +20,3 @@ const routes: Routes = [
 
 ]
 
-export const routing: ModuleWithProviders<any> = RouterModule.forChild(routes);

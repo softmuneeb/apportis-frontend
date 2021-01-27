@@ -7,14 +7,15 @@ import { ApportisCommonModule } from '../common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { NgxPaginationModule } from 'ngx-pagination';
-import { routing } from './move-resource-routing.module';
+import { RouterModule } from '@angular/router';
+import { moveResourcesRoutes } from './move-resource-routing.module';
 
 @NgModule({
   imports: [
     CommonModule,
     NgbModule,
     ApportisCommonModule,
-    routing,
+    RouterModule.forRoot(moveResourcesRoutes),
     FormsModule,
     ReactiveFormsModule,
     Ng2SearchPipeModule,

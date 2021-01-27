@@ -5,15 +5,16 @@ import { BulkDataUploadComponent } from './bulk-data-upload/bulk-data-upload.com
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ApportisCommonModule } from '../common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { routing } from './bulk-data-upload.routing';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { RouterModule } from "@angular/router";
+import { BulkuploadRoutes } from './bulk-data-upload.routing';
 
 @NgModule({
   imports: [
     CommonModule,
       NgbModule,
       ApportisCommonModule,
-      routing,
+      RouterModule.forChild(BulkuploadRoutes),
       FormsModule,
       ReactiveFormsModule,
       NgxPaginationModule

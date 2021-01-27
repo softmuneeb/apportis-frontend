@@ -3,13 +3,13 @@ import { CommonModule } from '@angular/common';
 import { ApportisCommonModule } from "../common";
 import { AddResourcesComponent } from './add-resources/add-resources.component';
 import { ResourcesListComponent } from './resources-list/resources-list.component';
-import { routing } from '../resources/resources.routing';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import {NgxPaginationModule} from 'ngx-pagination';
-import { AppModule } from '../app.module';
 import { ResourceSearchfilterPipe } from '../common/pipes/resource-searchfilter.pipe';
+import { RouterModule } from '@angular/router';
+import { resourceRoutes } from './resources.routing';
 
 @NgModule({
   imports: [
@@ -17,7 +17,7 @@ import { ResourceSearchfilterPipe } from '../common/pipes/resource-searchfilter.
     CommonModule,
     NgbModule,
     ApportisCommonModule,
-    routing,
+    RouterModule.forRoot(resourceRoutes),
     FormsModule,
     ReactiveFormsModule,
     Ng2SearchPipeModule,

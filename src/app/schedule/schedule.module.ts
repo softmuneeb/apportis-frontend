@@ -4,10 +4,8 @@ import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatDatepickerModule } from '@angular/material/datepicker';
-
 import { ScheduleComponent } from './schedule.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { scheduleRouting } from './schedule.routing';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import {  MatInputModule } from '@angular/material/input';
 import { MatDialogModule } from '@angular/material/dialog';
@@ -22,6 +20,8 @@ import { SchedulePopupComponent } from './schedule-popup';
 import { ApportisCommonModule } from '../common';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
+import { RouterModule } from '@angular/router';
+import { scheduleRoutes } from './schedule.routing';
 
 
 @NgModule({
@@ -41,7 +41,7 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
         }),
         FormsModule,
         ReactiveFormsModule,
-        scheduleRouting,
+        RouterModule.forRoot(scheduleRoutes),
         MatTabsModule,
         MatDatepickerModule,
         MatInputModule,

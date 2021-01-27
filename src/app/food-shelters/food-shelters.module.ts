@@ -4,16 +4,17 @@ import { AddFoodSheltersComponent } from './add-food-shelters/add-food-shelters.
 import { FoodSheltersListComponent } from './food-shelters-list/food-shelters-list.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ApportisCommonModule } from '../common';
-import { routing } from './food-shelters.routing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { RouterModule } from '@angular/router';
+import { foodShelterRoutes } from './food-shelters.routing';
 
 @NgModule({
   imports: [
     CommonModule,
     NgbModule,
     ApportisCommonModule,
-    routing,
+    RouterModule.forRoot(foodShelterRoutes),
     FormsModule,
     ReactiveFormsModule,
     NgxPaginationModule

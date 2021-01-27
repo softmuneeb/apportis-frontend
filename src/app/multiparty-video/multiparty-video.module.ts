@@ -3,13 +3,15 @@ import { CommonModule } from '@angular/common';
 import { VideoSubscriberComponent } from './video-subscriber/video-subscriber.component';
 import { VideoPublisherComponent } from './video-publisher/video-publisher.component';
 import { VideoViewerComponent } from './video-viewer/video-viewer.component';
-import { multivideorouting } from './multiparty-video.routing';
 import { ApportisCommonModule } from '../common';
+import { RouterModule } from '@angular/router';
+import { multiPartyVideoRoutes } from './multiparty-video.routing';
 
 @NgModule({
   imports: [
     CommonModule,
-    multivideorouting,
+    RouterModule.forRoot(multiPartyVideoRoutes)
+    ,
     ApportisCommonModule
   ],
   declarations: [

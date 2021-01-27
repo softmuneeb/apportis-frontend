@@ -1,17 +1,12 @@
-import { Routes, RouterModule, } from '@angular/router';
-import { ModuleWithProviders } from '@angular/core';
+import { Routes } from '@angular/router';
 import { ClinicianComponent } from './clinician/clinician.component';
 import { CaseManagementVideoComponent } from './case-management-video/case-management-video.component';
 import { ParticipantProfileComponent } from './participant-profile/participant-profile.component';
 import { EditParticipantProfileComponent } from './edit-participant-profile/edit-participant-profile.component';
 
 
-// const routes: Routes = [
-//     { path: 'show/:sessionId/:uniqueId/:s_id/:secretCode/:patientId/:zipcode/:county/:name', component: ClinicianComponent},
-//     { path: 'show/:sessionId/:patientId/:waiting_room_id/:name', component: ClinicianComponent},
-// ]
 
-const routes: Routes = [
+export const videoRoutes: Routes = [
     { path: 'show/:sessionId/:uniqueId/:s_id/:secretCode/:patientId/:zipcode/:county/:name', component: ClinicianComponent },
     { path: 'show/:sessionId/:uniqueId/:s_id/:secretCode/:patientId/:zipcode/:county/:name/:appointmentId', component: ClinicianComponent },
     { path: 'show/:sessionId/:patientId/:waiting_room_id/:name/:s_id/:zipcode/:county', component: ClinicianComponent },
@@ -24,5 +19,4 @@ const routes: Routes = [
     { path: 'editparticipantprofile/:id/:type', component: EditParticipantProfileComponent }
 
 ]
-export const routing: ModuleWithProviders<any> = RouterModule.forChild(routes);
 

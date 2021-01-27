@@ -4,10 +4,9 @@ import { CovidTrackingDetailsListComponent } from "./covid-tracking-details-list
 import { CovidTrackingOrgInfoComponent } from "./covid-tracking-org-info/covid-tracking-org-info.component";
 
 
-const routes: Routes = [
+export const covidTrackingRoutes: Routes = [
     {path: 'info', component: CovidTrackingDetailsListComponent},
     {path: 'orglist', component: CovidTrackingOrgInfoComponent},
 ];
 
 
-export const routing: ModuleWithProviders<any> = RouterModule.forChild(routes);

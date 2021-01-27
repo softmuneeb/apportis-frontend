@@ -3,11 +3,10 @@ import { ModuleWithProviders } from '@angular/core';
 import { ScheduleComponent } from './schedule.component';
 import { AuthGuard } from '../common';
 
-const routes: Routes = [
+export const scheduleRoutes: Routes = [
     {
         path: '',
         component: ScheduleComponent
     }
 ]
 
-export const scheduleRouting: ModuleWithProviders<any> = RouterModule.forChild(routes);

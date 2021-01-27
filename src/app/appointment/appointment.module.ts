@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from '@angular/common';
-import { routing } from './appointment.routing';
+import { appointmentRoutes } from './appointment.routing';
 import { ApportisCommonModule } from '../common';
 import { FormsModule } from '@angular/forms';
 import { AppointmentListComponent } from './appointment-list/appointment-list.component';
@@ -16,6 +16,7 @@ import { ClinicAdminAppointmentComponent } from './clinic-admin-appointment/clin
 import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { NgxPaginationModule } from "ngx-pagination";
 import { TooltipModule } from "ngx-bootstrap/tooltip";
+import { RouterModule } from "@angular/router";
 
 
 @NgModule({
@@ -31,7 +32,7 @@ import { TooltipModule } from "ngx-bootstrap/tooltip";
     entryComponents: [AppointmentConfirmationPopupComponent],
     imports: [
         CommonModule,
-        routing,
+        RouterModule.forChild(appointmentRoutes),,
         ApportisCommonModule,
         FormsModule,
         MatTableModule,

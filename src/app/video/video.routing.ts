@@ -1,9 +1,8 @@
-import { Routes, RouterModule } from "@angular/router";
-import { ModuleWithProviders } from "@angular/core";
+import { Routes } from "@angular/router";
 import { TokboxComponent } from "./tokbox/tokbox-viewer/tokbox.viewer.component";
 
 
-const routes: Routes = [
+export const videoroutes: Routes = [
     { path: 'show/:sessionId/:name', component: TokboxComponent },
     // { path: 'show/:sessionId/:name/:s_id/:waitingroomId', component: TokboxComponent },
     { path: 'show/:sessionId/:name/:s_id/:waitingroomId/:clinicianId', component: TokboxComponent },
@@ -13,5 +12,4 @@ const routes: Routes = [
     { path: 'show/:sessionId/:name/:s_id/:clinicianId', component: TokboxComponent },
 ]
 
-export const videorouting: ModuleWithProviders<any> = RouterModule.forChild(routes);
 

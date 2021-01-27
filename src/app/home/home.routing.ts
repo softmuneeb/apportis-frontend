@@ -3,7 +3,7 @@ import { HomeComponent } from './home.component';
 import { ModuleWithProviders } from '@angular/core';
 import { AuthGuard } from '../common';
 
-export const routes: Routes = [
+export const homeRoutes: Routes = [
     {
         path: 'app',
         component: HomeComponent,
@@ -38,5 +38,4 @@ export const routes: Routes = [
 
     }
 ];
-export const homeRouting: ModuleWithProviders<any> = RouterModule.forChild(routes);
 

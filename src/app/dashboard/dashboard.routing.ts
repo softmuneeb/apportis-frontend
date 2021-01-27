@@ -1,5 +1,4 @@
-import { Routes, RouterModule, } from '@angular/router';
-import { ModuleWithProviders } from '@angular/core';
+import { Routes } from '@angular/router';
 import { DashboardComponent } from './dashboard.component';
 import { PatientDashboardComponent } from './patient-dashboard/patient-dashboard.component';
 import { ClinicianDashboardComponent } from './clinician-dashboard';
@@ -8,7 +7,7 @@ import { OrganizationAdminDashboardComponent } from './organization-admin-dashbo
 import { FamilyDashboardComponent } from './family-dashboard/family-dashboard.component';
 import { StaffDashboardComponent } from './staff-dashboard/staff-dashboard.component';
 
-const routes: Routes = [
+export const dashboardRoutes: Routes = [
     {
         path: 'dashboard', component: DashboardComponent, 
         children: [
@@ -23,5 +22,4 @@ const routes: Routes = [
     }
 ]
 
-export const routing: ModuleWithProviders<any> = RouterModule.forChild(routes);
 

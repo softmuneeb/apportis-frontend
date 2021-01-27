@@ -4,10 +4,9 @@ import { PatientCheckinCasemanagementComponent } from "./patient-checkin-caseman
 import { PatientCheckinComponent } from "./patient-checkin/patient-checkin.component";
 
 
-const routes: Routes = [
+export const checkinRoutes: Routes = [
     {path: '', component: PatientCheckinComponent},
     {path: 'checkin-casemangmnt', component: PatientCheckinCasemanagementComponent}
 ];
 
 
-export const routing: ModuleWithProviders<any> = RouterModule.forChild(routes);

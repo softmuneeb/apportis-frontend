@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ProfileComponent, ProfileImgComponent } from './profile';
-import { userRouting } from './user.routing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { UserListComponent } from './user-list/user-list.component';
 import { EditUserComponent } from './edit-user/edit-user.component';
@@ -19,6 +18,8 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { AddGeneralQuestionComponent } from './add-general-question/add-general-question.component';
 import { MyLibraryModule } from '../my-library/my-library.module';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { RouterModule } from '@angular/router';
+import { userRoutes } from './user.routing';
 
 @NgModule({
     declarations: [
@@ -36,7 +37,7 @@ import { NgxPaginationModule } from 'ngx-pagination';
     ],
     imports: [
         CommonModule,
-        userRouting,
+        RouterModule.forRoot(userRoutes),
         FormsModule,
         ReactiveFormsModule,
         MatTableModule,

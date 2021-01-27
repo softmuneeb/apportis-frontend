@@ -3,9 +3,8 @@ import { ModuleWithProviders } from "@angular/core";
 import { ResourceCategoryListComponent } from "./resource-category-list.component";
 
 
-const routes: Routes = [
+export const resourceCategoryRoutes: Routes = [
   {path: '', component: ResourceCategoryListComponent}
 ];
 
 
-export const routing: ModuleWithProviders<any> = RouterModule.forChild(routes);

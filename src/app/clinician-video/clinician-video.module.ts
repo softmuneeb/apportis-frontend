@@ -10,7 +10,6 @@ import { MatCheckboxModule } from '@angular/material/checkbox'
 import { MatSidenavModule } from '@angular/material/sidenav'
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatRadioModule } from '@angular/material/radio';
-import { routing } from './clinician-video.routing';
 import { ClinicianComponent } from './clinician/clinician.component';
 import { PatientService } from '../patient/patient.service';
 import { ApportisCommonModule } from '../common/apportis.common.module';
@@ -34,6 +33,8 @@ import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { MyLibraryModule } from '../my-library/my-library.module';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { TooltipModule } from 'ngx-bootstrap/tooltip';
+import { videoRoutes } from './clinician-video.routing';
+import { RouterModule } from '@angular/router';
 @NgModule({
   declarations: [ClinicianComponent, PatientRegistrationComponent,
     BookAppointmentComponent, InvitePopupComponent,
@@ -47,7 +48,7 @@ import { TooltipModule } from 'ngx-bootstrap/tooltip';
     FormsModule,
     ReactiveFormsModule,
     MatRadioModule,
-    routing,
+    RouterModule.forRoot(videoRoutes),
     ApportisCommonModule,
     UserModule,
     MatFormFieldModule,

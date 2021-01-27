@@ -1,11 +1,12 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { roomRouting } from './room.routing';
 import { EmergencyComponent } from './emergency';
 import { WaitingComponent } from './waiting';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import {MatTableModule} from '@angular/material/table';
 import { ApportisCommonModule } from '../common';
+import { RouterModule } from '@angular/router';
+import { roomRoutes } from './room.routing';
 
 @NgModule({
     declarations: [
@@ -14,7 +15,7 @@ import { ApportisCommonModule } from '../common';
     ],
     imports: [
         CommonModule,
-        roomRouting,
+        RouterModule.forRoot(roomRoutes),
         MatProgressSpinnerModule,
         MatTableModule,
         ApportisCommonModule

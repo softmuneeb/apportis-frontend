@@ -4,7 +4,7 @@ import { HomeComponent } from './home.component';
 import { TopMenuComponent } from './top-menu';
 import { FooterComponent } from './footer';
 import { RouterModule } from '@angular/router';
-import { homeRouting } from './home.routing';
+import { homeRoutes } from './home.routing';
 import { SideNavComponent } from './side-nav/side-nav.component';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { FormsModule } from '@angular/forms';
@@ -25,7 +25,7 @@ import { NgImageSliderModule } from 'ng-image-slider';
     imports: [
         CommonModule
         , RouterModule
-        , homeRouting
+        , RouterModule.forRoot(homeRoutes)
         , MatSlideToggleModule
         , FormsModule
         , VideoModule

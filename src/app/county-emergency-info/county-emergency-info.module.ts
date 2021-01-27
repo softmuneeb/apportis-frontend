@@ -4,16 +4,17 @@ import { AddCountyEmergencyInfoComponent } from './add-county-emergency-info/add
 import { CountyEmergencyInfoListComponent } from './county-emergency-info-list/county-emergency-info-list.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ApportisCommonModule } from '../common';
-import { routing } from './county-emergency-info.routing';
+import { countyEmergencyRoutes } from './county-emergency-info.routing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { RouterModule } from '@angular/router';
 
 @NgModule({
   imports: [
     CommonModule,
     NgbModule,
     ApportisCommonModule,
-    routing,
+    RouterModule.forRoot(countyEmergencyRoutes),
     FormsModule,
     ReactiveFormsModule,
     NgxPaginationModule

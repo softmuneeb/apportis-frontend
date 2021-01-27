@@ -6,7 +6,7 @@ import { PatientAppointmentListComponent } from "./patient-appointment-list/pati
 import { AppointmentCompletionComponent } from "./appointment-completion/appointment.comple.component";
 import { ClinicAdminAppointmentComponent } from "./clinic-admin-appointment/clinic-admin-appointment.component";
 
-const routes: Routes = [
+    export const appointmentRoutes: Routes = [
     { path: 'list', component: AppointmentListComponent },
     { path: 'patientlist', component: PatientAppointmentListComponent},
     { path: 'clinicadminlist', component: ClinicAdminAppointmentComponent},
@@ -15,5 +15,4 @@ const routes: Routes = [
     { path: 'complete/:id/:s_id', component: AppointmentCompletionComponent }
 ]
 
-export const routing: ModuleWithProviders<any> = RouterModule.forChild(routes);
 

@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { patientRouting } from './patient.routing';
 import { PatientComponent } from './patient/patient.component';
 import { PatientListComponent } from './patient-list';
 import { HttpClientModule } from '@angular/common/http';
@@ -11,6 +10,8 @@ import { ApportisCommonModule } from "../common";
 import { PatientNoteComponent } from './patient-note/patient-note.component';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { NgxPaginationModule } from 'ngx-pagination';
+import { RouterModule } from '@angular/router';
+import { patientRoutes } from './patient.routing';
 //import { ClinicianVideoModule } from '../clinician-video/clinician-video.module';
 
 @NgModule({
@@ -21,7 +22,7 @@ import { NgxPaginationModule } from 'ngx-pagination';
     ],
     imports: [
         CommonModule,
-        patientRouting,
+        RouterModule.forRoot(patientRoutes),
         FormsModule,
         ReactiveFormsModule,
         MatTableModule,

@@ -625,7 +625,7 @@ export class TopMenuComponent implements OnInit {
 
   readingJson(resourceFilePath, info) {
     //reading jason
-    let promise = new Promise((resolve, reject) => {
+    let promise = new Promise<void>((resolve, reject) => {
       var json = Constants.Apportis;
       if (resourceFilePath != null && resourceFilePath != undefined  && resourceFilePath != "") {
         json = resourceFilePath;
