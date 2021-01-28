@@ -7,18 +7,20 @@ import { ClinicSchedulePopupComponent } from './clinic-schedule-popup/clinic-sch
 import { ClinicSpecialDayComponent } from './clinic-special-day/clinic-special-day.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ApportisCommonModule } from '../common';
-import { FormsModule } from '@angular/forms';
+import { FormsModule,ReactiveFormsModule } from '@angular/forms';
 import { MatTableModule } from '@angular/material/table';
 import { MatTabsModule } from '@angular/material/tabs';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { CalendarModule, DateAdapter } from 'angular-calendar';
 import { clinichoursRoutes } from './clinic-hours-routing.module';
+import { RouterModule } from '@angular/router';
 
 @NgModule({
   imports: [
     CommonModule,
-    clinichoursRoutes,
+    RouterModule.forChild(clinichoursRoutes),
     FormsModule,
+    ReactiveFormsModule,
     ApportisCommonModule,
     NgbModule,
     MatTableModule,

@@ -15,7 +15,7 @@ import { RouterModule } from '@angular/router';
   imports: [
     CommonModule,
     ApportisCommonModule,
-    RouterModule.forChild(checkinRoutes),,
+    RouterModule.forRoot(checkinRoutes),
     FormsModule,
     ReactiveFormsModule,  
     TooltipModule.forRoot(),

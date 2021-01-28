@@ -32,7 +32,7 @@ import { RouterModule } from "@angular/router";
     entryComponents: [AppointmentConfirmationPopupComponent],
     imports: [
         CommonModule,
-        RouterModule.forChild(appointmentRoutes),,
+        RouterModule.forChild(appointmentRoutes),
         ApportisCommonModule,
         FormsModule,
         MatTableModule,
