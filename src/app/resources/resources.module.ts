@@ -17,7 +17,7 @@ import { resourceRoutes } from './resources.routing';
     CommonModule,
     NgbModule,
     ApportisCommonModule,
-    RouterModule.forRoot(resourceRoutes),
+    RouterModule.forChild(resourceRoutes),
     FormsModule,
     ReactiveFormsModule,
     Ng2SearchPipeModule,

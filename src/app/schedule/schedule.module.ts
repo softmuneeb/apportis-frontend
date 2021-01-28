@@ -41,7 +41,7 @@ import { scheduleRoutes } from './schedule.routing';
         }),
         FormsModule,
         ReactiveFormsModule,
-        RouterModule.forRoot(scheduleRoutes),
+        RouterModule.forChild(scheduleRoutes),
         MatTabsModule,
         MatDatepickerModule,
         MatInputModule,

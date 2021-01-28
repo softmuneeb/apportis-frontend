@@ -12,7 +12,7 @@ import { emailConfigRoutes } from './email-config.routing';
   imports: [
     CommonModule,
     ApportisCommonModule,
-    RouterModule.forRoot(emailConfigRoutes),
+    RouterModule.forChild(emailConfigRoutes),
     FormsModule,
     ReactiveFormsModule,
     NgxPaginationModule

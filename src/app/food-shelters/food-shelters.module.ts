@@ -14,7 +14,7 @@ import { foodShelterRoutes } from './food-shelters.routing';
     CommonModule,
     NgbModule,
     ApportisCommonModule,
-    RouterModule.forRoot(foodShelterRoutes),
+    RouterModule.forChild(foodShelterRoutes),
     FormsModule,
     ReactiveFormsModule,
     NgxPaginationModule

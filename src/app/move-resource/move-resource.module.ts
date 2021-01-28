@@ -15,7 +15,7 @@ import { moveResourcesRoutes } from './move-resource-routing.module';
     CommonModule,
     NgbModule,
     ApportisCommonModule,
-    RouterModule.forRoot(moveResourcesRoutes),
+    RouterModule.forChild(moveResourcesRoutes),
     FormsModule,
     ReactiveFormsModule,
     Ng2SearchPipeModule,

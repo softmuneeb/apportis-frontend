@@ -10,7 +10,7 @@ import { multiPartyVideoRoutes } from './multiparty-video.routing';
 @NgModule({
   imports: [
     CommonModule,
-    RouterModule.forRoot(multiPartyVideoRoutes)
+    RouterModule.forChild(multiPartyVideoRoutes)
     ,
     ApportisCommonModule
   ],

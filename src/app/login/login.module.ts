@@ -29,7 +29,7 @@ import { RouterModule } from '@angular/router';
     ],
     imports: [
         CommonModule, 
-        RouterModule.forRoot(loginRoutes),
+        RouterModule.forChild(loginRoutes),
         FormsModule,
         ReactiveFormsModule,
         ApportisCommonModule,

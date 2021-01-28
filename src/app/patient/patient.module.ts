@@ -22,7 +22,7 @@ import { patientRoutes } from './patient.routing';
     ],
     imports: [
         CommonModule,
-        RouterModule.forRoot(patientRoutes),
+        RouterModule.forChild(patientRoutes),
         FormsModule,
         ReactiveFormsModule,
         MatTableModule,

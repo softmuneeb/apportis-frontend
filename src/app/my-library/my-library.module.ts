@@ -13,7 +13,7 @@ import { RouterModule } from '@angular/router';
 @NgModule({
   imports: [
     CommonModule,    
-    RouterModule.forRoot(myLibraryRoutes),
+    RouterModule.forChild(myLibraryRoutes),
     CommonModule,
     NgbModule,
     ApportisCommonModule,

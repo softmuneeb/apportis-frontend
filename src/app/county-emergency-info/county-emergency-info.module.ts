@@ -14,7 +14,7 @@ import { RouterModule } from '@angular/router';
     CommonModule,
     NgbModule,
     ApportisCommonModule,
-    RouterModule.forRoot(countyEmergencyRoutes),
+    RouterModule.forChild(countyEmergencyRoutes),
     FormsModule,
     ReactiveFormsModule,
     NgxPaginationModule

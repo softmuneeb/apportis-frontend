@@ -24,7 +24,7 @@ import { NgImageSliderModule } from 'ng-image-slider';
     imports: [
         CommonModule
         , RouterModule
-        , RouterModule.forRoot(homeRoutes)
+        , RouterModule.forChild(homeRoutes)
         , MatSlideToggleModule
         , FormsModule
         , VideoModule

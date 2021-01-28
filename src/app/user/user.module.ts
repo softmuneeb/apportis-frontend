@@ -37,7 +37,7 @@ import { userRoutes } from './user.routing';
     ],
     imports: [
         CommonModule,
-        RouterModule.forRoot(userRoutes),
+        RouterModule.forChild(userRoutes),
         FormsModule,
         ReactiveFormsModule,
         MatTableModule,

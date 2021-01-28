@@ -12,7 +12,7 @@ import { familyRoutes } from './family-routing.module';
 @NgModule({
   imports: [
     CommonModule,
-    RouterModule.forRoot(familyRoutes),
+    RouterModule.forChild(familyRoutes),
     FormsModule,
     ApportisCommonModule,
     NgbModule,

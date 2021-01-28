@@ -48,7 +48,7 @@ import { RouterModule } from '@angular/router';
     FormsModule,
     ReactiveFormsModule,
     MatRadioModule,
-    RouterModule.forRoot(videoRoutes),
+    RouterModule.forChild(videoRoutes),
     ApportisCommonModule,
     UserModule,
     MatFormFieldModule,

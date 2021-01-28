@@ -14,7 +14,7 @@ import { resourceCategoryRoutes } from './resource-category-list.routing';
     ApportisCommonModule,
     FormsModule,
     ReactiveFormsModule,
-    RouterModule.forRoot(resourceCategoryRoutes),
+    RouterModule.forChild(resourceCategoryRoutes),
     NgbModule,
     NgxPaginationModule
   ],

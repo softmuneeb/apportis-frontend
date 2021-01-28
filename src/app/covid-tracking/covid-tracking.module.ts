@@ -17,7 +17,7 @@ import { RouterModule } from '@angular/router';
     CommonModule,
       NgbModule,
       ApportisCommonModule,
-      RouterModule.forRoot(covidTrackingRoutes),
+      RouterModule.forChild(covidTrackingRoutes),
       FormsModule,
       ReactiveFormsModule,
       BsDatepickerModule.forRoot(),

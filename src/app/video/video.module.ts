@@ -18,7 +18,7 @@ import { videoroutes } from './video.routing';
     ],
     imports: [
         CommonModule,
-        RouterModule.forRoot(videoroutes),
+        RouterModule.forChild(videoroutes),
         MatProgressSpinnerModule,
         ApportisCommonModule,
         BackButtonDisableModule.forRoot({

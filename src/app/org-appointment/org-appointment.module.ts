@@ -22,7 +22,7 @@ import { orgAppointmentRoutes } from './org-appointment.routing';
         MatTableModule,
         FormsModule,
         ReactiveFormsModule,
-        RouterModule.forRoot(orgAppointmentRoutes),
+        RouterModule.forChild(orgAppointmentRoutes),
         MatIconModule,
         MatButtonModule,
         MatInputModule,

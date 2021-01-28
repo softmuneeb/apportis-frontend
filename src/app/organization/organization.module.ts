@@ -16,7 +16,7 @@ import { RouterModule } from '@angular/router';
     ],
     imports: [
         CommonModule,
-        RouterModule.forRoot(OrgRouting),
+        RouterModule.forChild(OrgRouting),
         MatTableModule,
         FormsModule,
         ReactiveFormsModule,

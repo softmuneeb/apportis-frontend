@@ -11,7 +11,7 @@ import { waitingRoomroutes } from './waiting-room.routing';
   imports: [
     CommonModule,
     ApportisCommonModule,
-    RouterModule.forRoot(waitingRoomroutes),
+    RouterModule.forChild(waitingRoomroutes),
     FormsModule,
     ReactiveFormsModule,   
     NgbModule,

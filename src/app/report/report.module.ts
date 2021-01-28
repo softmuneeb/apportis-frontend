@@ -15,7 +15,7 @@ import { RouterModule } from '@angular/router';
 @NgModule({
   imports: [
     CommonModule,
-    RouterModule.forRoot(reportRoutes),
+    RouterModule.forChild(reportRoutes),
     FormsModule,
     ApportisCommonModule,
     ChartsModule,

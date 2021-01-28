@@ -30,7 +30,7 @@ import { RouterModule } from '@angular/router';
     ],
     imports: [
         CommonModule,
-        RouterModule.forRoot(dashboardRoutes),
+        RouterModule.forChild(dashboardRoutes),
         ApportisCommonModule,
         FormsModule,
         ThemeModule

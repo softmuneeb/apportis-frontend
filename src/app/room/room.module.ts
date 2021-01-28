@@ -15,7 +15,7 @@ import { roomRoutes } from './room.routing';
     ],
     imports: [
         CommonModule,
-        RouterModule.forRoot(roomRoutes),
+        RouterModule.forChild(roomRoutes),
         MatProgressSpinnerModule,
         MatTableModule,
         ApportisCommonModule
