@@ -110,7 +110,7 @@ const customNotifierOptions: NotifierOptions = {
     MatRadioModule,
     MatDividerModule,
     NgxTimerModule,
-    RouterModule.forChild(AppRoutes, {
+    RouterModule.forRoot(AppRoutes, {
       //onSameUrlNavigation: 'ignore',
       onSameUrlNavigation: 'reload'
     }),
