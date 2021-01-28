@@ -1,3 +1,6 @@
 <router-outlet appTheme></router-outlet>
 <notifier-container></notifier-container>
-<ng4-loading-spinner  [threshold]="0" [timeout]="60000" [template]="template" [zIndex]="9999"> </ng4-loading-spinner>
+<!-- <ng4-loading-spinner  [threshold]="0" [timeout]="60000" [template]="template" [zIndex]="9999"> </ng4-loading-spinner> -->
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="small" color="#fff" type="ball-clip-rotate" [fullScreen]="true">
+    <p style="color: white"> Loading... </p>
+</ngx-spinner>

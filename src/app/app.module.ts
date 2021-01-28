@@ -1,9 +1,8 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
-import { Ng4LoadingSpinnerModule } from 'ng4-loading-spinner';
 import { TokenInterceptor } from './common/token-interceptor';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
@@ -40,6 +39,7 @@ import { ImageViewerModule } from "ngx-image-viewer";
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { UnauthorizedComponent } from './unauthorized/unauthorized.component';
 import { InternalErrorComponent } from './internal-error/internal-error.component';
+import { NgxSpinnerModule } from 'ngx-spinner';
 
 
 const customNotifierOptions: NotifierOptions = {
@@ -117,7 +117,8 @@ const customNotifierOptions: NotifierOptions = {
     FormsModule,
     HttpClientModule,
     ReactiveFormsModule,
-    Ng4LoadingSpinnerModule.forRoot(),
+    //Ng4LoadingSpinnerModule.forRoot(),
+    NgxSpinnerModule,
     BrowserAnimationsModule,
     NotifierModule.withConfig(customNotifierOptions),
     ThemeModule,
@@ -129,6 +130,7 @@ const customNotifierOptions: NotifierOptions = {
     
     
   ],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
     [DatePipe],
     PatientService,

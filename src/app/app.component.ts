@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { Ng4LoadingSpinnerService } from 'ng4-loading-spinner';
 import { Router, RouteConfigLoadStart, RouteConfigLoadEnd, NavigationEnd } from '@angular/router';
 import { Constants } from './app.constants';
 import { UserService } from './user/user.service';
@@ -7,6 +6,7 @@ import { HttpClient } from '@angular/common/http';
 import { OrgService } from './organization/org.service';
 import { PatientService } from './patient/patient.service';
 import { Role } from './common';
+import { NgxSpinnerService } from 'ngx-spinner';
 declare let gtag: Function;
 @Component({
   selector: 'app-root',
@@ -15,7 +15,8 @@ declare let gtag: Function;
 export class AppComponent implements OnInit {
   template: string;
   url: any;
-  constructor(private loadingSpinner: Ng4LoadingSpinnerService
+  constructor(//private loadingSpinner: Ng4LoadingSpinnerService,
+      private spinner: NgxSpinnerService
     , private router: Router
     , private userService: UserService
     , private http: HttpClient
@@ -52,9 +53,11 @@ export class AppComponent implements OnInit {
     this.router.events.subscribe(event => {
       // To show loading spinner, while lazy loading modules
       if (event instanceof RouteConfigLoadStart) {
-        this.loadingSpinner.show();
+        //this.loadingSpinner.show();
+        this.spinner.show();
       } else if (event instanceof RouteConfigLoadEnd) {
-        this.loadingSpinner.hide();
+       // this.loadingSpinner.hide();
+       this.spinner.hide();
       }
       // To send event to Google Analytics
       if (event instanceof NavigationEnd) {

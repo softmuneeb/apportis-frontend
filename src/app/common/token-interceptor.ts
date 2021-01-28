@@ -3,9 +3,9 @@ import { HttpRequest, HttpHandler, HttpEvent, HttpInterceptor, HttpResponse, Htt
 import { UserService } from '../user/user.service';
 import { Observable, throwError } from 'rxjs';
 import { tap } from 'rxjs/operators';
-import { Ng4LoadingSpinnerService } from 'ng4-loading-spinner';
 import { Router } from '@angular/router';
 import { ApportisHubService } from '../apportis.hub.service';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Injectable({
   providedIn: 'root'
@@ -18,7 +18,7 @@ export class TokenInterceptor implements HttpInterceptor {
     "maps.googleapis.com"
   ]
 
-  constructor(private userService: UserService, private spinnerService: Ng4LoadingSpinnerService
+  constructor(private userService: UserService, private spinnerService: NgxSpinnerService
     , private router: Router, private apportisHubservice: ApportisHubService) { }
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {

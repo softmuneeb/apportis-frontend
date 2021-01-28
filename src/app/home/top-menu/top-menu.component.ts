@@ -16,8 +16,8 @@ import { Constants } from 'src/app/app.constants';
 import { WaitingRoomService } from 'src/app/waiting-room/waiting-room.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { UserData } from 'src/app/user/user.data';
-import { Ng2DeviceService } from 'ng2-device-detector';
 import { CovidTrackingService } from 'src/app/covid-tracking/covid-tracking.service';
+import { DeviceDetectorService } from 'ngx-device-detector';
 
 @Component({
   selector: 'app-top-menu',
@@ -93,7 +93,7 @@ export class TopMenuComponent implements OnInit {
     , private translateOrgSpecific: TranslateOrgSpecificPipe
     , private waitingroomService: WaitingRoomService,
     private covidtrackingservices: CovidTrackingService,
-    private deviceService: Ng2DeviceService) {
+    private deviceService: DeviceDetectorService) {
 
   }
 

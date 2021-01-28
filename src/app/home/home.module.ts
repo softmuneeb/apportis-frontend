@@ -12,7 +12,6 @@ import { VideoModule } from '../video/video.module';
 import { ApportisCommonModule } from '../common';
 import { ThemeModule } from '../theme/theme.module';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { Ng2DeviceDetectorModule } from 'ng2-device-detector';
 import { NgImageSliderModule } from 'ng-image-slider';
 
 @NgModule({
@@ -30,11 +29,10 @@ import { NgImageSliderModule } from 'ng-image-slider';
         , FormsModule
         , VideoModule
         , ApportisCommonModule
-        ,ThemeModule
-        ,NgbModule,
-        Ng2DeviceDetectorModule.forRoot()
+        , ThemeModule
+        , NgbModule
         , NgImageSliderModule
-
+        //, DeviceDetectorModule.forRoot()
     ],
     exports: [],
     providers: [],
