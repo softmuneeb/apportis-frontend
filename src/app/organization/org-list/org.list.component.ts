@@ -1,5 +1,5 @@
-import { Component, OnInit, Input } from '@angular/core';
-import { Router, NavigationExtras } from '@angular/router';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { OrgService } from '../org.service';
 import { UserService } from '../../user/user.service';
 import { NotifierService } from "angular-notifier";
@@ -45,21 +45,16 @@ export class OrgListComponent implements OnInit {
     }
     editOrganization(clinicalOrgId: any) {
         this.router.navigate(["/app/organization/info",clinicalOrgId]);
-        //this.orgService.orgId = element.clinicalOrgId;
-        // this.router.navigate(['/app/organization/info', element.clinicalOrgId]);
+    
     }
     saveOrganization() {
-        // this.orgService.orgId = 0;
         this.router.navigate(['/app/organization']);
     }
 
     switchOrganization(clinicalOrgId: any) {
-        //this.orgService.orgId = element.clinicalOrgId;
         this.userService.switchOrganization(clinicalOrgId).subscribe(
             (data: any) => {
-                //this.userService.IsOrgSwitched = true;
-                //this.userService.CurrentUser.roles[0] = Role.OrgAdmin;
-
+           
                 this.userService.setAuthToken(data['token']);
                 if (data['theme'] != null && data['theme'] != "") {
                     //set current theme
@@ -69,11 +64,9 @@ export class OrgListComponent implements OnInit {
                     //set current theme
                     this.themService.currentTheme.next(Constants.Default)
                 }
-                //this.router.navigateByUrl('/app');
                 window.location.replace('/app');
             },
             (err: any) => {
-                // window.alert("Failed to switch Organization!");
                 
                 this.notifier.notify('error', this.translateOrgSpecific.transform("FailedToSwitchOrganization"));
             }

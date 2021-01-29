@@ -1,13 +1,10 @@
 import { Component, OnInit } from "@angular/core";
-import { FormGroup, FormBuilder, Validators, FormControl, ReactiveFormsModule } from '@angular/forms';
 import { OrgService } from "../org.service";
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { Router, ActivatedRoute } from '@angular/router';
 import { NotifierService } from "angular-notifier";
 import { OrgAppointmentService } from "src/app/org-appointment/org-appointment.service";
-import { MultiSelectDropdownComponent } from 'src/app/common/multi-select-dropdown/multi-select-dropdown.component';
 import { UserService } from "../../user/user.service";
-import { invalid } from "@angular/compiler/src/render3/view/util";
 import { ThemeInfo } from "../themeinfo";
 import { ThemeService } from "src/app/theme/theme.service";
 import { Constants } from "src/app/app.constants";

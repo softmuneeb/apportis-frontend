@@ -27,7 +27,7 @@
     "@ng-bootstrap/ng-bootstrap": "^4.2.2",
     "@opentok/client": "^2.19.0",
     "@syncfusion/ej2-angular-buttons": "^18.4.33",
-    "@syncfusion/ej2-angular-dropdowns": "^18.4.34",
+    "@syncfusion/ej2-angular-dropdowns": "^18.4.39",
     "@syncfusion/ej2-angular-inputs": "^18.4.33",
     "@syncfusion/ej2-angular-richtexteditor": "^18.4.34",
     "@tinymce/tinymce-angular": "^4.2.0",
