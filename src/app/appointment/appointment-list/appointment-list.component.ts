@@ -1,16 +1,12 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { AppointmentInfo } from 'src/app/schedule/AppointmentInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Router } from '@angular/router';
 import { AppointmentService } from '../appointment.service';
-import { ApportisHubService } from '../../apportis.hub.service';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
-import { ok } from 'assert';
 import { NotifierService } from 'angular-notifier';
 import { PatientService } from 'src/app/patient/patient.service';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-import { Role } from 'src/app/common';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { CasemanagerCasePopupComponent } from 'src/app/common/casemanager-case-popup/casemanager-case-popup.component';
 import { Observable, Subscription } from 'rxjs';
@@ -44,13 +40,10 @@ export class AppointmentListComponent implements OnInit {
   public page_schedule: any;
   public page_past: any;
   public page_cancelled: any;
-
-
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   constructor(private appointmentService: AppointmentService
     , private router: Router
     , private userService: UserService
-    , private apportisHubService: ApportisHubService
     , private patientService: PatientService
     , private notifier: NotifierService
     , private translateOrgSpecific: TranslateOrgSpecificPipe,
@@ -77,26 +70,19 @@ export class AppointmentListComponent implements OnInit {
 
       if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School)
         this.is_UniversityorSchoolOrg = true;
-
-
     }
     else {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
-
           if (this.userService.CurrentUser.isCaseManagement)
             this.is_case_mgmt = true;
-
           if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School)
             this.is_UniversityorSchoolOrg = true;
           userLoaded.unsubscribe();
         }
       })
     }
-
-
   }
-
   getAppointmentList() {
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
@@ -128,7 +114,6 @@ export class AppointmentListComponent implements OnInit {
             }
             else if (data.userBusy) {
               this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
-
             }
             else {
               this.patientService.getReconnectToAppointmentByClinician(element.patientId, element.appointmentId, sessionId, sid).subscribe((info: any) => {
@@ -154,8 +139,6 @@ export class AppointmentListComponent implements OnInit {
 
   }
 
-
-
   getCancelledAppointmentList() {
     this.appointmentService.getCancelledAppointments().subscribe(
       (data: any) => {
@@ -163,7 +146,7 @@ export class AppointmentListComponent implements OnInit {
 
         this.cancelledapptList.length == 0 ? this.noCancelAppointment = true : this.noCancelAppointment = false;
       }
-    )
+    );
   }
   getPastAppointmentList() {
     this.appointmentService.getPastAppointmentList().subscribe(
@@ -171,7 +154,7 @@ export class AppointmentListComponent implements OnInit {
         this.pastApptList = data;
         this.pastApptList.length == 0 ? this.noPastAppointment = true : this.noPastAppointment = false;
       }
-    )
+    );
   }
   public connect(element) {
     this.userService.appointmentId = element.appointmentId;
@@ -216,7 +199,6 @@ export class AppointmentListComponent implements OnInit {
     this.router.navigate(['/app/appointment/info', element.appointmentId]);
   }
 
-
   delete() {
     this.appointmentService.cancelAppointment(this.itemTobeDeleted).subscribe(
       (data: any) => {
@@ -235,7 +217,6 @@ export class AppointmentListComponent implements OnInit {
   }
   addAppoinment() {
     this.scroll_hidden = true;
-
     if (this.is_case_mgmt) {
       this.modalOption.backdrop = 'static';
       this.modalOption.keyboard = false;
@@ -251,9 +232,7 @@ export class AppointmentListComponent implements OnInit {
     }
     else {
       this.router.navigate(['/app/appointment']);
-
     }
-
   }
 
   onClick(tabname) {
@@ -275,11 +254,9 @@ export class AppointmentListComponent implements OnInit {
       return true;
     else
       return false;
-
   }
   redirectToProfile(patientId) {
     window.open('/clinicianvideo/participantprofile/' + patientId)
-
   }
 
 }

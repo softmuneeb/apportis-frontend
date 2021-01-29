@@ -63,7 +63,6 @@ export class AppointmentComponent implements OnInit {
   clinicLabelPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
 
   constructor(private appointmentService: AppointmentService
-    , private router: Router
     , private route: ActivatedRoute
     , public dialog: MatDialog
     , private adminService: AdminService
@@ -320,7 +319,6 @@ export class AppointmentComponent implements OnInit {
       else {
         this.clinicianName = "";
       }
-      //this.router.navigate(['app/appointment/confirm']);
       this.dialogRef = this.dialog.open(AppointmentConfirmationPopupComponent, {
         height: '300px',
         width: '600px',
@@ -339,14 +337,11 @@ export class AppointmentComponent implements OnInit {
         this.loadAppointmentTypes();
       });
   }
-
-
   // get clinic appoinment types
   getClinicAppointmentType(event: any) {
     this.clinician = null;
     this.slotSizeId = null;
     this.typeId = null;
-
     if (event.e != undefined && event.e != null) {
       this.clinicId = event.itemData.clinicId;
       this.clinicianList(event.itemData.clinicId, 0);
@@ -354,9 +349,7 @@ export class AppointmentComponent implements OnInit {
         (data: any) => {
           this.appointmentTypeList = data;
           this.appointmentTypeList.sort((a, b) => a.typeName.localeCompare(b.typeName));
-
           this.typeChanged();
-
         }
       )
     }
@@ -373,17 +366,12 @@ export class AppointmentComponent implements OnInit {
     }
   }
 
-
   //get clinician list
   clinicianList(clinicId, clinicianId) {
-
     if (this.role == Constants.Patient || this.role == Constants.Participants) {    // set patient id for client create appoinments)
-
       this.patientId = 0;
     }
-
     if ((clinicId != null && clinicId != undefined) && (this.patientId != null && this.patientId != undefined)) {
-
       this.appointmentService.getClinicianList(clinicId, this.patientId).subscribe((data: any) => {
         if (this.is_client) {
           this.clinicianlist = data.filter(obj => obj.isClientAppointmentBook == true)
@@ -397,11 +385,7 @@ export class AppointmentComponent implements OnInit {
         }
       });
     }
-
   }
-
-
-
 
   // client change event
   patientChange(pid) {
@@ -410,23 +394,19 @@ export class AppointmentComponent implements OnInit {
     this.typeId = null;
     this.patientId = pid;
     this.clinicId = null;
-
     this.adminService.getClinicListByUserId(pid).subscribe(
       (data: any) => {
         if (this.role == Constants.Patient || this.role == Constants.Participants) {
-
           this.clinicList = data.filter(obj => (obj.isClientAppointmentBook == true))
         }
         else {
           this.clinicList = data;
         }
-        // this.loadAppointmentTypes();
         if (this.is_edit) {
           this.loadAppointmentTypes();
           this.is_edit = false;
         }
       });
-
   }
 
   changeReason() {
@@ -455,11 +435,9 @@ export class AppointmentComponent implements OnInit {
         this.getSelectedCaseDetails(this.caseIdList);
       });
     }
-
   }
 
   onClinicianChange() {
     this.slotChanged();
   }
-
 }

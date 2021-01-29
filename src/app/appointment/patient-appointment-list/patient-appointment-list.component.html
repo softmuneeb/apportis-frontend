@@ -55,7 +55,8 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let appt of apptList | paginate: { id: 'schedule', itemsPerPage: 10, currentPage: currentpage }; index as i">
+                    <tr
+                        *ngFor="let appt of apptList | paginate: { id: 'schedule', itemsPerPage: 10, currentPage: currentpage }; index as i">
                         <td>
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'mediumDate'}}
                             &nbsp;
@@ -105,12 +106,8 @@
                                     <button class="btn btn-apportis-tertiary btn-sm  grid-btn  "
                                         style="width: 100px !important;"
                                         (click)="cancelAppointment(appt)">Cancel</button>
-
                                 </div>
                             </div>
-
-
-
                         </td>
                     </tr>
                 </tbody>
@@ -125,15 +122,13 @@
             {{'NoScheduledAppointment' | translateOrgSpecific}}
         </div>
 
-        <div style="text-align: right;" *ngIf="apptList.length > 0">    
-            <pagination-controls id="schedule" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+        <div style="text-align: right;" *ngIf="apptList.length > 0">
+            <pagination-controls id="schedule" (pageChange)="currentpage = $event"
+                (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
         </div>
-
     </div>
-
     <div class="tab-pane fade" id="past" role="tabpanel" *ngIf="!caseManagement" aria-labelledby="past-tab">
         <div class="container-fluid table-responsive tabel-uniform-style">
-
             <table class="table table-striped table-sm" *ngIf="pastApptList">
                 <thead>
                     <tr>
@@ -144,13 +139,12 @@
                             {{'Source' | translateOrgSpecific}}</th>
                         <th scope="col" class="d-none d-sm-table-cell" *ngIf="is_UniversityorSchoolOrg">
                             {{'Type' | translateOrgSpecific}}</th>
-
                         <th scope="col">{{'Status' | translateOrgSpecific}}</th>
-
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let appt of pastApptList | paginate: { id: 'past', itemsPerPage: 10, currentPage: past_CurrentPage }; index as i">
+                    <tr
+                        *ngFor="let appt of pastApptList | paginate: { id: 'past', itemsPerPage: 10, currentPage: past_CurrentPage }; index as i">
                         <td>
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'mediumDate'}}
                             &nbsp;
@@ -189,21 +183,19 @@
                     </tr>
                 </tbody>
             </table>
-
         </div>
 
         <div align="center" *ngIf="noPastAppointment">
             {{'NoPastAppointmentListMsg' | translateOrgSpecific}}
         </div>
 
-        <div style="text-align: right;" *ngIf="pastApptList.length > 0">    
-            <pagination-controls id="past" (pageChange)="past_CurrentPage = $event" (pageBoundsCorrection)="past_CurrentPage = $event"></pagination-controls>
+        <div style="text-align: right;" *ngIf="pastApptList.length > 0">
+            <pagination-controls id="past" (pageChange)="past_CurrentPage = $event"
+                (pageBoundsCorrection)="past_CurrentPage = $event"></pagination-controls>
         </div>
-
     </div>
     <div class="tab-pane fade" id="cancelled" role="tabpanel" *ngIf="!caseManagement" aria-labelledby="cancelled-tab">
         <div class="container-fluid table-responsive tabel-uniform-style">
-
             <table class="table table-striped table-sm" *ngIf="cancelledapptList">
                 <thead>
                     <tr>
@@ -214,11 +206,11 @@
                             {{'Source' | translateOrgSpecific}}</th>
                         <th scope="col" class="d-none d-sm-table-cell" *ngIf="is_UniversityorSchoolOrg">
                             {{'Type' | translateOrgSpecific}}</th>
-
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let appt of cancelledapptList | paginate: { id: 'cancelled', itemsPerPage: 10, currentPage: cancel_CurrentPage }; index as i">
+                    <tr
+                        *ngFor="let appt of cancelledapptList | paginate: { id: 'cancelled', itemsPerPage: 10, currentPage: cancel_CurrentPage }; index as i">
                         <td>
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'mediumDate'}}
                             &nbsp;
@@ -248,8 +240,9 @@
             {{'NoCancelledAppointmentListMsg' | translateOrgSpecific}}
         </div>
 
-        <div style="text-align: right;" *ngIf="cancelledapptList.length > 0">    
-            <pagination-controls id="cancelled" (pageChange)="cancel_CurrentPage = $event"  (pageBoundsCorrection)="cancel_CurrentPage = $event"></pagination-controls>
+        <div style="text-align: right;" *ngIf="cancelledapptList.length > 0">
+            <pagination-controls id="cancelled" (pageChange)="cancel_CurrentPage = $event"
+                (pageBoundsCorrection)="cancel_CurrentPage = $event"></pagination-controls>
         </div>
 
     </div>
@@ -272,7 +265,8 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let appt of apptList | paginate: { id: 'case_schedule', itemsPerPage: 10, currentPage: page_schedule }; index as i">
+                    <tr
+                        *ngFor="let appt of apptList | paginate: { id: 'case_schedule', itemsPerPage: 10, currentPage: page_schedule }; index as i">
                         <td>
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'mediumDate'}}
                             &nbsp;
@@ -344,8 +338,9 @@
             {{'NoScheduledAppointment' | translateOrgSpecific}}
         </div>
 
-        <div style="text-align: right;" *ngIf="apptList.length > 0">    
-            <pagination-controls id="case_schedule" (pageChange)="page_schedule = $event" (pageBoundsCorrection)="page_schedule = $event"></pagination-controls>
+        <div style="text-align: right;" *ngIf="apptList.length > 0">
+            <pagination-controls id="case_schedule" (pageChange)="page_schedule = $event"
+                (pageBoundsCorrection)="page_schedule = $event"></pagination-controls>
         </div>
 
     </div>
@@ -365,7 +360,8 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let appt of pastApptList | paginate: { id: 'case_past', itemsPerPage: 10, currentPage: page_past }; index as i">
+                    <tr
+                        *ngFor="let appt of pastApptList | paginate: { id: 'case_past', itemsPerPage: 10, currentPage: page_past }; index as i">
                         <td>
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'mediumDate'}}
                             &nbsp;
@@ -418,8 +414,9 @@
             {{'NoPastAppointmentListMsg' | translateOrgSpecific}}
         </div>
 
-        <div style="text-align: right;" *ngIf="pastApptList.length > 0">    
-            <pagination-controls id="case_past" (pageChange)="page_past = $event" (pageBoundsCorrection)="page_past = $event"></pagination-controls>
+        <div style="text-align: right;" *ngIf="pastApptList.length > 0">
+            <pagination-controls id="case_past" (pageChange)="page_past = $event"
+                (pageBoundsCorrection)="page_past = $event"></pagination-controls>
         </div>
 
     </div>
@@ -437,7 +434,8 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let appt of cancelledapptList | paginate: { id: 'case_cancel', itemsPerPage: 10, currentPage: page_cancelled }; index as i">
+                    <tr
+                        *ngFor="let appt of cancelledapptList | paginate: { id: 'case_cancel', itemsPerPage: 10, currentPage: page_cancelled }; index as i">
                         <td>
                             {{ getDateValue(appt.appointmentDt,appt.startTime) | date: 'mediumDate'}}
                             &nbsp;
@@ -462,27 +460,19 @@
                             </div>
                         </td>
                         <td> {{appt.clinicianName}} </td>
-
-
-
                     </tr>
                 </tbody>
             </table>
-
         </div>
-
         <div align="center" *ngIf="noCancelAppointment">
             {{'NoCancelledAppointmentListMsg' | translateOrgSpecific}}
         </div>
-
-        <div style="text-align: right;" *ngIf="cancelledapptList.length > 0">    
-            <pagination-controls id="case_cancel" (pageChange)="page_cancelled = $event" (pageBoundsCorrection)="page_cancelled = $event"></pagination-controls>
+        <div style="text-align: right;" *ngIf="cancelledapptList.length > 0">
+            <pagination-controls id="case_cancel" (pageChange)="page_cancelled = $event"
+                (pageBoundsCorrection)="page_cancelled = $event"></pagination-controls>
         </div>
-
     </div>
-
 </div>
-
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
     <div style="margin:12px;">
@@ -491,11 +481,11 @@
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="delete()">{{'Confirm' | translateOrgSpecific}}</button>
+                class="btn btn-apportis-primary-theme btn-block" (click)="delete()">{{'Confirm' |
+                translateOrgSpecific}}</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block" appTeme
-                (click)="cancelDelete()">{{'Cancel' | translateOrgSpecific}}</button>
+                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{'Cancel' |
+                translateOrgSpecific}}</button>
         </div>
     </div>
 </div>

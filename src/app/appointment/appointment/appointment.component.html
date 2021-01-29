@@ -4,7 +4,6 @@
       <span>{{heading}}</span>
     </div>
   </div>
-
   <div class="row" *ngIf="isCaseManagement">
     <div class="col-md-10">
       <div class="card-data" style="margin-top: 10px;">
@@ -22,15 +21,11 @@
                     <label>{{obj.countyName}} {{obj.create_ts | date: 'MMMM dd, yyyy'}}</label>
                   </div>
                 </div>
-
-
               </div>
             </div>
           </div>
           <div *ngIf="!is_client">
-
             <div name="obj.case_id">
-
               <div class="row">
                 <div class="col-md-2">
                   <img *ngIf="obj.profileUrl"
@@ -44,19 +39,15 @@
                   <label style="font-size: 14px;"> {{'Case' | translateOrgSpecific }} :
                     {{obj.issueCategoryName }}</label>
                 </div>
-
               </div>
             </div>
-
           </div>
         </div>
       </div>
     </div>
     <div class="col-md-2 changereason-btn">
-      <!-- <div> -->
       <button (click)="changeReason()" class="btn btn-sm btn-apportis-tertiary" type="submit">
         {{'ChangeReason' | translateOrgSpecific }}</button>
-      <!-- </div> -->
     </div>
 
   </div>
@@ -68,18 +59,11 @@
         (change)="patientChange($event.itemData.patientId)" [fields]="{ text: 'displayName', value: 'patientId' }"
         [placeholder]=clientPlaceHolder></ejs-dropdownlist>
     </div>
-
-
-
     <div class="col-md-3">
       <label class="control-label " for="role">{{'Clinics' | translateOrgSpecific}}:</label>
       <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
         [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]=clinicLabelPlaceHolder
         (change)="getClinicAppointmentType($event)"></ejs-dropdownlist>
-
-      <!-- <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
-        [valueField]="'clinicId'" [dataSource]="clinicList" [(ngModel)]="clinicList"
-        [class.is-invalid]="clinics.invalid && clinics.touched" [showSelectAll]="true"></multi-select-dropdown> -->
     </div>
     <div class="col-md-3" *ngIf="is_client">
       <label>{{ 'Clinician' | translateOrgSpecific }}:</label>
@@ -116,7 +100,6 @@
             <div style="font-size:12px;" *ngIf="time">{{ time }}</div>
           </div>
         </div>
-        <!-- <div *ngIf="schedules.length>0" style="max-height: 280px;overflow-y:auto;"> -->
         <div *ngIf="schedules.length>0 && (typeId >0 && slotSizeId > 0)" style="max-height: 270px;overflow-y:auto;">
 
           <div class="schedule" *ngFor="let schedule of schedules">
@@ -178,10 +161,6 @@
         <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"
           [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]=clinicLabelPlaceHolder
           (change)="getClinicAppointmentType($event)"></ejs-dropdownlist>
-
-        <!-- <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
-          [valueField]="'clinicId'" [dataSource]="clinicList" [(ngModel)]="clinicList"
-          [class.is-invalid]="clinics.invalid && clinics.touched" [showSelectAll]="true"></multi-select-dropdown> -->
       </div>
       <div class="col-md-4">
         <label>{{ 'Clinician' | translateOrgSpecific }}:</label>

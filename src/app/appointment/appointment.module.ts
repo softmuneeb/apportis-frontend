@@ -23,8 +23,6 @@ import { RouterModule } from "@angular/router";
     declarations: [
         AppointmentListComponent,
         AppointmentComponent,
-      //  ApportisCalendarComponent,
-
         PatientAppointmentListComponent,
         AppointmentConfirmationPopupComponent,
         ClinicAdminAppointmentComponent

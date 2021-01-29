@@ -1,7 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { UserService } from 'src/app/user/user.service';
-import { Appointment } from '../appointment';
 import { AppointmentService } from '../appointment.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { StringUtil } from 'src/app/common/utils/string.util';
@@ -22,7 +21,6 @@ declare var $: any;
   styleUrls: ['./patient-appointment-list.component.css']
 })
 export class PatientAppointmentListComponent implements OnInit {
-
   public apptList: any[]=[];
   public noAvailAppointment: boolean;
   private browserType;
@@ -95,7 +93,6 @@ export class PatientAppointmentListComponent implements OnInit {
         }
       })
     }
-
   }
 
   getUserRole() {
@@ -116,9 +113,7 @@ export class PatientAppointmentListComponent implements OnInit {
     );
   }
 
-
   getAppointmentList() {
-
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
         //show loading spinner
@@ -126,8 +121,7 @@ export class PatientAppointmentListComponent implements OnInit {
         this.apptList = data;
         this.apptList.length == 0 ? this.noAvailAppointment = true : this.noAvailAppointment = false;
       }
-    )
-
+    );
   }
 
   public connect(element: any) {
@@ -140,8 +134,6 @@ export class PatientAppointmentListComponent implements OnInit {
       }
       else if (data.userBusy) {
         this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
-
-
       } else {
         if (this.apportisService.isConnected) {
           navigator.geolocation.getCurrentPosition(this.sendConnect.bind(this), () => {
@@ -168,11 +160,9 @@ export class PatientAppointmentListComponent implements OnInit {
         }
         else if (data.userBusy) {
           this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
-
         }
         else if (data.onlineStatusError && data.onlineStatus == 'Busy' && element.patientSessionId == element.clinicianSessionId) {
           this.GetCurrentPosition();
-
         }
         else if (data.onlineStatusError) {
           if (data.onlineStatus != null && data.onlineStatus != undefined)
@@ -186,8 +176,6 @@ export class PatientAppointmentListComponent implements OnInit {
       }
     });
   }
-
-
 
   GetCurrentPosition() {
     if (this.apportisService.isConnected) {
@@ -238,7 +226,6 @@ export class PatientAppointmentListComponent implements OnInit {
     }
   }
 
-
   public getBrowserType() {
     const agent = window.navigator.userAgent.toLowerCase()
     switch (true) {
@@ -258,18 +245,6 @@ export class PatientAppointmentListComponent implements OnInit {
         return 'other';
     }
   }
-  // //Check if the user is 30 minute or less from their appointment time
-  // checkAppointmentTime(item: any) {
-  //   let userApptStartTime: Date = new Date(StringUtil.replaceAll(item.appointmentDt + ' ' + item.startTime, '-', '/'));
-  //   let userApptEndTime: Date = new Date(StringUtil.replaceAll(item.appointmentDt + ' ' + item.endTime, '-', '/'));
-  //   //convert everything to milisecond and compare.
-
-  //   if (new Date().getTime() + 1800000 >= userApptStartTime.getTime() && new Date().getTime() < userApptEndTime.getTime())
-  //     return true;
-  //   else
-  //     return false;
-
-  // }
 
   public getDateValue(dt, time) {
     return StringUtil.replaceAll(dt, '-', '/') + ' ' + time;

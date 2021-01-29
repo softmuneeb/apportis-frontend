@@ -1,11 +1,9 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { AppointmentInfo } from 'src/app/schedule/AppointmentInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Router } from '@angular/router';
 import { AppointmentService } from '../appointment.service';
 import { ApportisHubService } from '../../apportis.hub.service';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
-import { ok } from 'assert';
 import { NotifierService } from 'angular-notifier';
 import { PatientService } from 'src/app/patient/patient.service';
 import { Constants } from 'src/app/app.constants';

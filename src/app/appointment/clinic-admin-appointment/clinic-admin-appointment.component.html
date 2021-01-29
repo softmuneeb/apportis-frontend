@@ -51,7 +51,6 @@
                         <td>{{ appt.clinicName}}</td>
                         <td>{{ appt.clinicianName}}</td>
                         <td>
-
                             <ng-template #patientnametooltip>
                                 <div> {{ appt.patientName}}</div>
                             </ng-template>
@@ -60,12 +59,9 @@
                                 [ngbTooltip]="patientnametooltip">
                                 {{ appt.patientName}}
                             </div>
-
                         </td>
-
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
-                        <!-- <td>{{ appt.isPatientCheckedIn ? 'Yes':'No'}}</td> -->
                         <td *ngIf="!is_UniversityorSchoolOrg"> {{appt.source | translateOrgSpecific}}</td>
                         <td *ngIf="is_UniversityorSchoolOrg">
                             <div *ngIf=!appt.isVirtual>
@@ -90,32 +86,22 @@
 
                                 </div>
                             </div>
-
-
-
-
                         </td>
                     </tr>
                 </tbody>
             </table>
-
         </div>
-
         <div align="center" *ngIf="noAvailAppointment">
             {{'NoAppointmentListMsg' | translateOrgSpecific}}
         </div>
-
         <div style="text-align: right;" *ngIf="apptList.length > 0">
             <pagination-controls id="schedule" (pageChange)="currentpage = $event"
                 (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
         </div>
-
     </div>
-
 
     <div class="tab-pane fade" id="past" role="tabpanel" aria-labelledby="past-tab">
         <div class="container-fluid table-responsive tabel-uniform-style">
-
             <table class="table table-striped table-sm" *ngIf="pastApptList">
                 <thead>
                     <tr>
@@ -141,16 +127,13 @@
                         <td>{{ appt.clinicName}}</td>
                         <td>{{ appt.clinicianName}}</td>
                         <td>
-
                             <ng-template #patientnametooltip>
                                 <div> {{ appt.patientName}}</div>
                             </ng-template>
-
                             <div style="width: 120px;" class="wrap-text"
                                 [ngbTooltip]="patientnametooltip">
                                 {{ appt.patientName}}
                             </div>
-
                         </td>
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
@@ -165,43 +148,30 @@
                         </td>
                         <td>
                             <div *ngIf="appt.isCompleted">
-
                                 {{'Completed' | translateOrgSpecific}}
-
                             </div>
                             <div *ngIf="!appt.isCompleted && !appt.isDisconnected ">
-
                                 {{'Scheduled' | translateOrgSpecific}}
-
                             </div>
                             <div *ngIf="!appt.isCompleted && appt.isDisconnected ">
-
                                 {{'Disconnected' | translateOrgSpecific}}
-
                             </div>
-
                         </td>
                     </tr>
                 </tbody>
             </table>
-
         </div>
 
         <div align="center" *ngIf="noPastAppointment">
             {{'NoPastAppointmentListMsg' | translateOrgSpecific}}
         </div>
-
         <div style="text-align: right;" *ngIf="pastApptList.length > 0">
             <pagination-controls id="past" (pageChange)="past_CurrentPage = $event"
                 (pageBoundsCorrection)="past_CurrentPage = $event"></pagination-controls>
         </div>
-
     </div>
-
-
     <div class="tab-pane fade" id="cancelled" role="tabpanel" aria-labelledby="cancelled-tab">
         <div class="container-fluid table-responsive tabel-uniform-style">
-
             <table class="table table-striped table-sm" *ngIf="cancelledapptList">
                 <thead>
                     <tr>
@@ -213,7 +183,6 @@
                         <th scope="col">{{'EndTime' | translateOrgSpecific}}</th>
                         <th scope="col" *ngIf="!is_UniversityorSchoolOrg" class="d-none d-sm-table-cell">{{'Source' | translateOrgSpecific}}</th>
                         <th scope="col" *ngIf="is_UniversityorSchoolOrg">{{'Type' | translateOrgSpecific}}</th>
-
                     </tr>
                 </thead>
                 <tbody>
@@ -225,16 +194,13 @@
                         <td>{{ appt.clinicName }}</td>
                         <td>{{ appt.clinicianName}}</td>
                         <td>
-
                             <ng-template #patientnametooltip>
                                 <div> {{ appt.patientName}}</div>
                             </ng-template>
-
                             <div style="width: 120px;" class="wrap-text"
                                 [ngbTooltip]="patientnametooltip">
                                 {{ appt.patientName}}
                             </div>
-
                         </td>
                         <td>{{ appt.startTime}}</td>
                         <td>{{ appt.endTime}}</td>
@@ -247,11 +213,9 @@
                                 {{ 'Virtual' | translateOrgSpecific}}
                             </div>
                         </td>
-
                     </tr>
                 </tbody>
             </table>
-
         </div>
 
         <div align="center" *ngIf="noCancelAppointment">
@@ -262,10 +226,8 @@
             <pagination-controls id="cancelled" (pageChange)="cancel_CurrentPage = $event"
                 (pageBoundsCorrection)="cancel_CurrentPage = $event"></pagination-controls>
         </div>
-
     </div>
 </div>
-
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
     <div style="margin:12px;">

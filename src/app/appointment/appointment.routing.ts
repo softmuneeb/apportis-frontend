@@ -1,5 +1,4 @@
-import { Routes, RouterModule } from "@angular/router";
-import { ModuleWithProviders } from "@angular/core";
+import { Routes } from "@angular/router";
 import { AppointmentListComponent } from "./appointment-list/appointment-list.component";
 import { AppointmentComponent } from "./appointment/appointment.component";
 import { PatientAppointmentListComponent } from "./patient-appointment-list/patient-appointment-list.component";

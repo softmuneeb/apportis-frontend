@@ -83,8 +83,6 @@ export class AppointmentService {
 
   public getClinicianList(clinicId, patientId) {
     return this.http.get(this.baseUrl + '/appointment/clinician/list?clinicId=' + clinicId + '&patientId=' + patientId)
-    // 
-    // return this.http.get(this.baseUrl + '/appointment/clinician/list?clinicId=' + clinicId)
 
   }
 

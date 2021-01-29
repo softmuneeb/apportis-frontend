@@ -12,8 +12,6 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
     templateUrl: './app-completion.component.html'
 })
 export class AppointmentCompletionComponent implements OnInit {
-    // private appointmentId: number = 0;
-    // private s_id: number = 0;
     public notes: string;
     public appt: any = {};
     public sessionDetails: any = [];
@@ -22,20 +20,16 @@ export class AppointmentCompletionComponent implements OnInit {
 
     constructor(
         private appointmentServie: AppointmentService,
-        private route: ActivatedRoute,
         public activeModal: NgbActiveModal,
         private modalService: NgbModal,
-        private router: Router,
         private patientservice: PatientService,
         private userService: UserService,
         private datepipe: DatePipe
     ) { }
 
     ngOnInit(): void {
-
         if (this.s_id != undefined && this.s_id != 0) {
             this.sessionDuration();
-
         }
         if (this.appointmentId > 0) {
             this.appointmentServie.getAppointment(this.appointmentId).subscribe((appt: any) => {
@@ -45,9 +39,6 @@ export class AppointmentCompletionComponent implements OnInit {
                 }
             })
         }
-
-
-
     }
 
     sessionDuration() {
@@ -75,6 +66,4 @@ export class AppointmentCompletionComponent implements OnInit {
     closeModal() {
     this.activeModal.close();
   }
-
-
 }

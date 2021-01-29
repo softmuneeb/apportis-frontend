@@ -10,11 +10,6 @@ padding-right: 10px!important;
         font-weight: bold;
         font-size: 14px;
     }
-
-    
-
-
-
 @media (max-width: 1200 px ) {
     .margintop{
         margin-top: 0px!important;
@@ -29,28 +24,23 @@ padding-right: 10px!important;
         .margintop{
             margin-top: 6px!important;
             }
-            .text-center{
-                padding-left: 0px !important;
-                padding-right: 5px !important;
-
+        .text-center{
+           padding-left: 0px !important;
+           padding-right: 5px !important;
             }
     }
 .source-img{
-    height: 1.4vw;
+height: 1.4vw;
 width: 1.4vw;
 }
 .source-img-user{
-    height: 1.2vw;
+height: 1.2vw;
 width: 1.2vw;
-
-
 }
 
 table.table tr td {
     padding: 10px 10px 5px 10px;
 }
-
-
 table.table tr th {
     padding: 10px 10px 5px 10px;
 }
