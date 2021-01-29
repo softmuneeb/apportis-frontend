@@ -1,7 +1,5 @@
-import { Routes, RouterModule, } from '@angular/router';
-import { ModuleWithProviders } from '@angular/core';
+import { Routes } from '@angular/router';
 import { ScheduleComponent } from './schedule.component';
-import { AuthGuard } from '../common';
 
 export const scheduleRoutes: Routes = [
     {

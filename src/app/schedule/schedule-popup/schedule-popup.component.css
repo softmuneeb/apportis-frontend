@@ -14,18 +14,11 @@
     margin-right: 5px;
 }
 
-/* @-moz-document url-prefix() {
-    .e-ddl.e-popup {
-        position: relative !important;
-    }
-} */
-
 .popupHeading{
     font-size: 18px;
     font-weight: bold;
     color: var(--background-primary);
 }
-
 
 .regular-checkbox {
     -webkit-appearance: none;
@@ -37,8 +30,7 @@
     display: inline-block;
   position: relative;
   vertical-align: text-bottom;
-  }
-  
+  }  
   
   .regular-checkbox:active, .regular-checkbox:checked:active {
     box-shadow: 0 1px 2px rgba(0,0,0,0.05), inset 0px 1px 3px rgba(0,0,0,0.1);
@@ -62,6 +54,5 @@
   border: 3.3px solid #ffff;
   border-top: none;
   border-right: none;
-  transform: rotate(-45deg);
-  
+  transform: rotate(-45deg);  
   }

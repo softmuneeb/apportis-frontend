@@ -6,7 +6,7 @@ import { Subject } from 'rxjs';
 import { ScheduleService } from '../ScheduleService';
 import { areRangesOverlapping } from 'date-fns';
 import { NotifierService } from "angular-notifier";
-import { NgbDate, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { DatePipe } from '@angular/common';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
@@ -24,8 +24,7 @@ export class SpecialDayComponent implements OnInit {
     public isHoliday: boolean = false;
     public name: string;
     public specialDt: Date;
-    delete_content_name:string;
-
+    delete_content_name: string;
     public sdate: Date;
     public events: CalendarEvent[];
     private color: any = 'blue'
@@ -37,7 +36,6 @@ export class SpecialDayComponent implements OnInit {
     public validDate: boolean = true;
     public validName: boolean = true;
     public scheduleDates: any = [];
-
     public oldName: string;
     public oldSpecialDayId: number = 0;
     public isExist: boolean = false;
@@ -56,22 +54,12 @@ export class SpecialDayComponent implements OnInit {
 
     ngOnInit(): void {
         this.events = [];
-
         this.loadSpecialDays();
     }
 
     public onHourClick(e) {
-        // this.dialogRef = this.dialog.open(SchedulePopupComponent, {
-        //     height: '300px',
-        //     width: '600px',
-        //     disableClose: true,
-        //     data: { 'date': e.date, hideWeekDays: true, isHourly:this.isHourly },
-        // });
-
         this.dialogRef = this.modalService.open(SchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
         this.dialogRef.componentInstance.data = { date: e.date, hideWeekDays: true, isHourly: this.isHourly };
-
-
         this.editEvent(e.date);
     }
 
@@ -93,9 +81,7 @@ export class SpecialDayComponent implements OnInit {
     }
 
     public saveSpecialDay() {
-
         let startdate = new Date(this.specialDt).toLocaleDateString();
-
         this.isInValid(startdate);
         if (this.validDate && this.validName) {
             this.specialDay = {};
@@ -114,45 +100,34 @@ export class SpecialDayComponent implements OnInit {
                 schedules.push(schedule);
             }
             this.specialDay.events = schedules;
-
-
             this.scheduleService.saveSpecialDay(this.specialDay).subscribe((data: any) => {
-
                 if (data.holidayError && data.holidayError != "") {
-
                     if (data.specialDayId > 0) {
-                        this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotcreateaholidayon") +"  "+this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + ", "+this.orgSpecificPipe.transform("SinceThereAreAppointmentsAlreadyScheduled") );
-
+                        this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotcreateaholidayon") + "  " + this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + ", " + this.orgSpecificPipe.transform("SinceThereAreAppointmentsAlreadyScheduled"));
                     }
                     else {
-                        this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotcreateaholidayon") +"  "+this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + ", "+this.orgSpecificPipe.transform("SinceThereAreAppointmentsAlreadyScheduled") );
-
+                        this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotcreateaholidayon") + "  " + this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + ", " + this.orgSpecificPipe.transform("SinceThereAreAppointmentsAlreadyScheduled"));
                     }
-               
                 }
                 else if (data.specialDayError && data.specialDayError != "") {
                     if (data.specialDayId > 0) {
-                        this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannoteditthespecialdayon") +" "+this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy') + ","+this.orgSpecificPipe.transform("Sincethereisanappointmentscheduledat")+" " + data.timeError );
-                    
+                        this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannoteditthespecialdayon") + " " + this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy') + "," + this.orgSpecificPipe.transform("Sincethereisanappointmentscheduledat") + " " + data.timeError);
                     }
                     else {
-                        this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotcreateaspecialdayon") +"  "+this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy') + " ,"+this.orgSpecificPipe.transform("SinceThereAreAppointmentsAlreadyScheduled") );
-
+                        this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotcreateaspecialdayon") + "  " + this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy') + " ," + this.orgSpecificPipe.transform("SinceThereAreAppointmentsAlreadyScheduled"));
                     }
                 }
                 else {
                     this.clearSpecialDay();
                     this.loadSpecialDays();
                 }
-
-
             });
         }
     }
+
     public isInValid(startdate) {
         this.validDate = true;
         this.validName = true;
-
         for (let i = 0; i < this.specialDays.length; i++) {
             if (this.specialDays[i].specialDayId != this.oldSpecialDayId) {
                 this.overlappedDates(this.specialDays[i].specialDt, startdate);
@@ -166,18 +141,19 @@ export class SpecialDayComponent implements OnInit {
             this.notifier.notify('error', this.orgSpecificPipe.transform("UniqueDateErrorMessage"));
         }
     }
-    overlappedDates(scheduleDate, spDate) {
 
+    overlappedDates(scheduleDate, spDate) {
         let schDate = new Date(scheduleDate);
         let sDate = new Date(spDate);
-
         if (sDate.getTime() == schDate.getTime())
             this.validDate = false;
     }
+
     isInvalidName(schName: string) {
         if (this.name.toLowerCase() == schName.toLowerCase())
             this.validName = false;
     }
+
     delete() {
         this.scheduleService.deleteSpecialDay(this.itemTobeDeleted).subscribe((data: any) => {
             if (data.status != Constants.Exists) {
@@ -187,15 +163,14 @@ export class SpecialDayComponent implements OnInit {
             }
             else {
                 this.notifier.notify('error', this.orgSpecificPipe.transform("DeleteSpecialdayErrorMessageRelatedAppoinment"));
-
             }
             this.deleteConfirm = false;
         });
-
     }
+
     public deleteSpecialDay(specialDay, e) {
         e.stopPropagation();
-        this.delete_content_name="("+specialDay.name+") ?";
+        this.delete_content_name = "(" + specialDay.name + ") ?";
         this.deleteConfirm = true;
         this.itemTobeDeleted = specialDay.specialDayId;
     }
@@ -215,7 +190,6 @@ export class SpecialDayComponent implements OnInit {
                 this.addEvent(info.events[i], this.viewDate);
             }
             this.refresh.next();
-      
         });
     }
 
@@ -252,16 +226,8 @@ export class SpecialDayComponent implements OnInit {
                     {
                         label: '<i class="fas fa-fw fa-edit"></i>',
                         onClick: ({ event }: { event: CalendarEvent }): void => {
-                            // this.dialogRef = this.dialog.open(SchedulePopupComponent, {
-                            //     height: '300px',
-                            //     width: '600px',
-                            //     disableClose: true,
-                            //     data: { 'date': date, hideWeekDays: true, 'event': event }
-                            // });
                             this.dialogRef = this.modalService.open(SchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
                             this.dialogRef.componentInstance.data = { date: date, hideWeekDays: true, event: event, isHourly: this.isHourly, isExist: this.isExist };
-
-
                             this.editEvent(date);
                         }
                     },
@@ -270,7 +236,6 @@ export class SpecialDayComponent implements OnInit {
                         onClick: ({ event }: { event: CalendarEvent }): void => {
                             if (this.isExist) {
                                 this.notifier.notify('error', this.orgSpecificPipe.transform("DeleteSpecialdayErrorMessageRelatedAppoinment"));
-
                             }
                             else {
                                 this.events = this.events.filter(iEvent => iEvent !== event);
@@ -298,6 +263,7 @@ export class SpecialDayComponent implements OnInit {
             this.refresh.next();
         });
     }
+
     private getDate(time: string): Date {
         let date = new Date(this.viewDate);
         date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + time);

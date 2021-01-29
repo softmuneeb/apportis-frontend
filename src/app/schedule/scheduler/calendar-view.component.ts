@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy, AfterViewInit, ViewChild } from '@angular/core';
+import { Component, OnInit, AfterViewInit, ViewChild } from '@angular/core';
 import { CalendarEvent } from 'angular-calendar';
 import { Subject } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
@@ -6,12 +6,10 @@ import { ScheduleService } from "../ScheduleService";
 import { SchedulePopupComponent } from '../schedule-popup';
 import { areRangesOverlapping } from 'date-fns';
 import { NotifierService } from "angular-notifier";
-import { NgbDate, NgbCalendar, NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { DatePipe } from '@angular/common';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-
-
 declare var jQuery;
 
 @Component({
@@ -24,7 +22,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public endDt: Date = new Date();
   sdate: Date;
   edate: Date;
-  delete_content_name:string;
+  delete_content_name: string;
   public schedules: any = [];
   public name: string;
   public isHourly: boolean = false;
@@ -39,10 +37,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public validDate: boolean = true;
   public validName: boolean = true;
   public scheduleDates: any = [];
-
   public oldName;
-  public oldScheduleId: number = 0;;
-
+  public oldScheduleId: number = 0;
   public scheduleInfo: any = [];
   public isExist: boolean = false;
   public deleteConfirm: boolean = false;
@@ -50,15 +46,12 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   @ViewChild('ctlMsgBox') ctlMsgBox;
 
-  constructor(public dialog: MatDialog
-    , private scheduleService: ScheduleService,
+  constructor(public dialog: MatDialog,
+    private scheduleService: ScheduleService,
     private notifier: NotifierService,
-    private calendar: NgbCalendar,
     private modalService: NgbModal,
     public datepipe: DatePipe,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
-
-
   ) { }
 
   ngOnInit() {
@@ -77,33 +70,26 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   private loadSchedules() {
     this.scheduleService.getSchedules().subscribe((scheduleData: any[]) => {
       this.schedules = scheduleData;
-
     });
   }
-
-
 
   delete() {
     this.scheduleService.deleteSchedule(this.itemTobeDeleted).subscribe((data: any) => {
       if (data.status != Constants.Exists) {
         this.notifier.notify('success', this.orgSpecificPipe.transform("ScheduleDeleteSuccessMessage"));
-
         this.loadSchedules();
       }
       else {
         this.notifier.notify('error', this.orgSpecificPipe.transform("ErrorMessageScheduleDeleteRelatedAppoinment"));
-
       }
       this.deleteConfirm = false;
       this.clearSchedule();
-
     });
-
   }
 
   public deleteSchedule(schedule, e) {
     e.stopPropagation();
-    this.delete_content_name="("+schedule.name+") ?";
+    this.delete_content_name = "(" + schedule.name + ") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = schedule.scheduleId;
   }
@@ -115,7 +101,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public clearSchedule() {
     this.isExist = false;
     this.events = [];
-    this.startDt =new Date();
+    this.startDt = new Date();
     this.endDt = new Date();
     this.name = null;
     this.scheduleId = null;
@@ -123,7 +109,6 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     this.scheduleInfo = [];
     this.isHourly = false;
     this.endDt.setDate(this.startDt.getDate() + 1);
-
   }
 
   public saveSchedule() {
@@ -133,10 +118,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     this.schedule.startDt = this.startDt;
     this.schedule.endDt = this.endDt;
     this.isInValid(this.startDt, this.endDt);
-
     if (this.validDate && this.validName) {
       this.schedule.name = this.name;
-
       this.schedule.startDt = this.datepipe.transform(new Date(this.startDt), 'yyyy-MM-dd');
       this.schedule.endDt = this.datepipe.transform(new Date(this.endDt), 'yyyy-MM-dd');
       this.schedule.scheduleId = this.scheduleId;
@@ -151,55 +134,42 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
         schedules.push(schedule);
       }
       this.schedule.scheduleHours = schedules;
-
       this.scheduleService.saveSchedule(this.schedule).subscribe((data: any) => {
-
         if (data.startEndDateError && data.startEndDateError != "") {
-          this.notifier.notify('error', this.orgSpecificPipe.transform("ErrorMessageForEditScheduleRelatedAppoinment") +" "+this.datepipe.transform(new Date(data.startEndDateError), 'MM/dd/yyyy'));
-
-
+          this.notifier.notify('error', this.orgSpecificPipe.transform("ErrorMessageForEditScheduleRelatedAppoinment") + " " + this.datepipe.transform(new Date(data.startEndDateError), 'MM/dd/yyyy'));
         }
-
         else if (data.scheduleTimeError && data.scheduleTimeError != "") {
-          this.notifier.notify('error', this.orgSpecificPipe.transform("ErrorMessageForEditScheduleRelatedAppoinment") +" "+data.scheduleTimeError);
-                             
+          this.notifier.notify('error', this.orgSpecificPipe.transform("ErrorMessageForEditScheduleRelatedAppoinment") + " " + data.scheduleTimeError);
         }
         else {
           this.clearSchedule();
           this.loadSchedules();
           this.oldScheduleId = 0; //  for reset sheduleId
         }
-
-
       });
     }
   }
-  public isInValid(startdate, endDate) {
 
+  public isInValid(startdate, endDate) {
     this.validDate = true;
     this.validName = true;
     this.scheduleDates = [];
     for (let i = 0; i < this.schedules.length; i++) {
       this.scheduleDates.push(this.schedules[i].startDt.split(" - "));
-
       if (this.oldScheduleId != this.schedules[i].scheduleId) {
-
         this.overlappedDates(this.scheduleDates[i], startdate, endDate);
         this.isInvalidName(this.schedules[i].name);
       }
     }
     if (!this.validName) {
       this.notifier.notify('error', this.orgSpecificPipe.transform("UniqueNameErrorMessage"));
-
     }
-    else if ((new Date(startdate.getFullYear(),startdate.getMonth(),startdate.getDate())) > (new Date(endDate.getFullYear(),endDate.getMonth(),endDate.getDate()))) {
+    else if ((new Date(startdate.getFullYear(), startdate.getMonth(), startdate.getDate())) > (new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate()))) {
       this.validDate = false;
       this.notifier.notify('error', this.orgSpecificPipe.transform("EndDateValidationMessage"));
-
     }
     else if (!this.validDate) {
       this.notifier.notify('error', this.orgSpecificPipe.transform("DateOverlappedError"));
-
     }
   }
 
@@ -212,8 +182,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.validDate = false;
     if ((start.getTime() <= schStart.getTime()) && (end.getTime() >= schStart.getTime()))
       this.validDate = false;
-
   }
+
   isInvalidName(schName: string) {
     if (this.name == schName)
       this.validName = false;
@@ -237,30 +207,14 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.refresh.next();
       if (this.isExist) {
         this.notifier.notify('warning', this.orgSpecificPipe.transform("WarningMessageForEditScheduleRelatedAppoinment"));
-
       }
-
     });
   }
 
   onDayClick(e) {
-
     if (this.scheduleInfo) {
-      // this.dialogRef = this.dialog.open(SchedulePopupComponent, {
-      //   height: '300px',
-      //   width: '600px',
-      //   disableClose: true,
-      //   data: {
-      //     'date': e.date,
-      //     'scheduleHours': this.scheduleInfo.scheduleHours,
-      //     'isHourly': this.isHourly
-      //   }
-      // });
-
       this.dialogRef = this.modalService.open(SchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
-
       this.dialogRef.componentInstance.data = { date: e.date, scheduleHours: this.scheduleInfo.scheduleHours, isHourly: this.isHourly, isExist: this.isExist };
-
     }
     this.editEvent(e.date);
   }
@@ -274,8 +228,6 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       }
       this.refresh.next();
     });
-
-
   }
 
   private isTimeExists(start: Date, end: Date) {
@@ -301,7 +253,6 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       }
     }
     if (!this.isTimeExists(this.getDate(weekday, startTime), this.getDate(weekday, endTime))) {
-
       this.events.push({
         title: '',
         start: this.getDate(weekday, startTime),
@@ -312,17 +263,8 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
           {
             label: '<i class="fas fa-fw fa-edit"></i>',
             onClick: ({ event }: { event: CalendarEvent }): void => {
-              // this.dialogRef = this.dialog.open(SchedulePopupComponent, {
-              //   height: '300px',
-              //   width: '600px',
-              //   disableClose: true,
-              //   data: { 'date': date, 'event': event, 'isHourly': this.isHourly }
-              // });
-
               this.dialogRef = this.modalService.open(SchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
               this.dialogRef.componentInstance.data = { date: date, event: event, isHourly: this.isHourly, isExist: this.isExist };
-
-
               this.editEvent(date);
             }
           },
@@ -332,19 +274,13 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
               var scheduleId = this.scheduleId;
               var dayofWeek = event.start.getDay();
               this.scheduleService.deleteScheduleCheckAnyAppointmentOnDay(scheduleId, dayofWeek).subscribe((data: any) => {
-
                 if (data.status && data.status != "") {
                   this.notifier.notify('error', this.orgSpecificPipe.transform("ErrorMessageScheduleDeleteRelatedAppoinment"));
-
                 }
                 else {
                   this.events = this.events.filter(iEvent => iEvent !== event);
-
                 }
-
               });
-
-
             }
           }
         ]

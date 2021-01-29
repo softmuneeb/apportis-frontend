@@ -7,9 +7,7 @@ export class ScheduleService {
 
     private baseUrl = environment.apibaseUrl;
 
-    constructor(private http: HttpClient) {
-
-    }
+    constructor(private http: HttpClient) {  }
 
     public saveSchedule(objSchedule) {
         return this.http.post(this.baseUrl + '/schedule', objSchedule);
@@ -26,7 +24,6 @@ export class ScheduleService {
     public deleteSchedule(scheduleId) {
         return this.http.delete(this.baseUrl + '/schedule?scheduleId=' + scheduleId);
     }
-
 
     public saveSpecialDay(objSpecialDay) {
         return this.http.post(this.baseUrl + '/schedule/specialday', objSpecialDay);

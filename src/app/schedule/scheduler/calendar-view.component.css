@@ -2,60 +2,55 @@
     cursor:pointer;
     color: var(--btn-close-color);
 }
+
 .form-group{
   margin-bottom: 0rem !important;
 }
 
   ::ng-deep .modalstyle .modal-lg{
-    /* max-width: calc(100vw - 500px); */
-    /* width: 600px!important;
-    height: 300px!important; */
     max-width: 550px!important;
   }
-  .but{
 
+  .but{
     width: 36%;
     display: inline-block;
   }
+
   .hourly-div{
     float: left;
     margin-right: 3px;
     margin-top: 15px;
   }
+
   @media screen and (min-width: 500px) and (max-width: 1024px){
-
-.form-control{
-  font-size: 12px !important;
-}
-
-.cut-text { 
-
-  width: 40px !important; 
- 
+  .form-control{
+    font-size: 12px !important;
   }
 
+  .cut-text {
+    width: 40px !important; 
+  }
   }
 
   @media (max-width: 500px) {
-
     .but{
         width: 30%;
     }
 }
-@media (max-width: 767px) {
 
+@media (max-width: 767px) {
   .hourly-div{
-padding-left: 10px;
+    padding-left: 10px;
   }
 }
 
-.cut-text { 
-
+.cut-text {
 white-space: nowrap; 
 width: 80px; 
 overflow: hidden;
 text-overflow: ellipsis; 
 }
+
 .regular-checkbox {
   -webkit-appearance: none;
   background-color: #fafafa;
@@ -64,10 +59,9 @@ text-overflow: ellipsis;
   padding: 9px;
   border-radius: 3px;
   display: inline-block;
-position: relative;
-vertical-align: text-bottom;
+  position: relative;
+  vertical-align: text-bottom;
 }
-
 
 .regular-checkbox:active, .regular-checkbox:checked:active {
   box-shadow: 0 1px 2px rgba(0,0,0,0.05), inset 0px 1px 3px rgba(0,0,0,0.1);
@@ -79,6 +73,7 @@ vertical-align: text-bottom;
   box-shadow: 0 1px 2px rgba(0,0,0,0.05), inset 0px -15px 10px -12px rgba(0,0,0,0.05), inset 15px 10px -12px rgba(255,255,255,0.1);
   color: #99a1a7;
 }
+
 .regular-checkbox:checked:after {
 opacity: 5;
 content: '';
@@ -92,5 +87,4 @@ border: 3.3px solid #ffff;
 border-top: none;
 border-right: none;
 transform: rotate(-45deg);
-
 }

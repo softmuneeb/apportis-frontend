@@ -1,5 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { UserService } from '../user/user.service';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-schedule',
@@ -8,7 +7,7 @@ import { UserService } from '../user/user.service';
 })
 export class ScheduleComponent  {
 
-  constructor(private userService: UserService) { }
+  constructor() { }
 
   
 }

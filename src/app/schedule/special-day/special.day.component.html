@@ -15,7 +15,6 @@
                 <div class="cut-text"> {{day.name}} </div>
             </td>
             <td>{{day.specialDt}}</td>
-
             <td>
                 <a style="cursor:pointer;" (click)="deleteSpecialDay(day,$event)">
                     <i class="fas fa-times" style="color:#903737" aria-hidden="true"></i>
@@ -28,8 +27,6 @@
 <div class="app-schduler" [ngStyle]="{'height': isHourly ? '98%' : '99%'}">
     <div class="container mb-3">
         <div style="margin-top:20px"></div>
-
-
         <div class="row">
             <div class="col-md-3">
                 <div class=" form-group required">
@@ -63,27 +60,20 @@
                     </label>
                 </div>
                 <div style="padding-top: 0.9rem;">
-
                     <div style="float: left; padding-right: 1.5rem;">
-                        <input type="checkbox" name="hour" [(ngModel)]="isHoliday"  class="chk-box regular-checkbox"
+                        <input type="checkbox" name="hour" [(ngModel)]="isHoliday" class="chk-box regular-checkbox"
                             tabindex="3"> <span>
-                                {{ 'Holiday' | translateOrgSpecific }}
-                            </span>
-
+                            {{ 'Holiday' | translateOrgSpecific }}
+                        </span>
                     </div>
                     <div>
                         <input type="checkbox" name="hour" (change)="hourlyChange()" [(ngModel)]="isHourly"
                             class="chk-box regular-checkbox" tabindex="4">
-                            <span>
-                                {{ 'Hourly' | translateOrgSpecific }}
-                            </span>
-                            
-                            
-
+                        <span>
+                            {{ 'Hourly' | translateOrgSpecific }}
+                        </span>
                     </div>
                 </div>
-
-
             </div>
 
             <div class="col-md-2" style="padding-left: 0px;text-align:right;margin-top: 5px;">
@@ -93,12 +83,10 @@
                 </div>
                 <div class="btn-pading">
                     <button class="btn btn-apportis-primary-theme btn-block but" (click)="saveSpecialDay();"
-                        [disabled]="(!name||!specialDt)"
-                        style="display: inline-block;margin-left: 10px;">{{ 'Save' | translateOrgSpecific }}</button>
+                        [disabled]="(!name||!specialDt)" style="display: inline-block;margin-left: 10px;">{{ 'Save' |
+                        translateOrgSpecific }}</button>
                 </div>
-
             </div>
-
         </div>
 
         <div style="margin-top:15px"></div>
@@ -107,7 +95,6 @@
                 [viewDate]="viewDate" [events]="events" [refresh]="refresh">
             </mwl-calendar-day-view>
         </div>
-
     </div>
 </div>
 
@@ -119,11 +106,11 @@
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
+                class="btn btn-apportis-primary-theme btn-block" (click)="delete()">{{ 'Confirm' | translateOrgSpecific
+                }}</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block" appTeme
-                (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
+                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{ 'Cancel' |
+                translateOrgSpecific }}</button>
         </div>
     </div>
 </div>

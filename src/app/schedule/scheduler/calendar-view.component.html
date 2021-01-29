@@ -35,7 +35,6 @@
         </div>
         <input [(ngModel)]="name" class="form-control" placeholder="{{ 'Name' | translateOrgSpecific }}" required
           tabindex="1">
-
       </div>
 
       <div class="col-md-3" style="padding-bottom: 5px;">
@@ -51,7 +50,6 @@
             <img src="../../assets/calendar-normal.png" class="date-icon-cal" (click)="d.toggle()" type="button">
           </div>
         </div>
-
       </div>
 
       <div class="col-md-3" style="padding-bottom: 5px;">
@@ -67,18 +65,16 @@
             <img src="../../assets/calendar-normal.png" class="date-icon-cal" (click)="ed.toggle()" type="button">
           </div>
         </div>
-
       </div>
 
       <div class="col-md-3" style="padding-left: 7px !important;">
         <div class=" form-group ">
           <label class="control-label label-page">
-
           </label>
         </div>
         <div class="hourly-div">
-          <input type="checkbox" name="hour" [(ngModel)]="isHourly" class="regular-checkbox"><span style="padding-left: 4px;"
-            tabindex="4">{{ 'Hourly' | translateOrgSpecific }}
+          <input type="checkbox" name="hour" [(ngModel)]="isHourly" class="regular-checkbox"><span
+            style="padding-left: 4px;" tabindex="4">{{ 'Hourly' | translateOrgSpecific }}
           </span>
         </div>
         <div style="text-align: right; padding-top: 1rem;">
@@ -86,10 +82,7 @@
             [disabled]="(!name||!startDt||!endDt) ">{{ 'Save' | translateOrgSpecific }}
           </button>
         </div>
-
       </div>
-
-
     </div>
 
     <div style="margin-top:10px"></div>
@@ -98,11 +91,8 @@
         [viewDate]="viewDate" [events]="events" [refresh]="refresh" [dayStartHour]="0" [dayEndHour]="23">
       </mwl-calendar-week-view>
     </div>
-
   </div>
 </div>
-
-
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
   <div style="margin:12px;">
@@ -114,8 +104,8 @@
         (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}
       </button>
       <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-        class="btn btn-apportis-primary-theme btn-block" appTeme
-        (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}
+        class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{ 'Cancel' |
+        translateOrgSpecific }}
       </button>
     </div>
   </div>

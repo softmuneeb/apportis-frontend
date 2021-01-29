@@ -1,5 +1,4 @@
-import { Component, OnInit, Inject, Input } from '@angular/core';
-import { NotifierService } from "angular-notifier";
+import { Component, OnInit, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
@@ -30,9 +29,8 @@ export class SchedulePopupComponent implements OnInit {
     public isSubmitted: boolean = false;
 
     constructor(
-        private notifier: NotifierService,
         public activeModal: NgbActiveModal
-        , private orgSpecificPipe: TranslateOrgSpecificPipe,
+        , private orgSpecificPipe: TranslateOrgSpecificPipe
     ) { }
 
     ngOnInit(): void {
@@ -97,7 +95,6 @@ export class SchedulePopupComponent implements OnInit {
     }
 
     private isValid() {
-
         let date: Date = new Date();
         let start: Date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.startTime);
         let end: Date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.endTime);
@@ -153,7 +150,6 @@ export class SchedulePopupComponent implements OnInit {
         }
         return true;
     }
-
 
     public addSchedule() {
         this.showMessage = false;
