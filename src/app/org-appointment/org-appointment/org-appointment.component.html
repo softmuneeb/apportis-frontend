@@ -7,13 +7,12 @@
 <div class="container-fluid ">
     <div class="row form-group required ">
         <div class="col-md-4">
-            <label class="control-label label-page" for="apptTypeName">{{'AppointmentType' | translateOrgSpecific}}</label>
+            <label class="control-label label-page" for="apptTypeName">{{'AppointmentType' |
+                translateOrgSpecific}}</label>
             <input [ngClass]="{'not-valid': !apptTypeName && (!isPageLoad|| appType.touched)}" type="text"
                 [(ngModel)]="apptTypeName" class="form-control" name="appType" #appType="ngModel" (change)="onChange()"
-                required  maxlength="100">
+                required maxlength="100">
         </div>
-
-
         <div class="col-md-4" *ngIf="role=='Clinic Admin'">
             <label class="control-label label-page" for="clinics">{{'Clinics' | translateOrgSpecific}}</label>
             <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
@@ -55,9 +54,7 @@
                     <td style="padding-right:1rem!important;padding-left:1rem!important;" *ngIf="is_clinic_admin">
 
                         <input readonly="true" type="text" class="form-control txtsize" [(ngModel)]="slot.fee">
-
                     </td>
-
                     <td style="margin-right:2rem;">
                         <span style="padding-right:1rem;" (click)="onEdit(edit,slot,i)">
                             <i class="fas fa-edit topalign cursor" aria-hidden="true"></i>
@@ -65,13 +62,13 @@
                         <span (click)="onDelete(i,slot)">
                             <i class="fas fa-times topalign cursor" aria-hidden="true"></i>
                         </span>
-                   </td>
+                    </td>
 
                 </tr>
             </tbody>
-
         </table>
-        <div class="message " *ngIf="appSlotSizes.length == 0">{{'ClickPlusButtonToCreateSlot' | translateOrgSpecific}}</div>
+        <div class="message " *ngIf="appSlotSizes.length == 0">{{'ClickPlusButtonToCreateSlot' | translateOrgSpecific}}
+        </div>
 
     </div>
 </div>
@@ -83,8 +80,8 @@
             <button style="width: 100px; " (click)="onCancel()"
                 class="btn btn-sm btn-apportis-tertiary btn-cancel">{{'Cancel' | translateOrgSpecific}}</button>
 
-            <button  (click)="saveOrgAppointment()" [disabled]="!apptTypeName"
-                style="width:100px;" class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
+            <button (click)="saveOrgAppointment()" [disabled]="!apptTypeName" style="width:100px;"
+                class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
         </div>
     </div>
 </div>
@@ -94,9 +91,6 @@
 <ng-template #add let-modal>
     <div class="modal-header">
         <h4 class="modal-title" id="modal-basic-title">{{'AddSlotDetails' | translateOrgSpecific}}</h4>
-        <!-- <button type="button" class="close" aria-label="Close" (click)="modal.dismiss()">
-            <span aria-hidden="true">&times;</span>
-        </button> -->
         <a><i class="fas fa-times closebtn" (click)="modal.dismiss()"></i></a>
 
     </div>
@@ -104,24 +98,17 @@
     <div class="modal-body">
         <form>
             <div class="container">
-                <!-- <input class="form-control" type="number" value="0" placeholder="Slot Size" [(ngModel)]="slot.slotSize"> -->
                 <div class="row form-group">
 
                     <div class="col-md-5 form-group required">
                         <label class="control-label label-page">{{'SlotSizeMinutes' | translateOrgSpecific}}</label>
                     </div>
-
                     <div class="col-md-7 form-group required">
-                        <!-- <span class="modelinput form-group required"> -->
                         <input class="form-control " [ngClass]="{'not-valid': !modelSlotsize && (appSlot.touched)}"
-                            type="number" placeholder="Slot Size" [(ngModel)]="modelSlotsize" name="appSlot" pattern="\d"
-                            #appSlot="ngModel" required>
-
-                        <!-- </span> -->
+                            type="number" placeholder="Slot Size" [(ngModel)]="modelSlotsize" name="appSlot"
+                            pattern="\d" #appSlot="ngModel" required>
                     </div>
-
                 </div>
-
                 <div class="row form-group">
                     <div class="col-md-5 form-group ">
                         <label class="label-page"> {{'BillingCode' | translateOrgSpecific}}</label>
@@ -140,8 +127,8 @@
                         <div style="float: left;">
                             <span class=" btn-group btnsize col nopadding" role="group">
                                 <button type="button" class=" btnleftround btn btn-secondary"
-                                    [ngClass]="isCharged ? 'unselected' : 'selected'"
-                                    (click)="onfreeclick()">{{'Free' | translateOrgSpecific}}</button>
+                                    [ngClass]="isCharged ? 'unselected' : 'selected'" (click)="onfreeclick()">{{'Free' |
+                                    translateOrgSpecific}}</button>
                                 <button type="button" class=" btnround btn btn-secondary"
                                     [ngClass]="isCharged ? 'selected' : 'unselected'"
                                     (click)="onchargeclick()">{{'Charge' | translateOrgSpecific}}</button>
@@ -171,65 +158,28 @@
         <div>
             <button (click)="modal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
                 type="submit">{{'Cancel' | translateOrgSpecific}}</button>
-
             <button type="button" style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="modal.close()"
                 [disabled]="!modelSlotsize  || is_paid_appoinment">{{'Save' | translateOrgSpecific}}</button>
         </div>
-
     </div>
-
 </ng-template>
-
-<!-- 
-                    <div class="col-md-3 form-group"> 
-                               
-                        
-                        <input *ngIf="isCharged" type="number" class=" form-control txtsize"
-                            [ngClass]="{'not-valid': !fee && (appFee.touched)}" [(ngModel)]="fee" name="appFee"
-                            #appFee="ngModel" required  (change)="chargeEntered(fee)">
-                    </div> -->
-
-<!-- <span class="row modelinput" > -->
-<!-- <span class=" btn-group btnsize col nopadding" role="group" >
-                        <button type="button" class=" btnleftround btn btn-secondary" [ngClass]="isCharged ? 'unselected' : 'selected'" (click)="onfreeclick()">Free</button>
-                        <button type="button" class=" btnround btn btn-secondary" [ngClass]="isCharged ? 'selected' : 'unselected'" (click)="onchargeclick()" >Charge</button>
-                        <span *ngIf="isCharged" style="margin-left:1rem;padding-top: 0.5rem;" >
-                    </span>
-                    </span> -->
-
-<!-- <span class="col " align="left">
-                    <i class="fas fa-dollar-sign"></i> <input *ngIf="isCharged" type="number" class="col form-control txtsize" [ngClass]="{'not-valid': !fee && (appFee.touched)}" [(ngModel)]="fee" name="appFee"  #appFee="ngModel" required>
-                </span> -->
-
-<!-- </span> -->
-
-
-
-
-
-
 
 <ng-template #edit let-modal>
     <div class="modal-header">
         <h4 class="modal-title" id="modal-basic-title">{{'EditSlotDetails' | translateOrgSpecific}}</h4>
-        <!-- <button type="button" class="close" aria-label="Close" (click)="modal.dismiss()">
-            <span aria-hidden="true">&times;</span>
-        </button> -->
         <a><i class="fas fa-times closebtn" (click)="modal.dismiss()"></i></a>
-
     </div>
     <div class="modal-body">
         <form>
             <div class="container">
-                <!-- <input class="form-control" type="number" value="0" placeholder="Slot Size" [(ngModel)]="slot.slotSize"> -->
                 <div class="row form-group required">
                     <div class="col-md-5 form-group">
                         <label class="control-label label-page">{{'SlotSizeMinutes' | translateOrgSpecific}}</label>
                     </div>
                     <div class="col-md-7 form-group">
                         <input class="form-control " [ngClass]="{'not-valid': !modelSlotsize && (appSlot.touched)}"
-                            type="number" placeholder="Slot Size" [(ngModel)]="modelSlotsize" name="appSlot" pattern="\d"
-                            #appSlot="ngModel" required>
+                            type="number" placeholder="Slot Size" [(ngModel)]="modelSlotsize" name="appSlot"
+                            pattern="\d" #appSlot="ngModel" required>
                     </div>
                 </div>
                 <div class="row form-group">
@@ -250,8 +200,8 @@
 
                             <span class=" btn-group btnsize col nopadding" role="group">
                                 <button type="button" class=" btnleftround btn btn-secondary"
-                                    [ngClass]="isCharged ? 'unselected' : 'selected'"
-                                    (click)="onfreeclick()">{{'Free' | translateOrgSpecific}}</button>
+                                    [ngClass]="isCharged ? 'unselected' : 'selected'" (click)="onfreeclick()">{{'Free' |
+                                    translateOrgSpecific}}</button>
                                 <button type="button" class=" btnround btn btn-secondary"
                                     [ngClass]="isCharged ? 'selected' : 'unselected'"
                                     (click)="onchargeclick()">{{'Charge' | translateOrgSpecific}}</button>
@@ -261,26 +211,17 @@
                                 </span>
                             </span>
                         </div>
-
-
                         <div>
                             <input *ngIf="isCharged" type="number" class="col form-control feetxt "
                                 [ngClass]="{'not-valid': !fee && (appFee.touched)}" [(ngModel)]="fee" name="appFee"
                                 #appFee="ngModel" required (change)="chargeEntered(fee)">
                         </div>
                     </div>
-                    <!-- <div class="col-md-3 form-group"> -->
-
-
-                    <!-- </div> -->
                 </div>
             </div>
         </form>
     </div>
     <div class="modal-footer">
-        <!-- <button type="button" class="btn btn-sm btn-apportis-tertiary" (click)="modal.close()"
-        [disabled]="!modelSlotsize || !fee">Save</button> -->
-
         <div>
             <button (click)="modal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
                 type="submit">{{'Cancel' | translateOrgSpecific}}</button>
@@ -288,37 +229,5 @@
             <button type="button" style="width:100px;" class="btn btn-sm btn-apportis-tertiary" (click)="modal.close()"
                 [disabled]="!modelSlotsize || is_paid_appoinment ">{{'Save' | translateOrgSpecific}}</button>
         </div>
-
-
-
-
     </div>
 </ng-template>
-<!-- <span class="modelinput">
-                    <input class="form-control " [ngClass]="{'not-valid': !modelSlotsize && (appSlot.touched)}"
-                        type="number" placeholder="Slot Size" [(ngModel)]="modelSlotsize" name="appSlot"
-                        #appSlot="ngModel" required>
-                </span> -->
-
-<!-- <span class="modelinput">
-                    <input type="text" class="form-control" placeholder="Billing Code" [(ngModel)]="modelbillingcode"
-                        name="appBillingCode" #appBillingCode="ngModel">
-                </span> -->
-<!-- <span class="row modelinput">
-                    <span class=" btn-group btnsize col nopadding" role="group">
-                        <button type="button" class=" btnleftround btn btn-secondary"
-                            [ngClass]="isCharged ? 'unselected' : 'selected'" (click)="onfreeclick()">Free</button>
-                        <button type="button" class=" btnround btn btn-secondary"
-                            [ngClass]="isCharged ? 'selected' : 'unselected'" (click)="onchargeclick()">Charge</button>
-                        <span *ngIf="isCharged" style="margin-left:1rem;padding-top: 0.5rem;"><i
-                                class="fas fa-dollar-sign"></i>
-                        </span>
-                    </span>
-
-                    <span class="col " align="left">
-                        <input *ngIf="isCharged" type="number" class="col form-control txtsize"
-                            [ngClass]="{'not-valid': !fee && (appFee.touched)}" [(ngModel)]="fee" name="appFee"
-                            #appFee="ngModel" required>
-
-                    </span>
-                </span> -->

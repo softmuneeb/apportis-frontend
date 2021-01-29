@@ -1,6 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { FormGroup, FormBuilder, Validators, FormControl, ReactiveFormsModule } from '@angular/forms';
-import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
+import { HttpResponse } from '@angular/common/http';
 import { Router, ActivatedRoute } from '@angular/router';
 import { OrgAppointmentService } from "../org-appointment.service";
 import { TableDataSource, ValidatorService } from 'angular4-material-table';
@@ -10,7 +9,7 @@ import { AppointmentInfo } from "../appointment.info";
 import { NotifierService } from "angular-notifier";
 import { UserService } from "src/app/user/user.service";
 import { AdminService } from "src/app/user/admin.service";
-import { NgbModal, ModalDismissReasons } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Constants } from "src/app/app.constants";
 import { TranslateOrgSpecificPipe } from "src/app/common/pipes/translate-org-specific.pipe";
 
@@ -52,7 +51,6 @@ export class OrgAppointmentComponent implements OnInit {
     constructor(private route: ActivatedRoute
         , private apptService: OrgAppointmentService
         , private router: Router
-        , private apptValidator: ValidatorService
         , private notifier: NotifierService
         , private userService: UserService
         , private adminService: AdminService
@@ -80,44 +78,23 @@ export class OrgAppointmentComponent implements OnInit {
         );
 
     }
-
-
-
     getData() {
         this.apptId = 0;
         this.route.params.subscribe(params => {
             if (params['apptId']) {
                 this.isEdit = true;
                 this.apptId = params['apptId'];
-
-                //commented to disable the validation checking at edit.
-                // if (this.role == "Clinic Admin") {
-                //     //is check appointmentTypeId is associate with appointment.
-                //     this.checkTypeAssociateWithAppointment(this.apptId);
-                // }
-                // else if (this.role == "System Admin" || this.role == "Organization Admin") {
-                //     this.checkTypeAssociateWithOrganizationClinic(this.apptId);
-                // }
-
                 this.apptService.getOrgAppointmentDetails(this.apptId).subscribe(
                     (data: any) => {
                         this.apptTypeName = data.appointmentTypeName;
                         this.appSlotSizes = data.slotSizes;
                         this.slotDetails = this.appSlotSizes;
                         this.clinicIds = data.clinicIds;
-                        this.dataSource = new TableDataSource<any>(this.appSlotSizes, AppointmentSlot, this.apptValidator);
-                        this.dataSource.datasourceSubject.subscribe(appSlotSize => {
-                            this.appSlotSizes = appSlotSize;
-                        });
                     }
                 );
             }
             else {
                 this.isEdit = false;
-                this.dataSource = new TableDataSource<any>(this.appSlotSizes, AppointmentSlot, this.apptValidator);
-                this.dataSource.datasourceSubject.subscribe(appSlotSize => {
-                    this.appSlotSizes = appSlotSize;
-                });
             }
 
         })
@@ -155,7 +132,6 @@ export class OrgAppointmentComponent implements OnInit {
                         this.appoinmentIsExistRelatedToAppoinmentType();
                     }
                 });
-
 
 
 
@@ -341,8 +317,6 @@ export class OrgAppointmentComponent implements OnInit {
                 });
 
             }
-
-
         }
 
         else {

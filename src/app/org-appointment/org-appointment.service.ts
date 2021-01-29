@@ -1,7 +1,7 @@
 
-import { Injectable, EventEmitter } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { HttpClient, HttpParams, HttpHeaders, HttpRequest } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { AppointmentInfo } from './appointment.info';
 
 @Injectable({
@@ -18,7 +18,7 @@ export class OrgAppointmentService {
     return this.http.get(this.orgAppApiUrl + "/appointmenttypelist");
   }
 
-  getOrgAppointmentListWithSlots(){
+  getOrgAppointmentListWithSlots() {
     return this.http.get(this.orgAppApiUrl + "/appointmenttypes_withslots");
   }
 
@@ -41,11 +41,11 @@ export class OrgAppointmentService {
     return this.http.delete(this.orgAppApiUrl + '/delete/?orgAppointmentTypeId=' + apptId);
   }
 
- public  existAnyAppoinmentsRelatedtoAppoinmentType(apptInfo) {
+  public existAnyAppoinmentsRelatedtoAppoinmentType(apptInfo) {
     return this.http.post(this.orgAppApiUrl + "/existAnyAppoinmentsRelatedtoAppoinmentType", apptInfo)
   }
-  
-  public  appoinmentTypeNameIsExist(apptInfo) {
+
+  public appoinmentTypeNameIsExist(apptInfo) {
     return this.http.post(this.orgAppApiUrl + "/appoinmentTypeNameIsExist", apptInfo)
   }
 

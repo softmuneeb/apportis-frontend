@@ -57,18 +57,6 @@ export class OrgAppointmentListComponent implements OnInit {
             }
         )
     }
-
-    // getAppointmentDetails() {
-    //     this.orgAppointmentDetailList=[];
-    //     for (let appointmentType of this.orgAppointmentList) {
-    //         this.apptService.getOrgAppointmentDetails(appointmentType.appointmentTypeId).subscribe(
-    //             (data: any) => {
-    //                 this.orgAppointmentDetailList.push(data);
-    //             }
-    //         );
-    //     }
-    // }
-
     editOrgAppointment(element: any) {
         this.router.navigate(['/app/appointmenttype/info', element.appointmentTypeId]);
     }
