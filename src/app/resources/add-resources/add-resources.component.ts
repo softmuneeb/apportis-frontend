@@ -4,7 +4,6 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AdminService } from 'src/app/user/admin.service';
 import { ResourcesService } from '../resources.service';
 import { docinfo } from '../docinfo';
-import { ResourceCategoryListService } from 'src/app/resource-category-list/resource-category-list.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Constants } from 'src/app/app.constants';
 import { NotifierService } from 'angular-notifier';
@@ -32,8 +31,7 @@ export class AddResourcesComponent implements OnInit {
   role: string;
   isSystemAdmin: boolean = true;
 
-  constructor(private modalService: NgbModal,
-    private router: Router,
+  constructor(
     public activeModal: NgbActiveModal,
     public adminService: AdminService,
     private resourceService: ResourcesService,
@@ -58,13 +56,10 @@ export class AddResourcesComponent implements OnInit {
     this._resourceFileUrl = user;
     this.isFileSet = true;
   }
-  //
 
   ngOnInit() {
-
     this.role = this.userService.CurrentUser.roles[0];
     this.isSystemAdmin = this.role == Constants.sysadmin ? true : false;
-
     if (this.id != null) {
       this.Heading = this.orgSpecificPipe.transform("EditResource");
       this.is_edit = true;
@@ -74,6 +69,7 @@ export class AddResourcesComponent implements OnInit {
       this.initilize();
     }
   }
+
   GetOrgType() {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
@@ -135,7 +131,6 @@ export class AddResourcesComponent implements OnInit {
       //load category
       this.getCategoryList();
     });
-
   }
 
   //to get list of category 
@@ -146,7 +141,6 @@ export class AddResourcesComponent implements OnInit {
         this.getDetails(this.id);
       }
     });
-
   }
 
   //submit to api
@@ -171,11 +165,8 @@ export class AddResourcesComponent implements OnInit {
   // file event: for convert  file to  url format
   fileChanged(files, e) {
     var _the = this;
-
     var fileName, fileExtension;
-
     if (files && files[0]) {
-
       fileName = files[0].name;
       fileExtension = fileName.replace(/^.*\./, '');
       if (this.filetypes.find(ele => ele == fileExtension)) {
@@ -193,20 +184,17 @@ export class AddResourcesComponent implements OnInit {
         }
         else {
           this.notifier.notify('error', 'Failed to upload a file . The file maximum size is 5MB !');
-
           this.resourceInfo.docUrl = '';
-
         }
       }
-
       else {
         this.resourceInfo.docUrl = '';
       }
     }
   }
-  getDetails(r_id) {
 
-    this.resourceService.editResource(r_id,this.isResourceFromSystem).subscribe((details: any) => {
+  getDetails(r_id) {
+    this.resourceService.editResource(r_id, this.isResourceFromSystem).subscribe((details: any) => {
       this.resourceDetailsById = details;
       if (details) {
         this.resourceInfo.documentTitle = details.documentTitle;
@@ -214,14 +202,12 @@ export class AddResourcesComponent implements OnInit {
         this.resourceInfo.clinicId = details.clinicId;
         this.resourceInfo.categoryCd = details.categoryCd;
         this.resourceInfo.targetTypeId = details.targetTypeId;
-      //  this.resourceInfo.clinicsNotinAppuser = details.clinicsNotinAppuser;
         this.resourceInfo.type = details.type;
         this.resourceInfo.externalLink = details.externalLink;
         this.resourceInfo.isResourceFromSystem = this.isResourceFromSystem;
         this.resourceInfo.resourceFromSystemId = details.resourceFromSystemId;
       }
     });
-
   }
 
 }

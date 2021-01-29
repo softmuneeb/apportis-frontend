@@ -13,7 +13,6 @@ import { resourceRoutes } from './resources.routing';
 
 @NgModule({
   imports: [
-    // AppModule,
     CommonModule,
     NgbModule,
     ApportisCommonModule,

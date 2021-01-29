@@ -6,7 +6,6 @@
 .input-icons { 
     width: 100%; 
     padding-left: 16px;
-
 } 
   
 .search-icons i { 
@@ -16,7 +15,6 @@
 .search-icons { 
     width: 100%; 
     padding-left: 16px;
-
 } 
 
 .icon { 
@@ -33,16 +31,14 @@
     padding-left: 1rem;
 }
 
-    .cut-text { 
-
+    .cut-text {
         white-space: nowrap; 
         width: 200px; 
         overflow: hidden;
         text-overflow: ellipsis; 
         }
 
-        .cut-text-link { 
-
+        .cut-text-link {
             white-space: nowrap; 
             width: 290px; 
             overflow: hidden;
@@ -89,12 +85,9 @@
     }
     .cardpadding{
         padding: 0px;
-    }   
-
-
+    }
     
 @media screen and (max-width: 550px){
-
     .border-left{
         border-left: 0px solid #dee2e6 !important;
     }
@@ -158,7 +151,6 @@
     }
 }
 
-
 @media only screen 
 and (min-device-width : 768px) 
 and (max-device-width : 1024px) 
@@ -178,22 +170,14 @@ and (orientation : portrait) {
         display: none!important;
     }
 }
-/* @media screen and (min-width: 767px) and (max-width: 1024px){
-    table.table tr td {
-        padding:  .3rem !important;
-    }
 
-
-} */
 .ph-width{
    width: 12%;
 }
 @media screen and (max-width: 1024px) and (min-width: 767px) {
     table.table tr th {
-
         padding: 5px 5px !important;
         font-size: 12px;
-
 }
 .ph-width{
     width: 18%;
@@ -201,7 +185,6 @@ and (orientation : portrait) {
 th,td{
     padding-left:5px !important;
     padding-right:7px !important;
-
 }
 .col6{
     padding-right: 0px !important;
@@ -210,11 +193,8 @@ th,td{
 }
 
 .fill { 
-    /* min-height: 100%; */
     height: max-content;
-    /* overflow-y: hidden; */
 }
-
 
 .icon-padding{
     padding: 10px ;
@@ -230,15 +210,12 @@ th,td{
     }
 }
 
-
 .tblrow{
     width: 200px;
 }
-
 
 @media screen and (max-width: 1024px) and (min-width: 767px) {
     .tblrow{
         width: 180px;
     }
-
 }

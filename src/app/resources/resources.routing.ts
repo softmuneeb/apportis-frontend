@@ -1,4 +1,4 @@
-import { Routes, RouterModule } from "@angular/router";
+import { Routes } from "@angular/router";
 import { ResourcesListComponent } from "./resources-list/resources-list.component";
 import { AddResourcesComponent } from "./add-resources/add-resources.component";
 

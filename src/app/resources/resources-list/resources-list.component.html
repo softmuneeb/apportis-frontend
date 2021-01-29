@@ -11,7 +11,6 @@
     </div>
 </div>
 
-
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
     <div style="margin:12px;">
         <div style="margin-left:10px;">
@@ -19,11 +18,11 @@
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
+                class="btn btn-apportis-primary-theme btn-block" (click)="delete()">{{ 'Confirm' | translateOrgSpecific
+                }}</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block" appTeme
-                (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
+                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{ 'Cancel' |
+                translateOrgSpecific }}</button>
         </div>
     </div>
 </div>
@@ -46,19 +45,22 @@
         </ul>
         <div class="tab-content" id="myTabContent">
             <div class="tab-pane fade show active" id="document" role="tabpanel" aria-labelledby="document-tab">
-                <div class=" search-box-align" >
+                <div class=" search-box-align">
                     <div class="input-icons">
                         <i class="fas fa-search icon-padding "></i>
-                        <input class="search-txt-box form-control  " type="text" style="width: 50%;" [(ngModel)]="searchText" autocomplete="true" (input)="onChange($event.target.value)">
+                        <input class="search-txt-box form-control  " type="text" style="width: 50%;"
+                            [(ngModel)]="searchText" autocomplete="true" (input)="onChange($event.target.value)">
                     </div>
                 </div>
-                    <div class="container-fluid  table-responsive tabel-uniform-style">
+                <div class="container-fluid  table-responsive tabel-uniform-style">
                     <table class="table table-striped table-sm ">
                         <thead>
                             <tr>
                                 <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
-                                <th scope="col"  class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific }}</th>
-                                <th scope="col"  class="d-none d-sm-table-cell" (click)="sort('doc')" style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}
+                                <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific
+                                    }}</th>
+                                <th scope="col" class="d-none d-sm-table-cell" (click)="sort('doc')"
+                                    style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}
                                     <i class="fas fa-sort"></i>
                                 </th>
                                 <th scope="col" class="col4" *ngIf="is_Org_or_Cli_admin && !isSystemAdmin">
@@ -67,10 +69,11 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let element of searchedDocItems | paginate: { itemsPerPage: 10, currentPage: currentpage }">
-                                <td  class="col1 tblrow"> {{element.documentTitle}} </td>
-                                <td  class="d-none d-sm-table-cell tblrow"> {{element.description}}</td>
-                                <td  class="d-none d-sm-table-cell tblrow"> {{element.category }}</td>
+                            <tr
+                                *ngFor="let element of searchedDocItems | paginate: { itemsPerPage: 10, currentPage: currentpage }">
+                                <td class="col1 tblrow"> {{element.documentTitle}} </td>
+                                <td class="d-none d-sm-table-cell tblrow"> {{element.description}}</td>
+                                <td class="d-none d-sm-table-cell tblrow"> {{element.category }}</td>
                                 <td *ngIf="is_Org_or_Cli_admin && !isSystemAdmin">
                                     <ng-template #CategorytoolTip>
                                         <div> {{ element.clinicName}}</div>
@@ -79,15 +82,12 @@
                                         {{ element.clinicName}}</div>
                                 </td>
                                 <td style="width: 100px; " class="col6">
-                                    <!-- <a title="Download" class="grid-link mr-2">
-                                        <span class="grid-icon"><i class="fas fa-download" aria-hidden="true"
-                                                (click)=" downloadFile(element.docUrl)"></i></span>
-                                    </a> -->
-                                    <a title="View" class="grid-link" target="_blank" (click)="view_document(element)" routerLink="/docview/{{element.docUrl}}" style="padding-right:10px;" >
-                                        <span class="grid-icon"><i class="far fa-eye " aria-hidden="true"
-                                            ></i></span>                                               
+                                    <a title="View" class="grid-link" target="_blank" (click)="view_document(element)"
+                                        routerLink="/docview/{{element.docUrl}}" style="padding-right:10px;">
+                                        <span class="grid-icon"><i class="far fa-eye " aria-hidden="true"></i></span>
                                     </a>
-                                    <a title="Edit" class="grid-link" (click)="editDocumentResource(element.resourceId,element.isResourceFromSystem)"
+                                    <a title="Edit" class="grid-link"
+                                        (click)="editDocumentResource(element.resourceId,element.isResourceFromSystem)"
                                         *ngIf="is_Org_or_Cli_admin || isSystemAdmin">
                                         <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
                                     </a>
@@ -103,16 +103,19 @@
                     <div *ngIf="resourceList.length == 0" style="text-align: center;">
                         {{ 'NoRecordsFound' | translateOrgSpecific }}
                     </div>
-                    <div style="text-align: right;" *ngIf="resourceList.length > 0">    
-                        <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+                    <div style="text-align: right;" *ngIf="resourceList.length > 0">
+                        <pagination-controls (pageChange)="currentpage = $event"
+                            (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
                     </div>
                 </div>
             </div>
             <div class="tab-pane fade " id="externalLink" role="tabpanel" aria-labelledby="externalLink-tab">
-                <div class=" search-box-align" >
+                <div class=" search-box-align">
                     <div class="input-icons">
                         <i class="fas fa-search icon-padding "></i>
-                        <input class="search-txt-box form-control  " type="text" style="width: 50%;" [(ngModel)]="searchLinkText" autocomplete="true" (input)="onLinkChange($event.target.value)">
+                        <input class="search-txt-box form-control  " type="text" style="width: 50%;"
+                            [(ngModel)]="searchLinkText" autocomplete="true"
+                            (input)="onLinkChange($event.target.value)">
                     </div>
                 </div>
                 <div class="container-fluid  table-responsive tabel-uniform-style">
@@ -120,18 +123,21 @@
                         <thead>
                             <tr>
                                 <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
-                                <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific }}</th>
-                                <th scope="col" class="d-none d-sm-table-cell" style="cursor: pointer;" (click)="sort('link')">{{ 'Category' | translateOrgSpecific }}
+                                <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific
+                                    }}</th>
+                                <th scope="col" class="d-none d-sm-table-cell" style="cursor: pointer;"
+                                    (click)="sort('link')">{{ 'Category' | translateOrgSpecific }}
                                     <i class="fas fa-sort"></i>
                                 </th>
                                 <th scope="col" class="col4" *ngIf="is_Org_or_Cli_admin">
                                     {{ 'Clinic' | translateOrgSpecific }}</th>
-                                <th scope="col" class="col6" >
+                                <th scope="col" class="col6">
                                     {{ 'Action' | translateOrgSpecific }}</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let element of searchedLinkItems | paginate: { id: 'link', itemsPerPage: 10, currentPage: link_currentpage }">
+                            <tr
+                                *ngFor="let element of searchedLinkItems | paginate: { id: 'link', itemsPerPage: 10, currentPage: link_currentpage }">
                                 <td class="col1 tblrow"> {{element.documentTitle}} </td>
                                 <td class="d-none d-sm-table-cell tblrow"> {{element.description}}</td>
                                 <td class="d-none d-sm-table-cell tblrow"> {{element.category }}</td>
@@ -144,10 +150,12 @@
                                 </td>
 
                                 <td style="width: 100px; " class="col6">
-                                    <a title="View" class="grid-link " target="_blank" href="{{element.externalLink}}" style="padding-right: 10px;">
-                                        <span class="grid-icon"><i class="far fa-eye" aria-hidden="true"></i></span>                                               
+                                    <a title="View" class="grid-link " target="_blank" href="{{element.externalLink}}"
+                                        style="padding-right: 10px;">
+                                        <span class="grid-icon"><i class="far fa-eye" aria-hidden="true"></i></span>
                                     </a>
-                                    <a title="Edit" class="grid-link" (click)="editDocumentResource(element.resourceId,element.isResourceFromSystem)"
+                                    <a title="Edit" class="grid-link"
+                                        (click)="editDocumentResource(element.resourceId,element.isResourceFromSystem)"
                                         *ngIf="is_Org_or_Cli_admin || isSystemAdmin">
                                         <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
                                     </a>
@@ -163,8 +171,9 @@
                     <div *ngIf="externalLinkList.length == 0" style="text-align: center;">
                         {{ 'NoRecordsFound' | translateOrgSpecific }}
                     </div>
-                    <div style="text-align: right;" *ngIf="externalLinkList.length > 0">    
-                        <pagination-controls id="link" (pageChange)="link_currentpage = $event" (pageBoundsCorrection)="link_currentpage = $event"></pagination-controls>
+                    <div style="text-align: right;" *ngIf="externalLinkList.length > 0">
+                        <pagination-controls id="link" (pageChange)="link_currentpage = $event"
+                            (pageBoundsCorrection)="link_currentpage = $event"></pagination-controls>
                     </div>
                 </div>
             </div>
@@ -173,31 +182,14 @@
 </div>
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- Case Mangement Resource -->
-
-
-
-
 
 
 <div class="container-fluid fill" *ngIf="caseManagement && !is_Org_or_Cli_admin" style="padding-right: 0px!important">
 
     <div class="col-md-12">
-
         <ul class="nav nav-tabs tabHeading" id="myTab" role="tablist">
-            <li class="nav-item"  *ngIf="!isSystemAdmin">
+            <li class="nav-item" *ngIf="!isSystemAdmin">
                 <a class="nav-link active heading" id="food-tab" data-toggle="tab" href="#food" role="tab"
                     aria-controls="food" aria-selected="true">{{'FoodandShelters' | translateOrgSpecific}}</a>
             </li>
@@ -211,17 +203,11 @@
             </li>
         </ul>
         <div class="tab-content" id="myTabContent">
-
-
-            <div class="tab-pane fade show active" id="food" role="tabpanel" aria-labelledby="food-tab" *ngIf="!isSystemAdmin">
-               
+            <div class="tab-pane fade show active" id="food" role="tabpanel" aria-labelledby="food-tab"
+                *ngIf="!isSystemAdmin">
                 <div class="row fill">
-
-
                     <div class="col-md-10">
                         <div class="row" style="padding-top: 10px;">
-
-
                             <div class="col-md-3">
                                 <div class="dropdown-size">
                                     <ejs-dropdownlist required #cou="ngModel" name="cou" [dataSource]='caseCountyList'
@@ -250,14 +236,10 @@
                                             [(ngModel)]="searchfsText" autocomplete="true"
                                             (input)="onSearchChange($event.target.value)">
                                     </div>
-
-
                                 </div>
-
                             </div>
                         </div>
                         <div class="table-responsive tablepadding">
-                            <!-- box-shadow: 0px 0px 1px 0px rgba(0,0,0,0.5); -->
                             <table class="table table-striped table-sm " style=" font-size: 0.85rem;line-height:25px">
                                 <thead>
                                     <tr>
@@ -272,10 +254,10 @@
                                             {{'Eligibility' | translateOrgSpecific}}</th>
                                     </tr>
                                 </thead>
-                                <tbody *ngFor="let list of groupfoodandshelterList  | foodShelterSearchfilter:searchfsText | paginate: { id: 'food', itemsPerPage: 3, currentPage: food_currentPage }">
+                                <tbody
+                                    *ngFor="let list of groupfoodandshelterList  | foodShelterSearchfilter:searchfsText | paginate: { id: 'food', itemsPerPage: 3, currentPage: food_currentPage }">
                                     <tr>
                                         <td colspan="6" style="color: red;background-color: white;">{{list.name}}</td>
-
                                     </tr>
                                     <tr *ngFor="let value of list.values">
                                         <td>
@@ -286,69 +268,64 @@
                                                 {{ value.city}}</label>
                                             <label *ngIf=" value.zip !='' ">, {{ value.zip}}</label>
                                         </td>
-                                        <td  class="ph-width">{{ value.phoneNumber}}</td>
+                                        <td class="ph-width">{{ value.phoneNumber}}</td>
                                         <td class="d-none d-sm-table-cell" style="width: 12%;">{{ value.hours}}</td>
                                         <td class="d-none d-sm-table-cell">{{ value.service}}</td>
                                         <td class="d-none d-sm-table-cell col-display">{{ value.eligibility}}</td>
                                     </tr>
                                 </tbody>
-
                             </table>
 
-                            <div style="text-align: right;" *ngIf="groupfoodandshelterList.length > 0">    
-                                <pagination-controls id="food" (pageChange)="food_currentPage = $event"  (pageBoundsCorrection)="food_currentPage = $event"></pagination-controls>
+                            <div style="text-align: right;" *ngIf="groupfoodandshelterList.length > 0">
+                                <pagination-controls id="food" (pageChange)="food_currentPage = $event"
+                                    (pageBoundsCorrection)="food_currentPage = $event"></pagination-controls>
                             </div>
-
                         </div>
                     </div>
                     <div class="col-md-2 border-left " style="border: #dee2e6;">
                         <i class="fa fa-caret-right" aria-hidden="true"></i>
-
                         <span style="padding-left: 1rem;font-weight: bold;">
                             {{selectedCounty}}</span>
-
                         <div class="card" *ngFor="let list of countyEmergencyInfo; index as i">
                             <div class="card-body">
                                 <h5 class="card-title" style="color:red;font-size: 1rem;">{{list.service}}</h5>
                                 <p class="card-text" style="font-size: .85rem;">
                                     {{list.description}}
                                 </p>
-
                             </div>
                         </div>
                     </div>
                 </div>
-
             </div>
 
-
             <div class="tab-pane fade" id="document" role="tabpanel" aria-labelledby="document-tab">
-
-                <div class=" search-box-align" >
+                <div class=" search-box-align">
                     <div class="input-icons">
                         <i class="fas fa-search icon-padding "></i>
-                        <input class="search-txt-box form-control  " type="text" style="width: 50%;" [(ngModel)]="searchText" autocomplete="true" (input)="onChange($event.target.value)">
+                        <input class="search-txt-box form-control  " type="text" style="width: 50%;"
+                            [(ngModel)]="searchText" autocomplete="true" (input)="onChange($event.target.value)">
                     </div>
-        
-        
                 </div>
                 <div class="container-fluid  table-responsive tabel-uniform-style">
                     <table class="table table-striped table-sm ">
                         <thead>
                             <tr>
                                 <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
-                                <th scope="col"  class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific }}</th>
-                                <th scope="col"  class="d-none d-sm-table-cell" (click)="sort('doc')" style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}</th>
+                                <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific
+                                    }}</th>
+                                <th scope="col" class="d-none d-sm-table-cell" (click)="sort('doc')"
+                                    style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}</th>
                                 <th scope="col" class="col4" *ngIf="is_Org_or_Cli_admin && !isSystemAdmin">
                                     {{ 'Clinic' | translateOrgSpecific }}</th>
                                 <th scope="col" class="col6">{{ 'Action' | translateOrgSpecific }}</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let element of searchedDocItems | paginate: { id: 'caa_doc', itemsPerPage: 10, currentPage: doc_currentPage }">
-                                <td  class="col1 tblrow"> {{element.documentTitle}} </td>
-                                <td  class="d-none d-sm-table-cell tblrow"> {{element.description}}</td>
-                                <td  class="d-none d-sm-table-cell tblrow"> {{element.category }}</td>
+                            <tr
+                                *ngFor="let element of searchedDocItems | paginate: { id: 'caa_doc', itemsPerPage: 10, currentPage: doc_currentPage }">
+                                <td class="col1 tblrow"> {{element.documentTitle}} </td>
+                                <td class="d-none d-sm-table-cell tblrow"> {{element.description}}</td>
+                                <td class="d-none d-sm-table-cell tblrow"> {{element.category }}</td>
                                 <td *ngIf="is_Org_or_Cli_admin && !isSystemAdmin">
                                     <ng-template #CategorytoolTip>
                                         <div> {{ element.clinicName}}</div>
@@ -356,16 +333,13 @@
                                     <div [ngbTooltip]="CategorytoolTip" style="width: 180px;" class="wrap-text">
                                         {{ element.clinicName}}</div>
                                 </td>
-
                                 <td style="width:100px;" class="col6">
-                                    <a title="View" class="grid-link " target="_blank" (click)="view_document(element)" routerLink="/docview/{{element.docUrl}}" style="padding-right: 10px;" >
-                                        <span class="grid-icon"><i class="far fa-eye " aria-hidden="true"
-                                            ></i></span>
-                                               
+                                    <a title="View" class="grid-link " target="_blank" (click)="view_document(element)"
+                                        routerLink="/docview/{{element.docUrl}}" style="padding-right: 10px;">
+                                        <span class="grid-icon"><i class="far fa-eye " aria-hidden="true"></i></span>
                                     </a>
-
-                               
-                                    <a title="Edit" class="grid-link" (click)="editDocumentResource(element.resourceId,element.isResourceFromSystem)"
+                                    <a title="Edit" class="grid-link"
+                                        (click)="editDocumentResource(element.resourceId,element.isResourceFromSystem)"
                                         *ngIf="is_Org_or_Cli_admin || isSystemAdmin">
                                         <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
                                     </a>
@@ -381,41 +355,42 @@
                     <div *ngIf="resourceList.length == 0" style="text-align: center;">
                         {{ 'NoRecordsFound' | translateOrgSpecific }}
                     </div>
-                    <div style="text-align: right;" *ngIf="resourceList.length > 0">    
-                        <pagination-controls id="caa_doc" (pageChange)="doc_currentPage = $event"  (pageBoundsCorrection)="doc_currentPage = $event"></pagination-controls>
+                    <div style="text-align: right;" *ngIf="resourceList.length > 0">
+                        <pagination-controls id="caa_doc" (pageChange)="doc_currentPage = $event"
+                            (pageBoundsCorrection)="doc_currentPage = $event"></pagination-controls>
                     </div>
-
                 </div>
-
             </div>
             <div class="tab-pane fade " id="externalLink" role="tabpanel" aria-labelledby="externalLink-tab">
-                <div class=" search-box-align" >
+                <div class=" search-box-align">
                     <div class="input-icons">
-                        <i class="fas fa-search  icon-padding" ></i>
-                        <input class="search-txt-box form-control  " style="width:50%;" type="text" [(ngModel)]="searchLinkText" autocomplete="true" (input)="onLinkChange($event.target.value)">
+                        <i class="fas fa-search  icon-padding"></i>
+                        <input class="search-txt-box form-control  " style="width:50%;" type="text"
+                            [(ngModel)]="searchLinkText" autocomplete="true"
+                            (input)="onLinkChange($event.target.value)">
                     </div>
-        
-        
                 </div>
                 <div class="container-fluid  table-responsive tabel-uniform-style">
                     <table class="table table-striped table-sm ">
                         <thead>
                             <tr>
                                 <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
-                                <th scope="col"  class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific }}</th>
-                                <th scope="col"  class="d-none d-sm-table-cell" (click)="sort('link')" style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}</th>
+                                <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific
+                                    }}</th>
+                                <th scope="col" class="d-none d-sm-table-cell" (click)="sort('link')"
+                                    style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}</th>
                                 <th scope="col" class="col4" *ngIf="is_Org_or_Cli_admin">
                                     {{ 'Clinic' | translateOrgSpecific }}</th>
-
                                 <th scope="col" class="col6">
                                     {{ 'Action' | translateOrgSpecific }}</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let element of searchedLinkItems | paginate: { id: 'caa_link', itemsPerPage: 10, currentPage: caselink_page }">
-                                <td  class="col1 tblrow"> {{element.documentTitle}} </td>
-                                <td  class="d-none d-sm-table-cell tblrow"> {{element.description}}</td>
-                                <td  class="d-none d-sm-table-cell tblrow"> {{element.category }}</td>
+                            <tr
+                                *ngFor="let element of searchedLinkItems | paginate: { id: 'caa_link', itemsPerPage: 10, currentPage: caselink_page }">
+                                <td class="col1 tblrow"> {{element.documentTitle}} </td>
+                                <td class="d-none d-sm-table-cell tblrow"> {{element.description}}</td>
+                                <td class="d-none d-sm-table-cell tblrow"> {{element.category }}</td>
                                 <td *ngIf="is_Org_or_Cli_admin">
                                     <ng-template #CategorytoolTip>
                                         <div> {{ element.clinicName}}</div>
@@ -424,12 +399,12 @@
                                         {{ element.clinicName}}</div>
                                 </td>
                                 <td style="width:100px;" class="col6">
-                                    <a title="View" class="grid-link " target="_blank" href="{{element.externalLink}}" style="padding-right: 10px;">
-                                        <span class="grid-icon"><i class="far fa-eye" aria-hidden="true"
-                                            ></i></span>                                               
+                                    <a title="View" class="grid-link " target="_blank" href="{{element.externalLink}}"
+                                        style="padding-right: 10px;">
+                                        <span class="grid-icon"><i class="far fa-eye" aria-hidden="true"></i></span>
                                     </a>
-
-                                    <a title="Edit" class="grid-link" (click)="editDocumentResource(element.resourceId,element.isResourceFromSystem)"
+                                    <a title="Edit" class="grid-link"
+                                        (click)="editDocumentResource(element.resourceId,element.isResourceFromSystem)"
                                         *ngIf="is_Org_or_Cli_admin || isSystemAdmin">
                                         <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
                                     </a>
@@ -446,15 +421,11 @@
                         {{ 'NoRecordsFound' | translateOrgSpecific }}
                     </div>
                     <div style="text-align: right;" *ngIf="externalLinkList.length > 0">
-                        <pagination-controls id="caa_link" (pageChange)="caselink_page = $event" (pageBoundsCorrection)="caselink_page = $event"></pagination-controls>
+                        <pagination-controls id="caa_link" (pageChange)="caselink_page = $event"
+                            (pageBoundsCorrection)="caselink_page = $event"></pagination-controls>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
 </div>
-
-
-
- 
