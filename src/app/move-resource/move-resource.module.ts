@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
 import { MoveResourceComponent } from './move-resource/move-resource.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { ApportisCommonModule } from '../common';

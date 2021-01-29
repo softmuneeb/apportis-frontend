@@ -40,14 +40,14 @@ export class MoveResourceComponent implements OnInit {
 
   getOrganizationList() {
     this.orgService.getOrganizationList().subscribe(
-        (data: any) => {
-            this.organizationList = data.filter(obj => obj.isActive == true);
-            if(this.organizationList.length){
-              this.organizationId = this.organizationList[0].clinicalOrgId;
-            }
+      (data: any) => {
+        this.organizationList = data.filter(obj => obj.isActive == true);
+        if (this.organizationList.length) {
+          this.organizationId = this.organizationList[0].clinicalOrgId;
         }
+      }
     )
-}
+  }
 
   getResourceList() {
     this.resourceService.getResourceList().subscribe((list: any) => {
@@ -65,46 +65,43 @@ export class MoveResourceComponent implements OnInit {
     });
   }
 
-  checkBoxClick(element){  
-
-  var totalSelected =  0;
-      this.resourceList.forEach(element => {
-          if(element.checked){
-            totalSelected++;
-          }
-        });
+  checkBoxClick(element) {
+    var totalSelected = 0;
+    this.resourceList.forEach(element => {
+      if (element.checked) {
+        totalSelected++;
+      }
+    });
     this.selectAll = totalSelected === this.resourceList.length;
-  this.pushResourceList = this.resourceList.filter(obj => obj.checked == true);
-  return true;
-
+    this.pushResourceList = this.resourceList.filter(obj => obj.checked == true);
+    return true;
   }
 
-  onResourcePush(){
-    let pushList: any[] =[];
+  onResourcePush() {
+    let pushList: any[] = [];
     pushList = this.pushResourceList.concat(this.pushExternalList);
     this.moveResourceService.pushResource(pushList, this.organizationId).subscribe((list: any) => {
       this.pushResourceList = [];
       this.pushExternalList = [];
       this.selectAll = false;
       this.selectAllExternalLink = false;
-      if(list && list.result){
+      if (list && list.result) {
         this.notifier.notify('warning', list.result + " already pushed to selected organization");
       }
-      else{
+      else {
         this.notifier.notify('success', this.translateOrgSpecific.transform("ResourcePushedSuccess"));
       }
       this.getResourceList();
       this.getExternalLinkList();
     })
-
   }
 
-  onSelectAll(){
-      this.selectAll = !this.selectAll;
-      this.resourceList.forEach(element => {
-        element.checked = this.selectAll;
-      });  
-      this.pushResourceList = this.resourceList.filter(obj => obj.checked == true);
+  onSelectAll() {
+    this.selectAll = !this.selectAll;
+    this.resourceList.forEach(element => {
+      element.checked = this.selectAll;
+    });
+    this.pushResourceList = this.resourceList.filter(obj => obj.checked == true);
   }
 
   selectExternalLink(element) {
@@ -119,11 +116,11 @@ export class MoveResourceComponent implements OnInit {
     return true;
   }
 
-  onSelectAllExternalLink(){
+  onSelectAllExternalLink() {
     this.selectAllExternalLink = !this.selectAllExternalLink;
     this.externalLinkList.forEach(element => {
       element.checked = this.selectAllExternalLink;
-    });  
+    });
     this.pushExternalList = this.externalLinkList.filter(obj => obj.checked == true);
   }
 
