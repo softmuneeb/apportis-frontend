@@ -8,11 +8,11 @@
 
 .even {
     background-color: #E7F4F1;
-
 }
+
 .Action-css{
      min-width: 10%;
-    }
+}
 
 @media screen and (min-width: 767px) and (max-width: 1200px){
     table.table tr td {
@@ -27,24 +27,20 @@
 @media  (max-width: 767px)
 {
   .nav-header
-{
-  padding-top: 42px !important;
-}
-@-moz-document url-prefix() {
-  .nav-header{
-  
-      padding-top: 40px !important;
-      
+  {
+    padding-top: 42px !important;
+  }
+  @-moz-document url-prefix() {
+    .nav-header{  
+      padding-top: 40px !important;      
+    }
   }
 }
 
-}
 @media  (max-width: 700px){
   .col-mob-hide{
-
     display: none;
   }
-
 }
 
 /* filter based css */
@@ -86,32 +82,28 @@
     padding-top: 18px;
     padding-right: 1rem;
     padding-bottom: 0px;
-    /* height: 100%; */
 }
+
 @-moz-document url-prefix() {
-  .nav-header{
-  
-      padding-top: 1.1rem !important;
-      
+  .nav-header{  
+      padding-top: 1.1rem !important;      
   }
 }
-  .open-filter     {
-    padding-top: 24px;
-        }  
+.open-filter{
+  padding-top: 24px;
+}
 
+.gobtn{
+  margin-top: 20px;
+}
 
-
-   .gobtn{
-     margin-top: 20px;
-   }
-
-   .rightSlideborder{
+.rightSlideborder{
     border-right: solid;
     border-right-color: var(--background-primary);
     border-right-width: 2px;
- }
+}
 
- .flyout{
+.flyout{
   float: right;
   background-color: #eae9e9;
 }

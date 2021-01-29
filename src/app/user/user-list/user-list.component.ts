@@ -17,7 +17,6 @@ declare var $: any;
 })
 export class UserListComponent implements OnInit {
 
-
   userList: UserInfo[] = [];
   deletedUserList: UserInfo[] = [];
   firstName: string = '';
@@ -34,12 +33,13 @@ export class UserListComponent implements OnInit {
   itemTobeDeleted: UserInfo;
   resendInvitationConfirm: boolean = false;
   userData: any = null;
-  delete_content_name:string;
+  delete_content_name: string;
   roleList: any[];
   statusList: any[] = [{ id: 3, value: 'All' }, { id: 1, value: 'Active' }, { id: 2, value: 'Inactive' }];
   showCol: boolean = true;
   isOrgAdmin: boolean = false;
   is_ActiveUserlist: boolean = true;
+
   constructor(
     private userService: UserService
     , private adminService: AdminService
@@ -52,8 +52,8 @@ export class UserListComponent implements OnInit {
     this.userinfo();
     this.expandCollapse();
     this.getUserList();
-
   }
+
   //  To get Appuser Role
   userinfo() {
     this.userService.getUserInfo().subscribe(
@@ -62,10 +62,8 @@ export class UserListComponent implements OnInit {
         if (this.app_user_role == Constants.Orgadmin)
           this.isOrgAdmin = true;
         this.getApplicationRole();
-
       });
   }
-
 
   getUserList() {
     if (this.role == null || this.role == undefined || this.role == '0') {
@@ -73,40 +71,36 @@ export class UserListComponent implements OnInit {
     }
     this.adminService.getUserList(this.firstName, this.lastName, this.role, this.status).subscribe(
       (data: any) => {
-        if(data){
+        if (data) {
           data.forEach(element => {
             if (element.displayName.length > 45) {
               element.displayName = element.displayName.substring(0, 45);
             }
           });
           this.userList = data;
-  
           this.displayColumn();
         }
-       
       }
     )
   }
+
   getDeletedUserList() {
     this.adminService.getdeletedUserList(this.firstName, this.lastName, this.role, this.status).subscribe(
       (data: any) => {
-        if(data){
+        if (data) {
           data.forEach(element => {
             if (element.displayName.length > 45) {
               element.displayName = element.displayName.substring(0, 45);
             }
-  
           });
         }
         this.deletedUserList = data;
       }
     )
-
   }
 
   getApplicationRole() {
     var emptyRole = { 'role_name': Constants.All, 'application_role_id': 0 };
-
     this.adminService.getApplicationRole().subscribe(
       (data: any) => {
         this.roleList = data;
@@ -116,7 +110,6 @@ export class UserListComponent implements OnInit {
         if (this.app_user_role != Constants.sysadmin) {
           this.roleList.push(emptyRole);
           var index = this.roleList.indexOf(emptyRole)
-
           this.role = this.roleList[index].application_role_id;
         }
         else {
@@ -141,11 +134,9 @@ export class UserListComponent implements OnInit {
         if (data.status == Constants.Success) {
           this.notifier.notify('success', this.orgSpecificPipe.transform("UserHasBeenDeleted"));
           this.getUserList();
-
         }
         else if (data.status == Constants.Exists) {
           this.notifier.notify('error', this.orgSpecificPipe.transform("DeleteUserErrorMessageRelatedAppoinment"))
-
         }
         this.deleteConfirm = false;
       }
@@ -153,7 +144,7 @@ export class UserListComponent implements OnInit {
   }
 
   confirmDelete(user: UserInfo) {
-    this.delete_content_name="("+user.displayName+") ?";
+    this.delete_content_name = "(" + user.displayName + ") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = user;
   }
@@ -172,25 +163,19 @@ export class UserListComponent implements OnInit {
   }
 
   resend() {
-
     this.userService.resendInvitation(this.userData).subscribe(
       (data: any) => {
         this.getUserList();
         if (data.status) {
           this.notifier.notify('success', this.orgSpecificPipe.transform("InvitationResendSuccessMessage"))
-
         }
         this.resendInvitationConfirm = false;
       }
     )
   }
 
-
-
   expandCollapse() {
     $(document).ready(function () {
-
-
       $('#leftslide').click(function () {
         $("#navInfo").css("width", "25%");
         $("#navInfo").css("height", "99%");
@@ -198,8 +183,6 @@ export class UserListComponent implements OnInit {
         $('#leftslide').hide();
         $("#rowbody").css("display", "block")
         $("#rowheader").css("display", "block")
-        // $("#videoInfo").addClass("rightSlideborder")
-
       });
       $('#rightslide').click(function () {
         $("#navInfo").css("width", "0%");
@@ -207,19 +190,15 @@ export class UserListComponent implements OnInit {
         $('#leftslide').show();
         $("#rowheader").css("display", "none")
         $("#rowbody").css("display", "none")
-        // $("#videoInfo").removeClass("rightSlideborder")
-
       });
-
     });
   }
-
 
   onClickRight() {
     this.showCol = !this.showCol;
   }
-  activateUser(event) {
 
+  activateUser(event) {
     this.userService.activateUser(event.apportisUserId, event.email).subscribe(
       (data: any) => {
         if (data == Constants.Success) {
@@ -229,22 +208,20 @@ export class UserListComponent implements OnInit {
         else {
           this.notifier.notify('error', this.orgSpecificPipe.transform("UserActivationfailed"));
         }
-
       });
-
   }
 
   onClick(tabName) {
     if (tabName == Constants.Active) {
       this.is_ActiveUserlist = true;
       this.getUserList();
-
     }
     else if (tabName == Constants.Deleted) {
       this.is_ActiveUserlist = false;
       this.getDeletedUserList();
     }
   }
+
   filterUserList() {
     if (this.is_ActiveUserlist) {
       this.getUserList();

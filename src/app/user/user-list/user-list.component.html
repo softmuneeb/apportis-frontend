@@ -14,6 +14,7 @@
           style="float: right;">
       </div>
     </div>
+    
     <!-- Tab for Org Admin  -->
     <div class="container-fluid fill" *ngIf="isOrgAdmin" style="padding-right: 0px!important">
       <div class="col-md-12">
@@ -41,8 +42,9 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let ulObj of userList | paginate: { id: 'users', itemsPerPage: 10, currentPage: currentpage }; index as i">
-                    <td> {{ulObj.displayName}}  </td>
+                  <tr
+                    *ngFor="let ulObj of userList | paginate: { id: 'users', itemsPerPage: 10, currentPage: currentpage }; index as i">
+                    <td> {{ulObj.displayName}} </td>
                     <td class="col-mob-hide"> {{ulObj.email}} </td>
                     <td *ngIf="showCol"> {{ulObj.roleName | translateOrgSpecific}} </td>
                     <td *ngIf="showCol"> {{ulObj.isActive?"Active":"Inactive"}} </td>
@@ -67,9 +69,10 @@
               <div *ngIf="userList.length == 0" style="text-align: center;">
                 {{ 'NoRecordsFound' | translateOrgSpecific }}
               </div>
-              <div style="text-align: right;" *ngIf="userList.length > 0">    
-                <pagination-controls id="users" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
-            </div>
+              <div style="text-align: right;" *ngIf="userList.length > 0">
+                <pagination-controls id="users" (pageChange)="currentpage = $event"
+                  (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+              </div>
             </div>
           </div>
           <div class="tab-pane fade " id="inactive" role="tabpanel" aria-labelledby="inactive-tab">
@@ -84,15 +87,16 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr *ngFor="let ulObj of deletedUserList | paginate: { id: 'del_users', itemsPerPage: 10, currentPage: inactive_curPage }; index as i">
-                    <td> {{ulObj.displayName}}  </td>
+                  <tr
+                    *ngFor="let ulObj of deletedUserList | paginate: { id: 'del_users', itemsPerPage: 10, currentPage: inactive_curPage }; index as i">
+                    <td> {{ulObj.displayName}} </td>
                     <td class="col-mob-hide"> {{ulObj.email}} </td>
                     <td *ngIf="showCol"> {{ulObj.roleName | translateOrgSpecific}} </td>
                     <td class="Action-css ">
-                      <div >
-                      <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="activateUser(ulObj);"
+                      <div>
+                        <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="activateUser(ulObj);"
                           style="width: 100px !important;">{{ 'Restore' | translateOrgSpecific }}</button>
-                  </div>
+                      </div>
                     </td>
                   </tr>
                 </tbody>
@@ -100,16 +104,16 @@
               <div *ngIf="deletedUserList.length == 0" style="text-align: center;">
                 {{ 'NoRecordsFound' | translateOrgSpecific }}
               </div>
-              <div style="text-align: right;" *ngIf="deletedUserList.length > 0">    
-                <pagination-controls id="del_users" (pageChange)="inactive_curPage = $event" (pageBoundsCorrection)="inactive_curPage = $event"></pagination-controls>
-            </div>
+              <div style="text-align: right;" *ngIf="deletedUserList.length > 0">
+                <pagination-controls id="del_users" (pageChange)="inactive_curPage = $event"
+                  (pageBoundsCorrection)="inactive_curPage = $event"></pagination-controls>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
     <!-- Tab end -->
-
 
     <div class="container-fluid  table-responsive tabel-uniform-style" *ngIf="!isOrgAdmin">
       <table class="table table-striped table-sm ">
@@ -123,8 +127,9 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let ulObj of userList | paginate: { id: 'user_list', itemsPerPage: 10, currentPage: active_curpage }; index as i">
-            <td> {{ulObj.displayName}}  </td>
+          <tr
+            *ngFor="let ulObj of userList | paginate: { id: 'user_list', itemsPerPage: 10, currentPage: active_curpage }; index as i">
+            <td> {{ulObj.displayName}} </td>
             <td class="col-mob-hide"> {{ulObj.email}} </td>
             <td *ngIf="showCol"> {{ulObj.roleName | translateOrgSpecific}} </td>
             <td *ngIf="showCol"> {{ulObj.isActive?"Active":"Inactive"}} </td>
@@ -148,9 +153,10 @@
       <div *ngIf="userList.length == 0" style="text-align: center;">
         {{ 'NoRecordsFound' | translateOrgSpecific }}
       </div>
-      <div style="text-align: right;" *ngIf="userList.length > 0">    
-        <pagination-controls id="user_list" (pageChange)="active_curpage = $event" (pageBoundsCorrection)="active_curpage = $event"></pagination-controls>
-    </div>
+      <div style="text-align: right;" *ngIf="userList.length > 0">
+        <pagination-controls id="user_list" (pageChange)="active_curpage = $event"
+          (pageBoundsCorrection)="active_curpage = $event"></pagination-controls>
+      </div>
     </div>
   </div>
 
@@ -158,7 +164,6 @@
     <div class="row nav-header" id="rowheader" style="display:none;">
       <div class="col-md-12">
         <span id="rightslide">
-          <!-- <img src="../../assets/filter.png" width="20px" height="20px" type="button" (click)="onClickRight()"> -->
           <i class="fas fa-times closebtn" (click)="onClickRight()" style="font-size: 20px;"></i>
         </span>
       </div>
@@ -186,7 +191,8 @@
         </div>
 
         <div class="col-md-11 gobtn">
-          <button style="width:85px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="filterUserList()">{{
+          <button style="width:85px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
+            (click)="filterUserList()">{{
             'Filter' | translateOrgSpecific |titlecase}}</button>
         </div>
       </div>
