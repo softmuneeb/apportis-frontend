@@ -8,49 +8,42 @@ import { DatePipe } from '@angular/common';
 export class CovidTrackingService {
   private baseUrl = environment.apibaseUrl;
 
-
   constructor(private http: HttpClient, public datepipe: DatePipe) { }
 
   getvaccinTypeList() {
     return this.http.get(this.baseUrl + "/covidtracking/vaccinType/list");
-
   }
+
   getPatientCovidTrackingList() {
     return this.http.get(this.baseUrl + "/covidtracking/list");
-
   }
+
   savePatientCovidTrackingdetails(details) {
-    return this.http.post(this.baseUrl + "/covidtracking/save",details);
-
+    return this.http.post(this.baseUrl + "/covidtracking/save", details);
   }
+
   deleteCovidTracking(CovidTrackingId: number) {
     return this.http.delete(this.baseUrl + "/covidtracking/delete?covidTrackingId=" + CovidTrackingId);
-    
   }
 
-getCovidTrackingdetails(CovidTrackingId){
+  getCovidTrackingdetails(CovidTrackingId) {
+    return this.http.get(this.baseUrl + "/covidtracking/edit?covidTrackingId=" + CovidTrackingId);
+  }
 
-  return this.http.get(this.baseUrl + "/covidtracking/edit?covidTrackingId=" + CovidTrackingId);
-}
+  getPatientListforCovidTracking(patientId) {
+    return this.http.get(this.baseUrl + "/covidtracking/patientList?patientId=" + patientId);
+  }
 
-getPatientListforCovidTracking(patientId){
-  return this.http.get(this.baseUrl + "/covidtracking/patientList?patientId=" + patientId);
+  getNextCovidVaccinationDate() {
+    var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+    return this.http.get(this.baseUrl + "/covidtracking/nextvaccinationDate?loginTime=" + loginTime);
+  }
 
-}
-getNextCovidVaccinationDate() {
-  var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-
-  return this.http.get(this.baseUrl + "/covidtracking/nextvaccinationDate?loginTime="+loginTime);
-
-}
-EnablecovidTrackingOrginfo(orgId,isCovidTracking){
-
-  const details = new FormData();
-  details.append('clinicalOrgId', orgId);
-  details.append('isCovidTracking',isCovidTracking);
-  return this.http.post(this.baseUrl + "/covidtracking/updateEnableCovidTrackingInfo", details);
-
-}
-
+  EnablecovidTrackingOrginfo(orgId, isCovidTracking) {
+    const details = new FormData();
+    details.append('clinicalOrgId', orgId);
+    details.append('isCovidTracking', isCovidTracking);
+    return this.http.post(this.baseUrl + "/covidtracking/updateEnableCovidTrackingInfo", details);
+  }
 
 }

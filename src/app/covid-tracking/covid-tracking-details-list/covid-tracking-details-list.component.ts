@@ -18,20 +18,20 @@ export class CovidTrackingDetailsListComponent implements OnInit {
   deleteConfirm = false;
   itemTobeDeleted: any;
   editPatientId: number = 0;
-  delete_content_name:string;
+  delete_content_name: string;
   clientName: string = this.orgSpecificPipe.transform("Patient");
   public currentpage: any;
-  
+
   constructor(private modalService: NgbModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
-    private covidTrackingServices: CovidTrackingService
-    , private exportService: ExportService,
+    private covidTrackingServices: CovidTrackingService,
+    private exportService: ExportService,
     private notifier: NotifierService) { }
 
   ngOnInit() {
     this.getCovidDetails();
-
   }
+
   getCovidDetails() {
     this.covidTrackingServices.getPatientCovidTrackingList().subscribe((data: any) => {
       this.usercovidDetails = data;
@@ -40,11 +40,8 @@ export class CovidTrackingDetailsListComponent implements OnInit {
           element.displayName = element.displayName.substring(0, 35) + "...";
         }
       });
-
     });
   }
-
-
 
   open(id?) {
     this.modalOption.backdrop = 'static';
@@ -54,12 +51,9 @@ export class CovidTrackingDetailsListComponent implements OnInit {
     modalRef.componentInstance.id = id;
     if (id > 0) {
       modalRef.componentInstance.editclientId = this.editPatientId;
-
     }
-
     modalRef.result.then((result) => {
       this.getCovidDetails();
-
     }).catch((error) => {
       this.getCovidDetails();
     });
@@ -69,25 +63,27 @@ export class CovidTrackingDetailsListComponent implements OnInit {
     this.covidTrackingServices.deleteCovidTracking(this.itemTobeDeleted.covidTrackingId).subscribe(
       (data: any) => {
         this.getCovidDetails();
-
         this.notifier.notify('success', this.orgSpecificPipe.transform("CovidTrackingDetailsDeleted"));
         this.deleteConfirm = false;
       });
   }
+
   confirmDelete(deleteData) {
-    this.delete_content_name="("+deleteData.displayName+") ?";
+    this.delete_content_name = "(" + deleteData.displayName + ") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }
+
   cancelDelete() {
     this.deleteConfirm = false;
   }
+
   editCovidTracking(obj) {
     this.deleteConfirm = false;
     this.editPatientId = obj.patientId;
     this.open(obj.covidTrackingId);
-
   }
+
   exportXL(): void {
     let obj: any = {};
     var newlist: any[] = [];

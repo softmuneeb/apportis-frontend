@@ -1,5 +1,4 @@
 <div class="row page-header">
-
   <div class="col-md-12">
     <div style="float: left;">
       <span>{{ 'CovidTrackingMenu' | translateOrgSpecific }}</span>
@@ -44,36 +43,26 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let obj of usercovidDetails | covidTrackingSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
+            <tr
+              *ngFor="let obj of usercovidDetails | covidTrackingSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
               <td>
                 {{obj.displayName}}
               </td>
               <td>
                 {{obj.alreadyHaveCovid}}
-
-
               </td>
               <td>
-
                 {{obj.nameOfVacine}}
-
               </td>
               <td>
                 {{obj.firstShotCompletedDate}}
-
-
               </td>
               <td>
                 {{obj.secondShotDate}}
-
-
               </td>
               <td>
                 {{obj.secondShotCompletedDate}}
-
-
               </td>
-
               <td>
                 <a title="Edit" class="grid-link" (click)="editCovidTracking(obj)">
                   <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
@@ -83,16 +72,16 @@
                       (click)="confirmDelete(obj)"></i></span>
                 </a>
               </td>
-
             </tr>
           </tbody>
         </table>
         <div align="center" *ngIf="usercovidDetails.length == 0">
           <label> {{ 'NoRecordsFound' | translateOrgSpecific }}</label>
         </div>
-        <div style="text-align: right;" *ngIf="usercovidDetails.length > 0">    
-          <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
-      </div>
+        <div style="text-align: right;" *ngIf="usercovidDetails.length > 0">
+          <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event">
+          </pagination-controls>
+        </div>
       </div>
     </div>
   </div>
@@ -106,8 +95,8 @@
       <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
         (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
       <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-        class="btn btn-apportis-primary-theme btn-block" appTeme
-        (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
+        class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{ 'Cancel' |
+        translateOrgSpecific }}</button>
     </div>
   </div>
 </div>

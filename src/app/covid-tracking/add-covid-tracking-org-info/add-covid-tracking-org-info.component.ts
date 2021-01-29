@@ -12,26 +12,27 @@ import { CovidTrackingService } from '../covid-tracking.service';
 export class AddCovidTrackingOrgInfoComponent implements OnInit {
 
   constructor(public activeModal: NgbActiveModal,
-    private orgSpecificPipe: TranslateOrgSpecificPipe, private notifier: NotifierService,
-    private covidTrackingServices: CovidTrackingService,) { }
+    private orgSpecificPipe: TranslateOrgSpecificPipe,
+    private notifier: NotifierService,
+    private covidTrackingServices: CovidTrackingService) { }
+
   @Input() public orgId;
   @Input() public orgName;
   @Input() public isCovidTracking;
 
-
   ngOnInit() {
   }
+
   saveOrgCovidTrackingInfo() {
     this.isCovidTracking
     this.covidTrackingServices.EnablecovidTrackingOrginfo(this.orgId, this.isCovidTracking).subscribe((data: any) => {
       if (data) {
         this.closeModal();
         this.notifier.notify("success", this.orgSpecificPipe.transform("OrgCovidConfigSavedSuccess"));
-
       }
     });
-
   }
+
   closeModal() {
     this.activeModal.close('Modal Closed');
   }

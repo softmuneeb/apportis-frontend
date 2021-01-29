@@ -1,9 +1,6 @@
 <div class="row page-header">
-
   <div class="col-md-12">
     <span>{{ 'CovidTrackingMenu' | translateOrgSpecific }}</span>
-
-
   </div>
 </div>
 
@@ -16,30 +13,26 @@
     </div>
   </div>
   <div class="row">
-    <div class="col-md-12 ">
-
+    <div class="col-md-12">
       <div class="container-fluid  tabel-uniform-style">
-
         <table class="table table-striped table-sm">
           <thead>
             <tr>
-
               <th scope="col">{{'OrganizationName' | translateOrgSpecific}}</th>
               <th scope="col">{{'EnableCovidTracking' | translateOrgSpecific}}</th>
               <th scope="col">{{'Action' | translateOrgSpecific}}</th>
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let ele of orgList | covidTrackingOrglistSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
+            <tr
+              *ngFor="let ele of orgList | covidTrackingOrglistSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
               <td> {{ele.clinicalOrgName}}</td>
               <td> {{ele.alreadyHaveCovidEnabeled}}</td>
               <td>
                 <a title="Edit" class="grid-link" (click)="editCovidTrackingOrg(ele)">
                   <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
                 </a>
-
               </td>
-
             </tr>
           </tbody>
         </table>
@@ -47,14 +40,11 @@
           <label> {{ 'NoRecordsFound' | translateOrgSpecific }}</label>
         </div>
 
-        <div style="text-align: right;" *ngIf="orgList.length > 0">    
-          <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
-      </div>
-
-
+        <div style="text-align: right;" *ngIf="orgList.length > 0">
+          <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event">
+          </pagination-controls>
+        </div>
       </div>
     </div>
-
-
   </div>
 </div>

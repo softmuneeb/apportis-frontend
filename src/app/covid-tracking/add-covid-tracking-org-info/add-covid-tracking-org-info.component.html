@@ -5,27 +5,20 @@
 <div class="modal-body">
   <div class="container">
     <form style="position: relative;">
-
-
       <div class="row ">
         <div class="col-md-5 form-group required ">
           <label class="control-label label-page" for="title">{{ 'OrganizationName' | translateOrgSpecific }}</label>
         </div>
-
         <div class="col-md-7 form-group">
-
           <input type="text" class="form-control" [(ngModel)]="orgName" name="OrganisationName" disabled>
         </div>
       </div>
-
 
       <div class="row ">
         <div class="col-md-5 form-group required ">
           <label class="control-label label-page">{{ 'EnableCovidTracking' | translateOrgSpecific }}</label>
         </div>
-
         <div class="col-md-7 form-group " style="margin-top: 15px;">
-
           <label style="padding-right: 10px;">
             <input type="radio" name="covid" [(ngModel)]="isCovidTracking" [value]="true">
             {{ 'Yes' | translateOrgSpecific }}
@@ -42,12 +35,10 @@
 
 <div class="modal-footer">
   <div>
-    <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
-      type="submit">{{ 'Cancel' | translateOrgSpecific }}</button>
+    <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit">
+      {{'Cancel' | translateOrgSpecific }}</button>
 
     <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
       (click)="saveOrgCovidTrackingInfo(); ">{{ 'Save' | translateOrgSpecific }}</button>
   </div>
-
-
 </div>
