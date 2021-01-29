@@ -1,12 +1,11 @@
 .prev-but-gap{
     margin-left: 36.5rem;
     }
-
     
     @media(max-width:768px) {
         .prev-but-gap{
             margin-left: 17.5rem;
-            }
+        }
     }
     
     .closebtn{

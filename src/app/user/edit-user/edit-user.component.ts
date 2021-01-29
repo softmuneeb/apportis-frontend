@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, ViewChild } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AdminService } from 'src/app/user/admin.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { RoleInfo } from '../RoleInfo';
@@ -6,12 +6,8 @@ import { UserInfo } from 'src/app/user/UserInfo';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common/role';
-import { MultiSelectDropdownComponent } from 'src/app/common/multi-select-dropdown/multi-select-dropdown.component';
-import { AddressInfo } from 'src/app/user/AddressInfo';
-import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { NotifierService } from "angular-notifier";
 import { PatientService } from 'src/app/patient/patient.service';
-import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
 @Component({
@@ -21,22 +17,15 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 })
 export class EditUserComponent implements OnInit {
 
-  //  @ViewChild('clinics')
-  // private objClients: MultiSelectDropdownComponent;
-
   userList: UserInfo[] = [];
   roleList: RoleInfo[] = [];
   clinicList: ClinicInfo[] = [];
   isEdit: boolean = false;
-
-  //@Input() 
   userInfo: UserInfo = new UserInfo();
-
   showClinicField: boolean = false;
   showTimeZoneField: boolean = false;
   emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
   title: string = this.orgSpecificPipe.transform("NewUser");
-
   timeZoneList: any[] = [];
   showLicenceField: boolean = false;
   isClinician: boolean = false;
@@ -44,7 +33,6 @@ export class EditUserComponent implements OnInit {
   isClientAppointmentBook: boolean = false;
   showClientBook_org: boolean = false;
   userId: any;
-
 
   constructor(private adminService: AdminService, private router: Router,
     private patientService: PatientService, private userService: UserService,
@@ -75,7 +63,6 @@ export class EditUserComponent implements OnInit {
       }
     )
   }
-
 
   getUser(id: number) {
     if (id > 0) {
@@ -109,7 +96,6 @@ export class EditUserComponent implements OnInit {
         });
         this.roleList = data;
         this.roleList.sort((a, b) => a.role_name.localeCompare(b.role_name));
-
       }
     )
   }
@@ -158,8 +144,8 @@ export class EditUserComponent implements OnInit {
         }
       );
     }
-    else if (strRoleName == Role.Family || strRoleName == Role.Staff){
-        this.adminService.getClinicList().subscribe(
+    else if (strRoleName == Role.Family || strRoleName == Role.Staff) {
+      this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;
           this.showClinicField = true;
@@ -193,35 +179,28 @@ export class EditUserComponent implements OnInit {
         this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {
           if (clinicsdata == "") {
             this.userService.checkUnmappedClinicianWithPatient(this.userId, this.userInfo.clinics).subscribe((data: any) => {
-
               if (data == "") {
                 this.saveUserConfirm();
               }
               else {
                 this.notifier.notify('error', this.orgSpecificPipe.transform("UnmapClinicsWithMappedPatientErrorMessage") + ' ' + data + '');
-
               }
             })
           }
           else {
-
             this.notifier.notify('error', this.orgSpecificPipe.transform("UnmapClinicsWithMappedAppointmentErrorMessage") + ' ' + clinicsdata + '');
-
           }
-
         });
       }
       else {
         this.saveUserConfirm();
       }
     }
-
     else {
       this.saveUserConfirm();
-
     }
-
   }
+
   saveUserConfirm() {
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
@@ -234,10 +213,11 @@ export class EditUserComponent implements OnInit {
         }
       });
   }
+
   getUserTimezone() {
     this.userService.getUserTimezone().subscribe(
       (data: any) => {
-    this.timeZoneList=data;
+        this.timeZoneList = data;
       }
     )
   }
@@ -245,7 +225,6 @@ export class EditUserComponent implements OnInit {
   getUserClinic(id: number) {
     this.adminService.getClinicInfo(id).subscribe(
       (data: any) => {
-
       }
     )
   }

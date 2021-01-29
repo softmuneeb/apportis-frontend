@@ -1,14 +1,13 @@
 .textbox-height-class{
-     height: calc(2.25rem + 2px) !important;
+    height: calc(2.25rem + 2px) !important;
     border-radius: .25rem;
     border: 1px solid #ced4da;
     padding: .375rem .75rem;
-  color:#555;
-
+    color:#555;
 }
+
 .container-fluid{
   padding-left: 3% !important;
-
 }
 
 .chk-box{

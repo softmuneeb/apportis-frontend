@@ -16,12 +16,13 @@ export class AddGeneralQuestionComponent implements OnInit {
 
   constructor(public activeModal: NgbActiveModal
     , private appointmentService: AppointmentService
-    , private notifier: NotifierService,
-    private transorgpipe: TranslateOrgSpecificPipe,
-    private userService: UserService,
-    private elementRef: ElementRef,
+    , private notifier: NotifierService
+    , private transorgpipe: TranslateOrgSpecificPipe
+    , private userService: UserService
+    , private elementRef: ElementRef
 
   ) { }
+
   question_footer;
   @Input() public data;
   newCaseQuestions: any[] = [];
@@ -31,7 +32,6 @@ export class AddGeneralQuestionComponent implements OnInit {
   question_array_length: number;
   is_last_que: boolean = false;
   is_prev_but: boolean = false;
-
   public currentlyClickedCardIndex: number;
   public array: any[] = [];
   public caseList: any[] = [];
@@ -52,16 +52,11 @@ export class AddGeneralQuestionComponent implements OnInit {
   is_answered: boolean = false;
   no_questions: boolean = false;
 
-
-
-
   ngOnInit() {
     this.question_footer = this.elementRef.nativeElement.querySelector('.question-footer');
-
     this.getGeneralquestions();
-
-
   }
+
   getGeneralquestions() {
     this.userService.getGeneralquestions().subscribe(
       (data: any) => {
@@ -72,7 +67,6 @@ export class AddGeneralQuestionComponent implements OnInit {
           question_array = data;
         }
       });
-
   }
 
   //closePopup
@@ -82,7 +76,6 @@ export class AddGeneralQuestionComponent implements OnInit {
 
   callFunction() {
     if (this.last_element_call) {
-
       this.case_question_block = document.getElementsByClassName("case-question-div");
       if (this.question_array_length == 1) {
         this.is_last_que = true;
@@ -90,14 +83,9 @@ export class AddGeneralQuestionComponent implements OnInit {
       }
       (this.case_question_block[0] as HTMLElement).style.display = 'block';
       this.question_footer.style.display = 'block';
-
       this.count = 0;
-
-
-
     }
     this.last_element_call = false;
-
   }
 
   next() {
@@ -119,8 +107,6 @@ export class AddGeneralQuestionComponent implements OnInit {
       this.is_others_choice = false;
     }
     this.othersReason = "";
-    //
-
 
     // Next question already answered or not
     qid = this.newCaseQuestions[this.count + 1].issueQuestionId;
@@ -129,26 +115,19 @@ export class AddGeneralQuestionComponent implements OnInit {
       found = this.question_answer.find(ele => ele.issueQuestionId == qid);
     }
     index = this.question_answer.indexOf(found)
-
     if (found) {
-
       this.is_answered = true;
-
       if (this.question_answer[index].remarks != "" || this.question_answer[index].answerText == Constants.Other) {
-
-
         this.is_others_choice = true;
         this.othersReason = this.question_answer[index].remarks;
       }
       else {
         this.is_others_choice = false;
-
       }
     }
 
     (this.case_question_block[this.count] as HTMLElement).style.display = 'none';
     this.is_prev_but = true;;
-
     this.count = this.count + 1;
     if (this.count == this.question_array_length - 1) {
       this.is_last_que = true;
@@ -156,8 +135,6 @@ export class AddGeneralQuestionComponent implements OnInit {
     if (this.count < this.question_array_length) {
       (this.case_question_block[this.count] as HTMLElement).style.display = 'block';
     }
-
-
   }
 
   prev() {
@@ -168,112 +145,75 @@ export class AddGeneralQuestionComponent implements OnInit {
 
     if (!found) {
       this.is_others_choice = false;
-
       found = this.question_answer.find(ele => ele.issueQuestionId == qid);
     }
     const index = this.question_answer.indexOf(found)
     if (this.question_answer[index].remarks != "" && this.question_answer[index].answerText == Constants.Other) {
-
-
       this.is_others_choice = true;
       this.othersReason = this.question_answer[index].remarks;
     }
     else {
       this.is_others_choice = false;
-
     }
-
-
     this.prev_clicked = true;
     (this.case_question_block[this.count] as HTMLElement).style.display = 'none';
     this.count = this.count - 1
     if (this.count <= 0) {
       this.is_prev_but = false;
-
     }
     this.is_last_que = false;
-
     (this.case_question_block[this.count] as HTMLElement).style.display = 'block';
-
-
-
-
-
-
   }
-  onChange(event) {
 
+  onChange(event) {
     if (event.event.answerText == Constants.Other) {
       this.is_others_choice = true;
     }
-
-
     const qid = event.event.issueQuestionId;
     const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
     if (event.type == Constants.Radio) {
-
       if (event.event.answerText != Constants.Other) {
         this.is_others_choice = false;
         this.othersReason = "";
-
       }
       this.is_answered = true;
-
       if (found) {
         this.question_answer.splice(this.question_answer.indexOf(found), 1);
         this.question_answer.push(event.event)
       }
       else {
-
         this.question_answer.push(event.event)
       }
-
     }
-
     else if (event.type == Constants.Check) {
-
       if (event.event.isChecked) {
         this.question_answer.push(event.event)
         this.is_answered = true;
-
       }
-
       else {
         var checkbox_datafind = this.question_answer.find(ele => ele.answerChoiceId == event.event.answerChoiceId);
-
-
         this.question_answer.splice(this.question_answer.indexOf(checkbox_datafind), 1);
         var answer_found = this.question_answer.find(ele => ele.issueQuestionId == qid);
         if (!answer_found) {
-
           this.is_answered = false;
-
         }
-
-
       }
       var others_answer_found = this.question_answer.find(ele => ele.issueQuestionId == event.event.issueQuestionId && ele.answerText == Constants.Other);
       if (!others_answer_found) {
-
         this.is_others_choice = false;
         this.othersReason = "";
       }
     }
     else if (event.type == 'Submenu') {
-
       var sub_answer_available = this.question_answer.find(ele => ele.answerChoiceId == event.event.answerHeadId);
       if (sub_answer_available) {
         const index = this.question_answer.indexOf(sub_answer_available)
         this.question_answer[index].subAnswerId = event.event.nestedAnswerChoiceId;
       }
     }
-
-
-
   }
 
   submit() {
-
     if (this.is_others_choice) {
       var qid = this.newCaseQuestions[this.count].issueQuestionId;
       const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
@@ -283,15 +223,12 @@ export class AddGeneralQuestionComponent implements OnInit {
     this.newCase.questionAndAnswer = this.question_answer;
     this.newCase.client_id = this.data.participantId;
     this.saveNewCase();
-
-
-
   }
+
   saveNewCase() {
     this.userService.saveGeneralCase(this.newCase).subscribe(
       (data: any) => {
         if (data) {
-
           this.closeModal(data.caseIds);
         }
       }

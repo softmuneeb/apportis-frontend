@@ -18,7 +18,6 @@
             class="form-control-theme textbox-height-class" id="firstName" [(ngModel)]="userInfo.firstName"
             [class.is-invalid]="firstName.invalid && firstName.touched" style="width: 100%;">
         </div>
-
       </div>
       <div class="row">
         <div class="col-md-2 form-group required">
@@ -67,11 +66,10 @@
           </label>
         </div>
         <div class="col-md-4 form-group">
-          <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box regular-checkbox" >
-
+          <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook"
+            class="chk-box regular-checkbox">
         </div>
       </div>
-
 
       <div class="row">
         <div class="col-md-2 form-group required" *ngIf="showTimeZoneField">
@@ -84,23 +82,16 @@
         </div>
       </div>
 
-
-
       <div class="row rowaddo ">
-
         <div class="col-md-7 " align='right'>
           <div>
-            <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
-              routerLink="/app/user">{{ 'Cancel' | translateOrgSpecific }}</button>
-
+            <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit" routerLink="/app/user">{{ 'Cancel'
+              | translateOrgSpecific }}</button>
             <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="saveUser()"
               [disabled]="!userForm.form.valid">{{ 'Save' | translateOrgSpecific }}</button>
           </div>
         </div>
-
       </div>
-
-
     </div>
   </form>
 </div>

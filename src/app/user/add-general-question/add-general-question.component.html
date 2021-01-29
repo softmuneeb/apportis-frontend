@@ -1,32 +1,21 @@
 <div class="modal-header">
   <h5 class="modal-title">General Question </h5>
   <a><i class="fas fa-times closebtn" (click)="closeModal('close')"></i></a>
-
 </div>
 
 <div *ngFor="let ans of newCaseQuestions; let last=last ">
   <div class="case-question-div" style="display: none ; padding-top: 10px;">
     <div class="container" style="height: 500px; overflow: auto;">
-
       <label class="question-label"> {{ans.questionText}}</label>
-
-
       <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd" [answeroptionid]=ans.answer
         (RadioChange)="onChange($event)">
       </app-option-control>
-
-
-
-
       {{last ? callFunction(ans) : '' }}
-
       <div style="padding-left:30px; padding-bottom: 10px; padding-right: 30px;" *ngIf="is_others_choice">
         <input type="text" name="othersReason" class="form-control" [(ngModel)]="othersReason"
           [ngModelOptions]="{standalone: true}">
       </div>
-
     </div>
-
   </div>
 </div>
 <div class="question-footer" style="display: none">
@@ -42,6 +31,5 @@
         [disabled]="((!is_answered )|| (is_others_choice  && !othersReason) )" style="width: 90px;"
         (click)="submit()">{{'Submit' | translateOrgSpecific}}</button>
     </div>
-
   </div>
 </div>
