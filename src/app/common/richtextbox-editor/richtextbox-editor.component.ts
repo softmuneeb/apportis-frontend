@@ -26,7 +26,7 @@ export class RichtextboxEditorComponent implements OnInit {
 
     statusbar: false,
     branding: false,
-    height : "300",
+    height: "300",
     plugins: [
       'advlist autolink lists link image charmap print preview anchor',
       'searchreplace visualblocks code  textcolor',

@@ -4,7 +4,6 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-import { FoodSheltersService } from 'src/app/food-shelters/food-shelters.service';
 import { ResourcesService } from 'src/app/resources/resources.service';
 import { UserService } from 'src/app/user/user.service';
 import { CountyEmergencyInfoService } from '../county-emergency-info.service';
@@ -21,13 +20,10 @@ export class AddCountyEmergencyInfoComponent implements OnInit {
   Heading: string = this.orgSpecificPipe.transform("AddCountyEmergencyInfo");
   countyEmergencyInformation = new countyemergencyinfo;
   caseCountyList: any[] = [];
-  constructor(private modalService: NgbModal,
-    private router: Router,
+  constructor(
     public activeModal: NgbActiveModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
-    private resourceService: ResourcesService,
     private appointmentService: AppointmentService,
-    private userService: UserService,
     private countyEmergencyservice: CountyEmergencyInfoService,
     private notifier: NotifierService,
   ) { }

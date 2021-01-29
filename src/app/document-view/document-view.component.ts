@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { ResourcesService } from '../resources/resources.service';
 import { Constants } from '../app.constants';
-import { Console } from 'console';
 import { UserService } from '../user/user.service';
 
 @Component({
@@ -13,7 +12,7 @@ import { UserService } from '../user/user.service';
 export class DocumentViewComponent implements OnInit {
 
   constructor(private router: Router, private route: ActivatedRoute,
-     private resourceService: ResourcesService,private userService:UserService) { }
+    private resourceService: ResourcesService, private userService: UserService) { }
   Fileurl: string;
   url_available: boolean = false;
   is_image_or_video: boolean = false;
@@ -69,7 +68,6 @@ export class DocumentViewComponent implements OnInit {
             var link = data["fileUrl"];
             this.Fileurl = link;
             this.url_available = true;
-
           }
         });
       }

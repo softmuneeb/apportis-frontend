@@ -3,7 +3,6 @@ import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { UserService } from 'src/app/user/user.service';
-import { UserInfo } from 'src/app/user/UserInfo';
 import { SignInInfo } from './signinInfo';
 import { NotifierService } from "angular-notifier";
 import { ApportisHubService } from 'src/app/apportis.hub.service';
@@ -43,11 +42,11 @@ export class SigninComponent implements OnInit {
   orgName: string = null;
   Is_Caa: boolean = false;
   showpwd: boolean = false;
-  logoHeight: any ;
+  logoHeight: any;
   logoWidth: any;
   is_casemanagement: boolean = false;
-  resourceFilePath:string;
-  is_ohiounversity:boolean=false;
+  resourceFilePath: string;
+  is_ohiounversity: boolean = false;
   constructor(private userService: UserService
     , private fb: FormBuilder
     , private router: Router
@@ -69,41 +68,41 @@ export class SigninComponent implements OnInit {
     if (this.userService.getAuthToken()) {
       this.router.navigate(["/app/dashboard"]);
     }
-    else{
-    this.themService.setActiveThem(Constants.Default);
-    var cname = { "cname": this.url }
-    this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
-      this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
-      this.is_casemanagement = res.isCasemanagement;
-      if(this.is_casemanagement){
-        this.Is_Caa = true;
-      }
-      this.resourceFilePath=res.resourceFilePath;
-      if(res.loginLogoHeight){
-        this.logoHeight = res.loginLogoHeight;
-      }
-      if(res.loginLogoWidth){
-        this.logoWidth = res.loginLogoWidth;
-      }
-      this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
-      this.orgName = res.clinicalOrgName;
-      if( res.clinicalOrgName == Constants.OhioUniversityOrgName)
-      this.is_ohiounversity=true;
-      this.userService.OrgName.next(this.orgName);
-      //redaing orgSpecific label json
-      this.readingJson(this.resourceFilePath);
-      if (res.isShowHelpNow == true) {
-        this.enableHelpnow = true;
-      }
-      else {
-        this.enableHelpnow = false
-      }
-    });
-    this.signinForm = this.fb.group({
-      'email': new FormControl(this.signinInfo.email, [Validators.required, Validators.email]),
-      'password': new FormControl(this.signinInfo.password, [Validators.required])
-    })
-  }
+    else {
+      this.themService.setActiveThem(Constants.Default);
+      var cname = { "cname": this.url }
+      this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
+        this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
+        this.is_casemanagement = res.isCasemanagement;
+        if (this.is_casemanagement) {
+          this.Is_Caa = true;
+        }
+        this.resourceFilePath = res.resourceFilePath;
+        if (res.loginLogoHeight) {
+          this.logoHeight = res.loginLogoHeight;
+        }
+        if (res.loginLogoWidth) {
+          this.logoWidth = res.loginLogoWidth;
+        }
+        this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
+        this.orgName = res.clinicalOrgName;
+        if (res.clinicalOrgName == Constants.OhioUniversityOrgName)
+          this.is_ohiounversity = true;
+        this.userService.OrgName.next(this.orgName);
+        //redaing orgSpecific label json
+        this.readingJson(this.resourceFilePath);
+        if (res.isShowHelpNow == true) {
+          this.enableHelpnow = true;
+        }
+        else {
+          this.enableHelpnow = false
+        }
+      });
+      this.signinForm = this.fb.group({
+        'email': new FormControl(this.signinInfo.email, [Validators.required, Validators.email]),
+        'password': new FormControl(this.signinInfo.password, [Validators.required])
+      })
+    }
 
   }
 
@@ -199,8 +198,8 @@ export class SigninComponent implements OnInit {
         info.clinicOrgId = this.orgId;
         //-------
         //getting connectionId
-        var signlRurl=(this.apportisHubService.connection as any).connection.transport.webSocket.url;
-        var connectionId=this.apportisHubService.getParameterByName("id",signlRurl);
+        var signlRurl = (this.apportisHubService.connection as any).connection.transport.webSocket.url;
+        var connectionId = this.apportisHubService.getParameterByName("id", signlRurl);
         this.patientService.helpNow(info).subscribe(status => {
           if (!status) {
             this.isHelpNowRequested = false;
@@ -270,13 +269,13 @@ export class SigninComponent implements OnInit {
       this.userService.signIn(this.signinInfo).subscribe((data: HttpResponse<any>) => {
         this.onSigninSuccess(data);
       }, ((err: HttpErrorResponse) => {
-        if(err.error == "InactiveOrg"){
+        if (err.error == "InactiveOrg") {
           this.notifier.notify('error', 'Login failed, your organization is inactive, please contact administrator');
         }
-        else{
+        else {
           this.onSignInFail();
         }
-        
+
       })
       )
     }
@@ -311,9 +310,9 @@ export class SigninComponent implements OnInit {
   readingJson(resourceFilePath) {
     //reading json
     var json = Constants.Apportis;
-  
-    if(resourceFilePath != "" && resourceFilePath != null  && resourceFilePath != undefined ){
-      json =resourceFilePath;
+
+    if (resourceFilePath != "" && resourceFilePath != null && resourceFilePath != undefined) {
+      json = resourceFilePath;
 
     }
     this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {

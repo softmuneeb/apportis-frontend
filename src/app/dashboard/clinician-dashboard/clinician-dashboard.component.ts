@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AnnouncementService } from '../../announcement/announcement.service';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
 import { AnnouncementInfo } from '../../announcement/announcementInfo';
 
 @Component({

@@ -8,7 +8,7 @@ import { ApportisCommonModule } from '../common';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
 import { RedirectComponent } from './redirect/redirect.component';
 import { SecretcodePopupComponent } from './signin/secretcode-popup/secretcode-popup.component';
-import {MatButtonModule} from '@angular/material/button'; 
+import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { ErrorPageComponent } from './error-page/error-page.component';
 import { SignupComponent } from './signup/signup.component';
@@ -28,15 +28,15 @@ import { RouterModule } from '@angular/router';
         SignupCaseQuestionAnswerComponent
     ],
     imports: [
-        CommonModule, 
+        CommonModule,
         RouterModule.forChild(loginRoutes),
         FormsModule,
         ReactiveFormsModule,
         ApportisCommonModule,
-        MatDividerModule ,
-        MatButtonModule  ,
+        MatDividerModule,
+        MatButtonModule,
         BsDatepickerModule.forRoot()
-  
+
     ],
     exports: [],
     providers: [],

@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../user/user.service';
 import { Router } from '@angular/router';
-import { HttpResponse } from '@angular/common/http';
 import { Role } from '../common';
 import { ThemeService } from '../theme/theme.service';
 import { OrgService } from '../organization/org.service';
@@ -90,9 +89,7 @@ export class DashboardComponent implements OnInit {
     });
   }
   reDirectRoute() {
-    // if (this.userRole == Role.Patient){
-    //   this.router.navigate(["/app/appointment/patientlist"]);
-    // }
+
     if (this.userRole == Role.Patient || this.userRole == Role.Participants) {
       this.router.navigate(["/app/dashboard/patient"]);
     }

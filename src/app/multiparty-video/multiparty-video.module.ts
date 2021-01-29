@@ -19,7 +19,7 @@ import { multiPartyVideoRoutes } from './multiparty-video.routing';
     VideoSubscriberComponent,
     VideoPublisherComponent
   ],
-  exports:[
+  exports: [
     VideoViewerComponent,
     VideoSubscriberComponent,
     VideoPublisherComponent

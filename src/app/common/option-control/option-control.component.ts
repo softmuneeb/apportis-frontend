@@ -1,6 +1,5 @@
 import { Component, OnInit, Input, EventEmitter, Output } from '@angular/core';
 import { Constants } from 'src/app/app.constants';
-import { ControlOption } from '../control-option';
 
 @Component({
   selector: 'app-option-control',

@@ -2,10 +2,8 @@ import { Component, OnInit, ViewChild } from '@angular/core';
 import { UserService } from '../user/user.service';
 import { Role } from '../common';
 import { ApportisHubService } from '../apportis.hub.service';
-import { StringUtil } from '../common/utils/string.util';
 import { Router } from '@angular/router';
 import { PatientService } from '../patient/patient.service';
-import { constants } from 'os';
 import { Constants } from '../app.constants';
 import { MsgBoxComponent } from '../common/msg-box/msg.box.component';
 import { WaitingRoomService } from '../waiting-room/waiting-room.service';
@@ -13,11 +11,9 @@ import { CheckinService } from '../checkin/checkin.service';
 import { DatePipe } from '@angular/common';
 import { TranslateOrgSpecificPipe } from '../common/pipes/translate-org-specific.pipe';
 import { NotifierService } from 'angular-notifier';
-import { timer } from 'rxjs';
 import { ConfirmPopupInfo } from './confirm-popup-info';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { ConfirmBoxComponent } from '../common/confirm-box/confirm-box.component';
-import { OrgService } from '../organization/org.service';
 
 
 @Component({
@@ -293,9 +289,8 @@ export class HomeComponent implements OnInit {
   }
 
   userInfoLoaded(userInfo) {
-    this.orgName=userInfo.orgName;
+    this.orgName = userInfo.orgName;
     if (userInfo.orgType == Constants.University || userInfo.orgType == Constants.School) {
-      // this.getSponsorLogoList();
     }
     var _this = this
     this.userService.CurrentUser = userInfo;
@@ -829,9 +824,9 @@ export class HomeComponent implements OnInit {
       { icon: 'fas fa fa-bullhorn', menu: this.translateOrgSpecific.transform("Announcements"), route: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
       { icon: 'fas fa-map-marker', menu: this.translateOrgSpecific.transform("AppointmentTypes"), route: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
       { icon: 'fas fa-user-check', menu: this.translateOrgSpecific.transform("WaitingRoom"), route: this.is_caa ? '/app/checkin/checkin-casemangmnt' : '/app/checkin', role: Role.Patient + Role.Participants },
-      { icon: 'fas fa-file', menu: this.translateOrgSpecific.transform("ResourceCategories"), route: '/app/resourcescategory', role: Role.OrgAdmin  + Role.SysAdmin },
-      { icon: 'fas fa-copy', menu: this.translateOrgSpecific.transform("Resources"), route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family + Role.Staff  + Role.SysAdmin },
-      { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("MoveResources"), route: '/app/moveresource', role:  Role.SysAdmin },
+      { icon: 'fas fa-file', menu: this.translateOrgSpecific.transform("ResourceCategories"), route: '/app/resourcescategory', role: Role.OrgAdmin + Role.SysAdmin },
+      { icon: 'fas fa-copy', menu: this.translateOrgSpecific.transform("Resources"), route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family + Role.Staff + Role.SysAdmin },
+      { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("MoveResources"), route: '/app/moveresource', role: Role.SysAdmin },
       { icon: 'fas fa-envelope', menu: this.translateOrgSpecific.transform("EmailConfiguration"), route: '/app/emailConfig/list', role: Role.SysAdmin },
       { icon: 'fas fa-clipboard-list', menu: this.translateOrgSpecific.transform("CovidTrackingMenu"), route: '/app/covidtracking/orglist', role: Role.SysAdmin },
       { icon: 'fas fa-upload', menu: this.translateOrgSpecific.transform("ImportUsers"), route: '/app/upload', role: Role.OrgAdmin },
@@ -846,7 +841,6 @@ export class HomeComponent implements OnInit {
         { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("CountyEmergencyInfo"), route: '/app/county-emergency-info', role: Role.OrgAdmin + Role.ClinicAdmin },
       )
 
-      // this.allMenuItems.push({ icon: 'fas fa-chart-bar', menu: this.translateOrgSpecific.transform("Reports"), route: '/app/report/caaReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin  
       this.allMenuItems.push({
         icon: 'fas fa-chart-bar', menu: this.translateOrgSpecific.transform("Reports"), role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin
         , children: [

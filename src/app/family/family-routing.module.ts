@@ -1,4 +1,4 @@
-import { Routes, RouterModule } from '@angular/router';
+import { Routes } from '@angular/router';
 import { FamilyListComponent } from './family-list/family-list.component';
 import { FamilyComponent } from './family/family.component';
 

@@ -27,7 +27,7 @@ export class CountyEmergencyInfoListComponent implements OnInit {
   countyEmergencydata: any[] = [];
   modalOption: NgbModalOptions = {};
   searchText: any;
-  delete_content_name:string;
+  delete_content_name: string;
   ngOnInit() {
     this.getCountyEmergencyInfo();
 
@@ -54,7 +54,7 @@ export class CountyEmergencyInfoListComponent implements OnInit {
       });
   }
   confirmDelete(deleteData) {
-    this.delete_content_name="("+deleteData.countyName+") ";
+    this.delete_content_name = "(" + deleteData.countyName + ") ";
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }

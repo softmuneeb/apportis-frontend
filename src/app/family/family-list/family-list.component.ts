@@ -48,7 +48,6 @@ export class FamilyListComponent implements OnInit {
         $('#leftslide').hide();
         $("#rowbody").css("display", "block")
         $("#rowheader").css("display", "block")
-       // $("#videoInfo").addClass("rightSlideborder")
         
       });
       $('#rightslide').click(function () {
@@ -57,7 +56,6 @@ export class FamilyListComponent implements OnInit {
         $('#leftslide').show();
         $("#rowheader").css("display", "none")
         $("#rowbody").css("display", "none")
-       // $("#videoInfo").removeClass("rightSlideborder")
        
       });
 

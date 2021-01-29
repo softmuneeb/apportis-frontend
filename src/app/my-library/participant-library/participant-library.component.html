@@ -22,7 +22,8 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let element of resourceList | paginate: { itemsPerPage: 10, currentPage: currentpage }; let i = index">
+      <tr
+        *ngFor="let element of resourceList | paginate: { itemsPerPage: 10, currentPage: currentpage }; let i = index">
         <td class="col1"> {{element.documentTitle}} </td>
         <td class=" col2"> {{element.description}}</td>
         <td class=" col2"> {{element.category}}</td>
@@ -42,12 +43,13 @@
       </tr>
     </tbody>
   </table>
-  <div align="center" *ngIf="resourceList.length==0" >
+  <div align="center" *ngIf="resourceList.length==0">
     {{ 'NoRecordsFound' | translateOrgSpecific }}
-</div>
-<div style="text-align: right;" *ngIf="resourceList.length > 0">    
-  <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
-</div>
+  </div>
+  <div style="text-align: right;" *ngIf="resourceList.length > 0">
+    <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event">
+    </pagination-controls>
+  </div>
 </div>
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
@@ -59,8 +61,8 @@
       <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
         (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
       <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-        class="btn btn-apportis-primary-theme btn-block" appTeme
-        (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
+        class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{ 'Cancel' |
+        translateOrgSpecific }}</button>
     </div>
   </div>
 </div>

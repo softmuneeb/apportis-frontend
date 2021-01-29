@@ -22,7 +22,6 @@
   overflow-y: hidden;
   overflow-x: hidden;
   background:var(--background-primary);
-  /* border-right: 1px solid #e2e2e2; */
   -moz-transition: all 0.5s;
   -webkit-transition: all 0.5s;
   transition: all 0.5s;
@@ -49,7 +48,6 @@
 
 #home-wrapper.active #main-content {
   position: relative;
-  /* margin-right: -260px; */
 }
 
 @media(min-width:992px) {
@@ -100,12 +98,9 @@
   color: #fff;
   border-radius: 5px;
   background-color: var(--background-primary);
-  /* box-shadow: 0 3px 25px 0 rgba(16,12,51,.11); */
   z-index: 2;
 
 }
-
-
 
 .info-popup button{
   background-color: #fff;

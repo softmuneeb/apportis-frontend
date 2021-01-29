@@ -43,40 +43,42 @@
 
       <div class="row">
         <div class="col-md-2 form-group required">
-            <label class="control-label label-page" for="clinics">{{ 'Clinics' | translateOrgSpecific }}</label>
+          <label class="control-label label-page" for="clinics">{{ 'Clinics' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-5 form-group required">
-            <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'" 
+          <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
             [valueField]="'clinicId'" [dataSource]="clinicList" [showSelectAll]="true" [(ngModel)]="familyInfo.clinics">
-            </multi-select-dropdown>
+          </multi-select-dropdown>
         </div>
-    </div>
+      </div>
 
       <div class="row">
         <div class="col-md-2 form-group required familyMemberLbl">
           <label class="control-label label-page">Family Members</label>
         </div>
-        <div class="col-md-10 form-group">   
+        <div class="col-md-10 form-group">
           <div class="row">
             <div class="col-md-4">
               <label class="control-label label-page">{{ 'Clients' | translateOrgSpecific }}</label>
-              <multi-select-dropdown MultiSelectRequired #client="ngModel" name="client" id="client" [ngModelOptions]="{standalone: true}" [textField]="'displayName'"
-            [valueField]="'patientId'" [dataSource]="clientList" [(ngModel)]="familyInfo.family_clients" 
-             [showSelectAll]="true"></multi-select-dropdown>
+              <multi-select-dropdown MultiSelectRequired #client="ngModel" name="client" id="client"
+                [ngModelOptions]="{standalone: true}" [textField]="'displayName'" [valueField]="'patientId'"
+                [dataSource]="clientList" [(ngModel)]="familyInfo.family_clients" [showSelectAll]="true">
+              </multi-select-dropdown>
             </div>
             <div class="col-md-4">
               <label class="control-label label-page">Relation</label>
-              <ejs-dropdownlist required #rel="ngModel" name="rel" id="rel" [dataSource]='relationList' [ngModelOptions]="{standalone: true}"
-            [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="familyInfo.relation"
-            ></ejs-dropdownlist>
+              <ejs-dropdownlist required #rel="ngModel" name="rel" id="rel" [dataSource]='relationList'
+                [ngModelOptions]="{standalone: true}" [fields]="{text: 'value', value: 'codeId'}"
+                [(ngModel)]="familyInfo.relation"></ejs-dropdownlist>
             </div>
-           
+
             <div class="col-md-2 addbtn">
-              <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addClientRelation()" [disabled]="familyInfo.relation == null || familyInfo.family_clients == null">
+              <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addClientRelation()"
+                [disabled]="familyInfo.relation == null || familyInfo.family_clients == null">
                 <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
                 Add</button>
             </div>
-          </div>     
+          </div>
         </div>
       </div>
 
@@ -89,33 +91,35 @@
               <th></th>
             </tr>
           </thead>
-          <tbody>  
+          <tbody>
             <div *ngIf="clientRelation.length == 0" style="padding-left: 15px;">
               {{ 'NoRecordsFound' | translateOrgSpecific }}
-          </div>
+            </div>
             <tr *ngFor="let ulObj of clientRelation; index as i">
               <td> {{ulObj.userName}}</td>
               <td> {{ulObj.relationName}} </td>
-              <td> <span class="grid-icon" (click)="removeRelation(i)"><i class="fas fa-times closebtn"></i></span> </td>
+              <td> <span class="grid-icon" (click)="removeRelation(i)"><i class="fas fa-times closebtn"></i></span>
+              </td>
             </tr>
           </tbody>
-        </table>  
+        </table>
       </div>
-    
+
       <div class="row">
         <div class="col-md-2 form-group">
         </div>
-        <div class="col-md-10 form-group">   
-          <div class="row">         
+        <div class="col-md-10 form-group">
+          <div class="row">
             <div class="col-md-10" align='right'>
               <div>
                 <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
-                  routerLink="/app/family/list">{{ 'Cancel' | translateOrgSpecific }}</button>    
-                <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="saveFamily()"
-                  [disabled]="!familyForm.form.valid || clientRelation.length == 0">{{ 'Save' | translateOrgSpecific }}</button>
+                  routerLink="/app/family/list">{{ 'Cancel' | translateOrgSpecific }}</button>
+                <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
+                  (click)="saveFamily()" [disabled]="!familyForm.form.valid || clientRelation.length == 0">{{ 'Save' |
+                  translateOrgSpecific }}</button>
               </div>
             </div>
-          </div>     
+          </div>
         </div>
       </div>
 

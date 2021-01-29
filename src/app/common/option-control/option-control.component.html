@@ -1,12 +1,10 @@
 <div [ngSwitch]="type">
   <div class="select" *ngSwitchCase="'Drop Down'">
-    <!-- <mat-form-field> -->
     <select class="form-control" placeholder="Select options" [(ngModel)]="answeroptionid">
       <option *ngFor="let option of options" [value]="option.answerChoiceId">
         {{option.answerText}}
       </option>
     </select>
-    <!-- </mat-form-field> -->
   </div>
   <div class="radio" *ngSwitchCase="'Radio Buttons'">
     <div *ngFor="let option of options">

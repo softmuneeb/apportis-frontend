@@ -1,5 +1,4 @@
 import { RelationDetail } from "./relationDetail";
-
 export class FamilyInfo {
     firstName: string;
     lastName: string;

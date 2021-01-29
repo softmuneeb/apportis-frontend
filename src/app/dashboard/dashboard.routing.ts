@@ -9,12 +9,12 @@ import { StaffDashboardComponent } from './staff-dashboard/staff-dashboard.compo
 
 export const dashboardRoutes: Routes = [
     {
-        path: 'dashboard', component: DashboardComponent, 
+        path: 'dashboard', component: DashboardComponent,
         children: [
             { path: 'patient', component: PatientDashboardComponent },
-            { path: 'clinician', component: ClinicianDashboardComponent},
-            { path: 'clinicadmin', component: ClinicAdminDashboardComponent},
-            { path: 'orgadmin', component: OrganizationAdminDashboardComponent},
+            { path: 'clinician', component: ClinicianDashboardComponent },
+            { path: 'clinicadmin', component: ClinicAdminDashboardComponent },
+            { path: 'orgadmin', component: OrganizationAdminDashboardComponent },
             { path: 'family', component: FamilyDashboardComponent },
             { path: 'staff', component: StaffDashboardComponent },
 

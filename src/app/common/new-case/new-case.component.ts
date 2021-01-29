@@ -238,8 +238,6 @@ this.clientSelected=this.data.clientSelected ? this.data.clientSelected : false;
     )
   }
 
-
-
   cardClick(data) {
 
     //Card select or not(color change)
@@ -267,8 +265,6 @@ this.clientSelected=this.data.clientSelected ? this.data.clientSelected : false;
       }
       if (data.questionCount) {
         this.question_count = this.question_count + data.questionCount;
-
-
       }
 
     }
@@ -296,25 +292,17 @@ this.clientSelected=this.data.clientSelected ? this.data.clientSelected : false;
       this.saveNewCase();
     }
   }
-
-
-
   GetCaseQuestions() {
 
     this.appointmentService.GetNewCaseQuestions(this.newCase).subscribe(
       (data: any) => {
         if (data.status) {
           this.notifier.notify('error', this.transorgpipe.transform('ErrorMessageForcreateNewcase') + "  " + data.status + " " + this.transorgpipe.transform('Casesmall'));
-
-
         }
         else {
           this.newCaseQuestions = data;
           this.question_array_length = this.newCaseQuestions.length;
-
         }
-
-
       });
 
   }
@@ -330,11 +318,7 @@ this.clientSelected=this.data.clientSelected ? this.data.clientSelected : false;
       }
       (this.case_question_block[0] as HTMLElement).style.display = 'block';
       this.question_footer.style.display = 'block';
-
       this.count = 0;
-
-
-
     }
     this.last_element_call = false;
 
@@ -433,21 +417,13 @@ this.clientSelected=this.data.clientSelected ? this.data.clientSelected : false;
     this.is_last_que = false;
 
     (this.case_question_block[this.count] as HTMLElement).style.display = 'block';
-
-
-
-
-
-
   }
-
 
   saveNewCase() {
     this.appointmentService.saveNewCase(this.newCase).subscribe(
       (data: any) => {
         if (data.status) {
 
-          // this.notifier.notify('error', this.transorgpipe.transform('Cases') + " " + this.transorgpipe.transform('For') + " " + data.status + " " + this.transorgpipe.transform('AlreadyExists'));
           if(this.role == Constants.Participants){
             this.notifier.notify('error', this.transorgpipe.transform('ErrorMessageForcreateNewcaseByParticipant') +" "+ data.status + " " + this.transorgpipe.transform('Cases'));
           }

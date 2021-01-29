@@ -12,14 +12,11 @@ export class FamilyDashboardComponent implements OnInit {
 
   announcementList: AnnouncementInfo[];
   noAvailAnnouncement: boolean;
-
-  constructor(private announcementService: AnnouncementService, private router: Router) {
+  constructor(private announcementService: AnnouncementService) {
   }
-
   ngOnInit() {
-   this.getAnnouncementList();
+    this.getAnnouncementList();
   }
-
   getAnnouncementList() {
     this.announcementService.getAnnouncementList().subscribe(
       (data: any) => {

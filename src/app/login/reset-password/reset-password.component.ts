@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Router, ActivatedRoute } from '@angular/router';
-import { UserToken } from '../UserToken';
 import { HttpErrorResponse } from '@angular/common/http';
 import { NotifierService } from "angular-notifier";
 import { OrgService } from 'src/app/organization/org.service';
@@ -23,12 +22,12 @@ export class ResetPasswordComponent implements OnInit {
   userInfo: UserInfo = new UserInfo();
 
   constructor(private userService: UserService, private router: Router, private route: ActivatedRoute, private translateOrgSpecific: TranslateOrgSpecificPipe,
-    private notifier: NotifierService, private orgservice: OrgService) { 
-      this.url = window.location.hostname;
-    }
+    private notifier: NotifierService, private orgservice: OrgService) {
+    this.url = window.location.hostname;
+  }
 
   ngOnInit() {
-    var cname={"cname":this.url}
+    var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
     });
@@ -41,7 +40,7 @@ export class ResetPasswordComponent implements OnInit {
         this.router.navigate(["/redirect"]);
       },
       (err: HttpErrorResponse) => {
-        
+
         if (err.status === 500) {
           this.notifier.notify('error', this.translateOrgSpecific.transform("InvitationExpiredOrAlreadyUsed"));
         } else {

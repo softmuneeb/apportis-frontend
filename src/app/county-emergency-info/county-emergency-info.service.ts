@@ -14,20 +14,20 @@ export class CountyEmergencyInfoService {
 
   deleteCountyEmergencyInfo(countyEmId: number) {
     return this.http.delete(this.baseUrl + "/resources/county-emergency/delete?countyEmId=" + countyEmId);
-    
-  }
-  SaveCountyEmergencyInfo(CountyEmergencyInfo){
-
-    return this.http.post(this.baseUrl +'/resources/county-emergency/save',CountyEmergencyInfo);
 
   }
+  SaveCountyEmergencyInfo(CountyEmergencyInfo) {
 
-getcountyEmergencyDetailsByid(countyEmId){
-
-  return this.http.get(this.baseUrl + "/resources/county-emergency/details?countyEmId=" + countyEmId);
+    return this.http.post(this.baseUrl + '/resources/county-emergency/save', CountyEmergencyInfo);
 
   }
 
-  
+  getcountyEmergencyDetailsByid(countyEmId) {
+
+    return this.http.get(this.baseUrl + "/resources/county-emergency/details?countyEmId=" + countyEmId);
+
+  }
+
+
 }
 

@@ -1,6 +1,4 @@
 .page-head{
-    /* background-color: var(--background-primary); */
-    /* color: #ffffff; */
     font-size: 16px;
     padding-top: 1.5rem;
     padding-right: 1rem;
@@ -33,9 +31,6 @@
     background-color: var(--background-primary);
     color: #ffffff;
   }
-  /* background-color: var(--background-primary);
-    color: #ffffff;
-    */
 
     .noHighlight{
       background-color: #eaf8f7;
@@ -43,7 +38,6 @@
     ::ng-deep .invitestyle .modal-lg{
       width: 780px!important;
     }
-
 
     .card{
       width: 330px !important;
@@ -79,7 +73,6 @@
   
   }
 
-  
   .modal-body {
     padding: 0rem 1rem 1rem 1rem !important ;
   }

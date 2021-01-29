@@ -4,7 +4,6 @@ import { DashboardComponent } from './dashboard.component';
 import { ClinicianDashboardComponent } from './clinician-dashboard';
 import { PatientDashboardComponent } from './patient-dashboard/patient-dashboard.component';
 import { dashboardRoutes } from './dashboard.routing';
-import { VideoCallService } from '../common/video-call.service';
 import { ApportisCommonModule } from '../common';
 import { OrganizationAdminDashboardComponent } from './organization-admin-dashboard/organization-admin-dashboard.component';
 import { FormsModule } from '@angular/forms';

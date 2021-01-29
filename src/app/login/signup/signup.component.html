@@ -41,8 +41,8 @@
           </div>
           <div class="form-group required">
 
-            <label class="control-label" for="Dob"
-              style="margin-bottom: 14px;">{{ 'DateOfBirth' | translateSignIn |titlecase }}</label>
+            <label class="control-label" for="Dob" style="margin-bottom: 14px;">{{ 'DateOfBirth' | translateSignIn
+              |titlecase }}</label>
 
             <div class="input-group">
 
@@ -57,14 +57,11 @@
               </div>
             </div>
           </div>
-          <!-- <div class="form-group">
-            <label for="Age">{{ 'Age' | translateSignIn }}</label>
-            <input formControlName="age" name="Age" type="text" class="form-control" id="Age" disabled>
-          </div> -->
+
           <button (click)="Next()" style="width:100%;display: inline-block;" [disabled]="signupForm.invalid"
             class="btn btn-apportis-primary btn-block mb-3" tabindex="6">{{ 'Next' | translateSignIn }}</button>
-          <div class="mb-3" align="center"> <a class="SignUpLabel"
-              routerLink="/signin">{{ 'Cancel' | translateSignIn }}</a>
+          <div class="mb-3" align="center"> <a class="SignUpLabel" routerLink="/signin">{{ 'Cancel' | translateSignIn
+              }}</a>
           </div>
 
         </div>
@@ -129,25 +126,13 @@
 
           </div>
 
-          <!-- <div class="row" style="padding-top: 5%;">
-            <div class="col-md-6">
-              <button (click)="prev()" style="width:120px; display: inline-block;"
-                class="btn btn-apportis-primary btn-block mb-3">{{ 'Previous' | translateSignIn }}</button>
-
-            </div>
-            <div class="col-md-6" style="text-align: right;">
-
-              
-
-            </div>
-          </div> -->
           <div class="mb-3" align="center"> <button (click)="onSubmit()" style="width:50%; display: inline-block;"
               [disabled]="((!all_answered && !is_others_check  ) || (is_others_check && !othersReason) || county_id == 0 )"
               class="btn btn-apportis-primary btn-block mb-3">{{ 'Submit' | translateSignIn }}</button>
           </div>
 
-          <div class="mb-3" align="center"> <a class="SignUpLabel"
-              routerLink="/signin">{{ 'Cancel' | translateSignIn }}</a>
+          <div class="mb-3" align="center"> <a class="SignUpLabel" routerLink="/signin">{{ 'Cancel' | translateSignIn
+              }}</a>
           </div>
 
         </div>

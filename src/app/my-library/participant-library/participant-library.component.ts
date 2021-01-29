@@ -3,7 +3,6 @@ import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-import { UserService } from 'src/app/user/user.service';
 import { MyLibraryService } from '../my-library.service';
 import { ParticipantLibraryAddDocsComponent } from '../participant-library-add-docs/participant-library-add-docs.component';
 @Component({
@@ -16,7 +15,6 @@ export class ParticipantLibraryComponent implements OnInit {
   public currentpage: any;
 
   constructor(private router: Router,
-    private userService: UserService,
     private resourceService: MyLibraryService,
     private modalService: NgbModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,

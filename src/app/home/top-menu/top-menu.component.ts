@@ -5,17 +5,14 @@ import { Role } from 'src/app/common/role';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { Router } from '@angular/router';
 import { OrgService } from 'src/app/organization/org.service';
-import { environment } from 'src/environments/environment';
 import { PatientService } from 'src/app/patient/patient.service';
 import { NotifierService } from 'angular-notifier';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
-import { Session } from '@opentok/client';
 import { ThemeService } from 'src/app/theme/theme.service';
 import { HttpClient } from '@angular/common/http';
 import { Constants } from 'src/app/app.constants';
 import { WaitingRoomService } from 'src/app/waiting-room/waiting-room.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-import { UserData } from 'src/app/user/user.data';
 import { CovidTrackingService } from 'src/app/covid-tracking/covid-tracking.service';
 import { DeviceDetectorService } from 'ngx-device-detector';
 
@@ -46,9 +43,8 @@ export class TopMenuComponent implements OnInit {
   private secretCode;
   private clinicianId;
   private sessionId;
-  private appointmentId;
   profileImageUrl: any;
-  orgLogoImageUrl: string='../../assets/logo.png';
+  orgLogoImageUrl: string = '../../assets/logo.png';
   public isHelpNowRequested: boolean = false;
   is_university: boolean = false;
   public secondShotDetailsavailable: boolean = false;
@@ -72,7 +68,7 @@ export class TopMenuComponent implements OnInit {
   logoHeight: any = 50;
   logoWidth: any = 130;
   university_school: boolean = false;
-  ResourceFilePath:string;
+  ResourceFilePath: string;
   isReconnect = false;
   dbSessionId: string;
   //timeout;
@@ -108,7 +104,7 @@ export class TopMenuComponent implements OnInit {
             if (this.username.length > 35) {
               this.username = this.username.substring(0, 35);
             }
-            this.ResourceFilePath=info.resourceFilePath?info.resourceFilePath:"";
+            this.ResourceFilePath = info.resourceFilePath ? info.resourceFilePath : "";
             this.role = info.roles[0];
             ///get initialize the apportis connection
             if (this.role == Role.Patient || this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Constants.Participants) {
@@ -152,9 +148,9 @@ export class TopMenuComponent implements OnInit {
             // this.userInfoLoaded.emit(info);
             this.getOrganizationDetails();
             this.themeService.orgLogoImageUrl.subscribe(logo => {
-              if(logo!=undefined && logo!=null)
+              if (logo != undefined && logo != null)
                 this.orgLogoImageUrl = logo;
-                else
+              else
                 this.orgLogoImageUrl = '../../assets/logo.png'
             });
           }
@@ -202,8 +198,7 @@ export class TopMenuComponent implements OnInit {
     if (this.isIos && (deviceInfo.browser.toLowerCase() == Constants.chrome || deviceInfo.browser.toLowerCase() == Constants.firefox)) {
       setTimeout(() => {
         this.msgbox.alert(this.translateOrgSpecific.transform("BrowserNotSupport"), 'Message', (() => {
-          // this.signOut();
-          // this.router.navigate(['/signin']);
+
         }));
       });
     }
@@ -298,7 +293,6 @@ export class TopMenuComponent implements OnInit {
 
                 }
               });
-              // _this.router.navigate(['/clientvideo/show', info.sessionId]);
             })
 
           }
@@ -343,12 +337,7 @@ export class TopMenuComponent implements OnInit {
     });
   }
 
-
-
   ClinicainReconnectConfirm() {
-    //clearTimeout(this.timeout);
-    //this.isclinicianReconnect = false;
-    //get county and zip
     var _this = this;
     var geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
@@ -627,7 +616,7 @@ export class TopMenuComponent implements OnInit {
     //reading jason
     let promise = new Promise<void>((resolve, reject) => {
       var json = Constants.Apportis;
-      if (resourceFilePath != null && resourceFilePath != undefined  && resourceFilePath != "") {
+      if (resourceFilePath != null && resourceFilePath != undefined && resourceFilePath != "") {
         json = resourceFilePath;
       }
       this.http.get("assets/org-translate/" + json + ".json").toPromise().then(data => {
@@ -639,7 +628,6 @@ export class TopMenuComponent implements OnInit {
   }
 
   onDonate() {
-    //this.userService.gaEventEmitter('donate_button_click',"donate","donate","click",this.paymentUrl,this.orgName);
     window.open(this.paymentUrl);
   }
 

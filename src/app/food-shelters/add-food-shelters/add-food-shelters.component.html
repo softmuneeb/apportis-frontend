@@ -8,166 +8,168 @@
 
       <div class="row ">
         <div class="col-md-4 form-group  required">
-          <label class="control-label label-page" >{{ 'AgencyName' | translateOrgSpecific }}</label>
+          <label class="control-label label-page">{{ 'AgencyName' | translateOrgSpecific }}</label>
         </div>
-  
+
         <div class="col-md-7 form-group">
           <input type="text" class="form-control" #agencyName="ngModel" name="agencyName" required
-            [(ngModel)]="foodshelterinformation.agencyName"></div>
+            [(ngModel)]="foodshelterinformation.agencyName">
+        </div>
       </div>
       <div class="row ">
         <div class="col-md-4 form-group  required">
           <label class="control-label label-page">{{ 'AgencyType' | translateOrgSpecific }}</label>
-  
+
         </div>
         <div class="col-md-7 form-group">
           <ejs-dropdownlist #agencyType="ngModel" name="agencyType" required [dataSource]='agencyTypeList'
             [fields]="{text: 'agencyTypeName', value: 'agencyTypeId'}" [(ngModel)]="foodshelterinformation.agencyTypeId"
-             placeholder="Select"></ejs-dropdownlist>
+            placeholder="Select"></ejs-dropdownlist>
         </div>
-  
-  
+
+
       </div>
       <div class="row ">
         <div class="col-md-4 form-group  required">
           <label class="control-label label-page" for="title">{{ 'Address1' | translateOrgSpecific }}</label>
         </div>
-  
+
         <div class="col-md-7 form-group">
           <input type="text" class="form-control" #address="ngModel" name="address" required
-            [(ngModel)]="foodshelterinformation.address"></div>
+            [(ngModel)]="foodshelterinformation.address">
+        </div>
       </div>
       <div class="row ">
         <div class="col-md-4 form-group  ">
           <label class="control-label label-page" for="title">{{ 'Address2' | translateOrgSpecific }}</label>
         </div>
-  
+
         <div class="col-md-7 form-group">
-          <input type="text" class="form-control" #address2="ngModel" name="address2" 
+          <input type="text" class="form-control" #address2="ngModel" name="address2"
             [(ngModel)]="foodshelterinformation.address2">
-          </div>
+        </div>
       </div>
       <div class="row ">
         <div class="col-md-4 form-group  ">
           <label class="control-label label-page" for="title">{{ 'City' | translateOrgSpecific }}</label>
         </div>
-  
+
         <div class="col-md-7 form-group">
-          <input type="text" class="form-control" #city="ngModel" name="city" 
-            [(ngModel)]="foodshelterinformation.city">
-          </div>
+          <input type="text" class="form-control" #city="ngModel" name="city" [(ngModel)]="foodshelterinformation.city">
+        </div>
       </div>
-  
+
       <div class="row ">
         <div class="col-md-4 form-group  required">
           <label class="control-label label-page">{{ 'County' | translateOrgSpecific }}</label>
-  
+
         </div>
         <div class="col-md-7 form-group">
           <ejs-dropdownlist #countyId="ngModel" name="countyId" required [dataSource]='caseCountyList'
             [fields]="{text: 'name', value: 'coutyId'}" [(ngModel)]="foodshelterinformation.countyId"
-             placeholder="Select"></ejs-dropdownlist>
+            placeholder="Select"></ejs-dropdownlist>
         </div>
-  
-  
+
+
       </div>
-  
-  
+
+
       <div class="row ">
         <div class="col-md-4 form-group  required">
           <label class="control-label label-page">{{ 'State' | translateOrgSpecific }}</label>
-  
+
         </div>
         <div class="col-md-7 form-group">
           <ejs-dropdownlist #stateId="ngModel" name="stateId" required [dataSource]='stateList' disabled
             [fields]="{text: 'name', value: 'stateId'}" [(ngModel)]="foodshelterinformation.stateId"
-             placeholder="Select"></ejs-dropdownlist>
+            placeholder="Select"></ejs-dropdownlist>
         </div>
-  
-  
+
+
       </div>
-  
-  
-    
+
+
+
       <div class="row ">
         <div class="col-md-4 form-group  ">
           <label class="control-label label-page" for="title">{{ 'Zipcode' | translateOrgSpecific }}</label>
         </div>
-  
+
         <div class="col-md-7 form-group">
-          <input type="text" class="form-control" #zip="ngModel" name="zip" 
-            [(ngModel)]="foodshelterinformation.zip" minlength="5" maxlength="5"
-            pattern="\d*">
-          </div>
+          <input type="text" class="form-control" #zip="ngModel" name="zip" [(ngModel)]="foodshelterinformation.zip"
+            minlength="5" maxlength="5" pattern="\d*">
+        </div>
       </div>
       <div class="row ">
         <div class="col-md-4 form-group  ">
           <label class="control-label label-page" for="title">{{ 'PhoneNumber' | translateOrgSpecific }}</label>
         </div>
-  
+
         <div class="col-md-7 form-group">
-          <input type="text" class="form-control" #phoneNumber="ngModel" name="phoneNumber" 
-            [(ngModel)]="foodshelterinformation.phoneNumber"></div>
-      </div> 
+          <input type="text" class="form-control" #phoneNumber="ngModel" name="phoneNumber"
+            [(ngModel)]="foodshelterinformation.phoneNumber">
+        </div>
+      </div>
       <div class="row ">
         <div class="col-md-4 form-group  ">
           <label class="control-label label-page" for="title">{{ 'WebsiteUrl' | translateOrgSpecific }}</label>
         </div>
-  
+
         <div class="col-md-7 form-group">
-          <input type="text" class="form-control" #websiteUrl="ngModel" name="websiteUrl" 
-            [(ngModel)]="foodshelterinformation.websiteUrl"></div>
-      </div> 
+          <input type="text" class="form-control" #websiteUrl="ngModel" name="websiteUrl"
+            [(ngModel)]="foodshelterinformation.websiteUrl">
+        </div>
+      </div>
       <div class="row ">
         <div class="col-md-4 form-group  ">
           <label class="control-label label-page" for="title">{{ 'Eligibility' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-7 form-group">
-    
-  
-            <textarea lass="form-control" #eligibility="ngModel" name="eligibility"   rows="3" style="width: 100%;"
-            [(ngModel)]="foodshelterinformation.eligibility"></textarea></div>
-  
+
+
+          <textarea lass="form-control" #eligibility="ngModel" name="eligibility" rows="3" style="width: 100%;"
+            [(ngModel)]="foodshelterinformation.eligibility"></textarea>
+        </div>
+
       </div>
       <div class="row ">
         <div class="col-md-4 form-group  ">
           <label class="control-label label-page" for="title">{{ 'Workinghours' | translateOrgSpecific }}</label>
         </div>
-  
+
         <div class="col-md-7 form-group">
-       
-            <textarea lass="form-control" #hours="ngModel" name="hours"  rows="3" style="width: 100%;"
+
+          <textarea lass="form-control" #hours="ngModel" name="hours" rows="3" style="width: 100%;"
             [(ngModel)]="foodshelterinformation.hours"></textarea>
-          </div> 
-  
+        </div>
+
       </div>
-  
+
       <div class="row ">
         <div class="col-md-4 form-group required ">
           <label class="control-label label-page" for="title">{{ 'Services' | translateOrgSpecific }}</label>
         </div>
-  
+
         <div class="col-md-7 form-group">
-       
-            <textarea lass="form-control" #service="ngModel" name="service" required  rows="3" style="width: 100%;"
+
+          <textarea lass="form-control" #service="ngModel" name="service" required rows="3" style="width: 100%;"
             [(ngModel)]="foodshelterinformation.service"></textarea>
-          </div> 
-  
-      </div> 
-  
-    </form> 
+        </div>
+
+      </div>
+
+    </form>
   </div>
 
-  
+
 
   <div class="modal-footer">
     <div>
-      <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
-        type="submit">{{ 'Cancel' | translateOrgSpecific }}</button>
+      <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit">{{
+        'Cancel' | translateOrgSpecific }}</button>
 
       <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " [disabled]="!agencyUploadForm.form.valid"
-        type="submit"
-        (click)="saveAgency(); ">{{ 'Save' | translateOrgSpecific }}</button>
+        type="submit" (click)="saveAgency(); ">{{ 'Save' | translateOrgSpecific }}</button>
     </div>
 
   </div>

@@ -7,16 +7,14 @@
 
 <div class="container mt-3">
   <div>
-    <!-- <div class="col-lg-4 mb-3" align="center" *ngFor="let announcement of announcementList" style="display: flex;">
-      <app-announcement-display [announcementTitle]="announcement.title" [announcementText]="announcement.announcementText" [announcementId]="announcement.announcementId"></app-announcement-display>
-    </div> -->
     <div class="panel-group" id="accordion" aria-multiselectable="true">
-      <app-announcement-display *ngFor="let announcement of announcementList" [announcementTitle]="announcement.title" [startdate]="announcement.startDate"
-      [announcementText]="announcement.announcementText" [announcementId]="announcement.announcementId" class="panel panel-default show"></app-announcement-display>
-  </div>
+      <app-announcement-display *ngFor="let announcement of announcementList" [announcementTitle]="announcement.title"
+        [startdate]="announcement.startDate" [announcementText]="announcement.announcementText"
+        [announcementId]="announcement.announcementId" class="panel panel-default show"></app-announcement-display>
+    </div>
   </div>
 </div>
 
 <div align="center" *ngIf="noAvailAnnouncement">
-    {{'NoAvailableAnnouncementMsg' | translateOrgSpecific}}
+  {{'NoAvailableAnnouncementMsg' | translateOrgSpecific}}
 </div>

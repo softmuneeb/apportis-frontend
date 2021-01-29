@@ -82,7 +82,7 @@ export class PatientCaseComponent implements OnInit {
   //closePopup
   closeModal() {
     this.activeModal.close();
-    $('#app-ptnt').css('overflow','auto')
+    $('#app-ptnt').css('overflow', 'auto')
     if (this.data && !this.caseIds) {
       this.router.navigate(['/app/dashboard']);
     }
@@ -101,7 +101,6 @@ export class PatientCaseComponent implements OnInit {
     }
     this.activeModal.close(caseId.toString());
     if (!this.appointmentId && !this.data) {
-      // this.router.navigate(['/app/appointment/info', element.appointmentId]);
       this.router.navigate(['/app/appointment'], params);
     }
 

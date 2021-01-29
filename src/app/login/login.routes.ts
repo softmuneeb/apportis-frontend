@@ -9,13 +9,13 @@ import { SignupCaseQuestionAnswerComponent } from './signup-case-question-answer
 import { AnonymousGuard } from '../common/anonymous.guard';
 
 export const loginRoutes: Routes = [
-    { path: 'signin', component: SigninComponent,canActivate:[AnonymousGuard] },
-    { path: 'newpassword', component: NewPasswordComponent,canActivate:[AnonymousGuard]},
-    { path: 'resetpassword', component: ResetPasswordComponent,canActivate:[AnonymousGuard]},
-    { path: 'redirect', component: RedirectComponent},
-    { path: 'error', component: ErrorPageComponent},
-    {path:'signup',component:SignupComponent,canActivate:[AnonymousGuard]},
-    {path:'signup/case-questions',component:SignupCaseQuestionAnswerComponent,canActivate:[AnonymousGuard]}
+    { path: 'signin', component: SigninComponent, canActivate: [AnonymousGuard] },
+    { path: 'newpassword', component: NewPasswordComponent, canActivate: [AnonymousGuard] },
+    { path: 'resetpassword', component: ResetPasswordComponent, canActivate: [AnonymousGuard] },
+    { path: 'redirect', component: RedirectComponent },
+    { path: 'error', component: ErrorPageComponent },
+    { path: 'signup', component: SignupComponent, canActivate: [AnonymousGuard] },
+    { path: 'signup/case-questions', component: SignupCaseQuestionAnswerComponent, canActivate: [AnonymousGuard] }
 
 
 ]

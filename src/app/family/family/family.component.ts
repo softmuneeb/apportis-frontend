@@ -56,10 +56,10 @@ export class FamilyComponent implements OnInit {
 
   getClinicList() {
     this.adminService.getClinicList().subscribe(
-        (data: any) => {
-            this.clinicList = data;
-        })
-}
+      (data: any) => {
+        this.clinicList = data;
+      })
+  }
 
 
   getRelationList() {
@@ -75,12 +75,12 @@ export class FamilyComponent implements OnInit {
   }
 
   saveFamily() {
-    
+
     if (this.familyInfo.clinicsNotinAppuser != undefined && this.familyInfo.clinicsNotinAppuser.length > 0) {
       this.familyInfo.clinicsNotinAppuser.forEach(element => {
-          this.familyInfo.clinics.push(element);
+        this.familyInfo.clinics.push(element);
       });
-  }
+    }
     this.familyInfo.relationDetail = this.clientRelation;
     this.familyService.createFamily(this.familyInfo).subscribe(
       (data: any) => {
@@ -94,21 +94,21 @@ export class FamilyComponent implements OnInit {
       });
   }
 
- 
+
   addClientRelation() {
-    let names: any=[];
+    let names: any = [];
     let nameDisp;
     for (let i = 0; i < this.familyInfo.family_clients.length; i++) {
-      let dup =  this.clientRelation.filter(obj => {
-        if(obj.client == this.familyInfo.family_clients[i]){
+      let dup = this.clientRelation.filter(obj => {
+        if (obj.client == this.familyInfo.family_clients[i]) {
           names.push(obj.userName)
         }
       });
     }
-    if(names.length){
-      this.notifier.notify('error', this.orgSpecificPipe.transform("DuplicateClientRelationErr")  + ' ' + names.join(', '));
+    if (names.length) {
+      this.notifier.notify('error', this.orgSpecificPipe.transform("DuplicateClientRelationErr") + ' ' + names.join(', '));
     }
-    else{
+    else {
       let relation = this.relationList.filter(obj => obj.codeId == this.familyInfo.relation);
       for (let i = 0; i < this.familyInfo.family_clients.length; i++) {
         let client = this.clientList.filter(obj => obj.patientId == this.familyInfo.family_clients[i]);
@@ -123,7 +123,7 @@ export class FamilyComponent implements OnInit {
       this.familyInfo.relation = null;
       this.familyInfo.family_clients = null;
     }
-   
+
   }
 
 
@@ -134,7 +134,7 @@ export class FamilyComponent implements OnInit {
 
   }
 
-   getFamilyInfo(id: number) {
+  getFamilyInfo(id: number) {
     if (id > 0) {
       this.title = this.orgSpecificPipe.transform("EditFamily");
     }

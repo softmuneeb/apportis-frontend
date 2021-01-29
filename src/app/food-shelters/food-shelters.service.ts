@@ -13,20 +13,20 @@ export class FoodSheltersService {
 
   deleteFoodShelterAgency(agencyId: number) {
     return this.http.delete(this.baseUrl + "/resources/food-shelters/delete?agencyId=" + agencyId);
-    
-  }
-  SaveFoodAndShelters(FoodandShelterdata){
-
-    return this.http.post(this.baseUrl +'/resources/food-shelters/save',FoodandShelterdata);
 
   }
+  SaveFoodAndShelters(FoodandShelterdata) {
 
-getAgencyDetailsByid(agencyId){
-
-  return this.http.get(this.baseUrl + "/resources/food-shelters/details?agencyId=" + agencyId);
+    return this.http.post(this.baseUrl + '/resources/food-shelters/save', FoodandShelterdata);
 
   }
 
-  
+  getAgencyDetailsByid(agencyId) {
+
+    return this.http.get(this.baseUrl + "/resources/food-shelters/details?agencyId=" + agencyId);
+
+  }
+
+
 }
 

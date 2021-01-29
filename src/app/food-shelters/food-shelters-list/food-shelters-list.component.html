@@ -28,11 +28,12 @@
               <th scope="col">{{'Type' | translateOrgSpecific}}</th>
               <th scope="col">{{'County' | translateOrgSpecific}}</th>
               <th scope="col">{{'Services' | translateOrgSpecific}}</th>
-              <th scope="col" >{{'Action' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Action' | translateOrgSpecific}}</th>
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let obj of foodandshelterList | foodAndShelterAdminSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
+            <tr
+              *ngFor="let obj of foodandshelterList | foodAndShelterAdminSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
               <td style="width: 200px;">
                 {{obj.agencyName}}
               </td>
@@ -57,13 +58,14 @@
             </tr>
           </tbody>
         </table>
-    
+
         <div style="text-align: center;" *ngIf="foodandshelterList.length == 0">
           <label> {{ 'NoRecordsFound' | translateOrgSpecific }} </label>
         </div>
-        <div style="text-align: right;" *ngIf="foodandshelterList.length > 0">    
-          <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
-      </div>
+        <div style="text-align: right;" *ngIf="foodandshelterList.length > 0">
+          <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event">
+          </pagination-controls>
+        </div>
       </div>
     </div>
   </div>
@@ -72,14 +74,15 @@
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
   <div style="margin:12px;">
     <div style="margin-left:10px;">
-      <div>{{ 'DeleteAgencyMessage' | translateOrgSpecific }} {{delete_content_name}} {{ 'Details' | translateOrgSpecific }} ?</div>
+      <div>{{ 'DeleteAgencyMessage' | translateOrgSpecific }} {{delete_content_name}} {{ 'Details' |
+        translateOrgSpecific }} ?</div>
     </div>
     <div style="margin-top: 10px;margin-left: 10px;">
       <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
         (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
       <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-        class="btn btn-apportis-primary-theme btn-block" appTeme
-        (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
+        class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{ 'Cancel' |
+        translateOrgSpecific }}</button>
     </div>
   </div>
 </div>

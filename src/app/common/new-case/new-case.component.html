@@ -62,12 +62,12 @@
     <div>
       <button class="btn btn-sm btn-apportis-tertiary "
         [disabled]="selectedCases.length == 0 || !county ||(selectedCases.length >0 && is_other_case  && !otherCase) "
-        type="submit" (click)="onSubmit() "
-        *ngIf="is_participant ||( no_questions && is_casemanager )">{{'Submit' | translateOrgSpecific}}</button>
+        type="submit" (click)="onSubmit() " *ngIf="is_participant ||( no_questions && is_casemanager )">{{'Submit' |
+        translateOrgSpecific}}</button>
       <button class="btn btn-sm btn-apportis-tertiary "
         [disabled]="selectedCases.length == 0 || !county || (selectedCases.length >0 && is_other_case  && !otherCase)"
-        type="submit" (click)="onSubmit() " *ngIf="is_casemanager && !no_questions"
-        style="width: 90px;">{{'Next' | translateOrgSpecific}}</button>
+        type="submit" (click)="onSubmit() " *ngIf="is_casemanager && !no_questions" style="width: 90px;">{{'Next' |
+        translateOrgSpecific}}</button>
     </div>
 
   </div>
@@ -154,13 +154,6 @@
               [ngClass]="{'highlight':!ele.isHighlight,'noHighlight':ele.isHighlight}" (click)="ClientCardClick(ele)"
               name="ele.case_id">
               <div class="row" style=" cursor: pointer;">
-                <!-- <div class="col-md-3">
-                <img *ngIf="ele.profileImage"
-                  style="height:35px;margin-top: 20px;margin-left: 10px;border-radius: 16px;width: 35px;vertical-align: top;"
-                  class="img-circle" [src]="ele.profileImage">
-                <i *ngIf="!ele.profileImage" class="fas fa-user-circle img-circle "
-                  style="font-size:25px;vertical-align: super; padding: 27px 5px 25px 7px;"></i>
-              </div> -->
                 <div class="col-md-12" style="padding-top:10px">
                   <div style="float: left;">
                     <img *ngIf="ele.profileImage"
@@ -188,12 +181,7 @@
 
           </div>
         </div>
-
-
       </div>
-
-
-
     </div>
   </div>
   <div class="modal-footer">

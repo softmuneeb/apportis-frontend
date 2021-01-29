@@ -39,15 +39,9 @@ ul li:focus{
 }
 .show{
     cursor: pointer;
-    /* display: block; */
-    /* -webkit-animation: fadeIn 0s;
-    animation: fadeIn 0s; */
 }
 .hide{
     cursor: pointer;
-    /* display: none; */
-    /* -webkit-animation: fadeIn 0s;
-    animation: fadeIn 0s; */
 }
 .childmenu {
     cursor: pointer;

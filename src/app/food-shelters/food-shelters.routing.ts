@@ -1,5 +1,4 @@
-import { Routes, RouterModule } from "@angular/router";
-import { ModuleWithProviders } from "@angular/core";
+import { Routes } from "@angular/router";
 import { FoodSheltersListComponent } from "./food-shelters-list/food-shelters-list.component";
 
 

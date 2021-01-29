@@ -12,7 +12,8 @@
 
       <div class="col-md-8 form-group">
         <input type="text" class="form-control" #documentTitle="ngModel" name="documentTitle" required
-          [(ngModel)]="resourceInfo.documentTitle"></div>
+          [(ngModel)]="resourceInfo.documentTitle">
+      </div>
     </div>
     <div class="row ">
       <div class="col-md-4 form-group  required">
@@ -21,7 +22,8 @@
       </div>
       <div class="col-md-8 form-group">
         <input type="text" class="form-control" #fileDescription="ngModel" name="fileDescription" required
-          [(ngModel)]="resourceInfo.description"></div>
+          [(ngModel)]="resourceInfo.description">
+      </div>
 
     </div>
 
@@ -61,12 +63,12 @@
   </form>
   <div class="modal-footer">
     <div>
-      <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
-        type="submit">{{ 'Cancel' | translateOrgSpecific }}</button>
+      <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit">{{
+        'Cancel' | translateOrgSpecific }}</button>
 
       <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " [disabled]="!resourceUploadForm.form.valid"
-        type="submit"
-        (click)="saveResources(resourceDetailsById.clientDocumentId); ">{{ 'Save' | translateOrgSpecific }}</button>
+        type="submit" (click)="saveResources(resourceDetailsById.clientDocumentId); ">{{ 'Save' | translateOrgSpecific
+        }}</button>
     </div>
 
   </div>

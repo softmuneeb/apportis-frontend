@@ -1,6 +1,4 @@
 import { Component, OnInit, Input, AfterViewInit } from '@angular/core';
-import { AnnouncementInfo } from 'src/app/announcement/announcementInfo';
-
 declare var $: any;
 
 @Component({

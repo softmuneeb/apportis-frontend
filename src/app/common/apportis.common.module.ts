@@ -20,8 +20,7 @@ import { TranslateSignInPipe } from './pipes/translate-sign-in.pipe';
 import { OptionControlComponent } from './option-control/option-control.component';
 import { ResourceSearchfilterPipe } from './pipes/resource-searchfilter.pipe';
 import { FoodShelterSearchfilterPipe } from './pipes/foodshelterfilter.pipe';
-import { Routes, RouterModule } from '@angular/router';
-
+import { RouterModule } from '@angular/router';
 import { PatientCaseComponent } from './patient-case/patient-case.component';
 import { AppointmentService } from '../appointment/appointment.service';
 import { NewCaseComponent } from './new-case/new-case.component';

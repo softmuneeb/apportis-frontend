@@ -1,10 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-//import { DomSanitizer } from '@angular/platform-browser';
-//import { VideoCallService } from '../../common/video-call.service';
 import { AnnouncementService } from 'src/app/announcement/announcement.service';
 import { AnnouncementInfo } from 'src/app/announcement/announcementInfo';
-import { Router, ActivatedRoute } from '@angular/router';
-//import { Router } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-patient-dashboard',

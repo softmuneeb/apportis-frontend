@@ -12,7 +12,7 @@ export class FamilyService {
   private familyApiUrl = environment.apibaseUrl + "/family";
   private userApiUrl = environment.apibaseUrl + "/user";
 
-  constructor(private http: HttpClient,public datepipe: DatePipe) { }
+  constructor(private http: HttpClient, public datepipe: DatePipe) { }
 
   getFamilyList(firstname: string, lastname: string) {
     let formdata = new FormData();
@@ -28,7 +28,7 @@ export class FamilyService {
 
   deleteFamilyUser(id: number) {
     var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-    return this.http.delete(this.familyApiUrl + "/?userid=" + id +"&loginTime="+loginTime);
+    return this.http.delete(this.familyApiUrl + "/?userid=" + id + "&loginTime=" + loginTime);
   }
 
   getFamilyUserInfo(id: number) {

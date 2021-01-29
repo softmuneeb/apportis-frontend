@@ -21,9 +21,9 @@
   </div>
   <div class="row" style="padding:10px 5px 0px 5px">
     <div class="col-md-12 ">
-        <div class="container-fluid  tabel-uniform-style">
+      <div class="container-fluid  tabel-uniform-style">
         <table class="table table-striped table-sm">
-          <thead>           
+          <thead>
             <tr>
               <th scope="col">{{'County' | translateOrgSpecific}}</th>
               <th scope="col">{{'Service' | translateOrgSpecific}}</th>
@@ -32,7 +32,8 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let obj of countyEmergencydata | countyEmergencyInfoSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
+            <tr
+              *ngFor="let obj of countyEmergencydata | countyEmergencyInfoSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
               <td style="width: 100px;">
                 {{obj.countyName}}
               </td>
@@ -42,7 +43,7 @@
               <td>
                 {{obj.description}}
               </td>
-              <td >
+              <td>
                 <a title="Edit" class="grid-link" (click)="editcountyEmergency(obj.countyEmergencyId)">
                   <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
                 </a>
@@ -57,9 +58,10 @@
         <div align="center" *ngIf="countyEmergencydata.length == 0">
           <label> {{ 'NoRecordsFound' | translateOrgSpecific }}</label>
         </div>
-        <div style="text-align: right;" *ngIf="countyEmergencydata.length > 0">    
-          <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
-      </div>
+        <div style="text-align: right;" *ngIf="countyEmergencydata.length > 0">
+          <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event">
+          </pagination-controls>
+        </div>
       </div>
     </div>
   </div>
@@ -70,14 +72,15 @@
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
   <div style="margin:12px;">
     <div style="margin-left:10px;">
-      <div>{{ 'DeleteCountyEmergencyMessage' | translateOrgSpecific }} {{delete_content_name}}  {{ 'EmergencyInformation' | translateOrgSpecific}} ?</div>
+      <div>{{ 'DeleteCountyEmergencyMessage' | translateOrgSpecific }} {{delete_content_name}} {{ 'EmergencyInformation'
+        | translateOrgSpecific}} ?</div>
     </div>
     <div style="margin-top: 10px;margin-left: 10px;">
       <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
         (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
       <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-        class="btn btn-apportis-primary-theme btn-block" appTeme
-        (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
+        class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{ 'Cancel' |
+        translateOrgSpecific }}</button>
     </div>
   </div>
 </div>

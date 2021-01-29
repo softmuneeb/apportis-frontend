@@ -20,7 +20,6 @@ export class FooterComponent implements OnInit {
   imageClickHandler(event, x) {
     let url = this.footerlogoList.filter(obj => (obj.sponsorLogoUrl == x.image));
     var orgName=this.userService.CurrentUser?this.userService.CurrentUser.orgName:"";
-    //this.userService.gaEventEmitter("sponsor_logo_click","sponsor logo","sponsor logo","click",url[0].websiteUrl,orgName);
     window.open(url[0].websiteUrl, "_blank");
   }
   getSponsorLogoList() {

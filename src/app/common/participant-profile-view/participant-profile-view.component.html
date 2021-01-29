@@ -17,8 +17,8 @@
           </div>
           <div class="col-md-9">
             <div class="county-ipad-class">
-              <span style="font-size: 12px;"
-                *ngIf="patientDetails.county">{{'County' | translateOrgSpecific}}</span><br>
+              <span style="font-size: 12px;" *ngIf="patientDetails.county">{{'County' |
+                translateOrgSpecific}}</span><br>
               <span style="color: var(--background-primary)"><b>{{patientDetails.county}}</b></span>
 
             </div>
@@ -111,8 +111,8 @@
     <div class="col-xs-6 col-sm-6 col-lg-4" style="border-right: 1px solid rgb(241, 240, 240);">
       <div style="margin-bottom: 10px;">
         <label class="caselistHead">Cases</label>
-        <button class="btn btn-apportis-primary-theme" (click)="openCase()"
-          style="float: right;">{{ 'AddCase' | translateOrgSpecific }}</button>
+        <button class="btn btn-apportis-primary-theme" (click)="openCase()" style="float: right;">{{ 'AddCase' |
+          translateOrgSpecific }}</button>
       </div>
 
 
@@ -159,11 +159,12 @@
               <div class="btnAlign">
 
                 <button class="btn btn-apportis-primary-theme padding-btn-ipad " style="margin-left: 5px; width: 60px;"
-                  (click)="closeCase()"
-                  [disabled]="isButtonDisabled || caseId == 0">{{'Close' | translateOrgSpecific}}</button>
+                  (click)="closeCase()" [disabled]="isButtonDisabled || caseId == 0">{{'Close' |
+                  translateOrgSpecific}}</button>
                 <button class="btn btn-apportis-primary-theme " style="margin-left: 5px; width: 60px;"
                   (click)="EditCase(caseCode)"
-                  [disabled]="isButtonDisabled || caseId == 0 || caseDetails.length == 0">{{'Edit' | translateOrgSpecific}}</button>
+                  [disabled]="isButtonDisabled || caseId == 0 || caseDetails.length == 0">{{'Edit' |
+                  translateOrgSpecific}}</button>
               </div>
             </div>
 
@@ -368,11 +369,11 @@
       </div>
       <div style="margin-top: 10px;margin-left: 10px;">
         <button style="width:100px;display: inline-block;margin-top:0px;"
-          class="btn btn-apportis-primary-theme btn-block"
-          (click)="close()">{{'Confirm' | translateOrgSpecific}}</button>
+          class="btn btn-apportis-primary-theme btn-block" (click)="close()">{{'Confirm' |
+          translateOrgSpecific}}</button>
         <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-          class="btn btn-apportis-primary-theme btn-block" appTeme
-          (click)="cancelClose()">{{'Cancel' | translateOrgSpecific}}</button>
+          class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelClose()">{{'Cancel' |
+          translateOrgSpecific}}</button>
       </div>
     </div>
   </div>

@@ -76,7 +76,6 @@ export class SignupComponent implements OnInit {
       'lastName': new FormControl(this.signupInfo.lastName, [Validators.required]),
       'phoneNumber': new FormControl(this.signupInfo.phoneNumber,),
       'email': new FormControl(this.signupInfo.email, [Validators.required, Validators.email]),
-      // 'age': new FormControl(this.signupInfo.age,),
       'dob': new FormControl(this.signupInfo.dob, [Validators.required]),
 
 
@@ -104,19 +103,7 @@ export class SignupComponent implements OnInit {
   }
   //find Age
   onValueChange(event) {
-    //   this.age = 0;
-    //   if (event) {
-    //     const today = new Date();
-    //     const birthDate = new Date(event);
-    //     this.age = today.getFullYear() - birthDate.getFullYear();
-    //     const Month = today.getMonth() - birthDate.getMonth();
-    //     if (Month < 0 || (Month === 0 && today.getDate() < birthDate.getDate())) {
-    //       this.age--;
-    //     }
-    //   }
-    //   this.signupForm.patchValue({
-    //     'age': this.age
-    //   });
+
   }
 
 
@@ -189,15 +176,7 @@ export class SignupComponent implements OnInit {
 
     }
 
-
-
-
-
-
     this.checkAllQuestionAnswered(this.question_answer.length)
-
-
-
 
   }
 
@@ -230,9 +209,6 @@ export class SignupComponent implements OnInit {
       }
     });
 
-
-
-
   }
 
   onSubmit() {
@@ -245,8 +221,6 @@ export class SignupComponent implements OnInit {
       this.signupInfo.email = this.signupForm.value.email;
       this.signupInfo.phoneNumber = this.signupForm.value.phoneNumber;
       this.signupInfo.dob = this.signupForm.value.dob;
-      // this.signupInfo.age = this.signupForm.value.age;
-
       this.signupInfo.countyId = this.county_id;
       if (this.is_others_check) {
         const found = this.question_answer.find(ele => ele.answerText == Constants.Other);
