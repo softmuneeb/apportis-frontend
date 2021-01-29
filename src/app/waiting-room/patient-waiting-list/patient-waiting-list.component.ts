@@ -1,12 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { Routes, RouterModule, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { WaitingRoomService } from '../waiting-room.service';
 import { UserService } from 'src/app/user/user.service';
 import { OrgService } from 'src/app/organization/org.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { PatientService } from 'src/app/patient/patient.service';
 import { NotifierService } from 'angular-notifier';
-import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Observable, Subscription } from 'rxjs';
 @Component({
@@ -40,13 +39,11 @@ export class PatientWaitingListComponent implements OnInit {
 
   ngOnInit() {
     let a: string;
-
     this.getOrganisationDetails();
     this.getUserdetails();
     let connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         if (this.apportisHubservice.connection) {
-
           this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any, is_updation: any) => {
             if (objAppt) {
               this.getpatientList();
@@ -56,8 +53,6 @@ export class PatientWaitingListComponent implements OnInit {
         if (connected)
           connected.unsubscribe();
       }
-      // this.getpatientList();
-
     });
 
     this.waitingRoomListUpdate = Observable.interval(15000).subscribe(
@@ -65,47 +60,35 @@ export class PatientWaitingListComponent implements OnInit {
         //hide laoding spinner
         this.userService.isSpinnerHide.next(true);
         this.getpatientList();
-
       }
     );
-
   }
-
-
-
 
   getUserdetails() {
     this.userService.getUserInfo().subscribe((info: any) => {
       if (info) {
         if (info.isCaseManagement)
           this.isCaseManagement = true;
-
         this.appUserdata = info;
         this.clinicianId = this.appUserdata.apportisUserId;
-
-
       }
     });
   }
 
   getOrganisationDetails() {
-
     this.orgservice.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
         this.orgDetails = data;
         this.waitingroomlevel = this.orgDetails.waitingRoomlevel;
         this.getpatientList();
-
       });
   }
 
   getpatientList() {
     this.waitingroomservice.getpatientList(this.waitingroomlevel).subscribe((list: any) => {
       if (list) {
-
         //show loading spinner
         this.userService.isSpinnerHide.next(false);
-
         if (list.length > 0) {
           this.is_patient_availabel = true;
           list.forEach(wr_obj => {
@@ -113,8 +96,6 @@ export class PatientWaitingListComponent implements OnInit {
             wr_obj.checkinTime = new Date(tempDate + ' UTC');
           });
           this.patientList = list;
-
-
         }
         else {
           this.is_patient_availabel = false;
@@ -122,9 +103,9 @@ export class PatientWaitingListComponent implements OnInit {
       } else {
         this.is_patient_availabel = false;
       }
-
     });
   }
+
   connect(element) {
     this.patientService.connectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId).subscribe((info: any) => {
       if (info) {
@@ -132,31 +113,22 @@ export class PatientWaitingListComponent implements OnInit {
           this.notifier.notify("error", this.orgSpecific.transform("UserBusyError"));
         }
         else if (info.validCall) {
-
           this.userService.getUserLicenceNumberandName(this.clinicianId).subscribe((data) => {
             if (data) {
               this.name = data.firstName + " " + data.lastName
               if (this.isCaseManagement) {
                 this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, element.patientId, element.waitingRoomId, this.name, 0]);
-
               }
               else {
                 this.router.navigate(['/clinicianvideo/show', info.sessionId, element.patientId, element.waitingRoomId, this.name, 0]);
-
               }
-
             }
           });
         }
-
-
         else {
-
           this.notifier.notify("error", this.orgSpecific.transform("ErrorInvalidWaitingRoomCall"))
           this.getpatientList();
-
         }
-
       }
       else {
         this.notifier.notify("error", this.orgSpecific.transform("ClientIsNotReady"))
@@ -176,36 +148,28 @@ export class PatientWaitingListComponent implements OnInit {
             if (data.userBusy) {
               this.notifier.notify("error", this.orgSpecific.transform("UserBusyError"));
               this.getpatientList();
-
             }
             else if (!data.isvalidSession) {
               this.notifier.notify("error", this.orgSpecific.transform("Reconnectsessionexpired"));
               this.getpatientList();
-
             }
             else {
               this.patientService.reconnectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId, sessionId, sid).subscribe((info: any) => {
                 if (this.isCaseManagement) {
                   this.router.navigate(['/clinicianvideo/casemanagement/show', sessionId, element.patientId, element.waitingRoomId, name, sid]);
-
                 }
                 else {
                   this.router.navigate(['/clinicianvideo/show', sessionId, element.patientId, element.waitingRoomId, name, sid]);
-
                 }
               });
             }
           }
         });
-
       }
     });
-
-
   }
 
   redirectToProfile(patientId){
     window.open('/clinicianvideo/participantprofile/'+patientId)
-
   }
 }
