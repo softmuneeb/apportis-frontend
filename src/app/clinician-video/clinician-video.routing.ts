@@ -4,8 +4,6 @@ import { CaseManagementVideoComponent } from './case-management-video/case-manag
 import { ParticipantProfileComponent } from './participant-profile/participant-profile.component';
 import { EditParticipantProfileComponent } from './edit-participant-profile/edit-participant-profile.component';
 
-
-
 export const videoRoutes: Routes = [
     { path: 'show/:sessionId/:uniqueId/:s_id/:secretCode/:patientId/:zipcode/:county/:name', component: ClinicianComponent },
     { path: 'show/:sessionId/:uniqueId/:s_id/:secretCode/:patientId/:zipcode/:county/:name/:appointmentId', component: ClinicianComponent },

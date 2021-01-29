@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject, Input } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { CalendarDate } from 'src/app/common/calendar/apportis.calendar.component';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { PatientService } from 'src/app/patient/patient.service';
@@ -37,8 +37,8 @@ export class BookAppointmentComponent implements OnInit {
   savedata: any;
   isVirtual: boolean = true;
   is_UniversityorSchoolOrg: boolean = false;
-  editStartTime:any;
-  editEndTime:any;
+  editStartTime: any;
+  editEndTime: any;
 
   constructor(
     // @Inject(MAT_DIALOG_DATA) public data: any,
@@ -76,9 +76,9 @@ export class BookAppointmentComponent implements OnInit {
       d.mDate = moment(new Date(info.appointmentDt));
       this.dateSaved = d;
       this.selectedDate = new Date(info.appointmentDt);
-      if(info.startTime)
-      this.editStartTime=info.startTime;
-      this.editEndTime=info.endTime;
+      if (info.startTime)
+        this.editStartTime = info.startTime;
+      this.editEndTime = info.endTime;
       this.time = info.startTime + ' - ' + info.endTime;
       this.clinicId = info.clinicId;
       this.appointmentService.getClinicAppointmentType(info.clinicId).subscribe(
@@ -90,8 +90,8 @@ export class BookAppointmentComponent implements OnInit {
           this.loadSchedules();
         });
       this.patientId = info.patientId;
-     
-     
+
+
       this.isVirtual = info.isVirtual;
 
     });
@@ -233,17 +233,17 @@ export class BookAppointmentComponent implements OnInit {
     //appt.description = this.description;
     appt.slotId = _the.slotSizeId;
     appt.patientId = this.data.patient_id;
-  if(this.savedata ){
-    appt.startTime = this.savedata.startTime
-    appt.endTime = this.savedata.endTime;
+    if (this.savedata) {
+      appt.startTime = this.savedata.startTime
+      appt.endTime = this.savedata.endTime;
 
-  }
-  else{
-    appt.startTime = this.editStartTime;
-    appt.endTime = this.editEndTime;
+    }
+    else {
+      appt.startTime = this.editStartTime;
+      appt.endTime = this.editEndTime;
 
-  }
- 
+    }
+
     appt.appointmentId = this.appointmentId;
     appt.clinicId = this.clinicId;
     let date = this.selectedDate;

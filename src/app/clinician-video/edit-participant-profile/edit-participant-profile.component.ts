@@ -21,7 +21,7 @@ export class EditParticipantProfileComponent implements OnInit {
   modalOption: NgbModalOptions = {};
   userDoclist: any[] = [];
   dob: any;
-  delete_content_name:string;
+  delete_content_name: string;
   userInfo: UserInfo = new UserInfo();
   userId: any = 0;
   countylist: any;
@@ -60,7 +60,7 @@ export class EditParticipantProfileComponent implements OnInit {
   role: string;
   orgLogoImageUrl: string
   public currentpage: any;
-  
+
   constructor(private resourceService: ResourcesService
     , private modalService: NgbModal
     , private route: ActivatedRoute
@@ -92,7 +92,7 @@ export class EditParticipantProfileComponent implements OnInit {
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
       this.role = info.roles[0];
-      this.role=this.translateOrgSpecific.transform(this.role);
+      this.role = this.translateOrgSpecific.transform(this.role);
 
       if (info.isCaseManagement) {
         this.isCaseManagement = true;
@@ -168,8 +168,8 @@ export class EditParticipantProfileComponent implements OnInit {
           this.is_image_available = true;
           this.profileimgurl = result.profileUrl
         }
-        if(result.dob)
-        this.userInfo.dob = new Date(result.dob);
+        if (result.dob)
+          this.userInfo.dob = new Date(result.dob);
         this.userInfo.countyId = result.countyId;
         this.Defaultcaseid = result.caseId;
         this.DefaultCaseAnswerAndQuestion();
@@ -386,7 +386,7 @@ export class EditParticipantProfileComponent implements OnInit {
     this.deleteConfirm = false;
   }
   confirmDelete(deleteData) {
-    this.delete_content_name="("+deleteData.documentTitle+") ?";
+    this.delete_content_name = "(" + deleteData.documentTitle + ") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }

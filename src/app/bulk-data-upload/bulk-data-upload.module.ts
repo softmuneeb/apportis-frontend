@@ -21,6 +21,5 @@ import { BulkuploadRoutes } from './bulk-data-upload.routing';
   ],
   declarations: [BulkDataUploadListComponent, BulkDataUploadComponent],
   entryComponents: [ BulkDataUploadComponent]
-
 })
 export class BulkDataUploadModule { }

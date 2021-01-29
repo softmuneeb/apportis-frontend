@@ -6,7 +6,6 @@ import { checkinRoutes } from './checkin.routing';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppointmentService } from '../appointment/appointment.service';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { EmptyClinicsMsgPopoupComponent } from './empty-clinics-msg-popoup/empty-clinics-msg-popoup.component';
 import { PatientCheckinCasemanagementComponent } from './patient-checkin-casemanagement/patient-checkin-casemanagement.component';
 import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { RouterModule } from '@angular/router';
@@ -23,14 +22,13 @@ import { RouterModule } from '@angular/router';
   ],
   declarations: [
     PatientCheckinComponent,
-    EmptyClinicsMsgPopoupComponent,
     PatientCheckinCasemanagementComponent,
   ],
   providers: [
     
     AppointmentService
   ],
-  entryComponents: [EmptyClinicsMsgPopoupComponent],
+  entryComponents: [],
 
 })
 export class CheckinModule { }

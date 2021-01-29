@@ -2,9 +2,9 @@
   style="padding:5px; box-shadow: 0 1px 1px 0px #ddd; background-color: #fff;">
   <a class="navbar-brand mr-auto" style="padding-top: 0.2rem; padding-bottom: .2rem;max-width:180px;height:54px;">
     <img *ngIf="role == 'System Admin'" src="../../assets/apportis-new-logo.png" alt="logo-dark"
-    style="max-width: 100%;max-height: 100%;">
-  <img *ngIf="role != 'System Admin'" src={{orgLogoImageUrl}}
-    alt="logo-dark" style="max-width: 100%;max-height: 100%;">
+      style="max-width: 100%;max-height: 100%;">
+    <img *ngIf="role != 'System Admin'" src={{orgLogoImageUrl}} alt="logo-dark"
+      style="max-width: 100%;max-height: 100%;">
   </a>
   <div id="topMenuContent" class="navbar-collapse collapse">
 
@@ -35,302 +35,305 @@
 </nav>
 
 
- <div class="border-color " style="overflow: hidden; padding-top: 65px;">
+<div class="border-color " style="overflow: hidden; padding-top: 65px;">
 
 
-<div class="row page-header">
-  <div class="col-md-9">
-    <span>{{'ClientProfile' | translateOrgSpecific}} - {{fullName}}</span>
-    <span *ngIf="age">, {{age}}</span><span style="padding-left: 5px;" *ngIf="gender">{{gender}}</span>
+  <div class="row page-header">
+    <div class="col-md-9">
+      <span>{{'ClientProfile' | translateOrgSpecific}} - {{fullName}}</span>
+      <span *ngIf="age">, {{age}}</span><span style="padding-left: 5px;" *ngIf="gender">{{gender}}</span>
+    </div>
   </div>
-</div>
-<div >
-  <div class="row" style="border-bottom: 1px solid rgb(241, 240, 240);" *ngIf="patientDetails">
-    <div class="col-md-2 " *ngIf="!patientDetails.profileUrl" style="padding-right: 8px !important;">
-      <img src="../../assets/user_profile_default.png" class="profileImg">
-    </div>
-    <div class="col-md-2" *ngIf="patientDetails.profileUrl" style="padding-right: 10px !important;">
-      <img src="{{patientDetails.profileUrl}}" class="profileImg">
-    </div>
-    <div class="col-md-4  info" >
-      <div><label class="nameLabel">{{fullName}}</label></div>
-      <div><span style="margin-left: 0.5rem; font-size: 14px;" *ngIf="age">{{age}}
-          {{'Years' | translateOrgSpecific}}</span></div>
-      <div style="padding-left: 8px;" class="ipad-view-class">
-        <span style="font-size: 12.5px;">{{'Email' | translateOrgSpecific}}</span> <br>
-        <span>{{patientDetails.email}}</span>
-
+  <div>
+    <div class="row" style="border-bottom: 1px solid rgb(241, 240, 240);" *ngIf="patientDetails">
+      <div class="col-md-2 " *ngIf="!patientDetails.profileUrl" style="padding-right: 8px !important;">
+        <img src="../../assets/user_profile_default.png" class="profileImg">
       </div>
-      <div style="padding-left: 8px;" class="ipad-view-class">
-        <span style="font-size: 12.5px;">{{'PhoneNumber' | translateOrgSpecific}}</span> <br>
-        <span>{{patientDetails.phoneNumber | tel}}</span>
+      <div class="col-md-2" *ngIf="patientDetails.profileUrl" style="padding-right: 10px !important;">
+        <img src="{{patientDetails.profileUrl}}" class="profileImg">
       </div>
-
-      <div class="row normal-view" style="position: absolute;bottom: 0px;padding-left: 0.5rem;">
-        <div class="col-xs-6 col-sm-6 col-lg-6">
-          <span style="font-size: 12.5px;">{{'PhoneNumber' | translateOrgSpecific}}</span> <br>
-          <span style="font-size: 14px;">{{patientDetails.phoneNumber | tel}}</span>
-        </div>
-        <div class="col-xs-6 col-sm-6 col-lg-6">
+      <div class="col-md-4  info">
+        <div><label class="nameLabel">{{fullName}}</label></div>
+        <div><span style="margin-left: 0.5rem; font-size: 14px;" *ngIf="age">{{age}}
+            {{'Years' | translateOrgSpecific}}</span></div>
+        <div style="padding-left: 8px;" class="ipad-view-class">
           <span style="font-size: 12.5px;">{{'Email' | translateOrgSpecific}}</span> <br>
-          <span style="font-size: 14px;">{{patientDetails.email}}</span>
-        </div>
-      </div>
-    </div>
-    <div class="col-md-4" style="padding-left: 55px;">
-      <div class="row">
-        <div class="col-md-4">
-          <span style="font-size: 12px;" *ngIf="patientDetails.county">{{'County' | translateOrgSpecific}}</span><br>
-          <span style="color: var(--background-primary)"><b>{{patientDetails.county}}</b></span>
-        </div>
-        <div class="col-md-8" style="margin-top: 1px;text-align: right;">
-        </div>
-      </div>
-      <div class="default-questions" *ngFor="let data of patientDetails.questionAndAnswer; index as i">
-        <span style="font-size: 12px;">{{data.questiontext}}</span><br>
-        <div>
+          <span>{{patientDetails.email}}</span>
 
-          <ng-template #CategorytoolTip>
-            <div style="z-index: 25000;"> {{data.joinedAnswer}}
+        </div>
+        <div style="padding-left: 8px;" class="ipad-view-class">
+          <span style="font-size: 12.5px;">{{'PhoneNumber' | translateOrgSpecific}}</span> <br>
+          <span>{{patientDetails.phoneNumber | tel}}</span>
+        </div>
+
+        <div class="row normal-view" style="position: absolute;bottom: 0px;padding-left: 0.5rem;">
+          <div class="col-xs-6 col-sm-6 col-lg-6">
+            <span style="font-size: 12.5px;">{{'PhoneNumber' | translateOrgSpecific}}</span> <br>
+            <span style="font-size: 14px;">{{patientDetails.phoneNumber | tel}}</span>
+          </div>
+          <div class="col-xs-6 col-sm-6 col-lg-6">
+            <span style="font-size: 12.5px;">{{'Email' | translateOrgSpecific}}</span> <br>
+            <span style="font-size: 14px;">{{patientDetails.email}}</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4" style="padding-left: 55px;">
+        <div class="row">
+          <div class="col-md-4">
+            <span style="font-size: 12px;" *ngIf="patientDetails.county">{{'County' | translateOrgSpecific}}</span><br>
+            <span style="color: var(--background-primary)"><b>{{patientDetails.county}}</b></span>
+          </div>
+          <div class="col-md-8" style="margin-top: 1px;text-align: right;">
+          </div>
+        </div>
+        <div class="default-questions" *ngFor="let data of patientDetails.questionAndAnswer; index as i">
+          <span style="font-size: 12px;">{{data.questiontext}}</span><br>
+          <div>
+
+            <ng-template #CategorytoolTip>
+              <div style="z-index: 25000;"> {{data.joinedAnswer}}
+              </div>
+            </ng-template>
+            <div [ngbTooltip]="CategorytoolTip" placement="bottom" class="wrap-text answer"
+              *ngIf="data.joinedAnswer.length>15">
+              {{data.joinedAnswer}}
             </div>
-          </ng-template>
-          <div [ngbTooltip]="CategorytoolTip" placement="bottom" class="wrap-text answer"
-            *ngIf="data.joinedAnswer.length>15">
-            {{data.joinedAnswer}}
+            <div class="wrap-text answer" *ngIf='data.joinedAnswer.length<=15'>
+              {{data.joinedAnswer}}
+            </div>
+
           </div>
-          <div class="wrap-text answer" *ngIf='data.joinedAnswer.length<=15'>
-            {{data.joinedAnswer}}
+        </div>
+
+      </div>
+      <div class="col-md-2 icons-edit" style="padding-top: 10px;">
+        <div class="row">
+          <div style="float: left;width: 30px; padding-bottom: 10px;">
+            <a title="Basic Info" class="grid-link" (click)="editProfile('basicInfo')">
+              <span class="grid-icon"><i class=" far fa-address-card mr-2" aria-hidden="true"
+                  style="font-size: 19px; transform: scale(1.1,1.1) !important; "></i></span>
+            </a>
+          </div>
+          <div class="edit-icon-class">
+            <a title="Basic Info" class="grid-link" (click)="editProfile('basicInfo')">
+              {{'BasicInfo' | translateOrgSpecific}}
+
+            </a>
           </div>
 
         </div>
-      </div>
+        <div class="row ">
+          <div style="float: left;width: 30px; padding-bottom: 10px;">
+            <a title="General Question" class="grid-link" (click)="editProfile('generalQuestion')">
+              <span class="grid-icon"><i class="fas fa-qrcode mr-2" aria-hidden="true"
+                  style="font-size: 21px; transform: scale(1.2,1) !important;"></i></span>
+            </a>
+          </div>
+          <div class="edit-icon-class">
+            <a title="General Question" class="grid-link" (click)="editProfile('generalQuestion')">
+              {{'GeneralQuestion' | translateOrgSpecific}}
 
-    </div>
-    <div class="col-md-2 icons-edit" style="padding-top: 10px;">
-      <div class="row">
-        <div style="float: left;width: 30px; padding-bottom: 10px;">
-          <a title="Basic Info" class="grid-link" (click)="editProfile('basicInfo')">
-            <span class="grid-icon"><i class=" far fa-address-card mr-2" aria-hidden="true"
-                style="font-size: 19px; transform: scale(1.1,1.1) !important; "></i></span>
-          </a>
-        </div>
-        <div class="edit-icon-class">
-          <a title="Basic Info" class="grid-link" (click)="editProfile('basicInfo')">
-            {{'BasicInfo' | translateOrgSpecific}}
+            </a>
+          </div>
 
-          </a>
         </div>
 
-      </div>
-      <div class="row ">
-        <div style="float: left;width: 30px; padding-bottom: 10px;">
-          <a title="General Question" class="grid-link" (click)="editProfile('generalQuestion')">
-            <span class="grid-icon"><i class="fas fa-qrcode mr-2" aria-hidden="true"
-                style="font-size: 21px; transform: scale(1.2,1) !important;"></i></span>
-          </a>
-        </div>
-        <div class="edit-icon-class">
-          <a title="General Question" class="grid-link" (click)="editProfile('generalQuestion')">
-            {{'GeneralQuestion' | translateOrgSpecific}}
+        <div class="row">
+          <div style="float: left; width: 30px; padding-bottom: 10px;">
+            <a title="Documents" class="grid-link" (click)="editProfile('Docs')">
+              <span class="grid-icon"><i class="fas fa-file mr-2" aria-hidden="true"
+                  style="font-size: 21px; transform: scale(1.4,1) !important;"></i></span>
+            </a>
+          </div>
+          <div class="edit-icon-class">
+            <a title="Documents" class="grid-link" (click)="editProfile('Docs')">
+              {{'Documents' | translateOrgSpecific}}
 
-          </a>
+            </a>
+          </div>
+
         </div>
 
-      </div>
-
-      <div class="row">
-        <div style="float: left; width: 30px; padding-bottom: 10px;">
-          <a title="Documents" class="grid-link" (click)="editProfile('Docs')">
-            <span class="grid-icon"><i class="fas fa-file mr-2" aria-hidden="true"
-                style="font-size: 21px; transform: scale(1.4,1) !important;"></i></span>
-          </a>
-        </div>
-        <div class="edit-icon-class">
-          <a title="Documents" class="grid-link" (click)="editProfile('Docs')">
-            {{'Documents' | translateOrgSpecific}}
-
-          </a>
-        </div>
 
       </div>
-
-
     </div>
   </div>
-</div>
-<div class="row" style="margin-top: 10px; padding: 10px;" *ngIf="caseDetailsList">
-  <div class="col-xs-6 col-sm-6 col-lg-4" style="border-right: 1px solid rgb(241, 240, 240);">
-    <div style="margin-bottom: 10px;">
-      <label class="caselistHead">Cases</label>
-      <button class="btn btn-apportis-primary-theme" (click)="openCase()"
-        style="float: right;">{{ 'AddCase' | translateOrgSpecific }}</button>
+  <div class="row" style="margin-top: 10px; padding: 10px;" *ngIf="caseDetailsList">
+    <div class="col-xs-6 col-sm-6 col-lg-4" style="border-right: 1px solid rgb(241, 240, 240);">
+      <div style="margin-bottom: 10px;">
+        <label class="caselistHead">Cases</label>
+        <button class="btn btn-apportis-primary-theme" (click)="openCase()" style="float: right;">{{ 'AddCase' |
+          translateOrgSpecific }}</button>
+      </div>
+
+
+      <div class="caseDisp" *ngFor="let list of caseDetailsList; index as i" (click)="onClick(i,list)"
+        [ngClass]="{'highlight': selectedIndex === i}">
+        <div style="width: 90%;"><span>{{list.issueCategoryName}}</span></div>
+        <span style="font-size: 14px;">{{'RegisteredBy' | translateOrgSpecific}} {{list.createUserName}}</span>
+        <span style="float: right;" [ngClass]="list.caseStatus">{{list.caseStatus}}</span><br>
+        <span style="font-size: 14px;">{{'on' | translateOrgSpecific}}
+          {{list.create_ts | date:'MMMM dd, yyyy hh:mm a'}}</span>
+        <!-- <hr> -->
+      </div>
+
+
     </div>
+    <div class="col-xs-6 col-sm-6 col-lg-8">
+      <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item">
+          <a class="nav-link active heading" id="home-tab" data-toggle="tab" href="#home" role="tab"
+            aria-controls="home" aria-selected="true">{{'CaseDetails' | translateOrgSpecific}}</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link heading" id="notes-tab" data-toggle="tab" href="#note" role="tab" aria-controls="note"
+            aria-selected="false">{{'Notes' | translateOrgSpecific}}</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link heading" id="assistance-tab" data-toggle="tab" href="#assistance" role="tab"
+            aria-controls="assistance" aria-selected="false">{{'Assistance' | translateOrgSpecific}}</a>
+        </li>
+
+      </ul>
+      <div class="tab-content" id="myTabContent">
+        <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+          <div class="row" style="margin-top:10px">
 
 
-    <div class="caseDisp" *ngFor="let list of caseDetailsList; index as i" (click)="onClick(i,list)"
-      [ngClass]="{'highlight': selectedIndex === i}">
-      <div style="width: 90%;"><span>{{list.issueCategoryName}}</span></div>
-      <span style="font-size: 14px;">{{'RegisteredBy' | translateOrgSpecific}} {{list.createUserName}}</span>
-      <span style="float: right;" [ngClass]="list.caseStatus">{{list.caseStatus}}</span><br>
-      <span style="font-size: 14px;">{{'on' | translateOrgSpecific}}
-        {{list.create_ts | date:'MMMM dd, yyyy hh:mm a'}}</span>
-      <!-- <hr> -->
-    </div>
+            <div class="col-md-12">
+              <div class="caseHeading"><label>{{caseName}}</label></div>
+              <div class="btnAlign">
 
-
-  </div>
-  <div class="col-xs-6 col-sm-6 col-lg-8">
-    <ul class="nav nav-tabs" id="myTab" role="tablist">
-      <li class="nav-item">
-        <a class="nav-link active heading" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home"
-          aria-selected="true">{{'CaseDetails' | translateOrgSpecific}}</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link heading" id="notes-tab" data-toggle="tab" href="#note" role="tab" aria-controls="note"
-          aria-selected="false">{{'Notes' | translateOrgSpecific}}</a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link heading" id="assistance-tab" data-toggle="tab" href="#assistance" role="tab"
-          aria-controls="assistance" aria-selected="false">{{'Assistance' | translateOrgSpecific}}</a>
-      </li>
-
-    </ul>
-    <div class="tab-content" id="myTabContent">
-      <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-        <div class="row" style="margin-top:10px">
-
-
-          <div class="col-md-12">
-            <div class="caseHeading"><label>{{caseName}}</label></div>
-            <div class="btnAlign">
-
-              <button class="btn btn-apportis-primary-theme " style="margin-left: 5px; width: 60px;"
-                (click)="closeCase()"
-                [disabled]="isButtonDisabled || caseId == 0">{{'Close' | translateOrgSpecific}}</button>
-              <button class="btn btn-apportis-primary-theme " style="margin-left: 5px; width: 60px;"
-                (click)="EditCase(caseCode)"
-                [disabled]="isButtonDisabled || caseId == 0 || caseDetails.length == 0">{{'Edit' | translateOrgSpecific}}</button>
+                <button class="btn btn-apportis-primary-theme " style="margin-left: 5px; width: 60px;"
+                  (click)="closeCase()" [disabled]="isButtonDisabled || caseId == 0">{{'Close' |
+                  translateOrgSpecific}}</button>
+                <button class="btn btn-apportis-primary-theme " style="margin-left: 5px; width: 60px;"
+                  (click)="EditCase(caseCode)"
+                  [disabled]="isButtonDisabled || caseId == 0 || caseDetails.length == 0">{{'Edit' |
+                  translateOrgSpecific}}</button>
+              </div>
             </div>
+
           </div>
 
-        </div>
+          <div class="row" style="margin-top: 10px;">
+            <div class="col-md-6">
+              <div *ngFor="let data of caseDetails; index as i">
+                <div *ngIf="i%2==0" style="margin-bottom: 10px;">
+                  <span style="font-size: 13px;">{{data.questiontext}}</span><br>
+                  <div *ngFor="let obj of data.answerList">
+                    {{obj}}
 
-        <div class="row" style="margin-top: 10px;">
-          <div class="col-md-6">
-            <div *ngFor="let data of caseDetails; index as i">
-              <div *ngIf="i%2==0" style="margin-bottom: 10px;">
-                <span style="font-size: 13px;">{{data.questiontext}}</span><br>
-                <div *ngFor="let obj of data.answerList">
-                  {{obj}}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div *ngFor="let data of caseDetails; index as i">
+                <div *ngIf="i%2!=0" style="margin-bottom: 10px;">
+                  <span style="font-size: 13px;">{{data.questiontext}}</span><br>
 
+                  <div *ngFor="let obj of data.answerList">
+                    {{obj}}
+
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="col-md-6">
-            <div *ngFor="let data of caseDetails; index as i">
-              <div *ngIf="i%2!=0" style="margin-bottom: 10px;">
-                <span style="font-size: 13px;">{{data.questiontext}}</span><br>
+        </div>
 
-                <div *ngFor="let obj of data.answerList">
-                  {{obj}}
+        <div class="tab-pane fade" id="note" role="tabpanel" aria-labelledby="notes-tab">
+          <div class="addNotesBtn">
+            <button class="btn btn-apportis-primary-theme" (click)="addNotes()"
+              [disabled]="isButtonDisabled || caseId == 0">{{'AddNotes' | translateOrgSpecific}}</button>
+          </div>
+          <div *ngIf="caseNotes.length == 0">
+            {{'NoRecordsFound' | translateOrgSpecific}}
+          </div>
+          <div *ngFor="let data of caseNotes; index as i" style="margin-top: 5px;">
+            <label *ngIf="data.isAppoinment">{{'AppointmentCompletedOn' | translateOrgSpecific}}
+              {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
+            <label *ngIf="!data.isAppoinment && !data.caseactionId">{{'CaseNoteOn' | translateOrgSpecific}}
+              {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
+            <label *ngIf="data.caseactionId > 0">{{'AssistanceNoteOn' | translateOrgSpecific}}
+              {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
+            <div>
+              <label> {{'CreateBy' | translateOrgSpecific}}: {{data.firstName}} {{data.lastName}}</label>
+            </div>
 
-                </div>
+            <div>
+              <label>{{'Notes' | translateOrgSpecific}} : {{data.notes}}</label>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="tab-pane fade" id="assistance" role="tabpanel" aria-labelledby="assistance-tab">
+          <div class="addNotesBtn">
+            <button class="btn btn-apportis-primary-theme " style="margin-left: 5px;" (click)="addAction()"
+              [disabled]="isButtonDisabled || caseId == 0">{{'Assistance' | translateOrgSpecific}}</button>
+          </div>
+
+          <div *ngIf="assistanceHistory.length == 0">
+            {{'NoRecordsFound' | translateOrgSpecific}}
+          </div>
+          <div *ngFor="let data of assistanceHistory; index as i" style="margin-top: 15px;">
+            <div class="row">
+              <div class="col-md-4">
+                <label>{{'AssistanceNoteOn' | translateOrgSpecific}}</label>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="tab-pane fade" id="note" role="tabpanel" aria-labelledby="notes-tab">
-        <div class="addNotesBtn">
-          <button class="btn btn-apportis-primary-theme" (click)="addNotes()"
-            [disabled]="isButtonDisabled || caseId == 0">{{'AddNotes' | translateOrgSpecific}}</button>
-        </div>
-        <div *ngIf="caseNotes.length == 0">
-          {{'NoRecordsFound' | translateOrgSpecific}}
-        </div>
-        <div *ngFor="let data of caseNotes; index as i" style="margin-top: 5px;">
-          <label *ngIf="data.isAppoinment">{{'AppointmentCompletedOn' | translateOrgSpecific}}
-            {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
-          <label *ngIf="!data.isAppoinment && !data.caseactionId">{{'CaseNoteOn' | translateOrgSpecific}}
-            {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
-          <label *ngIf="data.caseactionId > 0">{{'AssistanceNoteOn' | translateOrgSpecific}}
-            {{data.noteDate | date:'MMMM dd, yyyy hh:mm a'}}</label>
-          <div>
-            <label> {{'CreateBy' | translateOrgSpecific}}: {{data.firstName}} {{data.lastName}}</label>
-          </div>
-
-          <div>
-            <label>{{'Notes' | translateOrgSpecific}} : {{data.notes}}</label>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="tab-pane fade" id="assistance" role="tabpanel" aria-labelledby="assistance-tab">
-        <div class="addNotesBtn">
-          <button class="btn btn-apportis-primary-theme " style="margin-left: 5px;" (click)="addAction()"
-            [disabled]="isButtonDisabled || caseId == 0">{{'Assistance' | translateOrgSpecific}}</button>
-        </div>
-
-        <div *ngIf="assistanceHistory.length == 0">
-          {{'NoRecordsFound' | translateOrgSpecific}}
-        </div>
-        <div *ngFor="let data of assistanceHistory; index as i" style="margin-top: 15px;">
-          <div class="row">
-            <div class="col-md-4">
-              <label>{{'AssistanceNoteOn' | translateOrgSpecific}}</label>
-            </div>
-            <div class="col-md-8">
-              <label>: {{data.createTs | date:'MMMM dd, yyyy hh:mm a'}}</label>
-            </div>
-
-          </div>
-          <div class="row">
-            <div class="col-md-4">
-              <label>{{'AssistanceAddedBy' | translateOrgSpecific}}</label>
-            </div>
-            <div class="col-md-8">
-              <label>: {{data.username}}</label>
-            </div>
-
-          </div>
-          <div class="row">
-            <div class="col-md-4">
-              <label>{{'Category' | translateOrgSpecific}}</label>
-            </div>
-            <div class="col-md-8">
-              <label>: {{data.actionTypeName}}</label>
-            </div>
-
-          </div>
-          <div class="row" *ngIf="data.actionName">
-            <div class="col-md-4">
-              <label>{{'Assistance' | translateOrgSpecific}}</label>
-            </div>
-            <div class="col-md-8">
-              <label>: {{data.actionName}}</label>
-              <div><label *ngIf="data.remarks" style="padding-left: 5px;"> {{data.remarks}}</label></div>
+              <div class="col-md-8">
+                <label>: {{data.createTs | date:'MMMM dd, yyyy hh:mm a'}}</label>
+              </div>
 
             </div>
-
-          </div>
-          <div class="row" *ngIf="data.agencyname">
-            <div class="col-md-4">
+            <div class="row">
+              <div class="col-md-4">
+                <label>{{'AssistanceAddedBy' | translateOrgSpecific}}</label>
+              </div>
+              <div class="col-md-8">
+                <label>: {{data.username}}</label>
+              </div>
 
             </div>
-            <div class="col-md-8">
-              <label style="padding-left: 5px;">{{data.agencyname}}</label>
-            </div>
+            <div class="row">
+              <div class="col-md-4">
+                <label>{{'Category' | translateOrgSpecific}}</label>
+              </div>
+              <div class="col-md-8">
+                <label>: {{data.actionTypeName}}</label>
+              </div>
 
-          </div>
-          <div class="row" *ngIf="data.notes">
-            <div class="col-md-4">
-              <label>Note</label>
             </div>
-            <div class="col-md-8">
-              <label style="padding-left: 5px;">: {{data.notes}}</label>
+            <div class="row" *ngIf="data.actionName">
+              <div class="col-md-4">
+                <label>{{'Assistance' | translateOrgSpecific}}</label>
+              </div>
+              <div class="col-md-8">
+                <label>: {{data.actionName}}</label>
+                <div><label *ngIf="data.remarks" style="padding-left: 5px;"> {{data.remarks}}</label></div>
+
+              </div>
+
+            </div>
+            <div class="row" *ngIf="data.agencyname">
+              <div class="col-md-4">
+
+              </div>
+              <div class="col-md-8">
+                <label style="padding-left: 5px;">{{data.agencyname}}</label>
+              </div>
+
+            </div>
+            <div class="row" *ngIf="data.notes">
+              <div class="col-md-4">
+                <label>Note</label>
+              </div>
+              <div class="col-md-8">
+                <label style="padding-left: 5px;">: {{data.notes}}</label>
+              </div>
+
             </div>
 
           </div>
@@ -338,10 +341,8 @@
         </div>
 
       </div>
-
     </div>
   </div>
-</div>
 </div>
 
 
@@ -355,8 +356,8 @@
       <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
         (click)="close()">{{'Confirm' | translateOrgSpecific}}</button>
       <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-        class="btn btn-apportis-primary-theme btn-block" appTeme
-        (click)="cancelClose()">{{'Cancel' | translateOrgSpecific}}</button>
+        class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelClose()">{{'Cancel' |
+        translateOrgSpecific}}</button>
     </div>
   </div>
 </div>

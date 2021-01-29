@@ -32,8 +32,8 @@ export class InvitePopupComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    if(this.data)
-    this.sessionId = this.data.sessionId;
+    if (this.data)
+      this.sessionId = this.data.sessionId;
     this.s_id = this.data.s_id;
     if (this.data.uniqueId != undefined)
       this.uniqueId = this.data.uniqueId
@@ -45,17 +45,9 @@ export class InvitePopupComponent implements OnInit {
     this.inviteForm = this.fb.group({
       'name': new FormControl(this.inviteinfo.name, [Validators.required]),
       'email': new FormControl(this.inviteinfo.email, [Validators.required, Validators.email]),
-      
-
-
     })
   }
   get f() { return this.inviteForm.controls; }
-
-  
-
-
-
 
   getInvitedPatientsList() {
 
@@ -73,11 +65,11 @@ export class InvitePopupComponent implements OnInit {
 
   invite() {
     this.inviteinfo;
-if((this.email == undefined || this.email == null || this.email == "") && (this.name == undefined || this.name == null || this.name == "" )){
-  this.notifier.notify('error', this.translateOrgSpecific.transform("PleaseEnterEmailAndName"));
+    if ((this.email == undefined || this.email == null || this.email == "") && (this.name == undefined || this.name == null || this.name == "")) {
+      this.notifier.notify('error', this.translateOrgSpecific.transform("PleaseEnterEmailAndName"));
 
-}
-   else if (this.email == undefined || this.email == null || this.email == "") {
+    }
+    else if (this.email == undefined || this.email == null || this.email == "") {
       this.notifier.notify('error', this.translateOrgSpecific.transform("PleaseEnterValidEmailMsg"));
     }
     else if (this.name == undefined || this.name == null || this.name == "") {
@@ -101,7 +93,6 @@ if((this.email == undefined || this.email == null || this.email == "") && (this.
       });
 
     }
-
 
   }
 

@@ -7,7 +7,6 @@
   transition: all 0.5s;
 }
   .align{
-    /* height: 35px; */
     padding: 0 4px; 
     vertical-align: middle;
     color:#ffffff;
@@ -109,8 +108,6 @@ a:hover{
   overflow-y: auto;
 }
 .videoInfo {
-  /* width: 75%; */
-  /* margin-top: 65px; */
   width: 100%;
   height: calc(100vh - 65px);
   position: absolute;
@@ -124,22 +121,12 @@ a:hover{
 
 .videoInfoFullView{
 width: 100%;
-/* margin-top: 65px; */
 height: calc(100vh - 65px);
 position: absolute;
 transition: all 0.5s;
 padding-left: 0px;
 padding-right: 0px;
 }
-/* 
-#videoInfoo{
-  width: 100%;
-  height: calc(100vh - 65px);
-  position: absolute;
-  transition: all 0.5s;
-  padding-left: 0px;
-  padding-right: 0px;
-} */
 
 .timer-alignment{
   float: right;
@@ -149,8 +136,6 @@ padding-right: 0px;
   color: var(--background-primary)!important; 
   text-decoration: underline!important;
   padding-top: 4px;
-  /* padding-bottom: 0.5rem!important; */
-
 }
 
 :host >>>.OT_publisher .OT_edge-bar-item, .OT_subscriber .OT_edge-bar-item {
@@ -206,7 +191,6 @@ textarea:focus {
   font-size: 14px;
 }
 
-
 @media not all and (min-resolution:.001dpcm)
 { @supports (-webkit-appearance:none) {
 
@@ -226,7 +210,6 @@ textarea:focus {
   font-size: 12px!important;
 }
 ::ng-deep .modalstyle .modal-lg{
-  /* max-width: calc(100vw - 500px); */
   width: 700px!important;
   height: 690px!important;
 
@@ -238,16 +221,12 @@ textarea:focus {
   width: 700px!important;
  
 }
-/* .my-class .modal-dialog { 
-     max-width: 80%;
-     width: 80%;
-} */
+
 .invitepopup .modal-lg{
 max-height: 80px;
 }
 
 ::ng-deep .invitestyle .modal-lg{
-  /* max-width: calc(100vw - 500px); */
   width: 580px!important;
 }
 
@@ -277,11 +256,6 @@ max-height: 80px;
   font-size:18px;
   cursor: pointer;
 }
-
-
-
-
-
 @media (min-width: 576px){
 
   ::ng-deep .modal-dialog {

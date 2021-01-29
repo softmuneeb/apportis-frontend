@@ -121,7 +121,6 @@
   
     .highlight {
       background-color: rgb(205, 208, 214);
-      /* color: #ffffff; */
     }
   
     .caseDisp:hover {
@@ -131,7 +130,6 @@
     .caseDisp{
       padding-left: 15px; 
       cursor: pointer;
-      /* margin-top: 10px; */
       padding-right: 10px;
       border-bottom: 1px solid rgb(241, 240, 240);
       padding-bottom: 15px;

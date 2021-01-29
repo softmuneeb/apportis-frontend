@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { UserService } from 'src/app/user/user.service';
@@ -17,9 +17,7 @@ import { NotifierService } from 'angular-notifier';
 import { CommonTokboxViewerComponent } from 'src/app/common/common-tokbox/common-tokbox-viewer/common-tokbox-viewer.component';
 import { InvitePopupComponent } from '../invite-popup/invite-popup.component';
 import { DatePipe } from '@angular/common';
-import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-import { AddNotePopupComponent } from 'src/app/common/add-note-popup/add-note-popup.component';
 declare var $: any;
 
 @Component({
@@ -84,9 +82,7 @@ export class ClinicianComponent implements OnInit {
     private datepipe: DatePipe,
     private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
-
   ngOnInit() {
-
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
       if (info.isCaseManagement) {
@@ -102,13 +98,7 @@ export class ClinicianComponent implements OnInit {
       this.role = info.roles[0];
 
       this.profileImageUrl = info.profileImageUrl;
-
-
       this.userService.CurrentUser = info;
-
-      // if (this.apportisHubservice.connected == undefined || this.apportisHubservice.connected == null) {
-      //   this.apportisHubservice.iniitializeHub();
-      // }
     });
     this.getOrganizationDetails();
     this.themeService.orgLogoImageUrl.subscribe(logo => {
@@ -120,16 +110,14 @@ export class ClinicianComponent implements OnInit {
         /// update user connection - status
         this.userService.updateUserConnection().subscribe((info: any) => {
         });
-
         if (params['name'] != 'undefined' && params['name'] != undefined) {
           this.name = params['name'];
-
         }
         else {
           this.name = "";
         }
 
-        if (params['s_id'] != 'undefined' && params['s_id'] != undefined  && params['s_id'] != 0) {
+        if (params['s_id'] != 'undefined' && params['s_id'] != undefined && params['s_id'] != 0) {
           this.s_id = params['s_id']
 
           //set db sessionId into 

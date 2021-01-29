@@ -110,13 +110,10 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
         //hide laoding spinner
         this.userService.isSpinnerHide.next(true);
         this.checkInInfo();
-
       }
     );
 
   }
-
-
   getCaseListForPatient(type: string = "") {
     this.appointmentService.getCaseListForPatient().subscribe(
       (data: any) => {
@@ -355,8 +352,6 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
         }
         else {
           this.GetCurrentPosition();
-
-
         }
       }
     });
@@ -371,7 +366,6 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
       this.msgbox.alert('', this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"));
     }
   }
-
 
   private sendConnect(position) {
     var latitude = 0;

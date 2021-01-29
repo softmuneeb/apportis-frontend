@@ -10,7 +10,6 @@ import { areRangesOverlapping } from 'date-fns';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Constants } from 'src/app/app.constants';
 import { ClinicHoursService } from '../clinic-hours.service';
-
 declare var jQuery;
 
 @Component({
@@ -59,8 +58,6 @@ export class ClinicAvailabilityComponent implements OnInit {
     , public datepipe: DatePipe
     , private notifier: NotifierService
     , private clinicHourService: ClinicHoursService
-    , private route: ActivatedRoute
-    , private router: Router
     , private orgSpecificPipe: TranslateOrgSpecificPipe) { }
 
   ngOnInit() {

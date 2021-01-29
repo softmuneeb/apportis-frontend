@@ -35,7 +35,7 @@
     </div>
     <div class="col-md-6">
       <div style="font-size: 14px;">
-        <div class="row bottom-space" >
+        <div class="row bottom-space">
           <div class="col-md-12" style="text-align: left;">
             <label for="clinic">{{'Clinic' | translateOrgSpecific}} :</label>
           </div>
@@ -80,11 +80,13 @@
   <hr>
 
   <div class="row" style="margin-top:20px;">
-    <div  style="padding-right: 50px!important;" [ngClass]="{'col-md-6': !is_UniversityorSchoolOrg ,'col-md-5': is_UniversityorSchoolOrg}">
+    <div style="padding-right: 50px!important;"
+      [ngClass]="{'col-md-6': !is_UniversityorSchoolOrg ,'col-md-5': is_UniversityorSchoolOrg}">
       <app-apportis-calendar [dateSelected]="dateSaved" (onSelectDate)="dateSelected($event)">
       </app-apportis-calendar>
     </div>
-    <div  style="margin-top: 12px;" [ngClass]="{'col-md-6': !is_UniversityorSchoolOrg ,'col-md-5': is_UniversityorSchoolOrg}">
+    <div style="margin-top: 12px;"
+      [ngClass]="{'col-md-6': !is_UniversityorSchoolOrg ,'col-md-5': is_UniversityorSchoolOrg}">
       <div style="padding-left: 40px;">
         <div *ngIf="schedules.length>0" class="schedule_main">
           <div class="schedule" *ngFor="let schedule of schedules">
@@ -104,7 +106,8 @@
         </div>
       </div>
     </div>
-    <div class=" form-group" [ngClass]="{'col-md-2': is_UniversityorSchoolOrg}" style="font-size: 10px;" *ngIf="is_UniversityorSchoolOrg">
+    <div class=" form-group" [ngClass]="{'col-md-2': is_UniversityorSchoolOrg}" style="font-size: 10px;"
+      *ngIf="is_UniversityorSchoolOrg">
       <div style="float: left; padding-top: 3px; padding-right: 7px;">
         <input type="checkbox" name="virtual" [(ngModel)]="isVirtual" class="chk-box regular-checkbox">
       </div>
@@ -126,9 +129,9 @@
           {{'On' | translateOrgSpecific}} {{selectedDate | date:'d MMM, y'}}
           {{time}}</label>
       </div>
-      <div class="col-md-2 padding-bottom-btn" >
-        <button class="btn btn-apportis-primary-theme" style="float: right;"
-          (click)="onConfirm()">{{'Confirm' | translateOrgSpecific}}</button>
+      <div class="col-md-2 padding-bottom-btn">
+        <button class="btn btn-apportis-primary-theme" style="float: right;" (click)="onConfirm()">{{'Confirm' |
+          translateOrgSpecific}}</button>
       </div>
     </div>
   </div>

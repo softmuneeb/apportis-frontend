@@ -14,7 +14,6 @@
   text-align: right;
   margin-top: 10px;
   margin-bottom: 25px;
-  /* padding-right: 1.5rem; */
 }
 
 .card-data {
@@ -77,7 +76,6 @@
 
 
         .label-change {
-          /* background: var(--background-primary); */
           background: grey;
         }
         

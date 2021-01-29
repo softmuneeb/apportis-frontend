@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { UserService } from 'src/app/user/user.service';
@@ -95,7 +95,6 @@ export class CaseManagementVideoComponent implements OnInit {
             this.username = this.username.substring(0, 35);
           }
           this.role = info.roles[0];
-          // this.role=this.translateOrgSpecific.transform(this.role);
 
           this.profileImageUrl = info.profileImageUrl;
     
@@ -288,21 +287,14 @@ export class CaseManagementVideoComponent implements OnInit {
   
             $("#videoInfo").css("width", "50%");
             $("#profileInfo").css("width", "50%"); 
-            // $("#navInfo").css("margin-right", "-260px");
-            // $("#navInfo").css("right", "260px");
             $('#leftslide1').hide();
             $(".timer-alignment").css("float", "right");
             $("#profileInfo").css("display","block")
-            // $("#rowheader").css("display","block")
           });
           $('#rightslide1').click(function () {
-       
             $("#profileInfo").css("width", "0");
-            // $("#navInfo").css("margin-right", "0");
-            // $("#navInfo").css("right", "0");
             $("#videoInfo").css("width", "100%");
             $(".timer-alignment").css("float", "left");
-    
             $('#leftslide1').show();
           });
           

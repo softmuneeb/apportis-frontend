@@ -3,10 +3,6 @@
     <span>{{'WaitingRoom' | translateOrgSpecific}}</span>
   </div>
 </div>
-
-
-
-
 <div class="container-fluid label-font-size" style="padding-top: 10px;">
   <div class="row" *ngIf="!is_availabel_checkininfo">
     <div class="col-md-3 form-group">
@@ -65,9 +61,6 @@
     </div>
 
   </div>
-
-
-
 
   <div class="row" *ngIf="is_availabel_checkininfo && !isCaseManagement">
 
@@ -140,6 +133,4 @@
     </div>
   </div>
 </div>
-
-
 <app-msg-box #msgbox></app-msg-box>

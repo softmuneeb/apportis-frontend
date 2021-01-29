@@ -9,14 +9,12 @@ import { Constants } from 'src/app/app.constants';
 import { UserService } from 'src/app/user/user.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
-
 @Component({
   selector: 'app-patient-registration',
   templateUrl: './patient-registration.component.html',
   styleUrls: ['./patient-registration.component.css']
 })
 export class PatientRegistrationComponent implements OnInit {
-
   
   @Output() saveclickEvent = new EventEmitter<any>();
   public appuserId: number;
@@ -36,7 +34,6 @@ export class PatientRegistrationComponent implements OnInit {
     }
 
   ngOnInit() {
-
     this.patientRegisterform = this.fb.group({
       firstName: new FormControl(null, Validators.required),
       lastName: new FormControl(null, Validators.required),
@@ -58,7 +55,6 @@ export class PatientRegistrationComponent implements OnInit {
  
   }
 
-  
   get f() { return this.patientRegisterform.controls; }
 
   public savePatient() {
@@ -67,7 +63,6 @@ export class PatientRegistrationComponent implements OnInit {
       this.userInfo = new UserInfo();
     this.userInfo.firstName = f.firstName;
     this.userInfo.lastName = f.lastName;
-
     this.userInfo.address = new AddressInfo();
     this.userInfo.phone = f.phone;
     if(this.userInfo.phone != null && this.userInfo.phone != undefined){
@@ -98,12 +93,7 @@ export class PatientRegistrationComponent implements OnInit {
       }
     })
   }
-
-
   onClose(){
     this.activeModal.close();
   }
-
-  
-
 }

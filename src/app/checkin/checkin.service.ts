@@ -24,8 +24,6 @@ export class CheckinService {
 
   }
 
-
-
   getCheckInInfo(patientId,waitingroomlevel) {
     return this.http.get(this.baseUrl + '/waitingroom/info?patientId='+patientId +"&wrlt="+waitingroomlevel);
   }
@@ -43,9 +41,6 @@ export class CheckinService {
     
   }
 
-  // getclinicSchedule(curDate){
-  //   return this.http.post(this.baseUrl + "/waitingroom/clinicScheduleCheck",curDate);
-  // }
 
   getclinicScheduleData(data){
     return this.http.post(this.baseUrl + "/waitingroom/clinicScheduleData", data);

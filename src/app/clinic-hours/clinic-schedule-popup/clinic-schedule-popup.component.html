@@ -15,7 +15,7 @@
 
     <div class="form-group" style="font-size:13px;margin-top:18px;">
         <div style="width:25%;display:inline-block;">
-            <label>{{ 'From' | translateOrgSpecific  }}:</label>
+            <label>{{ 'From' | translateOrgSpecific }}:</label>
             <ejs-dropdownlist [dataSource]='times' [(ngModel)]="startTime" [fields]="{ text: 'name', value: 'value' }"
                 [placeholder]="'Time'" [disabled]="isExist"></ejs-dropdownlist>
         </div>
@@ -29,7 +29,7 @@
     </div>
     <div *ngIf="showMessage">
         <span style="color:red;">
-            {{ 'EndTimeGreaterThanStartTime' | translateOrgSpecific  }} </span>
+            {{ 'EndTimeGreaterThanStartTime' | translateOrgSpecific }} </span>
     </div>
 
     <div *ngIf="showOverlappingMessage">
@@ -40,12 +40,12 @@
 
     <div [ngStyle]="{'marginTop': (!showMessage && !showOverlappingMessage)?'40px':'10px'}" style="text-align: right;">
         <div style="display:inline-block;width:54px;">
-            <button class="btn btn-apportis-primary-theme btn-block"
-                (click)="addSchedule()">{{ 'Add' | translateOrgSpecific  }}</button>
+            <button class="btn btn-apportis-primary-theme btn-block" (click)="addSchedule()">{{ 'Add' |
+                translateOrgSpecific }}</button>
         </div>
         <div style="display:inline-block;width:54px;margin-left:10px;">
-            <button class="btn btn-apportis-primary-theme btn-block"
-                (click)="closeSchedule()">{{ 'Close' | translateOrgSpecific  }}</button>
+            <button class="btn btn-apportis-primary-theme btn-block" (click)="closeSchedule()">{{ 'Close' |
+                translateOrgSpecific }}</button>
         </div>
     </div>
 </div>

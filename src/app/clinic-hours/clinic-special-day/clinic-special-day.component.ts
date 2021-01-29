@@ -17,7 +17,7 @@ import { ClinicSchedulePopupComponent } from '../clinic-schedule-popup/clinic-sc
   styleUrls: ['./clinic-special-day.component.css']
 })
 export class ClinicSpecialDayComponent implements OnInit {
-  delete_content_name:string;
+  delete_content_name: string;
   @Input('clinic')
   set clinic(clinic: any) {
     if (clinic > 0) {
@@ -210,30 +210,30 @@ export class ClinicSpecialDayComponent implements OnInit {
         if (data.holidayError && data.holidayError != "") {
 
           if (data.specialDayId > 0) {
-            this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotcreateaholidayon") +"  "+this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + " ,"+this.orgSpecificPipe.transform("SinceParticpiantsarealreadycheckedintothewaitingroom") );
+            this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotcreateaholidayon") + "  " + this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + " ," + this.orgSpecificPipe.transform("SinceParticpiantsarealreadycheckedintothewaitingroom"));
 
           }
           else {
-            this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotcreateaholidayon") +"  "+this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + " ,"+this.orgSpecificPipe.transform("SinceParticpiantsarealreadycheckedintothewaitingroom") );
-            
+            this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotcreateaholidayon") + "  " + this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + " ," + this.orgSpecificPipe.transform("SinceParticpiantsarealreadycheckedintothewaitingroom"));
+
           }
 
 
         }
         else if (data.specialDayError && data.specialDayError != "") {
           if (data.specialDayId > 0) {
-            this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannoteditthespecialdayon") +"  "+this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy') + " ,"+this.orgSpecificPipe.transform("SinceParticpiantsarealreadycheckedintothewaitingroom") );
+            this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannoteditthespecialdayon") + "  " + this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy') + " ," + this.orgSpecificPipe.transform("SinceParticpiantsarealreadycheckedintothewaitingroom"));
 
           }
           else {
-            this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotcreateaspecialdayon") +"  "+this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy') + " ,"+this.orgSpecificPipe.transform("SinceParticpiantsarealreadycheckedintothewaitingroom") );
+            this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotcreateaspecialdayon") + "  " + this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy') + " ," + this.orgSpecificPipe.transform("SinceParticpiantsarealreadycheckedintothewaitingroom"));
 
           }
         }
         else {
 
           this.clearSpecialDay();
-          this.loadSpecialDays(this.clinicId);   
+          this.loadSpecialDays(this.clinicId);
         }
       });
     }
@@ -277,7 +277,7 @@ export class ClinicSpecialDayComponent implements OnInit {
   }
   public deleteSpecialDay(specialDay, e) {
     e.stopPropagation();
-    this.delete_content_name="("+specialDay.name+") ?";
+    this.delete_content_name = "(" + specialDay.name + ") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = specialDay.specialDayId;
   }

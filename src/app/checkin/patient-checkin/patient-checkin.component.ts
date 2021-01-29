@@ -1,6 +1,6 @@
 
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { Routes, RouterModule, Router } from '@angular/router';
+import {  Router } from '@angular/router';
 import { AdminService } from 'src/app/user/admin.service';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { UserService } from 'src/app/user/user.service';
@@ -11,9 +11,8 @@ import { checkininfo } from '../checkin-info';
 import { NotifierService } from 'angular-notifier';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-import { BehaviorSubject, Observable, Subscription } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.component';
 import { DatePipe } from '@angular/common';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { PatientService } from 'src/app/patient/patient.service';
@@ -84,8 +83,6 @@ export class PatientCheckinComponent implements OnInit {
     this.getclinicSchedule();
 
   }
-
-
   getclinicSchedule() {
     this.clinicianPlaceHolder = this.translateOrgSpecific.transform("SelectClinician");
     this.getOrganisationDetails();

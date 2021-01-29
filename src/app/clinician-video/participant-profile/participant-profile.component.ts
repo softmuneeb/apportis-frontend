@@ -26,7 +26,7 @@ export class ParticipantProfileComponent implements OnInit {
   age: number;
   gender: string;
   caseDetailsList: any[] = [];
-  caseDetails: any[]=[];
+  caseDetails: any[] = [];
   caseName: string;
   caseCode: string;
   caseNotes: any[] = [];
@@ -41,7 +41,7 @@ export class ParticipantProfileComponent implements OnInit {
   username: string;
   isCaseManagement: boolean = false;
   role: string;
-  orgLogoImageUrl:string;
+  orgLogoImageUrl: string;
   constructor(private router: Router
     , private modalService: NgbModal
     , private route: ActivatedRoute
@@ -77,7 +77,7 @@ export class ParticipantProfileComponent implements OnInit {
         this.username = this.username.substring(0, 35);
       }
       this.role = info.roles[0];
-      this.role=this.translateOrgSpecific.transform(this.role);
+      this.role = this.translateOrgSpecific.transform(this.role);
 
       this.profileImageUrl = info.profileImageUrl;
       this.userService.CurrentUser = info;
@@ -258,7 +258,6 @@ export class ParticipantProfileComponent implements OnInit {
     dialogRef.result.then((result) => {
       if (result && result.caseActionId) {
         this.notifier.notify('success', this.translateOrgSpecific.transform("AssistanceSavedSuccessfully"));
-        // this.refreshCaseList(this.caseId);
         this.getParicipantCaseDetails();
       }
     });

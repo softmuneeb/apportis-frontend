@@ -12,8 +12,7 @@ export class ClinicHoursComponent implements OnInit {
   clinic: number = 0;
   clinicList: any = [];
 
-  constructor(private adminService: AdminService
-    , private orgSpecificPipe: TranslateOrgSpecificPipe) { }
+  constructor(private adminService: AdminService) { }
 
   ngOnInit() {
     this.getClinicList();

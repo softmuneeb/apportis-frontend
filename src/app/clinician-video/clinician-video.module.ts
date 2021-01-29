@@ -15,7 +15,6 @@ import { PatientService } from '../patient/patient.service';
 import { ApportisCommonModule } from '../common/apportis.common.module';
 import { AvatarModule } from 'ngx-avatar';
 import { NgxTimerModule } from 'ngx-timer';
-// import { TooltipModule } from "ngx-tooltip";
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { PatientRegistrationComponent } from './patient-registration/patient-registration.component';
 import { BookAppointmentComponent } from './book-appointment/book-appointment.component';
@@ -55,7 +54,6 @@ import { RouterModule } from '@angular/router';
     AvatarModule,
     MatDividerModule,
     NgxTimerModule,
-    // TooltipModule,
     TooltipModule.forRoot(),
     NgbModule,
     MatDialogModule,

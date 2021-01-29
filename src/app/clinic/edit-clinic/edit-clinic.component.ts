@@ -7,9 +7,7 @@ import { AdminService } from 'src/app/user/admin.service';
 import { AddressInfo } from 'src/app/user/AddressInfo';
 import { ActivatedRoute } from '@angular/router';
 import { UserInfo } from 'src/app/user/UserInfo';
-import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { OrgAppointmentService } from 'src/app/org-appointment/org-appointment.service';
-import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { NotifierService } from 'angular-notifier';
 

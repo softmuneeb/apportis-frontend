@@ -3,8 +3,8 @@
   <a class="navbar-brand mr-auto" style="padding-top: 0.2rem; padding-bottom: .2rem;max-width:180px;height:54px;">
     <img *ngIf="role == 'System Admin'" src="../../assets/apportis-new-logo.png" alt="logo-dark"
       style="max-width: 100%;max-height: 100%;">
-    <img *ngIf="role != 'System Admin'" src={{orgLogoImageUrl}}
-      alt="logo-dark" style="max-width: 100%;max-height: 100%;">
+    <img *ngIf="role != 'System Admin'" src={{orgLogoImageUrl}} alt="logo-dark"
+      style="max-width: 100%;max-height: 100%;">
   </a>
   <div id="topMenuContent" class="navbar-collapse collapse">
 
@@ -48,8 +48,8 @@
     <ul class="nav nav-tabs" id="myTab" role="tablist" style="cursor: pointer !important;">
       <li class="nav-item" (click)="listClicked('basicInfo')">
         <a class="nav-link  heading" id="personalInfo-tab" data-toggle="tab" href="#personalInfo" role="tab"
-          [ngClass]="{'active': infotabClicked}" aria-controls="personalInfo"
-          aria-selected="true">{{'BasicInfo' | translateOrgSpecific}}</a>
+          [ngClass]="{'active': infotabClicked}" aria-controls="personalInfo" aria-selected="true">{{'BasicInfo' |
+          translateOrgSpecific}}</a>
       </li>
       <li class="nav-item" (click)="listClicked('generalQuestion')">
         <a class="nav-link heading" id="generalQuestion-tab" data-toggle="tab" href="#generalQuestion" role="tab"
@@ -58,8 +58,8 @@
       </li>
       <li class="nav-item" (click)="listClicked('Docs')">
         <a class="nav-link heading" id="documents-tab" data-toggle="tab" href="#documents" role="tab"
-          [ngClass]="{'active': doctabClicked}" aria-controls="documents"
-          aria-selected="false">{{'Documents' | translateOrgSpecific}}</a>
+          [ngClass]="{'active': doctabClicked}" aria-controls="documents" aria-selected="false">{{'Documents' |
+          translateOrgSpecific}}</a>
       </li>
 
 
@@ -74,8 +74,8 @@
             <div class="form-group required">
               <div class="row">
                 <div class="col-md-3 form-group required">
-                  <label class="control-label label-page "
-                    for="firstName">{{ 'FirstName' | translateOrgSpecific }}</label>
+                  <label class="control-label label-page " for="firstName">{{ 'FirstName' | translateOrgSpecific
+                    }}</label>
                 </div>
                 <div class="col-md-7 form-group">
                   <input name="firstName" type="text" required #firstName="ngModel"
@@ -164,8 +164,8 @@
               <div class="row rowaddo ">
                 <div class="col-md-11 " align='right'>
                   <div>
-                    <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
-                      (click)=cancel()>{{ 'Cancel' | translateOrgSpecific }}</button>
+                    <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit" (click)=cancel()>{{
+                      'Cancel' | translateOrgSpecific }}</button>
                     <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
                       [disabled]="!userForm.form.valid ||  (is_others_choice  && !othersReason)"
                       (click)="submit()">{{'Save' | translateOrgSpecific}}</button>
@@ -218,11 +218,11 @@
         <div class="row rowaddo " style="padding-bottom: 20px;padding-top: 10px;">
           <div class="col-md-6 " align='right'>
             <div>
-              <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
-                (click)=cancel()>{{ 'Cancel' | translateOrgSpecific }}</button>
+              <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit" (click)=cancel()>{{ 'Cancel' |
+                translateOrgSpecific }}</button>
               <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
-                [disabled]="  (is_others_choice  && !othersReason)"
-                (click)="submitGeneralquestions()">{{'Save' | translateOrgSpecific}}</button>
+                [disabled]="  (is_others_choice  && !othersReason)" (click)="submitGeneralquestions()">{{'Save' |
+                translateOrgSpecific}}</button>
 
             </div>
           </div>
@@ -234,7 +234,7 @@
         [ngClass]="{'active': doctabClicked,'show': doctabClicked}">
 
         <div class="container-fluid mt-3 row">
-    
+
           <div class="col-md-12 close-icon" style="text-align: end;">
             <div style="cursor: pointer !important ; float: right;">
               <a><i title="close" class="fas fa-times closebtn" (click)=cancel()
@@ -250,7 +250,7 @@
 
           </div>
 
-          <div class="col-md-12" >
+          <div class="col-md-12">
             <div class="container-fluid  table-responsive tabel-uniform-style">
               <table class="table table-striped table-sm ">
                 <thead>
@@ -262,8 +262,9 @@
                   </tr>
                 </thead>
                 <tbody>
-                  
-                  <tr *ngFor="let element of userDoclist | paginate: { itemsPerPage: 10, currentPage: currentpage}; let i = index">
+
+                  <tr
+                    *ngFor="let element of userDoclist | paginate: { itemsPerPage: 10, currentPage: currentpage}; let i = index">
                     <td class="col1"> {{element.documentTitle}} </td>
                     <td class=" col2"> {{element.description}}</td>
                     <td class=" col3"> {{element.category}}</td>
@@ -283,13 +284,14 @@
                   </tr>
                 </tbody>
               </table>
-              
-          <div *ngIf="userDoclist.length == 0" class="nodocumentsdiv col-md-11 ">
-            {{ 'NoRecordsFound' | translateOrgSpecific }}
-          </div>
-          <div style="text-align: right;" *ngIf="userDoclist.length > 0">    
-            <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
-          </div>
+
+              <div *ngIf="userDoclist.length == 0" class="nodocumentsdiv col-md-11 ">
+                {{ 'NoRecordsFound' | translateOrgSpecific }}
+              </div>
+              <div style="text-align: right;" *ngIf="userDoclist.length > 0">
+                <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event">
+                </pagination-controls>
+              </div>
             </div>
           </div>
         </div>
@@ -309,8 +311,8 @@
       <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
         (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
       <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-        class="btn btn-apportis-primary-theme btn-block" appTeme
-        (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
+        class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{ 'Cancel' |
+        translateOrgSpecific }}</button>
     </div>
   </div>
 </div>

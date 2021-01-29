@@ -1,15 +1,16 @@
 <nav class="navbar navbar-expand fixed-top px-3"
   style="padding:5px; box-shadow: 0 1px 1px 0px #ddd; background-color: #fff;">
   <a class="navbar-brand mr-auto" style="padding-top: 0.2rem; padding-bottom: .2rem;max-width:180px;height:54px;">
-    <img *ngIf="role == 'Patient' || role == 'System Admin' || role == 'ClientLabel'" src="../../assets/apportis-new-logo.png" alt="logo-dark"
-      style="max-width: 100%;max-height: 100%;">
-    <img *ngIf="role == ClinicianLabel || role == 'Organization Admin' || role == 'Clinic Admin' " src={{orgLogoImageUrl}}
-      alt="logo-dark" style="max-width: 100%;max-height: 100%;">
+    <img *ngIf="role == 'Patient' || role == 'System Admin' || role == 'ClientLabel'"
+      src="../../assets/apportis-new-logo.png" alt="logo-dark" style="max-width: 100%;max-height: 100%;">
+    <img *ngIf="role == ClinicianLabel || role == 'Organization Admin' || role == 'Clinic Admin' "
+      src={{orgLogoImageUrl}} alt="logo-dark" style="max-width: 100%;max-height: 100%;">
   </a>
   <div id="topMenuContent" class="navbar-collapse collapse">
 
     <div class="ml-auto">
-      <label *ngIf="showLinks" class="btnclass inviteLink" (click)="invitepopup()">{{'Invite' | translateOrgSpecific}}</label>
+      <label *ngIf="showLinks" class="btnclass inviteLink" (click)="invitepopup()">{{'Invite' |
+        translateOrgSpecific}}</label>
 
       <ul class="navbar-nav ml-auto" style="display: inline-block;">
 
@@ -25,14 +26,9 @@
               style="font-size:20px;vertical-align: super;"></i>
             <div class="d-none d-md-inline-block" style="display: inline-block;margin-left: 10px;">
               <div style="line-height: 1;"> {{username}}</div>
-              <div style="line-height: 1;font-size: 12px;">{{role |  translateOrgSpecific}}</div>
+              <div style="line-height: 1;font-size: 12px;">{{role | translateOrgSpecific}}</div>
             </div>
           </a>
-          <!-- <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
-            <a routerLink="/app/dashboard" class="dropdown-item" target="_blank">{{'MyDashboard' | translateOrgSpecific}}</a>
-            <a *ngIf="role != ClinicianLabel " routerLink="/app/user/profile" class="dropdown-item" target="_blank">{{'MyProfile' | translateOrgSpecific}}</a>
-            <a *ngIf="role == ClinicianLabel" routerLink="/app/user/clinician-profile" class="dropdown-item" target="_blank">{{'MyProfile' | translateOrgSpecific}}</a>
-          </div> -->
         </li>
       </ul>
     </div>
@@ -40,9 +36,6 @@
 </nav>
 <div id="home">
   <div class="border border-color container-fluid video-info-margin videoInfo" id="videoInfo">
-
-    <!-- <div class="border border-color container-fluid video-info-margin " #videoInfo> -->
-
     <div class="row" style="height: 30px;border-bottom: 1px solid #cfcfcf;">
       <div class="col-md-4">
         <span class="title-color fontstyle" style="padding-left:1rem!important;float: left;">
@@ -53,31 +46,37 @@
         </span>
 
       </div>
-  
+
 
       <div class="col-md-7 nopadding" style="padding-top: 0.25rem;text-align: right;font-size: 14px;">
 
         <label *ngIf="patientId==0"
-          style="margin-left: 2rem; font-weight: bold;color: red;float: left; padding-top: 4px!important;">{{'RequestCode' | translateOrgSpecific}} : {{secretCode}}</label>
+          style="margin-left: 2rem; font-weight: bold;color: red;float: left; padding-top: 4px!important;">{{'RequestCode'
+          | translateOrgSpecific}} : {{secretCode}}</label>
 
         <!-- <a class="btnclass" *ngIf="patientId==0" routerLink="editannouncement">Register</a> -->
         <!-- <a class="btnclass" *ngIf="patientdetails && patientId>0">Book an Appointment</a> -->
 
         <span *ngIf="showLinks">
-          <label class="btnclass" *ngIf="patientId==0" (click)="onRegister()">{{'Register' | translateOrgSpecific}}</label>
-          <label class="btnclass" *ngIf="appointmentDt == null && patientId>0 && !isCaseManagement" (click)="onBookAppointment()">{{'BookAnAppointment' | translateOrgSpecific}}</label>
-          
-          <a *ngIf="isCaseManagement" href="app/user/participant-profile/{{patientId}}" title="Participant Profile" target="_blank"> 
+          <label class="btnclass" *ngIf="patientId==0" (click)="onRegister()">{{'Register' |
+            translateOrgSpecific}}</label>
+          <label class="btnclass" *ngIf="appointmentDt == null && patientId>0 && !isCaseManagement"
+            (click)="onBookAppointment()">{{'BookAnAppointment' | translateOrgSpecific}}</label>
+
+          <a *ngIf="isCaseManagement" href="app/user/participant-profile/{{patientId}}" title="Participant Profile"
+            target="_blank">
             <label class="btnclass">
-             {{'ViewProfile' | translateOrgSpecific}}
-            </label> 
-     
-           </a> 
+              {{'ViewProfile' | translateOrgSpecific}}
+            </label>
+
+          </a>
 
         </span>
 
-        <span class="nextlbl" *ngIf="appointmentDt && !isCaseManagement && showLinks">{{'NextAppointment' | translateOrgSpecific}}
-          {{patientdetails.appointmentDt | date:'d MMM yyyy'}} {{patientdetails.startTime}} {{'To' | translateOrgSpecific}}
+        <span class="nextlbl" *ngIf="appointmentDt && !isCaseManagement && showLinks">{{'NextAppointment' |
+          translateOrgSpecific}}
+          {{patientdetails.appointmentDt | date:'d MMM yyyy'}} {{patientdetails.startTime}} {{'To' |
+          translateOrgSpecific}}
           {{patientdetails.endTime}}</span>&nbsp;
         <a class="grid-link mr-2" *ngIf="appointmentDt && !isCaseManagement && showLinks">
           <span class="grid-icon"><i class="fas fa-edit" aria-hidden="true" (click)="onBookAppointment()"></i></span>
@@ -94,8 +93,8 @@
 
     <div class="row video-info-height">
       <div class="col-md-12">
-        <app-common-tokbox [sessionId]="sessionId" [s_id]="s_id" [waitingRoomId]="waitingRoomId" (callConnect)="onCallConnect($event)"
-           [name]="name" [patientId]="patientId" #videocall>
+        <app-common-tokbox [sessionId]="sessionId" [s_id]="s_id" [waitingRoomId]="waitingRoomId"
+          (callConnect)="onCallConnect($event)" [name]="name" [patientId]="patientId" #videocall>
         </app-common-tokbox>
         <!-- <app-video-viewer [sessionId]="sessionId"> </app-video-viewer> -->
       </div>
@@ -145,7 +144,7 @@
               </a>
             </div>
             <div id="collapseTwo" class="collapse" data-parent="#accordion">
-              <div class="card-body" >
+              <div class="card-body">
                 <div *ngIf="locationdetails">
                   <div *ngIf=" locationdetails.emergencyInfo.length>0">
                     <div class="container" *ngFor="let contact of locationdetails.emergencyInfo">
@@ -161,19 +160,19 @@
                             {{contact.value}}
                           </div>
                         </div>
-  
+
                       </div>
                     </div>
                   </div>
                 </div>
-           
+
                 <div class="card-body" *ngIf="!locationdetails || locationdetails.emergencyInfo.length==0">
-                 {{'NoRecordsFound' | translateOrgSpecific}}
+                  {{'NoRecordsFound' | translateOrgSpecific}}
                 </div>
               </div>
-              </div>
-
             </div>
+
+          </div>
 
           <div class="card" *ngIf="!isCaseManagement">
             <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
@@ -187,33 +186,33 @@
             <div id="collapseFive" class="collapse" data-parent="#accordion">
               <div class="card-body">
                 <div *ngIf="patientdetails">
-                <div>
                   <div>
-                    <span *ngIf="patientdetails.emergencyContact">
-                      {{patientdetails.emergencyContact}}
-                    </span>
+                    <div>
+                      <span *ngIf="patientdetails.emergencyContact">
+                        {{patientdetails.emergencyContact}}
+                      </span>
+                    </div>
+                    <div>
+                      <span *ngIf="patientdetails.emergencyPhone">
+                        {{patientdetails.emergencyPhone | tel}}
+                      </span>
+                    </div>
+                    <div *ngIf="patientdetails.emergencyRelation ">
+                      <label>{{'Relation' | translateOrgSpecific}}: </label> {{patientdetails.emergencyRelation}}
+
+                    </div>
+
                   </div>
-                 <div>
-                  <span *ngIf="patientdetails.emergencyPhone">              
-                    {{patientdetails.emergencyPhone | tel}}                
-                  </span>
-                 </div>
-               <div *ngIf="patientdetails.emergencyRelation ">
-                 <label>{{'Relation' | translateOrgSpecific}}: </label>  {{patientdetails.emergencyRelation}}
-               
-               </div>
-               
+                  <div class="card-body" *ngIf="!patientdetails.emergencyPhone && !patientdetails.emergencyContact">
+                    {{'NoRecordsFound' | translateOrgSpecific}}
+                  </div>
                 </div>
-                <div class="card-body" *ngIf="!patientdetails.emergencyPhone && !patientdetails.emergencyContact">
-                  {{'NoRecordsFound' | translateOrgSpecific}}
-                </div>
-              </div>
               </div>
 
             </div>
           </div>
-          
-          <div class="card" *ngIf="patientdetails && patientId>0" >    
+
+          <div class="card" *ngIf="patientdetails && patientId>0">
             <div class="card-link card-header card-back-color" style="cursor: pointer; " data-toggle="collapse"
               href="#collapseThree">
               <a class="card-back-color">
@@ -223,27 +222,28 @@
                 href="#collapseThree"></i>
             </div>
 
-            <div id="collapseThree" class="collapse" data-parent="#accordion" style="overflow-y: scroll; overflow-x: hidden;">
+            <div id="collapseThree" class="collapse" data-parent="#accordion"
+              style="overflow-y: scroll; overflow-x: hidden;">
               <div class="card-body" style="height: 140px;padding-top:10px!important;padding-bottom:10px!important;">
                 <span>
                   {{patientdetails.displayName}}<br>
-                <label>
-                  <label *ngIf="patientdetails.address1 != '' ">  {{patientdetails.address1}} </label>
-                  <label *ngIf="patientdetails.address2 != '' ">  ,{{patientdetails.address2}} </label>
+                  <label>
+                    <label *ngIf="patientdetails.address1 != '' "> {{patientdetails.address1}} </label>
+                    <label *ngIf="patientdetails.address2 != '' "> ,{{patientdetails.address2}} </label>
 
-                </label> <br>
-              
-                <label>
-                  <label *ngIf="patientdetails.city != '' ">  {{patientdetails.city}} </label>
-                  <label *ngIf="patientdetails.state != '' ">  ,{{patientdetails.state}} </label>
-                  <label *ngIf="patientdetails.zipCode != '' ">  ,{{patientdetails.zipCode}} </label>
+                  </label> <br>
 
-                </label> <br>
-                  {{patientdetails.email}}<br>                  
+                  <label>
+                    <label *ngIf="patientdetails.city != '' "> {{patientdetails.city}} </label>
+                    <label *ngIf="patientdetails.state != '' "> ,{{patientdetails.state}} </label>
+                    <label *ngIf="patientdetails.zipCode != '' "> ,{{patientdetails.zipCode}} </label>
+
+                  </label> <br>
+                  {{patientdetails.email}}<br>
                   {{patientdetails.phone | tel}}<br>
                 </span>
                 <span *ngIf="!patientdetails">
-                 {{'NoRecordsFound' | translateOrgSpecific}}
+                  {{'NoRecordsFound' | translateOrgSpecific}}
                 </span>
               </div>
             </div>
@@ -278,8 +278,7 @@
                           </span>
                         </ng-template>
 
-                        <div class="col" style="font-size: 14px;padding-bottom: 0.25rem;"
-                          [ngbTooltip]="toolTipContent">
+                        <div class="col" style="font-size: 14px;padding-bottom: 0.25rem;" [ngbTooltip]="toolTipContent">
                           {{ notes.note | slice:0:50 }}{{ notes.note.length > 50 ? '...' : '' }}
                         </div>
                         <div class="col-xs" *ngIf="notes.sessionId == s_id"
@@ -309,12 +308,14 @@
                   <div class="col" style="padding-right: 0px!important;">
                     <div class="row">
                       <div class="col">
-                        <textarea class="form-control" rows="2" [(ngModel)]="notes" [readonly]="isReadonly" (ngModelChange)="textAreaEmpty()"></textarea>
+                        <textarea class="form-control" rows="2" [(ngModel)]="notes" [readonly]="isReadonly"
+                          (ngModelChange)="textAreaEmpty()"></textarea>
                       </div>
                     </div>
                     <div class="row" style="font-size: 14px;padding-top: 0.25rem;padding-bottom: 0.7rem">
                       <div class="col" style="text-align: right;padding-top: 6px;">
-                        <button (click)=saveNotes() class="btn btn-sm btn-apportis-tertiary" [disabled]=isNotesEmpty>{{'Save' | translateOrgSpecific}}
+                        <button (click)=saveNotes() class="btn btn-sm btn-apportis-tertiary"
+                          [disabled]=isNotesEmpty>{{'Save' | translateOrgSpecific}}
 
                         </button>
                       </div>
@@ -326,13 +327,13 @@
 
             </div>
           </div>
-   
+
         </div>
 
       </div>
 
     </div>
- 
-  
+
+
   </div>
 </div>
