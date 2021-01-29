@@ -5,7 +5,6 @@ import { ResourceCategoryDto } from './resource-categoryDto';
 import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { UserService } from '../user/user.service';
-import { constants } from 'os';
 import { Constants } from '../app.constants';
 
 @Component({
@@ -28,8 +27,8 @@ export class ResourceCategoryListComponent implements OnInit {
   public categoryInfo = new ResourceCategoryDto;
   isCategoryFromSystem: boolean = false;
   resourceCategoryFromSystemId: number = 0;
-delete_content_name:string;
-public currentpage: any;
+  delete_content_name: string;
+  public currentpage: any;
   constructor(private resourceCategory: ResourceCategoryListService,
     private modalService: NgbModal,
     private notifier: NotifierService,
@@ -40,14 +39,13 @@ public currentpage: any;
     this.checkCaseManagementOrgansation();
     this.getResourceCategoryTypeList();
     this.getResourceCategoryList();
-
   }
+
   checkCaseManagementOrgansation() {
     if (this.userService.CurrentUser) {
       if (this.userService.CurrentUser.isCaseManagement) {
         this.isCaseManagement = true
       }
-
     }
     else {
       let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
@@ -57,10 +55,9 @@ public currentpage: any;
           userLoaded.unsubscribe();
         }
       })
-
     }
-
   }
+
   getResourceCategoryList() {
     this.resourceCategory.getResourcecategoryList().subscribe((list: any) => {
       if (list) {
@@ -68,39 +65,32 @@ public currentpage: any;
       }
     });
   }
+
   getResourceCategoryTypeList() {
     this.resourceCategory.getResourceCategoryTypeList().subscribe((list: any) => {
       if (list) {
-
         this.resourceCategoryTypes = list;
         let found = this.resourceCategoryTypes.find(ele => ele.value == Constants.InternalDocType);
         if (!this.isCaseManagement) {
           this.Type = found.codeId;
-
         }
       }
     });
   }
 
-
   open(content) {
     this.deleteConfirm = false;
-
     this.categoryName = "";
     this.description = "";
     if (this.isCaseManagement) {
       this.Type = undefined;
-
     }
     this.resource_id = 0;
     this.nameExist = false;
     const modalRef = this.modalService.open(content, { centered: true }).result.then((result) => {
-
-
     }, (reason) => {
       this.modalService.dismissAll();
     });
-
   }
 
   onEdit(content, info: any, index: number) {
@@ -112,10 +102,6 @@ public currentpage: any;
     this.resourceCategoryFromSystemId = info.resourceCategoryFromSystemId;
     this.nameExist = false;
     this.modalService.open(content, { centered: true }).result.then((result) => {
-
-      // this.resourceCategoryList[index].categoryName = this.categoryName;
-      // this.resourceCategoryList[index].description = this.description;
-
       this.categoryName = null;
       this.description = "";
     }
@@ -125,13 +111,11 @@ public currentpage: any;
   }
 
   onSave() {
-
     this.categoryInfo.categoryName = this.categoryName;
     this.categoryInfo.description = this.description;
     this.categoryInfo.resourceCategoryId = this.resource_id;
     this.categoryInfo.type = this.Type;
     this.resourceCategory.checkCategoryNameExist(this.categoryInfo).subscribe((res: any) => {
-
       if (res == true) {
         this.nameExist = true;
         this.categoryName = "";
@@ -144,18 +128,14 @@ public currentpage: any;
 
         });
       }
-
     });
-
   }
 
   textChange() {
     this.nameExist = false;
   }
 
-
   onUpdate() {
-
     if (this.resource_id > 0) {
       this.categoryInfo.resourceCategoryId = this.resource_id;
       this.categoryInfo.categoryName = this.categoryName;
@@ -163,7 +143,6 @@ public currentpage: any;
       this.categoryInfo.type = this.Type;
       this.categoryInfo.isCategoryFromSystem = this.isCategoryFromSystem;
       this.categoryInfo.resourceCategoryFromSystemId = this.resourceCategoryFromSystemId;
-      
       this.resourceCategory.checkCategoryNameExist(this.categoryInfo).subscribe((res: any) => {
         if (res == true) {
           this.nameExist = true;
@@ -178,45 +157,35 @@ public currentpage: any;
         }
       });
     }
-
-
-
   }
 
   delete() {
     this.categoryInfo.resourceCategoryId = this.itemTobeDeleted.resourceCategoryId;
-
     this.resourceCategory.checkCategorylinked(this.categoryInfo).subscribe((res: any) => {
-
       if (res == true) {
-
         this.deleteConfirm = false;
         this.notifier.notify('error', this.translateOrgSpecific.transform("ResourceCategoryUsedInCategory"))
       }
       else {
         this.resourceCategory.deleteresourcesCategory(this.itemTobeDeleted.resourceCategoryId).subscribe((res: any) => {
-          if(res == true){
+          if (res == true) {
             this.notifier.notify('error', this.translateOrgSpecific.transform("ResourceCategoryCannotdelete"));
           }
-          else if(res.status == 'failed'){
+          else if (res.status == 'failed') {
             this.notifier.notify('error', this.translateOrgSpecific.transform("ResourceCategoryUsedInCategory"));
           }
           else {
             this.notifier.notify('success', this.translateOrgSpecific.transform("ResourceCategoryDeleted"))
-          } 
+          }
           this.deleteConfirm = false;
           this.getResourceCategoryList();
-
         });
       }
-
     });
-
-
   }
 
   confirmDelete(deleteData) {
-    this.delete_content_name="("+deleteData.categoryName+") ?";
+    this.delete_content_name = "(" + deleteData.categoryName + ") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }

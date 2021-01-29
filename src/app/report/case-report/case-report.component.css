@@ -13,7 +13,6 @@
     float: left;
 }
 
-
 .gobtn{
     margin-top: 20px;
   }
@@ -124,7 +123,6 @@ hr{
     font-size: 16px;
     padding-top: 18px;
     padding-right: 1rem;
-    /* height: 100%; */
 }
 @-moz-document url-prefix() {
     .nav-header{    

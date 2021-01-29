@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { PatientService } from '../patient.service';
 import { UserInfo } from 'src/app/user/UserInfo';
-import { isEmpty } from 'rxjs/operators';
 import { UserService } from 'src/app/user/user.service';
 import { Constants } from 'src/app/app.constants';
 
@@ -15,15 +14,13 @@ export class PatientNoteComponent implements OnInit {
 
   public patientNote: any = [];
   public userInfo: UserInfo = new UserInfo();
-
   public emptyNote: boolean = false;
   ClientLabel: string = Constants.Client;
 
   constructor(
     private route: ActivatedRoute
     , private patientService: PatientService
-   
-  , private userService: UserService) { }
+    , private userService: UserService) { }
 
   ngOnInit() {
     this.patientService.getPatient(this.route.snapshot.params['id']).subscribe(
@@ -31,7 +28,6 @@ export class PatientNoteComponent implements OnInit {
         this.userInfo = info;
       }
     )
-
     if (this.route.snapshot.params) {
       this.patientService.getPatientNoteByPatientId(this.route.snapshot.params['id']).subscribe(
         (note: any) => {
@@ -40,15 +36,10 @@ export class PatientNoteComponent implements OnInit {
       );
     }
     this.getOrgisCAAorNot();
-
-
-
   }
 
   public getOrgisCAAorNot() {
-
     if (this.userService.CurrentUser) {
-
       if (this.userService.CurrentUser.isCaseManagement) {
         this.ClientLabel = Constants.Participants;
       }
@@ -64,7 +55,6 @@ export class PatientNoteComponent implements OnInit {
       })
     }
   }
-
 
   checkEmptyNote() {
     if (this.patientNote.length == 0 || this.patientNote == null || this.patientNote == undefined) {

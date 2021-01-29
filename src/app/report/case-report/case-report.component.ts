@@ -110,7 +110,6 @@ export class CaseReportComponent implements OnInit {
       (data: any) => {
         this.caseTypeList = data;
         this.caseTypeList.sort((a, b) => a.issueCategoryName.localeCompare(b.issueCategoryName));
-
       }
     )
   }
@@ -159,8 +158,7 @@ export class CaseReportComponent implements OnInit {
     else if (this.fromDate > this.toDate) {
       this.notifier.notify('error', this.orgSpecificPipe.transform("ToDateMustBeGreater"));
     }
-    else {
-     
+    else {     
       const reportParams = {
         fromDate: this.datepipe.transform(this.fromDate, 'yyyy-MM-dd'),
         toDate: this.datepipe.transform(this.toDate, 'yyyy-MM-dd'),
@@ -180,9 +178,7 @@ export class CaseReportComponent implements OnInit {
         }
       )
     }
-
   }
-
 
   exportXL(): void {
     let obj: any = {};
@@ -203,7 +199,5 @@ export class CaseReportComponent implements OnInit {
       this.exportService.exportAsExcelFile(newlist, 'Report');
     }
   }
-
-
 
 }

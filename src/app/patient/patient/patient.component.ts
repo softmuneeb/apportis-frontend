@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { UserService } from 'src/app/user/user.service';
 import { AdminService } from 'src/app/user/admin.service';
 import { Role } from 'src/app/common';
-import { FormControl, FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { FormBuilder } from '@angular/forms';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { AddressInfo } from 'src/app/user/AddressInfo';
 import { PatientService } from '../patient.service';
@@ -44,23 +44,22 @@ export class PatientComponent implements OnInit {
     appUserdata: any = [];
     role: string;
     isEnableClientMap: boolean = true;
-    ClientLabel:string = Constants.Client;
-    ClinicianLabel:string = Constants.Clinician;
+    ClientLabel: string = Constants.Client;
+    ClinicianLabel: string = Constants.Clinician;
     heading: string = this.translateOrgSpecific.transform("NewClient");
     familyRelationList: any = [];
     emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
     constructor(private userService: UserService
         , private adminService: AdminService
-        , private fb: FormBuilder
         , private patientService: PatientService
         , private router: Router
         , private route: ActivatedRoute
         , private orgService: OrgService
-        , public datepipe: DatePipe,
-        private notifier: NotifierService,
-        private tel :TelPipe
-        ,private translateOrgSpecific: TranslateOrgSpecificPipe) { }
+        , public datepipe: DatePipe
+        , private notifier: NotifierService
+        , private tel: TelPipe
+        , private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
     ngOnInit(): void {
         this.userId = 0;
@@ -77,7 +76,7 @@ export class PatientComponent implements OnInit {
                 this.userId = param['id'];
                 this.userService.getUserTimezone().subscribe(
                     (data: any) => {
-                        this.timeZoneList=data;
+                        this.timeZoneList = data;
                         this.getPatientInfo();
                     }
                 )
@@ -97,7 +96,7 @@ export class PatientComponent implements OnInit {
             })
     }
 
-    getPatientInfo() {              
+    getPatientInfo() {
         this.patientService.getPatient(this.userId).subscribe((info: any) => {
             info.phone = this.tel.transform(info.phone);
             this.userInfo = info;
@@ -110,8 +109,8 @@ export class PatientComponent implements OnInit {
             this.familyRelationList = this.userInfo.relationDetail;
             if (this.addressInfo.zip != null && this.addressInfo.zip != undefined && this.addressInfo.zip.length > 5) {
                 this.zip = this.addressInfo.zip.substring(0, 5);
-              }
-            else{
+            }
+            else {
                 this.zip = this.addressInfo.zip;
             }
         });
@@ -122,10 +121,10 @@ export class PatientComponent implements OnInit {
             if (this.userService.CurrentUser.roles.indexOf(Role.OrgAdmin) == -1) {
                 this.isOrgAdmin = false;
             }
-            if(this.userService.CurrentUser.isCaseManagement){                     
+            if (this.userService.CurrentUser.isCaseManagement) {
                 this.ClientLabel = Constants.Participants;
-                this.ClinicianLabel=Constants.CaseManager;
-            }       
+                this.ClinicianLabel = Constants.CaseManager;
+            }
         }
         else {
             let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
@@ -133,9 +132,9 @@ export class PatientComponent implements OnInit {
                     if (this.userService.CurrentUser.roles.indexOf(Role.OrgAdmin) == -1) {
                         this.isOrgAdmin = false;
                     }
-                    if(this.userService.CurrentUser.isCaseManagement){
+                    if (this.userService.CurrentUser.isCaseManagement) {
                         this.ClientLabel = Constants.Participants;
-                        this.ClinicianLabel=Constants.CaseManager;
+                        this.ClinicianLabel = Constants.CaseManager;
                     }
                     userLoaded.unsubscribe();
                 }
@@ -147,15 +146,15 @@ export class PatientComponent implements OnInit {
         if (this.userInfo == null)
             this.userInfo = new UserInfo();
         this.userInfo.address = new AddressInfo();
-        if(this.userInfo.phone != null && this.userInfo.phone != undefined){
+        if (this.userInfo.phone != null && this.userInfo.phone != undefined) {
             let ph = this.userInfo.phone;
             ph = ph.split('-').join('');
-            this.userInfo.phone=ph;
-        }    
-            
+            this.userInfo.phone = ph;
+        }
+
         this.userInfo.dob = this.dob ? this.datepipe.transform(new Date(this.dob), 'yyyy-MM-dd') : null;
         this.userInfo.address.address1 = this.firstAddress;
-       this.userInfo.address.address2 = this.secondAddress;
+        this.userInfo.address.address2 = this.secondAddress;
         this.userInfo.address.city = this.city;
         this.userInfo.address.state = this.state;
         this.userInfo.address.zip = this.zip;
@@ -185,7 +184,7 @@ export class PatientComponent implements OnInit {
                             this.savePatients(this.userInfo)
                         }
                         else {
-                            this.notifier.notify('error', this.translateOrgSpecific.transform("CannotMapClinicianAppointment1") +this.ClinicianLabel+this.translateOrgSpecific.transform("CannotMapClinicianAppointment2") + cliniciandata);
+                            this.notifier.notify('error', this.translateOrgSpecific.transform("CannotMapClinicianAppointment1") + this.ClinicianLabel + this.translateOrgSpecific.transform("CannotMapClinicianAppointment2") + cliniciandata);
                         }
                     });
                 }
@@ -204,22 +203,20 @@ export class PatientComponent implements OnInit {
         this.patientService.savePatient(userInfo).subscribe((data: any) => {
             if (data == "success") {
                 this.notifier.getConfig().behaviour.autoHide = 5000;
-                this.notifier.notify('success',  this.ClientLabel+this.translateOrgSpecific.transform("SaveSuccessMessage"))
+                this.notifier.notify('success', this.ClientLabel + this.translateOrgSpecific.transform("SaveSuccessMessage"))
                 this.router.navigate(['app/patient/list']);
             }
             else if (data == "exists") {
-              this.userInfo.phone=  this.tel.transform(userInfo.phone);
-                this.notifier.notify('error',this.translateOrgSpecific.transform("EmailAlreadyExists") );
+                this.userInfo.phone = this.tel.transform(userInfo.phone);
+                this.notifier.notify('error', this.translateOrgSpecific.transform("EmailAlreadyExists"));
             }
         });
     }
 
-
-
     getUserTimezone() {
         this.userService.getUserTimezone().subscribe(
             (data: any) => {
-             this.timeZoneList=data;
+                this.timeZoneList = data;
             })
     }
 
@@ -249,7 +246,6 @@ export class PatientComponent implements OnInit {
             }
         }
     }
-
 
 }
 

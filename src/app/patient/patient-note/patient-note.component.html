@@ -2,31 +2,29 @@
   <div class="col-md-9">
     <span>{{'Notes' | translateOrgSpecific}}</span>
   </div>
-
 </div>
 
 <div style="margin:15px;">
   <table class="table table-striped table-sm ">
     <thead>
-        <tr>
-            <th scope="col">{{ClientLabel}}</th>
-            <th scope="col">{{'TakenBy' | translateOrgSpecific}}</th>
-            <th scope="col">{{'TakenOn' | translateOrgSpecific}}</th>
-            <th scope="col">{{'Note' | translateOrgSpecific}}</th>
-        </tr>
+      <tr>
+        <th scope="col">{{ClientLabel}}</th>
+        <th scope="col">{{'TakenBy' | translateOrgSpecific}}</th>
+        <th scope="col">{{'TakenOn' | translateOrgSpecific}}</th>
+        <th scope="col">{{'Note' | translateOrgSpecific}}</th>
+      </tr>
     </thead>
     <tbody>
-
-        <tr *ngFor="let pn of patientNote; index as i">
-            <td> {{userInfo.firstName}} {{userInfo.lastName}} </td>
-            <td> {{pn.clinicianName}} </td>
-            <td> {{pn.appointmentDate }} </td>
-            <td>{{pn.note}}</td>
-        </tr>
+      <tr *ngFor="let pn of patientNote; index as i">
+        <td> {{userInfo.firstName}} {{userInfo.lastName}} </td>
+        <td> {{pn.clinicianName}} </td>
+        <td> {{pn.appointmentDate }} </td>
+        <td>{{pn.note}}</td>
+      </tr>
     </tbody>
-</table>
+  </table>
 </div>
 
 <div align="center" *ngIf="checkEmptyNote()">
- <label> This {{ClientLabel}}  {{'DoesNotHaveNotes' | translateOrgSpecific}} . </label>
+  <label> This {{ClientLabel}} {{'DoesNotHaveNotes' | translateOrgSpecific}} . </label>
 </div>

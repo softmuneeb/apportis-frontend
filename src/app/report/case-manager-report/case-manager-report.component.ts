@@ -100,10 +100,7 @@ export class CaseManagerReportComponent implements OnInit {
         }
       )
     }
-
   }
-
-
 
   onCategoryChange(event) {
     this.assistanceList = [];
@@ -115,8 +112,6 @@ export class CaseManagerReportComponent implements OnInit {
         })
     }
   }
-
-
 
   getReportList() {
     if (this.fromDate == null) {
@@ -167,9 +162,7 @@ export class CaseManagerReportComponent implements OnInit {
         }
       )
     }
-
   }
-
 
   exportXL(): void {
     let obj: any = {};
@@ -231,10 +224,7 @@ export class CaseManagerReportComponent implements OnInit {
         $("#rowheader").css("display", "none")
         $("#rowbody").css("display", "none")
       });
-
     });
   }
-
- 
 
 }

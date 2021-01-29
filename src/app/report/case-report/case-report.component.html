@@ -25,7 +25,6 @@
       <div class="row">
         <div class="col-md-3 form-group required ">
           <div> <label class="control-label">{{'From' | translateOrgSpecific}}</label></div>
-
           <div class="input-group">
             <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ded="bsDatepicker"
               [(ngModel)]="fromDate" [ngModelOptions]="{standalone: true}" [maxDate]="currentDate">
@@ -33,7 +32,6 @@
             <div class="input-group-append cal-icon">
               <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="ded.toggle()"
                 type="button">
-
             </div>
           </div>
         </div>
@@ -53,7 +51,7 @@
         <div class="col-md-2 form-group submitBtn">
           <div class="submitInnerDiv">
             <button class="btn btn-sm btn-apportis-tertiary " type="button" style="width: 85px;"
-              (click)="getReportList()">{{ 'Submit' | translateOrgSpecific  |titlecase}}</button>
+              (click)="getReportList()">{{ 'Submit' | translateOrgSpecific |titlecase}}</button>
           </div>
         </div>
       </div>
@@ -89,9 +87,10 @@
         <label>{{ 'NoRecordsFound' | translateOrgSpecific }}</label>
       </div>
 
-      <div style="text-align: right;"  *ngIf="reportList.length > 0">    
-        <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
-    </div>
+      <div style="text-align: right;" *ngIf="reportList.length > 0">
+        <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event">
+        </pagination-controls>
+      </div>
     </div>
   </div>
 
@@ -158,8 +157,8 @@
       </div>
 
       <div class="col-md-12 gobtn">
-        <button style="width:85px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
-          (click)="getReportList()">{{ 'Filter' | translateOrgSpecific  |titlecase}}</button>
+        <button style="width:85px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="getReportList()">{{
+          'Filter' | translateOrgSpecific |titlecase}}</button>
       </div>
     </div>
   </div>

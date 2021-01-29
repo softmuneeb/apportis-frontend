@@ -9,67 +9,57 @@
     <div class="col-md-3 form-group required ">
       <label class="control-label label-page">{{'Report' | translateOrgSpecific }}</label>
       <ejs-dropdownlist (change)="onTextChange()" required #report="ngModel" name="report" [dataSource]='reportTypeList'
-        [fields]="{text: 'codeValue', value: 'codeId'}" [(ngModel)]="reportType" 
+        [fields]="{text: 'codeValue', value: 'codeId'}" [(ngModel)]="reportType"
         [class.is-invalid]="report.invalid && report.touched" tabindex="1" style="font-size: 12px;"></ejs-dropdownlist>
     </div>
 
     <div class="col-md-3 form-group required ">
       <label class="control-label label-page">{{'Clinic' | translateOrgSpecific }}</label>
-      <ejs-dropdownlist *ngIf="reportType=='Appointment Types'" required #clinic="ngModel" name="clinic" [dataSource]='clinicList'
-        [fields]="{text: 'clinicName', value: 'clinicId'}" [(ngModel)]="clinicId"
+      <ejs-dropdownlist *ngIf="reportType=='Appointment Types'" required #clinic="ngModel" name="clinic"
+        [dataSource]='clinicList' [fields]="{text: 'clinicName', value: 'clinicId'}" [(ngModel)]="clinicId"
         [class.is-invalid]="clinic.invalid && clinic.touched" tabindex="2"></ejs-dropdownlist>
-        
-        <multi-select-dropdown *ngIf="!reportType || reportType !='Appointment Types'" MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
-                [dataSource]="clinicList" [showSelectAll]="true" [(ngModel)]="clinicIds" [valueField]="'clinicId'"
-                [class.is-invalid]="clinics.invalid && clinics.touched" tabindex="2"
-                ></multi-select-dropdown>
-
+      <multi-select-dropdown *ngIf="!reportType || reportType !='Appointment Types'" MultiSelectRequired
+        #clinics="ngModel" name="clinics" [textField]="'clinicName'" [dataSource]="clinicList" [showSelectAll]="true"
+        [(ngModel)]="clinicIds" [valueField]="'clinicId'" [class.is-invalid]="clinics.invalid && clinics.touched"
+        tabindex="2"></multi-select-dropdown>
     </div>
     <div class="col-md-3 form-group required">
       <label class="control-label label-page">{{'From' | translateOrgSpecific }}</label>
       <div class="input-group">
-
-
         <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
           [(ngModel)]="startDate" [ngModelOptions]="{standalone: true}" tabindex="3">
 
         <div class="input-group-append cal-icon">
-          <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()"
-            type="button">
-
+          <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()" type="button">
         </div>
       </div>
 
     </div>
     <div class="col-md-3 form-group required">
-      <label class="control-label label-page">{{'ToDateLabel' | translateOrgSpecific }}</label> 
+      <label class="control-label label-page">{{'ToDateLabel' | translateOrgSpecific }}</label>
       <div class="input-group ">
         <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ded="bsDatepicker"
           [(ngModel)]="endDate" [ngModelOptions]="{standalone: true}" tabindex="4">
 
         <div class="input-group-append cal-icon">
-          <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="ded.toggle()"
-            type="button">
-
+          <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="ded.toggle()" type="button">
         </div>
       </div>
     </div>
-
   </div>
 
-  <div class="pt-3 pb-3" align="right" >
-    <button *ngIf="reportType==reporttypes.type_appointmenttype" class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicId || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">{{'Submit' | translateOrgSpecific }}</button>
-     <button *ngIf="!reportType || reportType !=reporttypes.type_appointmenttype" class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicIds || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">{{'Submit' | translateOrgSpecific }}</button>
+  <div class="pt-3 pb-3" align="right">
+    <button *ngIf="reportType==reporttypes.type_appointmenttype" class="btn btn-sm btn-apportis-tertiary"
+      [disabled]="!clinicId || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">{{'Submit' |
+      translateOrgSpecific }}</button>
+    <button *ngIf="!reportType || reportType !=reporttypes.type_appointmenttype"
+      class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicIds || !reportType|| !startDate|| !endDate "
+      type="submit" (click)="onSubmit()">{{'Submit' | translateOrgSpecific }}</button>
   </div>
 </div>
 
 <div style="display: block;" *ngIf="reportData ">
-    <canvas baseChart 
-      [datasets]="barChartData"
-      [labels]="barChartLabels"
-      [options]="barChartOptions"
-      [plugins]="barChartPlugins"
-      [legend]="barChartLegend"
-      [chartType]="barChartType">
-    </canvas>
-  </div>
+  <canvas baseChart [datasets]="barChartData" [labels]="barChartLabels" [options]="barChartOptions"
+    [plugins]="barChartPlugins" [legend]="barChartLegend" [chartType]="barChartType">
+  </canvas>
+</div>

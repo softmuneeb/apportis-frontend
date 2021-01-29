@@ -28,9 +28,7 @@ export class ReportComponent implements OnInit {
   public barChartType: ChartType = 'bar';
   public barChartLegend = true;
   public barChartPlugins = [];
-
   public barChartData: ChartDataSets[] = [];
-
   startDate: Date = new Date();
   endDate: Date = new Date();
   clinicId: number = null;
@@ -42,19 +40,18 @@ export class ReportComponent implements OnInit {
   data: ReportparameterDto;
   apptTypeReport: string;
   reporttypes: ReportTypeConstants;
+
   constructor(private adminService: AdminService,
     private reportService: ReportService,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
-    ) { }
+  ) { }
 
   ngOnInit() {
     this.endDate.setDate(this.endDate.getDate() + 1);
-
     this.reporttypes = new ReportTypeConstants();
     this.apptTypeReport = this.reporttypes.type_appointmenttype;
     this.getClinicList();
     this.getReportTypeList();
-
   }
 
   getClinicList() {
@@ -72,25 +69,20 @@ export class ReportComponent implements OnInit {
           element = this.orgSpecificPipe.transform(element);
           this.reportTypeList.push(element);
         });
-
       })
   }
 
   getAppointmentReport(data) {
-       this.reportService.getAppoinmentDetailReport(data).subscribe(
+    this.reportService.getAppoinmentDetailReport(data).subscribe(
       (data: any) => {
         this.reportData = data;
-    
-        if(this.reportData.chartLabels.length > 2){
-          for(let i=0; i< this.reportData.chartLabels.length;i++){
-            
-        if  (this.reportData.chartLabels[i].length > 25) {
-  
-          this.reportData.chartLabels[i] = this.reportData.chartLabels[i].substring(0, 25) + ".....";
-        }
+        if (this.reportData.chartLabels.length > 2) {
+          for (let i = 0; i < this.reportData.chartLabels.length; i++) {
+            if (this.reportData.chartLabels[i].length > 25) {
+              this.reportData.chartLabels[i] = this.reportData.chartLabels[i].substring(0, 25) + ".....";
+            }
           }
         }
-
         this.barChartData = this.reportData.data;
         this.barChartLabels = this.reportData.chartLabels;
       })
@@ -100,21 +92,18 @@ export class ReportComponent implements OnInit {
     this.reportService.getAppoinmentTypeReport(data).subscribe(
       (data: any) => {
         this.reportData = data;
-          this.barChartData = this.reportData.data;
-          this.barChartLabels = this.reportData.chartLabels;
-   
-       
+        this.barChartData = this.reportData.data;
+        this.barChartLabels = this.reportData.chartLabels;
       })
   }
+
   getClientReport(data) {
     this.reportService.getClientReport(data).subscribe(
       (data: any) => {
         this.reportData = data;
         if (this.reportData.chartLabels.length > 2) {
           for (let i = 0; i < this.reportData.chartLabels.length; i++) {
-
             if (this.reportData.chartLabels[i].length > 25) {
-
               this.reportData.chartLabels[i] = this.reportData.chartLabels[i].substring(0, 25) + ".....";
             }
           }
@@ -123,21 +112,20 @@ export class ReportComponent implements OnInit {
         this.barChartLabels = this.reportData.chartLabels;
       })
   }
+
   onSubmit() {
     this.data = new ReportparameterDto();
-
     this.data.fromdate = this.startDate;
     this.data.toDate = this.endDate;
     this.data.clinicIds = this.clinicIds;
     if (this.reportType == this.reporttypes.type_appointment) {
-
       this.getAppointmentReport(this.data);
     }
     else if (this.reportType == this.reporttypes.type_appointmenttype) {
       this.data.clinicId = this.clinicId;
       this.getAppointmentTypeReport(this.data)
     }
-    else if (this.reportType == this.reporttypes.type_client || this.reportType == this.reporttypes.type_participant || this.reportType == this.reporttypes.type_students){
+    else if (this.reportType == this.reporttypes.type_client || this.reportType == this.reporttypes.type_participant || this.reportType == this.reporttypes.type_students) {
       this.getClientReport(this.data);
     }
   }

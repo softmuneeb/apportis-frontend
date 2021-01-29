@@ -48,9 +48,6 @@
 <ng-template #add let-modal>
   <div class="modal-header">
       <h4 class="modal-title" id="modal-basic-title">{{'AddCategory' | translateOrgSpecific }}</h4>
-      <!-- <button type="button" class="close" aria-label="Close" (click)="modal.dismiss()">
-          <span aria-hidden="true">&times;</span>
-      </button> -->
       <a><i class="fas fa-times closebtn" (click)="modal.dismiss()"></i></a>
   </div>
 
@@ -91,7 +88,6 @@
       </form>
   </div>
 
-
   <div class="modal-footer">
       <div>
           <button (click)="modal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
@@ -106,9 +102,6 @@
 <ng-template #edit let-modal>
   <div class="modal-header">
       <h4 class="modal-title" id="modal-basic-title">{{'EditCategory' | translateOrgSpecific }}</h4>
-      <!-- <button type="button" class="close" aria-label="Close" (click)="modal.dismiss()">
-          <span aria-hidden="true">&times;</span>
-      </button> -->
       <a><i class="fas fa-times closebtn" (click)="modal.dismiss()"></i></a>
   </div>
 

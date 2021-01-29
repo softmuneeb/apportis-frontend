@@ -15,40 +15,40 @@ export class ReportService {
     return this.http.get(this.reportApiUrl + '/reportType');
   }
 
-  getAppoinmentDetailReport(info){
-    return this.http.post(this.reportApiUrl + '/appointmentreport',info);
+  getAppoinmentDetailReport(info) {
+    return this.http.post(this.reportApiUrl + '/appointmentreport', info);
   }
 
-  getAppoinmentTypeReport(info){
-    return this.http.post(this.reportApiUrl + '/appointmenttypereport',info);
+  getAppoinmentTypeReport(info) {
+    return this.http.post(this.reportApiUrl + '/appointmenttypereport', info);
   }
 
-  getClientReport(info){
-    return this.http.post(this.reportApiUrl + '/clientsreport',info);
+  getClientReport(info) {
+    return this.http.post(this.reportApiUrl + '/clientsreport', info);
   }
 
-  getcategoryList(idList){
+  getcategoryList(idList) {
     return this.http.get(this.reportApiUrl + '/categorylist?caseIdList=' + idList);
   }
 
-  getAssistanceList(idList){
-  return this.http.get(this.reportApiUrl + '/assistancelist?idList=' + idList);
-}
+  getAssistanceList(idList) {
+    return this.http.get(this.reportApiUrl + '/assistancelist?idList=' + idList);
+  }
 
-getReportList(data){
-  return this.http.post(this.reportApiUrl + '/reportlist',data);
-}
+  getReportList(data) {
+    return this.http.post(this.reportApiUrl + '/reportlist', data);
+  }
 
-getPregnentOptions(){
-  return this.http.get(this.reportApiUrl + '/pregnentOptionslist');
-}
+  getPregnentOptions() {
+    return this.http.get(this.reportApiUrl + '/pregnentOptionslist');
+  }
 
-getCaseStatusList(){
-  return this.http.get(this.reportApiUrl + '/caseStatus');
-}
+  getCaseStatusList() {
+    return this.http.get(this.reportApiUrl + '/caseStatus');
+  }
 
-getCaseReportList(data){
-  return this.http.post(this.reportApiUrl + '/caseReportlist',data);
-}
-  
+  getCaseReportList(data) {
+    return this.http.post(this.reportApiUrl + '/caseReportlist', data);
+  }
+
 }
