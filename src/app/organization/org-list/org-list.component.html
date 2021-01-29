@@ -9,10 +9,11 @@
     </div>
 </div>
 
-<div class="search-box-align" >
+<div class="search-box-align">
     <div class="input-icons">
         <i class="fas fa-search icon-padding"></i>
-        <input class="search-txt-box form-control" type="text" style="width: 50%;" [(ngModel)]="searchText" autocomplete="true">
+        <input class="search-txt-box form-control" type="text" style="width: 50%;" [(ngModel)]="searchText"
+            autocomplete="true">
     </div>
 </div>
 
@@ -27,26 +28,29 @@
             </tr>
         </thead>
         <tbody>
-            <tr *ngFor="let ele of orgList | organizationSearchfilter:searchText | paginate: { id: 'org', itemsPerPage: 10, currentPage: currentpage }; index as i">
+            <tr
+                *ngFor="let ele of orgList | organizationSearchfilter:searchText | paginate: { id: 'org', itemsPerPage: 10, currentPage: currentpage }; index as i">
                 <td style="width: 50%;"> {{ele.clinicalOrgName}}</td>
                 <td style="text-align: center;">
                     <button class="btn btn-sm btn-apportis-tertiary" type="submit" *ngIf="ele.isActive"
                         style="width: 80px;" (click)="switchOrganization(ele.clinicalOrgId)">
-                        {{'Select' | translateOrgSpecific}}</button> </td>
+                        {{'Select' | translateOrgSpecific}}</button>
+                </td>
                 <td style="text-align: center;">
                     <button class="btn btn-sm btn-apportis-tertiary" type="submit" *ngIf="ele.isActive"
                         style="width: 80px;" (click)="editOrganization(ele.clinicalOrgId)">
-                        {{'Edit' | translateOrgSpecific}}</button>          
+                        {{'Edit' | translateOrgSpecific}}</button>
                 </td>
                 <td style="text-align: center;">
-                    <button class="btn btn-sm btn-apportis-tertiary" type="submit"  [ngClass]="{'active-btn': !ele.isActive,'inactive-btn':ele.isActive}"
-                        style="width: 120px;" (click)="confirmActive(ele.clinicalOrgId,!ele.isActive)">
-                        <span  *ngIf="!ele.isActive">
+                    <button class="btn btn-sm btn-apportis-tertiary" type="submit"
+                        [ngClass]="{'active-btn': !ele.isActive,'inactive-btn':ele.isActive}" style="width: 120px;"
+                        (click)="confirmActive(ele.clinicalOrgId,!ele.isActive)">
+                        <span *ngIf="!ele.isActive">
                             {{'MarkAsActive' | translateOrgSpecific}}
                         </span>
-                        <span  *ngIf="ele.isActive">
+                        <span *ngIf="ele.isActive">
                             {{'MarkAsInactive' | translateOrgSpecific}}
-                        </span>                    
+                        </span>
                     </button>
                 </td>
             </tr>
@@ -54,9 +58,10 @@
     </table>
     <div align="center" *ngIf="orgList.length == 0">
         {{ 'NoRecordsFound' | translateOrgSpecific }}
-      </div>
-    <div style="text-align: right;" *ngIf="orgList.length > 0">    
-        <pagination-controls id="org" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+    </div>
+    <div style="text-align: right;" *ngIf="orgList.length > 0">
+        <pagination-controls id="org" (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event">
+        </pagination-controls>
     </div>
 </div>
 

@@ -15,11 +15,11 @@ export class OrgListComponent implements OnInit {
     orgList: any[] = [];
     deleteConfirm: boolean = false;
     clinicalOrgId: any;
-    activeinacvtiveFlag:boolean=false;
-    IsactiveAlert:boolean=false;
+    activeinacvtiveFlag: boolean = false;
+    IsactiveAlert: boolean = false;
     public currentpage: any;
     searchText: any;
-    
+
     constructor(private userService: UserService, private orgService: OrgService, private router: Router
         , private notifier: NotifierService, private themService: ThemeService, private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
@@ -43,10 +43,11 @@ export class OrgListComponent implements OnInit {
             }
         )
     }
+
     editOrganization(clinicalOrgId: any) {
-        this.router.navigate(["/app/organization/info",clinicalOrgId]);
-    
+        this.router.navigate(["/app/organization/info", clinicalOrgId]);
     }
+
     saveOrganization() {
         this.router.navigate(['/app/organization']);
     }
@@ -54,7 +55,6 @@ export class OrgListComponent implements OnInit {
     switchOrganization(clinicalOrgId: any) {
         this.userService.switchOrganization(clinicalOrgId).subscribe(
             (data: any) => {
-           
                 this.userService.setAuthToken(data['token']);
                 if (data['theme'] != null && data['theme'] != "") {
                     //set current theme
@@ -67,31 +67,31 @@ export class OrgListComponent implements OnInit {
                 window.location.replace('/app');
             },
             (err: any) => {
-                
+
                 this.notifier.notify('error', this.translateOrgSpecific.transform("FailedToSwitchOrganization"));
             }
         );
     }
 
-    markAsInactive(){
-        this.orgService.markOrgActiveOrInactive(this.clinicalOrgId,this.activeinacvtiveFlag).subscribe((data: any) => {
-                if(data){
-                    this.deleteConfirm = false;
-
-                    this.notifier.notify('success', this.translateOrgSpecific.transform("YourInformationHasBeenSaved"));
-                    this.getOrganizationList();
-                }
+    markAsInactive() {
+        this.orgService.markOrgActiveOrInactive(this.clinicalOrgId, this.activeinacvtiveFlag).subscribe((data: any) => {
+            if (data) {
+                this.deleteConfirm = false;
+                this.notifier.notify('success', this.translateOrgSpecific.transform("YourInformationHasBeenSaved"));
+                this.getOrganizationList();
             }
+        }
         )
     }
 
-    confirmActive(clinicalOrgId,flag) {
-        this.IsactiveAlert=flag;
+    confirmActive(clinicalOrgId, flag) {
+        this.IsactiveAlert = flag;
         this.deleteConfirm = true;
         this.clinicalOrgId = clinicalOrgId;
-        this.activeinacvtiveFlag=flag;
-      }
-      cancelDelete() {
+        this.activeinacvtiveFlag = flag;
+    }
+    
+    cancelDelete() {
         this.deleteConfirm = false;
-      }
+    }
 }
