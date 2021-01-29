@@ -12,19 +12,22 @@ import { TranslateOrgSpecificPipe } from '../common/pipes/translate-org-specific
 })
 export class EmailConfigComponent implements OnInit {
 
-  emailConfigList:any[]=[];
+  emailConfigList: any[] = [];
   itemTobeDeleted: any;
   deleteConfirm: boolean = false;
   public currentpage: any;
-  
-  constructor(public emailconfigService:EmailConfigService,private modalService: NgbModal,private notifier: NotifierService,private orgSpecificPipe: TranslateOrgSpecificPipe) { }
+
+  constructor(public emailconfigService: EmailConfigService
+    , private modalService: NgbModal
+    , private notifier: NotifierService
+    , private orgSpecificPipe: TranslateOrgSpecificPipe) { }
 
   ngOnInit() {
     this.getEmailConfigList();
   }
 
-   //get email config list
-   getEmailConfigList() {
+  //get email config list
+  getEmailConfigList() {
     this.emailconfigService.getEmailList().subscribe(
       (data: any) => {
         this.emailConfigList = data;
@@ -43,27 +46,25 @@ export class EmailConfigComponent implements OnInit {
     modalRef.componentInstance.id = id;
     modalRef.result.then((result) => {
       this.getEmailConfigList();
-
     }).catch((error) => {
-     
     });
   }
 
-   //To delete email from list
-   delete() {
+  //To delete email from list
+  delete() {
     this.emailconfigService.deleteEmailConfig(this.itemTobeDeleted.clinicalOrgId).subscribe(
       (data: any) => {
         this.getEmailConfigList();
-
         this.notifier.notify('success', this.orgSpecificPipe.transform("DeleteEmailConfigSuccess"))
-
         this.deleteConfirm = false;
       });
   }
+
   confirmDelete(deleteData) {
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }
+
   cancelDelete() {
     this.deleteConfirm = false;
   }

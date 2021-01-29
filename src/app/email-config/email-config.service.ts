@@ -8,10 +8,8 @@ import { HttpClient } from '@angular/common/http';
 export class EmailConfigService {
 
   public orgApiUrl = environment.apibaseUrl + "/organization";
-  
-  constructor(private http: HttpClient) {
 
-   }
+  constructor(private http: HttpClient) { }
 
   getEmailList() {
     return this.http.get(this.orgApiUrl + "/emailConfigurationlist");
@@ -22,13 +20,13 @@ export class EmailConfigService {
   }
 
   deleteEmailConfig(id) {
-    return this.http.delete(this.orgApiUrl + '/deleteemailconfig?id=' + id );
+    return this.http.delete(this.orgApiUrl + '/deleteemailconfig?id=' + id);
   }
 
-  getEmailConfig(id){
-    return this.http.get(this.orgApiUrl + '/emailConfigurationId?id=' + id );
+  getEmailConfig(id) {
+    return this.http.get(this.orgApiUrl + '/emailConfigurationId?id=' + id);
   }
-  
+
   getemailOrganizationList() {
     return this.http.get(this.orgApiUrl + "/emailorganizationlist");
   }

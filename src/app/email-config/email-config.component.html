@@ -1,12 +1,12 @@
 <div class="row page-header">
-  <div class="col-md-9">
-      <span>{{ 'EmailConfiguration' | translateOrgSpecific }}</span>
-  </div>
-  <div class="col-md-3 text-center">
-      <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit"   (click)="open()"   >
-          <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
-          {{ 'AddConfiguration' | translateOrgSpecific }}</button>
-  </div>
+    <div class="col-md-9">
+        <span>{{ 'EmailConfiguration' | translateOrgSpecific }}</span>
+    </div>
+    <div class="col-md-3 text-center">
+        <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="open()">
+            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+            {{ 'AddConfiguration' | translateOrgSpecific }}</button>
+    </div>
 </div>
 
 <div class="container-fluid  table-responsive tabel-uniform-style">
@@ -24,13 +24,14 @@
                 <td> {{element.orgName}} </td>
                 <td> {{element.fromName}}</td>
                 <td> {{element.fromEmailAddress }}</td>
-                <td>        
-                    <a title="Edit" class="grid-link" >
-                        <span class="grid-icon" (click)="open(element.clinicalOrgId)" ><i class="fas fa-edit " aria-hidden="true"></i></span>
+                <td>
+                    <a title="Edit" class="grid-link">
+                        <span class="grid-icon" (click)="open(element.clinicalOrgId)"><i class="fas fa-edit "
+                                aria-hidden="true"></i></span>
                     </a>
-                    <a title="Delete" class="grid-link"  style="padding-left: 8px;">
-                        <span class="grid-icon" (click)="confirmDelete(element)"><i class="fas fa-trash" aria-hidden="true"
-                              ></i></span>
+                    <a title="Delete" class="grid-link" style="padding-left: 8px;">
+                        <span class="grid-icon" (click)="confirmDelete(element)"><i class="fas fa-trash"
+                                aria-hidden="true"></i></span>
                     </a>
                 </td>
             </tr>
@@ -42,8 +43,9 @@
     {{ 'NoRecordsFound' | translateOrgSpecific }}
 </div>
 
-<div style="text-align: right;" *ngIf="emailConfigList.length > 0">    
-    <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
+<div style="text-align: right;" *ngIf="emailConfigList.length > 0">
+    <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event">
+    </pagination-controls>
 </div>
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
@@ -53,11 +55,11 @@
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"
-                class="btn btn-apportis-primary-theme btn-block"
-                (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
+                class="btn btn-apportis-primary-theme btn-block" (click)="delete()">{{ 'Confirm' | translateOrgSpecific
+                }}</button>
             <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
-                class="btn btn-apportis-primary-theme btn-block" appTeme
-                (click)="cancelDelete()">{{ 'Cancel' | translateOrgSpecific }}</button>
+                class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{ 'Cancel' |
+                translateOrgSpecific }}</button>
         </div>
     </div>
 </div>

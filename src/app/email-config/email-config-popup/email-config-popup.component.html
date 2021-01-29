@@ -1,84 +1,80 @@
-<div class="modal-header" >
+<div class="modal-header">
   <h4 class="modal-title">{{Heading}} </h4>
   <a><i class="fas fa-times closebtn" (click)="activeModal.dismiss()" style="cursor: pointer;"></i></a>
 </div>
 
-<div class="modal-body" >
-  <form style="position: relative;" #emailForm="ngForm" (ngSubmit)="emailForm.form.valid" >
-
-
-    
-    <div class="row " >
+<div class="modal-body">
+  <form style="position: relative;" #emailForm="ngForm" (ngSubmit)="emailForm.form.valid">
+    <div class="row">
       <div class="col-md-4 form-group  required">
         <label class="control-label label-page" for="title">{{ 'OrganizationName' | translateOrgSpecific }}</label>
       </div>
-      <div class="col-md-8 form-group" >
+      <div class="col-md-8 form-group">
         <ejs-dropdownlist required #OrgName="ngModel" name="OrgName" [dataSource]='orgList'
-          [fields]="{text: 'clinicalOrgName', value: 'clinicalOrgId'}" [(ngModel)]="emailInfo.clinicalOrgId" [disabled]='is_edit'
-          [class.is-invalid]="OrgName.invalid && OrgName.touched" placeholder="Select"></ejs-dropdownlist>
+          [fields]="{text: 'clinicalOrgName', value: 'clinicalOrgId'}" [(ngModel)]="emailInfo.clinicalOrgId"
+          [disabled]='is_edit' [class.is-invalid]="OrgName.invalid && OrgName.touched" placeholder="Select">
+        </ejs-dropdownlist>
       </div>
     </div>
 
-    <div class="row ">
+    <div class="row">
       <div class="col-md-4 form-group  required">
         <label class="control-label label-page">{{ 'FromName' | translateOrgSpecific }}</label>
-
       </div>
       <div class="col-md-8 form-group">
         <input type="text" class="form-control" #fromName="ngModel" name="fromName" required
-          [(ngModel)]="emailInfo.fromName" maxlength="50"></div>
-
+          [(ngModel)]="emailInfo.fromName" maxlength="50">
+      </div>
     </div>
+
     <div class="row ">
       <div class="col-md-4 form-group  required">
         <label class="control-label label-page">{{ 'FromEmailAddress' | translateOrgSpecific }}</label>
-
       </div>
       <div class="col-md-8 form-group">
         <input type="text" class="form-control" #fromEmail="ngModel" name="fromEmail" required
-          [(ngModel)]="emailInfo.fromEmailAddress" maxlength="100"></div>
+          [(ngModel)]="emailInfo.fromEmailAddress" maxlength="100">
       </div>
-
-      <div class="row ">
-        <div class="col-md-4 form-group  required">
-          <label class="control-label label-page">{{ 'SMTPServer' | translateOrgSpecific }}</label>
-  
-        </div>
-        <div class="col-md-8 form-group">
-          <input type="text" class="form-control" #smtpServer="ngModel" name="smtpServer" required
-            [(ngModel)]="emailInfo.smtpServer" maxlength="100"></div>
-        </div>
-
-        <div class="row ">
-          <div class="col-md-4 form-group  required">
-            <label class="control-label label-page">{{ 'SMTPPort' | translateOrgSpecific }}</label>
-    
-          </div>
-          <div class="col-md-8 form-group">
-            <input type="text" class="form-control" #smtpPort="ngModel" name="smtpPort" required
-              [(ngModel)]="emailInfo.smtpPort" maxlength="25"></div>
-          </div>
-          <div class="row ">
-            <div class="col-md-4 form-group  required">
-              <label class="control-label label-page">{{ 'Password' | translateOrgSpecific }}</label>
-      
-            </div>
-            <div class="col-md-8 form-group">
-              <input type="password" class="form-control" #password="ngModel" name="password" required
-                [(ngModel)]="emailInfo.password" maxlength="250"></div>
-            </div>
-
-  </form>
-  </div>
-  <div class="modal-footer">
-    <div>
-      <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel"
-        type="submit">{{ 'Cancel' | translateOrgSpecific }}</button>
-
-      <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " 
-        type="submit" (click)="onsubmit()"  [disabled]="!emailForm.form.valid"
-        >{{ 'Save' | translateOrgSpecific }}</button>
     </div>
 
-  </div>
+    <div class="row ">
+      <div class="col-md-4 form-group  required">
+        <label class="control-label label-page">{{ 'SMTPServer' | translateOrgSpecific }}</label>
+      </div>
+      <div class="col-md-8 form-group">
+        <input type="text" class="form-control" #smtpServer="ngModel" name="smtpServer" required
+          [(ngModel)]="emailInfo.smtpServer" maxlength="100">
+      </div>
+    </div>
 
+    <div class="row ">
+      <div class="col-md-4 form-group  required">
+        <label class="control-label label-page">{{ 'SMTPPort' | translateOrgSpecific }}</label>
+      </div>
+      <div class="col-md-8 form-group">
+        <input type="text" class="form-control" #smtpPort="ngModel" name="smtpPort" required
+          [(ngModel)]="emailInfo.smtpPort" maxlength="25">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-md-4 form-group  required">
+        <label class="control-label label-page">{{ 'Password' | translateOrgSpecific }}</label>
+      </div>
+      <div class="col-md-8 form-group">
+        <input type="password" class="form-control" #password="ngModel" name="password" required
+          [(ngModel)]="emailInfo.password" maxlength="250">
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<div class="modal-footer">
+  <div>
+    <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit">{{
+      'Cancel' | translateOrgSpecific }}</button>
+    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="onsubmit()"
+      [disabled]="!emailForm.form.valid">{{ 'Save' | translateOrgSpecific }}</button>
+  </div>
+</div>

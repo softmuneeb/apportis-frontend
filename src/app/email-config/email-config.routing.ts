@@ -1,5 +1,4 @@
-import { Routes, RouterModule, } from '@angular/router';
-import { ModuleWithProviders } from '@angular/core';
+import { Routes } from '@angular/router';
 import { EmailConfigComponent } from './email-config.component';
 
 export const emailConfigRoutes: Routes = [
