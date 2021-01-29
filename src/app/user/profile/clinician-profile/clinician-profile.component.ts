@@ -8,7 +8,6 @@ import { AdminService } from '../../admin.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
 import { LicenseComponent } from '../license/license.component';
-import { Constants } from 'src/app/app.constants';
 import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
@@ -42,7 +41,8 @@ export class ClinicianProfileComponent implements OnInit {
     private fb: FormBuilder,
     private notifier: NotifierService,
     private adminService: AdminService,
-    private modalService: NgbModal, private tel: TelPipe,
+    private modalService: NgbModal,
+    private tel: TelPipe,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
   ) { }
 
@@ -51,10 +51,9 @@ export class ClinicianProfileComponent implements OnInit {
     this.initDefaultForm();
     this.userService.getUserProfileInfo().subscribe((result: any) => {
       result.userInfo.phone = this.tel.transform(result.userInfo.phone);
-
       this.userInfo = result.userInfo;
       this.addressInfo = result.addressInfo;
-      if (this.addressInfo.zip != null && this.addressInfo.zip != undefined &&  this.addressInfo.zip.length > 5) {
+      if (this.addressInfo.zip != null && this.addressInfo.zip != undefined && this.addressInfo.zip.length > 5) {
         this.addressInfo.zip = this.addressInfo.zip.substring(0, 5);
       }
 
@@ -92,7 +91,6 @@ export class ClinicianProfileComponent implements OnInit {
               }
             }
           );
-
         }
       }
     )
@@ -165,11 +163,8 @@ export class ClinicianProfileComponent implements OnInit {
     this.submitted = true;
     this.userService.updateUserProfile(this.userInfo, this.addressInfo).subscribe((data: HttpResponse<any>) => {
       this.notifier.notify('success', this.orgSpecificPipe.transform("YourInformationHasBeenSaved"));
-      // this.router.navigate(['/app/dashboard']);
-
     },
       ((err: HttpErrorResponse) => {
-
       })
     )
   }
@@ -181,7 +176,6 @@ export class ClinicianProfileComponent implements OnInit {
       this.i = action == 'add' ? 0 : this.i;
       this.getLicenseList();
     });
-
   }
 
   getLicenseList() {
@@ -190,7 +184,6 @@ export class ClinicianProfileComponent implements OnInit {
       if (this.licenseList.length) {
         this.showData(this.i);
       }
-
     });
   }
 
@@ -233,7 +226,6 @@ export class ClinicianProfileComponent implements OnInit {
     this.userService.deleteLicense(this.clinicianLicenseInfoId).subscribe(
       (data: any) => {
         this.notifier.notify('success', this.orgSpecificPipe.transform("DeleteLicenseSuccessMessage"));
-
         this.deleteConfirm = false;
         this.i = 0;
         this.getLicenseList();

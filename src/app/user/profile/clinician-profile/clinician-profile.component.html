@@ -1,7 +1,6 @@
 <div class="container mt-3">
   <div class="row  container">
 
-
     <form [formGroup]="clinicianProfileform" class="col-md-6">
       <div class="row">
         <div class="col-md-3 showProfileImage">
@@ -10,7 +9,6 @@
         <div class="col-md-9">
         </div>
       </div>
-
 
       <div class="row namerow">
         <div class="col-md-4 form-group required ">
@@ -42,12 +40,9 @@
         </div>
       </div>
 
-
       <div class="row">
-
         <div class="col-md-4 form-group required">
           <label class="control-label label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label>
-
         </div>
         <div class="col-md-7 form-group ">
           <input type="email" formControlName="email" class="form-control-theme " id="email" required disabled
@@ -56,9 +51,7 @@
       </div>
 
       <div class="row">
-
         <div class="col-md-4 form-group">
-
           <label for="phone" class="control-label label-page">{{ 'PhoneNumber' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-7 form-group">
@@ -67,20 +60,15 @@
         </div>
       </div>
 
-
-
-
       <div class="row" *ngIf="isClientAppointmentBook && showIsClientBook">
         <div class="col-md-4 form-group ">
           <label class="control-label label-page"
             for="isClientAppointmentBook">{{ 'ClientAppointment' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-7 form-group">
-          <input type="checkbox" formControlName="isClientAppointmentBook" class="chk-box regular-checkbox  ">
-
+          <input type="checkbox" formControlName="isClientAppointmentBook" class="chk-box regular-checkbox">
         </div>
       </div>
-
 
       <div class="row">
         <div class="col-md-4 form-group">
@@ -111,18 +99,13 @@
         </div>
       </div>
 
-
-
-
       <div class="row">
-
         <div class="col-md-4 form-group">
           <label for="address1" class="control-label label-page">{{ 'Address1' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-7 form-group">
           <input type="text" formControlName="address1" class="form-control-theme " id="address1">
         </div>
-
       </div>
 
       <div class="row">
@@ -135,9 +118,7 @@
         </div>
       </div>
 
-
       <div class="row">
-
         <div class="col-md-4 form-group">
           <label for="city" class="control-label label-page">{{ 'City' | translateOrgSpecific }}</label>
         </div>
@@ -165,7 +146,6 @@
         </div>
       </div>
 
-
       <div class="row mt-3">
         <div class="col-md-11" style="text-align: right;">
           <button style="width:100px;" type="submit" class="btn btn-apportis-tertiary btn-sm mb-3"
@@ -189,7 +169,6 @@
           </div>
           <div class="row" style="border-top: 1px solid #e0dbdb;">
             <div class="col-md-7" style="padding-left: 26px;margin-top: 5px;">
-
               <a title="Add" class="grid-link">
                 <span class="grid-icon"><i class="fas fa-plus-circle" aria-hidden="true"
                     (click)="licensePopup('add')"></i></span>
@@ -213,56 +192,11 @@
                 <span class="grid-icon"><i class="fa fa-angle-right" style="font-size:24px" (click)="next()"
                     diabled="isNextDisable"></i></span>
               </a>
-
             </div>
-
           </div>
         </div>
       </div>
-
       <div>
-        <!-- <div style="margin-top: 20px;border-style: groove;">
-          <div *ngIf="licenseList.length" style="border-bottom: 1px solid; margin-bottom: 10px;">
-            <small style="padding-left: 10px;">{{stateName}}</small><br>
-            <label style="padding-left: 10px;font-size: 21px;">{{licenseNumber}}</label>
-          </div>
-          <div *ngIf="licenseList.length == 0" style="border-bottom: 1px solid; margin-bottom: 10px;">
-            <label>No data found</label><br>
-
-          </div>
-          <div class="row">
-            <div class="col-md-6" style="padding-left: 26px;">
-
-              <a title="Add" class="grid-link">
-                <span class="grid-icon"><i class="fas fa-plus-circle" aria-hidden="true"
-                    (click)="licensePopup('add')"></i></span>
-              </a>&nbsp;
-              <a title="Edit" class="grid-link" *ngIf="licenseList.length">
-                <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true"
-                    (click)="licensePopup('edit')"></i></span>
-              </a>
-              <a title="Delete" class="grid-link" *ngIf="licenseList.length">
-                <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
-                    (click)="confirmDelete(ulObj)"></i></span>
-              </a>
-            </div>
-            <div class="col-md-6" style="text-align: right;padding-right: 22px;">
-              <a title="Prev" class="grid-link">
-                <span class="grid-icon">
-                  <i class="fa fa-angle-left" style="font-size:24px" (click)="prev()"></i>
-                </span>
-              </a>&nbsp;
-              <a title="Next" class="grid-link">
-                <span class="grid-icon"><i class="fa fa-angle-right" style="font-size:24px" (click)="next()"></i></span>
-              </a>
-
-            </div>
-
-          </div>
-
-
-        </div> -->
-
 
         <div style="margin-top: 20px;" *ngIf="userInfo">
           <div *ngIf="userInfo.slotTime && userInfo.slotTime.length">
@@ -275,13 +209,10 @@
             <label>{{ 'NoAvailableSchedule' | translateOrgSpecific }}</label>
           </div>
         </div>
-
       </div>
     </div>
   </div>
-
 </div>
-
 
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
   <div style="margin:12px;">

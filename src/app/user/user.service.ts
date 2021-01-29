@@ -1,6 +1,6 @@
-import { Injectable, EventEmitter } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { HttpClient, HttpParams, HttpHeaders, HttpRequest } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { AppointmentInfo } from '../schedule/AppointmentInfo';
 import { AddressInfo } from './AddressInfo';
 import { UserInfo } from './UserInfo';
@@ -19,7 +19,6 @@ export class UserService {
 
   public imageUrl = new BehaviorSubject<any>(null);
   public isSpinnerHide = new BehaviorSubject<any>(false);
-
   private _appointmentId: number;
   public get appointmentId(): number {
     return this._appointmentId;
@@ -27,8 +26,6 @@ export class UserService {
   public set appointmentId(v: number) {
     this._appointmentId = v;
   }
-
-
   private userApiUrl = environment.apibaseUrl + "/user";
   private caseApiUrl = environment.apibaseUrl + "/casemanagement";
   private baseUrl = environment.apibaseUrl;
@@ -36,13 +33,10 @@ export class UserService {
   private testUrl = environment.apibaseUrl;
 
   public CurrentUserAddress: AddressInfo = null;
-
   public userInfoLoaded = new BehaviorSubject<any>(null);
   public isReadyForEmergency: boolean = false;
-
   public IsOrgSwitched: boolean = false;
   public isHelpFromSignin: boolean = false;
-
   private _currentUser: UserData;
   get CurrentUser(): UserData {
     return this._currentUser;
@@ -51,13 +45,9 @@ export class UserService {
     this._currentUser = user;
     this.userInfoLoaded.next(user);
   }
-
   public OrgName = new BehaviorSubject<string>(null);
 
-
-  constructor(private http: HttpClient, public datepipe: DatePipe,
-  ) {
-  }
+  constructor(private http: HttpClient, public datepipe: DatePipe) { }
 
   signIn(signinInfo: SignInInfo) {
     this.isHelpFromSignin = false;
@@ -89,6 +79,7 @@ export class UserService {
   getAnyUserInfo(id: number) {
     return this.http.get(this.userApiUrl + "/Info/" + id);
   }
+
   getAddressInfo(id: number): any {
     return this.http.get(this.userApiUrl + "/address/" + id);
   }
@@ -114,12 +105,10 @@ export class UserService {
   }
 
   setAuthToken(token: string) {
-    //localStorage.setItem("AuthToken", token);
     localStorage.setItem("AuthToken", token);
   }
 
   getAuthToken() {
-    //return localStorage.getItem("AuthToken");
     return localStorage.getItem("AuthToken");
   }
 
@@ -153,15 +142,19 @@ export class UserService {
   setSessionItem(item: string, key: string) {
     localStorage.setItem(key, item);
   }
+
   getSessionItem(key: string) {
     return localStorage.getItem(key);
   }
+
   setSessionStorageItem(item: string, key: string) {
     sessionStorage.setItem(key, item);
   }
+
   getSessionStorageItem(key: string) {
     return sessionStorage.getItem(key);
   }
+
   getUserToken(token: string) {
     return this.http.get(this.userApiUrl + "/validation/" + token);
   }
@@ -169,12 +162,15 @@ export class UserService {
   setUserPassword(userToken: UserToken) {
     return this.http.post(this.userApiUrl + "/password", userToken);
   }
+
   resetUserPassword(userInfo: UserInfo) {
     return this.http.post(this.userApiUrl + "/resetpassword", userInfo);
   }
+
   switchOrganization(orgId: number) {
     return this.http.get(this.userApiUrl + "/switchorg/" + orgId);
   }
+
   switchToSysAdmin() {
     return this.http.get(this.userApiUrl + "/swittosysadmin");
   }
@@ -183,6 +179,7 @@ export class UserService {
     this.isReadyForEmergency = enable;
     return this.http.post(this.userApiUrl + '/EmergencyEnable?enable=' + enable, null);
   }
+
   public teleMedicine(enable: boolean) {
     this.isReadyForEmergency = enable;
     return this.http.post(this.userApiUrl + '/TeleMedicineEnable?enable=' + enable, null);
@@ -191,8 +188,6 @@ export class UserService {
   resendInvitation(user: any) {
     return this.http.post(this.userApiUrl + "/resendInvitation", user);
   }
-
-
 
   public getSessionId(): any {
     return this.http.get(this.userApiUrl + "/SessionId");
@@ -206,7 +201,6 @@ export class UserService {
     return this.http.get("http://api.ipify.org/?format=json");
   }
 
-
   public getUserLicenceNumberandName(clinicianId?): any {
     if (clinicianId == undefined || clinicianId == null)
       clinicianId = 0;
@@ -218,8 +212,6 @@ export class UserService {
     }
     return this.http.get(this.userApiUrl + "/clientName?clientId=" + clientId);
   }
-
-
 
   public getRelationList(): any {
     return this.http.get(this.userApiUrl + "/relations");
@@ -262,15 +254,14 @@ export class UserService {
 
   public getNeedAssistanceIssueCategory(orgId) {
     return this.http.get(this.userApiUrl + '/NeedAssistanceIssueCategory/' + orgId);
-
   }
+
   public GetDefaultQuestionAnswer(orgid) {
     return this.http.get(this.userApiUrl + '/GetDefaultQuestionAnswer/' + orgid);
-
   }
+
   public getcountyDetails(orgid) {
     return this.http.get(this.userApiUrl + '/Countydetails/' + orgid);
-
   }
 
   public getcountyList() {
@@ -291,7 +282,6 @@ export class UserService {
 
   saveCaseNotes(noteInfo) {
     return this.http.post(this.baseUrl + '/patient/createcasenote', noteInfo);
-
   }
 
   Casequestionandanswer(caseId: number) {
@@ -313,11 +303,10 @@ export class UserService {
   getActionTypeOptions(actionTypeId) {
     return this.http.get(this.caseApiUrl + "/getActionTypeOptions?actionTypeId=" + actionTypeId);
   }
+
   saveAction(actionInfo) {
     return this.http.post(this.caseApiUrl + '/saveAction', actionInfo);
-
   }
-
 
   closeCase(caseId) {
     var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
@@ -327,7 +316,6 @@ export class UserService {
   getSavedActionData(caseId) {
     return this.http.get(this.caseApiUrl + '/caseActionInfo?caseId=' + caseId);
   }
-
 
   //Reconnect
   public getSessionIdForReconnect(clinicianId, appoinmentID): any {
@@ -344,22 +332,17 @@ export class UserService {
     return this.http.get(this.caseApiUrl + '/DefaultCaseAnswerAndQuestion?caseid=' + caseid);
   }
 
-
   Updateprofile(userinfo: UserInfo) {
     return this.http.post(this.caseApiUrl + "/update/profile", userinfo);
   }
-
 
   getGeneralquestions() {
     return this.http.get(this.caseApiUrl + '/getGeneralquestions');
   }
 
-
   public saveGeneralCase(data: any) {
     return this.http.post(this.caseApiUrl + '/saveGeneralCase', data);
   }
-
-
 
   //create connection id for  user 
   createConnection(id: string) {
@@ -387,9 +370,11 @@ export class UserService {
   updateUserConnection() {
     return this.http.get(this.userApiUrl + '/updateUserConnection');
   }
-    activateUser(userId,email) {
-    return this.http.get(this.userApiUrl + "/activateUser/?userId=" + userId + "&email="+email);
+
+  activateUser(userId, email) {
+    return this.http.get(this.userApiUrl + "/activateUser/?userId=" + userId + "&email=" + email);
   }
+
   gaEventEmitter(eventName, eventCategory, eventLabel, eventAction, eventValue, Organization = "") {
     if (Organization != "") {
       gtag('event', eventName, {

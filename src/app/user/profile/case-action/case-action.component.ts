@@ -19,7 +19,7 @@ export class CaseActionComponent implements OnInit {
   actionId: number = 0;
   actionTypeId: number = 0;
   agencyReferredId: number = 0;
-  isOtherChoice: boolean =false;
+  isOtherChoice: boolean = false;
   notes: string;
   caseAction = new CaseAction();
   caseActionId: number = 0;
@@ -36,53 +36,52 @@ export class CaseActionComponent implements OnInit {
     this.loadAgencyReferred();
   }
 
-  onCancel(){
+  onCancel() {
     this.activeModal.close();
   }
 
   private loadActionTypes() {
     this.userService.getActionTypeList(this.casedata.caseId).subscribe((actionType: any) => {
       this.actionTypeList = actionType;
-      if(this.actionTypeList.length > 0){
+      if (this.actionTypeList.length > 0) {
         this.actionTypeId = this.actionTypeList[0].actionTypeId;
       }
     });
   }
 
-  loadAgencyReferred(){
+  loadAgencyReferred() {
     this.userService.getAgencyReferredList(this.casedata.countyId).subscribe((agencyList: any) => {
-      this.agencyReferredList = agencyList;  
+      this.agencyReferredList = agencyList;
     });
   }
 
-  actionTypeChange(actionTypeId){
+  actionTypeChange(actionTypeId) {
     this.userService.getActionTypeOptions(actionTypeId).subscribe((actionTypeOptions: any) => {
       this.actionTypeOptions = actionTypeOptions;
-      if(this.actionTypeOptions.length > 0){
-        this.actionId =  this.actionTypeOptions[0].actionId;
+      if (this.actionTypeOptions.length > 0) {
+        this.actionId = this.actionTypeOptions[0].actionId;
       }
       this.othersReason = null;
       this.agencyReferredId = 0;
-    
     })
   }
 
-  actionChange(action, index){
+  actionChange(action, index) {
     this.actionId = action.actionId;
-    if(action.actionName == Constants.Other){
+    if (action.actionName == Constants.Other) {
       action.isOther = true;
       this.isOther = true;
     }
-    else{
+    else {
       this.actionTypeOptions[this.prevIndex].isOther = false;
       this.isOther = false;
       this.othersReason = null;
     }
-    if(action.actionName == Constants.AgencyReferredTo){
+    if (action.actionName == Constants.AgencyReferredTo) {
       action.isAgencyRefered = true;
       this.isAgency = true;
     }
-    else{
+    else {
       this.actionTypeOptions[this.prevIndex].isAgencyRefered = false;
       this.isAgency = false;
       this.agencyReferredId = 0;
@@ -90,22 +89,19 @@ export class CaseActionComponent implements OnInit {
     this.prevIndex = index;
   }
 
-  saveAction(){
-   
-      this.caseAction.caseActionId = this.caseActionId;
-      this.caseAction.actionTypeId = this.actionTypeId;
-      this.caseAction.actionId = this.actionId ? this.actionId : 0;
-      this.caseAction.notes = this.notes;
-      this.caseAction.caseId = this.casedata.caseId;
-      this.caseAction.agencyId = this.agencyReferredId;
-      this.caseAction.remarks = this.othersReason;
-      this.userService.saveAction(this.caseAction).subscribe((result: any) => {
-        if(result.caseActionId){
-          this.activeModal.close(result);
-        }
-      });
-    
-   
+  saveAction() {
+    this.caseAction.caseActionId = this.caseActionId;
+    this.caseAction.actionTypeId = this.actionTypeId;
+    this.caseAction.actionId = this.actionId ? this.actionId : 0;
+    this.caseAction.notes = this.notes;
+    this.caseAction.caseId = this.casedata.caseId;
+    this.caseAction.agencyId = this.agencyReferredId;
+    this.caseAction.remarks = this.othersReason;
+    this.userService.saveAction(this.caseAction).subscribe((result: any) => {
+      if (result.caseActionId) {
+        this.activeModal.close(result);
+      }
+    });
   }
 
 }

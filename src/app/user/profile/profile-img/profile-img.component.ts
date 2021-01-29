@@ -1,8 +1,6 @@
-import { Component, OnInit, NgZone, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { UserService } from 'src/app/user/user.service';
-import { HttpResponse, HttpErrorResponse, HttpHeaders, HttpClient } from '@angular/common/http';
-import { UserInfo } from 'src/app/user/UserInfo';
-import { Router } from '@angular/router';
+import { HttpErrorResponse } from '@angular/common/http';
 import { NotifierService } from 'angular-notifier';
 
 @Component({
@@ -25,10 +23,9 @@ export class ProfileImgComponent implements OnInit {
     this.isImageSet = true;
   }
 
-  constructor(private userService: UserService, private router: Router, private zone: NgZone,
-    private notifier: NotifierService
-  ) {
-  }
+  constructor(private userService: UserService
+    , private notifier: NotifierService
+  ) { }
 
   ngOnInit() {
   }

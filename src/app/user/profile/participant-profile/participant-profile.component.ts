@@ -9,7 +9,6 @@ import { Constants } from 'src/app/app.constants';
 import { CaseActionComponent } from '../case-action/case-action.component';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { ResourcesService } from 'src/app/resources/resources.service';
-import { Console } from 'console';
 
 @Component({
   selector: 'app-participant-profile',
@@ -27,7 +26,7 @@ export class ParticipantProfileComponent implements OnInit {
   age: number;
   gender: string;
   caseDetailsList: any[] = [];
-  caseDetails: any[]=[];
+  caseDetails: any[] = [];
   caseName: string;
   caseCode: string;
   caseNotes: any[] = [];
@@ -44,8 +43,8 @@ export class ParticipantProfileComponent implements OnInit {
     , private route: ActivatedRoute
     , private userService: UserService
     , private notifier: NotifierService
-    , private translateOrgSpecific: TranslateOrgSpecificPipe,
-    private resourceService: ResourcesService) { }
+    , private translateOrgSpecific: TranslateOrgSpecificPipe
+  ) { }
 
   ngOnInit() {
     this.route.params.subscribe(params => {
@@ -56,16 +55,8 @@ export class ParticipantProfileComponent implements OnInit {
       }
       this.getParicipantDetails();
       this.getParicipantCaseDetails();
-
     })
-
-
-
-
   }
-
-
-
 
   getParicipantDetails() {
     this.userService.getParicipantDetails(this.patientId).subscribe((result: any) => {
@@ -73,7 +64,6 @@ export class ParticipantProfileComponent implements OnInit {
         if (result.questionAndAnswer.length > 0) {
 
         }
-
         this.patientDetails = result;
         this.fullName = result.firstName + ' ' + result.lastName;
         this.age = result.age;
@@ -216,7 +206,6 @@ export class ParticipantProfileComponent implements OnInit {
     })
   }
 
-
   addAction() {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
@@ -227,13 +216,10 @@ export class ParticipantProfileComponent implements OnInit {
     dialogRef.result.then((result) => {
       if (result && result.caseActionId) {
         this.notifier.notify('success', this.translateOrgSpecific.transform("AssistanceSavedSuccessfully"));
-        // this.refreshCaseList(this.caseId);
         this.getParicipantCaseDetails();
       }
     });
   }
-
-
 
   editProfile(tabType) {
     this.router.navigate(["/app/user/edit-profile/", this.patientId, tabType]);

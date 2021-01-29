@@ -1,12 +1,11 @@
 import { Component, OnInit, NgZone, ViewChild } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
-import { Router, ResolveStart } from '@angular/router';
+import { Router } from '@angular/router';
 import { AddressInfo } from 'src/app/user/AddressInfo';
 import { UserInfo } from '../UserInfo';
 import { UserService } from '../user.service';
 import { NotifierService } from "angular-notifier";
-import { Constants } from 'src/app/app.constants';
 import { AdminService } from '../admin.service';
 import { Role } from 'src/app/common';
 import { TelPipe } from 'src/app/common/pipes/tel.pipe';
@@ -31,14 +30,12 @@ export class ProfileComponent implements OnInit {
   isClientAppointmentBook: boolean = false;
   showIsClientBook: boolean = false;
   familyRelationList: any = [];
-isCasemanagement:boolean=false;
+  isCasemanagement: boolean = false;
+
   constructor(
     private userService: UserService,
     private fb: FormBuilder,
-    private router: Router,
-    private zone: NgZone,
     private notifier: NotifierService,
-    private adminService: AdminService,
     private tel: TelPipe,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
   ) {
@@ -50,15 +47,14 @@ isCasemanagement:boolean=false;
     this.getEmergencyContactRelationsCategoryList();
     this.userService.getUserInfo().subscribe((info: any) => {
       if (info) {
-this.isCasemanagement=info.isCaseManagement;  }
-});
+        this.isCasemanagement = info.isCaseManagement;
+      }
+    });
     this.userService.getUserProfileInfo().subscribe((result: any) => {
       result.userInfo.phone = this.tel.transform(result.userInfo.phone);
       result.userInfo.emergencyPhone = this.tel.transform(result.userInfo.emergencyPhone);
-      if(result.userInfo.dob != null && result.userInfo.dob != undefined){
+      if (result.userInfo.dob != null && result.userInfo.dob != undefined) {
         result.userInfo.dob = new Date(result.userInfo.dob);
-    
-
       }
       this.userInfo = result.userInfo;
       this.familyRelationList = this.userInfo.relationDetail;
@@ -68,10 +64,8 @@ this.isCasemanagement=info.isCaseManagement;  }
       if (this.addressInfo.zip != null && this.addressInfo.zip != undefined && this.addressInfo.zip.length > 5) {
         this.addressInfo.zip = this.addressInfo.zip.substring(0, 5);
       }
-
       if (!this.addressInfo) {
         this.addressInfo = <AddressInfo>{};
-
       }
       if (this.userInfo.profileImageUrl) {
         this.profileImg.profileImageUrl = this.userInfo.profileImageUrl;
@@ -79,11 +73,7 @@ this.isCasemanagement=info.isCaseManagement;  }
       }
       this.initForm();
     });
-
   }
-
-
-
 
   onUploadChange(imageurl) {
     if (this.userInfo != undefined) {
@@ -92,7 +82,6 @@ this.isCasemanagement=info.isCaseManagement;  }
       this.profileImgResize.profileImageUrl = this.userInfo.profileImageUrl;
     }
   }
-
 
   getEmergencyContactRelationsCategoryList() {
     this.userService.getRelationList().subscribe((list: any) => {
@@ -104,10 +93,7 @@ this.isCasemanagement=info.isCaseManagement;  }
           this.userInfo.emergencyContactRelation = result[0].codeId;
       }
     });
-
   }
-
-
 
   onSave() {
     this.userInfo.userId = 0;
@@ -140,12 +126,9 @@ this.isCasemanagement=info.isCaseManagement;  }
     this.addressInfo.state = this.userform.value.state;
     this.addressInfo.zipcode = this.userform.value.zip;
     this.addressInfo.zip = this.userform.value.zip;
-
     this.submitted = true;
     this.userService.updateUserProfile(this.userInfo, this.addressInfo).subscribe((data: HttpResponse<any>) => {
       this.notifier.notify('success', this.orgSpecificPipe.transform("YourInformationHasBeenSaved"));
-      // this.router.navigate(['/app/dashboard']);
-
     },
       ((err: HttpErrorResponse) => {
 

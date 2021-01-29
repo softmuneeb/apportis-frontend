@@ -1,16 +1,13 @@
 import { Injectable } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { HttpClient, HttpParams, HttpHeaders, HttpRequest } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
-import { AddressInfo } from './AddressInfo';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AdminService {
-  
-  
+
   private orgApiUrl = environment.apibaseUrl + "/organization";
   private userApiUrl = environment.apibaseUrl + "/user";
   private roleApiUrl = environment.apibaseUrl + "/role"
@@ -25,20 +22,18 @@ export class AdminService {
   deleteClinic(clinicId: number) {
     return this.http.delete(this.orgApiUrl + "/clinic/?clinicId=" + clinicId);
   }
+
   getAssosiateAppointmenttypeList(clinicId: number) {
     return this.http.get(this.orgApiUrl + "/assosiateappointmenttype/?clinicId=" + clinicId);
   }
-  
+
   getClinicList() {
     return this.http.get(this.orgApiUrl + "/clinic");
   }
 
-  getClinicListByUserId(clientId){
+  getClinicListByUserId(clientId) {
     return this.http.get(this.orgApiUrl + "/clinicList/?clientId=" + clientId);
-
   }
-
-
 
   getClinicInfo(id: number) {
     return this.http.get(this.orgApiUrl + "/clinic/" + id);
@@ -61,17 +56,13 @@ export class AdminService {
     formdata.append('status', status);
     return this.http.post(this.userApiUrl + "/deleted/list", formdata);
   }
-  
-
 
   getApplicationRole() {
     return this.http.get(this.roleApiUrl);
-  } 
+  }
 
-  
-  getClientAppointmentBook(){
+  getClientAppointmentBook() {
     return this.http.get(this.orgApiUrl + "/clientAppointmentBooking");
   }
 
-  
 }

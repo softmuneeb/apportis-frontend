@@ -1,5 +1,4 @@
 import { NewCase } from "../common/new-case/new-case";
-import { RelationDetail } from "../family/relationDetail";
 import { AddressInfo } from "./AddressInfo";
 
 export class UserInfo {
@@ -43,10 +42,7 @@ export class UserInfo {
      relationDetail: any[];
      family_clients: any;
      relation: any;
-
      //profile
-
      countyId: number;
      newCase = new NewCase();
-
 }

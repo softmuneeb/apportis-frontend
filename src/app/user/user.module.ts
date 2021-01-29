@@ -23,8 +23,8 @@ import { userRoutes } from './user.routing';
 
 @NgModule({
     declarations: [
-        ProfileComponent
-        , ProfileImgComponent,
+        ProfileComponent,
+        ProfileImgComponent,
         UserListComponent,
         EditUserComponent,
         ClinicianProfileComponent,

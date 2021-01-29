@@ -21,7 +21,7 @@ import { UserInfo } from '../../UserInfo';
 export class EditProfileComponent implements OnInit {
   modalOption: NgbModalOptions = {};
   userDoclist: any[] = [];
-  dob:any;
+  dob: any;
   userInfo: UserInfo = new UserInfo();
   userId: any = 0;
   countylist: any;
@@ -53,41 +53,36 @@ export class EditProfileComponent implements OnInit {
   doctabClicked: boolean = false;
   fullName: string;
   age: string;
-  delete_content_name:string;
+  delete_content_name: string;
 
   constructor(private resourceService: ResourcesService
     , private modalService: NgbModal
     , private route: ActivatedRoute
-    , private userService: UserService,
-    private notifier: NotifierService,
-    private tel: TelPipe,
-    private router: Router,
-    private translateOrgSpecific: TranslateOrgSpecificPipe,) { }
+    , private userService: UserService
+    , private notifier: NotifierService
+    , private tel: TelPipe
+    , private router: Router
+    , private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
   ngOnInit() {
     this.route.params.subscribe(param => {
       if (param['id']) {
-
         if (param['type']) {
           this.userId = param['id'];
           this.tabType = param['type'];
           this.getParicipantDetails();
-
           this.tabClicked();
-
         }
       }
     });
-
-
   }
+
   tabClicked() {
     if (this.tabType == 'generalQuestion') {
       this.generaltabClicked = true;
       this.infotabClicked = false;
       this.doctabClicked = false;
       this.general_question_answer = [];
-
       this.getGeneralAnswerList()
     }
     else if (this.tabType == 'basicInfo') {
@@ -95,7 +90,6 @@ export class EditProfileComponent implements OnInit {
       this.generaltabClicked = false;
       this.doctabClicked = false;
       this.question_answer = [];
-
       this.getCountyDetails();
     }
     else if (this.tabType == 'Docs') {
@@ -105,14 +99,14 @@ export class EditProfileComponent implements OnInit {
       this.getLibraryDocsList()
     }
   }
+
   listClicked(element) {
     this.tabType = element;
     this.tabClicked();
   }
+
   cancel() {
-
     this.router.navigate(["/app/user/participant-profile", this.userId]);
-
   }
 
   getParicipantDetails() {
@@ -128,14 +122,15 @@ export class EditProfileComponent implements OnInit {
           this.is_image_available = true;
           this.profileimgurl = result.profileUrl
         }
-        if(result.dob)
-        this.userInfo.dob = new Date(result.dob);
+        if (result.dob)
+          this.userInfo.dob = new Date(result.dob);
         this.userInfo.countyId = result.countyId;
         this.Defaultcaseid = result.caseId;
         this.DefaultCaseAnswerAndQuestion();
       }
     })
   }
+
   DefaultCaseAnswerAndQuestion() {
     this.userService.DefaultCaseAnswerAndQuestion(this.Defaultcaseid).subscribe((result: any) => {
       if (result) {
@@ -158,80 +153,49 @@ export class EditProfileComponent implements OnInit {
               var a = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks }
               this.question_answer.push(a);
             }
-
-
           }
-
         });
 
         // below code for question type radio buttons and other text  binding
         if (this.newCaseQuestions[0].questiontypeCd == Constants.RadioButtonType) {
-
           var qid = this.newCaseQuestions[0].issueQuestionId;
-
           var found = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
-
           if (!found) {
             this.is_others_choice = false;
           }
-
           if (!found) {
-
             found = this.question_answer.find(ele => ele.issueQuestionId == qid);
           }
           const index = this.question_answer.indexOf(found)
           if (this.question_answer[index].remarks != "" && this.question_answer[index].answerText == Constants.Other) {
-
             this.is_others_choice = true;
             this.othersReason = this.question_answer[index].remarks;
           }
           else {
             this.is_others_choice = false;
-
           }
-
-
-
         }
         //Question type CheckBox, answer binding
         else if (this.newCaseQuestions[0].questiontypeCd == Constants.CheckBoxQuestion) {
-
           var question_id = this.newCaseQuestions[0].issueQuestionId;
           var other_found = this.question_answer.find(ele => ele.issueQuestionId == question_id && ele.answerText == Constants.Other);
-
           if (other_found) {
             this.is_others_choice = true;
             this.othersReason = other_found.remarks;
           }
-
         }
-
-
       }
-      //
-
-
-
     })
-
   }
-
-
 
   getCountyDetails() {
     this.userService.getcountyList().subscribe((data: any) => {
       if (data) {
         this.countylist = data;
-
         this.getParicipantDetails();
       }
-
     });
   }
-
-
-
-
 
   onChange(event) {
     if (event.event.answerText == Constants.Other) {
@@ -240,26 +204,19 @@ export class EditProfileComponent implements OnInit {
     }
     const qid = event.event.issueQuestionId;
     const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
-
     if (event.type == Constants.Radio) {
-
       if (found) {
         var index = this.question_answer.indexOf(found);
         this.question_answer.splice(index, 1);
         this.question_answer.push(event.event)
       }
       else {
-
         this.question_answer.push(event.event)
       }
-
     }
-
     else if (event.type == Constants.Check) {
-
       if (event.event.isChecked) {
         this.question_answer.push(event.event)
-
       }
       else {
         if (event.event.answerText == Constants.Other) {
@@ -267,16 +224,13 @@ export class EditProfileComponent implements OnInit {
         }
         var checkbox_datafind = this.question_answer.find(ele => ele.answerChoiceId == event.event.answerChoiceId);
         this.question_answer.splice((this.question_answer.indexOf(checkbox_datafind)), 1);
-
       }
       var others_answer_found = this.question_answer.find(ele => ele.issueQuestionId == event.event.issueQuestionId && ele.answerText == Constants.Other);
       if (!others_answer_found) {
-
         this.is_others_choice = false;
         this.othersReason = "";
       }
     }
-
   }
 
   submit() {
@@ -289,15 +243,12 @@ export class EditProfileComponent implements OnInit {
     this.newCase.county_id = this.userInfo.countyId;
     this.newCase.client_id = this.userId;
     this.newCase.questionAndAnswer = this.question_answer;
-
     this.userInfo.newCase = this.newCase;
     if (this.userInfo.phone != null && this.userInfo.phone != undefined) {
       let ph = this.userInfo.phone;
       ph = ph.split('-').join('');
       this.userInfo.phone = ph;
     }
-
-
     this.userService.Updateprofile(this.userInfo).subscribe((result: any) => {
       if (result) {
         this.notifier.notify('success', this.translateOrgSpecific.transform('ProfileUpdateSuccess'));
@@ -305,12 +256,9 @@ export class EditProfileComponent implements OnInit {
         this.getParicipantDetails();
       }
     });
-
   }
 
   AddGeneralQuestion() {
-
-
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     this.modalOption.size = 'lg';
@@ -318,14 +266,8 @@ export class EditProfileComponent implements OnInit {
     const dialogRef = this.modalService.open(AddGeneralQuestionComponent, this.modalOption);
     dialogRef.componentInstance.data = { participantId: this.userId };
     dialogRef.result.then((result) => {
-      // this.getParicipantCaseDetails();
     });
-
-
   }
-
-
-
 
   //Document Tab 
   getLibraryDocsList() {
@@ -345,16 +287,18 @@ export class EditProfileComponent implements OnInit {
       });
     this.deleteConfirm = false;
   }
+
   confirmDelete(deleteData) {
-    this.delete_content_name="("+deleteData.documentTitle+") ?";
+    this.delete_content_name = "(" + deleteData.documentTitle + ") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }
+
   cancelDelete() {
     this.deleteConfirm = false;
   }
-  //Document tab end
 
+  //Document tab end
 
   //general question answer
   getGeneralAnswerList() {
@@ -373,16 +317,13 @@ export class EditProfileComponent implements OnInit {
             if (element.answer == 0) {
               let index = 0; // index of checkbox answerlist
               element.checkboxAnswerChoiceIdList.forEach(obj => {
-
                 var sub_found = element.answerChoice.find(ele => ele.answerChoiceId == obj);
                 var a
                 if (sub_found && sub_found.isShow && sub_found.subAnswerId > 0) {
                   a = { answer: element.answer, 'answerChoiceId': obj, 'answerText': element.checkboxAnswerTextList[index], 'issueQuestionId': element.issueQuestionId, 'remarks': element.checkboxRemarkList[index], 'isChecked': true, 'subAnswerId': sub_found.subAnswerId, isSublevel: true }
-
                 }
                 else {
                   a = { answer: element.answer, 'answerChoiceId': obj, 'answerText': element.checkboxAnswerTextList[index], 'issueQuestionId': element.issueQuestionId, 'remarks': element.checkboxRemarkList[index], 'isChecked': true }
-
                 }
                 this.general_question_answer.push(a);
                 index++;
@@ -398,78 +339,50 @@ export class EditProfileComponent implements OnInit {
                     answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks, 'subAnswerId': sub_found.subAnswerId,
                     isSublevel: true, 'subAnswerString': sub_found.subAnswerString, 'subAnswerRemarks': sub_found.subAnswerRemarks
                   }
-
                 }
                 else {
                   arr = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks, 'subAnswerId': sub_found.subAnswerId, isSublevel: true }
-
                 }
-
               }
               else {
                 arr = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks }
-
               }
               this.general_question_answer.push(arr);
             }
-
             this.general_is_answered = true
-
           }
-
-
         });
 
         // below code for question type radio buttons answer binding
         if (this.GeneralQuestions[0].questiontypeCd == Constants.RadioButtonType) {
-
           var qid = this.GeneralQuestions[0].issueQuestionId;
-
           var found = this.general_question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
-
           if (!found) {
             this.is_gen_others_choice = false;
           }
-
           if (!found) {
-
             found = this.general_question_answer.find(ele => ele.issueQuestionId == qid);
           }
           const index = this.general_question_answer.indexOf(found)
           if (this.general_question_answer[index].remarks != "" && this.general_question_answer[index].answerText == Constants.Other) {
-
             this.is_gen_others_choice = true;
             this.GenothersReason = this.general_question_answer[index].remarks;
           }
           else {
             this.is_gen_others_choice = false;
-
           }
-
-
-
         }
         //Question type CheckBox, answer binding
         else if (this.GeneralQuestions[0].questiontypeCd == Constants.CheckBoxQuestion) {
-
           var question_id = this.GeneralQuestions[0].issueQuestionId;
           var other_found = this.general_question_answer.find(ele => ele.issueQuestionId == question_id && ele.answerText == Constants.Other);
-
           if (other_found) {
             this.is_gen_others_choice = true;
             this.GenothersReason = other_found.remarks;
           }
-
         }
-
-
       }
-      //
-
-
-
     })
-
   }
 
   //general end
@@ -477,71 +390,49 @@ export class EditProfileComponent implements OnInit {
   //General change event
 
   GenonChange(event, other) {
-
-
-
     if (event.event.answerText == Constants.Other && event.type != Constants.Submenu) {
       other.otherTextBoxclicked = true;
       other.otherChoiceAvailable = true;
     }
-
-
     const qid = event.event.issueQuestionId;
     const found = this.general_question_answer.find(ele => ele.issueQuestionId == qid);
     if (event.type == Constants.Radio) {
-
       if (event.event.answerText != Constants.Other) {
         other.otherTextBoxclicked = false;
         other.otherChoiceAvailable = false;
         other.remarks = "";
-
       }
-
       if (found) {
         this.general_question_answer.splice(this.general_question_answer.indexOf(found), 1);
         this.general_question_answer.push(event.event)
       }
       else {
-
         this.general_question_answer.push(event.event)
       }
-
     }
-
     else if (event.type == Constants.Check) {
-
       if (event.event.isChecked) {
         this.general_question_answer.push(event.event)
-
       }
-
       else {
         var checkbox_datafind = this.general_question_answer.find(ele => ele.answerChoiceId == event.event.answerChoiceId);
-
-
         this.general_question_answer.splice(this.general_question_answer.indexOf(checkbox_datafind), 1);
         var answer_found = this.general_question_answer.find(ele => ele.issueQuestionId == qid);
         if (!answer_found) {
-
-
         }
-
         if (event.event.answerText == Constants.Other) {
           other.otherTextBoxclicked = false;
           other.otherChoiceAvailable = false;
           other.remarks = "";
         }
-
       }
       var others_answer_found = this.general_question_answer.find(ele => ele.issueQuestionId == event.event.issueQuestionId && ele.answerText == Constants.Other);
       if (!others_answer_found) {
-
         this.is_gen_others_choice = false;
         this.GenothersReason = "";
       }
     }
     else if (event.type == 'Submenu') {
-
       var sub_answer_available = this.general_question_answer.find(ele => ele.answerChoiceId == event.event.answerHeadId);
       if (sub_answer_available) {
         const index = this.general_question_answer.indexOf(sub_answer_available)
@@ -551,7 +442,7 @@ export class EditProfileComponent implements OnInit {
     }
   }
 
-  //
+
   submitGeneralquestions() {
     var count_others = 0;
     var sub_other_count = 0;
@@ -566,7 +457,6 @@ export class EditProfileComponent implements OnInit {
           if (element.remarks != undefined && element.remarks != null && element.remarks != "")
             count_others = count_others + 1;
         }
-
       }
       element.answerChoice.forEach(obj => {
         if (obj.isSublevel) {
@@ -578,18 +468,11 @@ export class EditProfileComponent implements OnInit {
                 this.general_question_answer[index].subAnswerRemarks = sub_obj.remarks;
                 if (sub_obj.remarks != undefined && sub_obj.remarks != null && sub_obj.remarks != "")
                   sub_other_count = sub_other_count + 1;
-
               }
-
             }
           });
-
-
         }
-
       });
-
-
     });
     this.GeneralCase.questionAndAnswer = this.general_question_answer;
     var sub_arry = this.general_question_answer.filter(obj => (obj.answerText == Constants.Other))
@@ -602,36 +485,26 @@ export class EditProfileComponent implements OnInit {
       else {
         others_txtbox_filled = false;
       }
-
     }
     else {
       others_txtbox_filled = true;
-
     }
-    //
-    if (sub_other_arry.length > 0 && others_txtbox_filled) {
 
+    if (sub_other_arry.length > 0 && others_txtbox_filled) {
       if (sub_other_count == sub_other_arry.length) {
         others_txtbox_filled = true;
-
       }
       else {
         others_txtbox_filled = false;
-
       }
     }
 
-    //
     if (others_txtbox_filled) {
       this.saveGeneralService();
-
     }
     else {
       this.notifier.notify('error', this.translateOrgSpecific.transform('OthersTextboxError'));
-
     }
-
-
   }
 
   saveGeneralService() {
@@ -639,8 +512,6 @@ export class EditProfileComponent implements OnInit {
       (data: any) => {
         if (data) {
           this.notifier.notify('success', this.translateOrgSpecific.transform("GeneralQuestionUpdated"))
-
-
         }
       }
     );
@@ -650,16 +521,14 @@ export class EditProfileComponent implements OnInit {
     const modalRef = this.modalService.open(ParticipantLibraryAddDocsComponent);
     modalRef.componentInstance.id = id;
     modalRef.componentInstance.userId = this.userId;
-
     modalRef.result.then((result) => {
       this.getLibraryDocsList();
-
     }).catch((error) => {
       this.getLibraryDocsList();
     });
   }
-  editDocs(id) {
 
+  editDocs(id) {
     this.open(id);
   }
 
@@ -670,11 +539,8 @@ export class EditProfileComponent implements OnInit {
     modalRef.componentInstance.userId = this.userId;
     modalRef.result.then((result) => {
       this.getLibraryDocsList();
-
-
     }).catch((error) => {
       this.getLibraryDocsList();
-
     });
   }
 }

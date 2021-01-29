@@ -9,6 +9,4 @@ export interface UserData {
     userId: number;
     orgType:string;
     resourceFilePath:string;
-
-
 }
