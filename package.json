@@ -37,7 +37,7 @@
     "angular-material-time-picker": "^1.0.8",
     "angular-notifier": "^4.1.2",
     "angular2-moment": "^1.9.0",
-    "angular4-material-table": "^0.6.0",
+    "angular4-material-table": "^0.8.0",
     "angular4-multiselect-dropdown": "^2.0.0",
     "bootstrap": "^4.6.0",
     "chart.js": "^2.9.4",

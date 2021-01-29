@@ -1,6 +1,5 @@
-import { Routes, RouterModule } from "@angular/router";
+import { Routes } from "@angular/router";
 import { AnnouncementListComponent } from "./announcement-list/announcement-list.component";
-import { ModuleWithProviders } from "@angular/core";
 import { EditAnnoucementComponent } from "./edit-annoucement/edit-annoucement.component";
 
 export const familyRoutes: Routes = [

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { UserService } from '../../user/user.service';
-import { Router, NavigationExtras } from '@angular/router';
+import { Router } from '@angular/router';
 import { AdminService } from '../../user/admin.service';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { Role } from '../../common/role';
@@ -15,12 +15,12 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 export class ClinicListComponent implements OnInit {
 
   public currentpage: any;
-  clinicList: ClinicInfo[]=[];
+  clinicList: ClinicInfo[] = [];
 
   //confirmation check and item for deleting clinic
   deleteConfirm: boolean = false;
   itemTobeDeleted: ClinicInfo;
-  delete_content_name:string;
+  delete_content_name: string;
   constructor(private userService: UserService, private adminService: AdminService, private router: Router, private notifier: NotifierService, private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
   isOrgAdmin(): boolean {
@@ -44,10 +44,9 @@ export class ClinicListComponent implements OnInit {
   }
 
   edit(clinic: ClinicInfo) {
-    this.router.navigate(["/app/clinics/editclinic",clinic.clinicId]);
+    this.router.navigate(["/app/clinics/editclinic", clinic.clinicId]);
   }
 
- 
   delete() {
     this.adminService.deleteClinic(this.itemTobeDeleted.clinicId).subscribe(
       (data: any) => {
@@ -59,12 +58,12 @@ export class ClinicListComponent implements OnInit {
   }
 
   confirmDelete(clinic: ClinicInfo) {
-    this.delete_content_name="("+clinic.clinicName+") ?";
+    this.delete_content_name = "(" + clinic.clinicName + ") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = clinic;
   }
 
-  cancelDelete(){
+  cancelDelete() {
     this.deleteConfirm = false;
   }
 

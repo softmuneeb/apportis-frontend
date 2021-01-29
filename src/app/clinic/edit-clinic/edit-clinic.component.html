@@ -1,56 +1,53 @@
-
-
 <div class="row p-2 bak-color">
   <div class="col-md-3">{{heading}}</div>
 </div>
 
 <form #userForm="ngForm" (keydown.enter)="$event.preventDefault()">
-  <div class="container-fluid mt-4 form-group" >
+  <div class="container-fluid mt-4 form-group">
     <div class="row">
       <div class="col-md-2 form-group required">
         <label class="control-label  label-page" for="name">{{'Name' | translateOrgSpecific}}</label>
       </div>
       <div class="col-md-4 form-group">
-        <input name="name" type="text" class="form-control-theme textbox-height-class textwidth"  id="name"
-        [(ngModel)]="clinicInfo.clinicName" required #name="ngModel" maxlength="200"
-        [class.is-invalid]="name.invalid && name.touched" style="width: 100%;">
+        <input name="name" type="text" class="form-control-theme textbox-height-class textwidth" id="name"
+          [(ngModel)]="clinicInfo.clinicName" required #name="ngModel" maxlength="200"
+          [class.is-invalid]="name.invalid && name.touched" style="width: 100%;">
       </div>
       <div class="col-md-5"></div>
     </div>
 
     <div class="row">
-      <div class="col-md-2 form-group " >
-        <label class="control-label  label-page" for="appointmentTypes">{{'AppointmentTypes' | translateOrgSpecific}}</label>
+      <div class="col-md-2 form-group ">
+        <label class="control-label  label-page" for="appointmentTypes">{{'AppointmentTypes' |
+          translateOrgSpecific}}</label>
       </div>
-      <div class="col-md-4 form-group" >
+      <div class="col-md-4 form-group">
         <multi-select-dropdown MultiSelectRequired name="appointmentTypes" [textField]="'appointmentTypeName'"
-        [(ngModel)]="appointmentTypesList" [valueField]="'appointmentTypeId'" [dataSource]="newclinicAppointmentList"
-        [showSelectAll]="true"   (CheckChange)="onChange($event)"
-        ></multi-select-dropdown>
+          [(ngModel)]="appointmentTypesList" [valueField]="'appointmentTypeId'" [dataSource]="newclinicAppointmentList"
+          [showSelectAll]="true" (CheckChange)="onChange($event)"></multi-select-dropdown>
       </div>
-
-      
     </div>
-    <div class="row"  *ngIf="showClientBook">
-      <div class="col-md-2 form-group " >
-        <label class="control-label  label-font-size" for="isClientAppointmentBook">{{'ClientAppointment' | translateOrgSpecific}}</label>
+    <div class="row" *ngIf="showClientBook">
+      <div class="col-md-2 form-group ">
+        <label class="control-label  label-font-size" for="isClientAppointmentBook">{{'ClientAppointment' |
+          translateOrgSpecific}}</label>
       </div>
-      <div class="col-md-4 form-group" style="padding-top: 5px;" >
-        <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box regular-checkbox" >
+      <div class="col-md-4 form-group" style="padding-top: 5px;">
+        <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box regular-checkbox">
 
       </div>
     </div>
     <div class="row">
-      <div class="col-md-2 form-group required" >
+      <div class="col-md-2 form-group required">
         <label class="control-label  label-page" for="address">{{'Address' | translateOrgSpecific}}</label>
       </div>
       <div class="col-md-4 form-group">
-        <input name="address" type="text" class="form-control-theme textbox-height-class textwidth" id="address" #addressEl required
-        [(ngModel)]="currentAddress" #address="ngModel" [class.is-invalid]="address.invalid && address.touched">
+        <input name="address" type="text" class="form-control-theme textbox-height-class textwidth" id="address"
+          #addressEl required [(ngModel)]="currentAddress" #address="ngModel"
+          [class.is-invalid]="address.invalid && address.touched">
 
       </div>
     </div>
-
     <div class="row">
       <div class="col-md-2 form-group required">
         <label class="control-label label-page" for="timeZone">{{ 'TimeZone' | translateOrgSpecific }}</label>
@@ -61,52 +58,43 @@
           [class.is-invalid]="timeZone.invalid && timeZone.touched"></ejs-dropdownlist>
       </div>
     </div>
-   
 
-<div class="row " >
 
-    <div class="col-md-6 " align='right'   >
-      <div >
-        <button  class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
-        routerLink="/app/clinics">{{'Cancel' | translateOrgSpecific}}</button>
-    
-      <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"  (click)="saveClinic()"
-        >{{'Save' | translateOrgSpecific}}</button>
+    <div class="row ">
+      <div class="col-md-6 " align='right'>
+        <div>
+          <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit" routerLink="/app/clinics">{{'Cancel'
+            | translateOrgSpecific}}</button>
+
+          <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
+            (click)="saveClinic()">{{'Save' | translateOrgSpecific}}</button>
+        </div>
+      </div>
+
+    </div>
+    <div class="row" style="padding-top: 25px;">
+      <div class="col-md-2 form-group required">
+      </div>
+      <div class="col-md-4 form-group">
+        <table class="table table-striped table-sm ">
+          <thead>
+            <tr>
+              <th scope="col"> {{'SelectedAppointmentTypes' | translateOrgSpecific}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="!associateAppointmentType || associateAppointmentType.length == 0">
+              <td>
+                {{'NoRecordsFound' | translateOrgSpecific}}
+              </td>
+            </tr>
+            <tr *ngFor="let clApp of associateAppointmentType ">
+              <td>{{clApp.appointmentTypeName}}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
-
-</div>
-<div class="row"  style="padding-top: 25px;">
-  <div class="col-md-2 form-group required" >
-  </div>
-  <div class="col-md-4 form-group">
-    <table class="table table-striped table-sm ">
-      <thead>
-        <tr>
-          <th scope="col"> {{'SelectedAppointmentTypes' | translateOrgSpecific}}</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngIf="!associateAppointmentType || associateAppointmentType.length == 0" >
-  
-    <td >
-      {{'NoRecordsFound' | translateOrgSpecific}}
-    </td>
-  </tr>
-        <tr *ngFor="let clApp of associateAppointmentType ">
-          <td>{{clApp.appointmentTypeName}} 
-           
-          </td>
-
-          
-        </tr>
-        
-      </tbody>
-    </table>
-
-  </div>
-</div>
-
-
-</div>
 </form>
