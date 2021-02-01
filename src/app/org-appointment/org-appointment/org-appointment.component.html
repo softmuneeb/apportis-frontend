@@ -19,7 +19,6 @@
                 [dataSource]="clinicList" [showSelectAll]="true" [(ngModel)]="clinicIds" [valueField]="'clinicId'"
                 [class.is-invalid]="clinics.invalid && clinics.touched"
                 [ngClass]="{'not-valid': !clinicIds && (!isPageLoad|| clinics.touched)}"></multi-select-dropdown>
-
         </div>
     </div>
 </div>
@@ -37,12 +36,10 @@
                                 aria-hidden="true"></i>
                         </span>
                     </th>
-
                 </tr>
             </thead>
             <tbody>
                 <tr *ngFor="let slot of slotDetails; let i = index">
-
                     <td>
                         <input readonly="true" class="form-control" type="text" value="0" placeholder="Slot Size"
                             [(ngModel)]="slot.slotSize">
@@ -52,7 +49,6 @@
                             [(ngModel)]="slot.billingCode">
                     </td>
                     <td style="padding-right:1rem!important;padding-left:1rem!important;" *ngIf="is_clinic_admin">
-
                         <input readonly="true" type="text" class="form-control txtsize" [(ngModel)]="slot.fee">
                     </td>
                     <td style="margin-right:2rem;">
@@ -63,19 +59,16 @@
                             <i class="fas fa-times topalign cursor" aria-hidden="true"></i>
                         </span>
                     </td>
-
                 </tr>
             </tbody>
         </table>
         <div class="message " *ngIf="appSlotSizes.length == 0">{{'ClickPlusButtonToCreateSlot' | translateOrgSpecific}}
         </div>
-
     </div>
 </div>
 
 <div style="padding-left:2rem;padding-right: 2rem!important;">
     <div class="row" style="padding-top: 20px; text-align: right;">
-
         <div class="col-md-12" style="padding-bottom: 10px;float: left; ">
             <button style="width: 100px; " (click)="onCancel()"
                 class="btn btn-sm btn-apportis-tertiary btn-cancel">{{'Cancel' | translateOrgSpecific}}</button>
@@ -86,26 +79,22 @@
     </div>
 </div>
 
-
-
 <ng-template #add let-modal>
     <div class="modal-header">
         <h4 class="modal-title" id="modal-basic-title">{{'AddSlotDetails' | translateOrgSpecific}}</h4>
         <a><i class="fas fa-times closebtn" (click)="modal.dismiss()"></i></a>
-
     </div>
 
     <div class="modal-body">
         <form>
             <div class="container">
                 <div class="row form-group">
-
                     <div class="col-md-5 form-group required">
                         <label class="control-label label-page">{{'SlotSizeMinutes' | translateOrgSpecific}}</label>
                     </div>
                     <div class="col-md-7 form-group required">
                         <input class="form-control " [ngClass]="{'not-valid': !modelSlotsize && (appSlot.touched)}"
-                            type="number" placeholder="Slot Size" [(ngModel)]="modelSlotsize" name="appSlot"
+                            min="0" type="number" placeholder="Slot Size" [(ngModel)]="modelSlotsize" name="appSlot"
                             pattern="\d" #appSlot="ngModel" required>
                     </div>
                 </div>
@@ -139,20 +128,16 @@
                             </span>
                         </div>
                         <div>
-                            <input *ngIf="isCharged" type="number" class="form-control feetxt"
+                            <input *ngIf="isCharged" type="number" class="form-control feetxt" id="feeInput" min="0"
                                 [ngClass]="{'not-valid': !fee && (appFee.touched)}" [(ngModel)]="fee" name="appFee"
-                                #appFee="ngModel" required (change)="chargeEntered(fee)">
-
-
+                                pattern="/^[0-9]+(\.[0-9]{1,2})?$/" #appFee="ngModel" required
+                                (input)="chargeEntered(fee)">
                         </div>
-
                     </div>
                 </div>
-
             </div>
         </form>
     </div>
-
 
     <div class="modal-footer">
         <div>
@@ -178,7 +163,7 @@
                     </div>
                     <div class="col-md-7 form-group">
                         <input class="form-control " [ngClass]="{'not-valid': !modelSlotsize && (appSlot.touched)}"
-                            type="number" placeholder="Slot Size" [(ngModel)]="modelSlotsize" name="appSlot"
+                            min="0" type="number" placeholder="Slot Size" [(ngModel)]="modelSlotsize" name="appSlot"
                             pattern="\d" #appSlot="ngModel" required>
                     </div>
                 </div>
@@ -197,7 +182,6 @@
                     </div>
                     <div class="col-md-7 form-group">
                         <div style="float: left;">
-
                             <span class=" btn-group btnsize col nopadding" role="group">
                                 <button type="button" class=" btnleftround btn btn-secondary"
                                     [ngClass]="isCharged ? 'unselected' : 'selected'" (click)="onfreeclick()">{{'Free' |
@@ -212,9 +196,10 @@
                             </span>
                         </div>
                         <div>
-                            <input *ngIf="isCharged" type="number" class="col form-control feetxt "
-                                [ngClass]="{'not-valid': !fee && (appFee.touched)}" [(ngModel)]="fee" name="appFee"
-                                #appFee="ngModel" required (change)="chargeEntered(fee)">
+                            <input *ngIf="isCharged" type="number" class="col form-control feetxt " id="feeInput"
+                                min="0" [ngClass]="{'not-valid': !fee && (appFee.touched)}" [(ngModel)]="fee"
+                                name="appFee" pattern="/^[0-9]+(\.[0-9]{1,2})?$/" #appFee="ngModel" required
+                                (input)="chargeEntered(fee)">
                         </div>
                     </div>
                 </div>
