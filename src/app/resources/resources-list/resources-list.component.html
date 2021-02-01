@@ -59,7 +59,7 @@
                                 <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
                                 <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific
                                     }}</th>
-                                <th scope="col" class="d-none d-sm-table-cell" (click)="sort('doc')"
+                                <th scope="col" class="d-none d-sm-table-cell" (click)="sort()"
                                     style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}
                                     <i class="fas fa-sort"></i>
                                 </th>
@@ -126,7 +126,7 @@
                                 <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific
                                     }}</th>
                                 <th scope="col" class="d-none d-sm-table-cell" style="cursor: pointer;"
-                                    (click)="sort('link')">{{ 'Category' | translateOrgSpecific }}
+                                    (click)="linkCategorySort()">{{ 'Category' | translateOrgSpecific }}
                                     <i class="fas fa-sort"></i>
                                 </th>
                                 <th scope="col" class="col4" *ngIf="is_Org_or_Cli_admin">
@@ -313,7 +313,7 @@
                                 <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
                                 <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific
                                     }}</th>
-                                <th scope="col" class="d-none d-sm-table-cell" (click)="sort('doc')"
+                                <th scope="col" class="d-none d-sm-table-cell" (click)="sort()"
                                     style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}
                                     <i class="fas fa-sort"></i>
                                 </th>
@@ -379,7 +379,7 @@
                                 <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
                                 <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific
                                     }}</th>
-                                <th scope="col" class="d-none d-sm-table-cell" (click)="sort('link')"
+                                <th scope="col" class="d-none d-sm-table-cell" (click)="linkCategorySort()"
                                     style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}
                                     <i class="fas fa-sort"></i>
                                 </th>

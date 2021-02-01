@@ -28,6 +28,8 @@ export class MoveResourceComponent implements OnInit {
   public link_currentpage: any;
   searchedDocItems: any[] = [];
   searchedLinkItems: any[] = [];
+  public ascDocSort = false;
+  public ascLinkSort = false;
 
   constructor(private resourceService: ResourcesService
     , private moveResourceService: MoveResourceService
@@ -152,6 +154,27 @@ export class MoveResourceComponent implements OnInit {
       }
     });
     this.selectAllExternalLink = (totalSelected === this.searchedLinkItems.length && this.searchedLinkItems.length>0) ? true : false;
+  }
+
+
+  docCategorySort() {
+    this.ascDocSort = !this.ascDocSort;
+    if (this.ascDocSort) {
+      this.searchedDocItems.sort((a, b) => a.category.localeCompare(b.category));
+    }
+    else {
+      this.searchedDocItems.sort((a, b) => b.category.localeCompare(a.category));
+    }
+  }
+
+  linkCategorySort() {
+    this.ascLinkSort = !this.ascLinkSort;
+    if (this.ascLinkSort) {
+      this.searchedLinkItems.sort((a, b) => a.category.localeCompare(b.category));
+    }
+    else {
+      this.searchedLinkItems.sort((a, b) => b.category.localeCompare(a.category));
+    }
   }
 
 }

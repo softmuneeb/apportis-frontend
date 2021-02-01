@@ -48,7 +48,9 @@
                 <tr>
                   <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
                   <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific }}</th>
-                  <th scope="col" class="d-none d-sm-table-cell">{{ 'Category' | translateOrgSpecific }}</th>
+                  <th scope="col" class="d-none d-sm-table-cell" (click)="docCategorySort()" style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}
+                    <i class="fas fa-sort"></i>
+                  </th>
                   <th scope="col" class="col6">
                     <input *ngIf="searchedDocItems.length>0" type="checkbox" name="select" class="chk-box regular-checkbox"
                       (change)="onSelectAll()" [checked]="selectAll">
@@ -58,9 +60,9 @@
               <tbody>
                 <tr
                   *ngFor="let element of searchedDocItems | paginate: { id: 'doc', itemsPerPage: 10, currentPage: currentpage }">
-                  <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
-                  <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.description}}</td>
-                  <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.category }}</td>
+                  <td class="col1 tblrow"> {{element.documentTitle}} </td>
+                  <td class="d-none d-sm-table-cell tblrow"> {{element.description}}</td>
+                  <td class="d-none d-sm-table-cell tblrow"> {{element.category }}</td>
                   <td style="width: 100px; " class="col6">
                     <input type="checkbox" name="move" [(ngModel)]="element.checked" class="chk-box regular-checkbox"
                       (change)="checkBoxClick(element)">
@@ -92,7 +94,9 @@
                 <tr>
                   <th scope="col" class="col1">{{ 'Title' | translateOrgSpecific }}</th>
                   <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific }}</th>
-                  <th scope="col" class="d-none d-sm-table-cell">{{ 'Category' | translateOrgSpecific }}</th>
+                  <th scope="col" class="d-none d-sm-table-cell" (click)="linkCategorySort()" style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}
+                    <i class="fas fa-sort"></i>
+                  </th>
                   <th scope="col" class="col6">
                     <input *ngIf="searchedLinkItems.length>0" type="checkbox" name="select" class="chk-box regular-checkbox "
                       (change)="onSelectAllExternalLink()" [checked]="selectAllExternalLink">
@@ -102,9 +106,9 @@
               <tbody>
                 <tr
                   *ngFor="let element of searchedLinkItems | paginate: { id: 'link', itemsPerPage: 10, currentPage: link_currentpage }">
-                  <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
-                  <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.description}}</td>
-                  <td style="max-width: 12%;" class="d-none d-sm-table-cell"> {{element.category }}</td>
+                  <td class="col1 tblrow"> {{element.documentTitle}} </td>
+                  <td class="d-none d-sm-table-cell tblrow"> {{element.description}}</td>
+                  <td class="d-none d-sm-table-cell tblrow"> {{element.category }}</td>
                   <td style="width: 100px; " class="col6">
                     <input type="checkbox" name="move" [(ngModel)]="element.checked" class="chk-box regular-checkbox"
                       (change)="selectExternalLink(element)">

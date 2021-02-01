@@ -45,7 +45,8 @@ export class ResourcesListComponent implements OnInit {
   public caselink_page: any = 1;
   public link_currentpage: any = 1;
   public food_currentPage: any;
-  public ascNumberSort = true;
+  public ascNumberSort = false;
+  public ascLinkSort = false;
   searchedDocItems: any[] = [];
   searchedLinkItems: any[] = [];
 
@@ -273,23 +274,23 @@ export class ResourcesListComponent implements OnInit {
     }
   }
 
-  sort(data) {
+  sort() {
     this.ascNumberSort = !this.ascNumberSort;
     if (this.ascNumberSort) {
-      if (data == 'doc') {
-        this.searchedDocItems.sort((a, b) => a.category.localeCompare(b.category));
-      }
-      else {
-        this.searchedLinkItems.sort((a, b) => a.category.localeCompare(b.category));
-      }
+        this.searchedDocItems.sort((a, b) => a.category.localeCompare(b.category));     
     }
     else {
-      if (data == 'doc') {
         this.searchedDocItems.sort((a, b) => b.category.localeCompare(a.category));
-      }
-      else {
-        this.searchedLinkItems.sort((a, b) => b.category.localeCompare(a.category));
-      }
+    }
+  }
+
+  linkCategorySort() {
+    this.ascLinkSort = !this.ascLinkSort;
+    if (this.ascLinkSort) {
+      this.searchedLinkItems.sort((a, b) => a.category.localeCompare(b.category));
+    }
+    else {
+      this.searchedLinkItems.sort((a, b) => b.category.localeCompare(a.category));
     }
   }
 
