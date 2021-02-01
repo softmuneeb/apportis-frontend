@@ -314,7 +314,9 @@
                                 <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific
                                     }}</th>
                                 <th scope="col" class="d-none d-sm-table-cell" (click)="sort('doc')"
-                                    style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}</th>
+                                    style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}
+                                    <i class="fas fa-sort"></i>
+                                </th>
                                 <th scope="col" class="col4" *ngIf="is_Org_or_Cli_admin && !isSystemAdmin">
                                     {{ 'Clinic' | translateOrgSpecific }}</th>
                                 <th scope="col" class="col6">{{ 'Action' | translateOrgSpecific }}</th>
@@ -378,7 +380,9 @@
                                 <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific
                                     }}</th>
                                 <th scope="col" class="d-none d-sm-table-cell" (click)="sort('link')"
-                                    style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}</th>
+                                    style="cursor: pointer;">{{ 'Category' | translateOrgSpecific }}
+                                    <i class="fas fa-sort"></i>
+                                </th>
                                 <th scope="col" class="col4" *ngIf="is_Org_or_Cli_admin">
                                     {{ 'Clinic' | translateOrgSpecific }}</th>
                                 <th scope="col" class="col6">

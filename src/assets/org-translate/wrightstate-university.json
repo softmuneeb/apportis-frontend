@@ -295,7 +295,7 @@
     "CategoryNameAlreadyExist": "Category name already exists!",
     "EditCategory": "Edit Category",
     "ConfirmationMessageForDeleteCategory": "Are you sure you want to delete this category",
-    "ResourceCategoryUsedInCategory": "Cannot delete this resource category since it is used with one or more resources",
+    "ResourceCategoryUsedInCategory": "You cannot delete this resource category since it is used with one or more resources",
     "ResourceCategoryDeleted": "Successfully deleted",
     "Report": "Report",
     "Submit": "Submit",
