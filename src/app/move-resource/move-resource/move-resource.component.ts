@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NotifierService } from 'angular-notifier';
+import { ResourceSearchfilterPipe } from 'src/app/common/pipes/resource-searchfilter.pipe';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { OrgService } from 'src/app/organization/org.service';
 import { ResourcesService } from 'src/app/resources/resources.service';
@@ -25,12 +26,15 @@ export class MoveResourceComponent implements OnInit {
   searchLinkText: any;
   public currentpage: any;
   public link_currentpage: any;
+  searchedDocItems: any[] = [];
+  searchedLinkItems: any[] = [];
 
   constructor(private resourceService: ResourcesService
     , private moveResourceService: MoveResourceService
     , private orgService: OrgService
     , private notifier: NotifierService
-    , private translateOrgSpecific: TranslateOrgSpecificPipe) { }
+    , private translateOrgSpecific: TranslateOrgSpecificPipe
+    , private searchPipe: ResourceSearchfilterPipe) { }
 
   ngOnInit() {
     this.getOrganizationList();
@@ -53,6 +57,7 @@ export class MoveResourceComponent implements OnInit {
     this.resourceService.getResourceList().subscribe((list: any) => {
       if (list) {
         this.resourceList = list;
+        this.searchedDocItems = list;
       }
     });
   }
@@ -61,18 +66,19 @@ export class MoveResourceComponent implements OnInit {
     this.resourceService.ExternalLinkList().subscribe((list: any) => {
       if (list) {
         this.externalLinkList = list;
+        this.searchedLinkItems = list;
       }
     });
   }
 
   checkBoxClick(element) {
     var totalSelected = 0;
-    this.resourceList.forEach(element => {
+    this.searchedDocItems.forEach(element => {
       if (element.checked) {
         totalSelected++;
       }
     });
-    this.selectAll = totalSelected === this.resourceList.length;
+    this.selectAll = totalSelected === this.searchedDocItems.length;
     this.pushResourceList = this.resourceList.filter(obj => obj.checked == true);
     return true;
   }
@@ -85,6 +91,8 @@ export class MoveResourceComponent implements OnInit {
       this.pushExternalList = [];
       this.selectAll = false;
       this.selectAllExternalLink = false;
+      this.searchLinkText = null;
+      this.searchText = null;
       if (list && list.result) {
         this.notifier.notify('warning', list.result + " already pushed to selected organization");
       }
@@ -98,7 +106,7 @@ export class MoveResourceComponent implements OnInit {
 
   onSelectAll() {
     this.selectAll = !this.selectAll;
-    this.resourceList.forEach(element => {
+    this.searchedDocItems.forEach(element => {
       element.checked = this.selectAll;
     });
     this.pushResourceList = this.resourceList.filter(obj => obj.checked == true);
@@ -106,22 +114,44 @@ export class MoveResourceComponent implements OnInit {
 
   selectExternalLink(element) {
     var totalSelected = 0;
-    this.externalLinkList.forEach(element => {
+    this.searchedLinkItems.forEach(element => {
       if (element.checked) {
         totalSelected++;
       }
     });
-    this.selectAllExternalLink = totalSelected === this.externalLinkList.length;
+    this.selectAllExternalLink = totalSelected === this.searchedLinkItems.length;
     this.pushExternalList = this.externalLinkList.filter(obj => obj.checked == true);
     return true;
   }
 
   onSelectAllExternalLink() {
     this.selectAllExternalLink = !this.selectAllExternalLink;
-    this.externalLinkList.forEach(element => {
+    this.searchedLinkItems.forEach(element => {
       element.checked = this.selectAllExternalLink;
     });
     this.pushExternalList = this.externalLinkList.filter(obj => obj.checked == true);
+  }
+
+  onDocChange(value) {
+    this.searchedDocItems = this.searchPipe.transform(this.resourceList, value);
+    var totalSelected = 0;
+    this.searchedDocItems.forEach(element => {
+      if (element.checked) {
+        totalSelected++;
+      }
+    });
+    this.selectAll = (totalSelected === this.searchedDocItems.length && this.searchedDocItems.length > 0) ? true : false;
+  }
+
+  onLinkChange(value) {
+    this.searchedLinkItems = this.searchPipe.transform(this.externalLinkList, value);
+    var totalSelected = 0;
+    this.searchedLinkItems.forEach(element => {
+      if (element.checked) {
+        totalSelected++;
+      }
+    });
+    this.selectAllExternalLink = (totalSelected === this.searchedLinkItems.length && this.searchedLinkItems.length>0) ? true : false;
   }
 
 }

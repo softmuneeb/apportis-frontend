@@ -39,7 +39,7 @@
             <div class="input-icons">
               <i class="fas fa-search icon-padding"></i>
               <input class="search-txt-box form-control" type="text" style="width: 50%;" [(ngModel)]="searchText"
-                autocomplete="true">
+                autocomplete="true"  (input)="onDocChange($event.target.value)">
             </div>
           </div>
           <div class="container-fluid  table-responsive tabel-uniform-style">
@@ -50,14 +50,14 @@
                   <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific }}</th>
                   <th scope="col" class="d-none d-sm-table-cell">{{ 'Category' | translateOrgSpecific }}</th>
                   <th scope="col" class="col6">
-                    <input *ngIf="resourceList.length>0" type="checkbox" name="select" class="chk-box regular-checkbox"
+                    <input *ngIf="searchedDocItems.length>0" type="checkbox" name="select" class="chk-box regular-checkbox"
                       (change)="onSelectAll()" [checked]="selectAll">
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr
-                  *ngFor="let element of resourceList | resourceSearchfilter:searchText | paginate: { id: 'doc', itemsPerPage: 10, currentPage: currentpage }">
+                  *ngFor="let element of searchedDocItems | paginate: { id: 'doc', itemsPerPage: 10, currentPage: currentpage }">
                   <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
                   <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.description}}</td>
                   <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.category }}</td>
@@ -82,7 +82,7 @@
             <div class="input-icons">
               <i class="fas fa-search icon-padding"></i>
               <input class="search-txt-box form-control" type="text" style="width: 50%;" [(ngModel)]="searchLinkText"
-                autocomplete="true">
+                autocomplete="true"  (input)="onLinkChange($event.target.value)">
             </div>
           </div>
 
@@ -94,14 +94,14 @@
                   <th scope="col" class="d-none d-sm-table-cell">{{ 'Description' | translateOrgSpecific }}</th>
                   <th scope="col" class="d-none d-sm-table-cell">{{ 'Category' | translateOrgSpecific }}</th>
                   <th scope="col" class="col6">
-                    <input *ngIf="resourceList.length>0" type="checkbox" name="select" class="chk-box regular-checkbox "
+                    <input *ngIf="searchedLinkItems.length>0" type="checkbox" name="select" class="chk-box regular-checkbox "
                       (change)="onSelectAllExternalLink()" [checked]="selectAllExternalLink">
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr
-                  *ngFor="let element of externalLinkList | resourceSearchfilter:searchLinkText | paginate: { id: 'link', itemsPerPage: 10, currentPage: link_currentpage }">
+                  *ngFor="let element of searchedLinkItems | paginate: { id: 'link', itemsPerPage: 10, currentPage: link_currentpage }">
                   <td style="max-width: 10%;" class="col1"> {{element.documentTitle}} </td>
                   <td style="max-width: 10%;" class="d-none d-sm-table-cell"> {{element.description}}</td>
                   <td style="max-width: 12%;" class="d-none d-sm-table-cell"> {{element.category }}</td>

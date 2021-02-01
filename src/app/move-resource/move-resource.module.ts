@@ -8,6 +8,7 @@ import { Ng2SearchPipeModule } from 'ng2-search-filter';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { RouterModule } from '@angular/router';
 import { moveResourcesRoutes } from './move-resource-routing.module';
+import { ResourceSearchfilterPipe } from '../common/pipes/resource-searchfilter.pipe';
 
 @NgModule({
   imports: [
@@ -20,6 +21,7 @@ import { moveResourcesRoutes } from './move-resource-routing.module';
     Ng2SearchPipeModule,
     NgxPaginationModule,
   ],
-  declarations: [MoveResourceComponent]
+  declarations: [MoveResourceComponent],
+  providers:[ResourceSearchfilterPipe]
 })
 export class MoveResourceModule { }
