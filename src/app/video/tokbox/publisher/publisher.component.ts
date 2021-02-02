@@ -1,4 +1,4 @@
-import { Component, ElementRef, AfterViewInit, ViewChild, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, ElementRef, ViewChild, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { TokboxService } from '../tokbox-viewer/tokbox.service';
 
@@ -14,7 +14,8 @@ const publish = () => {
 })
 
 export class PublisherComponent implements OnInit {
-  @ViewChild('publisherDiv') publisherDiv: ElementRef;
+  @ViewChild('publisherDiv1', {static: true}) publisherDiv: ElementRef;
+
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   @Input() session: OT.Session;
   @Input("name") name: string;

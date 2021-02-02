@@ -16,7 +16,8 @@ const publish = () => {
   styleUrls: ['./common-publisher.component.css']
 })
 export class CommonPublisherComponent implements OnInit {
-  @ViewChild('publisherDiv') publisherDiv: ElementRef;
+  @ViewChild('publisherDiv1', {static: true}) publisherDiv: ElementRef;
+
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   @Input() session: OT.Session;
   @Input("name") name: string;
@@ -88,11 +89,9 @@ export class CommonPublisherComponent implements OnInit {
     element.parent().css('height', '150px');
     element.parent().css('bottom', '0px');
     element.parent().css('right', '0px');
-
-    //jQuery('#lnkClose').css('display', 'none');
   }
   public audio() {
-    this.publisher.publishVideo(false);
+    this.publisher.publishVideo(false); 
     this.isAudioOnly = true;
   }
   public video() {

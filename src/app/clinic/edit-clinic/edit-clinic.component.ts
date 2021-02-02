@@ -42,7 +42,7 @@ export class EditClinicComponent implements OnInit {
   appointmentTypesList: number[];
   clinicId: number = 0;
   is_edit: boolean = false;
-  @ViewChild("addressEl") addressElementRef: ElementRef;
+  @ViewChild("addressEl", {static: true})addressElementRef: ElementRef;
 
   constructor(private userService: UserService
     , private adminService: AdminService
@@ -54,12 +54,17 @@ export class EditClinicComponent implements OnInit {
 
   }
 
+  ngAfterViewInit() {
+    this.initializeGooglePlacesAutoComplete();
+
+  }
+
   ngOnInit() {
     this.heading = this.translateOrgSpecific.transform("NewClinic");
     this.getApplicationRole();
     this.InitializeData();
     this.initDone = true;
-    this.initializeGooglePlacesAutoComplete();
+
   }
 
   getAppointmentTypeList(clinicId){
@@ -295,5 +300,7 @@ export class EditClinicComponent implements OnInit {
         }
     )
 }
+
+
 
 }

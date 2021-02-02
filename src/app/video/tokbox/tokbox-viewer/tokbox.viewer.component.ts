@@ -438,7 +438,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
             if (this.isAnonymous || this.invitation) {
                 //getting connectionId
                 var signlRurl = (this.apportisHubService.connection as any).connection.transport.webSocket.url;
-                var connectionId = this.apportisHubService.getParameterByName("id", signlRurl);
+                var connectionId:any;
+                connectionId  = this.apportisHubService.getParameterByName("id", signlRurl);
                 this.apportisHubService.closeConenction(connectionId);
             }
             this.redirect();
