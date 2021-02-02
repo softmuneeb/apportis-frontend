@@ -66,8 +66,8 @@ export class HomeComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-
-    let connected = this.apportisHubservice.connected.subscribe((status) => {
+    let connected: any;
+    connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
 
         //Connect appointment
