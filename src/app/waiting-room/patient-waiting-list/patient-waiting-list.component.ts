@@ -41,7 +41,8 @@ export class PatientWaitingListComponent implements OnInit {
     let a: string;
     this.getOrganisationDetails();
     this.getUserdetails();
-    let connected = this.apportisHubservice.connected.subscribe((status) => {
+    let connected :any;
+     connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         if (this.apportisHubservice.connection) {
           this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any, is_updation: any) => {

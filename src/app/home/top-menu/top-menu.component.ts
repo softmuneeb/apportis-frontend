@@ -157,7 +157,9 @@ export class TopMenuComponent implements OnInit {
         });
       }
     }
-    let connected = this.apportisHubservice.connected.subscribe((status) => {
+    let connected: any;
+
+    connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         if (this.apportisHubservice.connection) {
           this.initializeHub();

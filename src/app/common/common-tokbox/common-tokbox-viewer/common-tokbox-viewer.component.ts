@@ -161,7 +161,9 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       })
       ///
       //get session Id
-      let connected = this.apportisHubservice.connected.subscribe((status) => {
+      let connected:any;
+
+       connected = this.apportisHubservice.connected.subscribe((status) => {
         if (status && this.apportisHubservice.connection) {
           this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any, sessionId: any) => {
 

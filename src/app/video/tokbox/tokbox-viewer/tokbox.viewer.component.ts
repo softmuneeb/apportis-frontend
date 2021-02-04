@@ -145,7 +145,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                             this.invitation = true;
                             this.isPatient = false;
                             this.isAnonymous = false;
-                            let connected = this.apportisHubService.connected.subscribe((status) => {
+                            let connected: any;
+                            connected = this.apportisHubService.connected.subscribe((status) => {
                                 if (status && this.apportisHubService.connection) {
                                     if (this.apportisHubService.connection && this.apportisHubService.isConnected) {
                                         this.apportisHubService.sendMessage('GetConnectionId');
@@ -211,8 +212,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         this.apportisHubService.connection.off('clinicianSnoozeAppointment');
                         this.isRefreshed = true;
                         if (obj) {
-                            if(this.s_id>0)
-                              this.userService.setSessionStorageItem("0", "SessionId");
+                            if (this.s_id > 0)
+                                this.userService.setSessionStorageItem("0", "SessionId");
                             this.notifier.notify('error', this.orgSpecific.transform("ClinicianSnoozedTheCall"));
                             if (this.publisher)
                                 this.publisher.sessionDisconnect();
@@ -240,8 +241,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         this.apportisHubService.connection.off('NoResponse');
                         this.isRefreshed = true;
                         if (objResult) {
-                            if(this.s_id>0)
-                              this.userService.setSessionStorageItem("0", "SessionId");
+                            if (this.s_id > 0)
+                                this.userService.setSessionStorageItem("0", "SessionId");
                             this.notifier.notify('error', this.orgSpecific.transform("ClinicianNotResponseMsg"));
                             if (this.publisher)
                                 this.publisher.sessionDisconnect();
@@ -438,8 +439,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
             if (this.isAnonymous || this.invitation) {
                 //getting connectionId
                 var signlRurl = (this.apportisHubService.connection as any).connection.transport.webSocket.url;
-                var connectionId:any;
-                connectionId  = this.apportisHubService.getParameterByName("id", signlRurl);
+                var connectionId: any;
+                connectionId = this.apportisHubService.getParameterByName("id", signlRurl);
                 this.apportisHubService.closeConenction(connectionId);
             }
             this.redirect();

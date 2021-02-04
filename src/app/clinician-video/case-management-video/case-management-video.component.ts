@@ -188,8 +188,8 @@ export class CaseManagementVideoComponent implements OnInit {
                 this.getNotes(note);
               }
             );
-    
-            let connected = this.apportisHubservice.connected.subscribe((status) => {
+            let connected :any;
+            connected  = this.apportisHubservice.connected.subscribe((status) => {
               if (status && this.apportisHubservice.connection) {
                 this.apportisHubservice.connection.on('patientConfirm', (zipcode: any, county: any, sessionId: any) => {
                   if (county != 'undefined' && county != undefined && county != null) {

@@ -77,7 +77,8 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
     this.getCaseListForPatient();
     this.getOrganisationDetails();
     this.getClinicList();
-    let connected = this.apportisHubservice.connected.subscribe((status) => {
+    let connected:any;
+    connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         if (this.apportisHubservice.connection) {
           this.apportisHubservice.connection.on('patientNotify', (objAppt: any, iscancel: any, userId: any) => {
