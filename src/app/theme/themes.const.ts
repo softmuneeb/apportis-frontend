@@ -2,7 +2,7 @@ export const themes = {
   Default: {
     '--background-primary': '#0eafb5',
     '--background-secondary': '#0ca1a6',
-    '--background-tertiary': '#0eb8be',
+    '--background-tertiary': '#0eafb5',
     '--foreground-color-primary': '#777777',
     '--foreground-color-secondary': '#0eafb5',
     '--btn-apportis-color': '#418d84',
