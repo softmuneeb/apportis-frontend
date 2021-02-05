@@ -1,4 +1,4 @@
-ul li{
+/* ul li{
     list-style: none;
     font-size: 16px;
     color: #fff;
@@ -53,4 +53,12 @@ ul li:focus{
 @keyframes fadeIn {
     from { opacity: 0; }
       to { opacity: 1; }
+} */
+
+/* ::ng-deep .amml-icon-fa[_ngcontent-ewb-c243] {
+    font-size: 13px !important;
+} */
+
+.amml-icon-fa[_ngcontent-yyd-c243] {
+    font-size: 16px;
 }

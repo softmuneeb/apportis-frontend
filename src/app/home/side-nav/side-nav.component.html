@@ -1,4 +1,4 @@
-<ul>
+<!-- <ul>
   <li class="menuItem" (click)="itemClick($event,item.children,item,false)" *ngFor="let item of menuItems"
     [ngClass]="{childmenu: item.children && item.children.length > 0,submenuhover: item.children && item.children.length > 0 && !isSubmenuActive,submenuleft: item.children && item.children.length > 0 && isSubmenuActive}"
     [routerLink]="item.route" routerLinkActive="active">
@@ -13,4 +13,8 @@
       </li>
     </ul>
   </li>
-</ul>
+</ul> -->
+
+
+<ng-material-multilevel-menu [configuration]='config' [items]='menuItems'>
+</ng-material-multilevel-menu>

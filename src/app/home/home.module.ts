@@ -13,6 +13,7 @@ import { ApportisCommonModule } from '../common';
 import { ThemeModule } from '../theme/theme.module';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgImageSliderModule } from 'ng-image-slider';
+import { MultilevelMenuService, NgMaterialMultilevelMenuModule } from 'ng-material-multilevel-menu';
 
 @NgModule({
     declarations: [
@@ -33,8 +34,9 @@ import { NgImageSliderModule } from 'ng-image-slider';
         , NgbModule
         , NgImageSliderModule
         //, DeviceDetectorModule.forRoot()
+        , NgMaterialMultilevelMenuModule
     ],
     exports: [],
-    providers: [],
+    providers: [MultilevelMenuService],
 })
 export class HomeModule { }

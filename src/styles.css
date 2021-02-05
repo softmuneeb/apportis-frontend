@@ -818,3 +818,19 @@ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue"
 .tox-tinymce{
     min-height: 300px !important;
 }
+
+.active-amml-item{
+    background-color: var(--background-secondary) !important
+}
+
+.amml-item:hover{
+    background-color: var(--background-secondary) !important;
+}
+
+.amml-icon-fa {
+    font-size: 15px !important;
+}
+
+.mat-divider{
+    border-top-width: 3px !important;
+}
