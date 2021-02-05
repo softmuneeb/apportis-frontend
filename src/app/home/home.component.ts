@@ -307,25 +307,22 @@ export class HomeComponent implements OnInit {
     var obj = this.userService.getSessionItem(Constants.OrgSpecificResource);
     this.initializeMenu();
     this.roleMenuitems = this.allMenuItems.filter(function (item) {
-
       if (item.role == '')
         return item;
       for (let i = 0; i < userInfo.roles.length; i++) {
         if (item.role.indexOf(userInfo.roles[i]) > -1) {
-          if (item.menu == "Waiting Room") {
+          if (item.label == "Waiting Room") {
             if (userInfo.orgType == Constants.Hospital_org && userInfo.waitingRoomType != Constants.None) {
-
               return item;
             }
-
           }
-          else if (item.menu == _this.translateOrgSpecific.transform("Families") && _this.isUniversity == true) {
+          else if (item.label == _this.translateOrgSpecific.transform("Families") && _this.isUniversity == true) {
             return item
           }
-          else if (item.menu == _this.translateOrgSpecific.transform("Families") && _this.isUniversity == false) {
+          else if (item.label == _this.translateOrgSpecific.transform("Families") && _this.isUniversity == false) {
             return null
           }
-          else if (userInfo.roles[i] == Constants.Cliadmin && item.menu == "Appointments" && userInfo.isCaseManagement) {
+          else if (userInfo.roles[i] == Constants.Cliadmin && item.label == "Appointments" && userInfo.isCaseManagement) {
             return null
           }
           else {
