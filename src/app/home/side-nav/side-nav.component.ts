@@ -28,7 +28,7 @@ export class SideNavComponent implements OnInit {
     selectedListFontColor: '#fff',
     highlightOnSelect: true,
     collapseOnSelect: true,
-    useDividers: true,
+    useDividers: false,
     rtlLayout: false
 };
 

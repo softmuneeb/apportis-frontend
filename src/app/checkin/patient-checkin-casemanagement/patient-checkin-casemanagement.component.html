@@ -114,7 +114,7 @@
       <div class="col-md-4 form-group">
         <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="patientCheckinData.clinicId"
           [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]=clinicLabelPlaceHolder
-          (change)="getClinicScheduleInfo($event)"></ejs-dropdownlist>
+          (change)="onClinicChange($event)"></ejs-dropdownlist>
         <label class="error-label" *ngIf="is_error && !patientCheckinData.clinicId">*
           {{'PleaseChooseClinic' | translateOrgSpecific}} </label>
       </div>

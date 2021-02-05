@@ -9,7 +9,7 @@
       <label class="control-label" for="role">{{'Clinic' | translateOrgSpecific}}:</label>
       <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="patientCheckinData.clinicId"
         [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]=clinicLabelPlaceHolder
-        (change)="getClinicScheduleInfo($event)"></ejs-dropdownlist>
+        (change)="onClinicChange($event)"></ejs-dropdownlist>
         <label class="error-label" *ngIf="is_error && !patientCheckinData.clinicId">*
           {{'PleaseChooseClinic' | translateOrgSpecific}} </label>
       <div style="padding-top: 10px;">

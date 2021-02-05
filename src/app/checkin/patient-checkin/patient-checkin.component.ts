@@ -161,20 +161,27 @@ export class PatientCheckinComponent implements OnInit {
       (data: any) => {
         if (data) {
           this.clinicList = data;
-          this.patientCheckinData.clinicId = this.clinicList[0].clinicId;
+          if (this.clinicList.length > 0) {
+            this.patientCheckinData.clinicId = this.clinicList[0].clinicId;
+            this.getClinicScheduleInfo();
+          }
         }
       });
   }
 
-  getClinicianList(event: any) {
-    const clinicid = event.itemData.clinicId;
-    this.checkinService.getClinicianList(clinicid).subscribe((data: any) => {
+  getClinicianList(clinicId) {
+    //const clinicid = event.itemData.clinicId;
+    this.checkinService.getClinicianList(clinicId).subscribe((data: any) => {
       this.clinicianlist = data;
     });
   }
 
-  getClinicScheduleInfo(event) {
+  onClinicChange(event) {
     this.patientCheckinData.clinicId = event.value;
+    this.getClinicScheduleInfo();
+  }
+
+  getClinicScheduleInfo(){
     this.checkinService.getclinicScheduleData(this.patientCheckinData).subscribe((info: any) => {
       if (info) {
         this.clinicScheduleInfo = info;
@@ -183,7 +190,7 @@ export class PatientCheckinComponent implements OnInit {
         }
         else {
           this.btnDisable = false;
-          this.getClinicianList(event);
+          this.getClinicianList(this.patientCheckinData.clinicId);
         }
         if (this.clinicScheduleInfo.clinicEmptyInfo[0].isHoliday) {
           this.isHoliday = true;
@@ -194,7 +201,6 @@ export class PatientCheckinComponent implements OnInit {
       }
     })
   }
-
 
   checkIn() {
     this.patientCheckinData.patientId = this.appUserdata.apportisUserId;

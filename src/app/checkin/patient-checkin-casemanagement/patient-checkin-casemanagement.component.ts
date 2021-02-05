@@ -167,6 +167,7 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
         this.clinicList = data;
         if (this.clinicList.length > 0) {
           this.patientCheckinData.clinicId = this.clinicList[0].clinicId;
+          this.getClinicScheduleInfo();
         }
       });
   }
@@ -192,8 +193,13 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
     });
   }
 
-  getClinicScheduleInfo(event) {
+  onClinicChange(event) {
     this.patientCheckinData.clinicId = event.value;
+    this.getClinicScheduleInfo();
+  }
+
+
+  getClinicScheduleInfo(){
     this.checkinService.getclinicScheduleData(this.patientCheckinData).subscribe((info: any) => {
       this.clinicScheduleInfo = info;
       if (info.clinicStatus != 'Open') {
