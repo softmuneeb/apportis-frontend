@@ -40,6 +40,7 @@ export class AppointmentComponent implements OnInit {
   public participantId: number = 0;
   private dialogRef;
   clinicianlist: any = [];
+  temp_slotId: number;
   //Variables for setting appointmentType on a clinic level
   clinicList: any[];
   clinicId: number = 0;
@@ -61,7 +62,7 @@ export class AppointmentComponent implements OnInit {
   modalOption: NgbModalOptions = {};
   heading: string = this.translateOrgSpecific.transform("NewAppointment");
   clinicLabelPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
-
+  tempClinicId: number = 0;
   constructor(private appointmentService: AppointmentService
     , private route: ActivatedRoute
     , public dialog: MatDialog
@@ -176,16 +177,24 @@ export class AppointmentComponent implements OnInit {
       this.dateSaved = d;
       this.selectedDate = new Date(info.appointmentDt);
       this.time = info.startTime + ' - ' + info.endTime;
-      if (info.patientId > 0)
+      if (info.patientId > 0) {
+
         this.patientId = info.patientId;
 
-      if (info.clinicId > 0)
-        this.clinicId = info.clinicId;
+        this.patientChange(this.patientId)
 
-      this.typeId = info.typeId;
-      this.typeChanged();
-      this.slotSizeId = info.slotId;
-      if (this.clinicId > 0) {
+
+      }
+      if (info.clinicId > 0) {
+        this.tempClinicId = info.clinicId;
+        this.temp_slotId = info.slotId;
+
+
+        this.getClinicAppointmentTypeChangeEventFunction(this.tempClinicId, info.typeId);
+
+      }
+      //  this.typeChanged();
+      if (this.tempClinicId > 0) {
         this.clinicianList(info.clinicId, info.clinicianId);
       }
 
@@ -221,15 +230,21 @@ export class AppointmentComponent implements OnInit {
   public typeChanged() {
     let _the = this;
     setTimeout(() => {
+
       //if (_the.typeId && this.appointmentTypes) {
       if (_the.typeId && this.appointmentTypeList) {
         let types = this.appointmentTypeList.filter(function (item) {
           return item.typeId == _the.typeId;
+
         });
 
         if (types.length > 0) {
 
           this.slots = types[0].slotSizes;
+          if (this.appointmentId > 0) {
+            this.slotSizeId = this.temp_slotId;
+            this.loadSchedules();
+          }
         }
       }
     });
@@ -249,6 +264,7 @@ export class AppointmentComponent implements OnInit {
   }
 
   private loadSchedules() {
+
     let slotSize = this.getSlotSize();
     if (slotSize > 0 && this.selectedDate) {
 
@@ -260,20 +276,23 @@ export class AppointmentComponent implements OnInit {
       let slots = [];
       let today = new Date();
       today.setMinutes(today.getMinutes() + 15);
+      if (sDate != undefined && slotSize != undefined && this.clinician > 0) {
 
-      this.appointmentService.getAppointmentSlots(sDate, slotSize, this.clinician).subscribe((info: any) => {
-        if (info) {
-          for (let i = 0; i < info.slots.length; i++) {
-            var sdate = selectedDt + ',' + info.slots[i].startTime;
-            var dateObj = new Date(sdate);
-            if (dateObj >= today) {
-              slots.push(info.slots[i])
+
+        this.appointmentService.getAppointmentSlots(sDate, slotSize, this.clinician).subscribe((info: any) => {
+          if (info) {
+            for (let i = 0; i < info.slots.length; i++) {
+              var sdate = selectedDt + ',' + info.slots[i].startTime;
+              var dateObj = new Date(sdate);
+              if (dateObj >= today) {
+                slots.push(info.slots[i])
+              }
             }
-          }
-          this.schedules = slots;
+            this.schedules = slots;
 
-        }
-      })
+          }
+        });
+      }
     }
   }
 
@@ -337,32 +356,53 @@ export class AppointmentComponent implements OnInit {
         this.loadAppointmentTypes();
       });
   }
+
+
+  //event Not equal null
+  getClinicAppointmentTypeChangeEventFunction(clinicId, typeId = 0) {
+
+    this.appointmentService.getClinicAppointmentType(clinicId).subscribe(
+      (data: any) => {
+
+        this.appointmentTypeList = data;
+        this.appointmentTypeList.sort((a, b) => a.typeName.localeCompare(b.typeName));
+        if (typeId > 0)
+          this.typeId = typeId;
+        this.typeChanged();
+      }
+    );
+  }
+
+
+  //getappointmentByClinicId
+
+  getAppointmentByClinicId() {
+    this.appointmentService.getClinicAppointmentType(this.clinicId).subscribe(
+      (data: any) => {
+        this.appointmentTypeList = data;
+        this.typeChanged();
+        if (this.appointmentId > 0) {
+          this.loadAppointment();
+        }
+      }
+    );
+  }
+
+
+
   // get clinic appoinment types
   getClinicAppointmentType(event: any) {
+
     this.clinician = null;
     this.slotSizeId = null;
     this.typeId = null;
     if (event.e != undefined && event.e != null) {
       this.clinicId = event.itemData.clinicId;
       this.clinicianList(event.itemData.clinicId, 0);
-      this.appointmentService.getClinicAppointmentType(event.itemData.clinicId).subscribe(
-        (data: any) => {
-          this.appointmentTypeList = data;
-          this.appointmentTypeList.sort((a, b) => a.typeName.localeCompare(b.typeName));
-          this.typeChanged();
-        }
-      )
+      this.getClinicAppointmentTypeChangeEventFunction(event.itemData.clinicId);
     }
     else {
-      this.appointmentService.getClinicAppointmentType(this.clinicId).subscribe(
-        (data: any) => {
-          this.appointmentTypeList = data;
-          this.typeChanged();
-          if (this.appointmentId > 0) {
-            this.loadAppointment();
-          }
-        }
-      )
+      this.getAppointmentByClinicId();
     }
   }
 
@@ -406,6 +446,7 @@ export class AppointmentComponent implements OnInit {
           this.loadAppointmentTypes();
           this.is_edit = false;
         }
+        this.clinicId = this.tempClinicId;
       });
   }
 
