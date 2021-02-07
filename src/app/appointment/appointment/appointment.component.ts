@@ -1,13 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { AppointmentService } from '../appointment.service';
 import { Appointment } from '../appointment';
-import { Router, ActivatedRoute } from '@angular/router';
+import {  ActivatedRoute } from '@angular/router';
 import { CalendarDate } from '../../common/calendar/apportis.calendar.component';
 import * as moment from 'moment';
 import { MatDialog } from '@angular/material/dialog';
 import { AppointmentConfirmationPopupComponent } from '../appointment-confirmation-popup/app-confirmation-popup.component';
 import { AdminService } from 'src/app/user/admin.service';
-import { debug } from 'util';
 import { UserService } from 'src/app/user/user.service';
 import { Constants } from 'src/app/app.constants';
 import { DatePipe } from '@angular/common';
