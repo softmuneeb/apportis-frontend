@@ -45,6 +45,7 @@ export class CaseActionComponent implements OnInit {
       this.actionTypeList = actionType;
       if (this.actionTypeList.length > 0) {
         this.actionTypeId = this.actionTypeList[0].actionTypeId;
+        this.actionTypeChange(this.actionTypeId);
       }
     });
   }
