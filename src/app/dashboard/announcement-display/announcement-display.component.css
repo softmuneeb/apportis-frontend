@@ -18,4 +18,8 @@
     
     }
 
+    .card-body{
+        overflow: auto !important;
+    }
+
     
