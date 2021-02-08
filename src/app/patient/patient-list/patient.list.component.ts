@@ -52,7 +52,7 @@ export class PatientListComponent implements OnInit {
     , private exportService: ExportService
     , private translateOrgSpecific: TranslateOrgSpecificPipe
     , public datepipe: DatePipe) { }
-
+    nameToResentInvitation:string;
   ngOnInit(): void {
 
     this.getUserdetails();
@@ -200,6 +200,7 @@ export class PatientListComponent implements OnInit {
   }
 
   resendInvitation(data) {
+    this.nameToResentInvitation=data.firstName + " "+data.lastName ;
     this.resendInvitationConfirm = true;
     this.patientData = data;
   }

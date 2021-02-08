@@ -39,6 +39,7 @@ export class UserListComponent implements OnInit {
   showCol: boolean = true;
   isOrgAdmin: boolean = false;
   is_ActiveUserlist: boolean = true;
+  nameToResentInvitation:string;
 
   constructor(
     private userService: UserService
@@ -154,6 +155,7 @@ export class UserListComponent implements OnInit {
   }
 
   resendInvitation(data) {
+    this.nameToResentInvitation=data.displayName;
     this.resendInvitationConfirm = true;
     this.userData = data;
   }

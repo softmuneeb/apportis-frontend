@@ -26,7 +26,7 @@
     "EditAnnouncement": "Edit Announcement",
     "Both": "Both",
     "EndDateValidationMessage": "End date should be greater than start date",
-    "AnnouncementCreatedMessage": "Announcement has been created",
+    "AnnouncementCreatedMessage": "Announcement has been created!",
     "Appointment": "Appointment",
     "AppointmentType": "Appointment type",
     "Duration": "Duration",

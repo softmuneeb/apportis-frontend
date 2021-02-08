@@ -24,7 +24,7 @@ export class FamilyListComponent implements OnInit {
   userData: any = null;
   public noAvailFamilyList: boolean;
   public currentpage: any;
-
+public nameToResentInvitation:string;
   constructor(private orgSpecificPipe: TranslateOrgSpecificPipe
     , private router: Router
     , private familyService: FamilyService
@@ -108,6 +108,7 @@ export class FamilyListComponent implements OnInit {
 
 
   resendInvitation(data) {
+    this.nameToResentInvitation=data.firstName + " "+data.lastName ;
     this.resendInvitationConfirm = true;
     this.userData = data;
   }

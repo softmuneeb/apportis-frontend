@@ -44,7 +44,7 @@
                 <td style="text-align: center;">
                     <button class="btn btn-sm btn-apportis-tertiary" type="submit"
                         [ngClass]="{'active-btn': !ele.isActive,'inactive-btn':ele.isActive}" style="width: 120px;"
-                        (click)="confirmActive(ele.clinicalOrgId,!ele.isActive)">
+                        (click)="confirmActive(ele,!ele.isActive)">
                         <span *ngIf="!ele.isActive">
                             {{'MarkAsActive' | translateOrgSpecific}}
                         </span>
@@ -68,8 +68,8 @@
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
     <div style="margin:12px;">
         <div style="margin-left:10px;">
-            <div *ngIf="IsactiveAlert">{{ 'ActiveAlert' | translateOrgSpecific }}</div>
-            <div *ngIf="!IsactiveAlert">{{ 'InactiveAlert' | translateOrgSpecific }}</div>
+            <div *ngIf="IsactiveAlert">{{ 'ActiveAlert' | translateOrgSpecific }} {{activeInactiveOrgname}} {{ 'Active' | translateOrgSpecific  | lowercase}}?</div>
+            <div *ngIf="!IsactiveAlert">{{ 'InactiveAlert' | translateOrgSpecific }} {{activeInactiveOrgname}} {{ 'Inactive' | translateOrgSpecific  | lowercase }}?</div>
         </div>
         <div style="margin-top: 10px;margin-left: 10px;">
             <button style="width:100px;display: inline-block;margin-top:0px;"

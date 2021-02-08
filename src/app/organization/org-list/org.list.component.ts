@@ -19,6 +19,7 @@ export class OrgListComponent implements OnInit {
     IsactiveAlert: boolean = false;
     public currentpage: any;
     searchText: any;
+    activeInactiveOrgname:string;
 
     constructor(private userService: UserService, private orgService: OrgService, private router: Router
         , private notifier: NotifierService, private themService: ThemeService, private translateOrgSpecific: TranslateOrgSpecificPipe) { }
@@ -84,10 +85,11 @@ export class OrgListComponent implements OnInit {
         )
     }
 
-    confirmActive(clinicalOrgId, flag) {
+    confirmActive(orgDetails, flag) {
         this.IsactiveAlert = flag;
         this.deleteConfirm = true;
-        this.clinicalOrgId = clinicalOrgId;
+        this.clinicalOrgId = orgDetails.clinicalOrgId;
+        this.activeInactiveOrgname="("+orgDetails.clinicalOrgName+")";
         this.activeinacvtiveFlag = flag;
     }
     
