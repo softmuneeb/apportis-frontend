@@ -199,7 +199,7 @@
     "Role": "Role",
     "Status": "Status",
     "DeleteUserConfirmMessage": "Are you sure you want to delete this user",
-    "InvitationResendConfirmation": "Are you sure you want to resend invitation?",
+    "InvitationResendConfirmation": "Are you sure you want to resend invitation to ",
     "User": "User",
     "Resend": "Resend",
     "UserHasBeenDeleted": "User has been deleted!",
