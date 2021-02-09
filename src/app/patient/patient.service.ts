@@ -106,7 +106,8 @@ export class PatientService {
         return this.http.get(this.baseUrl + '/patient/sendSecretCode/?uniqueId=' + uniqueId + '&secretCode=' + code);
     }
 
-    public insertSession(session: any) {
+    public insertSession(session: any,isHelpNow=false) {
+    session.isHelpNow=isHelpNow;
         return this.http.post(this.baseUrl + '/patient/createsession', session);
     }
 

@@ -279,7 +279,7 @@ export class TopMenuComponent implements OnInit {
               uniqueId: _this.uniqueId
             }
             //call the method for insert session
-            _this.patientService.insertSession(session).subscribe((res: any) => {
+            _this.patientService.insertSession(session,true).subscribe((res: any) => {
               _this.userService.getUserLicenceNumberandName().subscribe((data) => {
                 if (data) {
                   const name = data.firstName + " " + data.lastName;
