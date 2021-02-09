@@ -205,7 +205,7 @@
     "Resend": "Resend",
     "UserHasBeenDeleted": "User has been deleted!",
     "DeleteUserErrorMessageRelatedAppoinment": "You cannot delete this user, since the user is associated with existing appointment(s)!",
-    "InvitationResendSuccessMessage": "Invitation has been resend",
+    "InvitationResendSuccessMessage": "Invitation has been resend!",
     "PhoneNumber": "Phone Number",
     "LicenseNo ": "License No.",
     "ClientAppointment": "Participant Appointment",
