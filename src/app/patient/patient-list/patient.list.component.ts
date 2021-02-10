@@ -200,7 +200,7 @@ export class PatientListComponent implements OnInit {
   }
 
   resendInvitation(data) {
-    this.nameToResentInvitation=data.firstName + " "+data.lastName+"?" ;
+    this.nameToResentInvitation=data.firstName + " "+data.lastName+" ?" ;
     this.resendInvitationConfirm = true;
     this.patientData = data;
   }
