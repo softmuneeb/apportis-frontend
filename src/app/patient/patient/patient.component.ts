@@ -98,8 +98,16 @@ export class PatientComponent implements OnInit {
 
     getPatientInfo() {
         this.patientService.getPatient(this.userId).subscribe((info: any) => {
+            this.orgService.getMappingClinicianList(info.clinics).subscribe((cinfo: any) => {
+                if (info) {
+                    this.clinicianList = cinfo;
+
+                    this.userInfo = info;
+
+                }
+            });
+
             info.phone = this.tel.transform(info.phone);
-            this.userInfo = info;
             this.addressInfo = info.address;
             this.firstAddress = this.addressInfo.address1;
             this.secondAddress = this.addressInfo.address2;
@@ -225,14 +233,24 @@ export class PatientComponent implements OnInit {
             this.userInfo.clinicians = null;
         }
         if (param.value.length > 0) {
-            this.orgService.getMappingClinicianList(param.value).subscribe((info: any) => {
-                if (info) { this.clinicianList = info; }
-            });
+            this.GetMappingClinicianList(param.value);
+
         }
         else {
             this.clinicianList = [];
         }
     }
+
+
+    GetMappingClinicianList(clinicIds) {
+        this.orgService.getMappingClinicianList(clinicIds).subscribe((info: any) => {
+            if (info) {
+                this.clinicianList = info;
+            }
+        });
+
+    }
+
 
     onValueChange(event) {
         this.age = 0;
