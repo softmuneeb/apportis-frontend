@@ -20,6 +20,8 @@ export class ResetPasswordComponent implements OnInit {
   orgUrl: string = null;
   url: any;
   userInfo: UserInfo = new UserInfo();
+  emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+
 
   constructor(private userService: UserService, private router: Router, private route: ActivatedRoute, private translateOrgSpecific: TranslateOrgSpecificPipe,
     private notifier: NotifierService, private orgservice: OrgService) {
