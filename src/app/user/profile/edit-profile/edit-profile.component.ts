@@ -70,7 +70,7 @@ export class EditProfileComponent implements OnInit {
         if (param['type']) {
           this.userId = param['id'];
           this.tabType = param['type'];
-          this.getParicipantDetails();
+          this.getCountyDetails();
           this.tabClicked();
         }
       }
