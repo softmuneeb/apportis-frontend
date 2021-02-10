@@ -15,7 +15,7 @@
     "Title": "Title",
     "StartDate": "Start Date",
     "EndDate": "End Date",
-    "DeleteAnnouncementConfirmMessage": "Are you sure you want to delete this announcement?",
+    "DeleteAnnouncementConfirmMessage": "Are you sure you want to delete this announcement",
     "Confirm": "Confirm",
     "Cancel": "Cancel",
     "AnnouncementDeletedMessage": "Announcement has been deleted!",

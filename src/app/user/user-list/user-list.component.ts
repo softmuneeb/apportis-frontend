@@ -155,7 +155,7 @@ export class UserListComponent implements OnInit {
   }
 
   resendInvitation(data) {
-    this.nameToResentInvitation=data.displayName;
+    this.nameToResentInvitation=data.displayName +"?";
     this.resendInvitationConfirm = true;
     this.userData = data;
   }
