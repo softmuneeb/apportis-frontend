@@ -70,7 +70,7 @@ export class FamilyComponent implements OnInit {
 
   getClientList() {
     this.patientService.getPatients(this.patientName, this.clinicId != -1 ? this.clinicId : 0).subscribe((data: any) => {
-      this.clientList = data;
+      this.clientList = data.filter(obj => obj.isActive == true);
     });
   }
 
