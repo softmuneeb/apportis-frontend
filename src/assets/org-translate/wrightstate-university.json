@@ -345,7 +345,7 @@
     "AreyouSureDeleteMessage": "Are you sure you want to delete this",
     "InformationDeleteMessage": "information has been deleted!",
     "CannotDeleteUserMessage": "You cannot delete this user, since the user is already checked-in to waiting room!",
-    "ResendInvitation": "Invitation has resend",
+    "ResendInvitation": "Invitation has been resend!",
     "TakenBy": "Taken By",
     "TakenOn": "Taken On",
     "Note": "Note",
