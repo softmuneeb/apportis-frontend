@@ -1,12 +1,10 @@
-import { Component, OnInit, NgZone, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { FormGroup, FormBuilder, Validators, FormControl } from '@angular/forms';
 import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
-import { Router } from '@angular/router';
 import { AddressInfo } from 'src/app/user/AddressInfo';
 import { UserInfo } from '../UserInfo';
 import { UserService } from '../user.service';
 import { NotifierService } from "angular-notifier";
-import { AdminService } from '../admin.service';
 import { Role } from 'src/app/common';
 import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';

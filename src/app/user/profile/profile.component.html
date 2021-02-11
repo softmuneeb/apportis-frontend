@@ -12,8 +12,9 @@
           <label class="control-label label-page" for="firstname">{{ 'FirstName' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group ">
-          <input type="text" formControlName="firstname" class="form-control-theme textbox-height-class" id="firstname" required
-            [ngClass]="{ 'is-invalid': (f.firstname.touched||submitted)  && f.firstname.errors }" maxlength="200">
+          <input type="text" formControlName="firstname" class="form-control-theme textbox-height-class" id="firstname"
+            required [ngClass]="{ 'is-invalid': (f.firstname.touched||submitted)  && f.firstname.errors }"
+            maxlength="200">
         </div>
       </div>
 
@@ -22,8 +23,9 @@
           <label class="control-label label-page" for="lastname">{{ 'LastName' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group ">
-          <input type="text" formControlName="lastname" class="form-control-theme textbox-height-class" id="lastname" required
-            [ngClass]="{ 'is-invalid': (f.lastname.touched||submitted)  && f.lastname.errors }" maxlength="200">
+          <input type="text" formControlName="lastname" class="form-control-theme textbox-height-class" id="lastname"
+            required [ngClass]="{ 'is-invalid': (f.lastname.touched||submitted)  && f.lastname.errors }"
+            maxlength="200">
         </div>
       </div>
 
@@ -32,8 +34,8 @@
           <label class="control-label label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group ">
-          <input type="email" formControlName="email" class="form-control-theme textbox-height-class" id="email" required disabled
-            [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
+          <input type="email" formControlName="email" class="form-control-theme textbox-height-class" id="email"
+            required disabled [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
         </div>
       </div>
 
@@ -48,21 +50,18 @@
       </div>
       <div class="row" *ngIf="isPatient && isCasemanagement ">
         <div class="col-md-3 form-group">
-            <label for="dob" class="control-label label-page">{{'DateOfBirth' | translateOrgSpecific }}</label>
+          <label for="dob" class="control-label label-page">{{'DateOfBirth' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6">
-          
-            <div class="input-group">
-                
-                     <input type="text" placeholder="mm/dd/yyyy" formControlName="dob"  class="form-control" id="dob" bsDatepicker #d="bsDatepicker">
-
-                <div class="input-group-append cal-icon">
-                    <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()"
-                        type="button">
-                </div>
+          <div class="input-group">
+            <input type="text" placeholder="mm/dd/yyyy" formControlName="dob" class="form-control" id="dob" bsDatepicker
+              #d="bsDatepicker">
+            <div class="input-group-append cal-icon">
+              <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()" type="button">
             </div>
+          </div>
         </div>
-    </div>
+      </div>
 
       <div class="row" *ngIf="isClinician">
         <div class="col-md-3 form-group">
@@ -75,14 +74,13 @@
 
       <div class="row" *ngIf="isClinician && isClientAppointmentBook && showIsClientBook">
         <div class="col-md-3 form-group ">
-          <label class="control-label label-page"
-            for="isClientAppointmentBook">{{ 'ClientAppointment' | translateOrgSpecific }} </label>
+          <label class="control-label label-page" for="isClientAppointmentBook">{{ 'ClientAppointment' |
+            translateOrgSpecific }} </label>
         </div>
         <div class="col-md-6 form-group">
           <input type="checkbox" formControlName="isClientAppointmentBook" class="chk-box regular-checkbox">
         </div>
       </div>
-
 
       <div class="row" *ngIf="isPatient">
         <div class="col-md-3 form-group">
@@ -90,8 +88,8 @@
           </label>
         </div>
         <div class="col-md-6 form-group">
-          <input type="text" formControlName="emergencyContact" maxlength="200" class="form-control-theme textbox-height-class"
-            id="contact">
+          <input type="text" formControlName="emergencyContact" maxlength="200"
+            class="form-control-theme textbox-height-class" id="contact">
         </div>
       </div>
       <div class="row" *ngIf="isPatient">
@@ -111,7 +109,8 @@
         </div>
         <div class="col-md-6 form-group">
           <input type="text" [value]="userform.get('emergencyPhone').value | tel" formControlName="emergencyPhone"
-            maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme textbox-height-class" id="phn">
+            maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme textbox-height-class"
+            id="phn">
         </div>
       </div>
 
@@ -132,7 +131,6 @@
           <input type="text" formControlName="address2" class="form-control-theme textbox-height-class" id="address2">
         </div>
       </div>
-
 
       <div class="row">
         <div class="col-md-3 form-group">
@@ -157,11 +155,10 @@
           <label for="zip" class="control-label label-page">{{ 'Zipcode' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group">
-          <input type="text" formControlName="zip" class="form-control-theme textbox-height-class" id="zip" minlength="5" maxlength="5"
-            pattern="\d*">
+          <input type="text" formControlName="zip" class="form-control-theme textbox-height-class" id="zip"
+            minlength="5" maxlength="5" pattern="\d*">
         </div>
       </div>
-
 
       <div class="row mt-3">
         <div class="col-md-9  " style="text-align: right;">
@@ -179,27 +176,27 @@
       </div>
     </div>
 
-        <div class="col-md-12">
-          <div *ngIf="familyRelationList && familyRelationList.length">
-            <label class="control-label label-page" style="padding-top: 0px !important;">{{'FamilyMembers' | translateOrgSpecific }}</label>
-            <div >
-              <table class="table table-striped table-sm ">
-                <thead>
-                  <tr>
-                    <th scope="col">{{ 'Name' | translateOrgSpecific }}</th>
-                    <th scope="col" *ngIf="isPatient">{{'Relation' | translateOrgSpecific}}</th>
-                  </tr>
-                </thead>
-                <tbody>        
-                  <tr *ngFor="let ulObj of userInfo.relationDetail; index as i">
-                    <td> {{ulObj.userName}}</td>
-                    <td *ngIf="isPatient"> {{ulObj.relationName}} </td>                    
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
+    <div class="col-md-12">
+      <div *ngIf="familyRelationList && familyRelationList.length">
+        <label class="control-label label-page" style="padding-top: 0px !important;">{{'FamilyMembers' |
+          translateOrgSpecific }}</label>
+        <div>
+          <table class="table table-striped table-sm ">
+            <thead>
+              <tr>
+                <th scope="col">{{ 'Name' | translateOrgSpecific }}</th>
+                <th scope="col" *ngIf="isPatient">{{'Relation' | translateOrgSpecific}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let ulObj of userInfo.relationDetail; index as i">
+                <td> {{ulObj.userName}}</td>
+                <td *ngIf="isPatient"> {{ulObj.relationName}} </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-
+      </div>
+    </div>
   </div>
 </div>
