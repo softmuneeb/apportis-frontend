@@ -7,12 +7,12 @@
         </div>
       </div>
 
-      <div class="row namerow">
+      <div class="row">
         <div class="col-md-3 form-group required ">
           <label class="control-label label-page" for="firstname">{{ 'FirstName' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group ">
-          <input type="text" formControlName="firstname" class="form-control-theme " id="firstname" required
+          <input type="text" formControlName="firstname" class="form-control-theme textbox-height-class" id="firstname" required
             [ngClass]="{ 'is-invalid': (f.firstname.touched||submitted)  && f.firstname.errors }" maxlength="200">
         </div>
       </div>
@@ -22,7 +22,7 @@
           <label class="control-label label-page" for="lastname">{{ 'LastName' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group ">
-          <input type="text" formControlName="lastname" class="form-control-theme " id="lastname" required
+          <input type="text" formControlName="lastname" class="form-control-theme textbox-height-class" id="lastname" required
             [ngClass]="{ 'is-invalid': (f.lastname.touched||submitted)  && f.lastname.errors }" maxlength="200">
         </div>
       </div>
@@ -32,7 +32,7 @@
           <label class="control-label label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group ">
-          <input type="email" formControlName="email" class="form-control-theme " id="email" required disabled
+          <input type="email" formControlName="email" class="form-control-theme textbox-height-class" id="email" required disabled
             [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
         </div>
       </div>
@@ -43,7 +43,7 @@
         </div>
         <div class="col-md-6 form-group">
           <input type="text" [value]="userform.get('phone').value | tel" formControlName="phone" maxlength="12"
-            pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme " id="phone">
+            pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme textbox-height-class" id="phone">
         </div>
       </div>
       <div class="row" *ngIf="isPatient && isCasemanagement ">
@@ -69,7 +69,7 @@
           <label class="control-label label-page">{{ 'LicenseNo' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group">
-          <input type="text" class="form-control-theme" formControlName="license">
+          <input type="text" class="form-control-theme textbox-height-class" formControlName="license">
         </div>
       </div>
 
@@ -90,7 +90,7 @@
           </label>
         </div>
         <div class="col-md-6 form-group">
-          <input type="text" formControlName="emergencyContact" maxlength="200" class="form-control-theme "
+          <input type="text" formControlName="emergencyContact" maxlength="200" class="form-control-theme textbox-height-class"
             id="contact">
         </div>
       </div>
@@ -111,7 +111,7 @@
         </div>
         <div class="col-md-6 form-group">
           <input type="text" [value]="userform.get('emergencyPhone').value | tel" formControlName="emergencyPhone"
-            maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme " id="phn">
+            maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme textbox-height-class" id="phn">
         </div>
       </div>
 
@@ -120,7 +120,7 @@
           <label for="address1" class="control-label label-page">{{ 'Address1' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group">
-          <input type="text" formControlName="address1" class="form-control-theme " id="address1">
+          <input type="text" formControlName="address1" class="form-control-theme textbox-height-class" id="address1">
         </div>
       </div>
 
@@ -129,7 +129,7 @@
           <label for="address2" class="control-label label-page">{{ 'Address2' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group">
-          <input type="text" formControlName="address2" class="form-control-theme " id="address2">
+          <input type="text" formControlName="address2" class="form-control-theme textbox-height-class" id="address2">
         </div>
       </div>
 
@@ -139,7 +139,7 @@
           <label for="city" class="control-label label-page">{{ 'City' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group">
-          <input type="text" formControlName="city" class="form-control-theme " id="city">
+          <input type="text" formControlName="city" class="form-control-theme textbox-height-class" id="city">
         </div>
       </div>
 
@@ -148,7 +148,7 @@
           <label for="state" class="control-label label-page">{{ 'State' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group">
-          <input type="text" formControlName="state" class="form-control-theme " id="state">
+          <input type="text" formControlName="state" class="form-control-theme textbox-height-class" id="state">
         </div>
       </div>
 
@@ -157,7 +157,7 @@
           <label for="zip" class="control-label label-page">{{ 'Zipcode' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group">
-          <input type="text" formControlName="zip" class="form-control-theme " id="zip" minlength="5" maxlength="5"
+          <input type="text" formControlName="zip" class="form-control-theme textbox-height-class" id="zip" minlength="5" maxlength="5"
             pattern="\d*">
         </div>
       </div>

@@ -3,14 +3,14 @@
     padding-left: 15px;
 }
 
-input[type=text],input[type=number],input[type=email]{
+/* input[type=text],input[type=number],input[type=email]{
     height: calc(2.25rem + 2px) !important;
     border-radius: .25rem;
     border: 1px solid #ced4da;
     padding: .375rem .75rem;
     width: 100%;
     font-size: medium;
-}
+} */
 
 .chk-box{
     width: 20px; 
@@ -77,5 +77,24 @@ input[type=text],input[type=number],input[type=email]{
     border-right: none;
     transform: rotate(-45deg);
   }
+
+
+
+  .textbox-height-class{
+    height: calc(2.25rem + 2px) !important;
+    border-radius: .25rem;
+    border: 1px solid #ced4da;
+    padding: .375rem .75rem;
+    color:#555;
+    width: 100%;
+}
+@media  (max-width: 768px){
+.form-control
+{
+font-size: 12px;
+height: calc(2em + .75rem + 2px) !important;
+}
+
+}
   
   
