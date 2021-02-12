@@ -296,7 +296,7 @@
     "EditCategory": "Edit Category",
     "ConfirmationMessageForDeleteCategory": "Are you sure you want to delete this category",
     "ResourceCategoryUsedInCategory": "You cannot delete this resource category since it is used with one or more resources",
-    "ResourceCategoryDeleted": "Successfully deleted",
+    "ResourceCategoryDeleted": "Successfully deleted!",
     "Report": "Report",
     "Submit": "Submit",
     "DateOfBirth": "Date of Birth",
@@ -330,7 +330,7 @@
     "Cases": "Case(s)",
     "Casesmall": "case(s)",
     "For": "For",
-    "SavedSuccessfully": "saved successfully",
+    "SavedSuccessfully": "saved successfully!",
     "ChooseClient": "Choose Student",
     "Noclient": "No student(s) found!",
     "GetHelp": "GET HELP NOW!",
@@ -379,10 +379,10 @@
     "AssistanceNoteOn": "Assistance provided on",
     "CloseCaseConfirmMsg": "Are you sure you want to close this case?",
     "AssistanceAddedOn": "Assistance added on",
-    "CaseClosedSuccessfully": "Case closed successfully",
+    "CaseClosedSuccessfully": "Case closed successfully!",
     "CaseCloseErrMsgFromAppt": "You cannot close this case, since it is already associated with existing appointment(s)!",
     "CaseCloseErrMsgFromWaiting": "You cannot close this case, since it is already associated with waiting room!",
-    "AssistanceSavedSuccessfully": "Assistance saved successfully",
+    "AssistanceSavedSuccessfully": "Assistance saved successfully!",
     "Zip": "Zip",
     "Case Manager": "Counsellor",
     "ExternalLink": "External Link",
@@ -562,7 +562,7 @@
     "Upload": "Upload",
     "MoveResources": "Resource Library",
     "Copy": "Copy",
-    "ResourcePushedSuccess": "Resource(s) copied successfully",
+    "ResourcePushedSuccess": "Resource(s) copied successfully!",
     "ResourceCannotdelete": "Resource cannot be deleted, selected resource is already been used by other organization(s)",
     "ResourceCategoryCannotdelete": "Resource category cannot be deleted, selected resource category is already been used by other organization(s)",
     "FileName": "File Name",
@@ -600,6 +600,6 @@
     "FoodAndShelterSaved": "Food and shelters saved successfully!",
     "CountyEmergencyInfoSaved": "County emergency info saved successfully!",
     "ClinicsSavedSuccess": "Location has been saved!",
-    "AppointmentSavedSuccess": "Appointment has been saved!"
-
+    "AppointmentSavedSuccess": "Appointment has been saved!",
+    "CategoryTypeCannotChange": "Type cannot be changed since this category is already used by resources"
 }

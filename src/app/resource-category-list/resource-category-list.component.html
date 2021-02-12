@@ -133,7 +133,7 @@
           </div>
           <div class="col-md-7 form-group">
             <ejs-dropdownlist required   #type="ngModel"  name="type" [dataSource]='resourceCategoryTypes'
-              [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="Type"
+              [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="Type" (change)="typeChange($event.itemData.codeId)"
               [ngClass]="{'not-valid': !Type && (type.touched)}" placeholder="Select"></ejs-dropdownlist>
           </div>
       </div>

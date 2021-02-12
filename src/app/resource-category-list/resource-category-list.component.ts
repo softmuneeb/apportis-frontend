@@ -29,6 +29,8 @@ export class ResourceCategoryListComponent implements OnInit {
   resourceCategoryFromSystemId: number = 0;
   delete_content_name: string;
   public currentpage: any;
+  temp_type: number;
+
   constructor(private resourceCategory: ResourceCategoryListService,
     private modalService: NgbModal,
     private notifier: NotifierService,
@@ -98,6 +100,7 @@ export class ResourceCategoryListComponent implements OnInit {
     this.categoryName = info.categoryName;
     this.description = info.description;
     this.Type = info.type;
+    this.temp_type = info.type;
     this.isCategoryFromSystem = info.isCategoryFromSystem;
     this.resourceCategoryFromSystemId = info.resourceCategoryFromSystemId;
     this.nameExist = false;
@@ -192,6 +195,19 @@ export class ResourceCategoryListComponent implements OnInit {
 
   cancelDelete() {
     this.deleteConfirm = false;
+  }
+
+  typeChange(event){
+    this.categoryInfo.resourceCategoryId = this.resource_id;
+    if(this.resource_id > 0){
+      this.resourceCategory.checkCategorylinked(this.categoryInfo).subscribe((res: any) => {
+        if (res == true) {
+         // this.deleteConfirm = false;
+          this.notifier.notify('error', this.translateOrgSpecific.transform("CategoryTypeCannotChange"));
+          this.Type = this.temp_type;
+        }
+      });
+    }
   }
 
 }
