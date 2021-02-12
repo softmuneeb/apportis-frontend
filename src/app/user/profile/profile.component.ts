@@ -8,6 +8,8 @@ import { NotifierService } from "angular-notifier";
 import { Role } from 'src/app/common';
 import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Constants } from 'src/app/app.constants';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-profile',
@@ -36,11 +38,13 @@ export class ProfileComponent implements OnInit {
     private notifier: NotifierService,
     private tel: TelPipe,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
+    private titleService: Title
   ) {
   }
 
   ngOnInit() {
-
+    //set title
+    this.titleService.setTitle("Profile" + Constants.ApportisTitle);
     this.initDefaultForm();
     this.getEmergencyContactRelationsCategoryList();
     this.userService.getUserInfo().subscribe((info: any) => {

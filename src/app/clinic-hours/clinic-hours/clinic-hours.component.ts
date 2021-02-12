@@ -1,4 +1,6 @@
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
+import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { AdminService } from 'src/app/user/admin.service';
 
@@ -12,9 +14,14 @@ export class ClinicHoursComponent implements OnInit {
   clinic: number = 0;
   clinicList: any = [];
 
-  constructor(private adminService: AdminService) { }
+  constructor(private adminService: AdminService
+    , private translateOrgSpecific: TranslateOrgSpecificPipe
+    , private titleService: Title) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("ClinicsAvailability") + Constants.ApportisTitle);
+
     this.getClinicList();
   }
 

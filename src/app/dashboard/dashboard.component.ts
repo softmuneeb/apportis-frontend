@@ -5,6 +5,7 @@ import { Role } from '../common';
 import { ThemeService } from '../theme/theme.service';
 import { OrgService } from '../organization/org.service';
 import { Constants } from '../app.constants';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-dashboard',
@@ -16,9 +17,13 @@ export class DashboardComponent implements OnInit {
   userRole: string;
   flag = true;
   constructor(private userService: UserService, private router: Router, private themService: ThemeService
-    , private orgService: OrgService) { }
+    , private orgService: OrgService, private titleService: Title    
+    ) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle("Dashboard | Apportis");
+
     //set theme
     this.setTheme();
     if (this.userService.CurrentUser) {

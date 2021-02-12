@@ -11,6 +11,7 @@ import { Constants } from 'src/app/app.constants';
 import { DatePipe } from '@angular/common';
 import { ExportService } from 'src/app/export.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Title } from '@angular/platform-browser';
 declare var $: any;
 
 @Component({
@@ -41,6 +42,7 @@ export class PatientListComponent implements OnInit {
   ClientLabel: string = this.translateOrgSpecific.transform("Client");
   ClinicianLabel: string = this.translateOrgSpecific.transform("Clinician");
   isCaseManagement: boolean = false;
+  nameToResentInvitation:string;
 
   constructor(
     private adminService: AdminService
@@ -51,9 +53,13 @@ export class PatientListComponent implements OnInit {
     , private userService: UserService
     , private exportService: ExportService
     , private translateOrgSpecific: TranslateOrgSpecificPipe
-    , public datepipe: DatePipe) { }
-    nameToResentInvitation:string;
+    , public datepipe: DatePipe
+    , private titleService: Title) { }
+    
+    
   ngOnInit(): void {
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Clients") + Constants.ApportisTitle);
 
     this.getUserdetails();
     this.loadClinics();

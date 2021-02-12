@@ -6,6 +6,7 @@ import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { UserService } from '../user/user.service';
 import { Constants } from '../app.constants';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-resource-category-list',
@@ -35,9 +36,13 @@ export class ResourceCategoryListComponent implements OnInit {
     private modalService: NgbModal,
     private notifier: NotifierService,
     private translateOrgSpecific: TranslateOrgSpecificPipe,
-    private userService: UserService) { }
+    private userService: UserService,
+    private titleService: Title) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("ResourceCategories") + Constants.ApportisTitle);
+
     this.checkCaseManagementOrgansation();
     this.getResourceCategoryTypeList();
     this.getResourceCategoryList();

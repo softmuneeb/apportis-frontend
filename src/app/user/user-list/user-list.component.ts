@@ -7,6 +7,7 @@ import { RoleInfo } from '../RoleInfo';
 import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Title } from '@angular/platform-browser';
 declare var $: any;
 
 @Component({
@@ -47,9 +48,13 @@ export class UserListComponent implements OnInit {
     , private router: Router
     , private notifier: NotifierService
     , private orgSpecificPipe: TranslateOrgSpecificPipe
+    , private titleService: Title
   ) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform("Users") + Constants.ApportisTitle);
+
     this.userinfo();
     this.expandCollapse();
     this.getUserList();

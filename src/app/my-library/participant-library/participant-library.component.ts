@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
+import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { MyLibraryService } from '../my-library.service';
 import { ParticipantLibraryAddDocsComponent } from '../participant-library-add-docs/participant-library-add-docs.component';
@@ -18,12 +20,17 @@ export class ParticipantLibraryComponent implements OnInit {
     private resourceService: MyLibraryService,
     private modalService: NgbModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
-    private notifier: NotifierService) { }
+    private notifier: NotifierService,
+    private titleService: Title) { }
+
   delete_content_name: string;
   resourceList: any[] = [];
   deleteConfirm: boolean = false;
   itemTobeDeleted: any;
+  
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform("MyLibrary") + Constants.ApportisTitle);
     this.getLibraryDocsList();
   }
 

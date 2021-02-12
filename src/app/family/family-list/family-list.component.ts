@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
@@ -24,15 +25,19 @@ export class FamilyListComponent implements OnInit {
   userData: any = null;
   public noAvailFamilyList: boolean;
   public currentpage: any;
-public nameToResentInvitation:string;
+  public nameToResentInvitation:string;
+
   constructor(private orgSpecificPipe: TranslateOrgSpecificPipe
     , private router: Router
     , private familyService: FamilyService
     , private notifier: NotifierService
     , private userService: UserService
+    , private titleService: Title
     ) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform("Families") + Constants.ApportisTitle);
     this.expandCollapse();
     this.getFamilyList()
   }

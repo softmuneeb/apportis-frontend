@@ -8,6 +8,8 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Observable, Subscription } from 'rxjs';
+import { Constants } from 'src/app/app.constants';
+import { Title } from '@angular/platform-browser';
 @Component({
   selector: 'app-patient-waiting-list',
   templateUrl: './patient-waiting-list.component.html',
@@ -35,9 +37,12 @@ export class PatientWaitingListComponent implements OnInit {
     private patientService: PatientService,
     private notifier: NotifierService,
     private orgSpecific: TranslateOrgSpecificPipe,
+    private titleService: Title
   ) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.orgSpecific.transform("WaitingRoom") + Constants.ApportisTitle);
     let a: string;
     this.getOrganisationDetails();
     this.getUserdetails();

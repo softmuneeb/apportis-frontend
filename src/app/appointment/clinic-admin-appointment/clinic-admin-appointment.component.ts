@@ -9,6 +9,7 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Observable, Subscription } from 'rxjs';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-clinic-admin-appointment',
@@ -41,9 +42,12 @@ export class ClinicAdminAppointmentComponent implements OnInit {
     , private apportisHubService: ApportisHubService
     , private patientService: PatientService
     , private notifier: NotifierService
-    , private translateOrgSpecific: TranslateOrgSpecificPipe) { }
+    , private translateOrgSpecific: TranslateOrgSpecificPipe
+    , private titleService: Title) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Appointments") + Constants.ApportisTitle);
     this.getAppointmentList();
     this.isCaseManagementOrgansation();
     //get  Scheduled appointment list  in every 30 seconds

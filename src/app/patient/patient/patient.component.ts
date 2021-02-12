@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { UserService } from 'src/app/user/user.service';
 import { AdminService } from 'src/app/user/admin.service';
 import { Role } from 'src/app/common';
-import { FormBuilder } from '@angular/forms';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { AddressInfo } from 'src/app/user/AddressInfo';
 import { PatientService } from '../patient.service';
@@ -14,6 +13,7 @@ import { Constants } from 'src/app/app.constants';
 import { DatePipe } from '@angular/common';
 import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Title } from '@angular/platform-browser';
 
 @Component({
     selector: 'app-patient',
@@ -59,9 +59,13 @@ export class PatientComponent implements OnInit {
         , public datepipe: DatePipe
         , private notifier: NotifierService
         , private tel: TelPipe
-        , private translateOrgSpecific: TranslateOrgSpecificPipe) { }
+        , private translateOrgSpecific: TranslateOrgSpecificPipe
+        , private titleService: Title) { }
 
     ngOnInit(): void {
+        //set title
+        this.titleService.setTitle(this.translateOrgSpecific.transform("Clients") + Constants.ApportisTitle);
+
         this.userId = 0;
         this.userService.getUserInfo().subscribe((info: any) => {
             if (info) {

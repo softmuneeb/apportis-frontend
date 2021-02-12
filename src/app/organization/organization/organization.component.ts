@@ -9,6 +9,7 @@ import { ThemeInfo } from "../themeinfo";
 import { ThemeService } from "src/app/theme/theme.service";
 import { Constants } from "src/app/app.constants";
 import { TranslateOrgSpecificPipe } from "src/app/common/pipes/translate-org-specific.pipe";
+import { Title } from "@angular/platform-browser";
 
 @Component({
     selector: 'app-organization',
@@ -177,10 +178,14 @@ export class OrganizationComponent implements OnInit {
         , private apptService: OrgAppointmentService
         , private userService: UserService
         , private themService: ThemeService
-        , private translateOrgSpecific: TranslateOrgSpecificPipe) {
+        , private translateOrgSpecific: TranslateOrgSpecificPipe
+        , private titleService: Title) {
     }
 
     ngOnInit() {
+        //set title
+        this.titleService.setTitle(this.translateOrgSpecific.transform("Organizations") + Constants.ApportisTitle);
+
         if (this.themService.currentTheme.value != null && this.themService.currentTheme.value != "")
             this.themService.setActiveThem(this.themService.currentTheme.value);
         this.getAllThemes();

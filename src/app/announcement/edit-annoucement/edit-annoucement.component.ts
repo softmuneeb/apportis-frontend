@@ -11,6 +11,7 @@ import { UserService } from 'src/app/user/user.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { OrgService } from 'src/app/organization/org.service';
 import { ResourcesService } from 'src/app/resources/resources.service';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-edit-annoucement',
@@ -23,19 +24,21 @@ export class EditAnnoucementComponent implements OnInit {
   endDate: Date = new Date();
   header: any = this.translateOrgSpecific.transform("NewAnnouncement");
   clinicList: ClinicInfo[] = [];
-
   announcementInfo: AnnouncementInfo = new AnnouncementInfo();
   announcementTarget: any[] = [];
   is_university: boolean = false;
   anouncementId: number = 0;
+
   constructor(private announcementService: AnnouncementService,
-    private adminService: AdminService, private router: Router,
+    private adminService: AdminService, private router: Router, private titleService: Title,
     private route: ActivatedRoute, private notifier: NotifierService, private userService: UserService,
     public datepipe: DatePipe, private translateOrgSpecific: TranslateOrgSpecificPipe,
     private orgService: OrgService, private resourceService: ResourcesService
   ) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Announcements") + Constants.ApportisTitle);
     this.announcementInfo.announcementText = "";
 
     // add a day for end date 

@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
+import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { ExportService } from 'src/app/export.service';
 import { AddCovidTrackingDetailsComponent } from '../add-covid-tracking-details/add-covid-tracking-details.component';
@@ -26,9 +28,12 @@ export class CovidTrackingDetailsListComponent implements OnInit {
     private orgSpecificPipe: TranslateOrgSpecificPipe,
     private covidTrackingServices: CovidTrackingService,
     private exportService: ExportService,
-    private notifier: NotifierService) { }
+    private notifier: NotifierService,
+    private titleService: Title) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform("CovidTrackingMenu") + Constants.ApportisTitle);
     this.getCovidDetails();
   }
 

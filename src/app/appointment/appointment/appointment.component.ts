@@ -15,6 +15,7 @@ import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.component';
 import { CasemanagerCasePopupComponent } from 'src/app/common/casemanager-case-popup/casemanager-case-popup.component';
 import { NotifierService } from 'angular-notifier';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-appointment',
@@ -62,6 +63,7 @@ export class AppointmentComponent implements OnInit {
   heading: string = this.translateOrgSpecific.transform("NewAppointment");
   clinicLabelPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
   tempClinicId: number = 0;
+
   constructor(private appointmentService: AppointmentService
     , private route: ActivatedRoute
     , public dialog: MatDialog
@@ -69,12 +71,15 @@ export class AppointmentComponent implements OnInit {
     , private userService: UserService
     , public datepipe: DatePipe
     , private translateOrgSpecific: TranslateOrgSpecificPipe
-    , private modalService: NgbModal,
-    private notifier: NotifierService,
+    , private modalService: NgbModal
+    , private notifier: NotifierService
+    , private titleService: Title
 
   ) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Appointments") + Constants.ApportisTitle);
     if (this.route.snapshot.queryParams['case-id'] != null) {
       this.caseIdList = this.route.snapshot.queryParams['case-id'];
     }

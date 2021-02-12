@@ -10,6 +10,8 @@ import { UserInfo } from 'src/app/user/UserInfo';
 import { OrgAppointmentService } from 'src/app/org-appointment/org-appointment.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { NotifierService } from 'angular-notifier';
+import { Title } from '@angular/platform-browser';
+import { Constants } from 'src/app/app.constants';
 
 
 @Component({
@@ -50,7 +52,8 @@ export class EditClinicComponent implements OnInit {
     , private route: ActivatedRoute
     , private apptService: OrgAppointmentService
     , private translateOrgSpecific: TranslateOrgSpecificPipe
-    ,private notifier: NotifierService) {
+    , private notifier: NotifierService
+    , private titleService: Title) {
 
   }
 
@@ -60,6 +63,9 @@ export class EditClinicComponent implements OnInit {
   }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Clinics") + Constants.ApportisTitle);
+
     this.heading = this.translateOrgSpecific.transform("NewClinic");
     this.getApplicationRole();
     this.InitializeData();

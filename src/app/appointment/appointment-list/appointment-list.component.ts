@@ -11,6 +11,7 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { CasemanagerCasePopupComponent } from 'src/app/common/casemanager-case-popup/casemanager-case-popup.component';
 import { Observable, Subscription } from 'rxjs';
 import { StringUtil } from 'src/app/common/utils/string.util';
+import { Title } from '@angular/platform-browser';
 declare var $: any;
 @Component({
   selector: 'app-appointment-list',
@@ -41,15 +42,19 @@ export class AppointmentListComponent implements OnInit {
   public page_past: any;
   public page_cancelled: any;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
+  
   constructor(private appointmentService: AppointmentService
     , private router: Router
     , private userService: UserService
     , private patientService: PatientService
     , private notifier: NotifierService
-    , private translateOrgSpecific: TranslateOrgSpecificPipe,
-    private modalService: NgbModal) { }
+    , private translateOrgSpecific: TranslateOrgSpecificPipe
+    , private modalService: NgbModal
+    , private titleService: Title) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Appointments") + Constants.ApportisTitle);
     var time = new Date();
     this.getAppointmentList();
     this.isCaseManagementOrgansation();

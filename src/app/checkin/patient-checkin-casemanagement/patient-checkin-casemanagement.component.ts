@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
@@ -67,9 +68,12 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
     private apportisHubservice: ApportisHubService,
     private translateOrgSpecific: TranslateOrgSpecificPipe,
     private modalService: NgbModal,
-    private patientService: PatientService,) { }
+    private patientService: PatientService,
+    private titleService: Title) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("WaitingRoom") + Constants.ApportisTitle);
     this.getclinicSchedule();
   }
 

@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { Constants } from 'src/app/app.constants';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { OrgService } from 'src/app/organization/org.service';
 import { AddCovidTrackingOrgInfoComponent } from '../add-covid-tracking-org-info/add-covid-tracking-org-info.component';
 
@@ -12,14 +15,19 @@ export class CovidTrackingOrgInfoComponent implements OnInit {
 
   public currentpage: any;
 
-  constructor(private orgService: OrgService,
-    private modalService: NgbModal) { }
+  constructor(private orgService: OrgService
+    , private modalService: NgbModal
+    , private orgSpecificPipe: TranslateOrgSpecificPipe
+    , private titleService: Title) { }
 
   orgList: any[] = [];
   modalOption: NgbModalOptions = {};
   searchText: any;
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform("CovidTrackingMenu") + Constants.ApportisTitle);
+
     this.getOrganizationList();
   }
 

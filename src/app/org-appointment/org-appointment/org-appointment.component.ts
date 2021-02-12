@@ -12,6 +12,7 @@ import { AdminService } from "src/app/user/admin.service";
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Constants } from "src/app/app.constants";
 import { TranslateOrgSpecificPipe } from "src/app/common/pipes/translate-org-specific.pipe";
+import { Title } from "@angular/platform-browser";
 
 declare var $: any;
 
@@ -55,10 +56,14 @@ export class OrgAppointmentComponent implements OnInit {
         , private userService: UserService
         , private adminService: AdminService
         , private modalService: NgbModal
-        , private translateOrgSpecific: TranslateOrgSpecificPipe) {
+        , private translateOrgSpecific: TranslateOrgSpecificPipe
+        , private titleService: Title) {
     }
 
     ngOnInit() {
+        //set title
+        this.titleService.setTitle(this.translateOrgSpecific.transform("AppointmentTypes") + Constants.ApportisTitle);
+
         this.route.params.subscribe(params => {
             if (params['apptId']) {
                 this.heading = this.translateOrgSpecific.transform("EditAppointmentType");

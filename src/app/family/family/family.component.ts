@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NotifierService } from 'angular-notifier';
+import { Constants } from 'src/app/app.constants';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { PatientService } from 'src/app/patient/patient.service';
@@ -36,9 +38,12 @@ export class FamilyComponent implements OnInit {
     , private notifier: NotifierService
     , private familyService: FamilyService
     , private route: ActivatedRoute
-    , private adminService: AdminService) { }
+    , private adminService: AdminService
+    , private titleService: Title) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform("Families") + Constants.ApportisTitle);
     this.getClinicList();
     this.getRelationList();
     this.getClientList();

@@ -1,5 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
@@ -24,14 +25,19 @@ export class BulkDataUploadListComponent implements OnInit {
     private notifier: NotifierService,
     private resourceService: ResourcesService,
     private userService: UserService,
+    private titleService: Title,
     private datepipe: DatePipe) { }
+
   uploadDetails: any[] = [];
   searchText: any;
   modalOption: NgbModalOptions = {};
   deleteConfirm = false;
   itemTobeDeleted: any;
   editPatientId: number = 0;
+
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform("ImportUsers") + Constants.ApportisTitle);
     this.GetuploadDetails();
   }
 

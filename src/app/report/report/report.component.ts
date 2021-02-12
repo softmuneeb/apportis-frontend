@@ -7,6 +7,8 @@ import { ChartOptions, ChartType, ChartDataSets } from 'chart.js';
 import { Label } from 'ng2-charts';
 import { ReportTypeConstants } from './reportTypeConstants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Title } from '@angular/platform-browser';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
   selector: 'app-report',
@@ -44,9 +46,12 @@ export class ReportComponent implements OnInit {
   constructor(private adminService: AdminService,
     private reportService: ReportService,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
+    private titleService: Title,
   ) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform("Reports") + Constants.ApportisTitle);
     this.endDate.setDate(this.endDate.getDate() + 1);
     this.reporttypes = new ReportTypeConstants();
     this.apptTypeReport = this.reporttypes.type_appointmenttype;

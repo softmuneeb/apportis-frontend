@@ -8,6 +8,7 @@ import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { ResourceSearchfilterPipe } from 'src/app/common/pipes/resource-searchfilter.pipe';
+import { Title } from '@angular/platform-browser';
 declare var $: any;
 
 @Component({
@@ -57,9 +58,12 @@ export class ResourcesListComponent implements OnInit {
     private appointmentService: AppointmentService,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
     private notifier: NotifierService,
-    private searchPipe: ResourceSearchfilterPipe) { }
+    private searchPipe: ResourceSearchfilterPipe,
+    private titleService: Title) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform("Resources") + Constants.ApportisTitle);
 
     this.checkCaseManagementOrgansation();
     this.userinfo();

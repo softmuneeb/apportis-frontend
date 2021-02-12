@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
+import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { ResourcesService } from 'src/app/resources/resources.service';
 import { AddFoodSheltersComponent } from '../add-food-shelters/add-food-shelters.component';
@@ -20,7 +22,9 @@ export class FoodSheltersListComponent implements OnInit {
     private foodShelterServices: FoodSheltersService,
     private modalService: NgbModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
-    private notifier: NotifierService) { }
+    private notifier: NotifierService,
+    private titleService: Title) { }
+
   delete_content_name: string;
   countyId: number = 0;
   agencyType: number = 0;
@@ -29,9 +33,11 @@ export class FoodSheltersListComponent implements OnInit {
   foodandshelterList: any[] = [];
   modalOption: NgbModalOptions = {};
   searchText: any;
-  ngOnInit() {
-    this.getFoodandShelterDetails();
 
+  ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform("FoodandShelters") + Constants.ApportisTitle);
+    this.getFoodandShelterDetails();
   }
 
   getFoodandShelterDetails() {

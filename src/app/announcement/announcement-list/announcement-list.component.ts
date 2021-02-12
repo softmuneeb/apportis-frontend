@@ -4,6 +4,8 @@ import { AnnouncementService } from '../announcement.service';
 import { Router, NavigationExtras } from '@angular/router';
 import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Constants } from 'src/app/app.constants';
+import { Title } from '@angular/platform-browser';
 @Component({
   selector: 'app-announcement-list',
   templateUrl: './announcement-list.component.html',
@@ -17,13 +19,16 @@ export class AnnouncementListComponent implements OnInit {
   deleteConfirm: boolean = false;
   itemTobeDeleted: AnnouncementInfo;
   delete_content_name:String;
+
   constructor(private announcementService: AnnouncementService, 
     private router: Router, 
     private notifier: NotifierService,
-    private translateOrgSpecific: TranslateOrgSpecificPipe,) { }
+    private translateOrgSpecific: TranslateOrgSpecificPipe,
+    private titleService: Title) { }
 
   ngOnInit() {
-
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Announcements") + Constants.ApportisTitle);
     this.getAnnouncementList();
   }
 

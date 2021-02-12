@@ -9,6 +9,8 @@ import { Role } from 'src/app/common/role';
 import { NotifierService } from "angular-notifier";
 import { PatientService } from 'src/app/patient/patient.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Constants } from 'src/app/app.constants';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'edit-user',
@@ -36,10 +38,12 @@ export class EditUserComponent implements OnInit {
 
   constructor(private adminService: AdminService, private router: Router,
     private patientService: PatientService, private userService: UserService,
-    private orgSpecificPipe: TranslateOrgSpecificPipe,
+    private orgSpecificPipe: TranslateOrgSpecificPipe, private titleService: Title,
     private route: ActivatedRoute, private notifier: NotifierService) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform("Users") + Constants.ApportisTitle);
 
     this.getApplicationRole();
     this.getUserTimezone();

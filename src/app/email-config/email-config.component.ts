@@ -4,6 +4,8 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { EmailConfigPopupComponent } from './email-config-popup/email-config-popup.component';
 import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from '../common/pipes/translate-org-specific.pipe';
+import { Constants } from '../app.constants';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-email-config',
@@ -20,9 +22,13 @@ export class EmailConfigComponent implements OnInit {
   constructor(public emailconfigService: EmailConfigService
     , private modalService: NgbModal
     , private notifier: NotifierService
-    , private orgSpecificPipe: TranslateOrgSpecificPipe) { }
+    , private orgSpecificPipe: TranslateOrgSpecificPipe
+    , private titleService: Title) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform("EmailConfiguration") + Constants.ApportisTitle);
+
     this.getEmailConfigList();
   }
 

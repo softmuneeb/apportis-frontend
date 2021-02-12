@@ -86,8 +86,6 @@ export class Constants {
     public static Active = "Active";
     public static Deleted = "Deleted";
 
-    
-
-    
-
+    // Title
+    public static ApportisTitle = " | Apportis";
 }

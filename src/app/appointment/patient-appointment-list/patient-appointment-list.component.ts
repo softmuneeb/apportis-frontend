@@ -13,6 +13,7 @@ import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.component';
 import { PatientService } from 'src/app/patient/patient.service';
 import { Observable, interval, Subscription } from 'rxjs';
+import { Title } from '@angular/platform-browser';
 declare var $: any;
 
 @Component({
@@ -57,10 +58,13 @@ export class PatientAppointmentListComponent implements OnInit {
     , private adminService: AdminService
     , private patientService: PatientService
     , private translateOrgSpecific: TranslateOrgSpecificPipe
-    , private modalService: NgbModal,
+    , private modalService: NgbModal
+    , private titleService: Title
   ) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Appointments") + Constants.ApportisTitle);
     this.checkCaseManagementOrgansation();
     this.getUserRole();
     this.getAppointmentList();

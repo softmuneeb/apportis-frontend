@@ -16,6 +16,7 @@ import { NgbModalOptions, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { DatePipe } from '@angular/common';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { PatientService } from 'src/app/patient/patient.service';
+import { Title } from '@angular/platform-browser';
 
 
 @Component({
@@ -71,10 +72,13 @@ export class PatientCheckinComponent implements OnInit {
     private checkinService: CheckinService,
     private notifier: NotifierService,
     private apportisHubservice: ApportisHubService,
-    private translateOrgSpecific: TranslateOrgSpecificPipe
+    private translateOrgSpecific: TranslateOrgSpecificPipe,
+    private titleService: Title
   ) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("WaitingRoom") + Constants.ApportisTitle);
     this.getclinicSchedule();
   }
 

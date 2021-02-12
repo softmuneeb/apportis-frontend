@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { NotifierService } from 'angular-notifier';
+import { Constants } from 'src/app/app.constants';
 import { ResourceSearchfilterPipe } from 'src/app/common/pipes/resource-searchfilter.pipe';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { OrgService } from 'src/app/organization/org.service';
@@ -36,9 +38,13 @@ export class MoveResourceComponent implements OnInit {
     , private orgService: OrgService
     , private notifier: NotifierService
     , private translateOrgSpecific: TranslateOrgSpecificPipe
-    , private searchPipe: ResourceSearchfilterPipe) { }
+    , private searchPipe: ResourceSearchfilterPipe
+    , private titleService: Title) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("MoveResources") + Constants.ApportisTitle);
+    
     this.getOrganizationList();
     this.getResourceList();
     this.getExternalLinkList();

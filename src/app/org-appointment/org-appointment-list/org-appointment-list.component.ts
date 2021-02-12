@@ -5,6 +5,8 @@ import { OrgAppointmentService } from '../org-appointment.service';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { UserService } from 'src/app/user/user.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Title } from '@angular/platform-browser';
+import { Constants } from 'src/app/app.constants';
 
 
 @Component({
@@ -36,10 +38,13 @@ export class OrgAppointmentListComponent implements OnInit {
     constructor(private apptService: OrgAppointmentService
         , private router: Router, private notifier: NotifierService
         , private userService: UserService
-        , private translateOrgSpecific: TranslateOrgSpecificPipe) {
+        , private translateOrgSpecific: TranslateOrgSpecificPipe
+        , private titleService: Title) {
 
     }
     ngOnInit() {
+        //set title
+        this.titleService.setTitle(this.translateOrgSpecific.transform("AppointmentTypes") + Constants.ApportisTitle);
 
         this.userService.getUserInfo().subscribe(
             (info: any) => {

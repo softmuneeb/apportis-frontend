@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { Title } from '@angular/platform-browser';
+import { Constants } from '../app.constants';
+import { TranslateOrgSpecificPipe } from '../common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-schedule',
@@ -7,7 +10,12 @@ import { Component } from '@angular/core';
 })
 export class ScheduleComponent  {
 
-  constructor() { }
+  constructor(private translateOrgSpecific: TranslateOrgSpecificPipe
+    , private titleService: Title) { }
 
+  ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Availability") + Constants.ApportisTitle);
+  }
   
 }

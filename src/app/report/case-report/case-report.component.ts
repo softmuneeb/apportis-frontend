@@ -1,6 +1,8 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { NotifierService } from 'angular-notifier';
+import { Constants } from 'src/app/app.constants';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { ExportService } from 'src/app/export.service';
@@ -40,9 +42,12 @@ export class CaseReportComponent implements OnInit {
     , private exportService: ExportService
     , public datepipe: DatePipe
     , private orgSpecificPipe: TranslateOrgSpecificPipe
-    , private notifier: NotifierService) { }
+    , private notifier: NotifierService
+    , private titleService: Title) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle("Cases" + Constants.ApportisTitle);
     this.expandCollapse();
     this.fromDate = new Date(this.fromDate.setDate(this.fromDate.getDate() - 1));
     for (let i = 14; i < 25; i++) {

@@ -6,6 +6,7 @@ import { DatePipe } from '@angular/common';
 import { ExportService } from 'src/app/export.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { NotifierService } from 'angular-notifier';
+import { Title } from '@angular/platform-browser';
 declare var $: any;
 
 @Component({
@@ -48,9 +49,12 @@ export class CaseManagerReportComponent implements OnInit {
     , public datepipe: DatePipe
     , private orgSpecificPipe: TranslateOrgSpecificPipe
     , private notifier: NotifierService
+    , private titleService: Title
   ) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle("Age & County" + Constants.ApportisTitle);
     this.fromDate = new Date(this.fromDate.setDate(this.fromDate.getDate() - 1));
     for (let i = 14; i < 25; i++) {
       this.ageList.push(i);

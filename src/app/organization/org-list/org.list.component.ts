@@ -6,6 +6,8 @@ import { NotifierService } from "angular-notifier";
 import { ThemeService } from 'src/app/theme/theme.service';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Title } from '@angular/platform-browser';
+
 @Component({
     selector: 'app-org-list',
     templateUrl: './org-list.component.html',
@@ -21,10 +23,13 @@ export class OrgListComponent implements OnInit {
     searchText: any;
     activeInactiveOrgname:string;
 
-    constructor(private userService: UserService, private orgService: OrgService, private router: Router
+    constructor(private userService: UserService, private orgService: OrgService, private router: Router, private titleService: Title
         , private notifier: NotifierService, private themService: ThemeService, private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
     ngOnInit(): void {
+        //set title
+        this.titleService.setTitle(this.translateOrgSpecific.transform("Organizations") + Constants.ApportisTitle);
+
         if (this.orgService.orgListLoad) {
             setTimeout(() => {
                 this.notifier.getConfig().behaviour.autoHide = 5000;
