@@ -5,7 +5,7 @@ import { AppointmentInfo } from '../schedule/AppointmentInfo';
 import { AddressInfo } from './AddressInfo';
 import { UserInfo } from './UserInfo';
 import { SignInInfo } from '../login/signin/signinInfo';
-import { BehaviorSubject } from 'rxjs/BehaviorSubject';
+import { BehaviorSubject } from 'rxjs';
 import { UserToken } from '../login/UserToken';
 import { UserData } from './user.data';
 import { SignUpInfo } from '../login/signup/SignupInfo';

@@ -2,7 +2,7 @@ import { EventEmitter, Injectable } from '@angular/core';
 import * as signalR from '@aspnet/signalr';
 import { environment } from 'src/environments/environment';
 import { HubConnection } from '@aspnet/signalr';
-import { BehaviorSubject } from 'rxjs/BehaviorSubject';
+import { BehaviorSubject } from 'rxjs';
 import { UserService } from './user/user.service';
 
 
