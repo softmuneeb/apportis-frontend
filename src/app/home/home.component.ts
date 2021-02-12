@@ -15,7 +15,6 @@ import { ConfirmPopupInfo } from './confirm-popup-info';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { ConfirmBoxComponent } from '../common/confirm-box/confirm-box.component';
 
-
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
@@ -802,57 +801,6 @@ export class HomeComponent implements OnInit {
   }
 
   initializeMenu() {
-    // this.allMenuItems = [
-    //   { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Home"), route: '/app/dashboard/', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin + Role.LocationAdmin + Role.Staff + Role.Family },
-    //   { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Home"), route: '/app/dashboard/patient', role: Role.Patient + Role.Participants },
-    //   { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Home"), route: '/app/dashboard/clinician', role: Role.CaseManager + Role.Clinician },
-    //   { icon: 'fas fa-sitemap', menu: this.translateOrgSpecific.transform("Organizations"), route: '/app/organization/list', role: Role.SysAdmin },
-    //   { icon: 'fas fa-sitemap', menu: this.translateOrgSpecific.transform("MyOrganization"), route: '/app/organization/info', role: Role.OrgAdmin },
-    //   { icon: 'fas fa-map-marker', menu: this.translateOrgSpecific.transform("Clinics"), route: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
-    //   { icon: 'fas fa fa-calendar-alt', menu: this.translateOrgSpecific.transform("ClinicsAvailability"), route: '/app/clinichour/clinicHours', role: Role.OrgAdmin + Role.ClinicAdmin },
-    //   { icon: 'fas fa-users', menu: this.translateOrgSpecific.transform("Users"), route: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin + Role.LocationAdmin },
-    //   { icon: 'fas fa fa-calendar-alt', menu: this.translateOrgSpecific.transform("Availability"), route: '/app/availability', role: Role.Clinician + Role.CaseManager },
-    //   { icon: 'fas fa fa-calendar-check', menu: this.translateOrgSpecific.transform("Appointments"), route: '/app/appointment/list', role: Role.Clinician + Role.CaseManager },
-    //   { icon: 'fas fa fa-calendar-check', menu: this.translateOrgSpecific.transform("Appointments"), route: '/app/appointment/clinicadminlist', role: Role.ClinicAdmin },
-    //   { icon: 'fas fa fa-calendar', menu: this.translateOrgSpecific.transform("Appointments"), route: '/app/appointment/patientlist', role: Role.Patient + Role.Participants },
-    //   { icon: 'fas fa-user-friends', menu: this.translateOrgSpecific.transform("WaitingRoom"), route: '/app/waitingroom', role: Role.Clinician + Role.CaseManager },
-    //   { icon: 'fas fa-home', menu: this.translateOrgSpecific.transform("Families"), route: '/app/family/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin },
-    //   { icon: 'fas fa-users', menu: this.translateOrgSpecific.transform("Clients"), route: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager + Role.LocationAdmin },
-    //   { icon: 'fas fa fa-bullhorn', menu: this.translateOrgSpecific.transform("Announcements"), route: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
-    //   { icon: 'fas fa-map-marker', menu: this.translateOrgSpecific.transform("AppointmentTypes"), route: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
-    //   { icon: 'fas fa-user-check', menu: this.translateOrgSpecific.transform("WaitingRoom"), route: this.is_caa ? '/app/checkin/checkin-casemangmnt' : '/app/checkin', role: Role.Patient + Role.Participants },
-    //   { icon: 'fas fa-file', menu: this.translateOrgSpecific.transform("ResourceCategories"), route: '/app/resourcescategory', role: Role.OrgAdmin + Role.SysAdmin },
-    //   { icon: 'fas fa-copy', menu: this.translateOrgSpecific.transform("Resources"), route: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family + Role.Staff + Role.SysAdmin },
-    //   { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("MoveResources"), route: '/app/moveresource', role: Role.SysAdmin },
-    //   { icon: 'fas fa-envelope', menu: this.translateOrgSpecific.transform("EmailConfiguration"), route: '/app/emailConfig/list', role: Role.SysAdmin },
-    //   { icon: 'fas fa-clipboard-list', menu: this.translateOrgSpecific.transform("CovidTrackingMenu"), route: '/app/covidtracking/orglist', role: Role.SysAdmin },
-    //   { icon: 'fas fa-upload', menu: this.translateOrgSpecific.transform("ImportUsers"), route: '/app/upload', role: Role.OrgAdmin },
-    // ];
-    // if (this.is_enable_covid_tracking) {
-    //   this.allMenuItems.push(
-    //     { icon: 'fas fa-clipboard-list', menu: this.translateOrgSpecific.transform("CovidTrackingMenu"), route: '/app/covidtracking/info', role: Role.Clinician + Role.CaseManager },
-    //   )
-    // }
-    // if (this.is_caa) {
-    //   this.allMenuItems.push({ icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("FoodandShelters"), route: '/app/food-shelters', role: Role.OrgAdmin + Role.ClinicAdmin },
-    //     { icon: 'fas fa-file-export', menu: this.translateOrgSpecific.transform("CountyEmergencyInfo"), route: '/app/county-emergency-info', role: Role.OrgAdmin + Role.ClinicAdmin },
-    //   )
-
-    //   this.allMenuItems.push({
-    //     icon: 'fas fa-chart-bar', menu: this.translateOrgSpecific.transform("Reports"), role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin
-    //     , children: [
-    //       {
-    //         icon: 'fas fa-list-alt ', menu: 'Cases', route: '/app/report/caaCaseReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin
-    //       },
-    //       { icon: 'fas fa-address-card', menu: 'Age & County', route: '/app/report/caaReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin }
-    //     ]
-    //   })
-    // }
-    // else {
-    //   this.allMenuItems.push({ icon: 'fas fa-chart-bar', menu: this.translateOrgSpecific.transform("Reports"), route: '/app/report/list', role: Role.OrgAdmin + Role.ClinicAdmin })
-    // }
-
-
     this.allMenuItems = [
       { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin + Role.LocationAdmin + Role.Staff + Role.Family },
       { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/patient', role: Role.Patient + Role.Participants },
@@ -902,6 +850,7 @@ export class HomeComponent implements OnInit {
     else {
       this.allMenuItems.push({ label: this.translateOrgSpecific.transform("Reports"), faIcon: 'fas fa-chart-bar', link: '/app/report/list', role: Role.OrgAdmin + Role.ClinicAdmin })
     }
+    this.allMenuItems = this.allMenuItems.slice();
   }
 
 

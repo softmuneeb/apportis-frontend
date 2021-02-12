@@ -1,20 +1,2 @@
-<!-- <ul>
-  <li class="menuItem" (click)="itemClick($event,item.children,item,false)" *ngFor="let item of menuItems"
-    [ngClass]="{childmenu: item.children && item.children.length > 0,submenuhover: item.children && item.children.length > 0 && !isSubmenuActive,submenuleft: item.children && item.children.length > 0 && isSubmenuActive}"
-    [routerLink]="item.route" routerLinkActive="active">
-    <i class="fas {{item.icon}}" style="padding-right: 5px;font-size: 13px;"></i>&nbsp;{{item.menu}}
-    <i class="icon-cls fas fa-angle-down" *ngIf="item.children && item.children.length > 0"
-      style="padding-left: 25px;"></i>
-    <ul class="submenulink" *ngIf="item.children && item.children.length > 0"
-      [ngClass]="{hide: !isSubmenuActive,show: isSubmenuActive}">
-      <li class="submenu" routerLinkActive="active" *ngFor="let childmenu of item.children"
-        [routerLink]="childmenu.route">
-        <i class="fas {{childmenu.icon}}" style="padding-right: 5px;font-size: 13px;"></i>&nbsp;{{childmenu.menu}}
-      </li>
-    </ul>
-  </li>
-</ul> -->
-
-
 <ng-material-multilevel-menu [configuration]='config' [items]='menuItems'>
 </ng-material-multilevel-menu>
