@@ -55,10 +55,8 @@
               [disabled]="isalreadyhavecovid" [(ngModel)]="covidtrackingInformations.fiCoDate" #firstShotdate="ngModel"
               (ngModelChange)="changeFirstvaccinDate($event)" name="firstShotdate">
             <div class="input-group-append cal-icon">
-              <img *ngIf="!isalreadyhavecovid" src="../../assets/calendar-normal.png" width="20px" height="20px"
-                (click)="fscd.toggle()" type="button">
-              <img *ngIf="isalreadyhavecovid" src="../../assets/calendar-normal.png" width="20px" height="20px"
-                type="button">
+                <i *ngIf="!isalreadyhavecovid" class="far fa-calendar-alt calenderIcon" (click)="fscd.toggle()"></i>
+                <i *ngIf="isalreadyhavecovid" class="far fa-calendar-alt calenderIcon"></i>
             </div>
           </div>
         </div>
@@ -74,10 +72,8 @@
               [(ngModel)]="covidtrackingInformations.seDate" #secondShotdate="ngModel" name="secondShotdate"
               [minDate]="covidtrackingInformations.fiCoDate">
             <div class="input-group-append cal-icon">
-              <img *ngIf="!dateDisabled && !isalreadyhavecovid" src="../../assets/calendar-normal.png" width="20px"
-                height="20px" (click)="ssd.toggle()" type="button">
-              <img *ngIf="dateDisabled || isalreadyhavecovid" src="../../assets/calendar-normal.png" width="20px"
-                height="20px" type="button">
+              <i *ngIf="!dateDisabled && !isalreadyhavecovid" class="far fa-calendar-alt calenderIcon" (click)="ssd.toggle()"></i>
+                <i *ngIf="dateDisabled || isalreadyhavecovid" class="far fa-calendar-alt calenderIcon"></i>
             </div>
           </div>
         </div>
@@ -94,10 +90,8 @@
               #secondShotCompleteddate="ngModel" name="secondShotCompleteddate"
               [minDate]="covidtrackingInformations.fiCoDate">
             <div class="input-group-append cal-icon">
-              <img *ngIf="!dateDisabled && !secondCompleteddateDisabled && !isalreadyhavecovid"
-                src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="sscd.toggle()" type="button">
-              <img *ngIf="dateDisabled || secondCompleteddateDisabled || isalreadyhavecovid"
-                src="../../assets/calendar-normal.png" width="20px" height="20px" type="button">
+              <i *ngIf="!dateDisabled && !secondCompleteddateDisabled && !isalreadyhavecovid" class="far fa-calendar-alt calenderIcon" (click)="sscd.toggle()"></i>
+              <i *ngIf="dateDisabled || secondCompleteddateDisabled || isalreadyhavecovid" class="far fa-calendar-alt calenderIcon"></i>
             </div>
           </div>
         </div>

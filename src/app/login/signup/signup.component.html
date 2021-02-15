@@ -8,7 +8,6 @@
 
       <form [formGroup]="signupForm" autocomplete="off">
         <div class="signup-form-div" style="margin-left: 18%; margin-right: 18%;">
-
           <div style="color: black; padding-bottom: 10px; font-size: 18px;">{{ 'Signup' | translateSignIn }} </div>
           <div class="form-group required">
             <label for="FirstName " class="control-label">{{ 'FirstName' | translateSignIn }}</label>
@@ -28,9 +27,7 @@
               [value]="signupForm.get('phoneNumber').value | tel" name="PhoneNumber" maxlength="12" type="text"
               tabindex="3" class="form-control" id="PhoneNumber"
               [ngClass]="{ 'is-invalid': (f.phoneNumber.touched||submitted)  && f.phoneNumber.errors }">
-
           </div>
-
 
           <div class="form-group required ">
             <label class="control-label" for="email">{{ 'EmailAddress' | translateSignIn |titlecase }}</label>
@@ -40,13 +37,10 @@
 
           </div>
           <div class="form-group required">
-
             <label class="control-label" for="Dob" style="margin-bottom: 14px;">{{ 'DateOfBirth' | translateSignIn
               |titlecase }}</label>
 
             <div class="input-group">
-
-
               <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
                 formControlName="dob" tabindex="5" (bsValueChange)="onValueChange($event)" placement="top">
 
@@ -64,18 +58,13 @@
 
         </div>
 
-
-
         <div class="case-question-div" style="display: none">
           <div style="padding-bottom: 2%;cursor: pointer; color: black;">
             <i class="fa fa-arrow-left" aria-hidden="true" (click)="prev()"></i>
             <a (click)="prev()"> {{ 'Signup' | translateSignIn }}</a>
-
           </div>
           <div class="row">
-
             <div class="col-md-6" style="padding-left: 0px; padding-right: 3px;">
-
               <div *ngFor="let ans of eligibilityQuestionAnswer; ">
                 <div *ngIf="ans.displaySeq =='1'" style="padding-bottom: 10px;">
                   <label class="question-label"> {{ans.questionText}}</label>
@@ -88,56 +77,37 @@
                       [ngModelOptions]="{standalone: true}">
                   </div>
                 </div>
-
               </div>
-
             </div>
             <div class="col-md-6" style="padding-left: 0px; padding-right: 3px;">
-
               <div *ngFor="let ans of eligibilityQuestionAnswer;">
-
                 <div *ngIf="ans.displaySeq !='1'">
                   <label class="question-label"> {{ans.questionText}}</label>
-
                   <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd"
                     (RadioChange)="onChange($event)">
                   </app-option-control>
                 </div>
-
-
               </div>
               <div>
                 <label class="question-label"> {{ 'CountyQuestion' | translateSignIn }}</label>
-
-
                 <div *ngFor="let cou of Countylist;" class="question-label">
                   <label>
                     <input name="County" type="radio" [value]="cou.coutyId" (change)="countyChange(cou.coutyId)" />
                     {{cou.name}} <br>
-
                   </label>
-
                 </div>
               </div>
-
             </div>
-
           </div>
-
           <div class="mb-3" align="center"> <button (click)="onSubmit()" style="width:50%; display: inline-block;"
               [disabled]="((!all_answered && !is_others_check  ) || (is_others_check && !othersReason) || county_id == 0 )"
               class="btn btn-apportis-primary btn-block mb-3">{{ 'Submit' | translateSignIn }}</button>
           </div>
-
           <div class="mb-3" align="center"> <a class="SignUpLabel" routerLink="/signin">{{ 'Cancel' | translateSignIn
               }}</a>
           </div>
-
         </div>
       </form>
-
-
     </div>
   </div>
-
 </div>
