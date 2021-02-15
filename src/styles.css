@@ -843,3 +843,8 @@ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue"
         width: 100%;
     }
     }
+
+.calenderIcon{
+    cursor: pointer;
+    font-size: 20px;
+}

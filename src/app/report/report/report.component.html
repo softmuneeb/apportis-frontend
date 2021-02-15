@@ -30,7 +30,7 @@
           [(ngModel)]="startDate" [ngModelOptions]="{standalone: true}" tabindex="3">
 
         <div class="input-group-append cal-icon">
-          <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()" type="button">
+          <i class="far fa-calendar-alt calenderIcon" (click)="d.toggle()"></i>
         </div>
       </div>
 
@@ -42,7 +42,7 @@
           [(ngModel)]="endDate" [ngModelOptions]="{standalone: true}" tabindex="4">
 
         <div class="input-group-append cal-icon">
-          <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="ded.toggle()" type="button">
+          <i class="far fa-calendar-alt calenderIcon" (click)="ded.toggle()"></i>
         </div>
       </div>
     </div>

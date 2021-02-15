@@ -5,8 +5,6 @@
 </div>
 
 <div class="container label-font-size">
-
-
   <form #userForm="ngForm">
     <div class="form-group required">
       <div class="row" style="padding: 10px;">
@@ -35,18 +33,12 @@
             <label class="control-label" style="margin-bottom: 14px;">{{'StartDate' | translateOrgSpecific}}</label>
 
             <div class="input-group">
-
-
               <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
                 [(ngModel)]="startDate" [ngModelOptions]="{standalone: true}" tabindex="3">
-
               <div class="input-group-append cal-icon">
-                <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()"
-                  type="button">
-
+                  <i class="far fa-calendar-alt calenderIcon" (click)="d.toggle()"></i>
               </div>
             </div>
-
           </div>
 
           <div class="col-md-6 form-group">
@@ -56,9 +48,7 @@
                 [(ngModel)]="endDate" [ngModelOptions]="{standalone: true}" tabindex="4">
 
               <div class="input-group-append cal-icon">
-                <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="ded.toggle()"
-                  type="button">
-
+                  <i class="far fa-calendar-alt calenderIcon" (click)="ded.toggle()"></i>
               </div>
             </div>
           </div>

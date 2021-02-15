@@ -48,8 +48,7 @@
                     <input type="text" class="form-control" placeholder="mm/dd/yyyy" name="dp" [(ngModel)]="specialDt"
                         bsDatepicker #d="bsDatepicker" tabindex="2">
                     <div class="input-group-append cal-icon">
-                        <img src="../../assets/calendar-normal.png" class="date-icon-cal" (click)="d.toggle()"
-                            type="button">
+                        <i class="far fa-calendar-alt calenderIcon" (click)="d.toggle()"></i>
                     </div>
                 </div>
             </div>

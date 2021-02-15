@@ -126,8 +126,7 @@
                     <input type="text" required placeholder="mm/dd/yyyy" class="form-control" bsDatepicker
                       #d="bsDatepicker" [(ngModel)]="userInfo.dob" #dob="ngModel" name="dob">
                     <div class="input-group-append cal-icon">
-                      <img src="../../assets/calendar-normal.png" class="date-icon-cal" (click)="d.toggle()"
-                        type="button">
+                        <i class="far fa-calendar-alt calenderIcon" (click)="d.toggle()"></i>
                     </div>
                   </div>
 

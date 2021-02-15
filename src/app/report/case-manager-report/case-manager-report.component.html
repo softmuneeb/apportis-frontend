@@ -26,8 +26,7 @@
             <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ded="bsDatepicker"
               [(ngModel)]="fromDate" [ngModelOptions]="{standalone: true}" [maxDate]="currentDate">
             <div class="input-group-append cal-icon">
-              <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="ded.toggle()"
-                type="button">
+              <i class="far fa-calendar-alt calenderIcon" (click)="ded.toggle()"></i>
             </div>
           </div>
         </div>
@@ -39,7 +38,7 @@
             <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
               [(ngModel)]="toDate" [ngModelOptions]="{standalone: true}" [maxDate]="currentDate">
             <div class="input-group-append cal-icon">
-              <img src="../../assets/calendar-normal.png" width="20px" height="20px" (click)="d.toggle()" type="button">
+              <i class="far fa-calendar-alt calenderIcon" (click)="d.toggle()"></i>
             </div>
           </div>
         </div>
