@@ -10,6 +10,7 @@ import { OrgService } from 'src/app/organization/org.service';
 import { PatientService } from 'src/app/patient/patient.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Constants } from 'src/app/app.constants';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-signup',
@@ -27,21 +28,23 @@ export class SignupComponent implements OnInit {
   no_of_questio: any;
   all_answered: boolean;
   county_id: number = 0;
+
   constructor(private http: HttpClient
     , private fb: FormBuilder
     , private userService: UserService
     , private router: Router
     , private notifier: NotifierService
     , private orgservice: OrgService
-    , private patientService: PatientService,
-    private elementRef: ElementRef,
-    private orgspecificpipe: TranslateOrgSpecificPipe
+    , private patientService: PatientService
+    , private elementRef: ElementRef
+    , private orgspecificpipe: TranslateOrgSpecificPipe
+    , private titleService: Title
 
   ) {
     this.getIpAddress();
     this.url = window.location.hostname;
-
   }
+
   url: any;
   ipAddress: any;
   signupForm: FormGroup;
@@ -50,12 +53,13 @@ export class SignupComponent implements OnInit {
   orgUrl: string = null;
   orgName: string = null;
   questionIds: any[] = [];
-  // IssueCategory: any = [];
   eligibilityQuestionAnswer: any = [];
   Countylist: any;
-
   orgid: number;
+
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.orgspecificpipe.transform("Signup") + Constants.ApportisTitle);
     this.case_question_block = this.elementRef.nativeElement.querySelector('.case-question-div');
     this.signup_form_block = this.elementRef.nativeElement.querySelector('.signup-form-div');
 
@@ -77,13 +81,10 @@ export class SignupComponent implements OnInit {
       'phoneNumber': new FormControl(this.signupInfo.phoneNumber,),
       'email': new FormControl(this.signupInfo.email, [Validators.required, Validators.email]),
       'dob': new FormControl(this.signupInfo.dob, [Validators.required]),
-
-
-
     })
   }
-  get f() { return this.signupForm.controls; }
 
+  get f() { return this.signupForm.controls; }
 
   GetDefaultQuestionAnswer(orgid) {
     this.userService.GetDefaultQuestionAnswer(orgid).subscribe((data: any) => {
@@ -106,9 +107,7 @@ export class SignupComponent implements OnInit {
 
   }
 
-
   Next() {
-
     this.case_question_block.style.display = 'block';
     this.signup_form_block.style.display = 'none';
   }
@@ -124,68 +123,46 @@ export class SignupComponent implements OnInit {
         this.ipAddress = data.ip;
         this.userService.setIpaddress(this.ipAddress);
       })
-
-
-
   }
 
   onChange(event) {
-
     const qid = event.event.issueQuestionId;
     const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
-
-
-
     if (found) {
       if (event.type == Constants.Radio) {
         this.question_answer.splice(this.question_answer.indexOf(found), 1);
         this.question_answer.push(event.event)
       }
       else if (event.type == Constants.Check) {
-
         if (event.event.isChecked) {
           this.question_answer.push(event.event)
-
         }
-
         else {
           if (event.event.answerText == Constants.Other) {
             this.is_others_check = false;
-
           }
           var index = this.question_answer.indexOf(found);
           this.question_answer.splice(index, 1);
         }
-
-
       }
     }
     else {
-
       this.question_answer.push(event.event)
     }
-
-
     const other_found = this.question_answer.find(ele => ele.answerText == Constants.Other);
     if (other_found) {
       this.is_others_check = true;
-
     }
     else {
       this.is_others_check = false;
-
     }
 
     this.checkAllQuestionAnswered(this.question_answer.length)
-
   }
 
   countyChange(countyId) {
-
     this.county_id = countyId;
   }
-
-
 
   checkAllQuestionAnswered(answers_number) {
     var answered = true;
@@ -194,25 +171,19 @@ export class SignupComponent implements OnInit {
       if (found) {
         if (answered) {
           this.all_answered = true;
-
         }
         else {
           this.all_answered = false;
-
         }
       }
       else {
         this.all_answered = false;
         answered = false;
-
-
       }
     });
-
   }
 
   onSubmit() {
-
     this.submitted = true;
     if (this.signupForm.valid) {
       this.signupInfo.orgId = this.orgid
@@ -226,25 +197,18 @@ export class SignupComponent implements OnInit {
         const found = this.question_answer.find(ele => ele.answerText == Constants.Other);
         const index = this.question_answer.indexOf(found)
         this.question_answer[index].remarks = this.othersReason
-
       }
-
       this.signupInfo.questionAndAnswer = this.question_answer
 
       this.userService.SignupUser(this.signupInfo).subscribe((data: any) => {
         if (data == this.orgspecificpipe.transform("Success")) {
           this.notifier.notify('success', this.orgspecificpipe.transform("YourInformationHasBeenSaved"));
-
           this.router.navigate(['/signin']);
-
         }
         else if (data == this.orgspecificpipe.transform("Exists")) {
           this.notifier.notify('error', this.orgspecificpipe.transform("EmailAlreadyExists"));
-
         }
       });
-
-
     }
   }
 }

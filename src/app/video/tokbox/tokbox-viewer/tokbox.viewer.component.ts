@@ -14,6 +14,7 @@ import { WaitingRoomService } from 'src/app/waiting-room/waiting-room.service';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { Constants } from 'src/app/app.constants';
 import { timer } from 'rxjs';
+import { Title } from '@angular/platform-browser';
 const initLayoutContainer = require('opentok-layout-js');
 const options = {
     maxRatio: 3 / 2,             // The narrowest ratio that will be used (default 2x3)
@@ -84,13 +85,16 @@ export class TokboxComponent implements OnInit, OnDestroy {
         , private ngZone: NgZone
         , private route: ActivatedRoute
         , private patientService: PatientService
-        , private apportisHubService: ApportisHubService,
-        private orgSpecific: TranslateOrgSpecificPipe,
-        private waitingRoomService: WaitingRoomService
+        , private apportisHubService: ApportisHubService
+        , private orgSpecific: TranslateOrgSpecificPipe
+        , private waitingRoomService: WaitingRoomService
+        , private titleService: Title,
     ) {
     }
 
     ngOnInit() {
+        //set title
+        this.titleService.setTitle(this.orgSpecific.transform("Video") + Constants.ApportisTitle);
         var _this = this;
         this.route.params.subscribe(params => {
             if (params['sessionId']) {

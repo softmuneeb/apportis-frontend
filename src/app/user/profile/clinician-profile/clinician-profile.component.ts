@@ -10,6 +10,8 @@ import { HttpErrorResponse, HttpResponse } from '@angular/common/http';
 import { LicenseComponent } from '../license/license.component';
 import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Title } from '@angular/platform-browser';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
   selector: 'app-clinician-profile',
@@ -44,9 +46,12 @@ export class ClinicianProfileComponent implements OnInit {
     private modalService: NgbModal,
     private tel: TelPipe,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
+    private titleService: Title
   ) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle("Profile" + Constants.ApportisTitle);
     this.getClientAppointmentBook();
     this.initDefaultForm();
     this.userService.getUserProfileInfo().subscribe((result: any) => {

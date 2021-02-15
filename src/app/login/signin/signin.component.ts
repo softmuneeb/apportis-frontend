@@ -15,6 +15,7 @@ import { environment } from 'src/environments/environment';
 import { SecretcodePopupComponent } from './secretcode-popup/secretcode-popup.component';
 import { MatDialog } from '@angular/material/dialog';
 import { OrgService } from 'src/app/organization/org.service';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-signin',
@@ -47,24 +48,26 @@ export class SigninComponent implements OnInit {
   is_casemanagement: boolean = false;
   resourceFilePath: string;
   is_ohiounversity: boolean = false;
+
   constructor(private userService: UserService
     , private fb: FormBuilder
     , private router: Router
     , private notifier: NotifierService
     , private apportisHubService: ApportisHubService
     , private patientService: PatientService
-    , private themService: ThemeService,
-    private elementRef: ElementRef,
-
-    public dialog: MatDialog,
-    private http: HttpClient,
-    private orgservice: OrgService) {
-    this.getIpAddress();
-    this.url = window.location.hostname;
-
+    , private themService: ThemeService
+    , private elementRef: ElementRef
+    , private titleService: Title
+    , public dialog: MatDialog
+    , private http: HttpClient
+    , private orgservice: OrgService) {
+       this.getIpAddress();
+       this.url = window.location.hostname;
   }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle("Sign In" + Constants.ApportisTitle);
     if (this.userService.getAuthToken()) {
       this.router.navigate(["/app/dashboard"]);
     }

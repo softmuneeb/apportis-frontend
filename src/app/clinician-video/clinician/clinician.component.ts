@@ -18,6 +18,8 @@ import { CommonTokboxViewerComponent } from 'src/app/common/common-tokbox/common
 import { InvitePopupComponent } from '../invite-popup/invite-popup.component';
 import { DatePipe } from '@angular/common';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Constants } from 'src/app/app.constants';
+import { Title } from '@angular/platform-browser';
 declare var $: any;
 
 @Component({
@@ -80,9 +82,12 @@ export class ClinicianComponent implements OnInit {
     private notifier: NotifierService,
     private apportisHubservice: ApportisHubService,
     private datepipe: DatePipe,
+    private titleService: Title,
     private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Video") + Constants.ApportisTitle);
     this.userService.getUserInfo().subscribe((info: any) => {
       this.username = info.firstName + ' ' + info.lastName;
       if (info.isCaseManagement) {

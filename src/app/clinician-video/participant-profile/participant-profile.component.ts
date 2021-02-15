@@ -9,6 +9,7 @@ import { UserService } from 'src/app/user/user.service';
 import { AddNotesPopupComponent } from 'src/app/user/profile/add-notes-popup/add-notes-popup.component';
 import { CaseActionComponent } from 'src/app/user/profile/case-action/case-action.component';
 import { OrgService } from 'src/app/organization/org.service';
+import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-participant-profile',
@@ -48,9 +49,12 @@ export class ParticipantProfileComponent implements OnInit {
     , private userService: UserService
     , private notifier: NotifierService
     , private translateOrgSpecific: TranslateOrgSpecificPipe
-    , private orgService: OrgService) { }
+    , private orgService: OrgService
+    , private titleService: Title) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("ClientProfile") + Constants.ApportisTitle);
     this.route.params.subscribe(params => {
       this.patientId = params['id'];
       if (this.patientId == 0 || this.patientId == undefined || this.patientId == null) {

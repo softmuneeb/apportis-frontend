@@ -6,6 +6,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { NotifierService } from "angular-notifier";
 import { OrgService } from 'src/app/organization/org.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { Title } from '@angular/platform-browser';
+import { Constants } from 'src/app/app.constants';
 
 @Component({
   selector: 'app-reset-password',
@@ -23,11 +25,13 @@ export class ResetPasswordComponent implements OnInit {
   emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
   constructor(private userService: UserService, private router: Router, private route: ActivatedRoute, private translateOrgSpecific: TranslateOrgSpecificPipe,
-    private notifier: NotifierService, private orgservice: OrgService) {
+    private notifier: NotifierService, private orgservice: OrgService, private titleService: Title) {
     this.url = window.location.hostname;
   }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle("Reset Password" + Constants.ApportisTitle);
     var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';

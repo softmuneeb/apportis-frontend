@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
@@ -64,14 +65,17 @@ export class EditParticipantProfileComponent implements OnInit {
   constructor(private resourceService: ResourcesService
     , private modalService: NgbModal
     , private route: ActivatedRoute
-    , private userService: UserService,
-    private notifier: NotifierService,
-    private tel: TelPipe,
-    private router: Router,
-    private translateOrgSpecific: TranslateOrgSpecificPipe,
-    private orgService: OrgService) { }
+    , private titleService: Title
+    , private userService: UserService
+    , private notifier: NotifierService
+    , private tel: TelPipe
+    , private router: Router
+    , private translateOrgSpecific: TranslateOrgSpecificPipe
+    , private orgService: OrgService) { }
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform("EditProfile") + Constants.ApportisTitle);
     this.route.params.subscribe(param => {
       if (param['id']) {
 
