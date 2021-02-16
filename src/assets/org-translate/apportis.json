@@ -598,5 +598,6 @@
     "AppointmentSavedSuccess": "Appointment has been saved!",
     "PrecallTest": "Pre-call Test",
     "CategoryTypeCannotChange": "Type cannot be changed since this category is already used by resources",
-    "Video": "Video"
+    "Video": "Video",
+    "Library" : "Library"
 }

@@ -3,6 +3,8 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { ResourcesService } from '../resources/resources.service';
 import { Constants } from '../app.constants';
 import { UserService } from '../user/user.service';
+import { Title } from '@angular/platform-browser';
+import { TranslateOrgSpecificPipe } from '../common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-document-view',
@@ -11,7 +13,7 @@ import { UserService } from '../user/user.service';
 })
 export class DocumentViewComponent implements OnInit {
 
-  constructor(private router: Router, private route: ActivatedRoute,
+  constructor(private router: Router, private route: ActivatedRoute,private titleService: Title, private orgSpecificPipe: TranslateOrgSpecificPipe,
     private resourceService: ResourcesService, private userService: UserService) { }
   Fileurl: string;
   url_available: boolean = false;
@@ -25,6 +27,8 @@ export class DocumentViewComponent implements OnInit {
   pdfType = Constants.pdfType;
   Doc_view_source: string;
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform("Library") + Constants.ApportisTitle);
     var fileName, fileExtension;
     this.route.params.subscribe(param => {
       if (param['fileUrl']) {
