@@ -342,16 +342,18 @@ export class AppointmentComponent implements OnInit {
       else {
         this.clinicianName = "";
       }
-      this.dialogRef = this.dialog.open(AppointmentConfirmationPopupComponent, {
+      let dialogReference = this.dialog.open(AppointmentConfirmationPopupComponent, {
         height: '300px',
         width: '600px',
 
         data: { isAdmin: this.is_admin, source: this.is_client, clinicName: this.clinicname[0].clinicName, clinicianName: this.clinicianName, caseIdList: this.caseIdList },
         disableClose: true
       });
-      this.dialogRef.afterClosed().subscribe(() => {
-        this.slotSizeId = null;
-    });
+      dialogReference.afterClosed().subscribe(result => {
+        if (result == 'exists') {
+          this.slotSizeId = null;
+        }
+      });
     }
   }
 

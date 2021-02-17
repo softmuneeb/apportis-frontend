@@ -43,7 +43,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         }
     }
     public closePopup() {
-        this.dialogRef.close();
+        this.dialogRef.close('close');
     }
     public confirm() {
 
@@ -64,16 +64,18 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         today.setMinutes(today.getMinutes() + 10);
         if(this.appointmentDate < today){
           this.notifier.notify('error', this.translateOrgSpecific.transform("SelectedTimeSlotError"));
-          this.dialogRef.close();
+          this.dialogRef.close('exists');
         }
         else{
             if (this.translateOrgSpecific.transform(this.appointmentService.AppointmentInfo.role) == this.translateOrgSpecific.transform(Constants.Clinician)) {
                 this.appointmentService.createAppointment(appt).subscribe((data: any) => {
                     if (data && data.status == "exists") {
                         this.notifier.notify('error', this.translateOrgSpecific.transform("SelectedTimeSlotError"));
+                        this.dialogRef.close('exists');
                     }
                     else {
                         this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentSavedSuccess"));
+                        this.dialogRef.close('success')
                         this.router.navigate(['app/appointment/list']);
                     }
                 })
@@ -82,9 +84,11 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
                 this.appointmentService.createAppointment(appt).subscribe((data: any) => {
                     if (data && data.status == "exists") {
                         this.notifier.notify('error', this.translateOrgSpecific.transform("SelectedTimeSlotError"));
+                        this.dialogRef.close('exists');
                     }
                     else {
                         this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentSavedSuccess"));
+                        this.dialogRef.close('success')
                         this.router.navigate(['app/appointment/patientlist']);
                     }
                 })
@@ -94,14 +98,15 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
                 this.appointmentService.createAppointment(appt).subscribe((data: any) => {
                     if (data && data.status == "exists") {
                         this.notifier.notify('error', this.translateOrgSpecific.transform("SelectedTimeSlotError"));
+                        this.dialogRef.close('exists');
                     }
                     else {
                         this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentSavedSuccess"));
+                        this.dialogRef.close('success')
                         this.router.navigate(['app/appointment/clinicadminlist']);
                     }
                 })
             }    
-            this.dialogRef.close();
         }
     }
 }
