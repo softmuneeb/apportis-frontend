@@ -603,5 +603,6 @@
     "AppointmentSavedSuccess": "Appointment has been saved!",
     "CategoryTypeCannotChange": "Type cannot be changed since this category is already used by resources",
     "Video": "Video",
-    "Library" : "Library"
+    "Library" : "Library",
+    "SelectedTimeSlotError": "The selected time slot is not available, please select a new time slot"
 }

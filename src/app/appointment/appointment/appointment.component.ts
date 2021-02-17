@@ -349,6 +349,9 @@ export class AppointmentComponent implements OnInit {
         data: { isAdmin: this.is_admin, source: this.is_client, clinicName: this.clinicname[0].clinicName, clinicianName: this.clinicianName, caseIdList: this.caseIdList },
         disableClose: true
       });
+      this.dialogRef.afterClosed().subscribe(() => {
+        this.slotSizeId = null;
+    });
     }
   }
 

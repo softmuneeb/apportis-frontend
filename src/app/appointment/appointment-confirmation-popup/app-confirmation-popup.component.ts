@@ -60,27 +60,48 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         let date = this.appointmentService.AppointmentInfo.date;
         appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
         appt.caseIdList = this.data.caseIdList;
-        if (this.translateOrgSpecific.transform(this.appointmentService.AppointmentInfo.role) == this.translateOrgSpecific.transform(Constants.Clinician)) {
-            this.appointmentService.createAppointment(appt).subscribe(() => {
-                this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentSavedSuccess"));
-                this.router.navigate(['app/appointment/list']);
-            })
+        let today = new Date();
+        today.setMinutes(today.getMinutes() + 10);
+        if(this.appointmentDate < today){
+          this.notifier.notify('error', this.translateOrgSpecific.transform("SelectedTimeSlotError"));
+          this.dialogRef.close();
         }
-        else if (this.appointmentService.AppointmentInfo.role == Constants.Patient || this.appointmentService.AppointmentInfo.role == Constants.Participants) {
-            this.appointmentService.createAppointment(appt).subscribe(() => {
-                this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentSavedSuccess"));
-                this.router.navigate(['app/appointment/patientlist']);
-            })
+        else{
+            if (this.translateOrgSpecific.transform(this.appointmentService.AppointmentInfo.role) == this.translateOrgSpecific.transform(Constants.Clinician)) {
+                this.appointmentService.createAppointment(appt).subscribe((data: any) => {
+                    if (data && data.status == "exists") {
+                        this.notifier.notify('error', this.translateOrgSpecific.transform("SelectedTimeSlotError"));
+                    }
+                    else {
+                        this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentSavedSuccess"));
+                        this.router.navigate(['app/appointment/list']);
+                    }
+                })
+            }
+            else if (this.appointmentService.AppointmentInfo.role == Constants.Patient || this.appointmentService.AppointmentInfo.role == Constants.Participants) {
+                this.appointmentService.createAppointment(appt).subscribe((data: any) => {
+                    if (data && data.status == "exists") {
+                        this.notifier.notify('error', this.translateOrgSpecific.transform("SelectedTimeSlotError"));
+                    }
+                    else {
+                        this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentSavedSuccess"));
+                        this.router.navigate(['app/appointment/patientlist']);
+                    }
+                })
+            }
+
+            else if (this.appointmentService.AppointmentInfo.role == Constants.Cliadmin) {
+                this.appointmentService.createAppointment(appt).subscribe((data: any) => {
+                    if (data && data.status == "exists") {
+                        this.notifier.notify('error', this.translateOrgSpecific.transform("SelectedTimeSlotError"));
+                    }
+                    else {
+                        this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentSavedSuccess"));
+                        this.router.navigate(['app/appointment/clinicadminlist']);
+                    }
+                })
+            }    
+            this.dialogRef.close();
         }
-
-        else if (this.appointmentService.AppointmentInfo.role == Constants.Cliadmin) {
-            this.appointmentService.createAppointment(appt).subscribe(() => {
-                this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentSavedSuccess"));
-                this.router.navigate(['app/appointment/clinicadminlist']);
-            })
-        }
-
-        this.dialogRef.close();
-
     }
 }
