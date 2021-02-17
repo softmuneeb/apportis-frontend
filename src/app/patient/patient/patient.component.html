@@ -139,7 +139,7 @@
 
             <div class="row" *ngIf="isEnableClientMap && role != ClinicianLabel ">
                 <div class="col-md-2 form-group required">
-                    <label class="control-label label-page" for="clinicians">{{ClinicianLabel}}</label>
+                    <label class="control-label label-page" for="clinicians">{{ 'Clinician' | translateOrgSpecific }}</label>
                 </div>
                 <div class="col-md-4 form-group required">
                     <multi-select-dropdown [valueField]="'clinicianId'" #clinician="ngModel" name="clinician"
