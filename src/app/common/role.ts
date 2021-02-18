@@ -13,7 +13,7 @@ export class Role {
     public static readonly LocationAdmin="Location Admin";
 
     public static readonly Student="Student";
-    public static readonly Counsellor="Counsellor";
+    public static readonly Counsellor="Counselor";
     public static readonly Mentor="Mentor";
 
 }
