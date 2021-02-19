@@ -260,7 +260,7 @@
             </div>
 
             <div id="collapseFour" class="collapse" data-parent="#accordion">
-              <div class="card-body" style="height:265px;padding: 0.5rem!important; ">
+              <div class="card-body" style="height:370px;padding: 0.5rem!important; ">
                 <div class="row">
                   <span class="col viewcursor" *ngIf="filternotes.length>0">
                     <a (click)="openModelNotes()" style="float: right;">{{'ViewMore' | translateOrgSpecific}}</a>
@@ -268,42 +268,43 @@
 
                 </div>
                 <hr class="dotted">
-                <div *ngFor="let notes of filternotes">
-                  <div class="row">
-                    <div class="col">
-                      <span class="row">
-                        <ng-template #toolTipContent>
-                          <span>
-                            {{notes.note}}
-                          </span>
-                        </ng-template>
-
-                        <div class="col" style="font-size: 14px;padding-bottom: 0.25rem;" [ngbTooltip]="toolTipContent">
-                          {{ notes.note | slice:0:50 }}{{ notes.note.length > 50 ? '...' : '' }}
-                        </div>
-                        <div class="col-xs" *ngIf="notes.sessionId == s_id"
-                          style="padding-bottom: 0.5rem;cursor: pointer;">
-                          <div class="col" (click)="editNotes()">
-                            <a><i class="fas fa-edit" style="font-size: 12px;"></i></a>
+                <div>
+                  <div *ngFor="let notes of filternotes">
+                    <div class="row">
+                      <div class="col">
+                        <span class="row">
+                          <ng-template #toolTipContent>
+                            <span>
+                              {{notes.note}}
+                            </span>
+                          </ng-template>
+  
+                          <div class="col" style="font-size: 14px;padding-bottom: 0.25rem;" [ngbTooltip]="toolTipContent">
+                            {{ notes.note | slice:0:50 }}{{ notes.note.length > 50 ? '...' : '' }}
                           </div>
-                        </div>
-
-                      </span>
-                      <span class="row">
-                        <span class="col" style="font-size: 12px;">
-                          {{ notes.clinicianName }}
+                          <div class="col-xs" *ngIf="notes.sessionId == s_id"
+                            style="padding-bottom: 0.5rem;cursor: pointer;">
+                            <div class="col" (click)="editNotes()">
+                              <a><i class="fas fa-edit" style="font-size: 12px;"></i></a>
+                            </div>
+                          </div>
+  
                         </span>
-                        <span class="col" style="font-size: 12px;text-align: right;">
-                          {{ notes.appointmentDate | date:'short' }}
+                        <span class="row">
+                          <span class="col" style="font-size: 12px;">
+                            {{ notes.clinicianName }}
+                          </span>
+                          <span class="col" style="font-size: 12px;text-align: right;">
+                            {{ notes.appointmentDate | date:'short' }}
+                          </span>
                         </span>
-                      </span>
-
+  
+                      </div>
                     </div>
+                    <hr class="dotted">
                   </div>
-                  <hr class="dotted">
-                </div>
 
-                <div class="row" style="font-size: 14px;padding-top:0.7rem; padding-bottom: 0px!important;position: absolute;                  
+                  <div class="row"  style="font-size: 14px;padding-top:0.7rem; padding-bottom: 0px!important;                 
                 bottom:0;width: 100%;">
                   <div class="col" style="padding-right: 0px!important;">
                     <div class="row">
@@ -321,6 +322,8 @@
                       </div>
                     </div>
                   </div>
+
+                </div>
 
                 </div>
               </div>
