@@ -170,12 +170,13 @@ export class ClinicSchedulePopupComponent implements OnInit {
 
 
   public addSchedule() {
+    let defaultDate=   this.datepipe. transform(new Date(), 'yyyy-MM-dd')
 
     if (this.isSchoolUniversity) {
-      var Fromtime = "01/01/2021 ," + this.timepickerFrom.hour.toString() + ":" + this.timepickerFrom.minute.toString();
+      var Fromtime = defaultDate +" ," + this.timepickerFrom.hour.toString() + ":" + this.timepickerFrom.minute.toString();
       this.startTime = this.datepipe.transform(new Date(Fromtime), 'h:mm a');
       if (this.timepickerTo != undefined && this.timepickerFrom.hour != undefined && this.timepickerFrom.minute != undefined) {
-          var Totime = "01/01/2020 ," + this.timepickerTo.hour.toString() + ":" + this.timepickerTo.minute.toString();
+          var Totime = defaultDate +" ," + this.timepickerTo.hour.toString() + ":" + this.timepickerTo.minute.toString();
           this.endTime = this.datepipe.transform(new Date(Totime), 'h:mm a')
       }
       else if (this.timepickerTo && this.timepickerFrom.hour != undefined || this.timepickerTo && this.timepickerFrom.minute != undefined) {
