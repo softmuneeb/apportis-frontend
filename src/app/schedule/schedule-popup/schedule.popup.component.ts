@@ -183,7 +183,7 @@ export class SchedulePopupComponent implements OnInit {
     }
 
     public addSchedule() {
-     let defaultDate=   this.datepipe. transform(new Date(), 'yyyy-MM-dd')
+     let defaultDate=   this.datepipe.transform(new Date(), 'MM/dd/yyyy')
         if (this.isSchoolUniversity) {
             var Fromtime = defaultDate +" ," + this.timepickerFrom.hour.toString() + ":" + this.timepickerFrom.minute.toString();
             this.startTime = this.datepipe.transform(new Date(Fromtime), 'h:mm a');
