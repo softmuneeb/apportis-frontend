@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, OnInit, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
@@ -27,13 +28,22 @@ export class SchedulePopupComponent implements OnInit {
     public showOverlappingMessage: boolean = false;
     public overlappingMessage: string = '';
     public isSubmitted: boolean = false;
+    public timepickerFrom: any;
+    public timepickerTo: any;
+    public isSchoolUniversity: boolean = false;
+    public endtimeError: boolean = false;
+    public invalidTime: boolean = false;
 
     constructor(
         public activeModal: NgbActiveModal
-        , private orgSpecificPipe: TranslateOrgSpecificPipe
+        , private orgSpecificPipe: TranslateOrgSpecificPipe,
+        private datepipe: DatePipe
     ) { }
 
     ngOnInit(): void {
+        if (this.data && this.data.isSchoolUniversity) {
+            this.isSchoolUniversity = true;
+        }
         this.isExist = this.data.isExist;
         this.setDay(this.data.date.getDay());
         this.loadTimes();
@@ -43,8 +53,15 @@ export class SchedulePopupComponent implements OnInit {
 
     private setEndTime() {
         if (this.data.event) {
-            this.endTime = this.formatAMPM(this.data.event.end);
-            this.startTime = this.formatAMPM(this.data.event.start);
+            if (this.isSchoolUniversity) {
+                this.timepickerFrom = { "hour": this.data.event.start.getHours(), "minute": this.data.event.start.getMinutes(), "second": 0 }
+                this.timepickerTo = { "hour": this.data.event.end.getHours(), "minute": this.data.event.end.getMinutes(), "second": 0 }
+
+            }
+            else {
+                this.endTime = this.formatAMPM(this.data.event.end);
+                this.startTime = this.formatAMPM(this.data.event.start);
+            }
             this.setDay(new Date(this.data.event.start).getDay());
             this.eventId = this.data.event.id;
         }
@@ -77,7 +94,14 @@ export class SchedulePopupComponent implements OnInit {
             }
             this.endTimes = JSON.parse(JSON.stringify(this.times));
             //  this.endTimes.push({ 'name': '12:00 AM', 'value': '12:00 AM' })
-            this.startTime = this.formatAMPM(this.data.date);
+            if (this.isSchoolUniversity) {
+                this.timepickerFrom = { "hour": this.data.date.getHours(), "minute": this.data.date.getMinutes(), "second": 0 }
+
+            }
+            else {
+                this.startTime = this.formatAMPM(this.data.date);
+
+            }
         }
         else if (this.data.isHourly == true) {
             this.times.push({ 'name': ("12:00 AM"), 'value': "12:00 AM" });
@@ -90,7 +114,14 @@ export class SchedulePopupComponent implements OnInit {
             }
             this.endTimes = JSON.parse(JSON.stringify(this.times));
             //  this.endTimes.push({ 'name': '12:00 AM', 'value': '12:00 AM' })
-            this.startTime = this.formatAMPM(this.data.date);
+            if (this.isSchoolUniversity) {
+                this.timepickerFrom = { "hour": this.data.date.getHours(), "minute": this.data.date.getMinutes(), "second": 0 }
+
+            }
+            else {
+                this.startTime = this.formatAMPM(this.data.date);
+
+            }
         }
     }
 
@@ -152,6 +183,29 @@ export class SchedulePopupComponent implements OnInit {
     }
 
     public addSchedule() {
+
+        if (this.isSchoolUniversity) {
+            var Fromtime = "01/01/2021 ," + this.timepickerFrom.hour.toString() + ":" + this.timepickerFrom.minute.toString();
+            this.startTime = this.datepipe.transform(new Date(Fromtime), 'h:mm a');
+            if (this.timepickerTo != undefined && this.timepickerFrom.hour != undefined && this.timepickerFrom.minute != undefined) {
+                var Totime = "01/01/2020 ," + this.timepickerTo.hour.toString() + ":" + this.timepickerTo.minute.toString();
+                this.endTime = this.datepipe.transform(new Date(Totime), 'h:mm a')
+            }
+            else if (this.timepickerTo && this.timepickerFrom.hour != undefined || this.timepickerTo && this.timepickerFrom.minute != undefined) {
+                this.invalidTime = true;
+            }
+            else {
+                this.endtimeError = true;
+            }
+
+
+        }
+        else {
+            if (this.endTime == undefined || this.endTime == '') {
+                this.endtimeError = true;
+
+            }
+        }
         this.showMessage = false;
         this.isSubmitted = true;
         if (this.isValid()) {
@@ -243,5 +297,13 @@ export class SchedulePopupComponent implements OnInit {
 
     endTimeChange() {
         this.showMessage = false;
+        this.endtimeError = false;
+        this.invalidTime = false;
+
+    }
+    textAreaEmpty() {
+        this.endtimeError = false;
+        this.showMessage = false;
+        this.invalidTime = false;
     }
 }

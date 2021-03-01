@@ -8,6 +8,7 @@ import { areRangesOverlapping } from 'date-fns';
 import { Subject } from 'rxjs';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { UserService } from 'src/app/user/user.service';
 import { ClinicHoursService } from '../clinic-hours.service';
 import { ClinicSchedulePopupComponent } from '../clinic-schedule-popup/clinic-schedule-popup.component';
 
@@ -52,17 +53,25 @@ export class ClinicSpecialDayComponent implements OnInit {
   public isExist: boolean = false;
   public deleteConfirm: boolean = false;
   public itemTobeDeleted: any;
+  public is_schoolorUniversity: boolean = false;
 
   constructor(private clinicHourService: ClinicHoursService,
     private notifier: NotifierService,
     private modalService: NgbModal,
     public datepipe: DatePipe,
     private router: Router,
-    private route: ActivatedRoute,
+    private userService: UserService,
     private orgSpecificPipe: TranslateOrgSpecificPipe,) { }
 
   ngOnInit() {
     this.events = [];
+    this.userService.getUserInfo().subscribe(
+      (info: any) => {
+        if (info.orgType == Constants.University || info.orgType == Constants.School){
+          this.is_schoolorUniversity=true;
+        }
+
+      });
   }
 
   private loadSpecialDays(clinicId) {
@@ -73,7 +82,7 @@ export class ClinicSpecialDayComponent implements OnInit {
 
   public onHourClick(e) {
     this.dialogRef = this.modalService.open(ClinicSchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
-    this.dialogRef.componentInstance.data = { date: e.date, hideWeekDays: true };
+    this.dialogRef.componentInstance.data = { date: e.date, hideWeekDays: true,isSchoolUniversity:this.is_schoolorUniversity };
     this.editEvent(e.date);
   }
 

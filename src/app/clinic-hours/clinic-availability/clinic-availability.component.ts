@@ -10,6 +10,7 @@ import { areRangesOverlapping } from 'date-fns';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Constants } from 'src/app/app.constants';
 import { ClinicHoursService } from '../clinic-hours.service';
+import { UserService } from 'src/app/user/user.service';
 declare var jQuery;
 
 @Component({
@@ -53,14 +54,23 @@ export class ClinicAvailabilityComponent implements OnInit {
   public oldScheduleId: number = 0;
   public scheduleDates: any = [];
   public oldName;
-
+public is_schoolorUniversity:boolean=false;
   constructor(private modalService: NgbModal
     , public datepipe: DatePipe
     , private notifier: NotifierService
     , private clinicHourService: ClinicHoursService
-    , private orgSpecificPipe: TranslateOrgSpecificPipe) { }
+    , private orgSpecificPipe: TranslateOrgSpecificPipe,
+    private userService :UserService) { }
 
   ngOnInit() {
+
+    this.userService.getUserInfo().subscribe(
+      (info: any) => {
+        if (info.orgType == Constants.University || info.orgType == Constants.School){
+          this.is_schoolorUniversity=true;
+        }
+
+      });
     this.endDt.setDate(this.endDt.getDate() + 1);
     this.events = [];
   }
@@ -225,7 +235,7 @@ export class ClinicAvailabilityComponent implements OnInit {
   onDayClick(e) {
     if (this.scheduleInfo) {
       this.dialogRef = this.modalService.open(ClinicSchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
-      this.dialogRef.componentInstance.data = { date: e.date, scheduleHours: this.scheduleInfo.scheduleHours };
+      this.dialogRef.componentInstance.data = { date: e.date, scheduleHours: this.scheduleInfo.scheduleHours,isSchoolUniversity:this.is_schoolorUniversity };
     }
     this.editEvent(e.date);
   }
@@ -265,7 +275,7 @@ export class ClinicAvailabilityComponent implements OnInit {
             label: '<i class="fas fa-fw fa-edit"></i>',
             onClick: ({ event }: { event: CalendarEvent }): void => {
               this.dialogRef = this.modalService.open(ClinicSchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
-              this.dialogRef.componentInstance.data = { date: date, event: event };
+              this.dialogRef.componentInstance.data = { date: date, event: event ,isSchoolUniversity:this.is_schoolorUniversity};
               this.editEvent(date);
             }
           },

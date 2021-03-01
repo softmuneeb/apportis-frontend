@@ -13,17 +13,32 @@
     </div>
 
     <div class="form-group" style="font-size:13px;margin-top:18px;">
-        <div style="width:25%;display:inline-block;">
+        <div style="width:35%;display:inline-block;">
             <label>{{ 'From' | translateOrgSpecific }}:</label>
-            <ejs-dropdownlist [dataSource]='times' [(ngModel)]="startTime" [fields]="{ text: 'name', value: 'value' }"
-                [placeholder]="'Time'"></ejs-dropdownlist>
+          
+                <span *ngIf="!isSchoolUniversity">
+                    <ejs-dropdownlist [dataSource]='times' [(ngModel)]="startTime"
+                        [fields]="{ text: 'name', value: 'value' }" [placeholder]="'Time'" [disabled]="isExist">
+                    </ejs-dropdownlist>
+                </span>
+    
+                <span *ngIf="isSchoolUniversity">
+                    <ngb-timepicker [(ngModel)]="timepickerFrom" meridian="true"></ngb-timepicker>
+    
+                </span>
         </div>
-        <div style="width:25%;display:inline-block;"></div>
-        <div style="width:25%;display:inline-block;">
+        <div style="width:20%;display:inline-block;"></div>
+        <div style="width:35%;display:inline-block;">
             <label>{{ 'To' | translateOrgSpecific |titlecase }}:</label>
-            <ejs-dropdownlist [dataSource]='endTimes' [(ngModel)]="endTime" [fields]="{ text: 'name', value: 'value' }"
-                (change)="endTimeChange()" [placeholder]="'Time'" name="eTime" #eTime="ngModel"
-                [ngClass]="{'not-valid': !endTime&&isSubmitted}"></ejs-dropdownlist>
+            <span *ngIf="isSchoolUniversity">
+                <ngb-timepicker meridian="true" [(ngModel)]="timepickerTo"  (ngModelChange)="textAreaEmpty()" ></ngb-timepicker>
+            </span>
+            <span *ngIf="!isSchoolUniversity">
+                <ejs-dropdownlist [dataSource]='endTimes' [(ngModel)]="endTime"
+                    [fields]="{ text: 'name', value: 'value' }" (change)="endTimeChange()" [placeholder]="'Time'"
+                    name="eTime" #eTime="ngModel" [ngClass]="{'not-valid': !endTime&&isSubmitted}" [disabled]="isExist">
+                </ejs-dropdownlist>
+            </span>
         </div>
     </div>
     <div *ngIf="showMessage">
@@ -34,6 +49,16 @@
     <div *ngIf="showOverlappingMessage">
         <span style="color:red;">
             {{overlappingMessage}}
+        </span>
+    </div>
+    <div *ngIf="endtimeError">
+        <span style="color:red;">
+            Please enter end time
+        </span>
+    </div>
+    <div *ngIf="invalidTime">
+        <span style="color:red;">
+            Invalid end time
         </span>
     </div>
 

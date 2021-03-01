@@ -147,7 +147,8 @@ a, a:hover {
 }
 
 .btn-link {
-    color: #0eafb5
+    /* color: #0eafb5 */
+    color: var(--btn-apportis-color)
 }
 
 .btn-link:hover {
@@ -156,7 +157,7 @@ a, a:hover {
 
 
 .btn-outline-primary{
-    background-color: #0eafb5;
+    background-color: var(--btn-apportis-color);
     border-color: #0eafb5;
     color: #ffffff;
 }

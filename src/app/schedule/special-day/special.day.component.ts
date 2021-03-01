@@ -10,6 +10,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { DatePipe } from '@angular/common';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { UserService } from 'src/app/user/user.service';
 
 @Component({
     selector: 'app-special-day',
@@ -40,6 +41,7 @@ export class SpecialDayComponent implements OnInit {
     public oldSpecialDayId: number = 0;
     public isExist: boolean = false;
     public deleteConfirm: boolean = false;
+    public is_schoolorUniversity: boolean = false;
     public itemTobeDeleted: any;
     @ViewChild('ctlMsgBox') ctlMsgBox;
 
@@ -49,17 +51,27 @@ export class SpecialDayComponent implements OnInit {
         private modalService: NgbModal,
         public datepipe: DatePipe,
         private orgSpecificPipe: TranslateOrgSpecificPipe,
+        private userService: UserService,
 
     ) { }
 
     ngOnInit(): void {
         this.events = [];
+        this.userService.getUserInfo().subscribe(
+            (info: any) => {
+              console.log("data",info)
+              if (info.orgType == Constants.University || info.orgType == Constants.School){
+                this.is_schoolorUniversity=true;
+              }
+      
+            });
         this.loadSpecialDays();
+
     }
 
     public onHourClick(e) {
         this.dialogRef = this.modalService.open(SchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
-        this.dialogRef.componentInstance.data = { date: e.date, hideWeekDays: true, isHourly: this.isHourly };
+        this.dialogRef.componentInstance.data = { date: e.date, hideWeekDays: true, isHourly: this.isHourly ,isSchoolUniversity:this.is_schoolorUniversity};
         this.editEvent(e.date);
     }
 

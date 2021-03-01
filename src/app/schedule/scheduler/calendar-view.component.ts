@@ -10,6 +10,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { DatePipe } from '@angular/common';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { UserService } from 'src/app/user/user.service';
 declare var jQuery;
 
 @Component({
@@ -43,6 +44,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public isExist: boolean = false;
   public deleteConfirm: boolean = false;
   public itemTobeDeleted: any;
+  public is_schoolorUniversity: boolean = false;
 
   @ViewChild('ctlMsgBox') ctlMsgBox;
 
@@ -52,12 +54,22 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
     private modalService: NgbModal,
     public datepipe: DatePipe,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
+    private userService: UserService,
+
   ) { }
 
   ngOnInit() {
     this.endDt.setDate(this.endDt.getDate() + 1);
     this.loadSchedules();
     this.events = [];
+    this.userService.getUserInfo().subscribe(
+      (info: any) => {
+        console.log("data",info)
+        if (info.orgType == Constants.University || info.orgType == Constants.School){
+          this.is_schoolorUniversity=true;
+        }
+
+      });
   }
 
   ngAfterViewInit(): void {
@@ -214,7 +226,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   onDayClick(e) {
     if (this.scheduleInfo) {
       this.dialogRef = this.modalService.open(SchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
-      this.dialogRef.componentInstance.data = { date: e.date, scheduleHours: this.scheduleInfo.scheduleHours, isHourly: this.isHourly, isExist: this.isExist };
+      this.dialogRef.componentInstance.data = { date: e.date, scheduleHours: this.scheduleInfo.scheduleHours, isHourly: this.isHourly, isExist: this.isExist,isSchoolUniversity:this.is_schoolorUniversity };
     }
     this.editEvent(e.date);
   }
@@ -264,7 +276,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
             label: '<i class="fas fa-fw fa-edit"></i>',
             onClick: ({ event }: { event: CalendarEvent }): void => {
               this.dialogRef = this.modalService.open(SchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
-              this.dialogRef.componentInstance.data = { date: date, event: event, isHourly: this.isHourly, isExist: this.isExist };
+              this.dialogRef.componentInstance.data = { date: date, event: event, isHourly: this.isHourly, isExist: this.isExist ,isSchoolUniversity:this.is_schoolorUniversity};
               this.editEvent(date);
             }
           },
