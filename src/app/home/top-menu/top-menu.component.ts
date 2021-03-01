@@ -621,6 +621,7 @@ export class TopMenuComponent implements OnInit {
       if (resourceFilePath != null && resourceFilePath != undefined && resourceFilePath != "") {
         json = resourceFilePath;
       }
+
       this.http.get("assets/org-translate/" + json + ".json").toPromise().then(data => {
         this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
         this.userInfoLoaded.emit(info);

@@ -68,6 +68,7 @@ export class ClinicianComponent implements OnInit {
   @ViewChild('videocall') videocall: CommonTokboxViewerComponent;
   isCaseManagement: boolean = true;
   showLinks: boolean = false;
+  is_schoolorUniversity: boolean = false;
 
   constructor(private userService: UserService,
     private modalService: NgbModal,
@@ -89,6 +90,10 @@ export class ClinicianComponent implements OnInit {
     //set title
     this.titleService.setTitle(this.translateOrgSpecific.transform("Video") + Constants.ApportisTitle);
     this.userService.getUserInfo().subscribe((info: any) => {
+      if (info.orgType == Constants.University || info.orgType == Constants.School){
+        this.is_schoolorUniversity=true;
+      }
+
       this.username = info.firstName + ' ' + info.lastName;
       if (info.isCaseManagement) {
         this.isCaseManagement = true;

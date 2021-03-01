@@ -318,6 +318,7 @@ export class SigninComponent implements OnInit {
       json = resourceFilePath;
 
     }
+
     this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
       this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
     });

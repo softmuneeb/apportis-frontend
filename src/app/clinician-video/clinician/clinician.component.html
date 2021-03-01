@@ -111,7 +111,7 @@
           {{'Info' | translateOrgSpecific}}
         </div>
         <div id="accordion">
-          <div class="card">
+          <div class="card" *ngIf="!is_schoolorUniversity">
             <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
               href="#collapseOne">
               <a class="card-back-color">
@@ -134,7 +134,7 @@
 
             </div>
           </div>
-          <div class="card">
+          <div class="card" *ngIf="!is_schoolorUniversity">
             <div class="card-link card-header card-back-color" style="cursor: pointer;" data-toggle="collapse"
               href="#collapseTwo">
               <a class="card-back-color">
