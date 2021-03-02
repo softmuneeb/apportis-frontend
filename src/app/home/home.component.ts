@@ -311,7 +311,7 @@ export class HomeComponent implements OnInit {
       for (let i = 0; i < userInfo.roles.length; i++) {
         if (item.role.indexOf(userInfo.roles[i]) > -1) {
           if (item.label == "Waiting Room") {
-            if (userInfo.orgType == Constants.Hospital_org && userInfo.waitingRoomType != Constants.None) {
+            if (userInfo.orgType != Constants.Opi_org && userInfo.waitingRoomType != Constants.None) {
               return item;
             }
           }

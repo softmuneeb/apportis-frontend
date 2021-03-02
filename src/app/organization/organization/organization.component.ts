@@ -296,7 +296,7 @@ export class OrganizationComponent implements OnInit {
         this.paymentUrl = this.paymentUrl.trim();
     }
     onchangeLevel() {
-        if (this.waitingRoomlevelId != undefined && this.isEnableClientMap) {
+        if (this.waitingRoomlevelId != undefined && this.isEnableClientMap && (this.organizationTypeId == this.hospital_orgtype_id)) {
             const filterdata = this.waitingRoomleveltype.filter(obj => (obj.codeId == this.waitingRoomlevelId));
             if (filterdata[0].value == Constants.ClinicWaitingRoomLevel) {
                 this.isEnableClientMap = false;
@@ -307,7 +307,7 @@ export class OrganizationComponent implements OnInit {
     checkboxChange() {
         if (this.isEnableClientMap) {
             if (this.critical_hospital_id != this.organizationTypeId) {
-                if (this.waitingRoomlevelId != undefined) {
+                if (this.waitingRoomlevelId != undefined && this.organizationTypeId == this.hospital_orgtype_id) {
                     var filterdata = this.waitingRoomleveltype.filter(obj => (obj.codeId == this.waitingRoomlevelId));
                     if (filterdata[0].value == Constants.ClinicWaitingRoomLevel) {
                         filterdata = this.waitingRoomleveltype.filter(obj => (obj.value == Constants.ClinicianWaitingRoomLevel))
