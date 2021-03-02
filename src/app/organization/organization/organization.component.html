@@ -206,7 +206,7 @@
                     class="btn btn-sm btn-apportis-tertiary btn-cancel">{{'Cancel' | translateOrgSpecific}}</button>
 
                 <button
-                    [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)) || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId && university_id != organizationTypeId && school_id != organizationTypeId )|| !organizationTypeId || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
+                    [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)) || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId ) || !organizationTypeId || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
                     (click)="onOrgSave()" style="width:100px;"
                     class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
 
