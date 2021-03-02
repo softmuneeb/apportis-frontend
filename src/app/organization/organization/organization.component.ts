@@ -49,7 +49,10 @@ export class OrganizationComponent implements OnInit {
     university_id: number;
     school_id: number;
     isClientAppointmentBook: boolean = true;
-    isEnableClientMap: boolean = false;
+    isEnableClientMap: boolean = true;
+    isAllowMultipleLocation:boolean=false;
+    isAllowMultipleClinician:boolean=false;
+
     appLogoheight: any;
     appLogowidth: any;
     loginLogoHeight: any;
@@ -222,7 +225,9 @@ export class OrganizationComponent implements OnInit {
                             this.waitingRoomlevelId = data.waitingRoomlevelId;
                             this.organizationTypeId = data.organizationTypeId;
                             this.isClientAppointmentBook = data.isClientAppointmentBook;
-                            this.isEnableClientMap = data.isEnableClientMap
+                            this.isEnableClientMap = !data.isEnableClientMap;
+                            this.isAllowMultipleClinician=data.isAllowMultipleClinician;
+                            this.isAllowMultipleLocation=data.isAllowMultipleLocation;
                             this.showDetails = true;
                             this.appLogoheight = data.appLogoHeight;
                             this.appLogowidth = data.appLogoWidth;
@@ -275,7 +280,9 @@ export class OrganizationComponent implements OnInit {
                         this.waitingRoomlevelId = data.waitingRoomlevelId;
                         this.organizationTypeId = data.organizationTypeId;
                         this.isClientAppointmentBook = data.isClientAppointmentBook;
-                        this.isEnableClientMap = data.isEnableClientMap;
+                        this.isEnableClientMap = !data.isEnableClientMap;
+                        this.isAllowMultipleClinician=data.isAllowMultipleClinician;
+                        this.isAllowMultipleLocation=data.isAllowMultipleLocation;
                         this.appLogoheight = data.appLogoHeight;
                         this.appLogowidth = data.appLogoWidth;
                         this.loginLogoHeight = data.loginLogoHeight;
@@ -296,16 +303,16 @@ export class OrganizationComponent implements OnInit {
         this.paymentUrl = this.paymentUrl.trim();
     }
     onchangeLevel() {
-        if (this.waitingRoomlevelId != undefined && this.isEnableClientMap && (this.organizationTypeId == this.hospital_orgtype_id)) {
+        if (this.waitingRoomlevelId != undefined && !this.isEnableClientMap && (this.organizationTypeId == this.hospital_orgtype_id)) {
             const filterdata = this.waitingRoomleveltype.filter(obj => (obj.codeId == this.waitingRoomlevelId));
             if (filterdata[0].value == Constants.ClinicWaitingRoomLevel) {
-                this.isEnableClientMap = false;
+                this.isEnableClientMap = true;
                 this.notifier.notify("warning", this.translateOrgSpecific.transform("InvalidConfiguration"));
             }
         }
     }
     checkboxChange() {
-        if (this.isEnableClientMap) {
+        if (!this.isEnableClientMap) {
             if (this.critical_hospital_id != this.organizationTypeId) {
                 if (this.waitingRoomlevelId != undefined && this.organizationTypeId == this.hospital_orgtype_id) {
                     var filterdata = this.waitingRoomleveltype.filter(obj => (obj.codeId == this.waitingRoomlevelId));
@@ -323,10 +330,10 @@ export class OrganizationComponent implements OnInit {
         if (this.clinicOrgName) {
             this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile,
                 this.appointmentTypesList, this.themId.toString(), this.organizationTypeId,
-                this.waitingRoomlevelId, this.isClientAppointmentBook, this.isEnableClientMap,
+                this.waitingRoomlevelId, this.isClientAppointmentBook, !this.isEnableClientMap,
                 this.appLogoheight, this.appLogowidth, this.loginLogoHeight,
                 this.loginLogoWidth, this.isEnableSponsor, this.sponsorLogoList,
-                this.removedSponsorIdList, this.isEnableDonation, this.paymentUrl).subscribe((data: HttpResponse<any>) => {
+                this.removedSponsorIdList, this.isEnableDonation, this.paymentUrl,this.isAllowMultipleClinician,this.isAllowMultipleLocation).subscribe((data: HttpResponse<any>) => {
                     this.orgService.orgListLoad = true;
                     //only navigate to organization list if user role is System admin.
                     //Otherwise, stay in the current routes

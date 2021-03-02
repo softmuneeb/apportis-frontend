@@ -136,7 +136,7 @@
     "FailedToSwitchOrganization": "Failed to switch Organization!",
     "Theme": "Theme",
     "OrganizationType": "Organization Type",
-    "ClientVisibility": "Participant Visibility",
+    "ClientVisibility": "Allow case managers can see all participants?",
     "WaitingRoomLevel": "Waiting Room Level",
     "OrganizationLogoImage": "Organization Logo Image",
     "ClickToLogoUpload": "Click here to upload logo (Recommended 180px by 50px for best image quality)",
@@ -208,7 +208,7 @@
     "InvitationResendSuccessMessage": "Invitation has been resend!",
     "PhoneNumber": "Phone Number",
     "LicenseNo ": "License No.",
-    "ClientAppointment": "Participant Appointment",
+    "ClientAppointment": "Allow participant to book appointment?",
     "Clinic Admin": "Location Admin",
     "Organization Admin": "Organization Admin",
     "System Admin": "System Admin",
@@ -547,7 +547,7 @@
     "EnableCovidTracking": "Enable COVID Tracking",
     "OrgCovidConfigSavedSuccess": "Data saved successfully!",
     "CovidTrackingDetailsSavedSuccess": "COVID tracking information has been saved!",
-    "AcceptDonation": "Accept Donation",
+    "AcceptDonation": "Accept Donation?",
     "PaymentUrl": "Payment URL",
     "Donate": "Donate",
     "Facetoface": "Face to face",
@@ -555,7 +555,7 @@
     "VirtualCheckBoxComment": "Uncheck to mark this appointment as face to face",
     "FtoF": "FTF",
     "FtoFAppointment": "Face to Face Appointment",
-    "EnableSponsorLogo": "Enable Sponsor logo",
+    "EnableSponsorLogo": "Enable Sponsor logo?",
     "Upload": "Upload",
     "MoveResources": "Resource Library",
     "Copy": "Copy",
@@ -602,5 +602,13 @@
     "CategoryTypeCannotChange": "Type cannot be changed since this category is already used by resources",
     "Video": "Video",
     "Library" : "Library",
-    "SelectedTimeSlotError": "The selected time slot is not available, please select a new time slot"
+    "SelectedTimeSlotError": "The selected time slot is not available, please select a new time slot",
+    "AllowMultipleLocationPerClient":"Allow multiple locations per participant?",
+    "AllowMultipleCounselorsPerStudent":"Allow multiple case mangers per participant?",
+    "HelpTextMultipleLocation":" Checking this option will enable the participant to be mapped in multiple locations",
+    "HelpTextClientViSibility":"This option by default maps the participants to all the case mangers in all location. Uncheck this option to assign participants to specific case mangers",
+    "HelpTextMultipleClinician":"Checking this option will enable the participants to be mapped with multiple case mangers under different location"
+
+
+
 }

@@ -23,7 +23,7 @@ export class OrgService {
     themeId: string, organizationTypeId, waitingRoomlevelId,
      isClientAppointmentBook, isEnableClientMap,appLogoheight,appLogowidth,
      loginLogoHeight,loginLogoWidth,isEnableSponsor,
-     sponsorLogoList,removedSponsorIdList,isEnableDonation,paymentUrl) {
+     sponsorLogoList,removedSponsorIdList,isEnableDonation,paymentUrl,isAllowMultipleClinician,isAllowMultipleLocation) {
     const details = new FormData();
     details.append('ClinicalOrgId', orgId);
     details.append('ClinicalOrgName', orgName);
@@ -38,6 +38,8 @@ export class OrgService {
     details.append('LoginLogoHeight', loginLogoHeight);
     details.append('LoginLogoWidth', loginLogoWidth);
     details.append('IsEnableSponsor', isEnableSponsor);
+    details.append('IsAllowMultipleClinician', isAllowMultipleClinician);
+    details.append('IsAllowMultipleLocation', isAllowMultipleLocation);
     appointmentTypesList.forEach(element => {
       details.append('AppointmentTypes', JSON.stringify(element));
     });

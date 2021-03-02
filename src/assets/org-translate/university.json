@@ -137,7 +137,7 @@
     "FailedToSwitchOrganization": "Failed to switch Organization!",
     "Theme": "Theme",
     "OrganizationType": "Organization Type",
-    "ClientVisibility": "Student Visibility",
+    "ClientVisibility": "Allow counselors can see all students?",
     "WaitingRoomLevel": "Waiting Room Level",
     "OrganizationLogoImage": "Organization Logo Image",
     "ClickToLogoUpload": "Click here to upload logo (Recommended 180px by 50px for best image quality)",
@@ -208,7 +208,7 @@
     "InvitationResendSuccessMessage": "Invitation has been resend!",
     "PhoneNumber": "Phone Number",
     "LicenseNo ": "License No.",
-    "ClientAppointment": "Student Appointment",
+    "ClientAppointment": "Allow student to book appointment?",
     "Clinic Admin": "Location Admin",
     "System Admin": "System Admin",
     "Participant": "Student",
@@ -550,7 +550,7 @@
     "EnableCovidTracking": "Enable COVID Tracking",
     "OrgCovidConfigSavedSuccess": "Data saved successfully!",
     "CovidTrackingDetailsSavedSuccess": "COVID tracking information has been saved!",
-    "AcceptDonation": "Accept Donation",
+    "AcceptDonation": "Accept Donation?",
     "PaymentUrl": "Payment URL",
     "Donate": "Donate",
     "Facetoface": "Face to face",
@@ -558,7 +558,7 @@
     "VirtualCheckBoxComment": "Uncheck to mark this appointment as face to face",
     "FtoF": "FTF",
     "FtoFAppointment": "Face to Face Appointment",
-    "EnableSponsorLogo": "Enable Sponsor logo",
+    "EnableSponsorLogo": "Enable Sponsor logo?",
     "Upload": "Upload",
     "MoveResources": "Resource Library",
     "Copy": "Copy",
@@ -604,5 +604,12 @@
     "CategoryTypeCannotChange": "Type cannot be changed since this category is already used by resources",
     "Video": "Video",
     "Library" : "Library",
-    "SelectedTimeSlotError": "The selected time slot is not available, please select a new time slot"
+    "SelectedTimeSlotError": "The selected time slot is not available, please select a new time slot",
+    "AllowMultipleLocationPerClient":"Allow multiple locations per student?",
+    "AllowMultipleCounselorsPerStudent":"Allow multiple counselors per student?",
+    "HelpTextMultipleLocation":" Checking this option will enable the student to be mapped in multiple schools",
+    "HelpTextClientViSibility":"This option by default maps the students to all the counselors in all school. Uncheck this option to assign students to specific counselors",
+    "HelpTextMultipleClinician":"Checking this option will enable the students to be mapped with multiple counselors under different school"
+
+
 }

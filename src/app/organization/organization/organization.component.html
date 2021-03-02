@@ -43,8 +43,8 @@
     </div>
     <div class="row">
         <div class="col-md-3 form-group required " *ngIf="showDetails">
-            <label class="control-label label-page"
-                for="organizationType">{{'OrganizationType' | translateOrgSpecific}}</label>
+            <label class="control-label label-page" for="organizationType">{{'OrganizationType' |
+                translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
             <ejs-dropdownlist required #organizationType="ngModel" name="organizationType"
@@ -55,18 +55,65 @@
     </div>
     <div class="row" *ngIf="showDetails">
         <div class="col-md-3 form-group ">
-            <label class="control-label label-page"
-                for="is_enable_client_map">{{'ClientVisibility' | translateOrgSpecific}} </label>
+            <label class="control-label label-page" for="is_enable_client_map">{{'AllowMultipleLocationPerClient' |
+                translateOrgSpecific}} </label>
         </div>
-        <div class="col-md-6 form-group">
-            <input type="checkbox" name="clientNote" [(ngModel)]="isEnableClientMap" (change)="checkboxChange()"
-                class="chk-box regular-checkbox">
+        <div class="col-md-9 form-group">
+            <div style="float: left; margin-right: 10px;">
+                <input type="checkbox" name="clientNote" [(ngModel)]="isAllowMultipleLocation"
+                    class="chk-box regular-checkbox">
+            </div>
+            <div style="margin-top: 14px;font-size: 11px; font-style: italic; ">
+                {{'HelpTextMultipleLocation' | translateOrgSpecific}}
+
+
+            </div>
+
+        </div>
+    </div>
+    <div class="row" *ngIf="showDetails">
+        <div class="col-md-3 form-group ">
+            <label class="control-label label-page" for="is_enable_client_map">{{'ClientVisibility' |
+                translateOrgSpecific}} </label>
+        </div>
+        <div class="col-md-9 form-group">
+
+            <div style="float: left;margin-right: 10px;" >
+                <input type="checkbox" name="clientNote" [(ngModel)]="isEnableClientMap" (change)="checkboxChange()"
+                    class="chk-box regular-checkbox">
+            </div>
+            <div style="margin-top: 14px;font-size: 11px;font-style: italic;  ">
+                {{'HelpTextClientViSibility' | translateOrgSpecific}}
+
+
+            </div>
+
+
+        </div>
+    </div>
+    <div class="row" *ngIf="showDetails && !isEnableClientMap">
+        <div class="col-md-3 form-group ">
+            <label class="control-label label-page" for="is_enable_client_map">{{'AllowMultipleCounselorsPerStudent' | translateOrgSpecific}} </label>
+        </div>
+        <div class="col-md-9 form-group">
+
+
+            <div style="float: left; margin-right: 10px; ">
+                <input type="checkbox" name="clientNote" [(ngModel)]="isAllowMultipleClinician"
+                    class="chk-box regular-checkbox">
+            </div>
+            <div style="margin-top: 14px;font-size: 11px; font-style: italic; ">
+                {{'HelpTextMultipleClinician' | translateOrgSpecific}}
+
+
+            </div>
+
         </div>
     </div>
     <div class="row" *ngIf="hospital_orgtype_id == organizationTypeId || school_id == organizationTypeId">
         <div class="col-md-3 form-group required " *ngIf="showDetails">
-            <label class="control-label label-page"
-                for="waitingRoomlevel">{{'WaitingRoomLevel' | translateOrgSpecific}}</label>
+            <label class="control-label label-page" for="waitingRoomlevel">{{'WaitingRoomLevel' |
+                translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
 
@@ -79,22 +126,23 @@
 
     <div class="row" *ngIf="showDetails">
         <div class="col-md-3 form-group ">
-            <label class="control-label label-page"
-                for="isClientAppointmentBook">{{'ClientAppointment' | translateOrgSpecific}}</label>
+            <label class="control-label label-page" for="isClientAppointmentBook">{{'ClientAppointment' |
+                translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group">
-            <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook" class="chk-box regular-checkbox">
+            <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook"
+                class="chk-box regular-checkbox">
         </div>
     </div>
     <div class="row">
         <div class="col-md-3 form-group" *ngIf="showDetails">
-            <label class="control-label label-page"
-                for="ClinicOrgImage">{{'OrganizationLogoImage' | translateOrgSpecific}}</label>
+            <label class="control-label label-page" for="ClinicOrgImage">{{'OrganizationLogoImage' |
+                translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
             <a (click)="imageClicked()">
-                <span id="noImg" class="logospan"
-                    *ngIf="!isImageSet">{{'ClickToLogoUpload' | translateOrgSpecific}}</span>
+                <span id="noImg" class="logospan" *ngIf="!isImageSet">{{'ClickToLogoUpload' |
+                    translateOrgSpecific}}</span>
                 <img id="img2" src={{profileImageUrl}} class="img-fluid"
                     style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;"
                     *ngIf="isImageSet">
@@ -143,8 +191,8 @@
         </div>
         <div class="col-md-4" *ngIf="showDetails">
             <a (click)="sponsorImageClicked()">
-                <span id="nosponsorImg" class="logospan"
-                    *ngIf="!isSponsorImageSet">{{'ClickToSponsorLogoUpload' | translateOrgSpecific}}</span>
+                <span id="nosponsorImg" class="logospan" *ngIf="!isSponsorImageSet">{{'ClickToSponsorLogoUpload' |
+                    translateOrgSpecific}}</span>
                 <img id="img3" src={{sponsorImageUrl}} class="img-fluid"
                     style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;"
                     *ngIf="isSponsorImageSet">
@@ -202,10 +250,10 @@
 
         <div class="col-md-9" align='right' style="padding-bottom: 15px;">
             <div>
-                <button (click)="onCancel()"
-                    class="btn btn-sm btn-apportis-tertiary btn-cancel">{{'Cancel' | translateOrgSpecific}}</button>
+                <button (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary btn-cancel">{{'Cancel' |
+                    translateOrgSpecific}}</button>
 
-                <button
+               <button
                     [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)) || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId ) || !organizationTypeId || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
                     (click)="onOrgSave()" style="width:100px;"
                     class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
@@ -220,8 +268,8 @@
         <div class="col-md-9" align='right' style="padding-bottom: 15px;">
             <button
                 [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)) || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
-                (click)="onOrgSave()" style="width:100px;"
-                class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
+                (click)="onOrgSave()" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">{{'Save' |
+                translateOrgSpecific}}</button>
         </div>
     </div>
 

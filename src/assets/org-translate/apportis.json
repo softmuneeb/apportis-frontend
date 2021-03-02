@@ -136,7 +136,7 @@
     "FailedToSwitchOrganization": "Failed to switch Organization!",
     "Theme": "Theme",
     "OrganizationType": "Organization Type",
-    "ClientVisibility": "Client Visibility",
+    "ClientVisibility": "Allow clinicians can see all clients?",
     "WaitingRoomLevel": "Waiting Room Level",
     "OrganizationLogoImage": "Organization Logo Image",
     "ClickToLogoUpload": "Click here to upload logo (Recommended 180px by 50px for best image quality)",
@@ -207,7 +207,7 @@
     "InvitationResendSuccessMessage": "Invitation has been resend!",
     "PhoneNumber": "Phone Number",
     "LicenseNo ": "License No.",
-    "ClientAppointment": "Client Appointment",
+    "ClientAppointment": "Allow client to book appointment?",
     "Clinic Admin": "Clinic Admin",
     "System Admin": "System Admin",
     "Participant": "Client",
@@ -545,7 +545,7 @@
     "EnableCovidTracking": "Enable COVID Tracking",
     "OrgCovidConfigSavedSuccess": "Data saved successfully!",
     "CovidTrackingDetailsSavedSuccess": "COVID tracking information has been saved!",
-    "AcceptDonation": "Accept Donation",
+    "AcceptDonation": "Accept Donation?",
     "PaymentUrl": "Payment URL",
     "Donate": "Donate",
     "Facetoface": "Face to face",
@@ -553,7 +553,7 @@
     "VirtualCheckBoxComment": "Uncheck to mark this appointment as face to face",
     "FtoF": "FTF",
     "FtoFAppointment": "Face to Face Appointment",
-    "EnableSponsorLogo": "Enable Sponsor logo",
+    "EnableSponsorLogo": "Enable Sponsor logo?",
     "Upload": "Upload",
     "MoveResources": "Resource Library",
     "Copy": "Copy",
@@ -600,5 +600,13 @@
     "CategoryTypeCannotChange": "Type cannot be changed since this category is already used by resources",
     "Video": "Video",
     "Library" : "Library",
-    "SelectedTimeSlotError": "The selected time slot is not available, please select a new time slot"
+    "SelectedTimeSlotError": "The selected time slot is not available, please select a new time slot",
+    "AllowMultipleLocationPerClient":"Allow multiple clinics per client?",
+    "AllowMultipleCounselorsPerStudent":"Allow multiple clinicians per client?",
+    "HelpTextMultipleLocation":" Checking this option will enable the clients to be mapped in multiple clinics",
+    "HelpTextClientViSibility":"This option by default maps the clients to all the clinicians in all clinics. Uncheck this option to assign clients to specific clinicians",
+    "HelpTextMultipleClinician":"Checking this option will enable the clients to be mapped with multiple clinicians under different clinics"
+
+
+
 }
