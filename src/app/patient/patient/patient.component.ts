@@ -49,6 +49,9 @@ export class PatientComponent implements OnInit {
     heading: string = this.translateOrgSpecific.transform("NewClient");
     familyRelationList: any = [];
     emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    orgDetails: any;
+    isAllowMultipleLocation: boolean = false;
+    isAllowMultipleClinician: boolean = false;
 
     constructor(private userService: UserService
         , private adminService: AdminService
@@ -65,7 +68,7 @@ export class PatientComponent implements OnInit {
     ngOnInit(): void {
         //set title
         this.titleService.setTitle(this.translateOrgSpecific.transform("Clients") + Constants.ApportisTitle);
-
+        this.getOrganisationDetails();
         this.userId = 0;
         this.userService.getUserInfo().subscribe((info: any) => {
             if (info) {
@@ -100,14 +103,27 @@ export class PatientComponent implements OnInit {
             })
     }
 
+    getOrganisationDetails() {
+        this.orgService.getCurrentOrganizationDetails().subscribe(
+          (data: any) => {
+            this.orgDetails = data;
+            this.isAllowMultipleLocation = data.isAllowMultipleLocation ? data.isAllowMultipleLocation : false;
+            this.isAllowMultipleClinician = data.isAllowMultipleClinician ? data.isAllowMultipleClinician : false;
+          });
+      }
+
     getPatientInfo() {
         this.patientService.getPatient(this.userId).subscribe((info: any) => {
             this.orgService.getMappingClinicianList(info.clinics).subscribe((cinfo: any) => {
                 if (info) {
                     this.clinicianList = cinfo;
-
                     this.userInfo = info;
-
+                    if(info.clinics && info.clinics.length > 0){
+                        this.userInfo.clinic = info.clinics[0];
+                    }
+                    if(info.clinicians && info.clinicians.length > 0){
+                        this.userInfo.clinician = info.clinicians[0];
+                    }
                 }
             });
 
@@ -170,23 +186,31 @@ export class PatientComponent implements OnInit {
         this.userInfo.address.city = this.city;
         this.userInfo.address.state = this.state;
         this.userInfo.address.zip = this.zip;
-        // push to clinics array (Clinics added by admins)
-        if (this.userInfo.clinicsNotinAppuser != undefined && this.userInfo.clinicsNotinAppuser.length > 0) {
-            this.userInfo.clinicsNotinAppuser.forEach(element => {
-                this.userInfo.clinics.push(element)
-            });
+        if (this.isAllowMultipleLocation) {
+            // push to clinics array (Clinics added by admins)
+            if (this.userInfo.clinicsNotinAppuser != undefined && this.userInfo.clinicsNotinAppuser.length > 0) {
+                this.userInfo.clinicsNotinAppuser.forEach(element => {
+                    this.userInfo.clinics.push(element)
+                });
+            }
         }
+        else{
+            this.userInfo.clinics = [];
+            this.userInfo.clinics.push(this.userInfo.clinic);
+        }
+        
         if (this.role == this.ClinicianLabel) {
             this.userInfo.clinicians = [this.appuserId];
         }
         else {
-            this.userInfo.clinicians = this.userInfo.clinicians;
+            this.userInfo.clinicians = this.isAllowMultipleClinician ? this.userInfo.clinicians : [this.userInfo.clinician];            
         }
-        if (this.userInfo.cliniciansNotInAppUser != undefined && this.userInfo.cliniciansNotInAppUser.length > 0) {
+        if (this.isAllowMultipleClinician && this.userInfo.cliniciansNotInAppUser != undefined && this.userInfo.cliniciansNotInAppUser.length > 0) {
             this.userInfo.cliniciansNotInAppUser.forEach(element => {
                 this.userInfo.clinicians.push(element)
             });
         }
+        
         this.submitted = true;
         if (this.userId > 0) {
             this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {
@@ -233,20 +257,32 @@ export class PatientComponent implements OnInit {
     }
 
     onChange(param) {
-        if (param.oldValue != null) {
-            this.userInfo.clinicians = null;
+        if (this.isAllowMultipleLocation) {
+            if (param.oldValue != null) {
+                this.userInfo.clinicians = null;
+            }
+            if (param.value.length > 0) {
+                this.GetMappingClinicianList(param.value);
+            }
+            else {
+                this.clinicianList = [];
+            }
         }
-        if (param.value.length > 0) {
-            this.GetMappingClinicianList(param.value);
-
+        else{
+            let temp : any[]=[];
+            if (param.clinicId > 0) {
+                temp.push(param.clinicId)
+                this.GetMappingClinicianList(temp);
+            }
+            else {
+                this.clinicianList = [];
+            }
         }
-        else {
-            this.clinicianList = [];
-        }
+       
     }
 
 
-    GetMappingClinicianList(clinicIds) {
+    GetMappingClinicianList(clinicIds) {        
         this.orgService.getMappingClinicianList(clinicIds).subscribe((info: any) => {
             if (info) {
                 this.clinicianList = info;

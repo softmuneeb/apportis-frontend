@@ -129,11 +129,16 @@
                 <div class="col-md-2 form-group required">
                     <label class="control-label label-page" for="clinics">{{ 'Clinics' | translateOrgSpecific }}</label>
                 </div>
-                <div class="col-md-4 form-group required">
+                <div class="col-md-4 form-group required" *ngIf="isAllowMultipleLocation">
                     <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'" 
                     [valueField]="'clinicId'" [dataSource]="clinicList" [showSelectAll]="true" (CheckChange)="onChange($event)"
                     [(ngModel)]="userInfo.clinics">
                     </multi-select-dropdown>
+                </div>
+                <div class="col-md-4 form-group required" *ngIf="!isAllowMultipleLocation">
+                    <ejs-dropdownlist  #clinic="ngModel" name="clinic" [dataSource]='clinicList' (change)="onChange($event.itemData)"
+                        [fields]="{text: 'clinicName', value: 'clinicId'}" [(ngModel)]="userInfo.clinic">                        
+                    </ejs-dropdownlist>
                 </div>
             </div>
 
@@ -141,11 +146,16 @@
                 <div class="col-md-2 form-group required">
                     <label class="control-label label-page" for="clinicians">{{ 'Clinician' | translateOrgSpecific }}</label>
                 </div>
-                <div class="col-md-4 form-group required">
+                <div class="col-md-4 form-group required" *ngIf="isAllowMultipleClinician">
                     <multi-select-dropdown [valueField]="'clinicianId'" #clinician="ngModel" name="clinician"
                         [textField]="'clinicianName'" [dataSource]="clinicianList" [showSelectAll]="true"
                         [(ngModel)]="userInfo.clinicians">
                     </multi-select-dropdown>
+                </div>
+                <div class="col-md-4 form-group required" *ngIf="!isAllowMultipleClinician">
+                    <ejs-dropdownlist  #clinician="ngModel" name="clinician" [dataSource]='clinicianList'
+                        [fields]="{text: 'clinicianName', value: 'clinicianId'}" [(ngModel)]="userInfo.clinician">                        
+                    </ejs-dropdownlist>
                 </div>
             </div>
 
@@ -168,7 +178,7 @@
                             routerLink="/app/patient/list">{{ 'Cancel' | translateOrgSpecific }}</button>    
                         <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
                             (click)="savePatient(); "
-                            [disabled]="!userform.form.valid || (isEnableClientMap && role != ClinicianLabel && !userInfo.clinicians ) || ( !userform.controls['clinics'].value)">{{ 'Save' | translateOrgSpecific }}</button>
+                            [disabled]="!userform.form.valid || (isEnableClientMap && role != ClinicianLabel && (!userInfo.clinicians && !userInfo.clinician)) || (!userInfo.clinics && !userInfo.clinic)">{{ 'Save' | translateOrgSpecific }}</button>
                     </div>
                 </div>    
             </div>

@@ -45,4 +45,7 @@ export class UserInfo {
      //profile
      countyId: number;
      newCase = new NewCase();
+     // variable for clinic/clinician single dropdown
+     clinic: number = 0;
+     clinician: number = 0;
 }
