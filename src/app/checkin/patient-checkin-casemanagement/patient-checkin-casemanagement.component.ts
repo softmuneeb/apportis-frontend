@@ -114,6 +114,7 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
       (val) => {
         //hide laoding spinner
         this.userService.isSpinnerHide.next(true);
+        if(this.orgDetails != null && this.orgDetails != undefined)
         this.checkInInfo();
       }
     );

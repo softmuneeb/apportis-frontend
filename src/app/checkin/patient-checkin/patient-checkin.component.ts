@@ -120,6 +120,7 @@ export class PatientCheckinComponent implements OnInit {
       (val) => {
         //hide laoding spinner
         this.userService.isSpinnerHide.next(true);
+        if(this.orgDetails != null && this.orgDetails != undefined)
         this.checkInInfo();
       }
     );
@@ -137,6 +138,7 @@ export class PatientCheckinComponent implements OnInit {
   getOrganisationDetails() {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
+
         this.orgDetails = data;
         if (data.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
           this.is_clinician_level_waiting_room = true;
