@@ -598,7 +598,7 @@ export class TopMenuComponent implements OnInit {
 
     this.waitingroomService.getPatientCount(this.waitingRoomlevel).subscribe((count: any) => {
       if (count) {
-        if (count > 0 && this.userOrganizationType == Constants.Hospital_org) {
+        if (count > 0 && this.userOrganizationType != Constants.Opi_org) {
           this.count = count;
           this.is_count_available = true;
         }
