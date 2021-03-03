@@ -119,7 +119,7 @@ export class EditUserComponent implements OnInit {
       }
     }
     this.isClinician = strRoleName == this.orgSpecificPipe.transform(Role.Clinician) ? true : false;
-    if (strRoleName == Role.ClinicAdmin || strRoleName == Role.LocationAdmin) {
+    if (strRoleName == this.orgSpecificPipe.transform(Role.ClinicAdmin)) {
       this.isClientAppointmentBook = false;
       this.adminService.getClinicList().subscribe(
         (data: any) => {
