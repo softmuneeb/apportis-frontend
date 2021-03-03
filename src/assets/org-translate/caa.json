@@ -606,8 +606,8 @@
     "AllowMultipleLocationPerClient":"Allow multiple locations per participant?",
     "AllowMultipleCounselorsPerStudent":"Allow multiple case mangers per participant?",
     "HelpTextMultipleLocation":" Checking this option will enable the participant to be mapped in multiple locations",
-    "HelpTextClientViSibility":"This option by default maps the participants to all the case mangers in all location. Uncheck this option to assign participants to specific case mangers",
-    "HelpTextMultipleClinician":"Checking this option will enable the participants to be mapped with multiple case mangers under different location"
+    "HelpTextClientViSibility":"This option by default maps the participants to all the case mangers in all locations. Uncheck this option to assign participants to specific case mangers",
+    "HelpTextMultipleClinician":"Checking this option will enable the participants to be mapped with multiple case mangers"
 
 
 

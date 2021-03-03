@@ -608,8 +608,8 @@
     "AllowMultipleLocationPerClient":"Allow multiple locations per student?",
     "AllowMultipleCounselorsPerStudent":"Allow multiple counselors per student?",
     "HelpTextMultipleLocation":" Checking this option will enable the student to be mapped in multiple schools",
-    "HelpTextClientViSibility":"This option by default maps the students to all the counselors in all school. Uncheck this option to assign students to specific counselors",
-    "HelpTextMultipleClinician":"Checking this option will enable the students to be mapped with multiple counselors under different school"
+    "HelpTextClientViSibility":"This option by default maps the students to all the counselors in all schools. Uncheck this option to assign students to specific counselors",
+    "HelpTextMultipleClinician":"Checking this option will enable the students to be mapped with multiple counselors"
 
 
 }
