@@ -136,7 +136,7 @@
     "FailedToSwitchOrganization": "Failed to switch Organization!",
     "Theme": "Theme",
     "OrganizationType": "Organization Type",
-    "ClientVisibility": "Allow case managers can see all participants?",
+    "ClientVisibility": "Allow case managers to see all participants?",
     "WaitingRoomLevel": "Waiting Room Level",
     "OrganizationLogoImage": "Organization Logo Image",
     "ClickToLogoUpload": "Click here to upload logo (Recommended 180px by 50px for best image quality)",
