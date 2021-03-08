@@ -189,6 +189,10 @@ export class UserService {
     return this.http.post(this.userApiUrl + "/resendInvitation", user);
   }
 
+  resendMultipleInvitation(user: any) {
+    return this.http.post(this.userApiUrl + "/multipleInvitationResend", user);
+  }
+
   public getSessionId(): any {
     return this.http.get(this.userApiUrl + "/SessionId");
   }

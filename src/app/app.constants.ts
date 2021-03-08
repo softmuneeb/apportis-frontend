@@ -85,6 +85,7 @@ export class Constants {
     //Inactive and active tabs
     public static Active = "Active";
     public static Deleted = "Deleted";
+    public static Inactive = "Inactive";
 
     // Title
     public static ApportisTitle = " | Apportis";

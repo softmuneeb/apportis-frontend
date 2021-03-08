@@ -10,8 +10,8 @@ export class PatientService {
 
     constructor(private http: HttpClient, public datepipe: DatePipe,) { }
 
-    public getPatients(patient: string, clinic: number) {
-        return this.http.get(this.baseUrl + '/patient/list?patient=' + patient + '&clinic=' + clinic);
+    public getPatients(patient: string, clinic: number, status: any ="") {
+        return this.http.get(this.baseUrl + '/patient/list?patient=' + patient + '&clinic=' + clinic + '&status=' + status);
     }
 
     public savePatient(user: any) {
@@ -184,8 +184,9 @@ export class PatientService {
         return this.http.post(this.baseUrl + '/user/CheckUnmappedClinicianwithAppointments', info);
     }
 
-    public getExportData(patient: string, clinic: number) {
-        return this.http.get(this.baseUrl + '/patient/exportlist?patient=' + patient + '&clinic=' + clinic);
+    public getExportData(patient: string, clinic: number, status: string) {
+       // return this.http.get(this.baseUrl + '/patient/exportlist?patient=' + patient + '&clinic=' + clinic);
+        return this.http.get(this.baseUrl + '/patient/exportlist?patient=' + patient + '&clinic=' + clinic + '&status=' + status);
     }
 
     public updateUserSessiontoExpired(sessionId: number) {

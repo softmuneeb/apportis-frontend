@@ -609,8 +609,8 @@
     "AllowMultipleCounselorsPerStudent":"Allow multiple mentors per student?",
     "HelpTextMultipleLocation":" Checking this option will enable the student to be mapped in multiple locations",
     "HelpTextClientViSibility":"This option by default maps the students to all the mentors in all locations. Uncheck this option to assign students to specific mentors",
-    "HelpTextMultipleClinician":"Checking this option will enable the students to be mapped with multiple mentors"
-
+    "HelpTextMultipleClinician":"Checking this option will enable the students to be mapped with multiple mentors",
+    "MultipleInvitationResendConfirmation": "Are you sure you want to resend invitation?"
 
     
 

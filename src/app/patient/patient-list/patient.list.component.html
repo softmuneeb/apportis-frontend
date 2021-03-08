@@ -7,9 +7,14 @@
             </div>
             <div class="col-md-8 " align='right'>
                 <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="button" (click)="exportXL()"
-                    *ngIf="role == ClinicianLabel">
+                    *ngIf="role == ClinicianLabel" [disabled]="invitationResendList.length>0">
                     <i class="fas fa-file-excel" style="color: #ffffff;"></i> {{'Export' |
                     translateOrgSpecific}}</button>
+
+                    <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="button" (click)="resendInvitation()"
+                    *ngIf="!is_ActivePatientlist" [disabled]="invitationResendList.length == 0">
+                    {{'Resend' | translateOrgSpecific}}</button>
+
                 <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/patient">
                     <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
                     {{ClientLabel}}</button>
@@ -19,9 +24,20 @@
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-md-12">
-                <div class="container-fluid tabel-uniform-style" style="min-height: 155px;">
+        <div class="col-md-12">
+            <ul class="nav nav-tabs" id="myTab" role="tablist">
+              <li class="nav-item" (click)="onTabClick('Active')">
+                <a class="nav-link active heading" id="activeuser-tab" data-toggle="tab" href="#activeuser" role="tab"
+                  aria-controls="activeuser" aria-selected="true">{{'Active' | translateOrgSpecific}}</a>
+              </li>
+              <li class="nav-item" (click)="onTabClick('Inactive')">
+                <a class="nav-link heading" id="inactive-tab" data-toggle="tab" href="#inactive" role="tab"
+                  aria-controls="inactive" aria-selected="false">{{'Inactive' | translateOrgSpecific}}</a>
+              </li>
+            </ul>
+            <div class="tab-content" id="myTabContent">
+              <div class="tab-pane fade show active" id="activeuser" role="tabpanel" aria-labelledby="activeuser-tab">
+                <div class="container-fluid  table-responsive tabel-uniform-style">
                     <table class="table table-striped table-sm ">
                         <thead>
                             <tr>
@@ -56,12 +72,6 @@
                                         <span *ngIf="pl.isDelete" class="grid-icon"><i class="fas fa-trash"
                                                 aria-hidden="true" (click)="confirmDelete(pl)"></i></span>
                                     </a>&nbsp;
-                                    <a title="Resend Invite" class="grid-link" *ngIf="!pl.isActive">
-                                        <span class="grid-icon">
-                                            <i class="fas fa-redo-alt" aria-hidden="true"
-                                                (click)="resendInvitation(pl)"></i>
-                                        </span>
-                                    </a>
                                 </td>
                                 <td *ngIf="role == ClinicianLabel">
                                     <a title="View" class="grid-link" (click)="openNote(pl)">
@@ -80,8 +90,66 @@
                             (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
                     </div>
                 </div>
+              </div>
+              <div class="tab-pane fade " id="inactive" role="tabpanel" aria-labelledby="inactive-tab">
+                <div class="container-fluid  table-responsive tabel-uniform-style">
+                    <table class="table table-striped table-sm ">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="col1"> {{'FirstName' | translateOrgSpecific}}</th>
+                                <th scope="col" class="col2">{{'LastName' | translateOrgSpecific}}</th>
+                                <th scope="col" class="col3">{{'Email' | translateOrgSpecific}}</th>
+                                <th scope="col" class="col4 ">{{'Action' | translateOrgSpecific}}</th>
+                                <th scope="col">
+                                    <input *ngIf="inactivePatients.length>0" type="checkbox" name="select" class="chk-box regular-checkbox"
+                                      (change)="onSelectAll()" [checked]="selectAll">
+                                  </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                *ngFor="let pl of inactivePatients | paginate: { itemsPerPage: 10, currentPage: currentpage }; index as i">
+                                <td> {{pl.firstName}} </td>
+                                <td> {{pl.lastName}} </td>
+                                <td class="col3"> {{pl.email}} </td>
+                                <td>
+                                    <a title="Edit" class="grid-link" (click)="editUser(pl)">
+                                        <span class="grid-icon"><i class="fas fa-edit mr-2"
+                                                aria-hidden="true"></i></span>
+                                    </a>
+                                    <a title="Profile" class="grid-link"
+                                        *ngIf="isCaseManagement && role == ClinicianLabel">
+                                        <span class="grid-icon">
+
+                                            <a (click)="redirectToProfile(pl.patientId)"> <i class="fas fa-user-alt"
+                                                    aria-hidden="true"></i> </a>
+                                        </span>
+                                    </a>
+                                    <a title="Delete" class="grid-link">
+                                        <span *ngIf="pl.isDelete" class="grid-icon"><i class="fas fa-trash"
+                                                aria-hidden="true" (click)="confirmDelete(pl)"></i></span>
+                                    </a>&nbsp;
+                                </td>
+                                <td>
+                                    <input type="checkbox" name="resend" [(ngModel)]="pl.checked" class="chk-box regular-checkbox"
+                                      (change)="checkBoxClick(pl)">
+                                  </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div *ngIf="inactivePatients.length == 0" style="text-align: center;">
+                        {{ 'NoRecordsFound' | translateOrgSpecific }}
+                    </div>
+                    <div style="text-align: right;" *ngIf="inactivePatients.length > 0">
+                        <pagination-controls (pageChange)="inactive_currentpage = $event"
+                            (pageBoundsCorrection)="inactive_currentpage = $event"></pagination-controls>
+                    </div>
+                </div>
+              </div>
             </div>
-        </div>
+          </div>
+
+        
     </div>
     <div class="nopadding flyout" id="navInfo">
         <div class="row nav-header" id="rowheader" style="display:none;">
@@ -129,7 +197,7 @@
     <div class="info-popup" style="width:315px;" *ngIf="resendInvitationConfirm">
         <div style="margin:12px;">
             <div style="margin-left:10px;">
-                <div>{{'InvitationResendConfirmation' | translateOrgSpecific}} {{nameToResentInvitation}} </div>
+                <div>{{'MultipleInvitationResendConfirmation' | translateOrgSpecific}} </div>
             </div>
             <div style="margin-top: 10px;margin-left: 10px;">
                 <button style="width:100px;display: inline-block;margin-top:0px;"

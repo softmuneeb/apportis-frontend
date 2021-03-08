@@ -23,10 +23,12 @@ export class PatientListComponent implements OnInit {
   delete_content_name: string;
   public clinicList: any[] = [];
   public patients: any[] = [];
+  public inactivePatients: any[] =[];
   public patientName: string = '';
   public clinicId: number = 0;
   public patientNote: any = [];
   public currentpage: any;
+  public inactive_currentpage: any;
   layout;
   clTimeout;
 
@@ -43,6 +45,9 @@ export class PatientListComponent implements OnInit {
   ClinicianLabel: string = this.translateOrgSpecific.transform("Clinician");
   isCaseManagement: boolean = false;
   nameToResentInvitation:string;
+  is_ActivePatientlist: boolean = true;
+  selectAll: boolean = false;
+  invitationResendList: any[] =[];
 
   constructor(
     private adminService: AdminService
@@ -81,7 +86,7 @@ export class PatientListComponent implements OnInit {
   }
 
   private loadPatients() {
-    this.patientService.getPatients(this.patientName, this.clinicId != -1 ? this.clinicId : 0).subscribe((data: any) => {
+    this.patientService.getPatients(this.patientName, this.clinicId != -1 ? this.clinicId : 0, Constants.Active).subscribe((data: any) => {
       this.patients = data;
       data.forEach(element => {
         if (element.firstName.length > 35) {
@@ -169,7 +174,12 @@ export class PatientListComponent implements OnInit {
     this.patientService.deletePatient(this.itemTobeDeleted.patientId).subscribe(
       (data: any) => {
         if (data.status == Constants.Success) {
-          this.loadPatients();
+          if(this.is_ActivePatientlist){
+            this.loadPatients();
+          }
+          else {
+            this.loadInactivePatients();
+          }
           this.notifier.notify('success', this.ClientLabel + " " + this.translateOrgSpecific.transform("InformationDeleteMessage"))
         }
         else if (data.status == Constants.Exists) {
@@ -206,26 +216,29 @@ export class PatientListComponent implements OnInit {
   }
 
   resendInvitation(data) {
-    this.nameToResentInvitation=data.firstName + " "+data.lastName+" ?" ;
     this.resendInvitationConfirm = true;
-    this.patientData = data;
   }
+
+  
 
   cancelResend() {
     this.resendInvitationConfirm = false;
   }
 
   resend() {
-    this.userData.apportisUserId = this.patientData.patientId;
-    this.userData.firstName = this.patientData.firstName;
-    this.userData.email = this.patientData.email;
-    this.userService.resendInvitation(this.userData).subscribe(
+    let resendData: any[] = [];
+    this.invitationResendList.forEach(element => {      
+      resendData.push({apportisUserId: element.patientId,firstName: element.firstName, email: element.email})
+    });
+    this.userService.resendMultipleInvitation(resendData).subscribe(
       (data: any) => {
-        this.loadPatients();
+        this.loadInactivePatients();
         if (data.status) {
           this.notifier.notify('success', this.translateOrgSpecific.transform("ResendInvitation"))
         }
         this.resendInvitationConfirm = false;
+        this.selectAll = false;
+        this.invitationResendList = [];
       }
     )
   }
@@ -236,7 +249,8 @@ export class PatientListComponent implements OnInit {
     var filter: any[];
     let isSame: boolean = false;
     let sameRow: boolean = false;
-    this.patientService.getExportData(this.patientName, this.clinicId).subscribe((data: any) => {
+    var status = this.is_ActivePatientlist ? Constants.Active : Constants.Inactive;
+    this.patientService.getExportData(this.patientName, this.clinicId, status).subscribe((data: any) => {
       exportpatients = data;
       filter = exportpatients;
       for (let i = 0; i < filter.length; i++) {
@@ -398,10 +412,65 @@ export class PatientListComponent implements OnInit {
   }
 
   getpatientList() {
-    this.loadPatients();
+    if(this.is_ActivePatientlist){
+      this.loadPatients();
+    }
+    else {
+      this.loadInactivePatients();
+    }
   }
 
   redirectToProfile(patientId) {
     this.router.navigate(['/app/user/participant-profile', patientId]);
   }
+
+  onTabClick(tabName) {
+    this.selectAll = false;
+    this.invitationResendList = [];
+    if (tabName == Constants.Active) {
+      this.is_ActivePatientlist = true;
+      this.loadPatients();
+    }
+    else if (tabName == Constants.Inactive) {
+      this.is_ActivePatientlist = false;
+      this.loadInactivePatients();
+    }
+  }
+
+  loadInactivePatients() {
+    this.patientService.getPatients(this.patientName, this.clinicId != -1 ? this.clinicId : 0, Constants.Inactive).subscribe((data: any) => {
+      if (data) {
+        data.forEach(element => {
+          if (element.firstName.length > 35) {
+            element.firstName = element.firstName.substring(0, 35);
+          }
+          if (element.lastName.length > 35) {
+            element.lastName = element.lastName.substring(0, 35);
+          }
+        });
+        this.inactivePatients = data;
+      }
+    });
+  }
+
+  checkBoxClick(data){
+    var totalSelected = 0;
+    this.inactivePatients.forEach(element => {
+      if (element.checked) {
+        totalSelected++;
+      }
+    });
+    this.selectAll = totalSelected === this.inactivePatients.length;
+    this.invitationResendList = this.inactivePatients.filter(obj => obj.checked == true);
+    return true;
+  }
+
+  onSelectAll() {
+    this.selectAll = !this.selectAll;
+    this.inactivePatients.forEach(element => {
+      element.checked = this.selectAll;
+    });
+    this.invitationResendList = this.inactivePatients.filter(obj => obj.checked == true);
+  }
+
 }
