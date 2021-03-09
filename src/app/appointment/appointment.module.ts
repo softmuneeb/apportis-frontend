@@ -17,7 +17,6 @@ import { NgbModule } from "@ng-bootstrap/ng-bootstrap";
 import { NgxPaginationModule } from "ngx-pagination";
 import { TooltipModule } from "ngx-bootstrap/tooltip";
 import { RouterModule } from "@angular/router";
-import { SocialWorkerAppointmentComponent } from './social-worker-appointment/social-worker-appointment.component';
 
 
 @NgModule({
@@ -27,7 +26,6 @@ import { SocialWorkerAppointmentComponent } from './social-worker-appointment/so
         PatientAppointmentListComponent,
         AppointmentConfirmationPopupComponent,
         ClinicAdminAppointmentComponent,
-        SocialWorkerAppointmentComponent
     ],
     entryComponents: [AppointmentConfirmationPopupComponent],
     imports: [
