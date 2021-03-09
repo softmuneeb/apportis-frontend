@@ -27,6 +27,7 @@ export class FamilyListComponent implements OnInit {
   public currentpage: any;
   public nameToResentInvitation:string;
   selectAll: boolean = false;
+  role: string ;
   invitationResendList: any[] =[];
   showResendBtn: boolean = false;
   status: string = Constants.Active;
@@ -45,6 +46,16 @@ export class FamilyListComponent implements OnInit {
     this.titleService.setTitle(this.orgSpecificPipe.transform("Families") + Constants.ApportisTitle);
     this.expandCollapse();
     this.getFamilyList()
+    this.getUserdetails()
+  }
+
+  getUserdetails() {
+    this.userService.getUserInfo().subscribe((info: any) => {
+      if (info) {
+      
+        this.role = this.orgSpecificPipe.transform(info.roles[0]);
+      }
+    });
   }
 
   expandCollapse() {

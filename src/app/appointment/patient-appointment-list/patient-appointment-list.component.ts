@@ -102,6 +102,7 @@ export class PatientAppointmentListComponent implements OnInit {
   getUserRole() {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
+        debugger
         this.role = info.roles[0];
         if (this.role == Constants.Patient || this.role == Constants.Participants) {
           this.adminService.getClinicList().subscribe(

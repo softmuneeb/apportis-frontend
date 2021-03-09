@@ -8,8 +8,8 @@
 <div class="container-fluid mt-3">
     <div class="row">
         <div class="col-md-3 form-group required " *ngIf="showDetails">
-            <label class="control-label label-page"
-                for="ClinicOrgName">{{'OrganizationName' | translateOrgSpecific}}</label>
+            <label class="control-label label-page" for="ClinicOrgName">{{'OrganizationName' |
+                translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
             <input name="orgName" #orgName="ngModel" style="width: 100%; "
@@ -20,8 +20,8 @@
     </div>
     <div class="row">
         <div class="col-md-3 form-group" *ngIf="showAppointmentTypes">
-            <label class="control-label label-page"
-                for="appointmentTypes">{{'AppointmentTypes' | translateOrgSpecific}}</label>
+            <label class="control-label label-page" for="appointmentTypes">{{'AppointmentTypes' |
+                translateOrgSpecific}}</label>
 
         </div>
         <div class="col-md-6 form-group" *ngIf="showAppointmentTypes">
@@ -37,7 +37,7 @@
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
             <ejs-dropdownlist required #theme="ngModel" name="theme" [dataSource]='themeList'
-                [fields]="{text: 'name', value: 'id'}" [(ngModel)]="themId" (ngModelChange)="showRoleSelect()">
+                [fields]="{text: 'name', value: 'id'}" [(ngModel)]="themId" (change)="showRoleSelect()">
             </ejs-dropdownlist>
         </div>
     </div>
@@ -49,7 +49,7 @@
         <div class="col-md-6 form-group" *ngIf="showDetails">
             <ejs-dropdownlist required #organizationType="ngModel" name="organizationType"
                 [dataSource]='organisationTypeList' [fields]="{text: 'value', value: 'codeId'}"
-                [(ngModel)]="organizationTypeId" placeholder="Select">
+                [(ngModel)]="organizationTypeId" placeholder="Select" (ngModelChange)="orgTypeChange($event)">
             </ejs-dropdownlist>
         </div>
     </div>
@@ -71,7 +71,7 @@
 
         </div>
     </div>
-    <div class="row" *ngIf="showDetails">
+    <!-- <div class="row" *ngIf="showDetails">
         <div class="col-md-3 form-group ">
             <label class="control-label label-page" for="is_enable_client_map">{{'ClientVisibility' |
                 translateOrgSpecific}} </label>
@@ -109,8 +109,64 @@
             </div>
 
         </div>
+    </div> -->
+    <div class="row" *ngIf="showDetails">
+        <div class="col-md-3 form-group required ">
+            <label class="control-label label-page" for="waitingRoomlevel">{{'NumberOfCliniciansAllowPerStudent' |
+                translateOrgSpecific}}</label>
+        </div>
+        <div class="col-md-6 form-group" style="font-size: 14px !important;">
+            <div class="fl" style="margin-right: 10px;">
+                <input type="radio" style="vertical-align: sub;" name="nuOfclinicians" value="One"
+                    [(ngModel)]="numberOfClinicians" (change)="checkboxChange()"><label
+                    style=" margin-left: 7px;">{{'One' |  translateOrgSpecific}}</label>
+
+            </div>
+            <div class="fl" style="margin-right: 10px;">
+                <input type="radio" style="vertical-align: sub;" name="nuOfclinicians" value="Multiple"
+                    [(ngModel)]="numberOfClinicians" (change)="checkboxChange()"><label
+                    style=" margin-left: 7px;">{{'Multiple' |  translateOrgSpecific}}</label>
+
+            </div>
+            <div>
+                <input type="radio" style="vertical-align: sub;" name="nuOfclinicians" value="All"
+                    [(ngModel)]="numberOfClinicians" (change)="checkboxChange()"><label
+                    style=" margin-left: 7px;">{{'All' |
+                    translateOrgSpecific}}</label>
+
+            </div>
+        </div>
     </div>
-    <div class="row" *ngIf="hospital_orgtype_id == organizationTypeId || school_id == organizationTypeId || university_id == organizationTypeId">
+    <div class="row" *ngIf="showDetails && isuniversitySchool">
+        <div class="col-md-3 form-group required ">
+            <label class="control-label label-page" for="waitingRoomlevel">{{'NumberOfSocialWorkersAllowPerStudent' |
+                translateOrgSpecific}}</label>
+        </div>
+        <div class="col-md-6 form-group" style="font-size: 14px !important;">
+            <div class="fl" style="margin-right: 10px;">
+                <input type="radio" style="vertical-align: sub;" name="noOfsocialworker" value="One"
+                    [(ngModel)]="numberOfSocialWorkers"><label style=" margin-left: 7px;"> {{'One' |  translateOrgSpecific}}</label>
+
+            </div>
+            <div class="fl" style="margin-right: 10px;">
+                <input type="radio" style="vertical-align: sub;" name="noOfsocialworker" value="Multiple"
+                    [(ngModel)]="numberOfSocialWorkers"><label style=" margin-left: 7px;">
+                    {{'Multiple' |
+                    translateOrgSpecific}}
+                </label>
+
+            </div>
+            <div>
+                <input type="radio" style="vertical-align: sub;" name="noOfsocialworker" value="All"
+                    [(ngModel)]="numberOfSocialWorkers"><label style=" margin-left: 7px;">{{'All' |
+                    translateOrgSpecific}}</label>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="row"
+        *ngIf="hospital_orgtype_id == organizationTypeId || school_id == organizationTypeId || university_id == organizationTypeId">
         <div class="col-md-3 form-group required " *ngIf="showDetails">
             <label class="control-label label-page" for="waitingRoomlevel">{{'WaitingRoomLevel' |
                 translateOrgSpecific}}</label>
@@ -253,10 +309,10 @@
                 <button (click)="onCancel()" class="btn btn-sm btn-apportis-tertiary btn-cancel">{{'Cancel' |
                     translateOrgSpecific}}</button>
 
-               <button
+                <button
                     [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)) || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId ) || !organizationTypeId || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
-                    (click)="onOrgSave()" style="width:100px;"
-                    class="btn btn-sm btn-apportis-tertiary">{{'Save' | translateOrgSpecific}}</button>
+                    (click)="onOrgSave()" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">{{'Save' |
+                    translateOrgSpecific}}</button>
 
 
             </div>

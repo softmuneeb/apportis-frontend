@@ -105,6 +105,7 @@ export class EditUserComponent implements OnInit {
   }
 
   showRoleSelect() {
+
     if (this.userInfo.roleId === undefined || this.userInfo.roleId === null) {
       this.showClinicField = false;
       this.showTimeZoneField = false;
@@ -134,7 +135,7 @@ export class EditUserComponent implements OnInit {
         }
       );
     }
-    else if (strRoleName == this.orgSpecificPipe.transform(Role.Clinician)) {
+    else if (strRoleName == this.orgSpecificPipe.transform(Role.Clinician) || strRoleName == this.orgSpecificPipe.transform(Role.SocialWorker)) {
       this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;

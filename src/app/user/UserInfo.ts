@@ -49,4 +49,8 @@ export class UserInfo {
      clinic: number = 0;
      clinician: number = 0;
      checked: boolean;
+     //Social Worker
+     socialWorkers: number[];
+     socialWorker: number = 0;
+
 }

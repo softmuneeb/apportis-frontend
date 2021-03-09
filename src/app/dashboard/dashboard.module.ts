@@ -13,6 +13,7 @@ import { ThemeModule } from '../theme/theme.module';
 import { FamilyDashboardComponent } from './family-dashboard/family-dashboard.component';
 import { StaffDashboardComponent } from './staff-dashboard/staff-dashboard.component';
 import { RouterModule } from '@angular/router';
+import { SocialworkerdashboardComponent } from './socialworkerdashboard/socialworkerdashboard.component';
 
 
 
@@ -25,7 +26,8 @@ import { RouterModule } from '@angular/router';
         AnnouncementDisplayComponent,
         ClinicAdminDashboardComponent,
         FamilyDashboardComponent,
-        StaffDashboardComponent
+        StaffDashboardComponent,
+        SocialworkerdashboardComponent
     ],
     imports: [
         CommonModule,

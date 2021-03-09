@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { NotifierService } from 'angular-notifier';
+import { Role } from 'src/app/common';
 
 @Component({
     selector: 'app-appt-confirmation-popup',
@@ -46,7 +47,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         this.dialogRef.close('close');
     }
     public confirm() {
-
+debugger;
         let appt: any = {};
         appt.description = this.description;
         appt.slotId = this.appointmentService.AppointmentInfo.slotSizeId;
@@ -67,7 +68,7 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
           this.dialogRef.close('exists');
         }
         else{
-            if (this.translateOrgSpecific.transform(this.appointmentService.AppointmentInfo.role) == this.translateOrgSpecific.transform(Constants.Clinician)) {
+            if ((this.translateOrgSpecific.transform(this.appointmentService.AppointmentInfo.role) == this.translateOrgSpecific.transform(Constants.Clinician))||(this.translateOrgSpecific.transform(this.appointmentService.AppointmentInfo.role)==Role.SocialWorker)) {
                 this.appointmentService.createAppointment(appt).subscribe((data: any) => {
                     if (data && data.status == "exists") {
                         this.notifier.notify('error', this.translateOrgSpecific.transform("SelectedTimeSlotError"));

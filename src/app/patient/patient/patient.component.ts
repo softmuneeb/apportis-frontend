@@ -42,6 +42,7 @@ export class PatientComponent implements OnInit {
     timeZoneList: any[] = [];
     // for app user details
     appUserdata: any = [];
+    tempSw: any = [];
     role: string;
     isEnableClientMap: boolean = true;
     ClientLabel: string = Constants.Client;
@@ -52,6 +53,10 @@ export class PatientComponent implements OnInit {
     orgDetails: any;
     isAllowMultipleLocation: boolean = false;
     isAllowMultipleClinician: boolean = false;
+    isSocialWorkerMapped: boolean = false;
+    numberOfSocialWorkers: string;
+    socialWorkerList: any[] = [];
+    isUniversitySchool: boolean = false;
 
     constructor(private userService: UserService
         , private adminService: AdminService
@@ -96,6 +101,14 @@ export class PatientComponent implements OnInit {
         this.showClinics();
     }
 
+    getSocialWorkersList(clinics) {
+        this.patientService.getSocialWorkersList(clinics).subscribe((data: any) => {
+            if (data) {
+                this.socialWorkerList = data;
+            }
+        });
+
+    }
     getClinicList() {
         this.adminService.getClinicList().subscribe(
             (data: any) => {
@@ -105,41 +118,63 @@ export class PatientComponent implements OnInit {
 
     getOrganisationDetails() {
         this.orgService.getCurrentOrganizationDetails().subscribe(
-          (data: any) => {
-            this.orgDetails = data;
-            this.isAllowMultipleLocation = data.isAllowMultipleLocation ? data.isAllowMultipleLocation : false;
-            this.isAllowMultipleClinician = data.isAllowMultipleClinician ? data.isAllowMultipleClinician : false;
-          });
-      }
+            (data: any) => {
+                this.orgDetails = data;
+                this.isAllowMultipleLocation = data.isAllowMultipleLocation ? data.isAllowMultipleLocation : false;
+                this.isAllowMultipleClinician = data.isAllowMultipleClinician ? data.isAllowMultipleClinician : false;
+                this.isSocialWorkerMapped = data.numberOfSocialWorkers != Constants.All ? true : false;
+                this.numberOfSocialWorkers = data.numberOfSocialWorkers;
+                if (data.organizationType == Constants.School || data.organizationType == Constants.University)
+                    this.isUniversitySchool = true;
+                else
+                    this.isUniversitySchool = false;
+            });
+    }
 
     getPatientInfo() {
         this.patientService.getPatient(this.userId).subscribe((info: any) => {
-            this.orgService.getMappingClinicianList(info.clinics).subscribe((cinfo: any) => {
-                if (info) {
-                    this.clinicianList = cinfo;
-                    this.userInfo = info;
-                    if(info.clinics && info.clinics.length > 0){
-                        this.userInfo.clinic = info.clinics[0];
-                    }
-                    if(info.clinicians && info.clinicians.length > 0){
-                        this.userInfo.clinician = info.clinicians[0];
-                    }
-                }
-            });
+            if (info) {
+                this.orgService.getMappingClinicianList(info.clinics).subscribe((cinfo: any) => {
+                    if (cinfo) {
+                        if (this.isUniversitySchool) {
+                            this.patientService.getSocialWorkersList(info.clinics).subscribe((data: any) => {
+                                if (data) {
+                                    this.socialWorkerList = data;
+                                    this.clinicianList = cinfo;
+                                    this.userInfo = info;
+                                    if (info.clinics && info.clinics.length > 0) {
+                                        this.userInfo.clinic = info.clinics[0];
+                                    }
+                                    if (info.clinicians && info.clinicians.length > 0) {
+                                        this.userInfo.clinician = info.clinicians[0];
+                                    }
 
-            info.phone = this.tel.transform(info.phone);
-            this.addressInfo = info.address;
-            this.firstAddress = this.addressInfo.address1;
-            this.secondAddress = this.addressInfo.address2;
-            this.city = info.address.city;
-            this.state = this.addressInfo.state;
-            this.dob = info.dob;
-            this.familyRelationList = this.userInfo.relationDetail;
-            if (this.addressInfo.zip != null && this.addressInfo.zip != undefined && this.addressInfo.zip.length > 5) {
-                this.zip = this.addressInfo.zip.substring(0, 5);
-            }
-            else {
-                this.zip = this.addressInfo.zip;
+
+                                    if (info.socialWorkers.length > 0 && this.numberOfSocialWorkers == Constants.One) {
+                                        this.userInfo.socialWorker = info.socialWorkers[0];
+                                    }
+                                    if (info.socialWorkers.length > 0 && this.numberOfSocialWorkers == Constants.Multiple) {
+                                        this.userInfo.socialWorkers = info.socialWorkers;
+                                    }
+                                }
+                            });
+                        }
+                    }
+                });
+                info.phone = this.tel.transform(info.phone);
+                this.addressInfo = info.address;
+                this.firstAddress = this.addressInfo.address1;
+                this.secondAddress = this.addressInfo.address2;
+                this.city = info.address.city;
+                this.state = this.addressInfo.state;
+                this.dob = info.dob;
+                this.familyRelationList = this.userInfo.relationDetail;
+                if (this.addressInfo.zip != null && this.addressInfo.zip != undefined && this.addressInfo.zip.length > 5) {
+                    this.zip = this.addressInfo.zip.substring(0, 5);
+                }
+                else {
+                    this.zip = this.addressInfo.zip;
+                }
             }
         });
     }
@@ -194,7 +229,7 @@ export class PatientComponent implements OnInit {
                 });
             }
         }
-        else{
+        else {
             this.userInfo.clinics = [];
             this.userInfo.clinics.push(this.userInfo.clinic);
         }
@@ -217,7 +252,11 @@ export class PatientComponent implements OnInit {
                     this.userInfo.clinicians.push(element)
                 });
             }
+        if (this.isUniversitySchool && this.isSocialWorkerMapped && this.userInfo.socialWorker > 0) {
+
+            this.userInfo.socialWorkers = [this.userInfo.socialWorker]
         }
+
         this.submitted = true;
         if (this.userId > 0) {
             this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {
@@ -270,26 +309,30 @@ export class PatientComponent implements OnInit {
             }
             if (param.value.length > 0) {
                 this.GetMappingClinicianList(param.value);
+                this.getSocialWorkersList(param.value);
+
             }
             else {
                 this.clinicianList = [];
             }
         }
-        else{
-            let temp : any[]=[];
+        else {
+            let temp: any[] = [];
             if (param.clinicId > 0) {
                 temp.push(param.clinicId)
                 this.GetMappingClinicianList(temp);
+                this.getSocialWorkersList(temp);
+
             }
             else {
                 this.clinicianList = [];
             }
         }
-       
+
     }
 
 
-    GetMappingClinicianList(clinicIds) {        
+    GetMappingClinicianList(clinicIds) {
         this.orgService.getMappingClinicianList(clinicIds).subscribe((info: any) => {
             if (info) {
                 this.clinicianList = info;

@@ -14,10 +14,10 @@
                     <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="button" (click)="resendInvitation()"
                     *ngIf="!is_ActivePatientlist" [disabled]="invitationResendList.length == 0">
                     {{'Resend' | translateOrgSpecific}}</button>
-
-                <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/patient">
+<button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/patient" *ngIf="role != 'Social Worker'">
                     <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
                     {{ClientLabel}}</button>
+                    
             </div>
             <div class="col-md-1 " id="leftslide" style="font-size:18px;cursor: pointer;padding-top: 10px">
                 <img src="../../assets/filter.png" width="20px" height="20px" type="button" style="float: right;">
@@ -44,7 +44,7 @@
                                 <th scope="col" class="col1"> {{'FirstName' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col2">{{'LastName' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col3">{{'Email' | translateOrgSpecific}}</th>
-                                <th scope="col" class="col4 ">{{'Action' | translateOrgSpecific}}</th>
+                                <th scope="col" class="col4 "  *ngIf="role !='Social Worker'">{{'Action' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col5 " *ngIf="role == ClinicianLabel">{{'Notes' |
                                     translateOrgSpecific}}</th>
                             </tr>
@@ -55,7 +55,7 @@
                                 <td> {{pl.firstName}} </td>
                                 <td> {{pl.lastName}} </td>
                                 <td class="col3"> {{pl.email}} </td>
-                                <td>
+                                <td  *ngIf="role !='Social Worker'">
                                     <a title="Edit" class="grid-link" (click)="editUser(pl)">
                                         <span class="grid-icon"><i class="fas fa-edit mr-2"
                                                 aria-hidden="true"></i></span>

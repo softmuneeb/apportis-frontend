@@ -16,6 +16,7 @@ import { PatientCaseComponent } from 'src/app/common/patient-case/patient-case.c
 import { CasemanagerCasePopupComponent } from 'src/app/common/casemanager-case-popup/casemanager-case-popup.component';
 import { NotifierService } from 'angular-notifier';
 import { Title } from '@angular/platform-browser';
+import { Role } from 'src/app/common';
 
 @Component({
   selector: 'app-appointment',
@@ -273,7 +274,7 @@ export class AppointmentComponent implements OnInit {
     if (slotSize > 0 && this.selectedDate) {
 
       let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
-      if (this.role == Constants.Clinician || this.role == Constants.CaseManager) {
+      if (this.role == Constants.Clinician || this.role == Constants.CaseManager || this.role == Role.SocialWorker) {
         this.clinician = this.appUserId
       }
       let selectedDt = this.datepipe.transform(this.selectedDate, 'M/d/yy');
@@ -333,6 +334,8 @@ export class AppointmentComponent implements OnInit {
       this.appointmentService.AppointmentInfo.role = this.role;
       this.appointmentService.AppointmentInfo.isvirtual = this.isVirtual;
       this.clinicname = this.clinicList.filter(obj => obj.clinicId == this.clinicId);
+      this.appointmentService.AppointmentInfo.clinicianId = this.clinician;
+
 
       if (this.role == Constants.Patient || this.role == Constants.Participants || this.role == Constants.Cliadmin) {
         this.appointmentService.AppointmentInfo.clinicianId = this.clinician;
@@ -342,10 +345,11 @@ export class AppointmentComponent implements OnInit {
       else {
         this.clinicianName = "";
       }
+      debugger;
+
       let dialogReference = this.dialog.open(AppointmentConfirmationPopupComponent, {
         height: '300px',
         width: '600px',
-
         data: { isAdmin: this.is_admin, source: this.is_client, clinicName: this.clinicname[0].clinicName, clinicianName: this.clinicianName, caseIdList: this.caseIdList },
         disableClose: true
       });
@@ -401,7 +405,7 @@ export class AppointmentComponent implements OnInit {
 
   // get clinic appoinment types
   getClinicAppointmentType(event: any) {
-
+debugger;
     this.clinician = null;
     this.slotSizeId = null;
     this.typeId = null;
@@ -417,13 +421,15 @@ export class AppointmentComponent implements OnInit {
 
   //get clinician list
   clinicianList(clinicId, clinicianId) {
+    debugger;
     if (this.role == Constants.Patient || this.role == Constants.Participants) {    // set patient id for client create appoinments)
       this.patientId = 0;
     }
     if ((clinicId != null && clinicId != undefined) && (this.patientId != null && this.patientId != undefined)) {
       this.appointmentService.getClinicianList(clinicId, this.patientId).subscribe((data: any) => {
         if (this.is_client) {
-          this.clinicianlist = data.filter(obj => obj.isClientAppointmentBook == true)
+          // this.clinicianlist = data.filter(obj => obj.isClientAppointmentBook == true)
+          this.clinicianlist = data;
         }
         else {
           this.clinicianlist = data;

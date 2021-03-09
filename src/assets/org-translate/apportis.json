@@ -606,7 +606,14 @@
     "HelpTextMultipleLocation":" Checking this option will enable the clients to be mapped in multiple clinics",
     "HelpTextClientViSibility":"This option by default maps the clients to all the clinicians in all clinics. Uncheck this option to assign clients to specific clinicians",
     "HelpTextMultipleClinician":"Checking this option will enable the clients to be mapped with multiple clinicians",
-    "MultipleInvitationResendConfirmation": "Are you sure you want to resend invitation?"
+    "MultipleInvitationResendConfirmation": "Are you sure you want to resend invitation?",
+    "HelpTextMultipleClinician":"Checking this option will enable the clients to be mapped with multiple clinicians under different clinics",
+    "Social Worker":"Social Worker",
+    "NumberOfCliniciansAllowPerStudent":"Number of clinicians allowed per client?",
+    "Multiple":"Multiple",
+    "One":"One",
+    "NumberOfSocialWorkersAllowPerStudent":"Number of social workers allowed per student?",
+    "SocialWorker":"Social Worker"
 
 
 }

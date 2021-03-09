@@ -158,6 +158,22 @@
                     </ejs-dropdownlist>
                 </div>
             </div>
+            <div class="row" *ngIf="isSocialWorkerMapped">
+                <div class="col-md-2 form-group required">
+                    <label class="control-label label-page" for="socialworker">{{ 'SocialWorker' | translateOrgSpecific }}</label>
+                </div>
+                <div class="col-md-4 form-group required" *ngIf="numberOfSocialWorkers == 'Multiple'">
+                    <multi-select-dropdown [valueField]="'socialWorkerId'" #socialworker="ngModel" name="socialworker"
+                        [textField]="'socialWorkerName'" [dataSource]="socialWorkerList" [showSelectAll]="true"
+                        [(ngModel)]="userInfo.socialWorkers"> 
+                    </multi-select-dropdown>
+                </div>
+                <div class="col-md-4 form-group required" *ngIf="numberOfSocialWorkers == 'One'">
+                    <ejs-dropdownlist  #socialworker="ngModel" name="socialworker" [dataSource]='socialWorkerList'
+                        [fields]="{text: 'socialWorkerName', value: 'socialWorkerId'}" [(ngModel)]="userInfo.socialWorker">                        
+                    </ejs-dropdownlist>
+                </div>
+            </div>
 
             <div class="row" *ngIf="isOrgAdmin">
                 <div class="col-md-2 form-group ">
@@ -178,7 +194,7 @@
                             routerLink="/app/patient/list">{{ 'Cancel' | translateOrgSpecific }}</button>    
                         <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
                             (click)="savePatient(); "
-                            [disabled]="!userform.form.valid || (isEnableClientMap && role != ClinicianLabel && (!userInfo.clinicians && !userInfo.clinician)) || (!userInfo.clinics && !userInfo.clinic)">{{ 'Save' | translateOrgSpecific }}</button>
+                            [disabled]="!userform.form.valid || (isEnableClientMap && role != ClinicianLabel && (!userInfo.clinicians && !userInfo.clinician)) || (!userInfo.clinics && !userInfo.clinic) || ( isUniversitySchool && isSocialWorkerMapped && (!userInfo.socialWorkers && !userInfo.socialWorker))">{{ 'Save' | translateOrgSpecific }}</button>
                     </div>
                 </div>    
             </div>

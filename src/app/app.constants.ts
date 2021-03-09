@@ -89,4 +89,10 @@ export class Constants {
 
     // Title
     public static ApportisTitle = " | Apportis";
+
+    //Multiple Clinician Values
+    public static Multiple = "Multiple";
+    public static One = "One";
+
+
 }

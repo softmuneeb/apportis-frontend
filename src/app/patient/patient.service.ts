@@ -272,4 +272,9 @@ export class PatientService {
             keepalive: true
         })
     }
+
+    public getSocialWorkersList(clinicIds) {
+        return this.http.get(this.baseUrl + '/patient/socialworker/list?clinicIds='+clinicIds);
+    }
+
 }

@@ -6,6 +6,7 @@ import { ClinicAdminDashboardComponent } from './clinic-admin-dashboard/clinic-a
 import { OrganizationAdminDashboardComponent } from './organization-admin-dashboard/organization-admin-dashboard.component';
 import { FamilyDashboardComponent } from './family-dashboard/family-dashboard.component';
 import { StaffDashboardComponent } from './staff-dashboard/staff-dashboard.component';
+import { SocialworkerdashboardComponent } from './socialworkerdashboard/socialworkerdashboard.component';
 
 export const dashboardRoutes: Routes = [
     {
@@ -17,6 +18,7 @@ export const dashboardRoutes: Routes = [
             { path: 'orgadmin', component: OrganizationAdminDashboardComponent },
             { path: 'family', component: FamilyDashboardComponent },
             { path: 'staff', component: StaffDashboardComponent },
+            { path: 'socialworker', component: SocialworkerdashboardComponent },
 
         ]
     }
