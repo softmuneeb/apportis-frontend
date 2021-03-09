@@ -11,38 +11,7 @@
         [fields]="{ text: 'clinicName', value: 'clinicId' }" [placeholder]=clinicLabelPlaceHolder
         (change)="onClinicChange($event)"></ejs-dropdownlist>
         <label class="error-label" *ngIf="is_error && !patientCheckinData.clinicId">*
-          {{'PleaseChooseClinic' | translateOrgSpecific}} </label>
-      <div style="padding-top: 10px;">
-        <div *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && clinicScheduleInfo.scheduleTime">
-          <div>
-            <label [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} - Available hrs
-              {{clinicScheduleInfo.scheduleTime}} today</label>
-          </div>
-        </div>
-
-        <div *ngIf="clinicScheduleInfo && !clinicScheduleInfo.clinicStatus">
-          <div>
-            <label class="Closed">{{'NotAvailableToday' | translateOrgSpecific}}</label>
-          </div>
-        </div>
-
-        <div
-          *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && !isHoliday && !clinicScheduleInfo.scheduleTime ">
-          <div>
-            <label><label [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} -
-                {{'AvailableFullHours' | translateOrgSpecific}}</label></label>
-          </div>
-        </div>
-
-        <div *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && isHoliday">
-          <div>
-            <label><label [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} -
-                {{'HolidayToday' | translateOrgSpecific}}</label></label>
-          </div>
-        </div>
-      </div>
-
-     
+          {{'PleaseChooseClinic' | translateOrgSpecific}} </label>     
     </div>
     <div class="col-md-3" *ngIf="is_clinician_level_waiting_room">
       <label>{{ 'Clinician' | translateOrgSpecific }}:</label>
@@ -57,15 +26,60 @@
         <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="checkIn();" [disabled]="btnDisable"
           type="reset">{{'CheckIn' | translateOrgSpecific}}</button>
       </div>
+    </div>
+  </div>
 
+  <div class="row" *ngIf="clinicScheduleInfo && !is_availabel_checkininfo" style="padding-top: 30px;">
+    <div class="col-md-6">
+      <div>
+        <table class="table table-striped table-sm">
+          <thead>
+            <tr>
+              <th scope="col">{{'GeneralHours' | translateOrgSpecific}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let list of clinicScheduleInfo.generalHours; index as i">
+              <td>{{list}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
+    <div class="col-md-6">
+      <div>
+        <table class="table table-striped table-sm">
+          <thead>
+            <tr>
+              <th scope="col">{{'TodaysAvailability' | translateOrgSpecific}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && clinicScheduleInfo.scheduleTime">
+              <td><span [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} - Available
+                  hrs {{clinicScheduleInfo.scheduleTime}} today</span></td>
+            </tr>
+            <tr *ngIf="clinicScheduleInfo && !clinicScheduleInfo.clinicStatus">
+              <td><span class="Closed">{{'NotAvailableToday' | translateOrgSpecific}}</span></td>
+            </tr>
+            <tr
+              *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && !clinicScheduleInfo.scheduleTime && !isHoliday">
+              <td><span [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} -
+                  {{'AvailableFullHours' | translateOrgSpecific}}</span></td>
+            </tr>
+            <tr *ngIf="clinicScheduleInfo && clinicScheduleInfo.clinicStatus && isHoliday">
+              <td><span [ngClass]="clinicScheduleInfo.clinicStatus">{{clinicScheduleInfo.clinicStatus}} -
+                  {{'HolidayToday' | translateOrgSpecific}}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>      
+    </div>
   </div>
 
   <div class="row" *ngIf="is_availabel_checkininfo && !isCaseManagement">
-
     <div class="col-md-12">
-
       <div class="container-fluid  tabel-uniform-style">
         <table class="table table-striped table-sm">
           <thead>
@@ -104,8 +118,7 @@
                       {{ 'Clinician' | translateOrgSpecific }} is {{usercheckininfo.onlineStatus?usercheckininfo.onlineStatus:'Offline' | lowercase}}
                   </label>
               </div>
-              </div>
-           
+              </div>           
             </td>
           </tbody>
         </table>
@@ -113,11 +126,8 @@
           <label> {{'WaitingRoomIsEmpty' | translateOrgSpecific}}</label>
         </div>
       </div>
-
     </div>
   </div>
-
-
 </div>
 <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
   <div style="margin:12px;">
