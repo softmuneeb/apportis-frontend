@@ -14,10 +14,11 @@ export class FamilyService {
 
   constructor(private http: HttpClient, public datepipe: DatePipe) { }
 
-  getFamilyList(firstname: string, lastname: string) {
+  getFamilyList(firstname: string, lastname: string, status: string) {
     let formdata = new FormData();
     formdata.append('firstname', firstname);
     formdata.append('lastname', lastname);
+    formdata.append('status', status);
     return this.http.post(this.familyApiUrl + "/familylist", formdata);
   }
 

@@ -23,11 +23,12 @@ export class UserListComponent implements OnInit {
   firstName: string = '';
   lastName: string = '';
   role: string = '';
-  status: string = '';
+  status: string = Constants.Active;
   disColumn: boolean;
   public currentpage: any;
   public inactive_curPage: any;
   public active_curpage: any;
+  public delete_curPage: any;
   app_user_role: string;
   //Check and item for delete
   deleteConfirm: boolean = false;
@@ -41,6 +42,9 @@ export class UserListComponent implements OnInit {
   isOrgAdmin: boolean = false;
   is_ActiveUserlist: boolean = true;
   nameToResentInvitation:string;
+  selectAll: boolean = false;
+  invitationResendList: any[] =[];
+  showResendBtn: boolean = false;
 
   constructor(
     private userService: UserService
@@ -72,6 +76,9 @@ export class UserListComponent implements OnInit {
   }
 
   getUserList() {
+    this.userList = [];
+    this.selectAll = false;
+    this.invitationResendList = [];
     if (this.role == null || this.role == undefined || this.role == '0') {
       this.role = '';
     }
@@ -159,10 +166,8 @@ export class UserListComponent implements OnInit {
     this.deleteConfirm = false;
   }
 
-  resendInvitation(data) {
-    this.nameToResentInvitation=data.displayName +" ?";
+  resendInvitation() {
     this.resendInvitationConfirm = true;
-    this.userData = data;
   }
 
   cancelResend() {
@@ -170,13 +175,15 @@ export class UserListComponent implements OnInit {
   }
 
   resend() {
-    this.userService.resendInvitation(this.userData).subscribe(
+    this.userService.resendMultipleInvitation(this.invitationResendList).subscribe(
       (data: any) => {
         this.getUserList();
         if (data.status) {
           this.notifier.notify('success', this.orgSpecificPipe.transform("InvitationResendSuccessMessage"))
         }
         this.resendInvitationConfirm = false;
+        this.selectAll = false;
+        this.invitationResendList = [];
       }
     )
   }
@@ -219,23 +226,53 @@ export class UserListComponent implements OnInit {
   }
 
   onClick(tabName) {
+    // this.selectAll = false;
+    // this.invitationResendList = [];
+
     if (tabName == Constants.Active) {
-      this.is_ActiveUserlist = true;
+     this.showResendBtn = false;
+     this.status = tabName;
+      this.getUserList();
+    }
+    else if(tabName == Constants.Inactive){
+      this.showResendBtn = true;
+      this.status = tabName;
       this.getUserList();
     }
     else if (tabName == Constants.Deleted) {
-      this.is_ActiveUserlist = false;
+      this.showResendBtn = false;
+      this.status = null;
       this.getDeletedUserList();
     }
   }
 
   filterUserList() {
-    if (this.is_ActiveUserlist) {
+    if (this.status == Constants.Active || this.status == Constants.Inactive) {
       this.getUserList();
     }
     else {
       this.getDeletedUserList();
     }
+  }
+
+  checkBoxClick(data){
+    var totalSelected = 0;
+    this.userList.forEach(element => {
+      if (element.checked) {
+        totalSelected++;
+      }
+    });
+    this.selectAll = totalSelected === this.userList.length;
+    this.invitationResendList = this.userList.filter(obj => obj.checked == true);
+    return true;
+  }
+
+  onSelectAll() {
+    this.selectAll = !this.selectAll;
+    this.userList.forEach(element => {
+      element.checked = this.selectAll;
+    });
+    this.invitationResendList = this.userList.filter(obj => obj.checked == true);
   }
 
 }

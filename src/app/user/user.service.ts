@@ -185,9 +185,9 @@ export class UserService {
     return this.http.post(this.userApiUrl + '/TeleMedicineEnable?enable=' + enable, null);
   }
 
-  resendInvitation(user: any) {
-    return this.http.post(this.userApiUrl + "/resendInvitation", user);
-  }
+  // resendInvitation(user: any) {
+  //   return this.http.post(this.userApiUrl + "/resendInvitation", user);
+  // }
 
   resendMultipleInvitation(user: any) {
     return this.http.post(this.userApiUrl + "/multipleInvitationResend", user);

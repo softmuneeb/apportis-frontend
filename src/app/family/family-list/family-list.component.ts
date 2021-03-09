@@ -26,6 +26,11 @@ export class FamilyListComponent implements OnInit {
   public noAvailFamilyList: boolean;
   public currentpage: any;
   public nameToResentInvitation:string;
+  selectAll: boolean = false;
+  invitationResendList: any[] =[];
+  showResendBtn: boolean = false;
+  status: string = Constants.Active;
+  public inactive_curPage: any;
 
   constructor(private orgSpecificPipe: TranslateOrgSpecificPipe
     , private router: Router
@@ -44,32 +49,29 @@ export class FamilyListComponent implements OnInit {
 
   expandCollapse() {
     $(document).ready(function () {
-     
-
       $('#leftslide').click(function () {
         $("#navInfo").css("width", "25%");
         $("#navInfo").css("height", "99%");
         $("#videoInfo").css("width", "75%");
         $('#leftslide').hide();
         $("#rowbody").css("display", "block")
-        $("#rowheader").css("display", "block")
-        
+        $("#rowheader").css("display", "block")        
       });
       $('#rightslide').click(function () {
         $("#navInfo").css("width", "0%");
         $("#videoInfo").css("width", "100%");
         $('#leftslide').show();
         $("#rowheader").css("display", "none")
-        $("#rowbody").css("display", "none")
-       
+        $("#rowbody").css("display", "none")       
       });
-
     });
   }
 
 
   getFamilyList(){
-    this.familyService.getFamilyList(this.firstName, this.lastName).subscribe(
+    this.selectAll = false;
+    this.invitationResendList = [];
+    this.familyService.getFamilyList(this.firstName, this.lastName, this.status).subscribe(
       (data: any) => {
         this.familyList = data;
         this.noAvailFamilyList = this.familyList.length == 0 ? true : false;
@@ -93,7 +95,6 @@ export class FamilyListComponent implements OnInit {
         if (data.status == Constants.Success) {
           this.notifier.notify('success', this.orgSpecificPipe.transform("FamilyUserHasBeenDeleted"));
           this.getFamilyList();
-
         }
         this.deleteConfirm = false;
       }
@@ -101,7 +102,6 @@ export class FamilyListComponent implements OnInit {
   }
 
   confirmDelete(user: UserInfo) {
-
     this.delete_content_name="("+user.firstName+" "+user.lastName+") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = user;
@@ -112,10 +112,8 @@ export class FamilyListComponent implements OnInit {
   }
 
 
-  resendInvitation(data) {
-    this.nameToResentInvitation=data.firstName + " "+data.lastName + " ?";
+  resendInvitation() {
     this.resendInvitationConfirm = true;
-    this.userData = data;
   }
 
   cancelResend() {
@@ -123,16 +121,52 @@ export class FamilyListComponent implements OnInit {
   }
 
   resend() {
-
-    this.userService.resendInvitation(this.userData).subscribe(
+    this.userService.resendMultipleInvitation(this.invitationResendList).subscribe(
       (data: any) => {
         this.getFamilyList();
         if (data.status) {
           this.notifier.notify('success', this.orgSpecificPipe.transform("InvitationResendSuccessMessage"))
         }
         this.resendInvitationConfirm = false;
+        this.selectAll = false;
+        this.invitationResendList = [];
       }
     )
+  }
+
+  onTabClick(tabName) {
+    this.familyList = [];
+    if (tabName == Constants.Active) {
+     this.showResendBtn = false;
+     this.status = tabName;
+      this.getFamilyList();
+    }
+    else if(tabName == Constants.Inactive){
+      this.showResendBtn = true;
+      this.status = tabName;
+      this.getFamilyList();
+    }
+    
+  }
+
+  checkBoxClick(data){
+    var totalSelected = 0;
+    this.familyList.forEach(element => {
+      if (element.checked) {
+        totalSelected++;
+      }
+    });
+    this.selectAll = totalSelected === this.familyList.length;
+    this.invitationResendList = this.familyList.filter(obj => obj.checked == true);
+    return true;
+  }
+
+  onSelectAll() {
+    this.selectAll = !this.selectAll;
+    this.familyList.forEach(element => {
+      element.checked = this.selectAll;
+    });
+    this.invitationResendList = this.familyList.filter(obj => obj.checked == true);
   }
 
 }

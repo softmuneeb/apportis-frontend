@@ -48,4 +48,5 @@ export class UserInfo {
      // variable for clinic/clinician single dropdown
      clinic: number = 0;
      clinician: number = 0;
+     checked: boolean;
 }
