@@ -345,7 +345,7 @@ export class AppointmentComponent implements OnInit {
       else {
         this.clinicianName = "";
       }
-      debugger;
+      
 
       let dialogReference = this.dialog.open(AppointmentConfirmationPopupComponent, {
         height: '300px',
@@ -405,7 +405,7 @@ export class AppointmentComponent implements OnInit {
 
   // get clinic appoinment types
   getClinicAppointmentType(event: any) {
-debugger;
+
     this.clinician = null;
     this.slotSizeId = null;
     this.typeId = null;
@@ -421,7 +421,7 @@ debugger;
 
   //get clinician list
   clinicianList(clinicId, clinicianId) {
-    debugger;
+    
     if (this.role == Constants.Patient || this.role == Constants.Participants) {    // set patient id for client create appoinments)
       this.patientId = 0;
     }

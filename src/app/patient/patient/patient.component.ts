@@ -206,6 +206,7 @@ export class PatientComponent implements OnInit {
     }
 
     public savePatient() {
+        
         if (this.userInfo == null)
             this.userInfo = new UserInfo();
         this.userInfo.address = new AddressInfo();
@@ -233,6 +234,25 @@ export class PatientComponent implements OnInit {
             this.userInfo.clinics = [];
             this.userInfo.clinics.push(this.userInfo.clinic);
         }
+             if(this.isEnableClientMap){
+            if (this.role == this.ClinicianLabel) {
+                this.userInfo.clinicians = [this.appuserId];
+            }
+            else {  
+                if(this.isAllowMultipleClinician){
+                    this.userInfo.clinicians = this.userInfo.clinicians;
+                }
+                else{
+                    this.userInfo.clinicians = this.userInfo.clinician ? [this.userInfo.clinician] : undefined;
+                }
+                //this.userInfo.clinicians = this.isAllowMultipleClinician ? this.userInfo.clinicians : [this.userInfo.clinician];             
+            }
+            if (this.isAllowMultipleClinician && this.userInfo.cliniciansNotInAppUser != undefined && this.userInfo.cliniciansNotInAppUser.length > 0) {
+                this.userInfo.cliniciansNotInAppUser.forEach(element => {
+                    this.userInfo.clinicians.push(element)
+                });
+            }
+        }
 
         if (this.isEnableClientMap) {
             if (this.role == this.ClinicianLabel) {
@@ -252,6 +272,7 @@ export class PatientComponent implements OnInit {
                     this.userInfo.clinicians.push(element)
                 });
             }
+        }
             if (this.isUniversitySchool && this.isSocialWorkerMapped && this.userInfo.socialWorker > 0) {
 
                 this.userInfo.socialWorkers = [this.userInfo.socialWorker]
@@ -279,7 +300,7 @@ export class PatientComponent implements OnInit {
                 this.savePatients(this.userInfo);
             }
 
-        }
+        
     }
 
         savePatients(userInfo) {

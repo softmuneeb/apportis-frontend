@@ -107,7 +107,7 @@ export class TopMenuComponent implements OnInit {
             this.ResourceFilePath = info.resourceFilePath ? info.resourceFilePath : "";
             this.role = info.roles[0];
             ///get initialize the apportis connection
-            if (this.role == Role.Patient || this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Constants.Participants) {
+            if (this.role == Role.Patient ||this.role == Role.SocialWorker || this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Constants.Participants) {
               this.apportisService.iniitializeHub();
             }
             if (this.role == Role.Participants || this.role == Role.Patient) {
@@ -377,6 +377,7 @@ export class TopMenuComponent implements OnInit {
   }
 
   public emergencyChanged() {
+    
     if (this.apportisService.isConnected) {
       //set into session storage
       this.userService.setSessionItem(this.isReadyForEmergency.toString(), Constants.Available)
@@ -409,7 +410,7 @@ export class TopMenuComponent implements OnInit {
         }
 
       }
-      else if (this.userOrganizationType == Constants.Hospital_org) { // check organisation type  like hospital or opi
+      else if (this.userOrganizationType == Constants.Hospital_org || this.userOrganizationType == Constants.University || this.userOrganizationType == Constants.School ) { // check organisation type  like hospital or opi
 
         //check  telemedicine enable or not
         if (this.isReadyForEmergency) {
@@ -537,7 +538,7 @@ export class TopMenuComponent implements OnInit {
           this.isEnableDonation = data.isEnableDonation;
           this.paymentUrl = data.paymentUrl;
         }
-        if (this.role == Role.Clinician || this.role == Constants.CaseManager)
+        if (this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Role.SocialWorker)
           this.getPatientCount();
         if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (hospital)//
           this.is_hospital_organisation = true;
@@ -566,7 +567,7 @@ export class TopMenuComponent implements OnInit {
           this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;
         }
         //get initialize the apportis connection
-        if (this.role == Role.Patient || this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Constants.Participants) {
+        if (this.role == Role.Patient || this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Constants.Participants ||this.role == Role.SocialWorker) {
           this.getPatientCount();
         }
       }
@@ -595,7 +596,7 @@ export class TopMenuComponent implements OnInit {
   }
   //get waiting room queue size
   getPatientCount() {
-
+debugger
     this.waitingroomService.getPatientCount(this.waitingRoomlevel).subscribe((count: any) => {
       if (count) {
         if (count > 0 && this.userOrganizationType != Constants.Opi_org) {
