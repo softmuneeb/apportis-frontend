@@ -8,4 +8,5 @@ export class checkininfo {
     caseIdList: any;
     currentDt: any;
     timeZone:any;
+    is_social_worker: boolean;
 }

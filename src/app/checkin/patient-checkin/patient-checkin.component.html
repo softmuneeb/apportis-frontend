@@ -13,6 +13,16 @@
         <label class="error-label" *ngIf="is_error && !patientCheckinData.clinicId">*
           {{'PleaseChooseClinic' | translateOrgSpecific}} </label>     
     </div>
+
+    <div class="col-md-4 form-group" *ngIf="!is_clinician_level_waiting_room && isUniversity_Or_School" style="margin-top: 35px;">
+      <input id="clinician" type="radio" value="Clinician" name="user_role" [(ngModel)]="user_role">
+      <label style="padding-right: 10px;padding-left: 10px;">{{ 'Clinician' | translateOrgSpecific }}</label>
+      <input id="socialworker" type="radio" value="Social Worker" name="user_role" [(ngModel)]="user_role">
+      <label  style="padding-right: 10px;padding-left: 10px;">{{'SocialWorker' | translateOrgSpecific}}</label>
+    </div>
+
+
+
     <div class="col-md-3" *ngIf="is_clinician_level_waiting_room">
       <label>{{ 'Clinician' | translateOrgSpecific }}:</label>
       <ejs-dropdownlist [dataSource]='clinicianlist' [(ngModel)]="patientCheckinData.clinicianId"
@@ -21,7 +31,7 @@
       <label class="error-label" *ngIf="is_error && ! patientCheckinData.clinicianId">*
         {{'PleaseChooseClinician' | translateOrgSpecific}} </label>
     </div>
-    <div class="col-md-3">
+    <div class="col-md-2">
       <div style="padding-top: 35px;">
         <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="checkIn();" [disabled]="btnDisable"
           type="reset">{{'CheckIn' | translateOrgSpecific}}</button>

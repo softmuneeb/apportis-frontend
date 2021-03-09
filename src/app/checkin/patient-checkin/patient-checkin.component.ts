@@ -62,6 +62,8 @@ export class PatientCheckinComponent implements OnInit {
   btnDisable: boolean = false;
   isHoliday: boolean = false;
   private waitingRoomListUpdate: Subscription;
+  user_role: string = 'Clinician';
+  isUniversity_Or_School: boolean = false;
 
   constructor(private router: Router,
     private adminService: AdminService,
@@ -143,6 +145,9 @@ export class PatientCheckinComponent implements OnInit {
         if (data.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
           this.is_clinician_level_waiting_room = true;
         }
+        if(data.organizationType == Constants.University || data.organizationType == Constants.School){
+          this.isUniversity_Or_School = true;
+        }
         this.getUserdetails();
       });
   }
@@ -211,6 +216,7 @@ export class PatientCheckinComponent implements OnInit {
   checkIn() {
     this.patientCheckinData.patientId = this.appUserdata.apportisUserId;
     this.patientCheckinData.waitingRoomType = this.orgDetails.waitingRoomlevel;
+    this.patientCheckinData.is_social_worker = this.user_role == 'Social Worker' ? true : false;
     if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
       if ((this.patientCheckinData.clinicId != null && this.patientCheckinData.clinicId != undefined) && (this.patientCheckinData.clinicianId != null && this.patientCheckinData.clinicianId != undefined)) {
         this.saveCheckin();
