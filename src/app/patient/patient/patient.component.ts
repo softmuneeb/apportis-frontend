@@ -122,7 +122,12 @@ export class PatientComponent implements OnInit {
                 this.orgDetails = data;
                 this.isAllowMultipleLocation = data.isAllowMultipleLocation ? data.isAllowMultipleLocation : false;
                 this.isAllowMultipleClinician = data.isAllowMultipleClinician ? data.isAllowMultipleClinician : false;
-                this.isSocialWorkerMapped = data.numberOfSocialWorkers != Constants.All ? true : false;
+                if(data.numberOfSocialWorkers != "" && data.numberOfSocialWorkers != Constants.All){
+                    this.isSocialWorkerMapped = true;
+                }
+                else{
+                    this.isSocialWorkerMapped = false;
+                }
                 this.numberOfSocialWorkers = data.numberOfSocialWorkers;
                 if (data.organizationType == Constants.School || data.organizationType == Constants.University)
                     this.isUniversitySchool = true;
