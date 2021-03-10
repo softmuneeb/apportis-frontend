@@ -9,7 +9,7 @@ import { ClinicAdminAppointmentComponent } from "./clinic-admin-appointment/clin
     export const appointmentRoutes: Routes = [
     { path: 'list', component: AppointmentListComponent },
     { path: 'patientlist', component: PatientAppointmentListComponent},
-    { path: 'patientlist', component: PatientAppointmentListComponent},
+    { path: 'clinicadminlist', component: ClinicAdminAppointmentComponent},
     // { path: 'socialworkerlist', component: SocialWorkerAppointmentComponent},
     { path: '', component: AppointmentComponent },
     { path: 'info/:id', component: AppointmentComponent },
