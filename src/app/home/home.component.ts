@@ -86,6 +86,7 @@ export class HomeComponent implements OnInit {
             this.confirmPopupInfo.appointmentId = data.appointmentId;
             this.confirmPopupInfo.isReconnect = false;
             this.confirmPopupInfo.timerOff = false;
+            this.role=data.roleName;
             if (this.apportisHubservice.isConnected) {
               navigator.geolocation.getCurrentPosition(this.geoPosition.bind(this), () => {
                 this.geoPosition(null);
@@ -296,7 +297,6 @@ export class HomeComponent implements OnInit {
     }
     var _this = this
     this.userService.CurrentUser = userInfo;
-    this.role=userInfo.roles[0];
     if (userInfo.isCaseManagement) {
       this.ClientLabel = Constants.Participants;
       this.ClinicianLabel = Constants.CaseManager;
@@ -701,10 +701,10 @@ export class HomeComponent implements OnInit {
     if (!isSessionSame) {
       modalRef = this.modalService.open(ConfirmBoxComponent, this.modalOption);
       if (this.confirmPopupInfo.isReconnect) {
-        modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform(this.ClinicianLabel) + ' (' + this.confirmPopupInfo.clinicianName + ') has been trying to reconnect you for the appointment scheduled at ' + this.datepipe.transform(new Date(this.confirmPopupInfo.appointmentDt), 'MMM d, y h:mm:ss a') + '.Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
+        modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform(this.role) + ' (' + this.confirmPopupInfo.clinicianName + ') has been trying to reconnect you for the appointment scheduled at ' + this.datepipe.transform(new Date(this.confirmPopupInfo.appointmentDt), 'MMM d, y h:mm:ss a') + '.Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
       }
       else {
-        modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform("YouHaveAnAppointmentScheduledAt") + ' ' + this.datepipe.transform(new Date(this.confirmPopupInfo.appointmentDt), 'MMM d, y h:mm:ss a') + '.' + this.translateOrgSpecific.transform(this.ClinicianLabel) + ' (' + this.confirmPopupInfo.clinicianName + ') has checked in. Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
+        modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform("YouHaveAnAppointmentScheduledAt") + ' ' + this.datepipe.transform(new Date(this.confirmPopupInfo.appointmentDt), 'MMM d, y h:mm:ss a') + '.' + this.translateOrgSpecific.transform(this.role) + ' (' + this.confirmPopupInfo.clinicianName + ') has checked in. Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
       }
       this.modelReference.push({ model: modalRef, userId: this.confirmPopupInfo.clinicianId });
       // after popup close

@@ -280,6 +280,7 @@ export class PatientCheckinComponent implements OnInit {
     if (this.clinicList.length > 0) {
       this.patientCheckinData.clinicId = this.clinicList[0].clinicId;
     }
+    this.user_role=Constants.Clinician;
   }
 
   leaveroom(id) {
