@@ -70,7 +70,8 @@ export class AppComponent implements OnInit {
     //reading jason
     var json = Constants.Apportis;
     if (this.userService.CurrentUser != undefined && this.userService.CurrentUser.resourceFilePath != undefined && this.userService.CurrentUser.resourceFilePath != "") {
-        json = this.userService.CurrentUser.resourceFilePath;
+      if(this.userService.CurrentUser.resourceFilePath!=undefined)  
+       json = this.userService.CurrentUser.resourceFilePath;
       this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
         this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
       });
@@ -78,7 +79,8 @@ export class AppComponent implements OnInit {
     else {
       var cname = { "cname": this.url }
       this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
-        json = res.resourceFilePath;
+        if(res.resourceFilePath!=undefined)
+           json = res.resourceFilePath;
         this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
           this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
         });
