@@ -77,6 +77,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
     isRefreshed = false;
     isTimer: any;
     counterDate: any;
+    role_sw_or_cli:string;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -138,10 +139,17 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 }
                 if (params['clinicianId'] != 'undefined' && params['clinicianId'] != undefined) {
                     this.clinicainId = params['clinicianId'];
-                    this.initialize(params['invitation'],params['token'],params['sessionId']);
+                    this.userService.getRolenameByUserId(this.clinicainId).subscribe(
+                        (info: any) => {
+                          this.role_sw_or_cli = info[0];
+                          this.initialize(params['invitation'],params['token'],params['sessionId'],this.role_sw_or_cli);
+
+                        });
+
+                    
                 }
                 else{
-                    this.initialize(params['invitation'],params['token'],params['sessionId']);
+                    this.initialize(params['invitation'],params['token'],params['sessionId'],Constants.Clinician);
                 }
             }
             else {
@@ -159,7 +167,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
         };
     }
 
-    initialize(invitation,token,sessionId){
+    initialize(invitation,token,sessionId,roleName){
         var _this = this;
         if (invitation != undefined && invitation) {
             //connected to signlar for invited user
@@ -184,7 +192,14 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                         this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any, host: any) => {
                                             this.apportisHubService.connection.off('MeetingDisconnect');
                                             if (objResult) {
-                                                this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(host) + " ");
+                                                if(roleName == Role.SocialWorker){
+                                                    this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(Role.SocialWorker) + " ");
+
+                                                }
+                                                else{
+                                                    this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(host) + " ");
+
+                                                }
                                                 this.ConfirmClose();
                                             }
                                         });
@@ -194,7 +209,17 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                 this.apportisHubService.connection.on('BrowserClose', (objResult: any) => {
                                     this.apportisHubService.connection.off('BrowserClose');
                                     if (objResult) {
-                                        this.notifier.notify('error', this.orgSpecific.transform("ClinicianBrowserCloseMessage"));
+
+                                        if(roleName == Role.SocialWorker){
+                                            this.notifier.notify('error', this.orgSpecific.transform("SocialWorkerBrowserCloseMessage"));
+
+                                        }
+                                        else{
+                                            this.notifier.notify('error', this.orgSpecific.transform("ClinicianBrowserCloseMessage"));
+
+                                        }
+
+
                                     }
                                 });
                             }
@@ -241,7 +266,17 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 if (obj) {
                     if (this.s_id > 0)
                         this.userService.setSessionStorageItem("0", "SessionId");
-                    this.notifier.notify('error', this.orgSpecific.transform("ClinicianSnoozedTheCall"));
+                    
+                        if(roleName == Role.SocialWorker){
+                            this.notifier.notify('error', this.orgSpecific.transform("SocialWorkerSnoozedTheCall"));
+
+                        }
+                        else{
+                            this.notifier.notify('error', this.orgSpecific.transform("ClinicianSnoozedTheCall"));
+
+                        }
+
+
                     if (this.publisher)
                         this.publisher.sessionDisconnect();
                     setTimeout(() => {
@@ -254,14 +289,30 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 if (objResult) {
                     this.meetingdisconnected = true;
                     this.isRefreshed = true;
-                    this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(host));
+                    if(roleName == Role.SocialWorker){
+                        this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(Role.SocialWorker));
+
+                    }
+                    else{
+                        this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(host));
+
+                    }
+
                     this.ConfirmClose();
                 }
             });
             this.apportisHubService.connection.on('BrowserClose', (objResult: any) => {
                 this.apportisHubService.connection.off('BrowserClose');
                 if (objResult && !this.isRefreshed) {
-                    this.notifier.notify('error', this.orgSpecific.transform("ClinicianBrowserCloseMessage"));
+
+                    if(roleName == Role.SocialWorker){
+
+                    this.notifier.notify('error', this.orgSpecific.transform("SocialWorkerBrowserCloseMessage"));
+                    }
+                    else{
+                        this.notifier.notify('error', this.orgSpecific.transform("ClinicianBrowserCloseMessage"));
+
+                    }
                 }
             });
             this.apportisHubService.connection.on('NoResponse', (objResult: any, isAppointment: any) => {
@@ -270,7 +321,16 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 if (objResult) {
                     if (this.s_id > 0)
                         this.userService.setSessionStorageItem("0", "SessionId");
-                    this.notifier.notify('error', this.orgSpecific.transform("ClinicianNotResponseMsg"));
+
+                    if(roleName == Role.SocialWorker){
+
+                        this.notifier.notify('error', this.orgSpecific.transform("SocialWorkerNotResponseMsg"));
+                    }
+                        else{
+                            this.notifier.notify('error', this.orgSpecific.transform("ClinicianNotResponseMsg"));
+    
+                        }
+
                     if (this.publisher)
                         this.publisher.sessionDisconnect();
                     setTimeout(() => {

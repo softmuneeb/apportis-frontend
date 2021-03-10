@@ -398,4 +398,8 @@ export class UserService {
     }
   }
 
+  getRolenameByUserId(id: number): any {
+    return this.http.get(this.userApiUrl + "/getroleName/" + id);
+  }
+
 }

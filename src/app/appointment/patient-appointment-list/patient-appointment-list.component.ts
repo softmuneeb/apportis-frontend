@@ -22,7 +22,7 @@ declare var $: any;
   styleUrls: ['./patient-appointment-list.component.css']
 })
 export class PatientAppointmentListComponent implements OnInit {
-  public apptList: any[]=[];
+  public apptList: any[] = [];
   public noAvailAppointment: boolean;
   private browserType;
   private ipAddress;
@@ -102,7 +102,7 @@ export class PatientAppointmentListComponent implements OnInit {
   getUserRole() {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
-        debugger
+
         this.role = info.roles[0];
         if (this.role == Constants.Patient || this.role == Constants.Participants) {
           this.adminService.getClinicList().subscribe(

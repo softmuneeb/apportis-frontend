@@ -116,6 +116,7 @@ export class HomeComponent implements OnInit {
           this.confirmPopupInfo.timerOff = false;
           this.confirmPopupInfo.latitude = objAppt.latitude;
           this.confirmPopupInfo.longitude = objAppt.longitude;
+          
           if (this.checkSameSession(dbSessionId, this.ClinicianLabel) == false) {
             let modalRef = null;
             this.setUpModel();
@@ -162,12 +163,12 @@ export class HomeComponent implements OnInit {
         });
         //
         ///clinician disconnected
-        this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any, isAppointment: any, sessionId: any, userId: any) => {
+        this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any, isAppointment: any, sessionId: any, userId: any,roleName:any) => {
           if (objResult) {
             this.modelReference.forEach(element => {
               if (element.userId == userId) {
                 element.model.close();
-                this.notifier.notify('error', "Your call is being disconnected, " + this.translateOrgSpecific.transform(this.ClinicianLabel) + " will again try to reach you after sometimes");
+                this.notifier.notify('error', "Your call is being disconnected, " + this.translateOrgSpecific.transform(roleName) + " will again try to reach you after sometimes");
               }
             })
             this.modelReference = this.modelReference.filter(x => x.userId != userId);
@@ -236,7 +237,7 @@ export class HomeComponent implements OnInit {
 
         //clinician trying to reconnect
         this.apportisHubservice.connection.on('clinicianReconnectToPatientAppointment', (sessionId: any
-          , patientId: any, clinicianId: any, clinicianName: any, dbSessionId: any, objappt: any) => {
+          , patientId: any, clinicianId: any, clinicianName: any, dbSessionId: any, objappt: any,roleName:any) => {
           var currentUrl = this.router.url;
           this.confirmPopupInfo = new ConfirmPopupInfo();
           this.confirmPopupInfo.sessionId = sessionId;
@@ -248,6 +249,7 @@ export class HomeComponent implements OnInit {
           this.confirmPopupInfo.dbSessionId = dbSessionId;
           this.confirmPopupInfo.isReconnect = true;
           this.confirmPopupInfo.timerOff = false;
+          this.role=roleName;
           if (this.apportisHubservice.isConnected) {
             navigator.geolocation.getCurrentPosition(this.geoPosition.bind(this), () => {
               this.geoPosition(null);
@@ -577,7 +579,7 @@ export class HomeComponent implements OnInit {
 
   clinicianCheckedInWaitingRoom() {
 
-    this.apportisHubservice.connection.on('clinicianCheckedInWaitingRoom', (sessionId: any, patientId: any, clinicianId: any, clinicianName: any, waitingRoomId: any) => {
+    this.apportisHubservice.connection.on('clinicianCheckedInWaitingRoom', (sessionId: any, patientId: any, clinicianId: any, clinicianName: any, waitingRoomId: any,roleName:any) => {
       this.confirmPopupInfo = new ConfirmPopupInfo();
       this.confirmPopupInfo.sessionId = sessionId;
       this.confirmPopupInfo.clinicianId = clinicianId;
@@ -586,6 +588,7 @@ export class HomeComponent implements OnInit {
       this.confirmPopupInfo.patientId = patientId;
       this.confirmPopupInfo.isReconnect = false;
       this.confirmPopupInfo.timerOff = false;
+      this.role=roleName;
       if (this.apportisHubservice.isConnected) {
         navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
           this.getposition(null);
@@ -598,7 +601,7 @@ export class HomeComponent implements OnInit {
 
 
     ///reconnect session
-    this.apportisHubservice.connection.on('clinicianReconnectWaitingRoom', (sessionId: any, patientId: any, clinicianId: any, clinicianName: any, waitingRoomId: any, dbSessionId: any) => {
+    this.apportisHubservice.connection.on('clinicianReconnectWaitingRoom', (sessionId: any, patientId: any, clinicianId: any, clinicianName: any, waitingRoomId: any, dbSessionId: any,roleName:any) => {
       var currentUrl = this.router.url;
       this.confirmPopupInfo = new ConfirmPopupInfo();
       this.confirmPopupInfo.isReconnect = true;
@@ -609,7 +612,7 @@ export class HomeComponent implements OnInit {
       this.confirmPopupInfo.patientId = patientId;
       this.confirmPopupInfo.dbSessionId = dbSessionId;
       this.confirmPopupInfo.timerOff = false;
-
+this.role=roleName;
       if (this.apportisHubservice.isConnected) {
         navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
           this.getposition(null);
@@ -642,10 +645,10 @@ export class HomeComponent implements OnInit {
     if (!isSessionSame) {
       modalRef = this.modalService.open(ConfirmBoxComponent, this.modalOption);
       if (this.confirmPopupInfo.isReconnect) {
-        modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform(this.ClinicianLabel) + ' (' + this.confirmPopupInfo.clinicianName + ') has been trying to reconnect you to the waiting room. Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
+        modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform(this.role) + ' (' + this.confirmPopupInfo.clinicianName + ') has been trying to reconnect you to the waiting room. Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
       }
       else {
-        modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform(this.ClinicianLabel) + ' (' + this.confirmPopupInfo.clinicianName + ') has been checked in to the waiting room. Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
+        modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform(this.role) + ' (' + this.confirmPopupInfo.clinicianName + ') has been checked in to the waiting room. Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
       }
 
       this.modelReference.push({ model: modalRef, userId: this.confirmPopupInfo.clinicianId });
