@@ -114,9 +114,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 /// Update user status
                 this.userService.updateUserConnection().subscribe((info: any) => {
                 });
-                if (params['clinicianId'] != 'undefined' && params['clinicianId'] != undefined) {
-                    this.clinicainId = params['clinicianId'];
-                }
+               
                 if (params['waitingroomId'] != 'undefined' && params['waitingroomId'] != undefined) {
                     this.waitingRoomId = params['waitingroomId'];
                 }
@@ -138,202 +136,13 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 else {
                     this.name = "";
                 }
-                if (params['invitation'] != undefined && params['invitation']) {
-                    //connected to signlar for invited user
-                    if (!this.apportisHubService.isConnected) {
-                        this.apportisHubService.iniitializeHub(false);
-                    }
-                    if (params['token'] != undefined && params['token']) {
-                        this.tokenId = params['token'];
-                        this.patientService.validatetoken(params['token']).subscribe(data => {
-                            this.invitation = true;
-                            this.isPatient = false;
-                            this.isAnonymous = false;
-                            let connected: any;
-                            connected = this.apportisHubService.connected.subscribe((status) => {
-                                if (status && this.apportisHubService.connection) {
-                                    if (this.apportisHubService.connection && this.apportisHubService.isConnected) {
-                                        this.apportisHubService.sendMessage('GetConnectionId');
-                                        this.apportisHubService.connection.on('ConnectionId', (id) => {
-                                            this.apportisHubService.connection.off('ConnectionId');
-                                            this.patientService.updateInvitation(id, params['token']).subscribe(data => {
-                                                //notify for meeting disconnecting
-                                                this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any, host: any) => {
-                                                    this.apportisHubService.connection.off('MeetingDisconnect');
-                                                    if (objResult) {
-                                                        this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(host) + " ");
-                                                        this.ConfirmClose();
-                                                    }
-                                                });
-
-                                            })
-                                        });
-                                        this.apportisHubService.connection.on('BrowserClose', (objResult: any) => {
-                                            this.apportisHubService.connection.off('BrowserClose');
-                                            if (objResult) {
-                                                this.notifier.notify('error', this.orgSpecific.transform("ClinicianBrowserCloseMessage"));
-                                            }
-                                        });
-                                    }
-                                }
-
-                            });
-                        },
-                            (err: HttpErrorResponse) => {
-                                this.publisher.sessionDisconnect();
-                                window.location.replace('/error');
-                            }
-                        )
-
-                    } else {
-                        this.publisher.sessionDisconnect();
-                        window.location.replace('/error');
-                    }
+                if (params['clinicianId'] != 'undefined' && params['clinicianId'] != undefined) {
+                    this.clinicainId = params['clinicianId'];
+                    this.initialize(params['invitation'],params['token'],params['sessionId']);
                 }
-                else {
-                    if (this.userService.CurrentUser) {
-                        if ((this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1)) {
-                        }
-                        else if ((this.userService.CurrentUser.roles.indexOf(Role.Patient) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.Participants) > -1)) {
-                            this.isPatient = true;
-                        }
-                    }
-                    else {
-                        this.isAnonymous = true;
-                    }
+                else{
+                    this.initialize(params['invitation'],params['token'],params['sessionId']);
                 }
-                if (this.apportisHubService.isConnected) {
-                    this.apportisHubService.connection.on('SessionCode', (code: any, clinicianId: any) => {
-                        this.s_id = code;
-                        //set db sessionId into 
-                        this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
-                        this.clinicainId = clinicianId;
-                    });
-                }
-                ///clinician snooze the call
-                if (this.apportisHubService.isConnected) {
-                    this.apportisHubService.connection.on('clinicianSnoozeAppointment', (obj: any) => {
-                        this.apportisHubService.connection.off('clinicianSnoozeAppointment');
-                        this.isRefreshed = true;
-                        if (obj) {
-                            if (this.s_id > 0)
-                                this.userService.setSessionStorageItem("0", "SessionId");
-                            this.notifier.notify('error', this.orgSpecific.transform("ClinicianSnoozedTheCall"));
-                            if (this.publisher)
-                                this.publisher.sessionDisconnect();
-                            setTimeout(() => {
-                                window.location.replace('/app/dashboard/patient');
-                            }, 3000);
-                        }
-                    });
-                    this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any, host: any) => {
-                        this.apportisHubService.connection.off('MeetingDisconnect');
-                        if (objResult) {
-                            this.meetingdisconnected = true;
-                            this.isRefreshed = true;
-                            this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(host));
-                            this.ConfirmClose();
-                        }
-                    });
-                    this.apportisHubService.connection.on('BrowserClose', (objResult: any) => {
-                        this.apportisHubService.connection.off('BrowserClose');
-                        if (objResult && !this.isRefreshed) {
-                            this.notifier.notify('error', this.orgSpecific.transform("ClinicianBrowserCloseMessage"));
-                        }
-                    });
-                    this.apportisHubService.connection.on('NoResponse', (objResult: any, isAppointment: any) => {
-                        this.apportisHubService.connection.off('NoResponse');
-                        this.isRefreshed = true;
-                        if (objResult) {
-                            if (this.s_id > 0)
-                                this.userService.setSessionStorageItem("0", "SessionId");
-                            this.notifier.notify('error', this.orgSpecific.transform("ClinicianNotResponseMsg"));
-                            if (this.publisher)
-                                this.publisher.sessionDisconnect();
-                            setTimeout(() => {
-                                window.location.replace('/app/dashboard/patient');
-                            }, 3000);
-                        }
-                    });
-                }
-                this.tokboxService.getToken(params['sessionId']).subscribe((info: any) => {
-                    this.tokboxService.initSession(info.token).then((session: OT.Session) => {
-                        this.session = session;
-                        this.session.on('streamCreated', (event) => {
-                            if (this.invitation) {
-                                if (params['token'] != undefined && params['token']) {
-                                    this.tokenId = params['token'];
-                                    this.patientService.validatetoken(params['token']).subscribe(data => {
-                                        this.invitation = true;
-                                        this.isPatient = false;
-                                        this.isAnonymous = false;
-                                    },
-                                        (err: HttpErrorResponse) => {
-                                            window.location.replace('/error');
-                                        }
-                                    )
-                                }
-                                else {
-                                    window.location.replace('/error');
-                                }
-                            }
-                            this.enableWaitingSign = false;
-                            this.streams.push(event.stream);
-                            this.localStream = event.stream;
-                            //set the layout
-                            var layoutContainer = document.getElementById("layoutContainer");
-                            // Initialize the layout container and get a reference to the layout method
-                            this.layout = initLayoutContainer(layoutContainer, options).layout;
-                            this.subscriber = this.session.subscribe(event.stream,
-                                layoutContainer, {
-                                insertMode: "append"
-                            }, (err) => {
-                                if (err) {
-                                    console.log(err.message);
-                                    //  alert(err.message);
-                                }
-                            });
-                            this.layout();
-                            if (!this.changeDetectorRef['destroyed']) {
-                                this.changeDetectorRef.detectChanges();
-                            }
-                        });
-                        // this.session.on("sessionDisconnected", (event) => {
-                        //     _this.publisher.disconnect();
-                        //     setTimeout(() => {
-                        //         _this.redirect();
-                        //     }, 3000);
-                        // });
-                        this.session.on({
-                            sessionReconnecting: function (event) {
-                                _this.notifier.notify('error', 'Your internet connection is too slow! Attempting to reconnect automatically');
-                            },
-                            sessionReconnected: function (event) {
-                                _this.notifier.notify('success', 'Reconnected to the session');
-                            },
-                        });
-                        this.session.on('streamDestroyed', (event) => {
-                            if (event.reason === 'networkDisconnected') {
-                                _this.notifier.notify('error', 'User lost their internet connection,please stay on the same window until they rejoin, or disconnect the call');
-                            }
-                            _this.flexlayout();
-                        });
-                        // this.session.on('sessionConnected', () => {
-                        //     this.publisher.publish()
-                        // });
-                    })
-                        .then(() => this.tokboxService.connect().then(() => {
-                            if (this.session['isConnected']()) {
-                                this.publisher.publish();
-                            }
-                            //this.enableWaitingSign=true;
-                        }))
-                        .catch((err) => {
-                            this.notifier.notify('error', this.orgSpecific.transform("UnableConnectContactAdministrator"));
-                        });
-                })
-                ///////
-
             }
             else {
                 window.location.replace('/app/dashboard/patient');
@@ -348,6 +157,204 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     _this.layout();
             }, 20);
         };
+    }
+
+    initialize(invitation,token,sessionId){
+        var _this = this;
+        if (invitation != undefined && invitation) {
+            //connected to signlar for invited user
+            if (!this.apportisHubService.isConnected) {
+                this.apportisHubService.iniitializeHub(false);
+            }
+            if (token != undefined && token) {
+                this.tokenId = token;
+                this.patientService.validatetoken(token).subscribe(data => {
+                    this.invitation = true;
+                    this.isPatient = false;
+                    this.isAnonymous = false;
+                    let connected: any;
+                    connected = this.apportisHubService.connected.subscribe((status) => {
+                        if (status && this.apportisHubService.connection) {
+                            if (this.apportisHubService.connection && this.apportisHubService.isConnected) {
+                                this.apportisHubService.sendMessage('GetConnectionId');
+                                this.apportisHubService.connection.on('ConnectionId', (id) => {
+                                    this.apportisHubService.connection.off('ConnectionId');
+                                    this.patientService.updateInvitation(id, token).subscribe(data => {
+                                        //notify for meeting disconnecting
+                                        this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any, host: any) => {
+                                            this.apportisHubService.connection.off('MeetingDisconnect');
+                                            if (objResult) {
+                                                this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(host) + " ");
+                                                this.ConfirmClose();
+                                            }
+                                        });
+
+                                    })
+                                });
+                                this.apportisHubService.connection.on('BrowserClose', (objResult: any) => {
+                                    this.apportisHubService.connection.off('BrowserClose');
+                                    if (objResult) {
+                                        this.notifier.notify('error', this.orgSpecific.transform("ClinicianBrowserCloseMessage"));
+                                    }
+                                });
+                            }
+                        }
+
+                    });
+                },
+                    (err: HttpErrorResponse) => {
+                        this.publisher.sessionDisconnect();
+                        window.location.replace('/error');
+                    }
+                )
+
+            } else {
+                this.publisher.sessionDisconnect();
+                window.location.replace('/error');
+            }
+        }
+        else {
+            if (this.userService.CurrentUser) {
+                if ((this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1)) {
+                }
+                else if ((this.userService.CurrentUser.roles.indexOf(Role.Patient) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.Participants) > -1)) {
+                    this.isPatient = true;
+                }
+            }
+            else {
+                this.isAnonymous = true;
+            }
+        }
+        if (this.apportisHubService.isConnected) {
+            this.apportisHubService.connection.on('SessionCode', (code: any, clinicianId: any) => {
+                this.s_id = code;
+                //set db sessionId into 
+                this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
+                this.clinicainId = clinicianId;
+            });
+        }
+        ///clinician snooze the call
+        if (this.apportisHubService.isConnected) {
+            this.apportisHubService.connection.on('clinicianSnoozeAppointment', (obj: any) => {
+                this.apportisHubService.connection.off('clinicianSnoozeAppointment');
+                this.isRefreshed = true;
+                if (obj) {
+                    if (this.s_id > 0)
+                        this.userService.setSessionStorageItem("0", "SessionId");
+                    this.notifier.notify('error', this.orgSpecific.transform("ClinicianSnoozedTheCall"));
+                    if (this.publisher)
+                        this.publisher.sessionDisconnect();
+                    setTimeout(() => {
+                        window.location.replace('/app/dashboard/patient');
+                    }, 3000);
+                }
+            });
+            this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any, host: any) => {
+                this.apportisHubService.connection.off('MeetingDisconnect');
+                if (objResult) {
+                    this.meetingdisconnected = true;
+                    this.isRefreshed = true;
+                    this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(host));
+                    this.ConfirmClose();
+                }
+            });
+            this.apportisHubService.connection.on('BrowserClose', (objResult: any) => {
+                this.apportisHubService.connection.off('BrowserClose');
+                if (objResult && !this.isRefreshed) {
+                    this.notifier.notify('error', this.orgSpecific.transform("ClinicianBrowserCloseMessage"));
+                }
+            });
+            this.apportisHubService.connection.on('NoResponse', (objResult: any, isAppointment: any) => {
+                this.apportisHubService.connection.off('NoResponse');
+                this.isRefreshed = true;
+                if (objResult) {
+                    if (this.s_id > 0)
+                        this.userService.setSessionStorageItem("0", "SessionId");
+                    this.notifier.notify('error', this.orgSpecific.transform("ClinicianNotResponseMsg"));
+                    if (this.publisher)
+                        this.publisher.sessionDisconnect();
+                    setTimeout(() => {
+                        window.location.replace('/app/dashboard/patient');
+                    }, 3000);
+                }
+            });
+        }
+        this.tokboxService.getToken(sessionId).subscribe((info: any) => {
+            this.tokboxService.initSession(info.token).then((session: OT.Session) => {
+                this.session = session;
+                this.session.on('streamCreated', (event) => {
+                    if (this.invitation) {
+                        if (token != undefined && token) {
+                            this.tokenId = token;
+                            this.patientService.validatetoken(token).subscribe(data => {
+                                this.invitation = true;
+                                this.isPatient = false;
+                                this.isAnonymous = false;
+                            },
+                                (err: HttpErrorResponse) => {
+                                    window.location.replace('/error');
+                                }
+                            )
+                        }
+                        else {
+                            window.location.replace('/error');
+                        }
+                    }
+                    this.enableWaitingSign = false;
+                    this.streams.push(event.stream);
+                    this.localStream = event.stream;
+                    //set the layout
+                    var layoutContainer = document.getElementById("layoutContainer");
+                    // Initialize the layout container and get a reference to the layout method
+                    this.layout = initLayoutContainer(layoutContainer, options).layout;
+                    this.subscriber = this.session.subscribe(event.stream,
+                        layoutContainer, {
+                        insertMode: "append"
+                    }, (err) => {
+                        if (err) {
+                            console.log(err.message);
+                            //  alert(err.message);
+                        }
+                    });
+                    this.layout();
+                    if (!this.changeDetectorRef['destroyed']) {
+                        this.changeDetectorRef.detectChanges();
+                    }
+                });
+                // this.session.on("sessionDisconnected", (event) => {
+                //     _this.publisher.disconnect();
+                //     setTimeout(() => {
+                //         _this.redirect();
+                //     }, 3000);
+                // });
+                this.session.on({
+                    sessionReconnecting: function (event) {
+                        _this.notifier.notify('error', 'Your internet connection is too slow! Attempting to reconnect automatically');
+                    },
+                    sessionReconnected: function (event) {
+                        _this.notifier.notify('success', 'Reconnected to the session');
+                    },
+                });
+                this.session.on('streamDestroyed', (event) => {
+                    if (event.reason === 'networkDisconnected') {
+                        _this.notifier.notify('error', 'User lost their internet connection,please stay on the same window until they rejoin, or disconnect the call');
+                    }
+                    _this.flexlayout();
+                });
+                // this.session.on('sessionConnected', () => {
+                //     this.publisher.publish()
+                // });
+            })
+                .then(() => this.tokboxService.connect().then(() => {
+                    if (this.session['isConnected']()) {
+                        this.publisher.publish();
+                    }
+                    //this.enableWaitingSign=true;
+                }))
+                .catch((err) => {
+                    this.notifier.notify('error', this.orgSpecific.transform("UnableConnectContactAdministrator"));
+                });
+        })
     }
 
     ngOnDestroy(): void {
