@@ -7,7 +7,7 @@
 
       <div class="col-md-8" align="right">
         <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="button" (click)="resendInvitation()"
-        *ngIf="showResendBtn" [disabled]="invitationResendList.length == 0">
+        *ngIf="showResendBtn && role !='Social Worker'" [disabled]="invitationResendList.length == 0">
             {{'Resend' | translateOrgSpecific}}</button>
             <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" (click)="addFamily()" *ngIf="role !='Social Worker'">
           <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true" ></i>
