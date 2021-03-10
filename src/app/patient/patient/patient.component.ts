@@ -164,6 +164,17 @@ export class PatientComponent implements OnInit {
                                 }
                             });
                         }
+                        else{
+                            this.clinicianList = cinfo;
+                            this.userInfo = info;
+                            if (info.clinics && info.clinics.length > 0) {
+                                this.userInfo.clinic = info.clinics[0];
+                            }
+                            if (info.clinicians && info.clinicians.length > 0) {
+                                this.userInfo.clinician = info.clinicians[0];
+                            }
+
+                        }
                     }
                 });
                 info.phone = this.tel.transform(info.phone);
