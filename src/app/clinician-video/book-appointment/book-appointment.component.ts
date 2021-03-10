@@ -138,6 +138,7 @@ export class BookAppointmentComponent implements OnInit {
   }
 
   private loadSchedules() {
+    debugger;
     const clinicianid = 0;
     let slotSize = this.getSlotSize();
     if (slotSize > 0 && this.selectedDate) {

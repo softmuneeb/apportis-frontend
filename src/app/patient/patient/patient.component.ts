@@ -141,6 +141,8 @@ export class PatientComponent implements OnInit {
             if (info) {
                 this.orgService.getMappingClinicianList(info.clinics).subscribe((cinfo: any) => {
                     if (cinfo) {
+                        console.log("this.clinicianList",cinfo)
+
                         if (this.isUniversitySchool) {
                             this.patientService.getSocialWorkersList(info.clinics).subscribe((data: any) => {
                                 if (data) {
@@ -173,6 +175,7 @@ export class PatientComponent implements OnInit {
                             if (info.clinicians && info.clinicians.length > 0) {
                                 this.userInfo.clinician = info.clinicians[0];
                             }
+                           
 
                         }
                     }

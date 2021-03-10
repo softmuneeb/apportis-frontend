@@ -45,7 +45,7 @@
                                 <th scope="col" class="col2">{{'LastName' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col3">{{'Email' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col4 "  *ngIf="role !='Social Worker'">{{'Action' | translateOrgSpecific}}</th>
-                                <th scope="col" class="col5 " *ngIf="role == ClinicianLabel">{{'Notes' |
+                                <th scope="col" class="col5 " *ngIf="role == ClinicianLabel || role =='Social Worker'">{{'Notes' |
                                     translateOrgSpecific}}</th>
                             </tr>
                         </thead>
@@ -73,7 +73,7 @@
                                                 aria-hidden="true" (click)="confirmDelete(pl)"></i></span>
                                     </a>&nbsp;
                                 </td>
-                                <td *ngIf="role == ClinicianLabel">
+                                <td *ngIf="role == ClinicianLabel || role =='Social Worker'">
                                     <a title="View" class="grid-link" (click)="openNote(pl)">
                                         <span class="grid-icon"><i class="far fa-eye ml-2"
                                                 aria-hidden="true"></i></span>

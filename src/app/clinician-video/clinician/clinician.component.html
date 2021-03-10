@@ -197,7 +197,7 @@
                         {{patientdetails.emergencyPhone | tel}}
                       </span>
                     </div>
-                    <div *ngIf="patientdetails.emergencyRelation ">
+                    <div *ngIf="patientdetails.emergencyRelation && (patientdetails.emergencyPhone  || patientdetails.emergencyContact)">
                       <label>{{'Relation' | translateOrgSpecific}}: </label> {{patientdetails.emergencyRelation}}
 
                     </div>
