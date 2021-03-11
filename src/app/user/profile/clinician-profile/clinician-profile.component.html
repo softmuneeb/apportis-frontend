@@ -30,7 +30,7 @@
         </div>
       </div>
 
-      <div class="row">
+      <div class="row" *ngIf="isClinician && !isUniversity_Or_School">
         <div class="col-md-4 form-group">
           <label class="control-label label-page"
             for="abbreviations">{{ 'Abbreviations' | translateOrgSpecific }}</label>
@@ -70,7 +70,7 @@
         </div>
       </div>
 
-      <div class="row">
+      <div class="row" *ngIf="isClinician && !isUniversity_Or_School">
         <div class="col-md-4 form-group">
           <label class="control-label label-page" for="officeHours">{{ 'OfficeHours' | translateOrgSpecific }}</label>
         </div>
@@ -79,7 +79,7 @@
         </div>
       </div>
 
-      <div class="row">
+      <div class="row" *ngIf="isClinician && !isUniversity_Or_School">
         <div class="col-md-4 form-group">
           <label class="control-label label-page"
             for="officeLocation">{{ 'OfficeLocation' | translateOrgSpecific }}</label>
@@ -89,7 +89,7 @@
         </div>
       </div>
 
-      <div class="row">
+      <div class="row" *ngIf="isClinician && !isUniversity_Or_School">
         <div class="col-md-4 form-group">
           <label class="control-label label-page"
             for="telehealthHours">{{ 'TelehealthHours' | translateOrgSpecific }}</label>
@@ -159,7 +159,7 @@
           style="padding-right: 0px!important;border: 1px solid #e0dbdb;padding-left: 0px!important;">
           <app-profile-img #profileImg (onUploadChange)="onUploadChange($event)"></app-profile-img>
         </div>
-        <div class="col-md-8" style="border: 1px solid #e0dbdb;">
+        <div class="col-md-8" style="border: 1px solid #e0dbdb;" *ngIf="isClinician && !isUniversity_Or_School">
           <div *ngIf="licenseList.length" style="margin-bottom: 60px;">
             <label style="padding-left: 10px;">{{stateName}}</label><br>
             <label class="license">{{licenseNumber}}</label>

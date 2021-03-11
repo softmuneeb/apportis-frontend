@@ -76,6 +76,7 @@ export class TopMenuComponent implements OnInit {
   isIos: boolean = false;
   isEnableDonation: boolean = false;
   paymentUrl: any = null;
+  isSocialWorker: boolean = false;
 
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
@@ -142,6 +143,7 @@ export class TopMenuComponent implements OnInit {
               });
             }
             this.isClinician = this.role == this.ClinicianLabel ? true : false;
+            this.isSocialWorker = this.role == Role.SocialWorker ? true : false;
             this.profileImageUrl = info.profileImageUrl;
             this.userService.CurrentUser = info;
             this.isOrgSwitched = this.userService.CurrentUser.isOrgSwitched;

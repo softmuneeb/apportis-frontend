@@ -12,6 +12,7 @@ import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Title } from '@angular/platform-browser';
 import { Constants } from 'src/app/app.constants';
+import { Role } from 'src/app/common';
 
 @Component({
   selector: 'app-clinician-profile',
@@ -38,6 +39,10 @@ export class ClinicianProfileComponent implements OnInit {
   deleteConfirm: boolean = false;
   isPrevDisable: boolean = false;
   isNextDisable: boolean = false;
+  isUniversity_Or_School: boolean = false;
+  isClinician: boolean = false;
+  roleName: string;
+  orgType: string;
 
   constructor(private userService: UserService,
     private fb: FormBuilder,
@@ -57,6 +62,12 @@ export class ClinicianProfileComponent implements OnInit {
     this.userService.getUserProfileInfo().subscribe((result: any) => {
       result.userInfo.phone = this.tel.transform(result.userInfo.phone);
       this.userInfo = result.userInfo;
+      this.roleName = result.userInfo.roleName;
+      this.isClinician = this.roleName == Role.Clinician ? true : false;
+      this.orgType = result.userInfo.orgType;
+      if(this.orgType == Constants.University || this.orgType == Constants.School){
+        this.isUniversity_Or_School = true;
+      }
       this.addressInfo = result.addressInfo;
       if (this.addressInfo.zip != null && this.addressInfo.zip != undefined && this.addressInfo.zip.length > 5) {
         this.addressInfo.zip = this.addressInfo.zip.substring(0, 5);

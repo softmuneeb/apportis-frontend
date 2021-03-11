@@ -76,9 +76,9 @@
 
           <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <a routerLink="/app/dashboard" class="dropdown-item">{{'MyDashboard' | translateOrgSpecific}}</a>
-            <a *ngIf="!isClinician" routerLink="/app/user/profile" class="dropdown-item">{{'MyProfile' |
+            <a *ngIf="!isClinician && !isSocialWorker" routerLink="/app/user/profile" class="dropdown-item">{{'MyProfile' |
               translateOrgSpecific}}</a>
-            <a *ngIf="isClinician" routerLink="/app/user/clinician-profile" class="dropdown-item">{{'MyProfile' |
+            <a *ngIf="isClinician || isSocialWorker" routerLink="/app/user/clinician-profile" class="dropdown-item">{{'MyProfile' |
               translateOrgSpecific}}</a>
             <a *ngIf="is_client && is_CaseManagement " routerLink="/app/mylibrary/library"
               class="dropdown-item">{{'MyLibrary' | translateOrgSpecific}}</a>

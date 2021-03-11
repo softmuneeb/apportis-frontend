@@ -428,8 +428,8 @@ export class AppointmentComponent implements OnInit {
     if ((clinicId != null && clinicId != undefined) && (this.patientId != null && this.patientId != undefined)) {
       this.appointmentService.getClinicianList(clinicId, this.patientId).subscribe((data: any) => {
         if (this.is_client) {
-          // this.clinicianlist = data.filter(obj => obj.isClientAppointmentBook == true)
-          this.clinicianlist = data;
+           this.clinicianlist = data.filter(obj => obj.isClientAppointmentBook == true)
+          //this.clinicianlist = data;
         }
         else {
           this.clinicianlist = data;

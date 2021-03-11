@@ -60,7 +60,7 @@
         </div>
       </div>
 
-      <div class="row" *ngIf="showClientBook_org && showIsClientBook && isClinician && showClinicField">
+      <div class="row" *ngIf="showClientBook_org && showIsClientBook && (isClinician || isSocialWorker) && showClinicField">
         <div class="col-md-2 form-group ">
           <label class="label-page" for="isClientAppointmentBook">{{ 'ClientAppointment' | translateOrgSpecific }}
           </label>

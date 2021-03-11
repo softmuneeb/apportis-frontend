@@ -35,6 +35,7 @@ export class EditUserComponent implements OnInit {
   isClientAppointmentBook: boolean = false;
   showClientBook_org: boolean = false;
   userId: any;
+  isSocialWorker: boolean = false;
 
   constructor(private adminService: AdminService, private router: Router,
     private patientService: PatientService, private userService: UserService,
@@ -120,6 +121,7 @@ export class EditUserComponent implements OnInit {
       }
     }
     this.isClinician = strRoleName == this.orgSpecificPipe.transform(Role.Clinician) ? true : false;
+    this.isSocialWorker = strRoleName == Role.SocialWorker ? true : false;
     if (strRoleName == this.orgSpecificPipe.transform(Role.ClinicAdmin)) {
       this.isClientAppointmentBook = false;
       this.adminService.getClinicList().subscribe(
@@ -175,7 +177,7 @@ export class EditUserComponent implements OnInit {
   }
 
   saveUser() {
-    if (this.isClinician == true) {
+    if (this.isClinician == true || this.isSocialWorker == true) {
       this.userInfo.isClientAppointmentBook = this.isClientAppointmentBook;
     }
 
