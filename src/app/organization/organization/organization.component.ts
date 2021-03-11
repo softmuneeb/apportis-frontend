@@ -73,6 +73,7 @@ export class OrganizationComponent implements OnInit {
     isuniversitySchool: boolean = false;
     numberOfClinicians: string = Constants.All;
     numberOfSocialWorkers: string = Constants.All;
+    numberOfLocation: string = Constants.Multiple;
 
     get profileImageUrl(): any {
         return this._profileImageUrl;
@@ -232,6 +233,12 @@ export class OrganizationComponent implements OnInit {
                             }
                             this.isClientAppointmentBook = data.isClientAppointmentBook;
                             this.isAllowMultipleLocation = data.isAllowMultipleLocation;
+                            if(this.isAllowMultipleLocation){
+                                this.numberOfLocation=Constants.Multiple
+                            }
+                            else{
+                                this.numberOfLocation=Constants.One;
+                            }
                             this.isEnableClientMap = !data.isEnableClientMap;
                             this.isAllowMultipleClinician = data.isAllowMultipleClinician;
                             if (data.numberOfSocialWorkers != undefined && data.numberOfSocialWorkers != '') {
@@ -306,6 +313,12 @@ export class OrganizationComponent implements OnInit {
                         this.isEnableClientMap = !data.isEnableClientMap;
                         this.isAllowMultipleClinician = data.isAllowMultipleClinician;
                         this.isAllowMultipleLocation = data.isAllowMultipleLocation;
+                        if(this.isAllowMultipleLocation){
+                            this.numberOfLocation=Constants.Multiple
+                        }
+                        else{
+                            this.numberOfLocation=Constants.One;
+                        }
                         this.appLogoheight = data.appLogoHeight;
                         this.appLogowidth = data.appLogoWidth;
                         this.loginLogoHeight = data.loginLogoHeight;
@@ -383,6 +396,15 @@ export class OrganizationComponent implements OnInit {
                 if(!this.isuniversitySchool){
                     this.numberOfSocialWorkers=undefined;
                 }
+
+                if( this.numberOfLocation ==Constants.One){
+                    this.isAllowMultipleLocation=false;
+                }
+                else{
+                    this.isAllowMultipleLocation=true;
+                }
+
+
             this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile,
                 this.appointmentTypesList, this.themId.toString(), this.organizationTypeId,
                 this.waitingRoomlevelId, this.isClientAppointmentBook, !this.isEnableClientMap,

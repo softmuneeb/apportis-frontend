@@ -605,7 +605,7 @@
     "Video": "Video",
     "Library" : "Library",
     "SelectedTimeSlotError": "The selected time slot is not available, please select a new time slot",
-    "AllowMultipleLocationPerClient":"Allow multiple locations per student?",
+    "AllowMultipleLocationPerClient":"Number of schools allowed per student?",
     "AllowMultipleCounselorsPerStudent":"Allow multiple counselors per student?",
     "HelpTextMultipleLocation":" Checking this option will enable the student to be mapped in multiple schools",
     "HelpTextClientViSibility":"This option by default maps the students to all the counselors in all schools. Uncheck this option to assign students to specific counselors",

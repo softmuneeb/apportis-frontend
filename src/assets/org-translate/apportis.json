@@ -601,7 +601,7 @@
     "Video": "Video",
     "Library" : "Library",
     "SelectedTimeSlotError": "The selected time slot is not available, please select a new time slot",
-    "AllowMultipleLocationPerClient":"Allow multiple clinics per client?",
+    "AllowMultipleLocationPerClient":"Number of clinics allowed per client?",
     "AllowMultipleCounselorsPerStudent":"Allow multiple clinicians per client?",
     "HelpTextMultipleLocation":" Checking this option will enable the clients to be mapped in multiple clinics",
     "HelpTextClientViSibility":"This option by default maps the clients to all the clinicians in all clinics. Uncheck this option to assign clients to specific clinicians",

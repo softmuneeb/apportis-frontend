@@ -58,18 +58,32 @@
             <label class="control-label label-page" for="is_enable_client_map">{{'AllowMultipleLocationPerClient' |
                 translateOrgSpecific}} </label>
         </div>
-        <div class="col-md-9 form-group">
-            <div style="float: left; margin-right: 10px;">
+        <div class="col-md-6 form-group" style="font-size: 14px !important;">
+            <!-- <div >
                 <input type="checkbox" name="clientNote" [(ngModel)]="isAllowMultipleLocation"
                     class="chk-box regular-checkbox">
+            </div> -->
+
+            <div class="fl" style="margin-right: 10px;">
+                <input type="radio" style="vertical-align: sub;" name="nuOfclinic" value="One"
+                    [(ngModel)]="numberOfLocation" ><label
+                    style=" margin-left: 7px;">{{'One' |  translateOrgSpecific}}</label>
+
             </div>
-            <div style="margin-top: 14px;font-size: 11px; font-style: italic; ">
+            <div class="fl" style="margin-right: 10px;">
+                <input type="radio" style="vertical-align: sub;" name="nuOfclinic" value="Multiple"
+                    [(ngModel)]="numberOfLocation" ><label
+                    style=" margin-left: 7px;">{{'Multiple' |  translateOrgSpecific}}</label>
+
+            </div>
+            <!-- <div style="margin-top: 14px;font-size: 11px; font-style: italic; ">
                 {{'HelpTextMultipleLocation' | translateOrgSpecific}}
 
 
-            </div>
+            </div> -->
 
         </div>
+
     </div>
     <!-- <div class="row" *ngIf="showDetails">
         <div class="col-md-3 form-group ">
