@@ -12,7 +12,7 @@
                     translateOrgSpecific}}</button>
 
                     <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="button" (click)="resendInvitation()"
-                    *ngIf="!is_ActivePatientlist && role !='Social Worker'" [disabled]="invitationResendList.length == 0">
+                    *ngIf="!is_ActivePatientlist && role !='Social Worker' && inactivePatients.length >0" [disabled]="invitationResendList.length == 0">
                     {{'Resend' | translateOrgSpecific}}</button>
 <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="/app/patient" *ngIf="role != 'Social Worker'">
                     <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
