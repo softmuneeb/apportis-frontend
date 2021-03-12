@@ -144,8 +144,12 @@ export class PatientComponent implements OnInit {
                         if (this.isUniversitySchool) {
                             this.patientService.getSocialWorkersList(info.clinics).subscribe((data: any) => {
                                 if (data) {
-                                    this.socialWorkerList = data;
-                                    this.clinicianList = cinfo;
+                                    if (info.clinics && info.clinics.length > 0) {
+                                        this.socialWorkerList = data;
+                                        this.clinicianList = cinfo;
+
+                                    }
+
                                     this.userInfo = info;
                                     if (info.clinics && info.clinics.length > 0) {
                                         this.userInfo.clinic = info.clinics[0];
@@ -154,13 +158,15 @@ export class PatientComponent implements OnInit {
                                         this.userInfo.clinician = info.clinicians[0];
                                     }
 
+                                    if (info.clinics && info.clinics.length > 0) {
+                                        if (info.socialWorkers.length > 0 && this.numberOfSocialWorkers == Constants.One) {
+                                            this.userInfo.socialWorker = info.socialWorkers[0];
+                                        }
+                                        if (info.socialWorkers.length > 0 && this.numberOfSocialWorkers == Constants.Multiple) {
+                                            this.userInfo.socialWorkers = info.socialWorkers;
+                                        }
+                                    }
 
-                                    if (info.socialWorkers.length > 0 && this.numberOfSocialWorkers == Constants.One) {
-                                        this.userInfo.socialWorker = info.socialWorkers[0];
-                                    }
-                                    if (info.socialWorkers.length > 0 && this.numberOfSocialWorkers == Constants.Multiple) {
-                                        this.userInfo.socialWorkers = info.socialWorkers;
-                                    }
                                 }
                             });
                         }
