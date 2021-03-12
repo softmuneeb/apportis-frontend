@@ -207,19 +207,22 @@ export class AppointmentComponent implements OnInit {
   }
 
   private loadPatients() {
+    if(this.is_client){
+      this.getClinicList();
+    }
+    else{
     this.appointmentService.getPatientslookup().subscribe((patients: any) => {
       this.patients = patients;
       if (this.isCaseManagement && this.patients.length == 0) {
         this.notifier.notify('error', this.translateOrgSpecific.transform("ParticipantVisibilityerror"));
       }
       else {
-        if (this.is_client)
-          this.getClinicList();
-        else
+       
           this.loadAppointmentTypes();
       }
 
     })
+  }
   }
 
   private loadAppointmentTypes() {
@@ -323,7 +326,14 @@ export class AppointmentComponent implements OnInit {
       let patients = this.patients.filter(function (item) {
         return item.patientId == _the.patientId;
       });
-      this.appointmentService.AppointmentInfo.patientName = patients[0].displayName;
+      if(this.is_client){
+        this.appointmentService.AppointmentInfo.patientName ="" ;
+ 
+      }
+      else{
+        this.appointmentService.AppointmentInfo.patientName = patients[0].displayName;
+
+      }
       this.appointmentService.AppointmentInfo.date = this.selectedDate;
       this.appointmentService.AppointmentInfo.startTime = schedule.startTime;
       this.appointmentService.AppointmentInfo.endTime = schedule.endTime;
@@ -335,7 +345,6 @@ export class AppointmentComponent implements OnInit {
       this.appointmentService.AppointmentInfo.isvirtual = this.isVirtual;
       this.clinicname = this.clinicList.filter(obj => obj.clinicId == this.clinicId);
       this.appointmentService.AppointmentInfo.clinicianId = this.clinician;
-
 
       if (this.role == Constants.Patient || this.role == Constants.Participants || this.role == Constants.Cliadmin) {
         this.appointmentService.AppointmentInfo.clinicianId = this.clinician;

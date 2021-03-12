@@ -122,10 +122,10 @@ export class PatientComponent implements OnInit {
                 this.orgDetails = data;
                 this.isAllowMultipleLocation = data.isAllowMultipleLocation ? data.isAllowMultipleLocation : false;
                 this.isAllowMultipleClinician = data.isAllowMultipleClinician ? data.isAllowMultipleClinician : false;
-                if(data.numberOfSocialWorkers != "" && data.numberOfSocialWorkers != Constants.All){
+                if (data.numberOfSocialWorkers != "" && data.numberOfSocialWorkers != Constants.All) {
                     this.isSocialWorkerMapped = true;
                 }
-                else{
+                else {
                     this.isSocialWorkerMapped = false;
                 }
                 this.numberOfSocialWorkers = data.numberOfSocialWorkers;
@@ -141,8 +141,6 @@ export class PatientComponent implements OnInit {
             if (info) {
                 this.orgService.getMappingClinicianList(info.clinics).subscribe((cinfo: any) => {
                     if (cinfo) {
-                        console.log("this.clinicianList",cinfo)
-
                         if (this.isUniversitySchool) {
                             this.patientService.getSocialWorkersList(info.clinics).subscribe((data: any) => {
                                 if (data) {
@@ -166,7 +164,7 @@ export class PatientComponent implements OnInit {
                                 }
                             });
                         }
-                        else{
+                        else {
                             this.clinicianList = cinfo;
                             this.userInfo = info;
                             if (info.clinics && info.clinics.length > 0) {
@@ -175,7 +173,7 @@ export class PatientComponent implements OnInit {
                             if (info.clinicians && info.clinicians.length > 0) {
                                 this.userInfo.clinician = info.clinicians[0];
                             }
-                           
+
 
                         }
                     }
@@ -225,7 +223,7 @@ export class PatientComponent implements OnInit {
     }
 
     public savePatient() {
-        
+
         if (this.userInfo == null)
             this.userInfo = new UserInfo();
         this.userInfo.address = new AddressInfo();
@@ -253,15 +251,15 @@ export class PatientComponent implements OnInit {
             this.userInfo.clinics = [];
             this.userInfo.clinics.push(this.userInfo.clinic);
         }
-             if(this.isEnableClientMap){
+        if (this.isEnableClientMap) {
             if (this.role == this.ClinicianLabel) {
                 this.userInfo.clinicians = [this.appuserId];
             }
-            else {  
-                if(this.isAllowMultipleClinician){
+            else {
+                if (this.isAllowMultipleClinician) {
                     this.userInfo.clinicians = this.userInfo.clinicians;
                 }
-                else{
+                else {
                     this.userInfo.clinicians = this.userInfo.clinician ? [this.userInfo.clinician] : undefined;
                 }
                 //this.userInfo.clinicians = this.isAllowMultipleClinician ? this.userInfo.clinicians : [this.userInfo.clinician];             
@@ -292,109 +290,113 @@ export class PatientComponent implements OnInit {
                 });
             }
         }
-            if (this.isUniversitySchool && this.isSocialWorkerMapped && this.userInfo.socialWorker > 0) {
+        if (this.isUniversitySchool && this.isSocialWorkerMapped && this.userInfo.socialWorker > 0) {
 
-                this.userInfo.socialWorkers = [this.userInfo.socialWorker]
-            }
+            this.userInfo.socialWorkers = [this.userInfo.socialWorker]
+        }
 
-            this.submitted = true;
-            if (this.userId > 0) {
-                this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {
-                    if (clinicsdata == "") {
-                        this.patientService.CheckUnmappedClinicianwithAppointments(this.userId, this.userInfo.clinicians).subscribe((cliniciandata: any) => {
-                            if (cliniciandata == "") {
-                                this.savePatients(this.userInfo)
-                            }
-                            else {
-                                this.notifier.notify('error', this.translateOrgSpecific.transform("CannotMapClinicianAppointment1") + this.ClinicianLabel + this.translateOrgSpecific.transform("CannotMapClinicianAppointment2") + cliniciandata);
-                            }
-                        });
-                    }
-                    else {
-                        this.notifier.notify('error', this.translateOrgSpecific.transform("CannotMapMessage") + clinicsdata);
-                    }
-                });
-            }
-            else {
-                this.savePatients(this.userInfo);
-            }
+        this.submitted = true;
+        if (this.userId > 0) {
+            this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {
+                if (clinicsdata == "") {
+                    this.patientService.CheckUnmappedClinicianwithAppointments(this.userId, this.userInfo.clinicians).subscribe((cliniciandata: any) => {
+                        if (cliniciandata == "") {
+                            this.savePatients(this.userInfo)
+                        }
+                        else {
+                            this.notifier.notify('error', this.translateOrgSpecific.transform("CannotMapClinicianAppointment1") + this.ClinicianLabel + this.translateOrgSpecific.transform("CannotMapClinicianAppointment2") + cliniciandata);
+                        }
+                    });
+                }
+                else {
+                    this.notifier.notify('error', this.translateOrgSpecific.transform("CannotMapMessage") + clinicsdata);
+                }
+            });
+        }
+        else {
+            this.savePatients(this.userInfo);
+        }
 
-        
+
     }
 
-        savePatients(userInfo) {
-            this.patientService.savePatient(userInfo).subscribe((data: any) => {
-                if (data == "success") {
-                    this.notifier.getConfig().behaviour.autoHide = 5000;
-                    this.notifier.notify('success', this.ClientLabel + this.translateOrgSpecific.transform("SaveSuccessMessage"))
-                    this.router.navigate(['app/patient/list']);
-                }
-                else if (data == "exists") {
-                    this.userInfo.phone = this.tel.transform(userInfo.phone);
-                    this.notifier.notify('error', this.translateOrgSpecific.transform("EmailAlreadyExists"));
-                }
-            });
-        }
+    savePatients(userInfo) {
+        this.patientService.savePatient(userInfo).subscribe((data: any) => {
+            if (data == "success") {
+                this.notifier.getConfig().behaviour.autoHide = 5000;
+                this.notifier.notify('success', this.ClientLabel + this.translateOrgSpecific.transform("SaveSuccessMessage"))
+                this.router.navigate(['app/patient/list']);
+            }
+            else if (data == "exists") {
+                this.userInfo.phone = this.tel.transform(userInfo.phone);
+                this.notifier.notify('error', this.translateOrgSpecific.transform("EmailAlreadyExists"));
+            }
+        });
+    }
 
-        getUserTimezone() {
-            this.userService.getUserTimezone().subscribe(
-                (data: any) => {
-                    this.timeZoneList = data;
-                })
-        }
+    getUserTimezone() {
+        this.userService.getUserTimezone().subscribe(
+            (data: any) => {
+                this.timeZoneList = data;
+            })
+    }
 
-        onChange(param) {
-            if (this.isAllowMultipleLocation) {
-                if (param.oldValue != null) {
-                    this.userInfo.clinicians = null;
-                }
-                if (param.value.length > 0) {
-                    this.GetMappingClinicianList(param.value);
-                    this.getSocialWorkersList(param.value);
+    onChange(param) {
+        if (this.isAllowMultipleLocation) {
+            if (param.oldValue != null) {
+                this.userInfo.clinicians = null;
+                this.userInfo.socialWorkers = null;
+            }
+            if (param.value.length > 0) {
+                this.GetMappingClinicianList(param.value);
+                this.getSocialWorkersList(param.value);
 
-                }
-                else {
-                    this.clinicianList = [];
-                }
             }
             else {
-                let temp: any[] = [];
-                if (param.clinicId > 0) {
-                    temp.push(param.clinicId)
-                    this.GetMappingClinicianList(temp);
-                    this.getSocialWorkersList(temp);
-
-                }
-                else {
-                    this.clinicianList = [];
-                }
+                this.clinicianList = [];
+                this.socialWorkerList = [];
             }
-
         }
+        else {
+            let temp: any[] = [];
+            if (param.clinicId > 0) {
+                temp.push(param.clinicId)
+                this.GetMappingClinicianList(temp);
+                this.getSocialWorkersList(temp);
 
+            }
+            else {
+                this.clinicianList = [];
+                this.socialWorkerList = [];
 
-        GetMappingClinicianList(clinicIds) {
-            this.orgService.getMappingClinicianList(clinicIds).subscribe((info: any) => {
-                if (info) {
-                    this.clinicianList = info;
-                }
-            });
-
-        }
-
-
-        onValueChange(event) {
-            this.age = 0;
-            if (event) {
-                const today = new Date();
-                const birthDate = new Date(event);
-                this.age = today.getFullYear() - birthDate.getFullYear();
-                const Month = today.getMonth() - birthDate.getMonth();
-                if (Month < 0 || (Month === 0 && today.getDate() < birthDate.getDate())) {
-                    this.age--;
-                }
             }
         }
 
     }
+
+
+    GetMappingClinicianList(clinicIds) {
+        this.orgService.getMappingClinicianList(clinicIds).subscribe((info: any) => {
+            if (info) {
+                this.clinicianList = info;
+            }
+        });
+
+    }
+
+
+    onValueChange(event) {
+        this.age = 0;
+        if (event) {
+            const today = new Date();
+            const birthDate = new Date(event);
+            this.age = today.getFullYear() - birthDate.getFullYear();
+            const Month = today.getMonth() - birthDate.getMonth();
+            if (Month < 0 || (Month === 0 && today.getDate() < birthDate.getDate())) {
+                this.age--;
+            }
+        }
+    }
+
+}
 
