@@ -182,7 +182,7 @@ export class EditUserComponent implements OnInit {
     }
 
     if (this.userId > 0) {
-      if (this.isClinician) {
+      if (this.isClinician || this.isSocialWorker) {
         this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {
           if (clinicsdata == "") {
             this.userService.checkUnmappedClinicianWithPatient(this.userId, this.userInfo.clinics).subscribe((data: any) => {
