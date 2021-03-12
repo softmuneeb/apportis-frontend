@@ -45,4 +45,10 @@ export class CheckinService {
   getclinicScheduleData(data){
     return this.http.post(this.baseUrl + "/waitingroom/clinicScheduleData", data);
   }
+
+  public getSocialWorkerAvailable(clinicId){
+
+    return this.http.get(this.baseUrl + '/waitingroom/getSocialWorkerAvailable?clinicId=' + clinicId)
+
+  }
 }

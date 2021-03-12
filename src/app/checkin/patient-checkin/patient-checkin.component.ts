@@ -2,7 +2,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { AdminService } from 'src/app/user/admin.service';
-import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { UserService } from 'src/app/user/user.service';
 import { OrgService } from 'src/app/organization/org.service';
 import { Constants } from 'src/app/app.constants';
@@ -64,7 +63,7 @@ export class PatientCheckinComponent implements OnInit {
   private waitingRoomListUpdate: Subscription;
   user_role: string = 'Clinician';
   isUniversity_Or_School: boolean = false;
-
+  socialWorkeravailble: boolean = false;
   constructor(private router: Router,
     private adminService: AdminService,
     private userService: UserService,
@@ -122,8 +121,8 @@ export class PatientCheckinComponent implements OnInit {
       (val) => {
         //hide laoding spinner
         this.userService.isSpinnerHide.next(true);
-        if(this.orgDetails != null && this.orgDetails != undefined)
-        this.checkInInfo();
+        if (this.orgDetails != null && this.orgDetails != undefined)
+          this.checkInInfo();
       }
     );
   }
@@ -136,7 +135,6 @@ export class PatientCheckinComponent implements OnInit {
       }
     });
   }
-
   getOrganisationDetails() {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
@@ -145,8 +143,12 @@ export class PatientCheckinComponent implements OnInit {
         if (data.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
           this.is_clinician_level_waiting_room = true;
         }
-        if(data.organizationType == Constants.University || data.organizationType == Constants.School){
+        if (data.organizationType == Constants.University || data.organizationType == Constants.School) {
           this.isUniversity_Or_School = true;
+        }
+        else {
+          this.isUniversity_Or_School = false;
+
         }
         this.getUserdetails();
       });
@@ -174,7 +176,7 @@ export class PatientCheckinComponent implements OnInit {
           this.clinicList = data;
           if (this.clinicList.length > 0) {
             this.patientCheckinData.clinicId = this.clinicList[0].clinicId;
-            this.getClinicScheduleInfo();
+            this.onClinicChange(this.clinicList[0].clinicId);
           }
         }
       });
@@ -188,11 +190,21 @@ export class PatientCheckinComponent implements OnInit {
   }
 
   onClinicChange(event) {
-    this.patientCheckinData.clinicId = event.value;
-    this.getClinicScheduleInfo();
+    this.patientCheckinData.clinicId = event;
+    if (this.isUniversity_Or_School) {
+      this.socialWorkeravailble = false;
+      this.checkinService.getSocialWorkerAvailable(event).subscribe((data: any) => {
+        if (data) {
+          this.socialWorkeravailble = true;
+        }
+        this.getClinicScheduleInfo();
+      });
+    }
+    else {
+      this.getClinicScheduleInfo();
+    }
   }
-
-  getClinicScheduleInfo(){
+  getClinicScheduleInfo() {
     this.checkinService.getclinicScheduleData(this.patientCheckinData).subscribe((info: any) => {
       if (info) {
         this.clinicScheduleInfo = info;
@@ -280,7 +292,7 @@ export class PatientCheckinComponent implements OnInit {
     if (this.clinicList.length > 0) {
       this.patientCheckinData.clinicId = this.clinicList[0].clinicId;
     }
-    this.user_role=Constants.Clinician;
+    this.user_role = Constants.Clinician;
   }
 
   leaveroom(id) {
