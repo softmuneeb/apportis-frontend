@@ -64,6 +64,7 @@ export class AppointmentComponent implements OnInit {
   heading: string = this.translateOrgSpecific.transform("NewAppointment");
   clinicLabelPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
   tempClinicId: number = 0;
+  selectedClient: number = 0;
 
   constructor(private appointmentService: AppointmentService
     , private route: ActivatedRoute
@@ -155,6 +156,7 @@ export class AppointmentComponent implements OnInit {
         if (this.role == Constants.Patient || this.role == Constants.Participants) {
           this.is_client = true
           this.patientId = this.appUserId;
+          this.selectedClient = this.appUserId;
         }
         else if (this.role == Constants.Cliadmin) {
           this.is_admin = true
@@ -280,14 +282,17 @@ export class AppointmentComponent implements OnInit {
       if (this.role == Constants.Clinician || this.role == Constants.CaseManager || this.role == Role.SocialWorker) {
         this.clinician = this.appUserId
       }
+      if(this.role != Constants.Participants && this.role != Constants.Patient){
+        this.selectedClient = this.patientId;
+      }
       let selectedDt = this.datepipe.transform(this.selectedDate, 'M/d/yy');
       let slots = [];
       let today = new Date();
       today.setMinutes(today.getMinutes() + 15);
       if (sDate != undefined && slotSize != undefined && this.clinician > 0) {
+        
 
-
-        this.appointmentService.getAppointmentSlots(sDate, slotSize, this.clinician).subscribe((info: any) => {
+        this.appointmentService.getAppointmentSlots(sDate, slotSize, this.clinician, this.selectedClient).subscribe((info: any) => {
           if (info) {
             for (let i = 0; i < info.slots.length; i++) {
               var sdate = selectedDt + ',' + info.slots[i].startTime;

@@ -143,7 +143,7 @@ export class BookAppointmentComponent implements OnInit {
     if (slotSize > 0 && this.selectedDate) {
       let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
 
-      this.appointmentService.getAppointmentSlots(sDate, slotSize, clinicianid).subscribe((info: any) => {
+      this.appointmentService.getAppointmentSlots(sDate, slotSize, clinicianid, this.patientId).subscribe((info: any) => {
         let selectedDt = this.datepipe.transform(this.selectedDate, 'M/d/yy');
         let slots = [];
         let today = new Date();

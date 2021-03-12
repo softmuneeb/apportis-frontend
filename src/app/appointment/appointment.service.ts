@@ -23,9 +23,8 @@ export class AppointmentService {
   public getAppointmentTypes() {
     return this.http.get(this.baseUrl + '/appointment/types');
   }
-  public getAppointmentSlots(date, minutes, clinicianId) {
-
-    return this.http.get(this.baseUrl + '/appointment/slots?dt=' + date + '&minutes=' + minutes + '&clinicianId=' + clinicianId);
+  public getAppointmentSlots(date, minutes, clinicianId, patientId) {
+    return this.http.get(this.baseUrl + '/appointment/slots?dt=' + date + '&minutes=' + minutes + '&clinicianId=' + clinicianId + '&patientId=' + patientId);
   }
   public getPatients() {
     return this.http.get(this.baseUrl + '/patient/list');
