@@ -64,6 +64,8 @@ export class PatientCheckinComponent implements OnInit {
   user_role: string = 'Clinician';
   isUniversity_Or_School: boolean = false;
   socialWorkeravailble: boolean = false;
+  GeneralHoursShow: boolean = false;
+
   constructor(private router: Router,
     private adminService: AdminService,
     private userService: UserService,
@@ -163,9 +165,18 @@ export class PatientCheckinComponent implements OnInit {
       this.usercheckininfo = info;
       this.clinicianid = info.clinicianId;
       this.clinicId = info.clinicId;
+      debugger;
+      if(info.clinicId){
+        this.GeneralHoursShow=false;
+
+      }
+      else{
+        this.GeneralHoursShow=true;
+      }
       if (info.clinicianId != null) {
         this.is_availabel_checkininfo = true;
       }
+
     });
   }
 
@@ -287,10 +298,13 @@ export class PatientCheckinComponent implements OnInit {
   clear() {
     this.caseIdList = "";
     this.selectedCases = null;
+    this.GeneralHoursShow=true;
     this.getOrganisationDetails();
     this.is_availabel_checkininfo = false;
     if (this.clinicList.length > 0) {
       this.patientCheckinData.clinicId = this.clinicList[0].clinicId;
+      this.onClinicChange(this.clinicList[0].clinicId);
+
     }
     this.user_role = Constants.Clinician;
   }
