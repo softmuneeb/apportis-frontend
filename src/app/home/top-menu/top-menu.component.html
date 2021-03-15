@@ -43,12 +43,12 @@
         class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="onDonate()">{{ 'Donate' | translateOrgSpecific
         }}</button>
 
-      <label *ngIf="(is_count_available &&  (role == ClinicianLabel || role =='Social Worker'))" style="padding-right: 60px;">
+        <label *ngIf="(is_count_available &&  (role == ClinicianLabel || role =='Social Worker')&& !is_CaseManagement)"style="padding-right: 60px;">
         {{'QueueSize' | translateOrgSpecific}} :
         {{count}}</label>
-      <mat-slide-toggle class="topMenuToggle" (change)="emergencyChanged()"
-        *ngIf="((role == ClinicianLabel || role == 'Social Worker') && !is_CaseManagement)"  [(ngModel)]="isReadyForEmergency"
-        style="margin-left:0px;" [checked]="false">
+        <mat-slide-toggle class="topMenuToggle" (change)="emergencyChanged()"
+        *ngIf="((role == ClinicianLabel || role == 'Social Worker') && !is_CaseManagement &&((waitingRoomlevel == 'Clinician' && !is_criticalResponse) || is_criticalResponse) ) "
+        [(ngModel)]="isReadyForEmergency" style="margin-left:0px;" [checked]="false">
         <span *ngIf="!isReadyForEmergency "
           style="font-size:14px; display: inline-block; width: 90px; text-align: center;">{{'NotAvailable' |
           translateOrgSpecific}}</span>
