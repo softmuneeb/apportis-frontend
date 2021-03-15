@@ -77,6 +77,7 @@ export class TopMenuComponent implements OnInit {
   isEnableDonation: boolean = false;
   paymentUrl: any = null;
   isSocialWorker: boolean = false;
+  is_criticalResponse:boolean=false;
 
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
@@ -101,6 +102,12 @@ export class TopMenuComponent implements OnInit {
           if (info) {
             if (info.orgType == Constants.University || info.orgType == Constants.School)
               this.university_school = true;
+
+              if(info.orgType==Constants.Opi_org)
+              this.is_criticalResponse=true;
+              else
+              this.is_criticalResponse=false;
+
             this.username = info.firstName + ' ' + info.lastName;
             if (this.username.length > 35) {
               this.username = this.username.substring(0, 35);
