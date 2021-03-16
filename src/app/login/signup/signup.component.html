@@ -91,7 +91,7 @@
                 <label class="question-label"> {{ 'CountyQuestion' | translateSignIn }}</label>
                 <div *ngFor="let cou of Countylist;" class="question-label">
                   <label>
-                    <input name="County" type="radio" [value]="cou.coutyId" (change)="countyChange(cou.coutyId)" />
+                    <input name="County"  class="regular-radio" type="radio" [value]="cou.coutyId" (change)="countyChange(cou.coutyId)" />
                     {{cou.name}} <br>
                   </label>
                 </div>

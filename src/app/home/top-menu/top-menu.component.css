@@ -139,9 +139,15 @@ margin-bottom: 15px;
 .donate-btn{
     width:65px;
     margin-right: 15px;
-    vertical-align: super;
+    /* vertical-align: super; */
 }
 .donate-btn-not-img{
+    width:65px;
+    /* vertical-align: super; */
+    margin-right: 15px;
+}
+
+.donate-btn-not-count{
     width:65px;
     vertical-align: super;
     margin-right: 15px;

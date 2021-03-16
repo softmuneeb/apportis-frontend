@@ -165,7 +165,6 @@ export class PatientCheckinComponent implements OnInit {
       this.usercheckininfo = info;
       this.clinicianid = info.clinicianId;
       this.clinicId = info.clinicId;
-      debugger;
       if(info.clinicId){
         this.GeneralHoursShow=false;
 

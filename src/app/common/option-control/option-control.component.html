@@ -11,7 +11,7 @@
 
       <label style="font-size: 16px; padding-bottom: .3rem;"
         [ngClass]="{'color-checked':answeroptionid ==option.answerChoiceId}">
-        <input type="radio" name="{{option.issueQuestionId}}" [(ngModel)]="answeroptionid"
+        <input type="radio"  class="regular-radio" name="{{option.issueQuestionId}}" [(ngModel)]="answeroptionid"
           (change)="onChange(option,'Radio')" value="{{option.answerChoiceId}}"> {{option.answerText}}
       </label> <br>
       <div *ngIf="option.isShow">
@@ -19,7 +19,7 @@
 
           <label style="font-size: 16px; padding-bottom: .3rem;"
             [ngClass]="{'color-checked':option.subAnswerText ==ans.nestedAnswerChoiceId}">
-            <input type="radio" name="{{ans.answerHeadId}}" [(ngModel)]="option.subAnswerText"
+            <input type="radio" class="regular-radio" name="{{ans.answerHeadId}}" [(ngModel)]="option.subAnswerText"
               (change)="onChange(ans,'Submenu')" value="{{ans.nestedAnswerChoiceId}}"> {{ans.answerText}}
           </label> <br>
           <div *ngIf="ans.subChoiceOtherOption" class="col-md-5">
@@ -47,7 +47,7 @@
 
           <label style="font-size: 16px; padding-bottom: .3rem;"
             [ngClass]="{'color-checked':option.subAnswerText ==ans.nestedAnswerChoiceId}">
-            <input type="radio" name="{{ans.answerHeadId}}" (change)="onChange(ans,'Submenu')"
+            <input type="radio" class="regular-radio" name="{{ans.answerHeadId}}" (change)="onChange(ans,'Submenu')"
               [(ngModel)]="option.subAnswerText" value="{{ans.nestedAnswerChoiceId}}"> {{ans.answerText}}
 
           </label> <br>
