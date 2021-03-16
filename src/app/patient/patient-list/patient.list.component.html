@@ -109,7 +109,7 @@
                         </thead>
                         <tbody>
                             <tr
-                                *ngFor="let pl of inactivePatients | paginate: { itemsPerPage: 10, currentPage: currentpage }; index as i">
+                                *ngFor="let pl of inactivePatients | paginate: { id: 'inactiveClients', itemsPerPage: 10, currentPage: inactive_currentpage }; index as i">
                                 <td> {{pl.firstName}} </td>
                                 <td> {{pl.lastName}} </td>
                                 <td class="col3"> {{pl.email}} </td>
@@ -142,7 +142,7 @@
                         {{ 'NoRecordsFound' | translateOrgSpecific }}
                     </div>
                     <div style="text-align: right;" *ngIf="inactivePatients.length > 0">
-                        <pagination-controls (pageChange)="inactive_currentpage = $event"
+                        <pagination-controls id="inactiveClients" (pageChange)="inactive_currentpage = $event"
                             (pageBoundsCorrection)="inactive_currentpage = $event"></pagination-controls>
                     </div>
                 </div>
