@@ -5,8 +5,9 @@
         <span>{{ 'Users' | translateOrgSpecific }}</span>
       </div>
       <div class="col-md-8" align="right">
-        <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="button" (click)="resendInvitation()"
+        <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="button" style="width: 5.5rem;margin-right: 15px" (click)="resendInvitation()"
             *ngIf="showResendBtn && userList.length >0" [disabled]="invitationResendList.length == 0">
+            <i class="fas fa-at" style="color: #ffffff;" aria-hidden="true"></i>
             {{'Resend' | translateOrgSpecific}}</button>
 
         <button class="btn btn-sm float-right btn-apportis-tertiary" type="submit" routerLink="edituser">
