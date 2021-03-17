@@ -95,7 +95,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
     ngOnInit() {
         //set title
-        this.titleService.setTitle(this.orgSpecific.transform("Video") + Constants.ApportisTitle);
+        this.titleService.setTitle(this.orgSpecific.transform("Video") + " | "+this.orgSpecific.transform("PageTitle"));
         var _this = this;
         this.route.params.subscribe(params => {
             if (params['sessionId']) {

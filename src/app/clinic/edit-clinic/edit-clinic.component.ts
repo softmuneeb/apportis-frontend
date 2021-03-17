@@ -64,7 +64,7 @@ export class EditClinicComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("Clinics") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Clinics") + " | "+this.translateOrgSpecific.transform("PageTitle"));
 
     this.heading = this.translateOrgSpecific.transform("NewClinic");
     this.getApplicationRole();

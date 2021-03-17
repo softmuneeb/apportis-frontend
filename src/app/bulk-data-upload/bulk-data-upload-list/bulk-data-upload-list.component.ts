@@ -37,7 +37,7 @@ export class BulkDataUploadListComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("ImportUsers") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.orgSpecificPipe.transform("ImportUsers") + " | "+this.orgSpecificPipe.transform("PageTitle"));
     this.GetuploadDetails();
   }
 

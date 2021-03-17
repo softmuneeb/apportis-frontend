@@ -44,7 +44,7 @@ export class ProfileComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle("Profile" + Constants.ApportisTitle);
+    this.titleService.setTitle("Profile" + " | "+this.orgSpecificPipe.transform("PageTitle"));
     this.initDefaultForm();
     this.getEmergencyContactRelationsCategoryList();
     this.userService.getUserInfo().subscribe((info: any) => {

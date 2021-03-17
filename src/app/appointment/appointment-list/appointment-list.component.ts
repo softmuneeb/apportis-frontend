@@ -54,7 +54,7 @@ export class AppointmentListComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("Appointments") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Appointments") + " | "+this.translateOrgSpecific.transform("PageTitle"));
     var time = new Date();
     this.getAppointmentList();
     this.isCaseManagementOrgansation();

@@ -42,7 +42,7 @@ export class PatientWaitingListComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.orgSpecific.transform("WaitingRoom") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.orgSpecific.transform("WaitingRoom") + " | "+this.orgSpecific.transform("PageTitle"));
     let a: string;
     this.getOrganisationDetails();
     this.getUserdetails();

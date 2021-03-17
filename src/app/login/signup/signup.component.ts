@@ -59,7 +59,7 @@ export class SignupComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.orgspecificpipe.transform("Signup") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.orgspecificpipe.transform("Signup") + " | "+this.orgspecificpipe.transform("PageTitle"));
     this.case_question_block = this.elementRef.nativeElement.querySelector('.case-question-div');
     this.signup_form_block = this.elementRef.nativeElement.querySelector('.signup-form-div');
 

@@ -62,7 +62,7 @@ export class OrgAppointmentComponent implements OnInit {
 
     ngOnInit() {
         //set title
-        this.titleService.setTitle(this.translateOrgSpecific.transform("AppointmentTypes") + Constants.ApportisTitle);
+        this.titleService.setTitle(this.translateOrgSpecific.transform("AppointmentTypes") + " | "+this.translateOrgSpecific.transform("PageTitle"));
 
         this.route.params.subscribe(params => {
             if (params['apptId']) {

@@ -86,7 +86,7 @@ export class CaseManagementVideoComponent implements OnInit {
     private translateOrgSpecific: TranslateOrgSpecificPipe) { }
      ngOnInit() {
        //set title
-        this.titleService.setTitle(this.translateOrgSpecific.transform("Video") + Constants.ApportisTitle);
+        this.titleService.setTitle(this.translateOrgSpecific.transform("Video") + " | "+this.translateOrgSpecific.transform("PageTitle"));
         this.userService.getUserInfo().subscribe((info: any) => {
           this.username = info.firstName + ' ' + info.lastName;
           if (info.isCaseManagement) {

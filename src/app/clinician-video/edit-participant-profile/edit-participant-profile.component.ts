@@ -75,7 +75,7 @@ export class EditParticipantProfileComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("EditProfile") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.translateOrgSpecific.transform("EditProfile") + " | "+this.translateOrgSpecific.transform("PageTitle"));
     this.route.params.subscribe(param => {
       if (param['id']) {
 

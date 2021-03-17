@@ -64,7 +64,7 @@ export class PatientListComponent implements OnInit {
     
   ngOnInit(): void {
     //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("Clients") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Clients") + " | "+this.translateOrgSpecific.transform("PageTitle"));
 
     this.getUserdetails();
     this.loadClinics();

@@ -38,7 +38,7 @@ export class EditAnnoucementComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("Announcements") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Announcements") + " | "+this.translateOrgSpecific.transform("PageTitle"));
     this.announcementInfo.announcementText = "";
 
     // add a day for end date 

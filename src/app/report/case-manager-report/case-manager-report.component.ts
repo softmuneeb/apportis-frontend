@@ -54,7 +54,7 @@ export class CaseManagerReportComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle("Age & County" + Constants.ApportisTitle);
+    this.titleService.setTitle("Age & County" + " | "+this.orgSpecificPipe.transform("PageTitle"));
     this.fromDate = new Date(this.fromDate.setDate(this.fromDate.getDate() - 1));
     for (let i = 14; i < 25; i++) {
       this.ageList.push(i);

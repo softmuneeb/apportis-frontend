@@ -28,7 +28,7 @@ export class DocumentViewComponent implements OnInit {
   Doc_view_source: string;
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("Library") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.orgSpecificPipe.transform("Library") + " | "+this.orgSpecificPipe.transform("PageTitle"));
     var fileName, fileExtension;
     this.route.params.subscribe(param => {
       if (param['fileUrl']) {

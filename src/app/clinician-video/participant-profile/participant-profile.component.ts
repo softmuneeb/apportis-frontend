@@ -54,7 +54,7 @@ export class ParticipantProfileComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("ClientProfile") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.translateOrgSpecific.transform("ClientProfile") + " | "+this.translateOrgSpecific.transform("PageTitle"));
     this.route.params.subscribe(params => {
       this.patientId = params['id'];
       if (this.patientId == 0 || this.patientId == undefined || this.patientId == null) {

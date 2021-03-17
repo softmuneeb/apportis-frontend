@@ -57,7 +57,7 @@ export class UserListComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("Users") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.orgSpecificPipe.transform("Users") + " | "+this.orgSpecificPipe.transform("PageTitle"));
 
     this.userinfo();
     this.expandCollapse();

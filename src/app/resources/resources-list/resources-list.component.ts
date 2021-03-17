@@ -63,7 +63,7 @@ export class ResourcesListComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("Resources") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.orgSpecificPipe.transform("Resources") + " | "+this.orgSpecificPipe.transform("PageTitle"));
 
     this.checkCaseManagementOrgansation();
     this.userinfo();

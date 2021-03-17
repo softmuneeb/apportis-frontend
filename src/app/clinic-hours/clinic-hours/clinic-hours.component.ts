@@ -20,7 +20,7 @@ export class ClinicHoursComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("ClinicsAvailability") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.translateOrgSpecific.transform("ClinicsAvailability") + " | "+this.translateOrgSpecific.transform("PageTitle"));
 
     this.getClinicList();
   }

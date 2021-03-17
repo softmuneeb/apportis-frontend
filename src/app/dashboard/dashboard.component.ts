@@ -6,6 +6,7 @@ import { ThemeService } from '../theme/theme.service';
 import { OrgService } from '../organization/org.service';
 import { Constants } from '../app.constants';
 import { Title } from '@angular/platform-browser';
+import { TranslateOrgSpecificPipe } from '../common/pipes/translate-org-specific.pipe';
 
 @Component({
   selector: 'app-dashboard',
@@ -17,12 +18,12 @@ export class DashboardComponent implements OnInit {
   userRole: string;
   flag = true;
   constructor(private userService: UserService, private router: Router, private themService: ThemeService
-    , private orgService: OrgService, private titleService: Title    
+    , private orgService: OrgService, private titleService: Title,private translateOrgSpecific: TranslateOrgSpecificPipe    
     ) { }
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle("Dashboard | Apportis");
+    this.titleService.setTitle("Dashboard | "+this.translateOrgSpecific.transform("PageTitle"));
 
     //set theme
     this.setTheme();

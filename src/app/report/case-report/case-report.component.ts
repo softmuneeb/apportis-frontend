@@ -47,7 +47,7 @@ export class CaseReportComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle("Cases" + Constants.ApportisTitle);
+    this.titleService.setTitle("Cases" + " | "+this.orgSpecificPipe.transform("PageTitle"));
     this.expandCollapse();
     this.fromDate = new Date(this.fromDate.setDate(this.fromDate.getDate() - 1));
     for (let i = 14; i < 25; i++) {

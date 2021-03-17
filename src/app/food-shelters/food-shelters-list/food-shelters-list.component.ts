@@ -36,7 +36,7 @@ export class FoodSheltersListComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("FoodandShelters") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.orgSpecificPipe.transform("FoodandShelters") + " | "+this.orgSpecificPipe.transform("PageTitle"));
     this.getFoodandShelterDetails();
   }
 

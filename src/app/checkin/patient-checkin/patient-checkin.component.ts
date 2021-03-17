@@ -81,7 +81,7 @@ export class PatientCheckinComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("WaitingRoom") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.translateOrgSpecific.transform("WaitingRoom") + " | "+this.translateOrgSpecific.transform("PageTitle"));
     this.getclinicSchedule();
   }
 

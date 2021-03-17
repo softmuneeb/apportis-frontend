@@ -43,7 +43,7 @@ export class MoveResourceComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("MoveResources") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.translateOrgSpecific.transform("MoveResources") + " | "+this.translateOrgSpecific.transform("PageTitle"));
     
     this.getOrganizationList();
     this.getResourceList();

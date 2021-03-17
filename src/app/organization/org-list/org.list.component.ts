@@ -28,7 +28,7 @@ export class OrgListComponent implements OnInit {
 
     ngOnInit(): void {
         //set title
-        this.titleService.setTitle(this.translateOrgSpecific.transform("Organizations") + Constants.ApportisTitle);
+        this.titleService.setTitle(this.translateOrgSpecific.transform("Organizations") + " | "+this.translateOrgSpecific.transform("PageTitle"));
 
         if (this.orgService.orgListLoad) {
             setTimeout(() => {

@@ -15,7 +15,7 @@ export class ScheduleComponent  {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("Availability") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Availability") + " | "+this.translateOrgSpecific.transform("PageTitle"));
   }
   
 }

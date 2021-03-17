@@ -27,7 +27,7 @@ export class EmailConfigComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("EmailConfiguration") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.orgSpecificPipe.transform("EmailConfiguration") + " | "+this.orgSpecificPipe.transform("PageTitle"));
 
     this.getEmailConfigList();
   }

@@ -35,7 +35,7 @@ export class CountyEmergencyInfoListComponent implements OnInit {
   
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("CountyEmergencyInfo") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.orgSpecificPipe.transform("CountyEmergencyInfo") + " | "+this.orgSpecificPipe.transform("PageTitle"));
     this.getCountyEmergencyInfo();
   }
 

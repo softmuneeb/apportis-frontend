@@ -51,7 +51,7 @@ export class ReportComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("Reports") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.orgSpecificPipe.transform("Reports") + " | "+this.orgSpecificPipe.transform("PageTitle"));
     this.endDate.setDate(this.endDate.getDate() + 1);
     this.reporttypes = new ReportTypeConstants();
     this.apptTypeReport = this.reporttypes.type_appointmenttype;

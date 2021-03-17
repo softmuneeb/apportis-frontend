@@ -56,7 +56,7 @@ export class ClinicianProfileComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle("Profile" + Constants.ApportisTitle);
+    this.titleService.setTitle("Profile" + " | "+this.orgSpecificPipe.transform("PageTitle"));
     this.getClientAppointmentBook();
     this.initDefaultForm();
     this.userService.getUserProfileInfo().subscribe((result: any) => {

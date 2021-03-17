@@ -88,7 +88,7 @@ export class ClinicianComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("Video") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Video") + " | "+this.translateOrgSpecific.transform("PageTitle"));
     this.userService.getUserInfo().subscribe((info: any) => {
       if (info.orgType == Constants.University || info.orgType == Constants.School){
         this.is_schoolorUniversity=true;

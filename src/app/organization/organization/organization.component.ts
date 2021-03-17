@@ -192,7 +192,7 @@ export class OrganizationComponent implements OnInit {
     ngOnInit() {
         this.numberOfSocialWorkers = Constants.All;
         //set title
-        this.titleService.setTitle(this.translateOrgSpecific.transform("Organizations") + Constants.ApportisTitle);
+        this.titleService.setTitle(this.translateOrgSpecific.transform("Organizations") + " | "+this.translateOrgSpecific.transform("PageTitle"));
 
         if (this.themService.currentTheme.value != null && this.themService.currentTheme.value != "")
             this.themService.setActiveThem(this.themService.currentTheme.value);

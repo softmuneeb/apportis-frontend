@@ -43,7 +43,7 @@ export class FamilyListComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("Families") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.orgSpecificPipe.transform("Families") + " | "+this.orgSpecificPipe.transform("PageTitle"));
     this.expandCollapse();
     this.getFamilyList()
     this.getUserdetails()

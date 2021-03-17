@@ -41,7 +41,7 @@ export class ResourceCategoryListComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("ResourceCategories") + Constants.ApportisTitle);
+    this.titleService.setTitle(this.translateOrgSpecific.transform("ResourceCategories") + " | "+this.translateOrgSpecific.transform("PageTitle"));
 
     this.checkCaseManagementOrgansation();
     this.getResourceCategoryTypeList();
