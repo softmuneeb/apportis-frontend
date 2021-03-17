@@ -61,9 +61,9 @@ export class SigninComponent implements OnInit {
     , private titleService: Title
     , public dialog: MatDialog
     , private http: HttpClient
-    , private orgservice: OrgService,private translateOrgSpecific: TranslateOrgSpecificPipe) {
-       this.getIpAddress();
-       this.url = window.location.hostname;
+    , private orgservice: OrgService, private translateOrgSpecific: TranslateOrgSpecificPipe) {
+    this.getIpAddress();
+    this.url = window.location.hostname;
   }
 
   ngOnInit() {
@@ -319,9 +319,9 @@ export class SigninComponent implements OnInit {
     }
 
     this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
-     //set title
-      this.titleService.setTitle("Sign In | " + this.translateOrgSpecific.transform("PageTitle"));
       this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
+      //set title
+      this.titleService.setTitle("Sign In | " + this.translateOrgSpecific.transform("PageTitle"));
     });
   }
 
