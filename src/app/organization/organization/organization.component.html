@@ -66,13 +66,13 @@
 
             <div class="fl" style="margin-right: 10px;">
                 <input type="radio" style="vertical-align: sub;" name="nuOfclinic" value="One"
-                    [(ngModel)]="numberOfLocation" ><label
+                    [(ngModel)]="numberOfLocation" class="regular-radio" ><label
                     style=" margin-left: 7px;">{{'One' |  translateOrgSpecific}}</label>
 
             </div>
             <div class="fl" style="margin-right: 10px;">
                 <input type="radio" style="vertical-align: sub;" name="nuOfclinic" value="Multiple"
-                    [(ngModel)]="numberOfLocation" ><label
+                    [(ngModel)]="numberOfLocation"class="regular-radio" ><label
                     style=" margin-left: 7px;">{{'Multiple' |  translateOrgSpecific}}</label>
 
             </div>
@@ -132,19 +132,19 @@
         <div class="col-md-6 form-group" style="font-size: 14px !important;">
             <div class="fl" style="margin-right: 10px;">
                 <input type="radio" style="vertical-align: sub;" name="nuOfclinicians" value="One"
-                    [(ngModel)]="numberOfClinicians" (change)="checkboxChange()"><label
+                    [(ngModel)]="numberOfClinicians" class="regular-radio" (change)="checkboxChange()"><label
                     style=" margin-left: 7px;">{{'One' |  translateOrgSpecific}}</label>
 
             </div>
             <div class="fl" style="margin-right: 10px;">
                 <input type="radio" style="vertical-align: sub;" name="nuOfclinicians" value="Multiple"
-                    [(ngModel)]="numberOfClinicians" (change)="checkboxChange()"><label
+                    [(ngModel)]="numberOfClinicians" class="regular-radio" (change)="checkboxChange()"><label
                     style=" margin-left: 7px;">{{'Multiple' |  translateOrgSpecific}}</label>
 
             </div>
             <div>
                 <input type="radio" style="vertical-align: sub;" name="nuOfclinicians" value="All"
-                    [(ngModel)]="numberOfClinicians" (change)="checkboxChange()"><label
+                    [(ngModel)]="numberOfClinicians" class="regular-radio" (change)="checkboxChange()"><label
                     style=" margin-left: 7px;">{{'All' |
                     translateOrgSpecific}}</label>
 
@@ -158,12 +158,12 @@
         </div>
         <div class="col-md-6 form-group" style="font-size: 14px !important;">
             <div class="fl" style="margin-right: 10px;">
-                <input type="radio" style="vertical-align: sub;" name="noOfsocialworker" value="One"
+                <input type="radio" style="vertical-align: sub;" class="regular-radio" name="noOfsocialworker" value="One"
                     [(ngModel)]="numberOfSocialWorkers"><label style=" margin-left: 7px;"> {{'One' |  translateOrgSpecific}}</label>
 
             </div>
             <div class="fl" style="margin-right: 10px;">
-                <input type="radio" style="vertical-align: sub;" name="noOfsocialworker" value="Multiple"
+                <input type="radio" style="vertical-align: sub;" class="regular-radio" name="noOfsocialworker" value="Multiple"
                     [(ngModel)]="numberOfSocialWorkers"><label style=" margin-left: 7px;">
                     {{'Multiple' |
                     translateOrgSpecific}}
@@ -172,7 +172,7 @@
             </div>
             <div>
                 <input type="radio" style="vertical-align: sub;" name="noOfsocialworker" value="All"
-                    [(ngModel)]="numberOfSocialWorkers"><label style=" margin-left: 7px;">{{'All' |
+                    [(ngModel)]="numberOfSocialWorkers" class="regular-radio"><label style=" margin-left: 7px;">{{'All' |
                     translateOrgSpecific}}</label>
 
             </div>

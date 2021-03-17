@@ -20,11 +20,11 @@
         </div>
         <div class="col-md-7 form-group " style="margin-top: 15px;">
           <label style="padding-right: 10px;">
-            <input type="radio" name="covid" [(ngModel)]="isCovidTracking" [value]="true">
+            <input class="regular-radio" type="radio" name="covid" [(ngModel)]="isCovidTracking" [value]="true">
             {{ 'Yes' | translateOrgSpecific }}
           </label>
           <label>
-            <input type="radio" name="covid" [(ngModel)]="isCovidTracking" [value]="false">
+            <input class="regular-radio" type="radio" name="covid" [(ngModel)]="isCovidTracking" [value]="false">
             {{ 'No' | translateOrgSpecific }}
           </label>
         </div>

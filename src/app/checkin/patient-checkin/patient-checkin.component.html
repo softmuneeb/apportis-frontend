@@ -16,13 +16,13 @@
 
     <div class="col-md-3 form-group" *ngIf="!is_clinician_level_waiting_room && isUniversity_Or_School && socialWorkeravailble" style="margin-top: 35px;">
       <div class="fl">
-        <input id="clinician" type="radio" value="Clinician" name="user_role" [(ngModel)]="user_role">
-        <label style="padding-right: 10px;padding-left: 10px;">{{ 'Clinician' | translateOrgSpecific }}</label>
+        <input id="clinician" class="regular-radio" type="radio" value="Clinician" name="user_role" [(ngModel)]="user_role">
+        <label style="padding-right: 10px;padding-left: 10px; vertical-align:super;">{{ 'Clinician' | translateOrgSpecific }}</label>
        
       </div>
      <div style="display: inline-block;">
-        <input id="socialworker" type="radio" value="Social Worker" name="user_role" [(ngModel)]="user_role">
-        <label  style="padding-right: 10px;padding-left: 10px;">{{'SocialWorker' | translateOrgSpecific}}</label>
+        <input id="socialworker" class="regular-radio" type="radio" value="Social Worker" name="user_role" [(ngModel)]="user_role">
+        <label  style="padding-right: 10px;padding-left: 10px;vertical-align:super;">{{'SocialWorker' | translateOrgSpecific}}</label>
       </div>
   
     </div>
