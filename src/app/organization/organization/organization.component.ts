@@ -408,18 +408,7 @@ export class OrganizationComponent implements OnInit {
         this.router.navigate(['/app/organization/list']);
     }
 
-    getAllThemes() {
-        this.orgService.getThemes().subscribe(
-            (data: any) => {
-                this.themeList = data;
-                if (this.themeList.length > 0) {
-                    var defaultTheme = this.themeList.filter(x => x.name == Constants.Default)
-                    this.themId = defaultTheme[0].id;
-                }
-            }
-        )
-    }
-
+    
     getOrganizationType() {
         this.orgService.getOrganizationType().subscribe((list: any) => {
             this.organisationTypeList = list;
