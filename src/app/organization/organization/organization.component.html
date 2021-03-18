@@ -47,9 +47,10 @@
                 translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
-            <ejs-dropdownlist required #organizationType="ngModel" name="organizationType" [disabled]="role == 'Organization Admin'"
-                [dataSource]='organisationTypeList' [fields]="{text: 'value', value: 'codeId'}"
-                [(ngModel)]="organizationTypeId" placeholder="Select" (ngModelChange)="orgTypeChange($event)">
+            <ejs-dropdownlist required #organizationType="ngModel" name="organizationType"
+                [disabled]="role == 'Organization Admin'" [dataSource]='organisationTypeList'
+                [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="organizationTypeId" placeholder="Select"
+                (ngModelChange)="orgTypeChange($event)">
             </ejs-dropdownlist>
         </div>
     </div>
@@ -66,14 +67,14 @@
 
             <div class="fl" style="margin-right: 10px;">
                 <input type="radio" style="vertical-align: sub;" name="nuOfclinic" value="One"
-                    [(ngModel)]="numberOfLocation" class="regular-radio" ><label
-                    style=" margin-left: 7px;">{{'One' |  translateOrgSpecific}}</label>
+                    [(ngModel)]="numberOfLocation" class="regular-radio"><label style=" margin-left: 7px;">{{'One' |
+                    translateOrgSpecific}}</label>
 
             </div>
             <div class="fl" style="margin-right: 10px;">
                 <input type="radio" style="vertical-align: sub;" name="nuOfclinic" value="Multiple"
-                    [(ngModel)]="numberOfLocation"class="regular-radio" ><label
-                    style=" margin-left: 7px;">{{'Multiple' |  translateOrgSpecific}}</label>
+                    [(ngModel)]="numberOfLocation" class="regular-radio"><label style=" margin-left: 7px;">{{'Multiple'
+                    | translateOrgSpecific}}</label>
 
             </div>
             <!-- <div style="margin-top: 14px;font-size: 11px; font-style: italic; ">
@@ -132,20 +133,19 @@
         <div class="col-md-6 form-group" style="font-size: 14px !important;">
             <div class="fl" style="margin-right: 10px;">
                 <input type="radio" style="vertical-align: sub;" name="nuOfclinicians" value="One"
-                    [(ngModel)]="numberOfClinicians" class="regular-radio" ><label
-                    style=" margin-left: 7px;">{{'One' |  translateOrgSpecific}}</label>
+                    [(ngModel)]="numberOfClinicians" class="regular-radio"><label style=" margin-left: 7px;">{{'One' |
+                    translateOrgSpecific}}</label>
 
             </div>
             <div class="fl" style="margin-right: 10px;">
                 <input type="radio" style="vertical-align: sub;" name="nuOfclinicians" value="Multiple"
                     [(ngModel)]="numberOfClinicians" class="regular-radio"><label
-                    style=" margin-left: 7px;">{{'Multiple' |  translateOrgSpecific}}</label>
+                    style=" margin-left: 7px;">{{'Multiple' | translateOrgSpecific}}</label>
 
             </div>
             <div>
                 <input type="radio" style="vertical-align: sub;" name="nuOfclinicians" value="All"
-                    [(ngModel)]="numberOfClinicians" class="regular-radio" ><label
-                    style=" margin-left: 7px;">{{'All' |
+                    [(ngModel)]="numberOfClinicians" class="regular-radio"><label style=" margin-left: 7px;">{{'All' |
                     translateOrgSpecific}}</label>
 
             </div>
@@ -158,13 +158,14 @@
         </div>
         <div class="col-md-6 form-group" style="font-size: 14px !important;">
             <div class="fl" style="margin-right: 10px;">
-                <input type="radio" style="vertical-align: sub;" class="regular-radio" name="noOfsocialworker" value="One"
-                    [(ngModel)]="numberOfSocialWorkers"><label style=" margin-left: 7px;"> {{'One' |  translateOrgSpecific}}</label>
+                <input type="radio" style="vertical-align: sub;" class="regular-radio" name="noOfsocialworker"
+                    value="One" [(ngModel)]="numberOfSocialWorkers"><label style=" margin-left: 7px;"> {{'One' |
+                    translateOrgSpecific}}</label>
 
             </div>
             <div class="fl" style="margin-right: 10px;">
-                <input type="radio" style="vertical-align: sub;" class="regular-radio" name="noOfsocialworker" value="Multiple"
-                    [(ngModel)]="numberOfSocialWorkers"><label style=" margin-left: 7px;">
+                <input type="radio" style="vertical-align: sub;" class="regular-radio" name="noOfsocialworker"
+                    value="Multiple" [(ngModel)]="numberOfSocialWorkers"><label style=" margin-left: 7px;">
                     {{'Multiple' |
                     translateOrgSpecific}}
                 </label>
@@ -172,9 +173,7 @@
             </div>
             <div>
                 <input type="radio" style="vertical-align: sub;" name="noOfsocialworker" value="All"
-                    [(ngModel)]="numberOfSocialWorkers" class="regular-radio"><label style=" margin-left: 7px;">{{'All' |
-                    translateOrgSpecific}}</label>
-
+                    [(ngModel)]="numberOfSocialWorkers" class="regular-radio"><label style=" margin-left: 7px;">{{'All' | translateOrgSpecific}}</label>
             </div>
         </div>
     </div>
@@ -186,10 +185,9 @@
                 translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
-
-            <ejs-dropdownlist required name="waitingRoomlevel" [dataSource]='waitingRoomleveltype' [disabled]="role == 'Organization Admin'"
-                [fields]="{text: 'value', value: 'codeId'}" placeholder="Select" #waitingRoomlevel="ngModel"
-                [(ngModel)]="waitingRoomlevelId">
+            <ejs-dropdownlist required name="waitingRoomlevel" [dataSource]='waitingRoomleveltype'
+                [disabled]="role == 'Organization Admin'" [fields]="{text: 'value', value: 'codeId'}"
+                placeholder="Select" #waitingRoomlevel="ngModel" [(ngModel)]="waitingRoomlevelId">
             </ejs-dropdownlist>
         </div>
     </div>
@@ -285,9 +283,7 @@
                 <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
                 Add</button>
         </div>
-
     </div>
-
 
     <div style="margin-bottom: 15px;overflow-x:auto;margin-top: 10px;"
         *ngIf="isEnableSponsor && (university_id == organizationTypeId || school_id == organizationTypeId) && sponsorLogoList.length>0">
@@ -327,8 +323,6 @@
                     [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)) || (isEnableWaitingRoom && !waitingRoomlevelId && critical_hospital_id != organizationTypeId ) || !organizationTypeId || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
                     (click)="onOrgSave()" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">{{'Save' |
                     translateOrgSpecific}}</button>
-
-
             </div>
         </div>
     </div>

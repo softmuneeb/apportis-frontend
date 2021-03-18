@@ -36,11 +36,11 @@
         </div>
         <div class="col-md-7 form-group " style="margin-top: 15px;">
           <label style="padding-right: 10px;">
-            <input type="radio" name="theme" [(ngModel)]="isEnableTheme" [value]="true">
+            <input class="regular-radio" type="radio" name="theme" [(ngModel)]="isEnableTheme" [value]="true">
             {{ 'Yes' | translateOrgSpecific }}
           </label>
           <label>
-            <input type="radio" name="theme" [(ngModel)]="isEnableTheme" [value]="false">
+            <input class="regular-radio" type="radio" name="theme" [(ngModel)]="isEnableTheme" [value]="false">
             {{ 'No' | translateOrgSpecific }}
           </label>
         </div>
@@ -63,11 +63,11 @@
         </div>
         <div class="col-md-7 form-group " style="margin-top: 15px;">
           <label style="padding-right: 10px;">
-            <input type="radio" name="waitroom" [(ngModel)]="isEnableWaitingRoom" [value]="true">
+            <input class="regular-radio" type="radio" name="waitroom" [(ngModel)]="isEnableWaitingRoom" [value]="true">
             {{ 'Yes' | translateOrgSpecific }}
           </label>
           <label>
-            <input type="radio" name="waitroom" [(ngModel)]="isEnableWaitingRoom" [value]="false">
+            <input class="regular-radio" type="radio" name="waitroom" [(ngModel)]="isEnableWaitingRoom" [value]="false">
             {{ 'No' | translateOrgSpecific }}
           </label>
         </div>
@@ -79,12 +79,11 @@
         </div>
         <div class="col-md-7 form-group">
           <ejs-dropdownlist required name="waitingRoomlevel" [dataSource]='waitingRoomleveltype'
-                [fields]="{text: 'value', value: 'codeId'}" placeholder="Select" #waitingRoomlevel="ngModel"
-                [(ngModel)]="waitingRoomlevelId">
-            </ejs-dropdownlist>
+            [fields]="{text: 'value', value: 'codeId'}" placeholder="Select" #waitingRoomlevel="ngModel"
+            [(ngModel)]="waitingRoomlevelId">
+          </ejs-dropdownlist>
         </div>
       </div>
-
     </form>
   </div>
 </div>
@@ -94,7 +93,8 @@
     <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit">
       {{'Cancel' | translateOrgSpecific }}</button>
 
-    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" [disabled]="!moduleForm.form.valid"
-      (click)="saveModuleConfigInfo(); ">{{ 'Save' | translateOrgSpecific }}</button>
+    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
+      [disabled]="!moduleForm.form.valid" (click)="saveModuleConfigInfo(); ">{{ 'Save' | translateOrgSpecific
+      }}</button>
   </div>
 </div>

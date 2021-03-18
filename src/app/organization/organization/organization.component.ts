@@ -198,7 +198,7 @@ export class OrganizationComponent implements OnInit {
 
         if (this.themService.currentTheme.value != null && this.themService.currentTheme.value != "")
             this.themService.setActiveThem(this.themService.currentTheme.value);
-      
+
         this.apptService.getOrgAppointmentList().subscribe(
             (data: any) => {
                 this.orgAppointmentList = data;
@@ -211,19 +211,15 @@ export class OrganizationComponent implements OnInit {
                 this.getOrganizationType();
             }
         )
-
     }
 
     getDetails() {
-
         this.route.params.subscribe(param => {
-
             if (param["org-id"] != null || this.role == "Organization Admin") {
-
                 this.orgService.getOrganizationDetails(param["org-id"]).subscribe(
                     (data: any) => {
                         if (data) {
-                            this.orgId = data.clinicalOrgId;  
+                            this.orgId = data.clinicalOrgId;
                             this.showAppointmentTypes = false;
                             this.clinicOrgName = data.clinicalOrgName;
                             this.waitingRoomlevelId = data.waitingRoomlevelId;
@@ -233,11 +229,11 @@ export class OrganizationComponent implements OnInit {
                             }
                             this.isClientAppointmentBook = data.isClientAppointmentBook;
                             this.isAllowMultipleLocation = data.isAllowMultipleLocation;
-                            if(this.isAllowMultipleLocation){
-                                this.numberOfLocation=Constants.Multiple
+                            if (this.isAllowMultipleLocation) {
+                                this.numberOfLocation = Constants.Multiple
                             }
-                            else{
-                                this.numberOfLocation=Constants.One;
+                            else {
+                                this.numberOfLocation = Constants.One;
                             }
                             this.isEnableClientMap = !data.isEnableClientMap;
                             this.isAllowMultipleClinician = data.isAllowMultipleClinician;
@@ -311,11 +307,11 @@ export class OrganizationComponent implements OnInit {
                         this.isEnableClientMap = !data.isEnableClientMap;
                         this.isAllowMultipleClinician = data.isAllowMultipleClinician;
                         this.isAllowMultipleLocation = data.isAllowMultipleLocation;
-                        if(this.isAllowMultipleLocation){
-                            this.numberOfLocation=Constants.Multiple
+                        if (this.isAllowMultipleLocation) {
+                            this.numberOfLocation = Constants.Multiple
                         }
-                        else{
-                            this.numberOfLocation=Constants.One;
+                        else {
+                            this.numberOfLocation = Constants.One;
                         }
                         this.appLogoheight = data.appLogoHeight;
                         this.appLogowidth = data.appLogoWidth;
@@ -342,17 +338,17 @@ export class OrganizationComponent implements OnInit {
                     }
                 )
             }
-
-
         });
     }
+
     onChange() {
         this.clinicOrgName = this.clinicOrgName.trim();
     }
+
     onpaymenturlChange() {
         this.paymentUrl = this.paymentUrl.trim();
     }
-    
+
     onOrgSave() {
         this.isPageLoad = false;
         if (this.clinicOrgName) {
@@ -367,17 +363,16 @@ export class OrganizationComponent implements OnInit {
                     this.isAllowMultipleClinician = false;
             }
 
-                if(!this.isuniversitySchool){
-                    this.numberOfSocialWorkers=undefined;
-                }
+            if (!this.isuniversitySchool) {
+                this.numberOfSocialWorkers = undefined;
+            }
 
-                if( this.numberOfLocation ==Constants.One){
-                    this.isAllowMultipleLocation=false;
-                }
-                else{
-                    this.isAllowMultipleLocation=true;
-                }
-
+            if (this.numberOfLocation == Constants.One) {
+                this.isAllowMultipleLocation = false;
+            }
+            else {
+                this.isAllowMultipleLocation = true;
+            }
 
             this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile,
                 this.appointmentTypesList, this.themId, this.organizationTypeId,
@@ -424,7 +419,7 @@ export class OrganizationComponent implements OnInit {
             }
         )
     }
-   
+
     getOrganizationType() {
         this.orgService.getOrganizationType().subscribe((list: any) => {
             this.organisationTypeList = list;
@@ -485,11 +480,9 @@ export class OrganizationComponent implements OnInit {
         }
     }
 
-
     addSponsorDetails() {
         let data = { sponsorLogoUrl: this.sponsorImageUrl, websiteUrl: this.websiteUrl, sponsorLogoImage: this.selectedSponsorFile };
         this.sponsorLogoList.push({ sponsorLogoUrl: this.sponsorImageUrl, websiteUrl: this.websiteUrl, sponsorLogoImage: this.selectedSponsorFile });
-
         this.sponsorImageUrl = null;
         this.websiteUrl = null;
         this.isSponsorImageSet = false;

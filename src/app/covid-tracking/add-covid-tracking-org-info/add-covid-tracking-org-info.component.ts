@@ -40,12 +40,10 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
       this.orgName = this.data.orgName;
       this.isCovidTracking = this.data.isCovidTracking;
       this.isEnableTheme = this.data.isEnableTheme;
-
     }
   }
 
   saveModuleConfigInfo() {
-    // this.isCovidTracking
     this.waitingRoomlevelId = this.isEnableWaitingRoom ? this.waitingRoomlevelId : 0;
     this.covidTrackingServices.saveModuleConfigInfo(this.orgId, this.isCovidTracking, this.isEnableTheme, this.themeIdList, this.waitingRoomlevelId).subscribe((data: any) => {
       if (data) {
@@ -66,7 +64,6 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
         if (this.themeList.length) {
           this.themeIdList = this.data.themeIdList;
         }
-
       }
     )
   }
@@ -88,7 +85,6 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
         this.orgDetails = info;
         this.isEnableWaitingRoom = this.orgDetails.waitingRoomlevel != Constants.None ? true : false;
         this.getWaitingRoomLevelType();
-
       })
   }
 

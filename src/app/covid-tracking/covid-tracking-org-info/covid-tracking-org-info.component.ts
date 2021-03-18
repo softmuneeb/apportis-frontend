@@ -26,8 +26,7 @@ export class CovidTrackingOrgInfoComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("CovidTrackingMenu") + Constants.ApportisTitle);
-
+    this.titleService.setTitle(this.orgSpecificPipe.transform("ModuleConfiguration") + Constants.ApportisTitle);
     this.getOrganizationList();
   }
 
@@ -45,7 +44,7 @@ export class CovidTrackingOrgInfoComponent implements OnInit {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     const modalRef = this.modalService.open(AddCovidTrackingOrgInfoComponent, this.modalOption);
-    modalRef.componentInstance.data = { orgId : event.clinicalOrgId, orgName : event.clinicalOrgName, isCovidTracking : event.isCovidTracking ? true : false, isEnableTheme : event.isEnableTheme == "true" ? true : false, themeIdList:event.themeIdList }
+    modalRef.componentInstance.data = { orgId: event.clinicalOrgId, orgName: event.clinicalOrgName, isCovidTracking: event.isCovidTracking ? true : false, isEnableTheme: event.isEnableTheme == "true" ? true : false, themeIdList: event.themeIdList }
     modalRef.result.then((result) => {
       this.getOrganizationList();
     }).catch((error) => {
