@@ -20,7 +20,7 @@ export class OrgService {
     return this.http.get(this.orgApiUrl + "/organizationdetails/?organizationId=" + orgId);
   }
   saveOrganization(orgName: string, orgId, logoImage: any, appointmentTypesList: number[], 
-    themeId: string, organizationTypeId, waitingRoomlevelId,
+    themeId, organizationTypeId, waitingRoomlevelId,
      isClientAppointmentBook, isEnableClientMap,appLogoheight,appLogowidth,
      loginLogoHeight,loginLogoWidth,isEnableSponsor,
      sponsorLogoList,removedSponsorIdList,isEnableDonation,paymentUrl,isAllowMultipleClinician,isAllowMultipleLocation,numberOfSocialWorkers) {
@@ -73,6 +73,11 @@ export class OrgService {
   getThemes() {
     return this.http.get(this.orgApiUrl + "/theme");
   }
+
+  getOrgThemes(OrgId){
+    return this.http.get(this.orgApiUrl + "/orgThemeList?ClinicaOrgId=" + OrgId);
+  }
+
   getOrganizationTheme() {
     return this.http.get(this.orgApiUrl + "/orgtheme");
   }

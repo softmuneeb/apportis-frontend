@@ -1,10 +1,10 @@
 <div class="modal-header">
-  <h4 class="modal-title">{{ 'EnableCovidTracking' | translateOrgSpecific }} </h4>
+  <h4 class="modal-title">{{ 'ModuleConfiguration' | translateOrgSpecific }} </h4>
   <a><i class="fas fa-times closebtn" (click)="activeModal.dismiss()"></i></a>
 </div>
 <div class="modal-body">
   <div class="container">
-    <form style="position: relative;">
+    <form style="position: relative;" #moduleForm="ngForm">
       <div class="row ">
         <div class="col-md-5 form-group required ">
           <label class="control-label label-page" for="title">{{ 'OrganizationName' | translateOrgSpecific }}</label>
@@ -29,6 +29,62 @@
           </label>
         </div>
       </div>
+
+      <div class="row ">
+        <div class="col-md-5 form-group required ">
+          <label class="control-label label-page">{{ 'EnableTheme' | translateOrgSpecific }}</label>
+        </div>
+        <div class="col-md-7 form-group " style="margin-top: 15px;">
+          <label style="padding-right: 10px;">
+            <input type="radio" name="theme" [(ngModel)]="isEnableTheme" [value]="true">
+            {{ 'Yes' | translateOrgSpecific }}
+          </label>
+          <label>
+            <input type="radio" name="theme" [(ngModel)]="isEnableTheme" [value]="false">
+            {{ 'No' | translateOrgSpecific }}
+          </label>
+        </div>
+      </div>
+
+      <div class="row" *ngIf="isEnableTheme">
+        <div class="col-md-5 form-group required ">
+          <label class="control-label label-page" for="themes">{{ 'Theme' | translateOrgSpecific }}</label>
+        </div>
+        <div class="col-md-7 form-group">
+          <multi-select-dropdown MultiSelectRequired #themes="ngModel" name="themes" [textField]="'name'"
+            [valueField]="'id'" [dataSource]="themeList" [showSelectAll]="true" [(ngModel)]="themeIdList">
+          </multi-select-dropdown>
+        </div>
+      </div>
+
+      <div class="row ">
+        <div class="col-md-5 form-group required ">
+          <label class="control-label label-page">{{ 'EnableWaitingRoom' | translateOrgSpecific }}</label>
+        </div>
+        <div class="col-md-7 form-group " style="margin-top: 15px;">
+          <label style="padding-right: 10px;">
+            <input type="radio" name="waitroom" [(ngModel)]="isEnableWaitingRoom" [value]="true">
+            {{ 'Yes' | translateOrgSpecific }}
+          </label>
+          <label>
+            <input type="radio" name="waitroom" [(ngModel)]="isEnableWaitingRoom" [value]="false">
+            {{ 'No' | translateOrgSpecific }}
+          </label>
+        </div>
+      </div>
+
+      <div class="row" *ngIf="isEnableWaitingRoom">
+        <div class="col-md-5 form-group required ">
+          <label class="control-label label-page" for="themes">{{ 'WaitingRoomLevel' | translateOrgSpecific }}</label>
+        </div>
+        <div class="col-md-7 form-group">
+          <ejs-dropdownlist required name="waitingRoomlevel" [dataSource]='waitingRoomleveltype'
+                [fields]="{text: 'value', value: 'codeId'}" placeholder="Select" #waitingRoomlevel="ngModel"
+                [(ngModel)]="waitingRoomlevelId">
+            </ejs-dropdownlist>
+        </div>
+      </div>
+
     </form>
   </div>
 </div>
@@ -38,7 +94,7 @@
     <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit">
       {{'Cancel' | translateOrgSpecific }}</button>
 
-    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
-      (click)="saveOrgCovidTrackingInfo(); ">{{ 'Save' | translateOrgSpecific }}</button>
+    <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" [disabled]="!moduleForm.form.valid"
+      (click)="saveModuleConfigInfo(); ">{{ 'Save' | translateOrgSpecific }}</button>
   </div>
 </div>

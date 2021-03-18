@@ -833,7 +833,7 @@ this.role=roleName;
       { label: this.translateOrgSpecific.transform("Resources"), faIcon: 'fas fa-copy', link: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family + Role.Staff + Role.SysAdmin+ Role.SocialWorker },
       { label: this.translateOrgSpecific.transform("MoveResources"), faIcon: 'fas fa-file-export', link: '/app/moveresource', role: Role.SysAdmin },
       { label: this.translateOrgSpecific.transform("EmailConfiguration"), faIcon: 'fas fa-envelope', link: '/app/emailConfig/list', role: Role.SysAdmin },
-      { label: this.translateOrgSpecific.transform("CovidTrackingMenu"), faIcon: 'fas fa-clipboard-list', link: '/app/covidtracking/orglist', role: Role.SysAdmin },
+      { label: this.translateOrgSpecific.transform("ModuleConfiguration"), faIcon: 'fas fa-clipboard-list', link: '/app/covidtracking/orglist', role: Role.SysAdmin },
       { label: this.translateOrgSpecific.transform("ImportUsers"), faIcon: 'fas fa-upload', link: '/app/upload', role: Role.OrgAdmin },
     ];
     if (this.is_enable_covid_tracking) {

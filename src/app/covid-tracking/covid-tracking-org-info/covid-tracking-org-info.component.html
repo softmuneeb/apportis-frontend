@@ -1,6 +1,6 @@
 <div class="row page-header">
   <div class="col-md-12">
-    <span>{{ 'CovidTrackingMenu' | translateOrgSpecific }}</span>
+    <span>{{ 'ModuleConfiguration' | translateOrgSpecific }}</span>
   </div>
 </div>
 
@@ -20,6 +20,8 @@
             <tr>
               <th scope="col">{{'OrganizationName' | translateOrgSpecific}}</th>
               <th scope="col">{{'EnableCovidTracking' | translateOrgSpecific}}</th>
+              <th scope="col">{{'EnableTheme' | translateOrgSpecific}}</th>
+              <th scope="col">{{'EnableWaitingRoom' | translateOrgSpecific}}</th>
               <th scope="col">{{'Action' | translateOrgSpecific}}</th>
             </tr>
           </thead>
@@ -28,6 +30,8 @@
               *ngFor="let ele of orgList | covidTrackingOrglistSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
               <td> {{ele.clinicalOrgName}}</td>
               <td> {{ele.alreadyHaveCovidEnabeled}}</td>
+              <td> {{ele.isEnableTheme === 'true' ? 'Yes' : 'No'}}</td>
+              <td> {{ele.enableWaitingRoom}}</td>
               <td>
                 <a title="Edit" class="grid-link" (click)="editCovidTrackingOrg(ele)">
                   <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>

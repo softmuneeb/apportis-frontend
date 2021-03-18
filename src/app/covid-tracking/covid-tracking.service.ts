@@ -39,11 +39,18 @@ export class CovidTrackingService {
     return this.http.get(this.baseUrl + "/covidtracking/nextvaccinationDate?loginTime=" + loginTime);
   }
 
-  EnablecovidTrackingOrginfo(orgId, isCovidTracking) {
+  saveModuleConfigInfo(orgId, isCovidTracking, isEnableTheme, themeIdList, waitingRoomlevelId) {
     const details = new FormData();
     details.append('clinicalOrgId', orgId);
     details.append('isCovidTracking', isCovidTracking);
-    return this.http.post(this.baseUrl + "/covidtracking/updateEnableCovidTrackingInfo", details);
+    details.append('isEnableTheme', isEnableTheme);
+    details.append('waitingRoomlevelId', waitingRoomlevelId);
+    if (isEnableTheme && themeIdList.length > 0) {
+      themeIdList.forEach(element => {
+        details.append('themeIdList', JSON.stringify(element));
+      });
+    }
+    return this.http.post(this.baseUrl + "/covidtracking/saveModuleConfigInfo", details);
   }
 
 }

@@ -617,8 +617,10 @@
     "SocialWorker":"Social Worker",
     "SocialWorkerBrowserCloseMessage": "Social worker has closed/refreshed the browser, please stay on the same window until they rejoin, or close your browser and re-connect again",
     "SocialWorkerSnoozedTheCall": "Social worker is busy, please try again after some time",
-    "SocialWorkerNotResponseMsg": "Social worker is not responding to your request now. Please try again after some time"
-
+    "SocialWorkerNotResponseMsg": "Social worker is not responding to your request now. Please try again after some time",
+    "ModuleConfiguration": "Module Configuration",
+    "EnableTheme" : "Enable Theme",
+    "EnableWaitingRoom": "Enable Waiting Room"
 
 
 

@@ -74,6 +74,8 @@ export class OrganizationComponent implements OnInit {
     numberOfClinicians: string = Constants.All;
     numberOfSocialWorkers: string = Constants.All;
     numberOfLocation: string = Constants.Multiple;
+    isEnableTheme: boolean = false;
+    isEnableWaitingRoom: boolean = false;
 
     get profileImageUrl(): any {
         return this._profileImageUrl;
@@ -196,7 +198,7 @@ export class OrganizationComponent implements OnInit {
 
         if (this.themService.currentTheme.value != null && this.themService.currentTheme.value != "")
             this.themService.setActiveThem(this.themService.currentTheme.value);
-        this.getAllThemes();
+      
         this.apptService.getOrgAppointmentList().subscribe(
             (data: any) => {
                 this.orgAppointmentList = data;
@@ -209,8 +211,6 @@ export class OrganizationComponent implements OnInit {
                 this.getOrganizationType();
             }
         )
-        // this.getOrganizationType();
-        // this.getWaitingRoomLevelType();
 
     }
 
@@ -223,7 +223,7 @@ export class OrganizationComponent implements OnInit {
                 this.orgService.getOrganizationDetails(param["org-id"]).subscribe(
                     (data: any) => {
                         if (data) {
-                            this.orgId = data.clinicalOrgId;
+                            this.orgId = data.clinicalOrgId;  
                             this.showAppointmentTypes = false;
                             this.clinicOrgName = data.clinicalOrgName;
                             this.waitingRoomlevelId = data.waitingRoomlevelId;
@@ -267,24 +267,22 @@ export class OrganizationComponent implements OnInit {
                             }
                         }
 
-                        if (data.themeId == null) {
-                            if (this.themeList.length > 0) {
-                                this.themId = this.themeList[0].id;
-                                var theme = this.themeList.filter(
-                                    t => t.id === this.themId)[0].name;
-                                this.themService.setActiveThem(theme);
+                        this.isEnableWaitingRoom = data.waitingRoomlevel != Constants.None ? true : false;
+                        this.isEnableTheme = data.isEnableTheme == "true" ? true : false;
+                        this.orgService.getOrgThemes(data.clinicalOrgId).subscribe(
+                            (list: any) => {
+                                this.themeList = list;
+                                if (this.themeList.length > 0) {
+                                    this.themId = data.themeId;
+                                    var theme = this.themeList.filter(
+                                        t => t.id === this.themId)[0].name;
+                                    if (this.role == "System Admin")
+                                        this.themService.setActiveThem(Constants.Default);
+                                    else
+                                        this.themService.setActiveThem(theme);
+                                }
                             }
-                        }
-                        else {
-                            this.themId = data.themeId;
-                            var theme = this.themeList.filter(
-                                t => t.id === this.themId)[0].name;
-
-                            if (this.role == "System Admin")
-                                this.themService.setActiveThem(Constants.Default);
-                            else
-                                this.themService.setActiveThem(theme);
-                        }
+                        )
 
                         if (data["orgLogoUrl"] != "")
                             this.profileImageUrl = data["orgLogoUrl"];
@@ -354,32 +352,8 @@ export class OrganizationComponent implements OnInit {
     onpaymenturlChange() {
         this.paymentUrl = this.paymentUrl.trim();
     }
-    onchangeLevel() {
-        if (this.waitingRoomlevelId != undefined && this.numberOfClinicians != Constants.All && (this.organizationTypeId == this.hospital_orgtype_id)) {
-            const filterdata = this.waitingRoomleveltype.filter(obj => (obj.codeId == this.waitingRoomlevelId));
-            if (filterdata[0].value == Constants.ClinicWaitingRoomLevel) {
-                this.isEnableClientMap = true;
-                this.numberOfClinicians = Constants.All
-                this.notifier.notify("warning", this.translateOrgSpecific.transform("InvalidConfiguration"));
-            }
-        }
-    }
-    checkboxChange() {
-        if (this.numberOfClinicians != Constants.All) {
-            if (this.critical_hospital_id != this.organizationTypeId) {
-                if (this.waitingRoomlevelId != undefined && this.organizationTypeId == this.hospital_orgtype_id) {
-                    var filterdata = this.waitingRoomleveltype.filter(obj => (obj.codeId == this.waitingRoomlevelId));
-                    if (filterdata[0].value == Constants.ClinicWaitingRoomLevel) {
-                        filterdata = this.waitingRoomleveltype.filter(obj => (obj.value == Constants.ClinicianWaitingRoomLevel))
-                        this.waitingRoomlevelId = filterdata[0].codeId;
-                        this.notifier.notify("warning", this.translateOrgSpecific.transform("InvalidConfiguration"));
-                    }
-                }
-            }
-        }
-    }
+    
     onOrgSave() {
-
         this.isPageLoad = false;
         if (this.clinicOrgName) {
             if (this.numberOfClinicians == Constants.All)
@@ -406,7 +380,7 @@ export class OrganizationComponent implements OnInit {
 
 
             this.orgService.saveOrganization(this.clinicOrgName, this.orgId, this.selectedFile,
-                this.appointmentTypesList, this.themId.toString(), this.organizationTypeId,
+                this.appointmentTypesList, this.themId, this.organizationTypeId,
                 this.waitingRoomlevelId, this.isClientAppointmentBook, !this.isEnableClientMap,
                 this.appLogoheight, this.appLogowidth, this.loginLogoHeight,
                 this.loginLogoWidth, this.isEnableSponsor, this.sponsorLogoList,
@@ -450,9 +424,7 @@ export class OrganizationComponent implements OnInit {
             }
         )
     }
-    showRoleSelect() {
-
-    }
+   
     getOrganizationType() {
         this.orgService.getOrganizationType().subscribe((list: any) => {
             this.organisationTypeList = list;
@@ -469,11 +441,10 @@ export class OrganizationComponent implements OnInit {
             const filterhospitalorgdata = this.organisationTypeList.filter(obj => (obj.value == Constants.Hospital_org));
             this.hospital_orgtype_id = filterhospitalorgdata[0].codeId;
 
-
-
             this.getWaitingRoomLevelType();
         });
     }
+
     getWaitingRoomLevelType() {
         this.orgService.getWaitingRoomLevelType().subscribe((list: any) => {
             list.forEach(element => {
@@ -482,8 +453,6 @@ export class OrganizationComponent implements OnInit {
 
             this.waitingRoomleveltype = list;
             this.waitingRoomleveltype.sort((a, b) => a.value.localeCompare(b.value));
-
-
             this.getDetails();
         });
     }
