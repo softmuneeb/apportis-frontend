@@ -814,6 +814,7 @@ this.role=roleName;
       { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/clinician', role: Role.CaseManager + Role.Clinician },
       { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/socialworker', role: Role.SocialWorker  },
       { label: this.translateOrgSpecific.transform("Organizations"), faIcon: 'fas fa-sitemap', link: '/app/organization/list', role: Role.SysAdmin },
+      { label: this.translateOrgSpecific.transform("ModuleConfiguration"), faIcon: 'fas fa-cogs', link: '/app/covidtracking/orglist', role: Role.SysAdmin },
       { label: this.translateOrgSpecific.transform("MyOrganization"), faIcon: 'fas fa-sitemap', link: '/app/organization/info', role: Role.OrgAdmin },
       { label: this.translateOrgSpecific.transform("Clinics"), faIcon: 'fas fa-map-marker', link: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
       { label: this.translateOrgSpecific.transform("ClinicsAvailability"), faIcon: 'fas fa fa-calendar-alt', link: '/app/clinichour/clinicHours', role: Role.OrgAdmin + Role.ClinicAdmin },
@@ -833,7 +834,6 @@ this.role=roleName;
       { label: this.translateOrgSpecific.transform("Resources"), faIcon: 'fas fa-copy', link: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family + Role.Staff + Role.SysAdmin+ Role.SocialWorker },
       { label: this.translateOrgSpecific.transform("MoveResources"), faIcon: 'fas fa-file-export', link: '/app/moveresource', role: Role.SysAdmin },
       { label: this.translateOrgSpecific.transform("EmailConfiguration"), faIcon: 'fas fa-envelope', link: '/app/emailConfig/list', role: Role.SysAdmin },
-      { label: this.translateOrgSpecific.transform("ModuleConfiguration"), faIcon: 'fas fa-clipboard-list', link: '/app/covidtracking/orglist', role: Role.SysAdmin },
       { label: this.translateOrgSpecific.transform("ImportUsers"), faIcon: 'fas fa-upload', link: '/app/upload', role: Role.OrgAdmin },
     ];
     if (this.is_enable_covid_tracking) {

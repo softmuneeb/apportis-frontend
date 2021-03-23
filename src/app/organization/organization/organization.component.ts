@@ -20,7 +20,7 @@ export class OrganizationComponent implements OnInit {
 
     //user role variable - use for checking if user is System Admin or not
     role: string;
-
+    
     clinicOrgName: string;
     isPageLoad: boolean = true;
     orgId: number;
@@ -76,6 +76,9 @@ export class OrganizationComponent implements OnInit {
     numberOfLocation: string = Constants.Multiple;
     isEnableTheme: boolean = false;
     isEnableWaitingRoom: boolean = false;
+    isShowClientBook: boolean = false;
+    isShowSponsorEnable: boolean = false;
+    isShowDonationEnable: boolean = false;
 
     get profileImageUrl(): any {
         return this._profileImageUrl;
@@ -228,6 +231,7 @@ export class OrganizationComponent implements OnInit {
                                 this.isuniversitySchool = true;
                             }
                             this.isClientAppointmentBook = data.isClientAppointmentBook;
+                            this.isShowClientBook = data.isClientAppointmentBook ? true : false;
                             this.isAllowMultipleLocation = data.isAllowMultipleLocation;
                             if (this.isAllowMultipleLocation) {
                                 this.numberOfLocation = Constants.Multiple
@@ -250,7 +254,9 @@ export class OrganizationComponent implements OnInit {
                             this.loginLogoWidth = data.loginLogoWidth;
                             this.orgType = data.organizationType;
                             this.isEnableSponsor = data.isEnableSponsor;
+                            this.isShowSponsorEnable = data.isEnableSponsor ? true : false;
                             this.isEnableDonation = data.isEnableDonation;
+                            this.isShowDonationEnable = data.isEnableDonation ? true : false;
                             this.paymentUrl = data.paymentUrl;
                             if (this.isEnableClientMap) {
                                 this.numberOfClinicians = Constants.All

@@ -43,6 +43,8 @@ export class CovidTrackingOrgInfoComponent implements OnInit {
   editCovidTrackingOrg(event) {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
+    this.modalOption.size = 'lg';
+    this.modalOption.windowClass = 'modalstyle';
     const modalRef = this.modalService.open(AddCovidTrackingOrgInfoComponent, this.modalOption);
     modalRef.componentInstance.data = { orgId: event.clinicalOrgId, orgName: event.clinicalOrgName, isCovidTracking: event.isCovidTracking ? true : false, isEnableTheme: event.isEnableTheme == "true" ? true : false, themeIdList: event.themeIdList }
     modalRef.result.then((result) => {

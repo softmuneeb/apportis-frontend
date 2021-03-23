@@ -53,4 +53,14 @@
             padding: 7px !important;
         }
     }
+
+    ::ng-deep .modalstyle .modal-lg{
+        width: 600px!important;
+        /* height: 10px!important; */
+        /* max-height: 10px!important; */
+      }
+
+    .row-content{
+        text-align: center;
+    }
     

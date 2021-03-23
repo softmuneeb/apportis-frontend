@@ -24,6 +24,11 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
   waitingRoomleveltype: any = [];
   orgDetails: any;
   waitingRoomlevelId: number;
+  isClientAppointmentBook: boolean = false;
+  isSchool_University: boolean = false;
+  isEnableDonation: boolean = false;
+  paymentUrl: string;
+  isEnableSponsor: boolean = false;
 
   constructor(public activeModal: NgbActiveModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
@@ -45,7 +50,8 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
 
   saveModuleConfigInfo() {
     this.waitingRoomlevelId = this.isEnableWaitingRoom ? this.waitingRoomlevelId : 0;
-    this.covidTrackingServices.saveModuleConfigInfo(this.orgId, this.isCovidTracking, this.isEnableTheme, this.themeIdList, this.waitingRoomlevelId).subscribe((data: any) => {
+    this.paymentUrl = this.isEnableDonation ? this.paymentUrl.trim() : null;
+    this.covidTrackingServices.saveModuleConfigInfo(this.orgId, this.isCovidTracking, this.isEnableTheme, this.themeIdList, this.waitingRoomlevelId, this.isClientAppointmentBook, this.isEnableDonation, this.paymentUrl, this.isEnableSponsor).subscribe((data: any) => {
       if (data) {
         this.closeModal();
         this.notifier.notify("success", this.orgSpecificPipe.transform("OrgCovidConfigSavedSuccess"));
@@ -83,7 +89,14 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
     this.orgService.getOrganizationDetails(this.data.orgId).subscribe(
       (info: any) => {
         this.orgDetails = info;
+        if(this.orgDetails.organizationType == Constants.School || this.orgDetails.organizationType == Constants.University){
+          this.isSchool_University = true;
+        }
         this.isEnableWaitingRoom = this.orgDetails.waitingRoomlevel != Constants.None ? true : false;
+        this.isClientAppointmentBook = this.orgDetails.isClientAppointmentBook ? this.orgDetails.isClientAppointmentBook : false;
+        this.isEnableDonation = this.orgDetails.isEnableDonation ? this.orgDetails.isEnableDonation : false;
+        this.paymentUrl = this.orgDetails.paymentUrl;
+        this.isEnableSponsor = this.orgDetails.isEnableSponsor ? this.orgDetails.isEnableSponsor : false;
         this.getWaitingRoomLevelType();
       })
   }

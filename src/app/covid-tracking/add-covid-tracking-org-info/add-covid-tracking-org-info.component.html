@@ -84,6 +84,66 @@
           </ejs-dropdownlist>
         </div>
       </div>
+
+      <div class="row ">
+        <div class="col-md-5 form-group required ">
+          <label class="control-label label-page">{{ 'EnableClientBooking' | translateOrgSpecific }}</label>
+        </div>
+        <div class="col-md-7 form-group" style="margin-top: 15px;">
+          <label style="padding-right: 10px;">
+            <input class="regular-radio" type="radio" name="clientBook" [(ngModel)]="isClientAppointmentBook" [value]="true">
+            {{ 'Yes' | translateOrgSpecific }}
+          </label>
+          <label>
+            <input class="regular-radio" type="radio" name="clientBook" [(ngModel)]="isClientAppointmentBook" [value]="false">
+            {{ 'No' | translateOrgSpecific }}
+          </label>
+        </div>
+      </div>
+
+      <div class="row" *ngIf="isSchool_University">
+        <div class="col-md-5 form-group ">
+            <label class="control-label label-page">{{'AcceptDonation' | translateOrgSpecific}}</label>
+        </div>
+        <div class="col-md-7 form-group" style="margin-top: 15px;">
+          <label style="padding-right: 10px;">
+            <input class="regular-radio" type="radio" name="donation" [(ngModel)]="isEnableDonation" [value]="true">
+            {{ 'Yes' | translateOrgSpecific }}
+          </label>
+          <label>
+            <input class="regular-radio" type="radio" name="donation" [(ngModel)]="isEnableDonation" [value]="false">
+            {{ 'No' | translateOrgSpecific }}
+          </label>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="isEnableDonation">
+        <div class="col-md-5 form-group required">
+            <label class="control-label label-page" for="PaymentUrl">{{'PaymentUrl' | translateOrgSpecific}}</label>
+        </div>
+        <div class="col-md-7 form-group">
+            <input name="payment" #payment="ngModel" style="width: 100%; "
+                [ngClass]="{'not-valid': !paymentUrl && (!isPageLoad||payment.touched)}" type="text" maxlength="255"
+                [(ngModel)]="paymentUrl" class="form-control" required>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="isSchool_University">
+      <div class="col-md-5 form-group">
+          <label class="control-label label-page">{{'EnableSponsorLogo' | translateOrgSpecific}} </label>
+      </div>
+      <div class="col-md-7 form-group" style="margin-top: 15px;">
+        <label style="padding-right: 10px;">
+          <input class="regular-radio" type="radio" name="sponsor" [(ngModel)]="isEnableSponsor" [value]="true">
+          {{ 'Yes' | translateOrgSpecific }}
+        </label>
+        <label>
+          <input class="regular-radio" type="radio" name="sponsor" [(ngModel)]="isEnableSponsor" [value]="false">
+          {{ 'No' | translateOrgSpecific }}
+        </label>
+      </div>
+  </div>
+
     </form>
   </div>
 </div>

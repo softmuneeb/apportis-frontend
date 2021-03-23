@@ -19,20 +19,90 @@
           <thead>
             <tr>
               <th scope="col">{{'OrganizationName' | translateOrgSpecific}}</th>
-              <th scope="col">{{'EnableCovidTracking' | translateOrgSpecific}}</th>
-              <th scope="col">{{'EnableTheme' | translateOrgSpecific}}</th>
-              <th scope="col">{{'EnableWaitingRoom' | translateOrgSpecific}}</th>
+              <th scope="col">{{'CovidTracking' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Theme' | translateOrgSpecific}}</th>
+              <th scope="col">{{'WaitingRoom' | translateOrgSpecific}}</th>
+              <th scope="col">{{'SponserLogoImage' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Donation' | translateOrgSpecific}}</th>
+              <th scope="col">{{'ClientApptBooking' | translateOrgSpecific}}</th>
               <th scope="col">{{'Action' | translateOrgSpecific}}</th>
             </tr>
           </thead>
           <tbody>
             <tr
               *ngFor="let ele of orgList | covidTrackingOrglistSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
-              <td> {{ele.clinicalOrgName}}</td>
-              <td> {{ele.alreadyHaveCovidEnabeled}}</td>
-              <td> {{ele.isEnableTheme === 'true' ? 'Yes' : 'No'}}</td>
-              <td> {{ele.enableWaitingRoom}}</td>
-              <td>
+              <td style="width: 250px;"> {{ele.clinicalOrgName}}</td>
+              <!-- <td> {{ele.alreadyHaveCovidEnabeled}}</td> -->
+              <td class="row-content">
+                <span class="grid-icon" [ngbTooltip]="covidToolTip"><i
+                    *ngIf="ele.alreadyHaveCovidEnabeled === 'Yes';else elseCovidEnable" class="fa fa-check-circle"
+                    style="color: green;" aria-hidden="true"></i></span>
+                <ng-template #covidToolTip>
+                  <div> {{ ele.alreadyHaveCovidEnabeled === 'Yes' ? 'Enabled' : 'Disabled'}}</div>
+                </ng-template>
+                <ng-template #elseCovidEnable>
+                  <span class="grid-icon"><i class="fas fa-times-circle" style="color: red;"></i></span>
+                </ng-template>
+              </td>
+              <!-- <td> {{ele.isEnableTheme === 'true' ? 'Yes' : 'No'}}</td> -->
+              <td class="row-content">
+                <span class="grid-icon" [ngbTooltip]="themeToolTip"><i
+                    *ngIf="ele.isEnableTheme === 'true';else elseTheme" class="fa fa-check-circle" style="color: green;"
+                    aria-hidden="true"></i></span>
+                <ng-template #themeToolTip>
+                  <div> {{ ele.isEnableTheme === 'true' ? 'Enabled' : 'Disabled'}}</div>
+                </ng-template>
+                <ng-template #elseTheme>
+                  <span class="grid-icon"><i class="fas fa-times-circle" style="color: red;"></i></span>
+                </ng-template>
+              </td>
+              <!-- <td> {{ele.enableWaitingRoom}}</td> -->
+              <td  class="row-content">
+                <span class="grid-icon" [ngbTooltip]="WRToolTip"><i *ngIf="ele.enableWaitingRoom === 'Yes';else elseWR"
+                    class="fa fa-check-circle" style="color: green;" aria-hidden="true"></i></span>
+                <ng-template #WRToolTip>
+                  <div> {{ ele.enableWaitingRoom === 'Yes' ? 'Enabled' : 'Disabled'}}</div>
+                </ng-template>
+                <ng-template #elseWR>
+                  <span class="grid-icon"><i class="fas fa-times-circle" style="color: red;"></i></span>
+                </ng-template>
+              </td>
+              <td class="row-content">
+                <span class="grid-icon" [ngbTooltip]="sponsorToolTip"><i
+                    *ngIf="ele.isEnableSponsor === true;else elsePart" class="fa fa-check-circle" style="color: green;"
+                    aria-hidden="true"></i></span>
+                <ng-template #sponsorToolTip>
+                  <div> {{ ele.isEnableSponsor === true ? 'Enabled' : 'Disabled'}}</div>
+                </ng-template>
+                <ng-template #elsePart>
+                  <span class="grid-icon"><i class="fas fa-times-circle" style="color: red;"></i></span>
+                </ng-template>
+              </td>
+              <!-- <td> {{ele.isEnableDonation === true ? 'Yes' : 'No'}}</td> -->
+              <td class="row-content">
+                <span class="grid-icon" [ngbTooltip]="donationToolTip"><i
+                    *ngIf="ele.isEnableDonation === true;else elseDonation" class="fa fa-check-circle"
+                    style="color: green;" aria-hidden="true"></i></span>
+                <ng-template #donationToolTip>
+                  <div> {{ ele.isEnableDonation === true ? 'Enabled' : 'Disabled'}}</div>
+                </ng-template>
+                <ng-template #elseDonation>
+                  <span class="grid-icon"><i class="fas fa-times-circle" style="color: red;"></i></span>
+                </ng-template>
+              </td>
+              <!-- <td> {{ele.isClientAppointmentBook === true ? 'Yes' : 'No'}}</td> -->
+              <td class="row-content">
+                <span class="grid-icon" [ngbTooltip]="clientbookToolTip"><i
+                    *ngIf="ele.isClientAppointmentBook === true;else elseClientApptBook" class="fa fa-check-circle"
+                    style="color: green;" aria-hidden="true"></i></span>
+                <ng-template #clientbookToolTip>
+                  <div> {{ ele.isClientAppointmentBook === true ? 'Enabled' : 'Disabled'}}</div>
+                </ng-template>
+                <ng-template #elseClientApptBook>
+                  <span class="grid-icon"><i class="fas fa-times-circle" style="color: red;"></i></span>
+                </ng-template>
+              </td>
+              <td class="row-content">
                 <a title="Edit" class="grid-link" (click)="editCovidTrackingOrg(ele)">
                   <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
                 </a>
