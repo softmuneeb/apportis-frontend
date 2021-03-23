@@ -11,6 +11,7 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Constants } from 'src/app/app.constants';
 import { Title } from '@angular/platform-browser';
+import { Console } from 'console';
 
 @Component({
   selector: 'edit-user',
@@ -36,6 +37,11 @@ export class EditUserComponent implements OnInit {
   showClientBook_org: boolean = false;
   userId: any;
   isSocialWorker: boolean = false;
+  filterRoleList: RoleInfo[] = [];
+  orgAdminRoleId: number;
+  ClinicianRoleId: number;
+  socialWorkerRoleId: number;
+  clinicAdminRoleID: number;
 
   constructor(private adminService: AdminService, private router: Router,
     private patientService: PatientService, private userService: UserService,
@@ -88,7 +94,9 @@ export class EditUserComponent implements OnInit {
         this.userInfo.timeZone = data['user']['timeZone'];
         this.userInfo.license = data['user']['license'];
         this.isClientAppointmentBook = data['user']['isClientAppointmentBook'];
+        this.userInfo.secondaryRoles=data['user']['secondaryRoles']
         this.showRoleSelect();
+        this.onChange( this.userInfo.secondaryRoles);
       }
     )
   }
@@ -96,16 +104,30 @@ export class EditUserComponent implements OnInit {
   getApplicationRole() {
     this.adminService.getApplicationRole().subscribe(
       (data: any) => {
+        console.log(data, "data");
+        const OrgAdmin_details = data.filter(obj => (obj.role_name == Role.OrgAdmin));
+        this.orgAdminRoleId = OrgAdmin_details.length > 0 ? OrgAdmin_details[0].application_role_id : 0;
+        const clinician_details = data.filter(obj => (obj.role_name == Role.Clinician || obj.role_name == Role.CaseManager));
+        this.ClinicianRoleId = clinician_details.length > 0 ? clinician_details[0].application_role_id : 0;
+        const clinicAdminDetails = data.filter(obj => (obj.role_name == Role.ClinicAdmin));
+        this.clinicAdminRoleID = clinicAdminDetails.length > 0 ? clinicAdminDetails[0].application_role_id : 0;
+        const swRoledetails = data.filter(obj => (obj.role_name == Role.SocialWorker));
+        this.socialWorkerRoleId = swRoledetails.length > 0 ? swRoledetails[0].application_role_id : 0;
         data.forEach(element => {
           element.role_name = this.orgSpecificPipe.transform(element.role_name)
         });
         this.roleList = data;
         this.roleList.sort((a, b) => a.role_name.localeCompare(b.role_name));
+
+
+
       }
     )
   }
 
   showRoleSelect() {
+    if (this.userInfo.roleId > 0 && this.userInfo.roleId != undefined)
+      this.filterRoleList = this.roleList.filter(obj => (obj.application_role_id != this.userInfo.roleId.toString()))
 
     if (this.userInfo.roleId === undefined || this.userInfo.roleId === null) {
       this.showClinicField = false;
@@ -120,8 +142,10 @@ export class EditUserComponent implements OnInit {
         break;
       }
     }
+
     this.isClinician = strRoleName == this.orgSpecificPipe.transform(Role.Clinician) ? true : false;
     this.isSocialWorker = strRoleName == Role.SocialWorker ? true : false;
+    var a = this.orgSpecificPipe.transform(Role.Clinician);
     if (strRoleName == this.orgSpecificPipe.transform(Role.ClinicAdmin)) {
       this.isClientAppointmentBook = false;
       this.adminService.getClinicList().subscribe(
@@ -142,6 +166,7 @@ export class EditUserComponent implements OnInit {
         (data: any) => {
           this.clinicList = data;
           let filter = this.clinicList.filter(obj => (obj.isClientAppointmentBook == true));
+          debugger;
           if (filter.length) {
             this.showIsClientBook = true;
           }
@@ -235,5 +260,49 @@ export class EditUserComponent implements OnInit {
       }
     )
   }
+  onChange(event) {
+    if (event.length > 0) {
+      this.adminService.getClinicList().subscribe(
+        (data: any) => {
+          this.clinicList = data;
+          event.forEach(obj => {
+            if (this.clinicAdminRoleID == obj) {
+              this.isClientAppointmentBook = false;
+              this.showClinicField = true;
+            }
+            else if (this.ClinicianRoleId == obj || this.socialWorkerRoleId == obj) {
+              this.isClinician = true;
+              this.isSocialWorker = true;
+              let filter = this.clinicList.filter(obj => (obj.isClientAppointmentBook == true));
+              if (filter.length) {
+                this.showIsClientBook = true;
+              }
+              this.showClinicField = true;
+              this.showTimeZoneField = true;
+
+            }
+            else if (this.orgAdminRoleId != obj) {
+              this.showClinicField = true;
+            }
+          });
+        });
+
+    }
+    else {
+      if (this.userInfo.roleId == this.orgAdminRoleId) {
+        this.showClinicField = false;
+      }
+      if (this.userInfo.roleId != this.ClinicianRoleId && this.userInfo.roleId != this.socialWorkerRoleId) {
+        this.showTimeZoneField = false;
+        this.showIsClientBook = false;
+
+
+      }
+
+    }
+  }
+
+
 
 }
+

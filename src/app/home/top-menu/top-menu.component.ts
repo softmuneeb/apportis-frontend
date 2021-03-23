@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ViewChild, Input, ElementRef } from '@angular/core';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common/role';
@@ -78,6 +78,7 @@ export class TopMenuComponent implements OnInit {
   paymentUrl: any = null;
   isSocialWorker: boolean = false;
   is_criticalResponse:boolean=false;
+  allUserRoles: any[] = [];
 
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
@@ -91,15 +92,57 @@ export class TopMenuComponent implements OnInit {
     , private translateOrgSpecific: TranslateOrgSpecificPipe
     , private waitingroomService: WaitingRoomService,
     private covidtrackingservices: CovidTrackingService,
-    private deviceService: DeviceDetectorService) {
+    private deviceService: DeviceDetectorService,
+    private el: ElementRef) {
+    this.element = el.nativeElement;
 
+
+  }
+  //Flyout
+  title: string = 'Roles';
+  isHideTitle: boolean = false;
+  isHideCloseButton: boolean = false;
+  width: number = 220;
+  public isShow: boolean = false;
+  private element: any;
+
+  ngOnDestroy(): void {
+    this.element.remove();
   }
 
   ngOnInit() {
+    //Flyout
+
+    document.body.appendChild(this.element);
+    debugger;
+    this.element.addEventListener('click', el => {
+      debugger;
+
+      // if (el.target.className === 'modal-background ng-star-inserted') {
+       if ( this.isShow &&el.target.className != 'dropdown-item selectedRole defaultRole ng-star-inserted') {
+
+        
+        debugger;
+        if( el.target.className != "dropdown-item ng-star-inserted")
+        this.close();
+      }
+    });
+    //
+
     if (this.userService.isHelpFromSignin == undefined || !this.userService.isHelpFromSignin) {
       if (this.userService.getAuthToken()) {
         this.userService.getUserInfo().subscribe((info: any) => {
           if (info) {
+            if (info.token != null && info.token != undefined && info.token != "") {
+              this.userService.setAuthToken(info.token);
+              window.location.replace('/app');
+            }
+            info.userAllRoles.forEach(element => {
+              element.role_name = this.translateOrgSpecific.transform(element.role_name)
+            });
+            this.allUserRoles = info.userAllRoles;
+            // this.allUserRoles.sort((a, b) => a.role_name.localeCompare(b.role_name));
+
             if (info.orgType == Constants.University || info.orgType == Constants.School)
               this.university_school = true;
               if(info.orgType==Constants.Opi_org)
@@ -641,5 +684,49 @@ export class TopMenuComponent implements OnInit {
   onDonate() {
     window.open(this.paymentUrl);
   }
+  switchRole(event) {
+    this.allUserRoles.forEach(element => {
+      if (event.role_name == element.role_name) {
+        element.isActive = true;
+      }
+      else {
+        element.isActive = false;
+      }
+    });
 
+    this.userService.switchToOtherRole(event.role_name, event.application_role_id).subscribe(
+      (data: any) => {
+        this.userService.setAuthToken(data['token']);
+        if (data['theme'] != null && data['theme'] != "") {
+          //set current theme
+          this.themeService.currentTheme.next(data['theme'])
+        }
+        else {
+          //set current theme
+          this.themeService.currentTheme.next(Constants.Default)
+        }
+        window.location.replace('/app');
+      }
+    );
+
+  }
+  //Flyout
+  open(): void {
+    debugger;
+    this.element.style.display = 'block';
+    this.isShow = true;
+    document.body.classList.add('flyout-open');
+
+  }
+  close() {
+    this.isShow = false;
+    document.body.classList.remove('flyout-open');
+
+  }
+  clickMenu(){
+    if(this.isShow){
+ this.close();
+    }
+
+  }
 }

@@ -186,6 +186,18 @@
                     </ejs-dropdownlist>
                 </div>
             </div>
+            <div class="row">
+                <div class="col-md-2 form-group ">
+                  <label class="control-label label-page" for="secondaryRoles">{{ 'SecondaryRole' | translateOrgSpecific }}</label>
+                </div>
+                <div class="col-md-4 form-group">
+                    <ejs-dropdownlist  #secondaryRoles="ngModel" name="secondaryRoles" [dataSource]='roleList'
+                    [fields]="{text: 'role_name', value: 'application_role_id'}" [(ngModel)]="userInfo.secondaryRoleClinician"
+                    [class.is-invalid]="secondaryRoles.invalid && secondaryRoles.touched">                        
+                </ejs-dropdownlist>
+                    
+                </div>
+              </div>
 
             <div class="row">
                 <div class="col-md-6 " align='right'>

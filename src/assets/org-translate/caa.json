@@ -623,7 +623,11 @@
     "EnableWaitingRoom": "Enable Waiting Room",
     "EnableClientBooking": "Enable Participant Appointment Booking",
     "ClientApptBooking": "Participant Appointment",
-    "Donation": "Donation"
+    "Donation": "Donation",
+        "DefaultRole":"Default Role",
+    "SecondaryRole":"Secondary Role",
+    "SwitchRole":"Switch Role"
+
 
 
 }

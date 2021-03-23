@@ -150,3 +150,13 @@ border-top: none;
 border-right: none;
 transform: rotate(-45deg);
 }
+
+.cut-text { 
+
+  white-space: nowrap; 
+  width: 180px; 
+  overflow: hidden;
+  text-overflow: ellipsis; 
+  }
+
+  

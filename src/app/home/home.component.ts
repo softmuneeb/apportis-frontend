@@ -74,6 +74,7 @@ export class HomeComponent implements OnInit {
 
         //Connect appointment
         this.apportisHubservice.connection.on('clinicianCheckedIn', (data: any) => {
+          
           this.confirmPopupInfo = new ConfirmPopupInfo();
           this.confirmPopupInfo.isReconnect = false;
           if (data) {

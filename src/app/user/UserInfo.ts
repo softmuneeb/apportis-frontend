@@ -52,5 +52,7 @@ export class UserInfo {
      //Social Worker
      socialWorkers: number[];
      socialWorker: number = 0;
+     secondaryRoles: number[];
+     secondaryRoleClinician: number = 0;
 
 }

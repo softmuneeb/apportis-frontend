@@ -14,6 +14,7 @@ import { DatePipe } from '@angular/common';
 import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Title } from '@angular/platform-browser';
+import { RoleInfo } from 'src/app/user/RoleInfo';
 
 @Component({
     selector: 'app-patient',
@@ -57,6 +58,7 @@ export class PatientComponent implements OnInit {
     numberOfSocialWorkers: string;
     socialWorkerList: any[] = [];
     isUniversitySchool: boolean = false;
+    roleList: RoleInfo[] = [];
 
     constructor(private userService: UserService
         , private adminService: AdminService
@@ -74,6 +76,7 @@ export class PatientComponent implements OnInit {
         //set title
         this.titleService.setTitle(this.translateOrgSpecific.transform("Clients") + Constants.ApportisTitle);
         this.getOrganisationDetails();
+        this.getApplicationRole();
         this.userId = 0;
         this.userService.getUserInfo().subscribe((info: any) => {
             if (info) {
@@ -89,7 +92,21 @@ export class PatientComponent implements OnInit {
                 this.userService.getUserTimezone().subscribe(
                     (data: any) => {
                         this.timeZoneList = data;
-                        this.getPatientInfo();
+                        this.adminService.getApplicationRole().subscribe(
+                            (data: any) => {
+                                data = data.filter(obj => obj.role_name == Role.Clinician);
+                
+                
+                                data.forEach(element => {
+                                    element.role_name = this.translateOrgSpecific.transform(element.role_name)
+                                });
+                                var noneData={role_name:'None',application_role_id:0};
+                                data.push(noneData)
+                                this.roleList = data;
+                                this.getPatientInfo();
+
+                            });
+
                     }
                 )
             }
@@ -147,10 +164,13 @@ export class PatientComponent implements OnInit {
                                     if (info.clinics && info.clinics.length > 0) {
                                         this.socialWorkerList = data;
                                         this.clinicianList = cinfo;
-
                                     }
-
                                     this.userInfo = info;
+                                    if(info.secondaryRoles && info.secondaryRoles.length>0)
+                                    this.userInfo.secondaryRoleClinician=info.secondaryRoles[0];
+                                    else
+                                    this.userInfo.secondaryRoleClinician=0;
+
                                     if (info.clinics && info.clinics.length > 0) {
                                         this.userInfo.clinic = info.clinics[0];
                                     }
@@ -198,6 +218,7 @@ export class PatientComponent implements OnInit {
                 else {
                     this.zip = this.addressInfo.zip;
                 }
+
             }
         });
     }
@@ -238,7 +259,8 @@ export class PatientComponent implements OnInit {
             ph = ph.split('-').join('');
             this.userInfo.phone = ph;
         }
-
+        if(this.userInfo.secondaryRoleClinician >0  && this.userInfo.secondaryRoleClinician != undefined )
+        this.userInfo.secondaryRoles=[this.userInfo.secondaryRoleClinician];
         this.userInfo.dob = this.dob ? this.datepipe.transform(new Date(this.dob), 'yyyy-MM-dd') : null;
         this.userInfo.address.address1 = this.firstAddress;
         this.userInfo.address.address2 = this.secondAddress;
@@ -403,6 +425,31 @@ export class PatientComponent implements OnInit {
             }
         }
     }
+
+
+    getApplicationRole() {
+
+        this.adminService.getApplicationRole().subscribe(
+            (data: any) => {
+                data = data.filter(obj => obj.role_name == Role.Clinician);
+
+
+                data.forEach(element => {
+                    element.role_name = this.translateOrgSpecific.transform(element.role_name)
+                });
+                 var noneData={role_name:'None',application_role_id:0};
+                 data.push(noneData);
+    
+                this.roleList = data;
+
+            });
+
+
+
+
+    }
+
+
 
 }
 

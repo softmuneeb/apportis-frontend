@@ -85,10 +85,21 @@ export class UserListComponent implements OnInit {
     this.adminService.getUserList(this.firstName, this.lastName, this.role, this.status).subscribe(
       (data: any) => {
         if (data) {
+          debugger;
           data.forEach(element => {
             if (element.displayName.length > 45) {
               element.displayName = element.displayName.substring(0, 45);
             }
+            element.secondaryRolesNamejoined= this.orgSpecificPipe.transform(element.roleName)
+            if(element.secondaryRoleList.length>0){
+
+              element.secondaryRoleList.forEach(ob => {
+                ob.role_name = this.orgSpecificPipe.transform(ob.role_name)
+
+                element.secondaryRolesNamejoined=element.secondaryRolesNamejoined+","+ob.role_name;
+              });
+            }
+
           });
           this.userList = data;
           this.displayColumn();

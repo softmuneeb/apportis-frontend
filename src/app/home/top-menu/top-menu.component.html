@@ -38,15 +38,18 @@
           <i class="fas fa-spinner fa-spin"></i>
         </span> </button>
 
-        <button [ngClass]="{'donate-btn':profileImageUrl &&( is_count_available || waitingRoomlevel == 'Clinician'),'donate-btn-not-img':!profileImageUrl &&( is_count_available || waitingRoomlevel == 'Clinician'),'donate-btn-not-count': (profileImageUrl || !profileImageUrl) &&( !is_count_available && waitingRoomlevel != 'Clinician' )}"
+      <button
+        [ngClass]="{'donate-btn':profileImageUrl &&( is_count_available || waitingRoomlevel == 'Clinician'),'donate-btn-not-img':!profileImageUrl &&( is_count_available || waitingRoomlevel == 'Clinician'),'donate-btn-not-count': (profileImageUrl || !profileImageUrl) &&( !is_count_available && waitingRoomlevel != 'Clinician' )}"
         *ngIf="isEnableDonation && (role == 'Patient' || role ==  PatientLabel || role == ClinicianLabel  || role == 'Family' || role == 'Staff')"
         class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="onDonate()">{{ 'Donate' | translateOrgSpecific
         }}</button>
 
-        <label *ngIf="(is_count_available &&  (role == ClinicianLabel || role =='Social Worker')&& !is_CaseManagement)"style="padding-right: 60px;">
+      <label *ngIf="(is_count_available &&  (role == ClinicianLabel || role =='Social Worker')&& !is_CaseManagement)"
+        style="padding-right: 60px;">
         {{'QueueSize' | translateOrgSpecific}} :
         {{count}}</label>
-        <mat-slide-toggle class="topMenuToggle" (change)="emergencyChanged()"
+
+      <mat-slide-toggle class="topMenuToggle" (change)="emergencyChanged()"
         *ngIf="((role == ClinicianLabel || role == 'Social Worker') && !is_CaseManagement &&((waitingRoomlevel == 'Clinician' && !is_criticalResponse) || is_criticalResponse) ) "
         [(ngModel)]="isReadyForEmergency" style="margin-left:0px;" [checked]="false">
         <span *ngIf="!isReadyForEmergency "
@@ -58,10 +61,9 @@
       </mat-slide-toggle>
 
 
-
       <ul class="navbar-nav ml-auto" style="display: inline-block;">
         <li class="nav-item dropdown ml-auto">
-          <a class="nav-link dropdown-toggle ml-auto" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown"
+          <a class="nav-link dropdown-toggle ml-auto" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown"  (click)="clickMenu()"
             aria-haspopup="true" aria-expanded="false" style="padding-right: 0px !important">
             <img *ngIf="profileImageUrl" style="height:35px;border-radius: 16px;width: 35px;vertical-align: top;"
               class="img-circle" [src]="profileImageUrl">
@@ -74,20 +76,40 @@
             </div>
           </a>
 
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
+
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink" 
+            [ngClass]="{'showMainMenu':IsshowRoleList}">
             <a routerLink="/app/dashboard" class="dropdown-item">{{'MyDashboard' | translateOrgSpecific}}</a>
-            <a *ngIf="!isClinician && !isSocialWorker" routerLink="/app/user/profile" class="dropdown-item">{{'MyProfile' |
+            <a *ngIf="!isClinician && !isSocialWorker" routerLink="/app/user/profile"
+              class="dropdown-item">{{'MyProfile' |
               translateOrgSpecific}}</a>
-            <a *ngIf="isClinician || isSocialWorker" routerLink="/app/user/clinician-profile" class="dropdown-item">{{'MyProfile' |
+            <a *ngIf="isClinician || isSocialWorker" routerLink="/app/user/clinician-profile"
+              class="dropdown-item">{{'MyProfile' |
               translateOrgSpecific}}</a>
             <a *ngIf="is_client && is_CaseManagement " routerLink="/app/mylibrary/library"
               class="dropdown-item">{{'MyLibrary' | translateOrgSpecific}}</a>
             <a href="" class="dropdown-item" (click)="switchToSysAdmin();false" *ngIf="isOrgSwitched">{{'ExitOrg' |
               translateOrgSpecific}}</a>
+            <!-- <a class="dropdown-item" [autoClose]="true" (click)="popover3.toggle()" *ngIf="allUserRoles.length > 1">
+              Switch Role
+
+            </a> -->
+            <a (click)="open()" class="dropdown-item" *ngIf="allUserRoles.length > 1">
+              
+              {{'SwitchRole' | translateOrgSpecific}}
+            </a>
+         
+
             <a routerLink="/signin" class="dropdown-item" (click)="signOut()">{{'SignOut' | translateOrgSpecific}}</a>
           </div>
+
+
+
         </li>
       </ul>
+      <!-- <a popoverTitle="Roles" [autoClose]="true" [ngbPopover]="popContent" #popover3="ngbPopover" placement="bottom-right" >
+        
+      </a> -->
     </div>
   </div>
 </nav>
@@ -107,5 +129,38 @@
     </div>
   </div>
 </div>
+<ng-template #popContent style="z-index: 3500;">
+  <div #popContent>
+    <div style="width: 180px;">
+      <a class="dropdown-item" *ngFor="let obj of allUserRoles" (click)="switchRole(obj)"
+        [ngClass]="{'selectedRole':obj.isActive,'defaultRole':obj.isDefault}"  style="margin-bottom: 3px;">{{obj.role_name}}</a>
 
+    </div>
+  </div>
+</ng-template>
 <app-msg-box #msgbox></app-msg-box>
+
+<!-- //Flyout  -->
+<div class="flyout-container" *ngIf="isShow" >
+  <div class="flyout-body dismiss " [style.width.px]="width"      [ngClass]="{'selected' : isShow,'dismiss': !isShow,'bgcolor':isEdit}">
+      <div class="flyout-title-container">
+          <div *ngIf="!isHideTitle" class="model-title">
+          
+              <span  [ngClass]="{'edit-txtcolor' : isEdit,'add-txtcolor':!isEdit}">{{title}}</span>
+          </div>
+      
+      </div>
+      <div class="flyout-content"  >
+        <div style="margin-top:5px">
+          <a class="dropdown-item" *ngFor="let obj of allUserRoles" (click)="switchRole(obj)"
+            [ngClass]="{'selectedRole':obj.isActive,'defaultRole':obj.isDefault}"  style="margin-bottom: 3px;">{{obj.role_name}}</a>
+    
+        </div>    
+        </div>
+  </div>
+  <div class="modal-background" *ngIf="isShow"></div>
+</div>
+
+
+
+

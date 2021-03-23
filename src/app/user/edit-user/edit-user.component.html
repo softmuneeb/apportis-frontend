@@ -41,7 +41,7 @@
       </div>
       <div class="row">
         <div class="col-md-2 form-group required">
-          <label class="control-label label-page" for="role">{{ 'Role' | translateOrgSpecific }}</label>
+          <label class="control-label label-page" for="role">{{ 'DefaultRole' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-5 form-group">
           <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='roleList'
@@ -50,8 +50,20 @@
         </div>
       </div>
       <div class="row">
+        <div class="col-md-2 form-group ">
+          <label class="control-label label-page" for="secondaryRoles">{{ 'SecondaryRole' | translateOrgSpecific }}</label>
+        </div>
+        <div class="col-md-5 form-group">
+        
+          
+            <multi-select-dropdown MultiSelectRequired #secondaryRoles="ngModel" name="secondaryRoles" [textField]="'role_name'"
+            [valueField]="'application_role_id'" [dataSource]="filterRoleList" [(ngModel)]="userInfo.secondaryRoles"
+            [class.is-invalid]="secondaryRoles.invalid && secondaryRoles.touched" [showSelectAll]="true" (CheckChange)="onChange($event.value)" ></multi-select-dropdown>
+        </div>
+      </div>
+      <div class="row">
         <div class="col-md-2 form-group required" *ngIf="showClinicField">
-          <label class="control-label label-page" for="role">{{ 'Clinics' | translateOrgSpecific }}</label>
+          <label class=" label-page" for="clinics">{{ 'Clinics' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-5 form-group" *ngIf="showClinicField">
           <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"

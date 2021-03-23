@@ -4,6 +4,8 @@ export class Constants {
     public static DarkRed = "DarkRed";
     public static StrongRedFromDB = "Strong Red";
     public static DarkRedFromDB = "Dark Red";
+    public static DarkGrey = "DarkGrey";
+    public static DarkGreyFromDB = "Dark Grey";
     public static OhioUniversityFromDB="Ohio University";
     public static OhioUniversity="OhioUniversity";
     public static WrightStateUFromDB="Wright State";

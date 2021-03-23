@@ -164,6 +164,7 @@ export class AddResourcesComponent implements OnInit {
 
   // file event: for convert  file to  url format
   fileChanged(files, e) {
+    debugger;
     var _the = this;
     var fileName, fileExtension;
     if (files && files[0]) {

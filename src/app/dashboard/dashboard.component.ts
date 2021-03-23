@@ -79,6 +79,8 @@ export class DashboardComponent implements OnInit {
             themeName=Constants.ClaymontSchools;
             else if (theme.name == Constants.WrightStateUFromDB)
             themeName=Constants.WrightState;
+            else if (theme.name == Constants.DarkGrey)
+            themeName=Constants.DarkGreyFromDB;
           else
             themeName = theme.name;
 
