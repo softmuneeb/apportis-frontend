@@ -63,8 +63,8 @@
 
       <ul class="navbar-nav ml-auto" style="display: inline-block;">
         <li class="nav-item dropdown ml-auto">
-          <a class="nav-link dropdown-toggle ml-auto" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown"  (click)="clickMenu()"
-            aria-haspopup="true" aria-expanded="false" style="padding-right: 0px !important">
+          <a class="nav-link dropdown-toggle ml-auto" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown"
+            (click)="clickMenu()" aria-haspopup="true" aria-expanded="false" style="padding-right: 0px !important">
             <img *ngIf="profileImageUrl" style="height:35px;border-radius: 16px;width: 35px;vertical-align: top;"
               class="img-circle" [src]="profileImageUrl">
             <i *ngIf="!profileImageUrl" class="fas fa-user-circle img-circle "
@@ -77,8 +77,7 @@
           </a>
 
 
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink" 
-            [ngClass]="{'showMainMenu':IsshowRoleList}">
+          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
             <a routerLink="/app/dashboard" class="dropdown-item">{{'MyDashboard' | translateOrgSpecific}}</a>
             <a *ngIf="!isClinician && !isSocialWorker" routerLink="/app/user/profile"
               class="dropdown-item">{{'MyProfile' |
@@ -95,10 +94,10 @@
 
             </a> -->
             <a (click)="open()" class="dropdown-item" *ngIf="allUserRoles.length > 1">
-              
+
               {{'SwitchRole' | translateOrgSpecific}}
             </a>
-         
+
 
             <a routerLink="/signin" class="dropdown-item" (click)="signOut()">{{'SignOut' | translateOrgSpecific}}</a>
           </div>
@@ -133,7 +132,8 @@
   <div #popContent>
     <div style="width: 180px;">
       <a class="dropdown-item" *ngFor="let obj of allUserRoles" (click)="switchRole(obj)"
-        [ngClass]="{'selectedRole':obj.isActive,'defaultRole':obj.isDefault}"  style="margin-bottom: 3px;">{{obj.role_name}}</a>
+        [ngClass]="{'selectedRole':obj.isActive,'defaultRole':obj.isDefault}"
+        style="margin-bottom: 3px;">{{obj.role_name}}</a>
 
     </div>
   </div>
@@ -141,26 +141,24 @@
 <app-msg-box #msgbox></app-msg-box>
 
 <!-- //Flyout  -->
-<div class="flyout-container" *ngIf="isShow" >
-  <div class="flyout-body dismiss " [style.width.px]="width"      [ngClass]="{'selected' : isShow,'dismiss': !isShow,'bgcolor':isEdit}">
-      <div class="flyout-title-container">
-          <div *ngIf="!isHideTitle" class="model-title">
-          
-              <span  [ngClass]="{'edit-txtcolor' : isEdit,'add-txtcolor':!isEdit}">{{title}}</span>
-          </div>
-      
+<div class="flyout-container" *ngIf="isShow">
+  <div class="flyout-body dismiss " [style.width.px]="width"
+    [ngClass]="{'selected' : isShow,'dismiss': !isShow,'bgcolor':isEdit}">
+    <div class="flyout-title-container">
+      <div *ngIf="!isHideTitle" class="model-title">
+
+        <span [ngClass]="{'edit-txtcolor' : isEdit,'add-txtcolor':!isEdit}">{{title}}</span>
       </div>
-      <div class="flyout-content"  >
-        <div style="margin-top:5px">
-          <a class="dropdown-item" *ngFor="let obj of allUserRoles" (click)="switchRole(obj)"
-            [ngClass]="{'selectedRole':obj.isActive,'defaultRole':obj.isDefault}"  style="margin-bottom: 3px;">{{obj.role_name}}</a>
-    
-        </div>    
-        </div>
+
+    </div>
+    <div class="flyout-content">
+      <div style="margin-top:5px">
+        <a class="dropdown-item" *ngFor="let obj of allUserRoles" (click)="switchRole(obj)"
+          [ngClass]="{'selectedRole':obj.isActive,'defaultRole':obj.isDefault}"
+          style="margin-bottom: 3px;">{{obj.role_name}}</a>
+
+      </div>
+    </div>
   </div>
   <div class="modal-background" *ngIf="isShow"></div>
 </div>
-
-
-
-

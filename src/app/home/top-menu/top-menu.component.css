@@ -161,9 +161,7 @@ margin-bottom: 15px;
    .showRoleMenu{
       display: block !important;
    }
-   .showMainMenu{
-    display: none !important;
- }
+
 
    .selectedRole{
        background-color: var(--background-secondary);
