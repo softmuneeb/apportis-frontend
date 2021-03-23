@@ -111,7 +111,20 @@ export const themes = {
     '--btn-apportis-secondary': '#046A38',
     '--btn-close-color': '#CBA052',
   },
+  DarkGrey:{
 
+    '--background-primary': '#212529',
+    '--background-secondary': '#aaabb0',
+    '--background-tertiary': '#212529',
+    '--foreground-color-primary': '#212529',
+    '--foreground-color-secondary': '#212529',
+    '--btn-apportis-color': '#aaabb0',
+    '--btn-apportis-secondary': '#212529',
+    '--btn-close-color': '#212529',
+    '--btn-hover-color': '#212529'
+
+
+  }
 
   
 

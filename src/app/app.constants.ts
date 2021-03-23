@@ -42,6 +42,7 @@ export class Constants {
     public static Clinic="clinic";
     
     
+    
 
     
     // for CAA
@@ -94,5 +95,6 @@ export class Constants {
     public static Multiple = "Multiple";
     public static One = "One";
 
-
+    public static DarkGrey = "DarkGrey";
+    public static DarkGreyFromDB = "Dark Grey";
 }
