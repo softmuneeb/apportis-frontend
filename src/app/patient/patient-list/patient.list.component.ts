@@ -450,7 +450,6 @@ export class PatientListComponent implements OnInit {
   loadInactivePatients() {
     this.patientService.getPatients(this.patientName, this.clinicId != -1 ? this.clinicId : 0, Constants.Inactive).subscribe((data: any) => {
       if (data) {
-        debugger;
         data.forEach(element => {
           if (element.firstName.length > 35) {
             element.firstName = element.firstName.substring(0, 35);

@@ -104,7 +104,6 @@ export class EditUserComponent implements OnInit {
   getApplicationRole() {
     this.adminService.getApplicationRole().subscribe(
       (data: any) => {
-        console.log(data, "data");
         const OrgAdmin_details = data.filter(obj => (obj.role_name == Role.OrgAdmin));
         this.orgAdminRoleId = OrgAdmin_details.length > 0 ? OrgAdmin_details[0].application_role_id : 0;
         const clinician_details = data.filter(obj => (obj.role_name == Role.Clinician || obj.role_name == Role.CaseManager));
@@ -166,7 +165,6 @@ export class EditUserComponent implements OnInit {
         (data: any) => {
           this.clinicList = data;
           let filter = this.clinicList.filter(obj => (obj.isClientAppointmentBook == true));
-          debugger;
           if (filter.length) {
             this.showIsClientBook = true;
           }

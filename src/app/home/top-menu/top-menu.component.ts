@@ -114,15 +114,9 @@ export class TopMenuComponent implements OnInit {
     //Flyout
 
     document.body.appendChild(this.element);
-    debugger;
     this.element.addEventListener('click', el => {
-      debugger;
-
       // if (el.target.className === 'modal-background ng-star-inserted') {
        if ( this.isShow &&el.target.className != 'dropdown-item selectedRole defaultRole ng-star-inserted') {
-
-        
-        debugger;
         if( el.target.className != "dropdown-item ng-star-inserted")
         this.close();
       }
@@ -712,7 +706,6 @@ export class TopMenuComponent implements OnInit {
   }
   //Flyout
   open(): void {
-    debugger;
     this.element.style.display = 'block';
     this.isShow = true;
     document.body.classList.add('flyout-open');

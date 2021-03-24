@@ -54,6 +54,53 @@
             </ejs-dropdownlist>
         </div>
     </div>
+
+    <div class="row">
+        <div class="col-md-3 form-group" *ngIf="showDetails">
+            <label class="control-label label-page" for="ClinicOrgImage">{{'OrganizationLogoImage' |
+                translateOrgSpecific}}</label>
+        </div>
+        <div class="col-md-6 form-group" *ngIf="showDetails">
+            <a (click)="imageClicked()">
+                <span id="noImg" class="logospan" *ngIf="!isImageSet">{{'ClickToLogoUpload' |
+                    translateOrgSpecific}}</span>
+                <img id="img2" src={{profileImageUrl}} class="img-fluid"
+                    style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;"
+                    *ngIf="isImageSet">
+                <img src="#" [hidden]="true" class="img-circle img-display" id="profileImage" (click)="imageClicked()"
+                    style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;">
+            </a>
+            <input style="display:none; " accept="image/*" type="file" id="profileFile" #file
+                (change)="fileChanged(file.files,$event)">
+
+        </div>
+    </div>
+
+    <div class="row"
+        *ngIf="isEnableWaitingRoom && (hospital_orgtype_id == organizationTypeId || school_id == organizationTypeId || university_id == organizationTypeId)">
+        <div class="col-md-3 form-group required " *ngIf="showDetails">
+            <label class="control-label label-page" for="waitingRoomlevel">{{'WaitingRoomLevel' |
+                translateOrgSpecific}}</label>
+        </div>
+        <div class="col-md-6 form-group" *ngIf="showDetails">
+            <ejs-dropdownlist required name="waitingRoomlevel" [dataSource]='waitingRoomleveltype'
+                [disabled]="role == 'Organization Admin'" [fields]="{text: 'value', value: 'codeId'}"
+                placeholder="Select" #waitingRoomlevel="ngModel" [(ngModel)]="waitingRoomlevelId">
+            </ejs-dropdownlist>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="showDetails && isShowClientBook">
+        <div class="col-md-3 form-group ">
+            <label class="control-label label-page" for="isClientAppointmentBook">{{'ClientAppointment' |
+                translateOrgSpecific}}</label>
+        </div>
+        <div class="col-md-6 form-group">
+            <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook"
+                class="chk-box regular-checkbox">
+        </div>
+    </div>
+
     <div class="row" *ngIf="showDetails">
         <div class="col-md-3 form-group ">
             <label class="control-label label-page" for="is_enable_client_map">{{'AllowMultipleLocationPerClient' |
@@ -177,51 +224,7 @@
             </div>
         </div>
     </div>
-
-    <div class="row"
-        *ngIf="isEnableWaitingRoom && (hospital_orgtype_id == organizationTypeId || school_id == organizationTypeId || university_id == organizationTypeId)">
-        <div class="col-md-3 form-group required " *ngIf="showDetails">
-            <label class="control-label label-page" for="waitingRoomlevel">{{'WaitingRoomLevel' |
-                translateOrgSpecific}}</label>
-        </div>
-        <div class="col-md-6 form-group" *ngIf="showDetails">
-            <ejs-dropdownlist required name="waitingRoomlevel" [dataSource]='waitingRoomleveltype'
-                [disabled]="role == 'Organization Admin'" [fields]="{text: 'value', value: 'codeId'}"
-                placeholder="Select" #waitingRoomlevel="ngModel" [(ngModel)]="waitingRoomlevelId">
-            </ejs-dropdownlist>
-        </div>
-    </div>
-
-    <div class="row" *ngIf="showDetails && isShowClientBook">
-        <div class="col-md-3 form-group ">
-            <label class="control-label label-page" for="isClientAppointmentBook">{{'ClientAppointment' |
-                translateOrgSpecific}}</label>
-        </div>
-        <div class="col-md-6 form-group">
-            <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook"
-                class="chk-box regular-checkbox">
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-3 form-group" *ngIf="showDetails">
-            <label class="control-label label-page" for="ClinicOrgImage">{{'OrganizationLogoImage' |
-                translateOrgSpecific}}</label>
-        </div>
-        <div class="col-md-6 form-group" *ngIf="showDetails">
-            <a (click)="imageClicked()">
-                <span id="noImg" class="logospan" *ngIf="!isImageSet">{{'ClickToLogoUpload' |
-                    translateOrgSpecific}}</span>
-                <img id="img2" src={{profileImageUrl}} class="img-fluid"
-                    style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;"
-                    *ngIf="isImageSet">
-                <img src="#" [hidden]="true" class="img-circle img-display" id="profileImage" (click)="imageClicked()"
-                    style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;">
-            </a>
-            <input style="display:none; " accept="image/*" type="file" id="profileFile" #file
-                (change)="fileChanged(file.files,$event)">
-
-        </div>
-    </div>
+    
     <div class="row" *ngIf="showDetails && (university_id == organizationTypeId || school_id == organizationTypeId) && isShowDonationEnable">
         <div class="col-md-3 form-group ">
             <label class="control-label label-page">{{'AcceptDonation' | translateOrgSpecific}}</label>

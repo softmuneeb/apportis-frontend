@@ -25,7 +25,6 @@ export class ThemeDirective implements OnInit, OnDestroy {
   ngOnInit() {
     if (this.userService.getAuthToken()) {
       this.orgService.getOrganizationTheme().subscribe((theme: any) => {
-        debugger;
         if (theme != null && theme != "") {
           if (theme.name != null && theme.name != "") {
             if (theme.name == Constants.StrongRedFromDB)

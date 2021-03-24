@@ -85,7 +85,6 @@ export class UserListComponent implements OnInit {
     this.adminService.getUserList(this.firstName, this.lastName, this.role, this.status).subscribe(
       (data: any) => {
         if (data) {
-          debugger;
           data.forEach(element => {
             if (element.displayName.length > 45) {
               element.displayName = element.displayName.substring(0, 45);
