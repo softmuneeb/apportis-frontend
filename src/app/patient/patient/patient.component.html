@@ -8,23 +8,26 @@
         <div class="form-group">
             <div class="row">
                 <div class="col-md-2 form-group required">
-                    <label class="control-label label-page" for="firstName">{{'FirstName' | translateOrgSpecific }}</label>
+                    <label class="control-label label-page" for="firstName">{{'FirstName' | translateOrgSpecific
+                        }}</label>
                 </div>
                 <div class="col-md-4 form-group required">
                     <input name="firstName" type="text" required #firstName="ngModel"
-                        class="form-control-theme textbox-height-class" id="firstName" [(ngModel)]="userInfo.firstName" maxlength="200"
-                        [class.is-invalid]="firstName.invalid && firstName.touched" style="width: 100%;"/>
+                        class="form-control-theme textbox-height-class" id="firstName" [(ngModel)]="userInfo.firstName"
+                        maxlength="200" [class.is-invalid]="firstName.invalid && firstName.touched"
+                        style="width: 100%;" />
                 </div>
             </div>
 
             <div class="row">
                 <div class="col-md-2 form-group required">
-                    <label class="control-label label-page" for="lastName"> {{'LastName' | translateOrgSpecific }}</label>
+                    <label class="control-label label-page" for="lastName"> {{'LastName' | translateOrgSpecific
+                        }}</label>
                 </div>
                 <div class="col-md-4 form-group required">
                     <input name="lastName" type="text" required #lastName="ngModel"
-                        class="form-control-theme textbox-height-class" id="lastname" [(ngModel)]="userInfo.lastName" maxlength="200"
-                        [class.is-invalid]="lastName.invalid && lastName.touched" style="width: 100%;">
+                        class="form-control-theme textbox-height-class" id="lastname" [(ngModel)]="userInfo.lastName"
+                        maxlength="200" [class.is-invalid]="lastName.invalid && lastName.touched" style="width: 100%;">
                 </div>
             </div>
 
@@ -33,20 +36,23 @@
                     <label class="control-label label-page" for="email">{{'Email' | translateOrgSpecific }}</label>
                 </div>
                 <div class="col-md-4 form-group required">
-                    <input name="email" type="email" required #email="ngModel" class="form-control-theme textbox-height-class" 
-                    id="email"  [(ngModel)]="userInfo.email"  [class.is-invalid]="email.invalid && email.touched" [pattern]="emailPattern"
-                    [disabled]="userId?'':null"  style="width: 100%;">
+                    <input name="email" type="email" required #email="ngModel"
+                        class="form-control-theme textbox-height-class" id="email" [(ngModel)]="userInfo.email"
+                        [class.is-invalid]="email.invalid && email.touched" [pattern]="emailPattern"
+                        [disabled]="userId?'':null" style="width: 100%;">
                 </div>
             </div>
 
             <div class="row">
                 <div class="col-md-2 form-group">
-                    <label for="phone" class="control-label label-page">{{'PhoneNumber' | translateOrgSpecific }}</label>
+                    <label for="phone" class="control-label label-page">{{'PhoneNumber' | translateOrgSpecific
+                        }}</label>
                 </div>
                 <div class="col-md-4 form-group">
                     <input name="phone" type="text" #phone="ngModel" class="form-control-theme textbox-height-class"
-                    id="phone" [(ngModel)]="userInfo.phone " [class.is-invalid]="phone.invalid && phone.touched" 
-                    style="width: 100%;"  maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" [value]="userInfo.phone | tel">
+                        id="phone" [(ngModel)]="userInfo.phone " [class.is-invalid]="phone.invalid && phone.touched"
+                        style="width: 100%;" maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                        [value]="userInfo.phone | tel">
                 </div>
             </div>
 
@@ -57,7 +63,8 @@
                 <div class="col-md-4">
                     <div class="input-group">
                         <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
-                            (bsValueChange)="onValueChange($event)" [(ngModel)]="dob" [ngModelOptions]="{standalone: true}">
+                            (bsValueChange)="onValueChange($event)" [(ngModel)]="dob"
+                            [ngModelOptions]="{standalone: true}">
                         <div class="input-group-append cal-icon">
                             <i class="far fa-calendar-alt calenderIcon" (click)="d.toggle()"></i>
                         </div>
@@ -70,24 +77,26 @@
                     <label for="age" class="control-label label-page">{{'Age' | translateOrgSpecific }}</label>
                 </div>
                 <div class="col-md-4 form-group">
-                    <input name="ages" type="text" [(ngModel)]="age" style="width: 100%;"  #ages="ngModel" id="ages"
+                    <input name="ages" type="text" [(ngModel)]="age" style="width: 100%;" #ages="ngModel" id="ages"
                         class="form-control-theme textbox-height-class" disabled>
                 </div>
             </div>
 
             <div class="row">
                 <div class="col-md-2 form-group">
-                    <label for="address1" class="control-label label-page">{{'Address1' | translateOrgSpecific }}</label>
+                    <label for="address1" class="control-label label-page">{{'Address1' | translateOrgSpecific
+                        }}</label>
                 </div>
                 <div class="col-md-4 form-group">
-                    <input name="address1" type="text" class="form-control-theme textbox-height-class" id="address1" 
-                    [(ngModel)]="firstAddress" #address1="ngModel" style="width: 100%;">
+                    <input name="address1" type="text" class="form-control-theme textbox-height-class" id="address1"
+                        [(ngModel)]="firstAddress" #address1="ngModel" style="width: 100%;">
                 </div>
             </div>
 
             <div class="row">
                 <div class="col-md-2 form-group">
-                    <label for="address2" class="control-label label-page">{{'Address2' | translateOrgSpecific }}</label>
+                    <label for="address2" class="control-label label-page">{{'Address2' | translateOrgSpecific
+                        }}</label>
                 </div>
                 <div class="col-md-4 form-group">
                     <input name="address2" type="text" [(ngModel)]="secondAddress" style="width: 100%;"
@@ -109,7 +118,7 @@
                 <div class="col-md-2 form-group">
                     <label for="state" class="control-label label-page">{{'State' | translateOrgSpecific }}</label>
                 </div>
-                <div class="col-md-4 form-group">    
+                <div class="col-md-4 form-group">
                     <input type="text" [(ngModel)]="state" style="width: 100%;" #statename="ngModel" name="statename"
                         class="form-control-theme textbox-height-class" id="statename">
                 </div>
@@ -130,21 +139,23 @@
                     <label class="control-label label-page" for="clinics">{{ 'Clinics' | translateOrgSpecific }}</label>
                 </div>
                 <div class="col-md-4 form-group required" *ngIf="isAllowMultipleLocation">
-                    <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'" 
-                    [valueField]="'clinicId'" [dataSource]="clinicList" [showSelectAll]="true" (CheckChange)="onChange($event)"
-                    [(ngModel)]="userInfo.clinics">
+                    <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics"
+                        [textField]="'clinicName'" [valueField]="'clinicId'" [dataSource]="clinicList"
+                        [showSelectAll]="true" (CheckChange)="onChange($event)" [(ngModel)]="userInfo.clinics">
                     </multi-select-dropdown>
                 </div>
                 <div class="col-md-4 form-group required" *ngIf="!isAllowMultipleLocation">
-                    <ejs-dropdownlist  #clinic="ngModel" name="clinic" [dataSource]='clinicList' (change)="onChange($event.itemData)"
-                        [fields]="{text: 'clinicName', value: 'clinicId'}" [(ngModel)]="userInfo.clinic">                        
+                    <ejs-dropdownlist #clinic="ngModel" name="clinic" [dataSource]='clinicList'
+                        (change)="onChange($event.itemData)" [fields]="{text: 'clinicName', value: 'clinicId'}"
+                        [(ngModel)]="userInfo.clinic">
                     </ejs-dropdownlist>
                 </div>
             </div>
 
             <div class="row" *ngIf="isEnableClientMap && role != ClinicianLabel ">
                 <div class="col-md-2 form-group required">
-                    <label class="control-label label-page" for="clinicians">{{ 'Clinician' | translateOrgSpecific }}</label>
+                    <label class="control-label label-page" for="clinicians">{{ 'Clinician' | translateOrgSpecific
+                        }}</label>
                 </div>
                 <div class="col-md-4 form-group required" *ngIf="isAllowMultipleClinician">
                     <multi-select-dropdown [valueField]="'clinicianId'" #clinician="ngModel" name="clinician"
@@ -153,68 +164,73 @@
                     </multi-select-dropdown>
                 </div>
                 <div class="col-md-4 form-group required" *ngIf="!isAllowMultipleClinician">
-                    <ejs-dropdownlist  #clinician="ngModel" name="clinician" [dataSource]='clinicianList'
-                        [fields]="{text: 'clinicianName', value: 'clinicianId'}" [(ngModel)]="userInfo.clinician">                        
+                    <ejs-dropdownlist #clinician="ngModel" name="clinician" [dataSource]='clinicianList'
+                        [fields]="{text: 'clinicianName', value: 'clinicianId'}" [(ngModel)]="userInfo.clinician">
                     </ejs-dropdownlist>
                 </div>
             </div>
             <div class="row" *ngIf="isSocialWorkerMapped && isUniversitySchool">
                 <div class="col-md-2 form-group required">
-                    <label class="control-label label-page" for="socialworker">{{ 'SocialWorker' | translateOrgSpecific }}</label>
+                    <label class="control-label label-page" for="socialworker">{{ 'SocialWorker' | translateOrgSpecific
+                        }}</label>
                 </div>
                 <div class="col-md-4 form-group required" *ngIf="numberOfSocialWorkers == 'Multiple'">
                     <multi-select-dropdown [valueField]="'socialWorkerId'" #socialworker="ngModel" name="socialworker"
                         [textField]="'socialWorkerName'" [dataSource]="socialWorkerList" [showSelectAll]="true"
-                        [(ngModel)]="userInfo.socialWorkers"> 
+                        [(ngModel)]="userInfo.socialWorkers">
                     </multi-select-dropdown>
                 </div>
                 <div class="col-md-4 form-group required" *ngIf="numberOfSocialWorkers == 'One'">
-                    <ejs-dropdownlist  #socialworker="ngModel" name="socialworker" [dataSource]='socialWorkerList'
-                        [fields]="{text: 'socialWorkerName', value: 'socialWorkerId'}" [(ngModel)]="userInfo.socialWorker">                        
+                    <ejs-dropdownlist #socialworker="ngModel" name="socialworker" [dataSource]='socialWorkerList'
+                        [fields]="{text: 'socialWorkerName', value: 'socialWorkerId'}"
+                        [(ngModel)]="userInfo.socialWorker">
                     </ejs-dropdownlist>
                 </div>
             </div>
 
             <div class="row" *ngIf="isOrgAdmin">
                 <div class="col-md-2 form-group ">
-                    <label class="control-label label-page" for="timeZone">{{ 'TimeZone' | translateOrgSpecific }}</label>
+                    <label class="control-label label-page" for="timeZone">{{ 'TimeZone' | translateOrgSpecific
+                        }}</label>
                 </div>
                 <div class="col-md-4 form-group ">
-                    <ejs-dropdownlist  #timeZone="ngModel" name="timeZone" [dataSource]='timeZoneList'
+                    <ejs-dropdownlist #timeZone="ngModel" name="timeZone" [dataSource]='timeZoneList'
                         [fields]="{text: 'timeZoneName', value: 'timeZoneValue'}" [(ngModel)]="userInfo.timeZone"
-                        [class.is-invalid]="timeZone.invalid && timeZone.touched">                        
+                        [class.is-invalid]="timeZone.invalid && timeZone.touched">
                     </ejs-dropdownlist>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-2 form-group ">
-                  <label class="control-label label-page" for="secondaryRoles">{{ 'SecondaryRole' | translateOrgSpecific }}</label>
+                    <label class="control-label label-page" for="secondaryRoles">{{ 'SecondaryRole' |
+                        translateOrgSpecific }}</label>
                 </div>
                 <div class="col-md-4 form-group">
-                    <ejs-dropdownlist  #secondaryRoles="ngModel" name="secondaryRoles" [dataSource]='roleList'
-                    [fields]="{text: 'role_name', value: 'application_role_id'}" [(ngModel)]="userInfo.secondaryRoleClinician"
-                    [class.is-invalid]="secondaryRoles.invalid && secondaryRoles.touched">                        
-                </ejs-dropdownlist>
-                    
+                    <ejs-dropdownlist #secondaryRoles="ngModel" name="secondaryRoles" [dataSource]='roleList'
+                        [fields]="{text: 'role_name', value: 'application_role_id'}"
+                        [(ngModel)]="userInfo.secondaryRoleClinician"
+                        [class.is-invalid]="secondaryRoles.invalid && secondaryRoles.touched">
+                    </ejs-dropdownlist>
                 </div>
-              </div>
+            </div>
 
             <div class="row">
                 <div class="col-md-6 " align='right'>
                     <div>
                         <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
-                            routerLink="/app/patient/list">{{ 'Cancel' | translateOrgSpecific }}</button>    
+                            routerLink="/app/patient/list">{{ 'Cancel' | translateOrgSpecific }}</button>
                         <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
                             (click)="savePatient(); "
-                            [disabled]="!userform.form.valid || (isEnableClientMap && role != ClinicianLabel && (!userInfo.clinicians && !userInfo.clinician)) || (!userInfo.clinics && !userInfo.clinic) || ( isUniversitySchool && isSocialWorkerMapped && (!userInfo.socialWorkers && !userInfo.socialWorker))">{{ 'Save' | translateOrgSpecific }}</button>
+                            [disabled]="!userform.form.valid || (isEnableClientMap && role != ClinicianLabel && (!userInfo.clinicians && !userInfo.clinician)) || (!userInfo.clinics && !userInfo.clinic) || ( isUniversitySchool && isSocialWorkerMapped && (!userInfo.socialWorkers && !userInfo.socialWorker))">{{
+                            'Save' | translateOrgSpecific }}</button>
                     </div>
-                </div>    
+                </div>
             </div>
 
             <div>
                 <div *ngIf="familyRelationList && familyRelationList.length">
-                    <label class="control-label label-page"
-                        style="padding-top: 0px !important;">{{'FamilyMembers' | translateOrgSpecific }}</label>
+                    <label class="control-label label-page" style="padding-top: 0px !important;">{{'FamilyMembers' |
+                        translateOrgSpecific }}</label>
                     <div>
                         <table class="table table-striped table-sm ">
                             <thead>
@@ -231,7 +247,7 @@
                             </tbody>
                         </table>
                     </div>
-                </div>            
+                </div>
             </div>
 
         </div>

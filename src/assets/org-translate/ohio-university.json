@@ -624,8 +624,8 @@
     "Donation": "Donation",
        "DefaultRole":"Default Role",
     "SecondaryRole":"Secondary Role",
-    "SwitchRole":"Switch Role"
-
+    "SwitchRole":"Switch Role",
+    "AllRoles":"All Roles"
 
 
 }

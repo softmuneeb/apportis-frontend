@@ -42,6 +42,7 @@ export class EditUserComponent implements OnInit {
   ClinicianRoleId: number;
   socialWorkerRoleId: number;
   clinicAdminRoleID: number;
+  isSystemAdmin:boolean=false;
 
   constructor(private adminService: AdminService, private router: Router,
     private patientService: PatientService, private userService: UserService,
@@ -50,6 +51,7 @@ export class EditUserComponent implements OnInit {
 
   ngOnInit() {
     //set title
+    debugger;
     this.titleService.setTitle(this.orgSpecificPipe.transform("Users") + Constants.ApportisTitle);
 
     this.getApplicationRole();
@@ -104,6 +106,7 @@ export class EditUserComponent implements OnInit {
   getApplicationRole() {
     this.adminService.getApplicationRole().subscribe(
       (data: any) => {
+      
         const OrgAdmin_details = data.filter(obj => (obj.role_name == Role.OrgAdmin));
         this.orgAdminRoleId = OrgAdmin_details.length > 0 ? OrgAdmin_details[0].application_role_id : 0;
         const clinician_details = data.filter(obj => (obj.role_name == Role.Clinician || obj.role_name == Role.CaseManager));
@@ -114,6 +117,9 @@ export class EditUserComponent implements OnInit {
         this.socialWorkerRoleId = swRoledetails.length > 0 ? swRoledetails[0].application_role_id : 0;
         data.forEach(element => {
           element.role_name = this.orgSpecificPipe.transform(element.role_name)
+          if(element.role_name ==Role.SysAdmin){
+          this.isSystemAdmin=true;
+          }
         });
         this.roleList = data;
         this.roleList.sort((a, b) => a.role_name.localeCompare(b.role_name));

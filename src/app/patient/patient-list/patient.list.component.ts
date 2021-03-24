@@ -97,10 +97,10 @@ export class PatientListComponent implements OnInit {
         }
         if(element.secondaryRoleList.length>0){
 
-          element.secondaryRolesNamejoined = this.translateOrgSpecific.transform(element.secondaryRoleList[0].role_name)
+          element.secondaryRolesNamejoined =this.translateOrgSpecific.transform("Client")+","+ this.translateOrgSpecific.transform(element.secondaryRoleList[0].role_name)
         }
         else{
-          element.secondaryRolesNamejoined = this.translateOrgSpecific.transform("None")
+          element.secondaryRolesNamejoined = this.translateOrgSpecific.transform("Client")
 
         }
 
@@ -459,11 +459,11 @@ export class PatientListComponent implements OnInit {
           }
           if(element.secondaryRoleList.length>0){
 
-            element.secondaryRolesNamejoined = this.translateOrgSpecific.transform(element.secondaryRoleList[0].role_name)
+            element.secondaryRolesNamejoined = this.translateOrgSpecific.transform("Client") + ", "+ this.translateOrgSpecific.transform(element.secondaryRoleList[0].role_name)
 
           }
           else{
-            element.secondaryRolesNamejoined = this.translateOrgSpecific.transform("None")
+            element.secondaryRolesNamejoined = this.translateOrgSpecific.transform("Client")
 
           }
 

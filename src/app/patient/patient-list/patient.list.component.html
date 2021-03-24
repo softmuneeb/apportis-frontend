@@ -44,7 +44,7 @@
                                 <th scope="col" class="col1"> {{'FirstName' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col2">{{'LastName' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col3">{{'Email' | translateOrgSpecific}}</th>
-                                <th scope="col" class="col6">{{'SecondaryRole' | translateOrgSpecific}}</th>
+                                <th scope="col" class="col6">{{'Roles' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col4 "  *ngIf="role !='Social Worker'">{{'Action' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col5 " *ngIf="role == ClinicianLabel || role =='Social Worker'">{{'Notes' |
                                     translateOrgSpecific}}</th>
@@ -106,7 +106,7 @@
                                 <th scope="col" class="col1"> {{'FirstName' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col2">{{'LastName' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col3">{{'Email' | translateOrgSpecific}}</th>
-                                <th scope="col" class="col6">{{'SecondaryRole' | translateOrgSpecific}}</th>
+                                <th scope="col" class="col6">{{'Roles' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col4 " *ngIf="role !='Social Worker'">{{'Action' | translateOrgSpecific}}</th>
                                 <th scope="col" *ngIf="role !='Social Worker'">
                                     <input *ngIf="inactivePatients.length>0" type="checkbox" name="select" class="chk-box regular-checkbox"

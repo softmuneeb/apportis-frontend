@@ -100,7 +100,7 @@ export class PatientComponent implements OnInit {
                                 data.forEach(element => {
                                     element.role_name = this.translateOrgSpecific.transform(element.role_name)
                                 });
-                                var noneData={role_name:'None',application_role_id:0};
+                                var noneData={role_name:'None',application_role_id:-1};
                                 data.push(noneData)
                                 this.roleList = data;
                                 this.getPatientInfo();
@@ -169,7 +169,7 @@ export class PatientComponent implements OnInit {
                                     if(info.secondaryRoles && info.secondaryRoles.length>0)
                                     this.userInfo.secondaryRoleClinician=info.secondaryRoles[0];
                                     else
-                                    this.userInfo.secondaryRoleClinician=0;
+                                    this.userInfo.secondaryRoleClinician=-1;
 
                                     if (info.clinics && info.clinics.length > 0) {
                                         this.userInfo.clinic = info.clinics[0];
@@ -437,10 +437,12 @@ export class PatientComponent implements OnInit {
                 data.forEach(element => {
                     element.role_name = this.translateOrgSpecific.transform(element.role_name)
                 });
-                 var noneData={role_name:'None',application_role_id:0};
+                 var noneData={role_name:'None',application_role_id:-1};
                  data.push(noneData);
     
                 this.roleList = data;
+                this.userInfo.secondaryRoleClinician=-1;
+
 
             });
 

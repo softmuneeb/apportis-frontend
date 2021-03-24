@@ -77,9 +77,9 @@ export class TopMenuComponent implements OnInit {
   isEnableDonation: boolean = false;
   paymentUrl: any = null;
   isSocialWorker: boolean = false;
-  is_criticalResponse:boolean=false;
+  is_criticalResponse: boolean = false;
   allUserRoles: any[] = [];
-
+  defaultRole: string;
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
     , private router: Router
@@ -99,11 +99,13 @@ export class TopMenuComponent implements OnInit {
 
   }
   //Flyout
-  title: string = 'Roles';
+  title: string = 'Switch Role';
   isHideTitle: boolean = false;
   isHideCloseButton: boolean = false;
-  width: number = 220;
+  width: number = 350;
   public isShow: boolean = false;
+  public DivisShow: boolean = false;
+
   private element: any;
 
   ngOnDestroy(): void {
@@ -116,9 +118,9 @@ export class TopMenuComponent implements OnInit {
     document.body.appendChild(this.element);
     this.element.addEventListener('click', el => {
       // if (el.target.className === 'modal-background ng-star-inserted') {
-       if ( this.isShow &&el.target.className != 'dropdown-item selectedRole defaultRole ng-star-inserted') {
-        if( el.target.className != "dropdown-item ng-star-inserted")
-        this.close();
+      if (this.isShow && el.target.className != 'dropdown-item selectedRole defaultRole ng-star-inserted') {
+        if (el.target.className != "dropdown-item ng-star-inserted")
+          this.close();
       }
     });
     //
@@ -133,16 +135,20 @@ export class TopMenuComponent implements OnInit {
             }
             info.userAllRoles.forEach(element => {
               element.role_name = this.translateOrgSpecific.transform(element.role_name)
+              if(element.isDefault){
+                this.defaultRole= element.role_name;
+
+              }
             });
             this.allUserRoles = info.userAllRoles;
-            // this.allUserRoles.sort((a, b) => a.role_name.localeCompare(b.role_name));
+            this.allUserRoles.sort((a, b) => a.role_name.localeCompare(b.role_name));
 
             if (info.orgType == Constants.University || info.orgType == Constants.School)
               this.university_school = true;
-              if(info.orgType==Constants.Opi_org)
-              this.is_criticalResponse=true;
-              else
-              this.is_criticalResponse=false;
+            if (info.orgType == Constants.Opi_org)
+              this.is_criticalResponse = true;
+            else
+              this.is_criticalResponse = false;
             this.username = info.firstName + ' ' + info.lastName;
             if (this.username.length > 35) {
               this.username = this.username.substring(0, 35);
@@ -708,17 +714,22 @@ export class TopMenuComponent implements OnInit {
   open(): void {
     this.element.style.display = 'block';
     this.isShow = true;
+    this.DivisShow = true;
+
     document.body.classList.add('flyout-open');
 
   }
   close() {
-    this.isShow = false;
-    document.body.classList.remove('flyout-open');
+    this.isShow = false
+    setTimeout(() => {
+      document.body.classList.remove('flyout-open');
+      this.DivisShow = false;
+    }, 500);
 
   }
-  clickMenu(){
-    if(this.isShow){
- this.close();
+  clickMenu() {
+    if (this.isShow) {
+      this.close();
     }
 
   }

@@ -93,7 +93,7 @@
               Switch Role
 
             </a> -->
-            <a (click)="open()" class="dropdown-item" *ngIf="allUserRoles.length > 1">
+            <a (click)="open()" class="dropdown-item" *ngIf="allUserRoles.length > 1" style="cursor: pointer  !important;">
 
               {{'SwitchRole' | translateOrgSpecific}}
             </a>
@@ -141,22 +141,54 @@
 <app-msg-box #msgbox></app-msg-box>
 
 <!-- //Flyout  -->
-<div class="flyout-container" *ngIf="isShow">
-  <div class="flyout-body dismiss " [style.width.px]="width"
+<div class="flyout-container" *ngIf="DivisShow">
+  <div class="flyout-body dismiss " [style.width.px]="width" style="background-color: #eae9e9;
+  "
     [ngClass]="{'selected' : isShow,'dismiss': !isShow,'bgcolor':isEdit}">
     <div class="flyout-title-container">
       <div *ngIf="!isHideTitle" class="model-title">
+        <div class="row" style="padding-bottom: 10px; " >
+          <div class="col-md-9">
+            <span [ngClass]="{'add-txtcolor':!isEdit}">{{title}}</span>
 
-        <span [ngClass]="{'edit-txtcolor' : isEdit,'add-txtcolor':!isEdit}">{{title}}</span>
+          </div> 
+          <div class="col-md-3" style="text-align: right;">
+            <span >
+              <i class="fas fa-times closebtn" (click)="close()" style="font-size: 20px;"></i>
+            </span>
+          </div> 
+
+        </div>
       </div>
 
     </div>
     <div class="flyout-content">
-      <div style="margin-top:5px">
-        <a class="dropdown-item" *ngFor="let obj of allUserRoles" (click)="switchRole(obj)"
-          [ngClass]="{'selectedRole':obj.isActive,'defaultRole':obj.isDefault}"
-          style="margin-bottom: 3px;">{{obj.role_name}}</a>
-
+      <div>
+          <table class="table  table-sm" style="border-bottom: 1px solid #8d8d8d !important; box-shadow: none !important;  ">
+                <tbody>
+                  <tr style="border-bottom: 3px solid #8d8d8d;font-size: 17px;">
+                    <td scope="col">
+                      <label class="pr-5">
+                       {{'DefaultRole' | translateOrgSpecific}} : </label>  
+                        <label style="color: green; font-weight: bold; float: right;">{{defaultRole}}</label>
+           
+                  </td>
+                  </tr>
+                  <tr>
+                    <td scope="col" style="font-weight: bold;">{{'AllRoles' | translateOrgSpecific}}</td>
+                </tr>
+                    <tr style="cursor:pointer !important;font-size: 14px !important; "  class="hoverdiv"
+                    *ngFor="let obj of allUserRoles ">
+                    <td (click)="switchRole(obj)">
+                      {{obj.role_name}}
+                      <span style="float: right; color: green;" *ngIf="obj.isActive" >
+                        <i class="fas fa-circle" style="padding-right: 6px;"></i>
+                      </span>
+                      
+                    </td>
+                  </tr>
+                </tbody>
+                </table>
       </div>
     </div>
   </div>
