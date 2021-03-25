@@ -46,9 +46,12 @@
 
         </div>
         <div class="col-md-5 form-group">
-          <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='roleList'
+          <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='roleList'  *ngIf="!showStudentTextbox"
             [fields]="{text: 'role_name', value: 'application_role_id'}" [(ngModel)]="userInfo.roleId"
             (ngModelChange)="showRoleSelect()" [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist>
+            <input name="studentName" type="text" required #studentName="ngModel" *ngIf="showStudentTextbox"
+            class="form-control-theme textbox-height-class" id="studentName" [(ngModel)]="StudentName"
+            [class.is-invalid]="firstName.invalid && firstName.touched" style="width: 100%;" disabled>
         </div>
       </div>
       <div class="row" *ngIf="!isSystemAdmin">
@@ -58,7 +61,7 @@
         <div class="col-md-5 form-group">
         
           
-            <multi-select-dropdown MultiSelectRequired #secondaryRoles="ngModel" name="secondaryRoles" [textField]="'role_name'"
+            <multi-select-dropdown  #secondaryRoles="ngModel" name="secondaryRoles" [textField]="'role_name'"
             [valueField]="'application_role_id'" [dataSource]="filterRoleList" [(ngModel)]="userInfo.secondaryRoles"
             [class.is-invalid]="secondaryRoles.invalid && secondaryRoles.touched" [showSelectAll]="true" (CheckChange)="onChange($event.value)" ></multi-select-dropdown>
         </div>

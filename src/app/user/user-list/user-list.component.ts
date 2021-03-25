@@ -41,9 +41,9 @@ export class UserListComponent implements OnInit {
   showCol: boolean = true;
   isOrgAdmin: boolean = false;
   is_ActiveUserlist: boolean = true;
-  nameToResentInvitation:string;
+  nameToResentInvitation: string;
   selectAll: boolean = false;
-  invitationResendList: any[] =[];
+  invitationResendList: any[] = [];
   showResendBtn: boolean = false;
 
   constructor(
@@ -85,20 +85,20 @@ export class UserListComponent implements OnInit {
     this.adminService.getUserList(this.firstName, this.lastName, this.role, this.status).subscribe(
       (data: any) => {
         if (data) {
-          console.log("data",data);
           data.forEach(element => {
             if (element.displayName.length > 45) {
               element.displayName = element.displayName.substring(0, 45);
             }
-            element.secondaryRolesNamejoined= this.orgSpecificPipe.transform(element.roleName)
-            if(element.secondaryRoleList.length>0){
 
-              element.secondaryRoleList.forEach(ob => {
-                ob.role_name = this.orgSpecificPipe.transform(ob.role_name)
 
-                element.secondaryRolesNamejoined=element.secondaryRolesNamejoined+","+ob.role_name;
-              });
-            }
+            let role = [];
+            element.secondaryRoleList.forEach(ob => {
+              ob.role_name = this.orgSpecificPipe.transform(ob.role_name)
+              role.push(ob.role_name)
+
+            });
+            element.secondaryRolesNamejoined = role.join(",");
+
 
           });
           this.userList = data;
@@ -111,19 +111,21 @@ export class UserListComponent implements OnInit {
   getDeletedUserList() {
     this.adminService.getdeletedUserList(this.firstName, this.lastName, this.role, this.status).subscribe(
       (data: any) => {
+
         if (data) {
           data.forEach(element => {
             if (element.displayName.length > 45) {
               element.displayName = element.displayName.substring(0, 45);
             }
-            element.secondaryRolesNamejoined= this.orgSpecificPipe.transform(element.roleName)
-            if(element.secondaryRoleList.length>0){
-
+            if (element.secondaryRoleList.length > 0) {
+              let role = [];
               element.secondaryRoleList.forEach(ob => {
                 ob.role_name = this.orgSpecificPipe.transform(ob.role_name)
+                role.push(ob.role_name)
 
-                element.secondaryRolesNamejoined=element.secondaryRolesNamejoined+","+ob.role_name;
               });
+              element.secondaryRolesNamejoined = role.join(",");
+
             }
           });
         }
@@ -250,11 +252,11 @@ export class UserListComponent implements OnInit {
     // this.invitationResendList = [];
 
     if (tabName == Constants.Active) {
-     this.showResendBtn = false;
-     this.status = tabName;
+      this.showResendBtn = false;
+      this.status = tabName;
       this.getUserList();
     }
-    else if(tabName == Constants.Inactive){
+    else if (tabName == Constants.Inactive) {
       this.showResendBtn = true;
       this.status = tabName;
       this.getUserList();
@@ -275,7 +277,7 @@ export class UserListComponent implements OnInit {
     }
   }
 
-  checkBoxClick(data){
+  checkBoxClick(data) {
     var totalSelected = 0;
     this.userList.forEach(element => {
       if (element.checked) {

@@ -43,6 +43,8 @@ export class EditUserComponent implements OnInit {
   socialWorkerRoleId: number;
   clinicAdminRoleID: number;
   isSystemAdmin:boolean=false;
+  StudentName:string=this.orgSpecificPipe.transform("Client");
+  showStudentTextbox:boolean=false;
 
   constructor(private adminService: AdminService, private router: Router,
     private patientService: PatientService, private userService: UserService,
@@ -51,7 +53,6 @@ export class EditUserComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    debugger;
     this.titleService.setTitle(this.orgSpecificPipe.transform("Users") + Constants.ApportisTitle);
 
     this.getApplicationRole();
@@ -86,6 +87,14 @@ export class EditUserComponent implements OnInit {
       this.title = this.orgSpecificPipe.transform("NewUser");
     this.userService.getAnyUserInfo(id).subscribe(
       (data: any) => {
+
+        if( (data['user']['roleName']) == Role.Patient ){
+          this.showStudentTextbox=true;
+        }
+        else{
+          this.showStudentTextbox=false;
+
+        }
         this.userInfo.firstName = data['user']['firstName'];
         this.userInfo.lastName = data['user']['lastName'];
         this.userInfo.email = data['user']['email'];

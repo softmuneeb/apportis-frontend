@@ -112,9 +112,12 @@
                     <ng-template #InActiveuserRoles>
                       <div> {{ulObj.secondaryRolesNamejoined }}</div>
                   </ng-template>
-                  <div [ngbTooltip]="InActiveuserRoles" class="cut-text">
+                  <div [ngbTooltip]="InActiveuserRoles" class="cut-text"  >
                     {{ulObj.secondaryRolesNamejoined }}
                   </div>
+                  <!-- <div   *ngIf="ulObj.secondaryRolesNamejoined.length < 21">
+                    {{ulObj.secondaryRolesNamejoined }}
+                  </div> -->
                   </td>
                     <td *ngIf="showCol"> {{ulObj.isActive?"Active":"Inactive"}} </td>
                     <td class="Action-css ">
@@ -164,9 +167,12 @@
                       <ng-template #DeleteduserRoles>
                         <div> {{ulObj.secondaryRolesNamejoined }}</div>
                     </ng-template>
-                    <div [ngbTooltip]="DeleteduserRoles" class="cut-text">
+                    <div [ngbTooltip]="DeleteduserRoles" class="cut-text" >
                       {{ulObj.secondaryRolesNamejoined }}
                     </div>
+                    <!-- <div *ngIf="21>  ulObj.secondaryRolesNamejoined.length" >
+                      {{ulObj.secondaryRolesNamejoined }}
+                    </div> -->
                     </td>
                     <td class="Action-css ">
                       <div>
