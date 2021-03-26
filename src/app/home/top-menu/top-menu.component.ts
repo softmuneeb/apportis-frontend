@@ -694,7 +694,7 @@ export class TopMenuComponent implements OnInit {
       }
     });
 
-    this.userService.switchToOtherRole(event.role_name).subscribe(
+    this.userService.switchToOtherRole(event.application_role_id).subscribe(
       (data: any) => {
         this.userService.setAuthToken(data['token']);
         if (data['theme'] != null && data['theme'] != "") {
