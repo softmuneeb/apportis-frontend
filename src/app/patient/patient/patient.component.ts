@@ -88,7 +88,7 @@ export class PatientComponent implements OnInit {
         this.route.params.subscribe(param => {
             if (param['id']) {
                 this.heading = this.translateOrgSpecific.transform("EditClient");
-                this.userId = param['id'];
+                this.userId = +param['id'];
                 this.userService.getUserTimezone().subscribe(
                     (data: any) => {
                         this.timeZoneList = data;
@@ -121,7 +121,12 @@ export class PatientComponent implements OnInit {
     getSocialWorkersList(clinics) {
         this.patientService.getSocialWorkersList(clinics).subscribe((data: any) => {
             if (data) {
-                this.socialWorkerList = data;
+                if(this.userId > 0){
+                    this.socialWorkerList = data.filter(obj => obj.socialWorkerId != this.userId)
+                }
+                else{
+                    this.socialWorkerList = data;
+                }                
             }
         });
 
@@ -162,8 +167,8 @@ export class PatientComponent implements OnInit {
                             this.patientService.getSocialWorkersList(info.clinics).subscribe((data: any) => {
                                 if (data) {
                                     if (info.clinics && info.clinics.length > 0) {
-                                        this.socialWorkerList = data;
-                                        this.clinicianList = cinfo;
+                                        this.socialWorkerList = data.filter(obj => obj.socialWorkerId != this.userId);
+                                        this.clinicianList = cinfo.filter(obj => obj.clinicianId != this.userId);
                                     }
                                     this.userInfo = info;
                                     if(info.secondaryRoles && info.secondaryRoles.length>0)
@@ -191,7 +196,7 @@ export class PatientComponent implements OnInit {
                             });
                         }
                         else {
-                            this.clinicianList = cinfo;
+                            this.clinicianList = cinfo.filter(obj => obj.clinicianId != this.userId);
                             this.userInfo = info;
                             if (info.clinics && info.clinics.length > 0) {
                                 this.userInfo.clinic = info.clinics[0];
@@ -260,7 +265,9 @@ export class PatientComponent implements OnInit {
             this.userInfo.phone = ph;
         }
         if(this.userInfo.secondaryRoleClinician >0  && this.userInfo.secondaryRoleClinician != undefined )
-        this.userInfo.secondaryRoles=[this.userInfo.secondaryRoleClinician];
+            this.userInfo.secondaryRoles=[this.userInfo.secondaryRoleClinician];
+        else
+        this.userInfo.secondaryRoles = [];
         this.userInfo.dob = this.dob ? this.datepipe.transform(new Date(this.dob), 'yyyy-MM-dd') : null;
         this.userInfo.address.address1 = this.firstAddress;
         this.userInfo.address.address2 = this.secondAddress;
@@ -406,7 +413,12 @@ export class PatientComponent implements OnInit {
     GetMappingClinicianList(clinicIds) {
         this.orgService.getMappingClinicianList(clinicIds).subscribe((info: any) => {
             if (info) {
-                this.clinicianList = info;
+                if(this.userId > 0){
+                    this.clinicianList = info.filter(obj => obj.clinicianId != this.userId)
+                }
+                else{
+                    this.clinicianList = info;
+                }
             }
         });
 

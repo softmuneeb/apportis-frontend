@@ -11,7 +11,6 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Constants } from 'src/app/app.constants';
 import { Title } from '@angular/platform-browser';
-import { Console } from 'console';
 
 @Component({
   selector: 'edit-user',
@@ -87,14 +86,11 @@ export class EditUserComponent implements OnInit {
       this.title = this.orgSpecificPipe.transform("NewUser");
     this.userService.getAnyUserInfo(id).subscribe(
       (data: any) => {
-        debugger;
-
         if( (data['user']['roleName']) == Role.Patient ){
           this.showStudentTextbox=true;
         }
         else{
           this.showStudentTextbox=false;
-
         }
         this.userInfo.firstName = data['user']['firstName'];
         this.userInfo.lastName = data['user']['lastName'];
@@ -133,9 +129,6 @@ export class EditUserComponent implements OnInit {
         });
         this.roleList = data;
         this.roleList.sort((a, b) => a.role_name.localeCompare(b.role_name));
-
-
-
       }
     )
   }
@@ -275,7 +268,6 @@ export class EditUserComponent implements OnInit {
     )
   }
   onChange(event) {
-    debugger;
     if (event.length > 0) {
       this.adminService.getClinicList().subscribe(
         (data: any) => {
