@@ -402,8 +402,8 @@ export class UserService {
     return this.http.get(this.userApiUrl + "/getroleName/" + id);
   }
 
-  switchToOtherRole(roleName,roleId) {
-    return this.http.get(this.userApiUrl + "/switchrole/?roleId=" + roleId + "&roleName=" + roleName);
+  switchToOtherRole(roleId) {
+    return this.http.get(this.userApiUrl + "/switchrole/?roleId=" + roleId );
   }
  
 

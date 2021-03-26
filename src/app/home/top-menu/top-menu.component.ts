@@ -135,8 +135,8 @@ export class TopMenuComponent implements OnInit {
             }
             info.userAllRoles.forEach(element => {
               element.role_name = this.translateOrgSpecific.transform(element.role_name)
-              if(element.isDefault){
-                this.defaultRole= element.role_name;
+              if (element.isDefault) {
+                this.defaultRole = element.role_name;
 
               }
             });
@@ -694,7 +694,7 @@ export class TopMenuComponent implements OnInit {
       }
     });
 
-    this.userService.switchToOtherRole(event.role_name, event.application_role_id).subscribe(
+    this.userService.switchToOtherRole(event.role_name).subscribe(
       (data: any) => {
         this.userService.setAuthToken(data['token']);
         if (data['theme'] != null && data['theme'] != "") {
@@ -705,7 +705,7 @@ export class TopMenuComponent implements OnInit {
           //set current theme
           this.themeService.currentTheme.next(Constants.Default)
         }
-        window.location.replace('/app/dashboard');
+        window.location.replace('/app');
       }
     );
 
