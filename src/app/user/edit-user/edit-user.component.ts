@@ -58,12 +58,7 @@ export class EditUserComponent implements OnInit {
     this.getUserTimezone();
     this.getClientAppointmentBook();
 
-    this.route.params.subscribe(param => {
-      if (param['user-id']) {
-        this.getUser(param['user-id']);
-        this.userId = param['user-id'];
-      }
-    });
+  
   }
 
   getClientAppointmentBook() {
@@ -88,6 +83,10 @@ export class EditUserComponent implements OnInit {
       (data: any) => {
         if( (data['user']['roleName']) == Role.Patient ){
           this.showStudentTextbox=true;
+          debugger;
+          this.roleList  =  this.roleList.filter(obj => (obj.role_name == this.orgSpecificPipe.transform(Role.Clinician)  ||  obj.role_name == this.orgSpecificPipe.transform(Role.CaseManager)));
+
+
         }
         else{
           this.showStudentTextbox=false;
@@ -129,6 +128,12 @@ export class EditUserComponent implements OnInit {
         });
         this.roleList = data;
         this.roleList.sort((a, b) => a.role_name.localeCompare(b.role_name));
+        this.route.params.subscribe(param => {
+          if (param['user-id']) {
+            this.getUser(param['user-id']);
+            this.userId = param['user-id'];
+          }
+        });
       }
     )
   }
