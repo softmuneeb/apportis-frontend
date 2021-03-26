@@ -87,7 +87,6 @@ export class PatientCheckinComponent implements OnInit {
   getclinicSchedule() {
     this.clinicianPlaceHolder = this.translateOrgSpecific.transform("SelectClinician");
     this.getOrganisationDetails();
-    // this.getClinicList();
     let connected: any;
     connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
@@ -201,7 +200,6 @@ export class PatientCheckinComponent implements OnInit {
   onClinicChange(event) {
     this.patientCheckinData.clinicId = event;
     if (this.isUniversity_Or_School) {
-      // this.socialWorkeravailble = false;
       this.checkinService.getSocialWorkerAvailable(event).subscribe((data: any) => {
         if (data) {
           this.socialWorkeravailble = true;
@@ -302,11 +300,6 @@ export class PatientCheckinComponent implements OnInit {
     this.GeneralHoursShow=true;
     this.is_availabel_checkininfo = false;
     this.getOrganisationDetails();
-    // this.is_availabel_checkininfo = false;
-    // if (this.clinicList.length > 0) {
-    //   this.patientCheckinData.clinicId = this.clinicList[0].clinicId;
-    //   this.onClinicChange(this.clinicList[0].clinicId);
-    // }
     this.user_role = Constants.Clinician;
   }
 
