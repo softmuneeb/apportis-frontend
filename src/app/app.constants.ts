@@ -16,6 +16,7 @@ export class Constants {
     public static Cliadmin="Clinic Admin";
     public static Patient="Patient";
     public static Clinician="Clinician";
+    public static SocialWorker="Social Worker";
     public static  ClinicWaitingRoomLevel="Clinic";
     public static  ClinicianWaitingRoomLevel="Clinician";
     public static  None="None";

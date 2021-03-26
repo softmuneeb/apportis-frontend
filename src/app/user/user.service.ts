@@ -10,6 +10,7 @@ import { UserToken } from '../login/UserToken';
 import { UserData } from './user.data';
 import { SignUpInfo } from '../login/signup/SignupInfo';
 import { DatePipe } from '@angular/common';
+import jwt_decode from "jwt-decode";
 declare let gtag: Function;
 
 @Injectable({
@@ -38,6 +39,7 @@ export class UserService {
   public IsOrgSwitched: boolean = false;
   public isHelpFromSignin: boolean = false;
   private _currentUser: UserData;
+  public userInfo = new BehaviorSubject<UserData>(null);
   get CurrentUser(): UserData {
     return this._currentUser;
   }
@@ -118,6 +120,15 @@ export class UserService {
 
   getIpaddress() {
     return localStorage.getItem("ipaddress");
+  }
+
+  public getRole(){
+    if(this.getAuthToken()){
+      var token=this.getAuthToken();
+      var decodetoken= jwt_decode(token);
+      return (decodetoken as any).rolename;
+    }
+    return null;
   }
 
   public getBrowserType() {
