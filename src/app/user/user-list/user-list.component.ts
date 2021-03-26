@@ -45,7 +45,7 @@ export class UserListComponent implements OnInit {
   selectAll: boolean = false;
   invitationResendList: any[] = [];
   showResendBtn: boolean = false;
-
+appuserid:number;
   constructor(
     private userService: UserService
     , private adminService: AdminService
@@ -68,7 +68,9 @@ export class UserListComponent implements OnInit {
   userinfo() {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
+        console.log("info",info)
         this.app_user_role = info.roles[0];
+        this.appuserid=info.apportisUserId;
         if (this.app_user_role == Constants.Orgadmin)
           this.isOrgAdmin = true;
         this.getApplicationRole();
@@ -156,7 +158,10 @@ export class UserListComponent implements OnInit {
   }
 
   edit(user: UserInfo) {
-    this.router.navigate(["/app/user/edituser", user.apportisUserId]);
+    if(this.appuserid != user.apportisUserId){
+      this.router.navigate(["/app/user/edituser", user.apportisUserId]);
+
+    }
   }
 
   displayColumn() {
@@ -179,9 +184,12 @@ export class UserListComponent implements OnInit {
   }
 
   confirmDelete(user: UserInfo) {
+    if(this.appuserid != user.apportisUserId){
+
     this.delete_content_name = "(" + user.displayName + ") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = user;
+    }
   }
 
   cancelDelete() {

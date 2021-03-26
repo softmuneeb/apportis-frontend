@@ -87,6 +87,7 @@ export class EditUserComponent implements OnInit {
       this.title = this.orgSpecificPipe.transform("NewUser");
     this.userService.getAnyUserInfo(id).subscribe(
       (data: any) => {
+        debugger;
 
         if( (data['user']['roleName']) == Role.Patient ){
           this.showStudentTextbox=true;
@@ -274,13 +275,15 @@ export class EditUserComponent implements OnInit {
     )
   }
   onChange(event) {
+    debugger;
     if (event.length > 0) {
       this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;
           event.forEach(obj => {
             if (this.clinicAdminRoleID == obj) {
-              this.isClientAppointmentBook = false;
+              // if(!this.isClientAppointmentBook)
+              // this.isClientAppointmentBook = false;
               this.showClinicField = true;
             }
             else if (this.ClinicianRoleId == obj || this.socialWorkerRoleId == obj) {
@@ -289,6 +292,7 @@ export class EditUserComponent implements OnInit {
               let filter = this.clinicList.filter(obj => (obj.isClientAppointmentBook == true));
               if (filter.length) {
                 this.showIsClientBook = true;
+                
               }
               this.showClinicField = true;
               this.showTimeZoneField = true;

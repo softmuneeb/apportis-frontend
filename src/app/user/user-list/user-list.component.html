@@ -64,12 +64,12 @@
                     </div>
                        </td>
                     <td *ngIf="showCol"> {{ulObj.isActive?"Active":"Inactive"}} </td>
-                    <td class="Action-css ">
-                      <a title="Edit" class="grid-link">
+                    <td class="Action-css "  >
+                      <a title="Edit" class="grid-link" [ngClass]="{'notEdit': appuserid == ulObj.apportisUserId}" >
                         <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true"
                             (click)="edit(ulObj)"></i></span>
                       </a>
-                      <a title="Delete" class="grid-link">
+                      <a title="Delete" class="grid-link" [ngClass]="{'notEdit': appuserid == ulObj.apportisUserId}">
                         <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                             (click)="confirmDelete(ulObj)"></i></span>
                       </a>&nbsp;
@@ -120,12 +120,12 @@
                   </div> -->
                   </td>
                     <td *ngIf="showCol"> {{ulObj.isActive?"Active":"Inactive"}} </td>
-                    <td class="Action-css ">
-                      <a title="Edit" class="grid-link">
+                    <td class="Action-css "  >
+                      <a title="Edit" class="grid-link"  [ngClass]="{'notEdit': appuserid == ulObj.apportisUserId}">
                         <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true"
                             (click)="edit(ulObj)"></i></span>
                       </a>
-                      <a title="Delete" class="grid-link">
+                      <a title="Delete" class="grid-link" [ngClass]="{'notEdit': appuserid == ulObj.apportisUserId}">
                         <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                             (click)="confirmDelete(ulObj)"></i></span>
                       </a>&nbsp;

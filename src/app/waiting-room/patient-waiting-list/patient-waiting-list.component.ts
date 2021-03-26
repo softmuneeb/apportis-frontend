@@ -115,7 +115,11 @@ export class PatientWaitingListComponent implements OnInit {
   connect(element) {
     this.patientService.connectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId).subscribe((info: any) => {
       if (info) {
-        if (info.userBusy) {
+        if(info.roleSwitchedError){
+          this.notifier.notify("error", this.orgSpecific.transform("ClinicianSwitchederror"));
+
+        }
+      else  if (info.userBusy) {
           this.notifier.notify("error", this.orgSpecific.transform("UserBusyError"));
         }
         else if (info.validCall) {
@@ -151,7 +155,11 @@ export class PatientWaitingListComponent implements OnInit {
           if (data) {
             const sessionId = element.tokBoxSessionId;
             var sid = data.sessionId;
-            if (data.userBusy) {
+            if(data.userSwitchedError){
+              this.notifier.notify("error", this.orgSpecific.transform("ClientSwitchederror"));
+
+            }
+            else if (data.userBusy) {
               this.notifier.notify("error", this.orgSpecific.transform("UserBusyError"));
               this.getpatientList();
             }

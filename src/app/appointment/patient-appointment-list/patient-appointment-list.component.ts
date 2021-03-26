@@ -159,7 +159,13 @@ export class PatientAppointmentListComponent implements OnInit {
       if (data) {
         this.sessionId = element.tokBoxSessionId;
         this.dbSessionId = data.sessionId;
-        if (!data.isvalidSession) {
+        if(data.userSwitchedError)
+{
+  this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianSwitchederror"));
+  this.getAppointmentList();
+
+}
+     else   if (!data.isvalidSession) {
           this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
           this.getAppointmentList();
         }

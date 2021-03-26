@@ -158,5 +158,7 @@ transform: rotate(-45deg);
   overflow: hidden;
   text-overflow: ellipsis; 
   }
-
+.notEdit{
+  cursor: not-allowed !important;
+}
   

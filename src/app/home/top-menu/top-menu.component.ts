@@ -705,7 +705,7 @@ export class TopMenuComponent implements OnInit {
           //set current theme
           this.themeService.currentTheme.next(Constants.Default)
         }
-        window.location.replace('/app');
+        window.location.replace('/app/dashboard');
       }
     );
 

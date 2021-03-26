@@ -629,7 +629,8 @@
     "DefaultRole":"Default Role",
     "SecondaryRole":"Secondary Role",
     "SwitchRole":"Switch Role",
-    "AllRoles":"All Roles"
-    
+    "AllRoles":"All Roles",
+    "ClinicianSwitchederror":"You cannot connect to counselor since the  counselor  switched to other role. ",
+    "ClientSwitchederror":"You cannot connect to student, since the student switched to other role. "
 
 }

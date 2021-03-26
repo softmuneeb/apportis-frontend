@@ -625,5 +625,9 @@
       "DefaultRole":"Default Role",
     "SecondaryRole":"Secondary Role",
     "SwitchRole":"Switch Role",
-    "AllRoles":"All Roles"
+    "AllRoles":"All Roles",
+    "ClinicianSwitchederror":"You cannot Reconnect to Clinician since the  Clinician  switched to other role. ",
+    "ClientSwitchederror":"You cannot connect to client, since the client switched to other role. "
+
+
 }

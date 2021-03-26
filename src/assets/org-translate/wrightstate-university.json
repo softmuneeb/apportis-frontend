@@ -628,8 +628,11 @@
     "DefaultRole":"Default Role",
     "SecondaryRole":"Secondary Role",
     "SwitchRole":"Switch Role",
-    "AllRoles":"All Roles",
-        "Donation": "Donation"
+        "Donation": "Donation",
+        "AllRoles":"All Roles",
+        "ClinicianSwitchederror":"You cannot connect to mentor since the  mentor  switched to other role. ",
+        "ClientSwitchederror":"You cannot connect to student, since the student switched to other role. "
+        
 
 
     

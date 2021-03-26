@@ -323,7 +323,11 @@ export class PatientCheckinComponent implements OnInit {
         this.sessionId = element.tokBoxSessionId;
         this.dbSessionId = data.sessionId;
         this.clinicianid = data.clinicianId;
-        if (data.userBusy) {
+        if(data.userSwitchedError){
+          this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianSwitchederror"));
+
+        }
+        else if (data.userBusy) {
           this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
           this.checkInInfo();
         }
