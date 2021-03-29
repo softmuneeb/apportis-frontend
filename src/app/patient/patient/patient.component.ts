@@ -171,10 +171,10 @@ export class PatientComponent implements OnInit {
                                         this.clinicianList = cinfo.filter(obj => obj.clinicianId != this.userId);
                                     }
                                     this.userInfo = info;
-                                    if(info.secondaryRoles && info.secondaryRoles.length>0)
-                                    this.userInfo.secondaryRoleClinician=info.secondaryRoles[0];
-                                    else
-                                    this.userInfo.secondaryRoleClinician=-1;
+                                    // if(info.secondaryRoles && info.secondaryRoles.length>0)
+                                    // this.userInfo.secondaryRoleClinician=info.secondaryRoles[0];
+                                    // else
+                                    // this.userInfo.secondaryRoleClinician=-1;
 
                                     if (info.clinics && info.clinics.length > 0) {
                                         this.userInfo.clinic = info.clinics[0];
@@ -209,6 +209,10 @@ export class PatientComponent implements OnInit {
                         }
                     }
                 });
+                if(info.secondaryRoles && info.secondaryRoles.length>0)
+                    this.userInfo.secondaryRoleClinician=info.secondaryRoles[0];
+                else
+                    this.userInfo.secondaryRoleClinician=-1;
                 info.phone = this.tel.transform(info.phone);
                 this.addressInfo = info.address;
                 this.firstAddress = this.addressInfo.address1;

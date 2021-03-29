@@ -83,7 +83,6 @@ export class EditUserComponent implements OnInit {
       (data: any) => {
         if( (data['user']['roleName']) == Role.Patient ){
           this.showStudentTextbox=true;
-          debugger;
           this.roleList  =  this.roleList.filter(obj => (obj.role_name == this.orgSpecificPipe.transform(Role.Clinician)  ||  obj.role_name == this.orgSpecificPipe.transform(Role.CaseManager)));
 
 

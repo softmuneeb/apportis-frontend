@@ -48,7 +48,7 @@
 
       <div class="row" *ngIf="isEnableTheme">
         <div class="col-md-5 form-group required ">
-          <label class="control-label label-page" for="themes">{{ 'Theme' | translateOrgSpecific }}</label>
+          <label class="control-label label-page" for="themes">{{ 'SelectTheme' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-7 form-group">
           <multi-select-dropdown MultiSelectRequired #themes="ngModel" name="themes" [textField]="'name'"
@@ -75,7 +75,7 @@
 
       <div class="row" *ngIf="isEnableWaitingRoom">
         <div class="col-md-5 form-group required ">
-          <label class="control-label label-page" for="themes">{{ 'WaitingRoomLevel' | translateOrgSpecific }}</label>
+          <label class="control-label label-page" for="themes">{{'Select' | translateOrgSpecific}} {{ 'WaitingRoomLevel' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-7 form-group">
           <ejs-dropdownlist required name="waitingRoomlevel" [dataSource]='waitingRoomleveltype'
