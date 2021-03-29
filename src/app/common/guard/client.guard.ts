@@ -15,7 +15,7 @@ export class ClientGuard implements CanActivate {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
       if (this.userService.getAuthToken()) {
-        if (this.userService.getRole() == Constants.Patient) {
+        if (this.userService.getRole() == Constants.Patient || this.userService.getRole() == Constants.Participants) {
           return true;
         }
       }

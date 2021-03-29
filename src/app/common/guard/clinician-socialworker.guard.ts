@@ -14,7 +14,7 @@ export class ClinicianSocialworkerGuard implements CanActivate {
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
     if (this.userService.getAuthToken()) {
       var role = this.userService.getRole();
-      if (role == Constants.Clinician || role == Constants.SocialWorker) {
+      if (role == Constants.Clinician || role == Constants.CaseManager || role == Constants.SocialWorker) {
         return true;
       }
     }

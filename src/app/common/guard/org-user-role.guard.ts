@@ -14,7 +14,7 @@ export class OrgUserRoleGuard implements CanActivate {
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
       if (this.userService.getAuthToken()) {
         var role = this.userService.getRole();
-        if (role == Constants.Orgadmin || role == Constants.Clinician || role == Constants.Cliadmin || role == Constants.SocialWorker) {
+        if (role == Constants.Orgadmin || role == Constants.Clinician || role == Constants.CaseManager || role == Constants.Cliadmin || role == Constants.SocialWorker) {
           return true;
         }
       }

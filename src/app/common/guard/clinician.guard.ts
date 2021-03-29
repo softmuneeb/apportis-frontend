@@ -15,7 +15,7 @@ export class ClinicianGuard implements CanActivate {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
       if (this.userService.getAuthToken()) {
-        if (this.userService.getRole() == Constants.Clinician) {
+        if (this.userService.getRole() == Constants.Clinician || this.userService.getRole() == Constants.CaseManager) {
           return true;
         }
       }
