@@ -48,7 +48,7 @@
         <div class="col-md-5 form-group">
           <ejs-dropdownlist required #role="ngModel" name="role" [dataSource]='roleList'  *ngIf="!showStudentTextbox"
             [fields]="{text: 'role_name', value: 'application_role_id'}" [(ngModel)]="userInfo.roleId"
-            (ngModelChange)="showRoleSelect()" [class.is-invalid]="role.invalid && role.touched"></ejs-dropdownlist>
+            (ngModelChange)="showRoleSelect()" [class.is-invalid]="role.invalid && role.touched" [disabled]="isEdit"></ejs-dropdownlist>
             <input name="studentName" type="text" required #studentName="ngModel" *ngIf="showStudentTextbox"
             class="form-control-theme textbox-height-class" id="studentName" [(ngModel)]="StudentName"
             [class.is-invalid]="firstName.invalid && firstName.touched" style="width: 100%;" disabled>
