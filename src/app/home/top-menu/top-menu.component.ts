@@ -120,7 +120,7 @@ export class TopMenuComponent implements OnInit {
       // if (el.target.className === 'modal-background ng-star-inserted') {
       if (this.isShow && el.target.className != 'dropdown-item selectedRole defaultRole ng-star-inserted') {
         if (el.target.className != "dropdown-item ng-star-inserted")
-          this.close();
+          this.closeSwitchRole();
       }
     });
     //
@@ -711,7 +711,7 @@ export class TopMenuComponent implements OnInit {
 
   }
   //Flyout
-  open(): void {
+  openSwitchRole(): void {
     this.element.style.display = 'block';
     this.isShow = true;
     this.DivisShow = true;
@@ -719,7 +719,7 @@ export class TopMenuComponent implements OnInit {
     document.body.classList.add('flyout-open');
 
   }
-  close() {
+  closeSwitchRole() {
     this.isShow = false
     setTimeout(() => {
       document.body.classList.remove('flyout-open');
@@ -727,9 +727,9 @@ export class TopMenuComponent implements OnInit {
     }, 500);
 
   }
-  clickMenu() {
+  onClickProfileMenu() {
     if (this.isShow) {
-      this.close();
+      this.closeSwitchRole();
     }
 
   }

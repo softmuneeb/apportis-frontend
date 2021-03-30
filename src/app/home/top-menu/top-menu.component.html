@@ -64,7 +64,7 @@
       <ul class="navbar-nav ml-auto" style="display: inline-block;">
         <li class="nav-item dropdown ml-auto">
           <a class="nav-link dropdown-toggle ml-auto" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown"
-            (click)="clickMenu()" aria-haspopup="true" aria-expanded="false" style="padding-right: 0px !important">
+            (click)="onClickProfileMenu()" aria-haspopup="true" aria-expanded="false" style="padding-right: 0px !important">
             <img *ngIf="profileImageUrl" style="height:35px;border-radius: 16px;width: 35px;vertical-align: top;"
               class="img-circle" [src]="profileImageUrl">
             <i *ngIf="!profileImageUrl" class="fas fa-user-circle img-circle "
@@ -93,7 +93,7 @@
               Switch Role
 
             </a> -->
-            <a (click)="open()" class="dropdown-item" *ngIf="allUserRoles.length > 1" style="cursor: pointer  !important;">
+            <a (click)="openSwitchRole()" class="dropdown-item" *ngIf="allUserRoles.length > 1" style="cursor: pointer  !important;">
 
               {{'SwitchRole' | translateOrgSpecific}}
             </a>
@@ -147,14 +147,14 @@
     [ngClass]="{'selected' : isShow,'dismiss': !isShow,'bgcolor':isEdit}">
     <div class="flyout-title-container">
       <div *ngIf="!isHideTitle" class="model-title">
-        <div class="row" style="padding-bottom: 10px; " >
+        <div class="row" style="padding-bottom: 8px; " >
           <div class="col-md-9">
             <span [ngClass]="{'add-txtcolor':!isEdit}">{{title}}</span>
 
           </div> 
           <div class="col-md-3" style="text-align: right;">
             <span >
-              <i class="fas fa-times closebtn" (click)="close()" style="font-size: 20px;"></i>
+              <i class="fas fa-times closebtn" (click)="closeSwitchRole()" style="font-size: 20px;"></i>
             </span>
           </div> 
 
@@ -166,7 +166,7 @@
       <div>
           <table class="table  table-sm" style="border-bottom: 1px solid #8d8d8d !important; box-shadow: none !important;  ">
                 <tbody>
-                  <tr style="border-bottom: 3px solid #8d8d8d;font-size: 17px;">
+                  <tr style="border-bottom: 2px solid #8d8d8d;font-size: 15px;">
                     <td scope="col">
                       <label class="pr-5">
                        {{'DefaultRole' | translateOrgSpecific}} : </label>  
