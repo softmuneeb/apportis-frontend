@@ -142,19 +142,18 @@
 
 <!-- //Flyout  -->
 <div class="flyout-container" *ngIf="DivisShow">
-  <div class="flyout-body dismiss " [style.width.px]="width" style="background-color: #eae9e9;
-  "
+  <div class="flyout-body dismiss " [style.width.px]="width" style="background-color: #eae9e9;"
     [ngClass]="{'selected' : isShow,'dismiss': !isShow,'bgcolor':isEdit}">
     <div class="flyout-title-container">
       <div *ngIf="!isHideTitle" class="model-title">
-        <div class="row" style="padding-bottom: 8px; " >
+        <div class="row">
           <div class="col-md-9">
             <span [ngClass]="{'add-txtcolor':!isEdit}">{{title}}</span>
 
           </div> 
           <div class="col-md-3" style="text-align: right;">
             <span >
-              <i class="fas fa-times closebtn" (click)="closeSwitchRole()" style="font-size: 20px;"></i>
+              <i class="fas fa-times closebtn" (click)="closeSwitchRole()" style="font-size: 18px;"></i>
             </span>
           </div> 
 
