@@ -68,7 +68,7 @@
       </div>
       <div class="row">
         <div class="col-md-2 form-group required" *ngIf="showClinicField">
-          <label class=" label-page" for="clinics">{{ 'Clinics' | translateOrgSpecific }}</label>
+          <label class=" control-label label-page" for="clinics">{{ 'Clinics' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-5 form-group" *ngIf="showClinicField">
           <multi-select-dropdown MultiSelectRequired #clinics="ngModel" name="clinics" [textField]="'clinicName'"
