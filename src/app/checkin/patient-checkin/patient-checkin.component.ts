@@ -16,6 +16,7 @@ import { DatePipe } from '@angular/common';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { PatientService } from 'src/app/patient/patient.service';
 import { Title } from '@angular/platform-browser';
+import { interval } from 'rxjs';
 
 
 @Component({
@@ -117,7 +118,7 @@ export class PatientCheckinComponent implements OnInit {
       }
     });
 
-    this.waitingRoomListUpdate = Observable.interval(15000).subscribe(
+    this.waitingRoomListUpdate = interval(15000).subscribe(
       (val) => {
         //hide laoding spinner
         this.userService.isSpinnerHide.next(true);

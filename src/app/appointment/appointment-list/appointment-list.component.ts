@@ -13,6 +13,7 @@ import { Observable, Subscription } from 'rxjs';
 import { StringUtil } from 'src/app/common/utils/string.util';
 import { Title } from '@angular/platform-browser';
 import { Role } from 'src/app/common';
+import { interval } from 'rxjs';
 declare var $: any;
 @Component({
   selector: 'app-appointment-list',
@@ -59,7 +60,7 @@ export class AppointmentListComponent implements OnInit {
     var time = new Date();
     this.getAppointmentList();
     this.isCaseManagementOrgansation();
-    this.appointmentListUpdate = Observable.interval(15000).subscribe(
+    this.appointmentListUpdate = interval(15000).subscribe(
       (val) => {
         //hide laoding spinner
         this.userService.isSpinnerHide.next(true);

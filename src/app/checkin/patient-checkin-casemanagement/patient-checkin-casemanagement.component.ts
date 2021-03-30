@@ -4,7 +4,7 @@ import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
-import { Observable, Subscription } from 'rxjs';
+import { interval, Observable, Subscription } from 'rxjs';
 import { Constants } from 'src/app/app.constants';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
@@ -110,7 +110,7 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
       }
     });
 
-    this.waitingRoomListUpdate = Observable.interval(15000).subscribe(
+    this.waitingRoomListUpdate = interval(15000).subscribe(
       (val) => {
         //hide laoding spinner
         this.userService.isSpinnerHide.next(true);

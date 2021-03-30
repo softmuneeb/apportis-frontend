@@ -69,7 +69,7 @@ export class PatientAppointmentListComponent implements OnInit {
     this.getUserRole();
     this.getAppointmentList();
     //get  Scheduled appointment list  in every 15 seconds
-    this.appointmentListUpdate = Observable.interval(15000).subscribe(
+    this.appointmentListUpdate = interval(15000).subscribe(
       (val) => {
         //hide loading spinner
         this.userService.isSpinnerHide.next(true);
