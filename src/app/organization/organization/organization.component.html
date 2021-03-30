@@ -230,7 +230,7 @@
             <label class="control-label label-page">{{'AcceptDonation' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group">
-            <input type="checkbox" name="donation" [(ngModel)]="isEnableDonation" class="chk-box regular-checkbox" [disabled]="role == 'Organization Admin'">
+            <input type="checkbox" name="donation" [(ngModel)]="isEnableDonation" class="chk-box regular-checkbox" [ngClass]="{'notallowedclass': role == 'Organization Admin' }" [disabled]="role == 'Organization Admin'">
         </div>
     </div>
     <div class="row"
@@ -251,7 +251,7 @@
             <label class="control-label label-page">{{'EnableSponsorLogo' | translateOrgSpecific}} </label>
         </div>
         <div class="col-md-6">
-            <input type="checkbox" name="sponsor" [(ngModel)]="isEnableSponsor" class="chk-box regular-checkbox">
+            <input type="checkbox" name="sponsor" [(ngModel)]="isEnableSponsor" class="chk-box regular-checkbox" [ngClass]="{'notallowedclass': role == 'Organization Admin' }" [disabled]="role == 'Organization Admin'">
         </div>
     </div>
 

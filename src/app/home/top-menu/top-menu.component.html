@@ -40,7 +40,7 @@
 
       <button
         [ngClass]="{'donate-btn':profileImageUrl &&( is_count_available || waitingRoomlevel == 'Clinician'),'donate-btn-not-img':!profileImageUrl &&( is_count_available || waitingRoomlevel == 'Clinician'),'donate-btn-not-count': (profileImageUrl || !profileImageUrl) &&( !is_count_available && waitingRoomlevel != 'Clinician' )}"
-        *ngIf="isEnableDonation && (role == 'Patient' || role ==  PatientLabel || role == ClinicianLabel  || role == 'Family' || role == 'Staff')"
+        *ngIf="isEnableDonation && (role == 'Patient' || role ==  PatientLabel || role == ClinicianLabel  || role == 'Family' || role == 'Staff' || role == 'Social Worker')"
         class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="onDonate()">{{ 'Donate' | translateOrgSpecific
         }}</button>
 
