@@ -626,7 +626,7 @@
   "SecondaryRole": "Secondary Role",
   "SwitchRole": "Switch Role",
   "AllRoles": "All Roles",
-  "ClinicianSwitchederror": "You cannot Reconnect to Clinician since the  Clinician  switched to other role. ",
-  "ClientSwitchederror": "You cannot connect to client, since the client switched to other role. ",
+  "ClinicianSwitchederror": "Clinician is not available. ",
+  "ClientSwitchederror": "Client is not available. ",
   "SelectTheme": "Select Theme"
 }

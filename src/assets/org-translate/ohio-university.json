@@ -626,7 +626,7 @@
     "SecondaryRole": "Secondary Role",
     "SwitchRole": "Switch Role",
     "AllRoles": "All Roles",
-    "ClinicianSwitchederror": "You cannot connect to mentor since the  mentor  switched to other role. ",
-    "ClientSwitchederror": "You cannot connect to student, since the student switched to other role. ",
+    "ClinicianSwitchederror": "Mentor is not available. ",
+    "ClientSwitchederror": "Student is not available. ",
     "SelectTheme": "Select Theme"
 }

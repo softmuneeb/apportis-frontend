@@ -628,7 +628,7 @@
     "SecondaryRole": "Secondary Role",
     "SwitchRole": "Switch Role",
     "AllRoles": "All Roles",
-    "ClinicianSwitchederror": "You cannot connect to case manager since the  case manager  switched to other role. ",
-    "ClientSwitchederror": "You cannot connect to participant, since the participant switched to other role. ",
+    "ClinicianSwitchederror": "Case manager is not available. ",
+    "ClientSwitchederror": "Participant is not available. ",
     "SelectTheme": "Select Theme"
 }
