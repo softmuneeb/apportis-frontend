@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ViewChild, Input, ElementRef } from '@angular/core';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common/role';
@@ -77,8 +77,9 @@ export class TopMenuComponent implements OnInit {
   isEnableDonation: boolean = false;
   paymentUrl: any = null;
   isSocialWorker: boolean = false;
-  is_criticalResponse:boolean=false;
-
+  is_criticalResponse: boolean = false;
+  allUserRoles: any[] = [];
+  defaultRole: string;
   constructor(private userService: UserService
     , private apportisService: ApportisHubService
     , private router: Router
@@ -91,23 +92,63 @@ export class TopMenuComponent implements OnInit {
     , private translateOrgSpecific: TranslateOrgSpecificPipe
     , private waitingroomService: WaitingRoomService,
     private covidtrackingservices: CovidTrackingService,
-    private deviceService: DeviceDetectorService) {
+    private deviceService: DeviceDetectorService,
+    private el: ElementRef) {
+    this.element = el.nativeElement;
 
+
+  }
+  //Flyout
+  title: string = 'Switch Role';
+  isHideTitle: boolean = false;
+  isHideCloseButton: boolean = false;
+  width: number = 350;
+  public isShow: boolean = false;
+  public DivisShow: boolean = false;
+
+  private element: any;
+
+  ngOnDestroy(): void {
+    this.element.remove();
   }
 
   ngOnInit() {
+    //Flyout
+
+    document.body.appendChild(this.element);
+    this.element.addEventListener('click', el => {
+      // if (el.target.className === 'modal-background ng-star-inserted') {
+      if (this.isShow && el.target.className != 'dropdown-item selectedRole defaultRole ng-star-inserted') {
+        if (el.target.className != "dropdown-item ng-star-inserted")
+          this.closeSwitchRole();
+      }
+    });
+    //
+
     if (this.userService.isHelpFromSignin == undefined || !this.userService.isHelpFromSignin) {
       if (this.userService.getAuthToken()) {
         this.userService.getUserInfo().subscribe((info: any) => {
           if (info) {
+            if (info.token != null && info.token != undefined && info.token != "") {
+              this.userService.setAuthToken(info.token);
+              window.location.replace('/app');
+            }
+            info.userAllRoles.forEach(element => {
+              element.role_name = this.translateOrgSpecific.transform(element.role_name)
+              if (element.isDefault) {
+                this.defaultRole = element.role_name;
+
+              }
+            });
+            this.allUserRoles = info.userAllRoles;
+            this.allUserRoles.sort((a, b) => a.role_name.localeCompare(b.role_name));
+
             if (info.orgType == Constants.University || info.orgType == Constants.School)
               this.university_school = true;
-
-              if(info.orgType==Constants.Opi_org)
-              this.is_criticalResponse=true;
-              else
-              this.is_criticalResponse=false;
-
+            if (info.orgType == Constants.Opi_org)
+              this.is_criticalResponse = true;
+            else
+              this.is_criticalResponse = false;
             this.username = info.firstName + ' ' + info.lastName;
             if (this.username.length > 35) {
               this.username = this.username.substring(0, 35);
@@ -643,5 +684,53 @@ export class TopMenuComponent implements OnInit {
   onDonate() {
     window.open(this.paymentUrl);
   }
+  switchRole(event) {
+    this.allUserRoles.forEach(element => {
+      if (event.role_name == element.role_name) {
+        element.isActive = true;
+      }
+      else {
+        element.isActive = false;
+      }
+    });
 
+    this.userService.switchToOtherRole(event.application_role_id).subscribe(
+      (data: any) => {
+        this.userService.setAuthToken(data['token']);
+        if (data['theme'] != null && data['theme'] != "") {
+          //set current theme
+          this.themeService.currentTheme.next(data['theme'])
+        }
+        else {
+          //set current theme
+          this.themeService.currentTheme.next(Constants.Default)
+        }
+        window.location.replace('/app');
+      }
+    );
+
+  }
+  //Flyout
+  openSwitchRole(): void {
+    this.element.style.display = 'block';
+    this.isShow = true;
+    this.DivisShow = true;
+
+    document.body.classList.add('flyout-open');
+
+  }
+  closeSwitchRole() {
+    this.isShow = false
+    setTimeout(() => {
+      document.body.classList.remove('flyout-open');
+      this.DivisShow = false;
+    }, 500);
+
+  }
+  onClickProfileMenu() {
+    if (this.isShow) {
+      this.closeSwitchRole();
+    }
+
+  }
 }
