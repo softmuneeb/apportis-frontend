@@ -65,7 +65,7 @@ export class AppointmentComponent implements OnInit {
   clinicLabelPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
   tempClinicId: number = 0;
   selectedClient: number = 0;
-
+appuserdata:any;
   constructor(private appointmentService: AppointmentService
     , private route: ActivatedRoute
     , public dialog: MatDialog
@@ -214,7 +214,9 @@ export class AppointmentComponent implements OnInit {
     }
     else{
     this.appointmentService.getPatientslookup().subscribe((patients: any) => {
-      this.patients = patients;
+
+      this.patients= patients.filter(obj => (obj.patientId != this.appUserId ))
+
       if (this.isCaseManagement && this.patients.length == 0) {
         this.notifier.notify('error', this.translateOrgSpecific.transform("ParticipantVisibilityerror"));
       }
@@ -441,12 +443,15 @@ export class AppointmentComponent implements OnInit {
     }
     if ((clinicId != null && clinicId != undefined) && (this.patientId != null && this.patientId != undefined)) {
       this.appointmentService.getClinicianList(clinicId, this.patientId).subscribe((data: any) => {
+     
         if (this.is_client) {
-           this.clinicianlist = data.filter(obj => obj.isClientAppointmentBook == true)
+           this.clinicianlist = data.filter(obj => obj.isClientAppointmentBook == true && obj.clinicianId != this.appUserId  )
           //this.clinicianlist = data;
         }
         else {
-          this.clinicianlist = data;
+          this.clinicianlist= data.filter(obj => (obj.clinicianId != this.patientId ))
+     
+
         }
         if (clinicianId > 0) {
           this.clinician = clinicianId;
@@ -475,7 +480,9 @@ export class AppointmentComponent implements OnInit {
           this.loadAppointmentTypes();
           this.is_edit = false;
         }
+        if(this.tempClinicId>0)
         this.clinicId = this.tempClinicId;
+        this.clinicianList( this.clinicId, 0);
       });
   }
 

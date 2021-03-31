@@ -45,7 +45,7 @@
                   <tr>
                     <th scope="col">{{ 'Name' | translateOrgSpecific }}</th>
                     <th scope="col" class="col-mob-hide">{{ 'Email' | translateOrgSpecific }}</th>
-                    <th scope="col" *ngIf="showCol">{{ 'Role' | translateOrgSpecific }}</th>
+                    <th scope="col" *ngIf="showCol">{{ 'Roles' | translateOrgSpecific }}</th>
                     <th scope="col" *ngIf="showCol">{{ 'Status' | translateOrgSpecific }}</th>
                     <th scope="col" class="Action-css  ">{{ 'Action' | translateOrgSpecific }}</th>
                   </tr>
@@ -55,14 +55,22 @@
                     *ngFor="let ulObj of userList | paginate: { id: 'users', itemsPerPage: 10, currentPage: currentpage }; index as i">
                     <td> {{ulObj.displayName}} </td>
                     <td class="col-mob-hide"> {{ulObj.email}} </td>
-                    <td *ngIf="showCol"> {{ulObj.roleName | translateOrgSpecific}} </td>
+                    <td *ngIf="showCol">
+                    <ng-template #ActiveuserRoles>
+
+                      <div> {{ulObj.secondaryRolesNamejoined }}</div>
+                    </ng-template>
+                    <div [ngbTooltip]="ActiveuserRoles" class="cut-text">
+                      {{ulObj.secondaryRolesNamejoined }}
+                    </div>
+                       </td>
                     <td *ngIf="showCol"> {{ulObj.isActive?"Active":"Inactive"}} </td>
-                    <td class="Action-css ">
-                      <a title="Edit" class="grid-link">
+                    <td class="Action-css "  >
+                      <a title="Edit" class="grid-link" [ngClass]="{'notEdit': appuserid == ulObj.apportisUserId}" >
                         <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true"
                             (click)="edit(ulObj)"></i></span>
                       </a>
-                      <a title="Delete" class="grid-link">
+                      <a title="Delete" class="grid-link" [ngClass]="{'notEdit': appuserid == ulObj.apportisUserId}">
                         <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                             (click)="confirmDelete(ulObj)"></i></span>
                       </a>&nbsp;
@@ -87,7 +95,7 @@
                   <tr>
                     <th scope="col">{{ 'Name' | translateOrgSpecific }}</th>
                     <th scope="col" class="col-mob-hide">{{ 'Email' | translateOrgSpecific }}</th>
-                    <th scope="col" *ngIf="showCol">{{ 'Role' | translateOrgSpecific }}</th>
+                    <th scope="col" *ngIf="showCol">{{ 'Roles' | translateOrgSpecific }}</th>
                     <th scope="col" *ngIf="showCol">{{ 'Status' | translateOrgSpecific }}</th>
                     <th scope="col" class="Action-css  ">{{ 'Action' | translateOrgSpecific }}</th>
                     <th scope="col">
@@ -101,14 +109,24 @@
                     *ngFor="let ulObj of userList | paginate: { id: 'inactiveUsers', itemsPerPage: 10, currentPage: inactive_curPage }; index as i">
                     <td> {{ulObj.displayName}} </td>
                     <td class="col-mob-hide"> {{ulObj.email}} </td>
-                    <td *ngIf="showCol"> {{ulObj.roleName | translateOrgSpecific}} </td>
+                    <td *ngIf="showCol">  
+                    <ng-template #InActiveuserRoles>
+                      <div> {{ulObj.secondaryRolesNamejoined }}</div>
+                  </ng-template>
+                  <div [ngbTooltip]="InActiveuserRoles" class="cut-text"  >
+                    {{ulObj.secondaryRolesNamejoined }}
+                  </div>
+                  <!-- <div   *ngIf="ulObj.secondaryRolesNamejoined.length < 21">
+                    {{ulObj.secondaryRolesNamejoined }}
+                  </div> -->
+                  </td>
                     <td *ngIf="showCol"> {{ulObj.isActive?"Active":"Inactive"}} </td>
-                    <td class="Action-css ">
-                      <a title="Edit" class="grid-link">
+                    <td class="Action-css "  >
+                      <a title="Edit" class="grid-link"  [ngClass]="{'notEdit': appuserid == ulObj.apportisUserId}">
                         <span class="grid-icon"><i class="fas fa-edit mr-2" aria-hidden="true"
                             (click)="edit(ulObj)"></i></span>
                       </a>
-                      <a title="Delete" class="grid-link">
+                      <a title="Delete" class="grid-link" [ngClass]="{'notEdit': appuserid == ulObj.apportisUserId}">
                         <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                             (click)="confirmDelete(ulObj)"></i></span>
                       </a>&nbsp;
@@ -137,7 +155,7 @@
                   <tr>
                     <th scope="col">{{ 'Name' | translateOrgSpecific }}</th>
                     <th scope="col" class="col-mob-hide">{{ 'Email' | translateOrgSpecific }}</th>
-                    <th scope="col" *ngIf="showCol">{{ 'Role' | translateOrgSpecific }}</th>
+                    <th scope="col" *ngIf="showCol">{{ 'Roles' | translateOrgSpecific }}</th>
                     <th scope="col" class="Action-css  ">{{ 'Action' | translateOrgSpecific }}</th>
                   </tr>
                 </thead>
@@ -146,7 +164,17 @@
                     *ngFor="let ulObj of deletedUserList | paginate: { id: 'del_users', itemsPerPage: 10, currentPage: delete_curPage }; index as i">
                     <td> {{ulObj.displayName}} </td>
                     <td class="col-mob-hide"> {{ulObj.email}} </td>
-                    <td *ngIf="showCol"> {{ulObj.roleName | translateOrgSpecific}} </td>
+                    <td *ngIf="showCol">  
+                      <ng-template #DeleteduserRoles>
+                        <div> {{ulObj.secondaryRolesNamejoined }}</div>
+                    </ng-template>
+                    <div [ngbTooltip]="DeleteduserRoles" class="cut-text" >
+                      {{ulObj.secondaryRolesNamejoined }}
+                    </div>
+                    <!-- <div *ngIf="21>  ulObj.secondaryRolesNamejoined.length" >
+                      {{ulObj.secondaryRolesNamejoined }}
+                    </div> -->
+                    </td>
                     <td class="Action-css ">
                       <div>
                         <button class="btn btn-apportis-tertiary btn-sm  grid-btn" (click)="activateUser(ulObj);"

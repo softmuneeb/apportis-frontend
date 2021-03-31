@@ -5,9 +5,10 @@ import { EditUserComponent } from './edit-user/edit-user.component';
 import { ClinicianProfileComponent } from './profile/clinician-profile/clinician-profile.component';
 import { ParticipantProfileComponent } from './profile/participant-profile/participant-profile.component';
 import { EditProfileComponent } from './profile/edit-profile/edit-profile.component';
+import { AdminRoleGuard } from '../common/guard/admin-role.guard';
 
 export const userRoutes: Routes = [
-    { path: '', component: UserListComponent},
+    { path: '', component: UserListComponent,canActivate:[AdminRoleGuard]},
     { path: 'edituser/:user-id', component: EditUserComponent},
     { path: 'edituser', component: EditUserComponent},
     { path: 'profile', component: ProfileComponent},

@@ -69,7 +69,7 @@ export class PatientAppointmentListComponent implements OnInit {
     this.getUserRole();
     this.getAppointmentList();
     //get  Scheduled appointment list  in every 15 seconds
-    this.appointmentListUpdate = Observable.interval(15000).subscribe(
+    this.appointmentListUpdate = interval(15000).subscribe(
       (val) => {
         //hide loading spinner
         this.userService.isSpinnerHide.next(true);
@@ -124,6 +124,7 @@ export class PatientAppointmentListComponent implements OnInit {
         //show loading spinner
         this.userService.isSpinnerHide.next(false);
         this.apptList = data;
+        console.log("data",data);
         this.apptList.length == 0 ? this.noAvailAppointment = true : this.noAvailAppointment = false;
       }
     );
@@ -159,7 +160,13 @@ export class PatientAppointmentListComponent implements OnInit {
       if (data) {
         this.sessionId = element.tokBoxSessionId;
         this.dbSessionId = data.sessionId;
-        if (!data.isvalidSession) {
+        if(data.userSwitchedError)
+{
+  this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianSwitchederror"));
+  this.getAppointmentList();
+
+}
+     else   if (!data.isvalidSession) {
           this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
           this.getAppointmentList();
         }

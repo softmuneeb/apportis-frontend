@@ -12,6 +12,8 @@ import { CasemanagerCasePopupComponent } from 'src/app/common/casemanager-case-p
 import { Observable, Subscription } from 'rxjs';
 import { StringUtil } from 'src/app/common/utils/string.util';
 import { Title } from '@angular/platform-browser';
+import { Role } from 'src/app/common';
+import { interval } from 'rxjs';
 declare var $: any;
 @Component({
   selector: 'app-appointment-list',
@@ -42,7 +44,7 @@ export class AppointmentListComponent implements OnInit {
   public page_past: any;
   public page_cancelled: any;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
-  
+  app_user_role:string;
   constructor(private appointmentService: AppointmentService
     , private router: Router
     , private userService: UserService
@@ -58,7 +60,7 @@ export class AppointmentListComponent implements OnInit {
     var time = new Date();
     this.getAppointmentList();
     this.isCaseManagementOrgansation();
-    this.appointmentListUpdate = Observable.interval(15000).subscribe(
+    this.appointmentListUpdate = interval(15000).subscribe(
       (val) => {
         //hide laoding spinner
         this.userService.isSpinnerHide.next(true);
@@ -66,8 +68,15 @@ export class AppointmentListComponent implements OnInit {
 
       }
     );
+    this.userInfo();
   }
+  userInfo(){
+  this.userService.getUserInfo().subscribe(
+    (info: any) => {
+      this.app_user_role = info.roles[0];
 
+    });
+}
   isCaseManagementOrgansation() {
     if (this.userService.CurrentUser) {
       if (this.userService.CurrentUser.isCaseManagement)
@@ -101,7 +110,6 @@ export class AppointmentListComponent implements OnInit {
 
   //Reconect Video
   Reconnect(element) {
-    this.userService.appointmentId = element.appointmentId;
 
     this.userService.getUserLicenceNumberandName().subscribe((namedata) => {
       if (namedata) {
@@ -112,10 +120,15 @@ export class AppointmentListComponent implements OnInit {
             var sid = data.sessionId;
             var county = data.county != "" ? data.county : 0;
             var zip = data.zipcode != "" ? data.zipcode : 0;
-
+              
             if (!data.isvalidSession) {
               this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
               this.getAppointmentList();
+            }
+            else if(data.userSwitchedError)  {
+              this.notifier.notify("error", this.translateOrgSpecific.transform("ClientSwitchederror"));
+
+
             }
             else if (data.userBusy) {
               this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
@@ -140,6 +153,7 @@ export class AppointmentListComponent implements OnInit {
 
       }
     });
+  
 
 
   }
@@ -164,7 +178,12 @@ export class AppointmentListComponent implements OnInit {
   public connect(element) {
     this.userService.appointmentId = element.appointmentId;
     this.appointmentService.GetAppoinmentCanceledOrNot(element.appointmentId).subscribe((data: any) => {
-      if (data.status) {
+      if(data.switchedError)
+      {
+        this.notifier.notify("error", this.translateOrgSpecific.transform("ClientSwitchederror"));
+
+      }
+     else if (data.status) {
         this.notifier.notify("error", this.translateOrgSpecific.transform("AppoinmentConnectCaseManagerErrorMessage"));
 
       }

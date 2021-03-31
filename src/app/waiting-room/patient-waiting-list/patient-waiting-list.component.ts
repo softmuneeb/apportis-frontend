@@ -7,7 +7,7 @@ import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { PatientService } from 'src/app/patient/patient.service';
 import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-import { Observable, Subscription } from 'rxjs';
+import { interval, Observable, Subscription } from 'rxjs';
 import { Constants } from 'src/app/app.constants';
 import { Title } from '@angular/platform-browser';
 @Component({
@@ -61,7 +61,7 @@ export class PatientWaitingListComponent implements OnInit {
       }
     });
 
-    this.waitingRoomListUpdate = Observable.interval(15000).subscribe(
+    this.waitingRoomListUpdate = interval(15000).subscribe(
       (val) => {
         //hide laoding spinner
         this.userService.isSpinnerHide.next(true);
@@ -115,7 +115,11 @@ export class PatientWaitingListComponent implements OnInit {
   connect(element) {
     this.patientService.connectPatientWaitingRoom(element.patientId, this.clinicianId, element.waitingRoomId).subscribe((info: any) => {
       if (info) {
-        if (info.userBusy) {
+        if(info.roleSwitchedError){
+          this.notifier.notify("error", this.orgSpecific.transform("ClinicianSwitchederror"));
+
+        }
+      else  if (info.userBusy) {
           this.notifier.notify("error", this.orgSpecific.transform("UserBusyError"));
         }
         else if (info.validCall) {
@@ -151,7 +155,11 @@ export class PatientWaitingListComponent implements OnInit {
           if (data) {
             const sessionId = element.tokBoxSessionId;
             var sid = data.sessionId;
-            if (data.userBusy) {
+            if(data.userSwitchedError){
+              this.notifier.notify("error", this.orgSpecific.transform("ClientSwitchederror"));
+
+            }
+            else if (data.userBusy) {
               this.notifier.notify("error", this.orgSpecific.transform("UserBusyError"));
               this.getpatientList();
             }

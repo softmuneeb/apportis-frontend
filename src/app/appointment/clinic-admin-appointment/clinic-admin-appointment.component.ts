@@ -8,7 +8,7 @@ import { NotifierService } from 'angular-notifier';
 import { PatientService } from 'src/app/patient/patient.service';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-import { Observable, Subscription } from 'rxjs';
+import { interval, Observable, Subscription } from 'rxjs';
 import { Title } from '@angular/platform-browser';
 
 @Component({
@@ -52,7 +52,7 @@ export class ClinicAdminAppointmentComponent implements OnInit {
     this.isCaseManagementOrgansation();
     //get  Scheduled appointment list  in every 30 seconds
 
-    this.appointmentListUpdate = Observable.interval(30000).subscribe(
+    this.appointmentListUpdate = interval(30000).subscribe(
       (val) => {
         //hide laoding spinner
         this.userService.isSpinnerHide.next(true);

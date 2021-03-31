@@ -4,6 +4,8 @@ export class Constants {
     public static DarkRed = "DarkRed";
     public static StrongRedFromDB = "Strong Red";
     public static DarkRedFromDB = "Dark Red";
+    public static DarkGrey = "DarkGrey";
+    public static DarkGreyFromDB = "Dark Grey";
     public static OhioUniversityFromDB="Ohio University";
     public static OhioUniversity="OhioUniversity";
     public static WrightStateUFromDB="Wright State";
@@ -14,6 +16,7 @@ export class Constants {
     public static Cliadmin="Clinic Admin";
     public static Patient="Patient";
     public static Clinician="Clinician";
+    public static SocialWorker="Social Worker";
     public static  ClinicWaitingRoomLevel="Clinic";
     public static  ClinicianWaitingRoomLevel="Clinician";
     public static  None="None";

@@ -45,6 +45,7 @@
                                 <th scope="col" class="col1"> {{'FirstName' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col2">{{'LastName' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col3">{{'Email' | translateOrgSpecific}}</th>
+                                <th scope="col" class="col6">{{'Roles' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col4 "  *ngIf="role !='Social Worker'">{{'Action' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col5 " *ngIf="role == ClinicianLabel || role =='Social Worker'">{{'Notes' |
                                     translateOrgSpecific}}</th>
@@ -52,10 +53,15 @@
                         </thead>
                         <tbody>
                             <tr
-                                *ngFor="let pl of patients | paginate: { itemsPerPage: 10, currentPage: currentpage }; index as i">
+                                *ngFor="let pl of patients | paginate: { id: 'activeClients', itemsPerPage: 10, currentPage: currentpage }; index as i">
                                 <td> {{pl.firstName}} </td>
                                 <td> {{pl.lastName}} </td>
                                 <td class="col3"> {{pl.email}} </td>
+                                <td>
+                                    <div class="cut-text">
+                                        {{pl.secondaryRolesNamejoined }}
+                                      </div> 
+                                </td>
                                 <td  *ngIf="role !='Social Worker'">
                                     <a title="Edit" class="grid-link" (click)="editUser(pl)">
                                         <span class="grid-icon"><i class="fas fa-edit mr-2"
@@ -74,6 +80,7 @@
                                                 aria-hidden="true" (click)="confirmDelete(pl)"></i></span>
                                     </a>&nbsp;
                                 </td>
+                             
                                 <td *ngIf="role == ClinicianLabel || role =='Social Worker'">
                                     <a title="View" class="grid-link" (click)="openNote(pl)">
                                         <span class="grid-icon"><i class="far fa-eye ml-2"
@@ -87,7 +94,7 @@
                         {{ 'NoRecordsFound' | translateOrgSpecific }}
                     </div>
                     <div style="text-align: right;" *ngIf="patients.length > 0">
-                        <pagination-controls (pageChange)="currentpage = $event"
+                        <pagination-controls id="activeClients" (pageChange)="currentpage = $event"
                             (pageBoundsCorrection)="currentpage = $event"></pagination-controls>
                     </div>
                 </div>
@@ -100,6 +107,7 @@
                                 <th scope="col" class="col1"> {{'FirstName' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col2">{{'LastName' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col3">{{'Email' | translateOrgSpecific}}</th>
+                                <th scope="col" class="col6">{{'Roles' | translateOrgSpecific}}</th>
                                 <th scope="col" class="col4 " *ngIf="role !='Social Worker'">{{'Action' | translateOrgSpecific}}</th>
                                 <th scope="col" *ngIf="role !='Social Worker'">
                                     <input *ngIf="inactivePatients.length>0" type="checkbox" name="select" class="chk-box regular-checkbox"
@@ -113,6 +121,11 @@
                                 <td> {{pl.firstName}} </td>
                                 <td> {{pl.lastName}} </td>
                                 <td class="col3"> {{pl.email}} </td>
+                                <td>
+                                    <div class="cut-text">
+                                        {{pl.secondaryRolesNamejoined }}
+                                      </div> 
+                                </td>
                                 <td *ngIf="role !='Social Worker'">
                                     <a title="Edit" class="grid-link" (click)="editUser(pl)">
                                         <span class="grid-icon"><i class="fas fa-edit mr-2"

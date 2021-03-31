@@ -4,7 +4,7 @@ import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
-import { Observable, Subscription } from 'rxjs';
+import { interval, Observable, Subscription } from 'rxjs';
 import { Constants } from 'src/app/app.constants';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
@@ -110,7 +110,7 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
       }
     });
 
-    this.waitingRoomListUpdate = Observable.interval(15000).subscribe(
+    this.waitingRoomListUpdate = interval(15000).subscribe(
       (val) => {
         //hide laoding spinner
         this.userService.isSpinnerHide.next(true);
@@ -343,7 +343,11 @@ export class PatientCheckinCasemanagementComponent implements OnInit {
         this.sessionId = element.tokBoxSessionId;
         this.dbSessionId = data.sessionId;
         this.clinicianid = data.clinicianId;
-        if(data.userBusy){
+        if(data.userSwitchedError){
+          this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianSwitchederror"));
+
+        }
+       else if(data.userBusy){
           this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
           this.checkInInfo();
         }

@@ -54,6 +54,7 @@ export class BookAppointmentComponent implements OnInit {
 
   ngOnInit() {
     this.appointmentId = this.data.appointment_id ? this.data.appointment_id : 0;
+    this.patientId = this.data.patient_id > 0 ? this.data.patient_id : 0;
     this.getClinicList();
     this.getPatientDetails();
     this.loadAppointmentTypes();
@@ -65,7 +66,6 @@ export class BookAppointmentComponent implements OnInit {
       if (patientinfo.orgType == Constants.University || patientinfo.orgType == Constants.School)
         this.is_UniversityorSchoolOrg = true;
       this.patientDetails = patientinfo;
-
     });
   }
 
@@ -156,8 +156,6 @@ export class BookAppointmentComponent implements OnInit {
           }
         }
         this.schedules = slots;
-
-
         this.schedules.forEach(element => {
           element.isSelect = false;
         });

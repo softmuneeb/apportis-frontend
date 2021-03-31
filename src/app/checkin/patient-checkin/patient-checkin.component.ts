@@ -16,6 +16,7 @@ import { DatePipe } from '@angular/common';
 import { MsgBoxComponent } from 'src/app/common/msg-box';
 import { PatientService } from 'src/app/patient/patient.service';
 import { Title } from '@angular/platform-browser';
+import { interval } from 'rxjs';
 
 
 @Component({
@@ -87,7 +88,6 @@ export class PatientCheckinComponent implements OnInit {
   getclinicSchedule() {
     this.clinicianPlaceHolder = this.translateOrgSpecific.transform("SelectClinician");
     this.getOrganisationDetails();
-    this.getClinicList();
     let connected: any;
     connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
@@ -118,7 +118,7 @@ export class PatientCheckinComponent implements OnInit {
       }
     });
 
-    this.waitingRoomListUpdate = Observable.interval(15000).subscribe(
+    this.waitingRoomListUpdate = interval(15000).subscribe(
       (val) => {
         //hide laoding spinner
         this.userService.isSpinnerHide.next(true);
@@ -151,6 +151,7 @@ export class PatientCheckinComponent implements OnInit {
           this.isUniversity_Or_School = false;
 
         }
+        this.getClinicList();
         this.getUserdetails();
       });
   }
@@ -201,10 +202,12 @@ export class PatientCheckinComponent implements OnInit {
   onClinicChange(event) {
     this.patientCheckinData.clinicId = event;
     if (this.isUniversity_Or_School) {
-      this.socialWorkeravailble = false;
       this.checkinService.getSocialWorkerAvailable(event).subscribe((data: any) => {
         if (data) {
           this.socialWorkeravailble = true;
+        }
+        else{
+          this.socialWorkeravailble = false;
         }
         this.getClinicScheduleInfo();
       });
@@ -320,7 +323,11 @@ export class PatientCheckinComponent implements OnInit {
         this.sessionId = element.tokBoxSessionId;
         this.dbSessionId = data.sessionId;
         this.clinicianid = data.clinicianId;
-        if (data.userBusy) {
+        if(data.userSwitchedError){
+          this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianSwitchederror"));
+
+        }
+        else if (data.userBusy) {
           this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
           this.checkInInfo();
         }
