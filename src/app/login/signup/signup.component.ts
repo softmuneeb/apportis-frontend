@@ -133,15 +133,22 @@ export class SignupComponent implements OnInit {
         this.question_answer.splice(this.question_answer.indexOf(found), 1);
         this.question_answer.push(event.event)
       }
+
+
       else if (event.type == Constants.Check) {
         if (event.event.isChecked) {
           this.question_answer.push(event.event)
+          if (event.event.answerText == Constants.Other) {
+            this.othersReason="";
+          }
         }
         else {
           if (event.event.answerText == Constants.Other) {
             this.is_others_check = false;
           }
-          var index = this.question_answer.indexOf(found);
+          const delFound = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerChoiceId == event.event.answerChoiceId);
+
+          var index = this.question_answer.indexOf(delFound);
           this.question_answer.splice(index, 1);
         }
       }
