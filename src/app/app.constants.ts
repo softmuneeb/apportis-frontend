@@ -97,7 +97,4 @@ export class Constants {
     //Multiple Clinician Values
     public static Multiple = "Multiple";
     public static One = "One";
-
-    public static DarkGrey = "DarkGrey";
-    public static DarkGreyFromDB = "Dark Grey";
 }
