@@ -31,13 +31,13 @@
             </multi-select-dropdown>
         </div>
     </div>
-    <div class="row">
+    <div class="row" *ngIf="isEnableTheme">
         <div class="col-md-3 form-group" *ngIf="showDetails">
             <label class="control-label label-page" for="theme">{{'Theme' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
             <ejs-dropdownlist required #theme="ngModel" name="theme" [dataSource]='themeList'
-                [fields]="{text: 'name', value: 'id'}" [(ngModel)]="themId" (change)="showRoleSelect()">
+                [fields]="{text: 'name', value: 'id'}" [(ngModel)]="themId">
             </ejs-dropdownlist>
         </div>
     </div>
@@ -48,32 +48,87 @@
         </div>
         <div class="col-md-6 form-group" *ngIf="showDetails">
             <ejs-dropdownlist required #organizationType="ngModel" name="organizationType"
-                [dataSource]='organisationTypeList' [fields]="{text: 'value', value: 'codeId'}"
-                [(ngModel)]="organizationTypeId" placeholder="Select" (ngModelChange)="orgTypeChange($event)">
+                [disabled]="role == 'Organization Admin'" [dataSource]='organisationTypeList'
+                [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="organizationTypeId" placeholder="Select"
+                (ngModelChange)="orgTypeChange($event)">
             </ejs-dropdownlist>
         </div>
     </div>
+
+    <div class="row">
+        <div class="col-md-3 form-group" *ngIf="showDetails">
+            <label class="control-label label-page" for="ClinicOrgImage">{{'OrganizationLogoImage' |
+                translateOrgSpecific}}</label>
+        </div>
+        <div class="col-md-6 form-group" *ngIf="showDetails">
+            <a (click)="imageClicked()">
+                <span id="noImg" class="logospan" *ngIf="!isImageSet">{{'ClickToLogoUpload' |
+                    translateOrgSpecific}}</span>
+                <img id="img2" src={{profileImageUrl}} class="img-fluid"
+                    style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;"
+                    *ngIf="isImageSet">
+                <img src="#" [hidden]="true" class="img-circle img-display" id="profileImage" (click)="imageClicked()"
+                    style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;">
+            </a>
+            <input style="display:none; " accept="image/*" type="file" id="profileFile" #file
+                (change)="fileChanged(file.files,$event)">
+
+        </div>
+    </div>
+
+    <div class="row"
+        *ngIf="isEnableWaitingRoom && (hospital_orgtype_id == organizationTypeId || school_id == organizationTypeId || university_id == organizationTypeId)">
+        <div class="col-md-3 form-group required " *ngIf="showDetails">
+            <label class="control-label label-page" for="waitingRoomlevel">{{'WaitingRoomLevel' |
+                translateOrgSpecific}}</label>
+        </div>
+        <div class="col-md-6 form-group" *ngIf="showDetails">
+            <ejs-dropdownlist required name="waitingRoomlevel" [dataSource]='waitingRoomleveltype'
+                [disabled]="role == 'Organization Admin'" [fields]="{text: 'value', value: 'codeId'}"
+                placeholder="Select" #waitingRoomlevel="ngModel" [(ngModel)]="waitingRoomlevelId">
+            </ejs-dropdownlist>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="showDetails && isShowClientBook">
+        <div class="col-md-3 form-group ">
+            <label class="control-label label-page" for="isClientAppointmentBook">{{'ClientAppointment' |
+                translateOrgSpecific}}</label>
+        </div>
+        <div class="col-md-6 form-group">
+            <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook"
+                class="chk-box regular-checkbox">
+        </div>
+    </div>
+
     <div class="row" *ngIf="showDetails">
         <div class="col-md-3 form-group ">
             <label class="control-label label-page" for="is_enable_client_map">{{'AllowMultipleLocationPerClient' |
                 translateOrgSpecific}} </label>
         </div>
         <div class="col-md-6 form-group" style="font-size: 14px !important;">
-        
+            <!-- <div >
+                <input type="checkbox" name="clientNote" [(ngModel)]="isAllowMultipleLocation"
+                    class="chk-box regular-checkbox">
+            </div> -->
 
             <div class="fl" style="margin-right: 10px;">
                 <input type="radio" style="vertical-align: sub;" name="nuOfclinic" value="One"
-                    [(ngModel)]="numberOfLocation"   class="regular-radio"><label
-                    style=" margin-left: 7px;">{{'One' |  translateOrgSpecific}}</label>
+                    [(ngModel)]="numberOfLocation" class="regular-radio"><label style=" margin-left: 7px;">{{'One' |
+                    translateOrgSpecific}}</label>
 
             </div>
             <div class="fl" style="margin-right: 10px;">
-                <input type="radio" style="vertical-align: sub;" name="nuOfclinic" value="Multiple" 
-                    [(ngModel)]="numberOfLocation"  class="regular-radio"><label
-                    style=" margin-left: 7px;">{{'Multiple' |  translateOrgSpecific}}</label>
+                <input type="radio" style="vertical-align: sub;" name="nuOfclinic" value="Multiple"
+                    [(ngModel)]="numberOfLocation" class="regular-radio"><label style=" margin-left: 7px;">{{'Multiple'
+                    | translateOrgSpecific}}</label>
 
             </div>
-      
+            <!-- <div style="margin-top: 14px;font-size: 11px; font-style: italic; ">
+                {{'HelpTextMultipleLocation' | translateOrgSpecific}}
+
+
+            </div> -->
 
         </div>
 
@@ -125,20 +180,19 @@
         <div class="col-md-6 form-group" style="font-size: 14px !important;">
             <div class="fl" style="margin-right: 10px;">
                 <input type="radio" style="vertical-align: sub;" name="nuOfclinicians" value="One"
-                    [(ngModel)]="numberOfClinicians" (change)="checkboxChange()" class="regular-radio"><label
-                    style=" margin-left: 7px;">{{'One' |  translateOrgSpecific}}</label>
+                    [(ngModel)]="numberOfClinicians" class="regular-radio"><label style=" margin-left: 7px;">{{'One' |
+                    translateOrgSpecific}}</label>
 
             </div>
             <div class="fl" style="margin-right: 10px;">
                 <input type="radio" style="vertical-align: sub;" name="nuOfclinicians" value="Multiple"
-                    [(ngModel)]="numberOfClinicians" (change)="checkboxChange()" class="regular-radio"><label
-                    style=" margin-left: 7px;">{{'Multiple' |  translateOrgSpecific}}</label>
+                    [(ngModel)]="numberOfClinicians" class="regular-radio"><label
+                    style=" margin-left: 7px;">{{'Multiple' | translateOrgSpecific}}</label>
 
             </div>
             <div>
                 <input type="radio" style="vertical-align: sub;" name="nuOfclinicians" value="All"
-                    [(ngModel)]="numberOfClinicians" (change)="checkboxChange()" class="regular-radio"><label
-                    style=" margin-left: 7px;">{{'All' |
+                    [(ngModel)]="numberOfClinicians" class="regular-radio"><label style=" margin-left: 7px;">{{'All' |
                     translateOrgSpecific}}</label>
 
             </div>
@@ -151,13 +205,14 @@
         </div>
         <div class="col-md-6 form-group" style="font-size: 14px !important;">
             <div class="fl" style="margin-right: 10px;">
-                <input type="radio" style="vertical-align: sub;" name="noOfsocialworker" value="One"
-                    [(ngModel)]="numberOfSocialWorkers" class="regular-radio"><label style=" margin-left: 7px;" > {{'One' |  translateOrgSpecific}}</label>
+                <input type="radio" style="vertical-align: sub;" class="regular-radio" name="noOfsocialworker"
+                    value="One" [(ngModel)]="numberOfSocialWorkers"><label style=" margin-left: 7px;"> {{'One' |
+                    translateOrgSpecific}}</label>
 
             </div>
             <div class="fl" style="margin-right: 10px;">
-                <input type="radio" style="vertical-align: sub;" name="noOfsocialworker" value="Multiple"
-                    [(ngModel)]="numberOfSocialWorkers" class="regular-radio"><label style=" margin-left: 7px;">
+                <input type="radio" style="vertical-align: sub;" class="regular-radio" name="noOfsocialworker"
+                    value="Multiple" [(ngModel)]="numberOfSocialWorkers"><label style=" margin-left: 7px;">
                     {{'Multiple' |
                     translateOrgSpecific}}
                 </label>
@@ -165,64 +220,17 @@
             </div>
             <div>
                 <input type="radio" style="vertical-align: sub;" name="noOfsocialworker" value="All"
-                    [(ngModel)]="numberOfSocialWorkers" class="regular-radio"><label style=" margin-left: 7px;">{{'All' |
-                    translateOrgSpecific}}</label>
-
+                    [(ngModel)]="numberOfSocialWorkers" class="regular-radio"><label style=" margin-left: 7px;">{{'All' | translateOrgSpecific}}</label>
             </div>
         </div>
     </div>
-
-    <div class="row"
-        *ngIf="hospital_orgtype_id == organizationTypeId || school_id == organizationTypeId || university_id == organizationTypeId">
-        <div class="col-md-3 form-group required " *ngIf="showDetails">
-            <label class="control-label label-page" for="waitingRoomlevel">{{'WaitingRoomLevel' |
-                translateOrgSpecific}}</label>
-        </div>
-        <div class="col-md-6 form-group" *ngIf="showDetails">
-
-            <ejs-dropdownlist required name="waitingRoomlevel" [dataSource]='waitingRoomleveltype'
-                [fields]="{text: 'value', value: 'codeId'}" placeholder="Select" #waitingRoomlevel="ngModel"
-                [(ngModel)]="waitingRoomlevelId" (ngModelChange)="onchangeLevel()">
-            </ejs-dropdownlist>
-        </div>
-    </div>
-
-    <div class="row" *ngIf="showDetails">
-        <div class="col-md-3 form-group ">
-            <label class="control-label label-page" for="isClientAppointmentBook">{{'ClientAppointment' |
-                translateOrgSpecific}}</label>
-        </div>
-        <div class="col-md-6 form-group">
-            <input type="checkbox" name="clientBook" [(ngModel)]="isClientAppointmentBook"
-                class="chk-box regular-checkbox">
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-md-3 form-group" *ngIf="showDetails">
-            <label class="control-label label-page" for="ClinicOrgImage">{{'OrganizationLogoImage' |
-                translateOrgSpecific}}</label>
-        </div>
-        <div class="col-md-6 form-group" *ngIf="showDetails">
-            <a (click)="imageClicked()">
-                <span id="noImg" class="logospan" *ngIf="!isImageSet">{{'ClickToLogoUpload' |
-                    translateOrgSpecific}}</span>
-                <img id="img2" src={{profileImageUrl}} class="img-fluid"
-                    style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;"
-                    *ngIf="isImageSet">
-                <img src="#" [hidden]="true" class="img-circle img-display" id="profileImage" (click)="imageClicked()"
-                    style="height:100px; border: solid #ced4da 1px; border-radius: .25rem; padding: .375rem .75rem; display: flex;">
-            </a>
-            <input style="display:none; " accept="image/*" type="file" id="profileFile" #file
-                (change)="fileChanged(file.files,$event)">
-
-        </div>
-    </div>
-    <div class="row" *ngIf="showDetails && (university_id == organizationTypeId || school_id == organizationTypeId)">
+    
+    <div class="row" *ngIf="showDetails && (university_id == organizationTypeId || school_id == organizationTypeId) && isShowDonationEnable">
         <div class="col-md-3 form-group ">
             <label class="control-label label-page">{{'AcceptDonation' | translateOrgSpecific}}</label>
         </div>
         <div class="col-md-6 form-group">
-            <input type="checkbox" name="donation" [(ngModel)]="isEnableDonation" class="chk-box regular-checkbox">
+            <input type="checkbox" name="donation" [(ngModel)]="isEnableDonation" class="chk-box regular-checkbox" [ngClass]="{'notallowedclass': role == 'Organization Admin' }" [disabled]="role == 'Organization Admin'">
         </div>
     </div>
     <div class="row"
@@ -238,12 +246,12 @@
         </div>
     </div>
 
-    <div class="row" *ngIf="showDetails && (university_id == organizationTypeId || school_id == organizationTypeId)">
+    <div class="row" *ngIf="showDetails && (university_id == organizationTypeId || school_id == organizationTypeId) && isShowSponsorEnable">
         <div class="col-md-3  ">
             <label class="control-label label-page">{{'EnableSponsorLogo' | translateOrgSpecific}} </label>
         </div>
         <div class="col-md-6">
-            <input type="checkbox" name="sponsor" [(ngModel)]="isEnableSponsor" class="chk-box regular-checkbox">
+            <input type="checkbox" name="sponsor" [(ngModel)]="isEnableSponsor" class="chk-box regular-checkbox" [ngClass]="{'notallowedclass': role == 'Organization Admin' }" [disabled]="role == 'Organization Admin'">
         </div>
     </div>
 
@@ -278,9 +286,7 @@
                 <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
                 Add</button>
         </div>
-
     </div>
-
 
     <div style="margin-bottom: 15px;overflow-x:auto;margin-top: 10px;"
         *ngIf="isEnableSponsor && (university_id == organizationTypeId || school_id == organizationTypeId) && sponsorLogoList.length>0">
@@ -317,11 +323,9 @@
                     translateOrgSpecific}}</button>
 
                 <button
-                    [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)) || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId ) || !organizationTypeId || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
+                    [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)) || (isEnableWaitingRoom && !waitingRoomlevelId && critical_hospital_id != organizationTypeId ) || !organizationTypeId || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
                     (click)="onOrgSave()" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">{{'Save' |
                     translateOrgSpecific}}</button>
-
-
             </div>
         </div>
     </div>
@@ -330,7 +334,7 @@
     <div class="row" *ngIf="role == 'Organization Admin' && showDetails">
         <div class="col-md-9" align='right' style="padding-bottom: 15px;">
             <button
-                [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)) || (!waitingRoomlevelId && critical_hospital_id != organizationTypeId ) || !organizationTypeId || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
+                [disabled]="!clinicOrgName || (!paymentUrl && isEnableDonation && (university_id == organizationTypeId || school_id == organizationTypeId)) || (isEnableWaitingRoom && !waitingRoomlevelId && critical_hospital_id != organizationTypeId ) || !organizationTypeId || appLogoWidthError || applogoHeightError || loginLogoHeightError || loginLogoWidthError"
                 (click)="onOrgSave()" style="width:100px;" class="btn btn-sm btn-apportis-tertiary">{{'Save' |
                 translateOrgSpecific}}</button>
         </div>
