@@ -23,8 +23,6 @@
   border-radius: .25rem;
   border: 1px solid #ced4da;
   padding: .375rem .75rem;
-
-
 }
 .multi-select-dropdown
 {
@@ -36,11 +34,6 @@
   padding-left: 3% !important;
 
 }
-// .matselect-placeholder::mat-select-placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
-//     color: red;
-//     opacity: 1; 
-//    }
-
 .chk-box{
 width: 20px; 
 height: 20px; 
@@ -56,8 +49,7 @@ margin-top: 3%;
 @media (max-width: 1024px) {
 .dimension {
   margin-top: 4%;
-}
-
+  }
 }
 
 input[type=radio]{
