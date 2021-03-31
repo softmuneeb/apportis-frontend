@@ -27,7 +27,6 @@ export class CovidTrackingOrgInfoComponent implements OnInit {
   ngOnInit() {
     //set title
     this.titleService.setTitle(this.orgSpecificPipe.transform("CovidTrackingMenu") + " | "+this.orgSpecificPipe.transform("PageTitle"));
-
     this.getOrganizationList();
   }
 
