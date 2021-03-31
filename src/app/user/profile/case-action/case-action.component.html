@@ -11,7 +11,7 @@
 <div class="col-md-11">
   <div *ngFor="let action of actionTypeOptions;  index as i" class="actions">
     <label>
-      <input name="action" type="radio"class="regular-radio"  [value]="action.actionId" (change)="actionChange(action, i)"
+      <input name="action" class="regular-radio" type="radio" [value]="action.actionId" (change)="actionChange(action, i)"
         [(ngModel)]="actionId" />
       {{action.actionName}} <br>
     </label>

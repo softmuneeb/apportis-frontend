@@ -1,67 +1,70 @@
 .logospan{
-    // position: absolute;
-    display: flex;
-   // top:32px;
-    font-style: italic;
-    border: solid #ced4da 1px; 
-    border-radius: .25rem; 
-    //padding: .375rem .75rem;
-    padding-left: 10px;
-    padding-right: 6px;
-    padding-top: 8px;
+  // position: absolute;
+  display: flex;
+ // top:32px;
+  font-style: italic;
+  border: solid #ced4da 1px; 
+  border-radius: .25rem; 
+  //padding: .375rem .75rem;
+  padding-left: 10px;
+  padding-right: 6px;
+  padding-top: 8px;
 
-    padding-bottom: 8px;
-      width:100%;
-    font-size: 11px;
-    height:  calc(2.25rem + 2px);
-    align-items: center;
+  padding-bottom: 8px;
+    width:100%;
+  font-size: 11px;
+  height:  calc(2.25rem + 2px);
+  align-items: center;
 }
 .textbox-height-class{
-    // height: 34px !important;
-    height: calc(2.25rem + 2px) !important;
+  // height: 34px !important;
+  height: calc(2.25rem + 2px) !important;
 
-    border-radius: .25rem;
-    border: 1px solid #ced4da;
-    padding: .375rem .75rem;
-  
+  border-radius: .25rem;
+  border: 1px solid #ced4da;
+  padding: .375rem .75rem;
+
 
 }
 .multi-select-dropdown
- {
-    padding-left: 10px;
-    background-color: green($color: red);
+{
+  padding-left: 10px;
+  background-color: green($color: red);
 
 }
 .container-fluid{
-    padding-left: 3% !important;
-  
-  }
+  padding-left: 3% !important;
+
+}
 // .matselect-placeholder::mat-select-placeholder { /* Chrome, Firefox, Opera, Safari 10.1+ */
 //     color: red;
 //     opacity: 1; 
 //    }
 
 .chk-box{
-  width: 20px; 
-  height: 20px; 
-  margin-top: 12px
+width: 20px; 
+height: 20px; 
+margin-top: 12px
 }
 
 
 .dimension {
-  margin-top: 3%;
+margin-top: 3%;
 }
 
 
 @media (max-width: 1024px) {
-  .dimension {
-    margin-top: 4%;
-  }
-  
+.dimension {
+  margin-top: 4%;
 }
 
- input[type=radio]{
+}
+
+input[type=radio]{
 margin-top: 15px;
-  width: 20px;
-  height: 20px;
- }
+width: 20px;
+height: 20px;
+}
+.notallowedclass{
+cursor: not-allowed !important;
+}
