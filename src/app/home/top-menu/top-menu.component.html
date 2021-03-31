@@ -44,7 +44,7 @@
         class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="onDonate()">{{ 'Donate' | translateOrgSpecific
         }}</button>
 
-      <label *ngIf="(is_count_available &&  (role == ClinicianLabel || role =='Social Worker')&& !is_CaseManagement)"
+      <label *ngIf="(is_count_available &&  (role == ClinicianLabel || role =='Social Worker'))"
         style="padding-right: 60px;">
         {{'QueueSize' | translateOrgSpecific}} :
         {{count}}</label>
