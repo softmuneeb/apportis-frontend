@@ -916,5 +916,8 @@ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue"
           height: 20px;
          }
     }
-
-
+    
+    body.flyout-open {
+        /* body overflow is hidden to hide main scrollbar when modal window is open */
+         overflow: hidden !important;
+    }
