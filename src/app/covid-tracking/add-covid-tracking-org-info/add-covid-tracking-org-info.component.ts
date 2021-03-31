@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
@@ -34,10 +35,13 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
     private orgSpecificPipe: TranslateOrgSpecificPipe,
     private notifier: NotifierService,
     private covidTrackingServices: CovidTrackingService,
-    private orgService: OrgService) { }
+    private orgService: OrgService,
+    private titleService: Title) { }
 
 
   ngOnInit() {
+    //set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform("ModuleConfiguration") + " | "+this.orgSpecificPipe.transform("PageTitle"));
     this.getAllThemes();
     this.getOrganizationDetails();
     if (this.data) {
