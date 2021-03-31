@@ -297,13 +297,8 @@ export class PatientCheckinComponent implements OnInit {
     this.caseIdList = "";
     this.selectedCases = null;
     this.GeneralHoursShow=true;
-    this.getOrganisationDetails();
     this.is_availabel_checkininfo = false;
-    if (this.clinicList.length > 0) {
-      this.patientCheckinData.clinicId = this.clinicList[0].clinicId;
-      this.onClinicChange(this.clinicList[0].clinicId);
-
-    }
+    this.getOrganisationDetails();
     this.user_role = Constants.Clinician;
   }
 
