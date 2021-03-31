@@ -65,7 +65,6 @@ export class PatientCheckinComponent implements OnInit {
   isUniversity_Or_School: boolean = false;
   socialWorkeravailble: boolean = false;
   GeneralHoursShow: boolean = false;
-
   constructor(private router: Router,
     private adminService: AdminService,
     private userService: UserService,
