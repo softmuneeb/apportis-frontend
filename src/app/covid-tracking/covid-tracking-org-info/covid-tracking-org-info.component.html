@@ -47,10 +47,10 @@
               <!-- <td> {{ele.isEnableTheme === 'true' ? 'Yes' : 'No'}}</td> -->
               <td class="row-content">
                 <span class="grid-icon" [ngbTooltip]="themeToolTip"><i
-                    *ngIf="ele.isEnableTheme === 'true';else elseTheme" class="fa fa-check-circle" style="color: green;"
+                    *ngIf="ele.isEnableTheme === true;else elseTheme" class="fa fa-check-circle" style="color: green;"
                     aria-hidden="true"></i></span>
                 <ng-template #themeToolTip>
-                  <div> {{ ele.isEnableTheme === 'true' ? 'Enabled' : 'Disabled'}}</div>
+                  <div> {{ ele.isEnableTheme === true ? 'Enabled' : 'Disabled'}}</div>
                 </ng-template>
                 <ng-template #elseTheme>
                   <span class="grid-icon"><i class="fas fa-times-circle" style="color: red;"></i></span>

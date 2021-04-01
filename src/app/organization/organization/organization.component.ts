@@ -270,7 +270,7 @@ export class OrganizationComponent implements OnInit {
                         }
 
                         this.isEnableWaitingRoom = data.waitingRoomlevel != Constants.None ? true : false;
-                        this.isEnableTheme = data.isEnableTheme == "true" ? true : false;
+                        this.isEnableTheme = data.isEnableTheme == true ? true : false;
                         this.orgService.getOrgThemes(data.clinicalOrgId).subscribe(
                             (list: any) => {
                                 this.themeList = list;

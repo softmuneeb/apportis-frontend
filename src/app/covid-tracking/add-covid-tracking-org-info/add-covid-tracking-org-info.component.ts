@@ -18,7 +18,7 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
   orgId: number;
   orgName: string;
   isCovidTracking: boolean;
-  isEnableTheme: string;
+  isEnableTheme: boolean;
   themeList: any[] = [];
   themeIdList: any[];
   isEnableWaitingRoom: any = false;
