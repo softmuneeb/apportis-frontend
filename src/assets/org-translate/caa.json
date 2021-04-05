@@ -631,5 +631,8 @@
     "AllRoles": "All Roles",
     "ClinicianSwitchederror": "Case manager is not available. ",
     "ClientSwitchederror": "Participant is not available. ",
-    "SelectTheme": "Select Theme"
+    "SelectTheme": "Select Theme",
+    "ReferralForm":"Referral Form",
+    "AddReferral":" Add Referral Form "
+  
 }

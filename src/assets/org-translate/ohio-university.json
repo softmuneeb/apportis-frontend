@@ -629,5 +629,8 @@
     "AllRoles": "All Roles",
     "ClinicianSwitchederror": "Mentor is not available. ",
     "ClientSwitchederror": "Student is not available. ",
-    "SelectTheme": "Select Theme"
+    "SelectTheme": "Select Theme",
+    "ReferralForm":"Referral Form",
+    "AddReferral":" Add Referral Form "
+  
 }

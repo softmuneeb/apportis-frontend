@@ -629,5 +629,8 @@
   "AllRoles": "All Roles",
   "ClinicianSwitchederror": "Clinician is not available. ",
   "ClientSwitchederror": "Client is not available. ",
-  "SelectTheme": "Select Theme"
+  "SelectTheme": "Select Theme",
+  "ReferralForm":"Referral Form",
+  "AddReferral":" Add Referral Form "
+
 }

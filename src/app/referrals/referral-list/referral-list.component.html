@@ -1,0 +1,98 @@
+<div class="row page-header">
+    <div class="col-md-12">
+      <div style="float: left;">
+        <span>{{ 'ReferralForm' | translateOrgSpecific }}</span>
+      </div>
+ 
+      <div class="float-right">
+        <!-- <div style="float: left; padding-right: 10px;">
+          <button class="btn btn-sm  btn-apportis-tertiary" type="submit" (click)="exportXL()">
+            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+            {{ 'Export' | translateOrgSpecific }}</button>
+        </div> -->
+        <div style="float: left;">
+          <button class="btn btn-sm  btn-apportis-tertiary" type="submit"  routerLink="/app/referrals/form">
+            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
+            {{ 'Add ' | translateOrgSpecific }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="container-fluid">
+    <div class=" search-box-align">
+      <div class="input-icons">
+        <i class="fas fa-search icon-padding "></i>
+        <input class="search-txt-box form-control  " type="text" style="width: 45%;" [(ngModel)]="searchText"
+          autocomplete="true">
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 ">
+        <div class="container-fluid  tabel-uniform-style">
+          <table class="table table-striped table-sm">
+            <thead>
+              <tr>
+                <th scope="col">{{'Client' | translateOrgSpecific}}</th>
+                <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
+                <th scope="col">{{'Action' | translateOrgSpecific}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- <tr
+                *ngFor="let obj of usercovidDetails | covidTrackingSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
+                <td>
+                  {{obj.displayName}}
+                </td>
+                <td>
+                  {{obj.alreadyHaveCovid}}
+                </td>
+                <td>
+                  {{obj.nameOfVacine}}
+                </td>
+                <td>
+                  {{obj.firstShotCompletedDate}}
+                </td>
+                <td>
+                  {{obj.secondShotDate}}
+                </td>
+                <td>
+                  {{obj.secondShotCompletedDate}}
+                </td>
+                <td>
+                  <a title="Edit" class="grid-link" (click)="editCovidTracking(obj)">
+                    <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
+                  </a>
+                  <a title="Delete" class="grid-link" style="padding-left: 8px;">
+                    <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
+                        (click)="confirmDelete(obj)"></i></span>
+                  </a>
+                </td>
+              </tr> -->
+            </tbody>
+          </table>
+          <!-- <div align="center" *ngIf="usercovidDetails.length == 0">
+            <label> {{ 'NoRecordsFound' | translateOrgSpecific }}</label>
+          </div> -->
+          <!-- <div style="text-align: right;" *ngIf="usercovidDetails.length > 0">
+            <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event">
+            </pagination-controls>
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="info-popup" style="width:315px;" *ngIf="deleteConfirm">
+    <div style="margin:12px;">
+      <div style="margin-left:10px;">
+        <div>{{ 'DeleteCovidTrackingMessage' | translateOrgSpecific }} {{delete_content_name}}</div>
+      </div>
+      <div style="margin-top: 10px;margin-left: 10px;">
+        <button style="width:100px;display: inline-block;margin-top:0px;" class="btn btn-apportis-primary-theme btn-block"
+          (click)="delete()">{{ 'Confirm' | translateOrgSpecific }}</button>
+        <button style="width:100px;display: inline-block;margin-top:0px;margin-left:10px"
+          class="btn btn-apportis-primary-theme btn-block" appTeme (click)="cancelDelete()">{{ 'Cancel' |
+          translateOrgSpecific }}</button>
+      </div>
+    </div>
+  </div>

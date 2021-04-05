@@ -271,8 +271,9 @@ export class UserService {
     return this.http.get(this.userApiUrl + '/NeedAssistanceIssueCategory/' + orgId);
   }
 
-  public GetDefaultQuestionAnswer(orgid) {
-    return this.http.get(this.userApiUrl + '/GetDefaultQuestionAnswer/' + orgid);
+  public GetDefaultQuestionAnswer(orgid,isReferal=false) {
+    return this.http.get(this.userApiUrl + '/GetDefaultQuestionAnswer/?orgid=' + orgid+"&isReferal="+isReferal);
+
   }
 
   public getcountyDetails(orgid) {

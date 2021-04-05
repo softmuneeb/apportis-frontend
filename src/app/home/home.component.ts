@@ -836,6 +836,9 @@ this.role=roleName;
       { label: this.translateOrgSpecific.transform("MoveResources"), faIcon: 'fas fa-file-export', link: '/app/moveresource', role: Role.SysAdmin },
       { label: this.translateOrgSpecific.transform("EmailConfiguration"), faIcon: 'fas fa-envelope', link: '/app/emailConfig/list', role: Role.SysAdmin },
       { label: this.translateOrgSpecific.transform("ImportUsers"), faIcon: 'fas fa-upload', link: '/app/upload', role: Role.OrgAdmin },
+      { label: this.translateOrgSpecific.transform("ReferralForm"), faIcon: 'fas fa-copy', link: '/app/referrals/', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family + Role.Staff + Role.SocialWorker },
+
+      
     ];
     if (this.is_enable_covid_tracking) {
       this.allMenuItems.push(
