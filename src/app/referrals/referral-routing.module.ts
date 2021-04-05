@@ -6,6 +6,7 @@ export const referralsRoutes: Routes = [
     { path: '', component: ReferralListComponent },
     { path: 'form', component: AddReferralComponent },
 
+    { path: 'list', component: ReferralListComponent },
 
 ];
 

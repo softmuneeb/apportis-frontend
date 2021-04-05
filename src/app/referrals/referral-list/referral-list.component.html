@@ -5,15 +5,11 @@
       </div>
  
       <div class="float-right">
-        <!-- <div style="float: left; padding-right: 10px;">
-          <button class="btn btn-sm  btn-apportis-tertiary" type="submit" (click)="exportXL()">
-            <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
-            {{ 'Export' | translateOrgSpecific }}</button>
-        </div> -->
+
         <div style="float: left;">
           <button class="btn btn-sm  btn-apportis-tertiary" type="submit"  routerLink="/app/referrals/form">
             <i class="fas fa-plus-circle" style="color: #ffffff;" aria-hidden="true"></i>
-            {{ 'Add ' | translateOrgSpecific }}</button>
+            {{ 'Add' | translateOrgSpecific }}</button>
         </div>
       </div>
     </div>
@@ -39,27 +35,20 @@
               </tr>
             </thead>
             <tbody>
-              <!-- <tr
-                *ngFor="let obj of usercovidDetails | covidTrackingSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
+            <tr
+                *ngFor="let obj of referralList ">
                 <td>
-                  {{obj.displayName}}
+                  {{obj.FirstName}}   {{obj.LastName}}
                 </td>
                 <td>
-                  {{obj.alreadyHaveCovid}}
+                  {{obj.ClinicName}}
                 </td>
+               
                 <td>
-                  {{obj.nameOfVacine}}
+                  {{obj.ReferralId}}
                 </td>
-                <td>
-                  {{obj.firstShotCompletedDate}}
-                </td>
-                <td>
-                  {{obj.secondShotDate}}
-                </td>
-                <td>
-                  {{obj.secondShotCompletedDate}}
-                </td>
-                <td>
+                
+                <!-- <td>
                   <a title="Edit" class="grid-link" (click)="editCovidTracking(obj)">
                     <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>
                   </a>
@@ -67,17 +56,17 @@
                     <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                         (click)="confirmDelete(obj)"></i></span>
                   </a>
-                </td>
-              </tr> -->
+                </td> -->
+              </tr> 
             </tbody>
           </table>
-          <!-- <div align="center" *ngIf="usercovidDetails.length == 0">
+         <div align="center" *ngIf="usercovidDetails.length == 0">
             <label> {{ 'NoRecordsFound' | translateOrgSpecific }}</label>
-          </div> -->
-          <!-- <div style="text-align: right;" *ngIf="usercovidDetails.length > 0">
+          </div> 
+ <div style="text-align: right;" *ngIf="usercovidDetails.length > 0">
             <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event">
             </pagination-controls>
-          </div> -->
+          </div> 
         </div>
       </div>
     </div>

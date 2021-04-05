@@ -52,6 +52,7 @@ export class AddReferralComponent implements OnInit {
           'firstName': new FormControl(this.signupInfo.firstName,),
           'lastName': new FormControl(this.signupInfo.lastName, ),
         })
+    this.GetDefaultQuestionAnswer(129);
     this.case_question_block = this.elementRef.nativeElement.querySelector('.case-question-div');
     this.signup_form_block = this.elementRef.nativeElement.querySelector('.signup-form-div');
 
@@ -170,15 +171,15 @@ export class AddReferralComponent implements OnInit {
       }
       this.signupInfo.questionAndAnswer = this.question_answer
 
-      this.userService.SignupUser(this.signupInfo).subscribe((data: any) => {
-        if (data == this.orgspecificpipe.transform("Success")) {
-          this.notifier.notify('success', this.orgspecificpipe.transform("YourInformationHasBeenSaved"));
-          this.router.navigate(['/signin']);
-        }
-        else if (data == this.orgspecificpipe.transform("Exists")) {
-          this.notifier.notify('error', this.orgspecificpipe.transform("EmailAlreadyExists"));
-        }
-      });
+      // this.userService.SignupUser(this.signupInfo).subscribe((data: any) => {
+      //   if (data == this.orgspecificpipe.transform("Success")) {
+      //     this.notifier.notify('success', this.orgspecificpipe.transform("YourInformationHasBeenSaved"));
+      //     this.router.navigate(['/signin']);
+      //   }
+      //   else if (data == this.orgspecificpipe.transform("Exists")) {
+      //     this.notifier.notify('error', this.orgspecificpipe.transform("EmailAlreadyExists"));
+      //   }
+      // });
     }
   }
 

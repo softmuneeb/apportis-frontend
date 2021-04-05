@@ -1,77 +1,71 @@
-<div class="row page-header">
-    <div class="col-md-7">
-        <label>
-            Referral Form
-        </label>
+<div class="row page-header page-heade-no-link">
+    <div class="col-md-9">
+        <span>Referral Form</span>
     </div>
 </div>
-<div>
+<div class="container-fluid mt-3">
     <form [formGroup]="signupForm" autocomplete="off">
-        <div class="signup-form-div" style="margin-left: 18%; margin-right: 18%;">
-          <div class="form-group required">
-            <label for="FirstName " class="control-label">{{ 'FirstName' | translateSignIn }}</label>
-            <input formControlName="firstName" name="FirstName" type="text" class="form-control" id="FirstName" required
-              tabindex="1" [ngClass]="{ 'is-invalid': (f.firstName.touched||submitted)  && f.firstName.errors }">
+        <div class="signup-form-div">
+            <div class="row">
+                <div class="col-md-2 form-group required">
+                    <label class="control-label label-page" for="firstName">{{'FirstName' | translateOrgSpecific
+                        }}</label>
+                </div>
+                <div class="col-md-4 form-group required">
+                    <input formControlName="firstName" name="FirstName" type="text" class="form-control" id="FirstName"
+                        required tabindex="1"
+                        [ngClass]="{ 'is-invalid': (f.firstName.touched||submitted)  && f.firstName.errors }">
+                </div>
+            </div>
 
-          </div>
-          <div class="form-group required">
-            <label for="LastName" class="control-label">{{ 'LastName' | translateSignIn }}</label>
-            <input formControlName="lastName" name="LastName" type="text" class="form-control" id="LastName" required
-              tabindex="2" [ngClass]="{ 'is-invalid': (f.lastName.touched||submitted)  && f.lastName.errors }">
+            <div class="row">
+                <div class="col-md-6 " align='right'>
+                    <div>
+                        <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
+                            routerLink="/app/referrals/list">{{ 'Cancel' | translateOrgSpecific }}</button>
 
-          </div>
-          
-       
-     
-
-          <button (click)="Next()" style="width:100%;display: inline-block;" [disabled]="signupForm.invalid"
-            class="btn btn-apportis-primary btn-block mb-3" tabindex="6">{{ 'Next' | translateSignIn }}</button>
-          <div class="mb-3" align="center"> <a class="SignUpLabel" routerLink="/signin">{{ 'Cancel' | translateSignIn
-              }}</a>
-          </div>
-
+                        <button (click)="Next()" style="width:100px;display: inline-block;"
+                            [disabled]="signupForm.invalid" class="btn btn-sm btn-apportis-tertiary " tabindex="6">{{
+                            'Next' | translateOrgSpecific }}</button>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <div class="case-question-div" style="display: none">
-          <div style="padding-bottom: 2%;cursor: pointer; color: black;">
-            <i class="fa fa-arrow-left" aria-hidden="true" (click)="prev()"></i>
-            <a (click)="prev()"> {{ 'Signup' | translateSignIn }}</a>
-          </div>
-          <div class="row">
-            <div class="col-md-6" style="padding-left: 0px; padding-right: 3px;">
-              <div *ngFor="let ans of eligibilityQuestionAnswer; ">
-                <div *ngIf="ans.displaySeq =='1'" style="padding-bottom: 10px;">
-                  <label class="question-label"> {{ans.questionText}}</label>
-                  <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd"
-                    (RadioChange)="onChange($event)" [answeroptionid]=answeroptionid>
-                  </app-option-control>
+            <div style="padding-bottom: 2%;cursor: pointer; color: black;">
+                <i class="fa fa-arrow-left" aria-hidden="true" (click)="prev()"></i>
+                <a (click)="prev()"> {{ 'Signup' | translateOrgSpecific }}</a>
+            </div>
+            <div class="row">
+                <div class="col-md-12" style="padding-left: 0px; padding-right: 3px;">
+                    <div *ngFor="let ans of eligibilityQuestionAnswer; ">
+                        <div style="padding-bottom: 10px;">
+                            <label class="question-label"> {{ans.questionText}}</label>
+                            <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd"
+                                (RadioChange)="onChange($event)" [answeroptionid]=answeroptionid>
+                            </app-option-control>
 
-                  <div style="padding-left: 25px; padding-bottom: 2%;">
-                    <input type="text" *ngIf="is_others_check" class="form-control" [(ngModel)]="othersReason"
-                      [ngModelOptions]="{standalone: true}">
-                  </div>
+                            <div style="padding-left: 25px; padding-bottom: 2%;">
+                                <input type="text" *ngIf="is_others_check" class="form-control"
+                                    [(ngModel)]="othersReason" [ngModelOptions]="{standalone: true}">
+                            </div>
+                        </div>
+                    </div>
                 </div>
-              </div>
             </div>
-            <div class="col-md-6" style="padding-left: 0px; padding-right: 3px;">
-              <div *ngFor="let ans of eligibilityQuestionAnswer;">
-                <div *ngIf="ans.displaySeq !='1'">
-                  <label class="question-label"> {{ans.questionText}}</label>
-                  <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd"
-                    (RadioChange)="onChange($event)">
-                  </app-option-control>
+            <div class="row">
+                <div class="col-md-6 " align='right'>
+                    <div>
+                        <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit"
+                            (click)="prev()">Back</button>
+
+                        <button (click)="onSubmit()" style="width:100px; display: inline-block;"
+                            [disabled]="((!all_answered && !is_others_check  ) || (is_others_check && !othersReason) || county_id == 0 )"
+                            class="btn btn-sm btn-apportis-tertiary">{{ 'Submit' | translateOrgSpecific }}</button>
+                    </div>
                 </div>
-              </div>
-           
             </div>
-          </div>
-          <div class="mb-3" align="center"> <button (click)="onSubmit()" style="width:50%; display: inline-block;"
-              [disabled]="((!all_answered && !is_others_check  ) || (is_others_check && !othersReason) || county_id == 0 )"
-              class="btn btn-apportis-primary btn-block mb-3">{{ 'Submit' | translateSignIn }}</button>
-          </div>
-          <div class="mb-3" align="center"> <a class="SignUpLabel" routerLink="/signin">{{ 'Cancel' | translateSignIn
-              }}</a>
-          </div>
         </div>
-      </form>
+    </form>
 </div>
