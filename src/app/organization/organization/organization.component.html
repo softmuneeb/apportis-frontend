@@ -246,6 +246,15 @@
         </div>
     </div>
 
+    <div class="row" *ngIf="showDetails && isEnableReferal">
+        <div class="col-md-3  ">
+            <label class="control-label label-page">{{'EnableReferal' | translateOrgSpecific}} </label>
+        </div>
+        <div class="col-md-6">
+            <input type="checkbox" name="referal" [(ngModel)]="isEnableReferal" class="chk-box regular-checkbox" [ngClass]="{'notallowedclass': role == 'Organization Admin' }" [disabled]="role == 'Organization Admin'">
+        </div>
+    </div>
+
     <div class="row" *ngIf="showDetails && (university_id == organizationTypeId || school_id == organizationTypeId) && isShowSponsorEnable">
         <div class="col-md-3  ">
             <label class="control-label label-page">{{'EnableSponsorLogo' | translateOrgSpecific}} </label>

@@ -53,6 +53,8 @@ export class HomeComponent implements OnInit {
   modelReference: any = [];
   orgName: string;
   role:string;
+  isEnableReferal: boolean = false;
+
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
     , private patientService: PatientService
@@ -296,8 +298,6 @@ export class HomeComponent implements OnInit {
 
   userInfoLoaded(userInfo) {
     this.orgName = userInfo.orgName;
-    if (userInfo.orgType == Constants.University || userInfo.orgType == Constants.School) {
-    }
     var _this = this
     this.userService.CurrentUser = userInfo;
     if (userInfo.isCaseManagement) {
@@ -306,6 +306,7 @@ export class HomeComponent implements OnInit {
       this.is_caa = true;
     }
     this.is_enable_covid_tracking = userInfo.isCovidTracking;
+    this.isEnableReferal = userInfo.isEnableReferal ? userInfo.isEnableReferal : false;
     if (userInfo.orgType == Constants.University || userInfo.orgType == Constants.School) {
       this.isUniversity = true;
     }
@@ -840,6 +841,15 @@ this.role=roleName;
 
       
     ];
+    if(this.isEnableReferal){
+      this.allMenuItems.push({
+        label: this.translateOrgSpecific.transform("Tools"), faIcon: 'fas fa-chart-bar', role: + Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family
+        , items: [
+          { label: this.translateOrgSpecific.transform("ReferalForms"), faIcon: 'fas fa-list-alt ', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family }
+        ]
+      })
+    }
+    
     if (this.is_enable_covid_tracking) {
       this.allMenuItems.push(
         { label: this.translateOrgSpecific.transform("CovidTrackingMenu"), faIcon: 'fas fa-clipboard-list', link: '/app/covidtracking/info', role: Role.Clinician + Role.CaseManager + Role.SocialWorker},

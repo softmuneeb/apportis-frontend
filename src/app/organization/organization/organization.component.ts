@@ -79,6 +79,7 @@ export class OrganizationComponent implements OnInit {
     isShowClientBook: boolean = false;
     isShowSponsorEnable: boolean = false;
     isShowDonationEnable: boolean = false;
+    isEnableReferal: boolean = false;
 
     get profileImageUrl(): any {
         return this._profileImageUrl;
@@ -255,6 +256,7 @@ export class OrganizationComponent implements OnInit {
                             this.orgType = data.organizationType;
                             this.isEnableSponsor = data.isEnableSponsor;
                             this.isShowSponsorEnable = data.isEnableSponsor ? true : false;
+                            this.isEnableReferal = data.isEnableReferal ? data.isEnableReferal : false;
                             this.isEnableDonation = data.isEnableDonation;
                             this.isShowDonationEnable = data.isEnableDonation ? true : false;
                             this.paymentUrl = data.paymentUrl;

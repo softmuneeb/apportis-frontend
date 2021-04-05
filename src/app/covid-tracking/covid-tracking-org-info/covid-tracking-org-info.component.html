@@ -25,14 +25,15 @@
               <th scope="col">{{'SponserLogoImage' | translateOrgSpecific}}</th>
               <th scope="col">{{'Donation' | translateOrgSpecific}}</th>
               <th scope="col">{{'ClientApptBooking' | translateOrgSpecific}}</th>
+              <th scope="col">{{'Referal' | translateOrgSpecific}}</th>
               <th scope="col">{{'Action' | translateOrgSpecific}}</th>
             </tr>
           </thead>
           <tbody>
             <tr
               *ngFor="let ele of orgList | covidTrackingOrglistSearchfilter:searchText | paginate: { itemsPerPage: 10, currentPage: currentpage }">
-              <td style="width: 250px;"> {{ele.clinicalOrgName}}</td>
-              <!-- <td> {{ele.alreadyHaveCovidEnabeled}}</td> -->
+              <td style="width: 240px;"> {{ele.clinicalOrgName}}</td>
+              
               <td class="row-content">
                 <span class="grid-icon" [ngbTooltip]="covidToolTip"><i
                     *ngIf="ele.alreadyHaveCovidEnabeled === 'Yes';else elseCovidEnable" class="fa fa-check-circle"
@@ -44,7 +45,7 @@
                   <span class="grid-icon"><i class="fas fa-times-circle" style="color: red;"></i></span>
                 </ng-template>
               </td>
-              <!-- <td> {{ele.isEnableTheme === 'true' ? 'Yes' : 'No'}}</td> -->
+              
               <td class="row-content">
                 <span class="grid-icon" [ngbTooltip]="themeToolTip"><i
                     *ngIf="ele.isEnableTheme === true;else elseTheme" class="fa fa-check-circle" style="color: green;"
@@ -56,7 +57,7 @@
                   <span class="grid-icon"><i class="fas fa-times-circle" style="color: red;"></i></span>
                 </ng-template>
               </td>
-              <!-- <td> {{ele.enableWaitingRoom}}</td> -->
+              
               <td  class="row-content">
                 <span class="grid-icon" [ngbTooltip]="WRToolTip"><i *ngIf="ele.enableWaitingRoom === 'Yes';else elseWR"
                     class="fa fa-check-circle" style="color: green;" aria-hidden="true"></i></span>
@@ -78,7 +79,7 @@
                   <span class="grid-icon"><i class="fas fa-times-circle" style="color: red;"></i></span>
                 </ng-template>
               </td>
-              <!-- <td> {{ele.isEnableDonation === true ? 'Yes' : 'No'}}</td> -->
+              
               <td class="row-content">
                 <span class="grid-icon" [ngbTooltip]="donationToolTip"><i
                     *ngIf="ele.isEnableDonation === true;else elseDonation" class="fa fa-check-circle"
@@ -90,7 +91,7 @@
                   <span class="grid-icon"><i class="fas fa-times-circle" style="color: red;"></i></span>
                 </ng-template>
               </td>
-              <!-- <td> {{ele.isClientAppointmentBook === true ? 'Yes' : 'No'}}</td> -->
+             
               <td class="row-content">
                 <span class="grid-icon" [ngbTooltip]="clientbookToolTip"><i
                     *ngIf="ele.isClientAppointmentBook === true;else elseClientApptBook" class="fa fa-check-circle"
@@ -102,6 +103,19 @@
                   <span class="grid-icon"><i class="fas fa-times-circle" style="color: red;"></i></span>
                 </ng-template>
               </td>
+
+              <td class="row-content">
+                <span class="grid-icon" [ngbTooltip]="referalToolTip"><i
+                    *ngIf="ele.isEnableReferal === true;else elseReferal" class="fa fa-check-circle"
+                    style="color: green;" aria-hidden="true"></i></span>
+                <ng-template #referalToolTip>
+                  <div> {{ ele.isEnableReferal === true ? 'Enabled' : 'Disabled'}}</div>
+                </ng-template>
+                <ng-template #elseReferal>
+                  <span class="grid-icon"><i class="fas fa-times-circle" style="color: red;"></i></span>
+                </ng-template>
+              </td>
+
               <td class="row-content">
                 <a title="Edit" class="grid-link" (click)="editCovidTrackingOrg(ele)">
                   <span class="grid-icon"><i class="fas fa-edit " aria-hidden="true"></i></span>

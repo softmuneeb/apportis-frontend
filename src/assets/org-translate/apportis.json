@@ -630,7 +630,9 @@
   "ClinicianSwitchederror": "Clinician is not available. ",
   "ClientSwitchederror": "Client is not available. ",
   "SelectTheme": "Select Theme",
-  "ReferralForm":"Referral Form",
+  "EnableReferal" : "Enable Referal?",
+  "Referal" : "Referal",
+  "Tools" : "Tools",
+  "ReferalForms" : "Referal Forms",
   "AddReferral":" Add Referral Form "
-
 }

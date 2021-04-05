@@ -634,7 +634,10 @@
     "ClinicianSwitchederror": "Counselor is not available. ",
     "ClientSwitchederror": "Student is not available. ",
     "SelectTheme": "Select Theme",
+    "EnableReferal" : "Enable Referal?",
+    "Referal" : "Referal",
+    "Tools" : "Tools",
+    "ReferalForms" : "Referal Forms",
     "ReferralForm":"Referral Form",
     "AddReferral":" Add Referral Form "
-  
 }

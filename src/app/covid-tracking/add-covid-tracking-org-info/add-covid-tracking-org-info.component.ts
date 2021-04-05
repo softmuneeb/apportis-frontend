@@ -30,6 +30,7 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
   isEnableDonation: boolean = false;
   paymentUrl: string;
   isEnableSponsor: boolean = false;
+  isEnableReferal: boolean = false;
 
   constructor(public activeModal: NgbActiveModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
@@ -55,7 +56,7 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
   saveModuleConfigInfo() {
     this.waitingRoomlevelId = this.isEnableWaitingRoom ? this.waitingRoomlevelId : 0;
     this.paymentUrl = this.isEnableDonation ? this.paymentUrl.trim() : null;
-    this.covidTrackingServices.saveModuleConfigInfo(this.orgId, this.isCovidTracking, this.isEnableTheme, this.themeIdList, this.waitingRoomlevelId, this.isClientAppointmentBook, this.isEnableDonation, this.paymentUrl, this.isEnableSponsor).subscribe((data: any) => {
+    this.covidTrackingServices.saveModuleConfigInfo(this.orgId, this.isCovidTracking, this.isEnableTheme, this.themeIdList, this.waitingRoomlevelId, this.isClientAppointmentBook, this.isEnableDonation, this.paymentUrl, this.isEnableSponsor, this.isEnableReferal).subscribe((data: any) => {
       if (data) {
         this.closeModal();
         this.notifier.notify("success", this.orgSpecificPipe.transform("OrgCovidConfigSavedSuccess"));
@@ -101,6 +102,7 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
         this.isEnableDonation = this.orgDetails.isEnableDonation ? this.orgDetails.isEnableDonation : false;
         this.paymentUrl = this.orgDetails.paymentUrl;
         this.isEnableSponsor = this.orgDetails.isEnableSponsor ? this.orgDetails.isEnableSponsor : false;
+        this.isEnableReferal = this.orgDetails.isEnableReferal ? this.orgDetails.isEnableReferal : false;
         this.getWaitingRoomLevelType();
       })
   }

@@ -144,6 +144,22 @@
       </div>
   </div>
 
+  <div class="row" *ngIf="isSchool_University">
+    <div class="col-md-5 form-group ">
+        <label class="control-label label-page">{{'EnableReferal' | translateOrgSpecific}}</label>
+    </div>
+    <div class="col-md-7 form-group" style="margin-top: 15px;">
+      <label style="padding-right: 10px;">
+        <input class="regular-radio" type="radio" name="referal" [(ngModel)]="isEnableReferal" [value]="true">
+        {{ 'Yes' | translateOrgSpecific }}
+      </label>
+      <label>
+        <input class="regular-radio" type="radio" name="referal" [(ngModel)]="isEnableReferal" [value]="false">
+        {{ 'No' | translateOrgSpecific }}
+      </label>
+    </div>
+</div>
+
     </form>
   </div>
 </div>

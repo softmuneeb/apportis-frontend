@@ -39,7 +39,7 @@ export class CovidTrackingService {
     return this.http.get(this.baseUrl + "/covidtracking/nextvaccinationDate?loginTime=" + loginTime);
   }
 
-  saveModuleConfigInfo(orgId, isCovidTracking, isEnableTheme, themeIdList, waitingRoomlevelId, isClientAppointmentBook, isEnableDonation, paymentUrl, isEnableSponsor) {
+  saveModuleConfigInfo(orgId, isCovidTracking, isEnableTheme, themeIdList, waitingRoomlevelId, isClientAppointmentBook, isEnableDonation, paymentUrl, isEnableSponsor, isEnableReferal) {
     const details = new FormData();
     details.append('clinicalOrgId', orgId);
     details.append('isCovidTracking', isCovidTracking);
@@ -49,6 +49,7 @@ export class CovidTrackingService {
     details.append('IsEnableDonation', isEnableDonation);
     details.append('PaymentUrl', paymentUrl);
     details.append('isEnableSponsor', isEnableSponsor);
+    details.append('isEnableReferal', isEnableReferal);
     if (isEnableTheme && themeIdList.length > 0) {
       themeIdList.forEach(element => {
         details.append('themeIdList', JSON.stringify(element));
