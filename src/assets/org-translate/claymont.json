@@ -638,5 +638,6 @@
     "Referal" : "Referal",
     "Tools" : "Tools",
     "ReferalForms" : "Referal Forms",
-    "AddReferral":" Add Referral Form "
+    "ReferralForm" : "Referral Form",
+    "AddReferral" : "Add Referral Form"
 }
