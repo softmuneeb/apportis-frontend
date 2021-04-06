@@ -60,10 +60,10 @@
               </tr> 
             </tbody>
           </table>
-         <div align="center" *ngIf="usercovidDetails.length == 0">
+         <div align="center" *ngIf="referralList.length == 0">
             <label> {{ 'NoRecordsFound' | translateOrgSpecific }}</label>
           </div> 
- <div style="text-align: right;" *ngIf="usercovidDetails.length > 0">
+ <div style="text-align: right;" *ngIf="referralList.length > 0">
             <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event">
             </pagination-controls>
           </div> 

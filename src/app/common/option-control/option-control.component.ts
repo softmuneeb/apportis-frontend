@@ -11,6 +11,7 @@ export class OptionControlComponent implements OnInit {
   @Input() type: string;
   @Input() options: any = [];
   @Input() anstext: string;
+  @Input() comments: string;
   @Input() answeroptionid: number;
   @Input() public nme: string;
   is_sublevel: boolean = false;
@@ -25,6 +26,7 @@ export class OptionControlComponent implements OnInit {
 
 
   public onChange(event: any, type: string) {
+    debugger;
     if (type == Constants.Radio) {
       this.options.forEach(element => {
         if (element.isShow)

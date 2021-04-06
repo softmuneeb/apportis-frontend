@@ -6,8 +6,7 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root'
 })
 export class ReferralService {
-
-
+  private orgApiUrl = environment.apibaseUrl + "/organization";
   private baseUrl = environment.apibaseUrl;
 
   constructor(private http: HttpClient) { }
@@ -15,6 +14,22 @@ export class ReferralService {
   public getreferralList() {
       return this.http.get(this.baseUrl + '/referral/list');
   }
+  public getReferralTypes() {
+    return this.http.get(this.baseUrl + '/referral/types/list');
+}
+
+getClinicList() {
+  return this.http.get(this.orgApiUrl + "/clinic");
+}
+getpatientListByClinicId(clinicId) {
+  return this.http.get(this.baseUrl + '/referral/patient/list/'+clinicId);
+}
+
+
+saveReferral(referralDetails) {
+  return this.http.post(this.baseUrl + "/referral/save", referralDetails);
+
+}
 
   
 }

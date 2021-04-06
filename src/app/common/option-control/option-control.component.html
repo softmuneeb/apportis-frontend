@@ -61,4 +61,11 @@
   <div class="check" *ngSwitchCase="'Text Box'">
     <input type="text" [(ngModel)]="anstext" class="form-control">
   </div>
+  <div class="texarea" *ngSwitchCase="'Text Area'">
+
+    <textarea class="form-control" rows="10" [(ngModel)]="comments" style="width: 50%;"  (change)="onChange(comments,'Text Area')"></textarea>
+
+  </div>
+
+  
 </div>
