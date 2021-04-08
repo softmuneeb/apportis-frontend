@@ -98,4 +98,6 @@ export class Constants {
     //Multiple Clinician Values
     public static Multiple = "Multiple";
     public static One = "One";
+    ///Encrypt and Decrypt key
+    public static EncodeKey="Apportis2021";
 }
