@@ -4,6 +4,7 @@ import { NotifierService } from 'angular-notifier';
 import { Role } from 'src/app/common';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { UserService } from 'src/app/user/user.service';
+import { AddReferralComponent } from '../add-referral/add-referral.component';
 import { AssignReferralComponent } from '../assign-referral/assign-referral.component';
 import { ReferralService } from '../referral.service';
 
@@ -18,7 +19,6 @@ export class ReferralListComponent implements OnInit {
   referralList: any[] = [];
   app_user_role: string;
   isClinician: boolean = false;
-  modalOption: NgbModalOptions = {};
 
   isOrgAdmin: boolean = false;
   noRecordLabel: string;
@@ -30,9 +30,8 @@ export class ReferralListComponent implements OnInit {
   constructor(
     private referralservice: ReferralService,
     private userService: UserService,
-     private modalService: NgbModal,
-    private orgSpecificPipe: TranslateOrgSpecificPipe,
     private modalService: NgbModal,
+    private orgSpecificPipe: TranslateOrgSpecificPipe,
     private notifier: NotifierService
   ) { }
 
@@ -54,6 +53,7 @@ export class ReferralListComponent implements OnInit {
     this.referralList = [];
     this.referralservice.getReferralList(type).subscribe((info: any) => {
       if (info) {
+        console.log("info",info)
         if (info == 'No referal form') {
           this.noRecordLabel = this.orgSpecificPipe.transform("NoReferalForm");
         }
@@ -64,7 +64,9 @@ export class ReferralListComponent implements OnInit {
           this.referralList = info;
         }
       }
+    });
   }
+
 
 
   open() {
@@ -78,7 +80,7 @@ export class ReferralListComponent implements OnInit {
     });
   }
 
-  onAssign(data){
+  onAssign(data) {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     const modalRef = this.modalService.open(AssignReferralComponent, this.modalOption);
@@ -98,3 +100,4 @@ export class ReferralListComponent implements OnInit {
   }
 
 }
+

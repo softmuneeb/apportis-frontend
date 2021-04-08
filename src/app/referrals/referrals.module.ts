@@ -24,6 +24,7 @@ import { AssignReferralComponent } from './assign-referral/assign-referral.compo
     ApportisCommonModule,
     ReactiveFormsModule,
     NgxPaginationModule,
+  ],
   entryComponents: [AddReferralComponent],
 
 })
