@@ -636,6 +636,10 @@
     "ReferalForms" : "Referal Forms",
     "ReferralForm" : "Referral Form",
     "AddReferral" : "Add Referral Form",
+    "MySubmissions" : "My Submissions",
+    "DirectReferrals" : "Direct Referrals",
+    "AssignedReferrals" : "Assigned Referrals",
+    "NoReferalForm" : "No referal form found",
+    "AssignedSuccess" : "Data assigned success",
     "WhoAmIReferring":"Who am I referring "
-
 }

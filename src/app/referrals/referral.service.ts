@@ -31,5 +31,8 @@ saveReferral(referralDetails) {
 
 }
 
+  public saveAssignedData(data) {
+    return this.http.post(this.baseUrl + '/referral/', data);
+  }
   
 }

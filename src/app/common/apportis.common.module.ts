@@ -41,6 +41,7 @@ import { BulkUploadSearchfilterPipe } from './pipes/bulk-upload-searchfilter.pip
 import { OrganizationSearchfilterPipe } from './pipes/organization-searchfilter.pipe';
 import { RichtextboxEditorComponent } from './richtextbox-editor/richtextbox-editor.component';
 import { EditorModule } from '@tinymce/tinymce-angular';
+import { ReferalSearchPipe } from './pipes/referal-search.pipe';
 
 @NgModule({
     declarations: [
@@ -59,7 +60,7 @@ import { EditorModule } from '@tinymce/tinymce-angular';
         OptionControlComponent,
         ResourceSearchfilterPipe,
         FoodShelterSearchfilterPipe,
-
+        ReferalSearchPipe,
         PatientCaseComponent,
         NewCaseComponent,
         CasemanagerCasePopupComponent,
@@ -108,6 +109,7 @@ import { EditorModule } from '@tinymce/tinymce-angular';
         ResourceSearchfilterPipe,
         CaseSearchfilterPipe,
         FoodShelterSearchfilterPipe,
+        ReferalSearchPipe,
         ParticipantProfileViewComponent,
         CountyEmergencyInfoSearchfilterPipe,
         FoodAndShelterAdminSearchfilterPipe,
