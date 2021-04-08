@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { AddReferralComponent } from '../add-referral/add-referral.component';
+import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NotifierService } from 'angular-notifier';
+import { Role } from 'src/app/common';
+import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { UserService } from 'src/app/user/user.service';
+import { AssignReferralComponent } from '../assign-referral/assign-referral.component';
 import { ReferralService } from '../referral.service';
 
 @Component({
@@ -10,26 +14,71 @@ import { ReferralService } from '../referral.service';
 })
 
 export class ReferralListComponent implements OnInit {
-  referralList:any[]=[];
+
+  referralList: any[] = [];
+  app_user_role: string;
+  isClinician: boolean = false;
+  isOrgAdmin: boolean = false;
+  noRecordLabel: string;
+  public currentpage: any;
+  public direct_currentpage: any;
+  public assigned_CurrentPage: any;
+
   constructor(
     private referralservice: ReferralService,
-    ) { }
+    private userService: UserService,
+    private orgSpecificPipe: TranslateOrgSpecificPipe,
+    private modalService: NgbModal,
+    private notifier: NotifierService
+  ) { }
 
   ngOnInit(): void {
-    this.getReferrallist();
-    
+    this.userInfo();
   }
 
+  userInfo() {
+    this.userService.getUserInfo().subscribe(
+      (info: any) => {
+        this.app_user_role = info.roles[0];
+        this.isClinician = this.app_user_role == Role.Clinician ? true : false;
+        this.isOrgAdmin = this.app_user_role == Role.OrgAdmin ? true : false;
+        this.getReferralList('ReferalList');
+      });
+  }
 
-
-  getReferrallist(){
-    this.referralservice.getreferralList().subscribe((info: any) => {
-
+  getReferralList(type: string) {
+    this.referralList = [];
+    this.referralservice.getReferralList(type).subscribe((info: any) => {
       if (info) {
-   
-        this.referralList = info;
+        if (info == 'No referal form') {
+          this.noRecordLabel = this.orgSpecificPipe.transform("NoReferalForm");
+        }
+        else if (info.length == 0) {
+          this.noRecordLabel = this.orgSpecificPipe.transform("NoRecordsFound");
+        }
+        else {
+          this.referralList = info;
+        }
       }
     });
+  }
+
+  onAssign(data){
+    console.log(data,'data');
+    const modalRef = this.modalService.open(AssignReferralComponent);
+    modalRef.componentInstance.data = data;
+    modalRef.result.then((result) => {
+      this.getReferralList('ReferalList');
+    }).catch((error) => {
+    });
+  }
+
+  confirmDelete(data) {
+    console.log('delete')
+  }
+
+  viewReferedData(data) {
+    console.log('view')
   }
 
 }

@@ -11,28 +11,28 @@ export class ReferralService {
 
   constructor(private http: HttpClient) { }
 
-  public getreferralList() {
-      return this.http.get(this.baseUrl + '/referral/list');
+  public getReferralList(type) {
+    return this.http.get(this.baseUrl + '/referral/list?type=' + type);
   }
+
   public getReferralTypes() {
     return this.http.get(this.baseUrl + '/referral/types/list');
-}
+  }
 
-getClinicList() {
-  return this.http.get(this.orgApiUrl + "/clinic");
-}
-getpatientListByClinicId(clinicId) {
-  return this.http.get(this.baseUrl + '/referral/patient/list/'+clinicId);
-}
+  getClinicList() {
+    return this.http.get(this.orgApiUrl + "/clinic");
+  }
 
+  getpatientListByClinicId(clinicId) {
+    return this.http.get(this.baseUrl + '/referral/patient/list/' + clinicId);
+  }
 
-saveReferral(referralDetails) {
-  return this.http.post(this.baseUrl + "/referral/save", referralDetails);
-
-}
+  saveReferral(referralDetails) {
+    return this.http.post(this.baseUrl + "/referral/save", referralDetails);
+  }
 
   public saveAssignedData(data) {
     return this.http.post(this.baseUrl + '/referral/', data);
   }
-  
+
 }
