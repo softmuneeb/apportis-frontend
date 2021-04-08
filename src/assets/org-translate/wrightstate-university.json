@@ -637,13 +637,13 @@
     "EnableReferal" : "Enable Referal?",
     "Referal" : "Referal",
     "Tools" : "Tools",
-    "ReferalForms" : "Referal Forms",
+    "ReferalForms" : "Referral Forms",
     "ReferralForm" : "Referral Form",
     "AddReferral" : "Add Referral Form",
     "MySubmissions" : "My Submissions",
     "DirectReferrals" : "Direct Referrals",
     "AssignedReferrals" : "Assigned Referrals",
-    "NoReferalForm" : "No referal form found",
+    "NoReferalForm" : "No referral form found",
     "AssignedSuccess" : "Data assigned success",
     "WhoAmIReferring":"Who am I referring "
 }

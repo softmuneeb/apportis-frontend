@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
 import { Role } from 'src/app/common';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
@@ -23,6 +23,7 @@ export class ReferralListComponent implements OnInit {
   public currentpage: any;
   public direct_currentpage: any;
   public assigned_CurrentPage: any;
+  modalOption: NgbModalOptions = {};
 
   constructor(
     private referralservice: ReferralService,
@@ -64,8 +65,9 @@ export class ReferralListComponent implements OnInit {
   }
 
   onAssign(data){
-    console.log(data,'data');
-    const modalRef = this.modalService.open(AssignReferralComponent);
+    this.modalOption.backdrop = 'static';
+    this.modalOption.keyboard = false;
+    const modalRef = this.modalService.open(AssignReferralComponent, this.modalOption);
     modalRef.componentInstance.data = data;
     modalRef.result.then((result) => {
       this.getReferralList('ReferalList');

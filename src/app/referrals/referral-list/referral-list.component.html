@@ -41,7 +41,7 @@
               <td>{{obj.firstName}} {{obj.lastName}}</td>
               <td>{{obj.clinicName}}</td>
               <td>
-                <a title="View" class="grid-link mr-2" (click)="viewReferedData(obj)">
+                <a title="View" class="grid-link mr-2" routerLink="/app/referrals/view/{{obj.referral_id}}">
                   <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true"></i></span>
                 </a>
                 <a title="Delete" class="grid-link" *ngIf="!isOrgAdmin">
@@ -103,7 +103,7 @@
               <td>{{obj.firstName}} {{obj.lastName}}</td>
               <td>{{obj.clinicName}}</td>
               <td>
-                <a title="View" class="grid-link mr-2" (click)="viewReferedData(obj)">
+                <a title="View" class="grid-link mr-2" routerLink="/app/referrals/view/{{obj.referral_id}}">
                   <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true"></i></span>
                 </a>
                 <a title="Delete" class="grid-link">
@@ -141,7 +141,7 @@
               <td>{{obj.firstName}} {{obj.lastName}}</td>
               <td>{{obj.clinicName}}</td>
               <td>
-                <a title="View" class="grid-link mr-2" (click)="viewReferedData(obj)">
+                <a title="View" class="grid-link mr-2" routerLink="/app/referrals/view/{{obj.referral_id}}">
                   <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true"></i></span>
                 </a>
               </td>
@@ -173,7 +173,7 @@
               <td>{{obj.firstName}} {{obj.lastName}}</td>
               <td>{{obj.clinicName}}</td>
               <td>
-                <a title="View" class="grid-link mr-2" (click)="viewReferedData(obj)">
+                <a title="View" class="grid-link mr-2" routerLink="/app/referrals/view/{{obj.referral_id}}">
                   <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true"></i></span>
                 </a>
               </td>

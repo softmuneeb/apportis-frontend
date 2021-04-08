@@ -42,7 +42,6 @@ export class AssignReferralComponent implements OnInit {
   }
 
   getClinicianList(clinicId) {
-    console.log(clinicId, 'clinicid')
     this.orgService.getMappingClinicianList([clinicId]).subscribe((info: any) => {
       if (info) {
         this.clinicianList = info;
@@ -50,10 +49,9 @@ export class AssignReferralComponent implements OnInit {
     });
   }
 
-  onSubmit() {console.log(this.data,'popupdata')
+  onSubmit() {
     let assigndata = { clinicianId: this.clinicians, referralId: this.data.referral_id, clientName: this.data.firstName + " " + this.data.lastName }
     this.referralservice.saveAssignedData(assigndata).subscribe((info: any) => {
-      console.log(info, 'info');
       if (info) {
         this.notifier.notify("success", this.orgSpecificPipe.transform("AssignedSuccess"));
         this.closeModal();
