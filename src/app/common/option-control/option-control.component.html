@@ -7,12 +7,13 @@
     </select>
   </div>
   <div class="radio" *ngSwitchCase="'Radio Buttons'">
+
     <div *ngFor="let option of options">
 
       <label style="font-size: 16px; padding-bottom: .3rem;"
         [ngClass]="{'color-checked':answeroptionid ==option.answerChoiceId}">
         <input type="radio"  class="regular-radio" name="{{option.issueQuestionId}}" [(ngModel)]="answeroptionid"
-          (change)="onChange(option,'Radio')" value="{{option.answerChoiceId}}"> {{option.answerText}}
+          (change)="onChange(option,'Radio')" value="{{option.answerChoiceId}}" [disabled]="columnDisable"> {{option.answerText}}
       </label> <br>
       <div *ngIf="option.isShow">
         <div *ngFor="let ans of option.subAnswerList" style="padding-left: 10px;">
@@ -20,7 +21,7 @@
           <label style="font-size: 16px; padding-bottom: .3rem;"
             [ngClass]="{'color-checked':option.subAnswerText ==ans.nestedAnswerChoiceId}">
             <input type="radio" class="regular-radio" name="{{ans.answerHeadId}}" [(ngModel)]="option.subAnswerText"
-              (change)="onChange(ans,'Submenu')" value="{{ans.nestedAnswerChoiceId}}"> {{ans.answerText}}
+              (change)="onChange(ans,'Submenu')" value="{{ans.nestedAnswerChoiceId}}" [disabled]="columnDisable"> {{ans.answerText}}
           </label> <br>
           <div *ngIf="ans.subChoiceOtherOption" class="col-md-5">
             <input type="text" [(ngModel)]="ans.remarks" class="form-control">
@@ -30,7 +31,7 @@
         </div>
       </div>
     </div>
-
+  
   </div>
 
 
@@ -39,7 +40,7 @@
 
       <label style="font-size: 16px; padding-bottom: .3rem;" [ngClass]="{'color-checked':option.isChecked}">
         <input type="checkbox" name="{{option.issueQuestionId}}" [(ngModel)]="option.isChecked" class="regular-checkbox"
-          (change)="onChange(option,'Check')"> {{option.answerText}}
+          (change)="onChange(option,'Check')" [disabled]="columnDisable"> {{option.answerText}}
       </label> <br>
       <div *ngIf="option.isShow">
 
@@ -48,7 +49,7 @@
           <label style="font-size: 16px; padding-bottom: .3rem;"
             [ngClass]="{'color-checked':option.subAnswerText ==ans.nestedAnswerChoiceId}">
             <input type="radio" class="regular-radio" name="{{ans.answerHeadId}}" (change)="onChange(ans,'Submenu')"
-              [(ngModel)]="option.subAnswerText" value="{{ans.nestedAnswerChoiceId}}"> {{ans.answerText}}
+              [(ngModel)]="option.subAnswerText" value="{{ans.nestedAnswerChoiceId}}" [disabled]="columnDisable"> {{ans.answerText}}
 
           </label> <br>
 
@@ -59,11 +60,11 @@
     </div>
   </div>
   <div class="check" *ngSwitchCase="'Text Box'">
-    <input type="text" [(ngModel)]="anstext" class="form-control">
+    <input type="text" [(ngModel)]="anstext" class="form-control" [disabled]="columnDisable">
   </div>
   <div class="texarea" *ngSwitchCase="'Text Area'">
 
-    <textarea class="form-control" rows="10" [(ngModel)]="comments" style="width: 50%;"  (change)="onChange(comments,'Text Area')"></textarea>
+    <textarea class="form-control" rows="10" [(ngModel)]="comments" style="width: 95%;"  (change)="onChange(comments,'Text Area')" [disabled]="columnDisable"></textarea>
 
   </div>
 

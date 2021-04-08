@@ -18,6 +18,8 @@ export class ReferralListComponent implements OnInit {
   referralList: any[] = [];
   app_user_role: string;
   isClinician: boolean = false;
+  modalOption: NgbModalOptions = {};
+
   isOrgAdmin: boolean = false;
   noRecordLabel: string;
   public currentpage: any;
@@ -28,6 +30,7 @@ export class ReferralListComponent implements OnInit {
   constructor(
     private referralservice: ReferralService,
     private userService: UserService,
+     private modalService: NgbModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
     private modalService: NgbModal,
     private notifier: NotifierService
@@ -61,6 +64,17 @@ export class ReferralListComponent implements OnInit {
           this.referralList = info;
         }
       }
+  }
+
+
+  open() {
+    this.modalOption.backdrop = 'static';
+    this.modalOption.keyboard = false;
+    this.modalOption.size = 'lg';
+    this.modalOption.windowClass = 'invitestyle';
+    const dialogRef = this.modalService.open(AddReferralComponent, this.modalOption);
+    // dialogRef.componentInstance.data = { participantId: this.patientId, caseId: 0 };
+    dialogRef.result.then((result) => {
     });
   }
 

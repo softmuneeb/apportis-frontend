@@ -54,10 +54,12 @@
         }
     }
 
-
-
-
     .question-label{
         padding-left: 30px;
     }
+
+    ::ng-deep .modalstyle .modal-lg{
+        height: 500px!important;
+      
+      }
     

@@ -1,0 +1,199 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { Constants } from 'src/app/app.constants';
+import { ReferralService } from '../referral.service';
+
+@Component({
+  selector: 'app-view-referral',
+  templateUrl: './view-referral.component.html',
+  styleUrls: ['./view-referral.component.css']
+})
+export class ViewReferralComponent implements OnInit {
+
+  constructor(private route: ActivatedRoute,private referralservice : ReferralService) { }
+  referralId: number = 0;
+  userDoclist: any[] = [];
+  dob: any;
+  delete_content_name: string;
+  userId: any = 0;
+  countylist: any;
+  county: number;
+  Defaultcaseid: number;
+  newCaseQuestions: any[] = [];
+  GeneralQuestions: any[] = [];
+  is_general_answered: boolean = false;
+  question_answer: any[] = [];
+  is_others_choice: boolean = false;
+  othersReason: any;
+
+  profileimgurl: string;
+  is_image_available: boolean = false;
+  deleteConfirm: boolean = false;
+  itemTobeDeleted: any;
+  tabType: string;
+  last_element_call: boolean = true
+  //general-tab
+  general_question_answer: any[] = [];
+
+  general_is_answered: boolean = false;
+  is_gen_others_choice: boolean = false;
+  GenothersReason: any;
+  generaltabClicked: boolean = false;
+  infotabClicked: boolean = false;
+  doctabClicked: boolean = false;
+  fullName: string;
+  age: string;
+  //ForTopmenu
+  username: string;
+  isCaseManagement: boolean = false;
+  topMenuprofileImageUrl: string;
+  role: string;
+  orgLogoImageUrl: string
+  public currentpage: any;
+  referralInfo:any;
+  ShowDetails:boolean=false;
+  ngOnInit(): void {
+
+    this.route.params.subscribe(params => {
+      this.referralId = params['referralId'];
+      if (this.referralId > 0) {
+        this.getReferralOuestions();
+        this.getReferalInfo();
+      }
+
+    })
+
+  }
+
+  getReferalInfo(){
+    this.referralservice.referralInfo(this.referralId).subscribe((info: any) => {
+
+      if (info) {
+        this.referralInfo=info;
+        console.log("info",info)
+
+      }
+    });
+  }
+
+  getReferralOuestions(){
+    this.referralservice.getReferralOuestions(this.referralId).subscribe((info: any) => {
+
+      if (info) {
+        this.GeneralQuestions = info;
+        if (this.newCaseQuestions.length > 0) {
+          this.is_general_answered = true;
+        }
+        //  Below foreach for save allready answered questions to question_answer array  
+        //elementanswer== 0 means ,question have multipile answers(checkbox type)
+        //elementanswer= null means ,question not answered(client created cases)
+
+        this.GeneralQuestions.forEach(element => {
+          if (element.answer != null && element.answer != "") {
+            if (element.answer == 0) {
+              let index = 0; // index of checkbox answerlist
+              element.checkboxAnswerChoiceIdList.forEach(obj => {
+
+                var sub_found = element.answerChoice.find(ele => ele.answerChoiceId == obj);
+                var a
+                if (sub_found && sub_found.isShow && sub_found.subAnswerId > 0) {
+                  a = { answer: element.answer, 'answerChoiceId': obj, 'answerText': element.checkboxAnswerTextList[index], 'issueQuestionId': element.issueQuestionId, 'remarks': element.checkboxRemarkList[index], 'isChecked': true, 'subAnswerId': sub_found.subAnswerId, isSublevel: true }
+
+                }
+                else {
+                  a = { answer: element.answer, 'answerChoiceId': obj, 'answerText': element.checkboxAnswerTextList[index], 'issueQuestionId': element.issueQuestionId, 'remarks': element.checkboxRemarkList[index], 'isChecked': true }
+
+                }
+                this.general_question_answer.push(a);
+                index++;
+              });
+              this.general_is_answered = true
+
+            } else {
+              var sub_found = element.answerChoice.find(ele => ele.answerChoiceId == element.answer);
+              var arr
+              if (sub_found && sub_found.isShow && sub_found.subAnswerId > 0) {
+                if (sub_found.subAnswerString == Constants.Other) {
+                  arr = {
+                    answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks, 'subAnswerId': sub_found.subAnswerId,
+                    isSublevel: true, 'subAnswerString': sub_found.subAnswerString, 'subAnswerRemarks': sub_found.subAnswerRemarks
+                  }
+
+                }
+                else {
+                  arr = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks, 'subAnswerId': sub_found.subAnswerId, isSublevel: true }
+
+                }
+
+              }
+              else {
+                arr = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks }
+
+              }
+              this.general_question_answer.push(arr);
+            }
+
+            this.general_is_answered = true
+
+          }
+
+
+        });
+
+        // below code for question type radio buttons answer binding
+        if (this.GeneralQuestions[0].questiontypeCd == Constants.RadioButtonType) {
+
+          var qid = this.GeneralQuestions[0].issueQuestionId;
+
+          var found = this.general_question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
+
+          if (!found) {
+            this.is_gen_others_choice = false;
+          }
+
+          if (!found) {
+
+            found = this.general_question_answer.find(ele => ele.issueQuestionId == qid);
+          }
+          const index = this.general_question_answer.indexOf(found)
+          if (this.general_question_answer[index].remarks != "" && this.general_question_answer[index].answerText == Constants.Other) {
+
+            this.is_gen_others_choice = true;
+            this.GenothersReason = this.general_question_answer[index].remarks;
+          }
+          else {
+            this.is_gen_others_choice = false;
+
+          }
+
+
+
+        }
+        //Question type CheckBox, answer binding
+        else if (this.GeneralQuestions[0].questiontypeCd == Constants.CheckBoxQuestion) {
+
+          var question_id = this.GeneralQuestions[0].issueQuestionId;
+          var other_found = this.general_question_answer.find(ele => ele.issueQuestionId == question_id && ele.answerText == Constants.Other);
+
+          if (other_found) {
+            this.is_gen_others_choice = true;
+            this.GenothersReason = other_found.remarks;
+          }
+
+        }
+
+
+     
+     
+        this.ShowDetails=true;
+      }
+      //
+
+
+
+    })
+
+ 
+  }
+  
+}

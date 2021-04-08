@@ -1,8 +1,10 @@
 import { Component, ElementRef, Input, OnInit } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup } from '@angular/forms';
 import { Router } from '@angular/router';
+import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
+import { Role } from 'src/app/common';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { SignUpInfo } from 'src/app/login/signup/SignupInfo';
 import { OrgService } from 'src/app/organization/org.service';
@@ -27,6 +29,10 @@ export class AddReferralComponent implements OnInit {
   othersReason: any;
   all_answered: boolean;
   appUserdata:any;
+  referalTypeOthers:boolean=false;
+  referralTypeOthersCode:number;
+  MyselfTypeCode:number;
+
   constructor(  
      private fb: FormBuilder
     , private userService: UserService
@@ -35,7 +41,8 @@ export class AddReferralComponent implements OnInit {
     , private orgservice: OrgService
     , private referralService: ReferralService
     , private elementRef: ElementRef
-    , private orgspecificpipe: TranslateOrgSpecificPipe
+    , private orgspecificpipe: TranslateOrgSpecificPipe,
+    public activeModal: NgbActiveModal
     ) { }
     signupForm: FormGroup;
   signupInfo: referralModel = new referralModel();
@@ -48,7 +55,7 @@ export class AddReferralComponent implements OnInit {
   orgid: number;
 referralTypes:any[]=[];
 studentList:any[]=[];
-
+gradeList:any[]=[];
 is_others_choice: boolean = false;
 question_array_length: number;
 count: number;
@@ -56,20 +63,22 @@ is_last_que: boolean = false;
 is_prev_but: boolean = true;
 prev_clicked: boolean = false;
 is_answered: boolean = false;
-
-
+role:string;
+hidePatientList:boolean=false;
   ngOnInit(): void {
         //Formbuilder Init Form
         this.signupForm = this.fb.group({
           'location': new FormControl(this.signupInfo.location_id,),
           'client': new FormControl(this.signupInfo.client_id, ),
           'whoamireferring': new FormControl(this.signupInfo.referred_by_cd, ),
+          'others': new FormControl(this.signupInfo.others, ),
+          'grade': new FormControl(this.signupInfo.studentGrade, ),
 
         })
-
+this.getuserDetails();
         this.orgDetails();
-        this.getReferralTypes();
         this.GetclinicList();
+        this.getStudentgradelist();
     // this.case_question_block = this.elementRef.nativeElement.querySelector('.case-question-div');
     this.signup_form_block = this.elementRef.nativeElement.querySelector('.signup-form-div');
 
@@ -102,9 +111,51 @@ console.log("this.cli",data);
     this.referralService.getReferralTypes().subscribe(
       (data: any) => {
         if(data){
-          this.referralTypes=data;
+          
+         var found = data.filter(obj => obj.value == Constants.Other);
+         this.referralTypeOthersCode=found[0].codeId;
+         var Myselfound = data.filter(obj => obj.value == Constants.Myself);
+         this.MyselfTypeCode=Myselfound[0].codeId;
+if(this.role != Role.Participants && this.role  !=  Role.Patient )
+         this.referralTypes  =data.filter(obj => obj.value != Constants.Myself);
+
+        }
+        else{
+          this.referralTypes  =data;
         }
       });
+
+  }
+
+  public getStudentgradelist(){
+    this.referralService.getStudentgradelist().subscribe(
+      (data: any) => {
+        if(data){
+          
+          this.gradeList=data;
+
+        }
+      });
+
+  }
+
+
+  referralTypechange(event){
+    debugger;
+    if(event.value == this.referralTypeOthersCode){
+      this.referalTypeOthers=true;
+    }
+    else{
+      this.referalTypeOthers=false;;
+
+    }
+    if(event.value == this.MyselfTypeCode){
+
+      this.hidePatientList=true;
+    }
+    else{
+      this.hidePatientList=false;
+    }
 
   }
 
@@ -276,25 +327,6 @@ else{
       }
     });
   }
-
-  // onSubmit() {
-  //   this.submitted = true;
-  //   if (this.signupForm.valid) {
-  //     this.signupInfo.location_id = this.orgid
-  //     this.signupInfo.client_id = this.signupForm.value.;
-  //     this.signupInfo.referred_by_cd = this.signupForm.value.lastName;
-  //     if (this.is_others_check) {
-  //       const found = this.question_answer.find(ele => ele.answerText == Constants.Other);
-  //       const index = this.question_answer.indexOf(found)
-  //       this.question_answer[index].remarks = this.othersReason
-  //     }
-  //     this.signupInfo.questionAndAnswer = this.question_answer
-
-
-  //   }
-  // }
-
-
   ///////////////////////////////////////////
   callFunction() {
     debugger
@@ -331,7 +363,8 @@ else{
       found = this.question_answer.find(ele => ele.issueQuestionId == qid);
     }
     const index = this.question_answer.indexOf(found)
-    if (this.question_answer[index].remarks != "" && this.question_answer[index].answerText == Constants.Other) {
+    debugger;
+    if ( index!=-1&& this.question_answer[index].remarks != "" && this.question_answer[index].answerText == Constants.Other) {
 
 
       this.is_others_choice = true;
@@ -381,9 +414,14 @@ else{
 
     // Next question already answered or not
     qid = this.newCaseQuestions[this.count + 1].issueQuestionId;
-    if(this.newCaseQuestions[this.count + 1].questiontypeCd == Constants.TextAreaType){
-      this.is_answered = true;
+    // if(this.newCaseQuestions[this.count + 1].questiontypeCd == Constants.TextAreaType){
+    //   this.is_answered = true;
  
+    // }
+    debugger;
+    if(!this.newCaseQuestions[this.count + 1].isrequired){
+      this.is_answered = true;
+
     }
 
 
@@ -433,8 +471,16 @@ else{
     this.submitted = true;
     if (this.signupForm.valid) {
       this.signupInfo.location_id = this.signupForm.value.location;
+      if(this.role != Role.Participants && this.role != Role.Patient)
       this.signupInfo.client_id = this.signupForm.value.client;
+      else{
+        this.signupInfo.client_id = this.appUserdata.userId;
+  
+      }
       this.signupInfo.referred_by_cd = this.signupForm.value.whoamireferring;
+      this.signupInfo.remarks = this.signupForm.value.others;
+      this.signupInfo.studentGrade=this.signupForm.value.grade;
+
       // if (this.is_others_check) {
       //   const found = this.question_answer.find(ele => ele.answerText == Constants.Other);
       //   const index = this.question_answer.indexOf(found)
@@ -445,8 +491,7 @@ else{
       this.referralService.saveReferral( this.signupInfo).subscribe(
         (data: any) => {
           if(data){
-            this.router.navigate(['/app/referrals/list']);
-
+this.closeModal();
           }
         });
     
@@ -462,6 +507,22 @@ else{
         }
       });
 
+  }
+
+  getuserDetails(){
+    this.userService.getUserInfo().subscribe(
+      (info: any) => {
+        this.role = info.roles[0];
+        this.appUserdata=info;
+        console.log(this.appUserdata)
+        this.getReferralTypes();
+        
+
+  
+      });
+  }
+  closeModal() {
+    this.activeModal.close('Modal Closed');
   }
 
 }

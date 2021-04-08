@@ -14,6 +14,8 @@ export class OptionControlComponent implements OnInit {
   @Input() comments: string;
   @Input() answeroptionid: number;
   @Input() public nme: string;
+  @Input() public columnDisable: boolean=false;
+
   is_sublevel: boolean = false;
   test: any;
   is_display: boolean = false;

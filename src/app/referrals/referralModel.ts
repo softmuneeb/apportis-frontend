@@ -6,6 +6,8 @@ export class referralModel {
     referred_by_cd:number;
     client_id:number;
     referred_by_id:number;
+    others:string;
+    studentGrade:number;
 
 
 

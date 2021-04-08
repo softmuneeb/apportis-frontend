@@ -641,5 +641,11 @@
   "AssignedReferrals" : "Assigned Referrals",
   "NoReferalForm" : "No referral form found",
   "AssignedSuccess" : "Data assigned success",
-  "WhoAmIReferring":"Who am I referring "
+  "WhoAmIReferring":"Who am I referring ",
+  "PleaseSpecifyReason":"Please Specify Reason",
+  "StudentGrade": "Students Grade",
+  "ReferralFormLabel":"If you are completing this form and you need some assistance you can contact   Mrs. Monticelli at: smonticelli@claymontschools.org or at 740-922-5241",
+  "Referrallabel2":"This form is used to keep track of student referrals to the school counseling office and is kept completely confidential. Referrals can come from parents, teachers, or students  themselves. Please complete the following questions to the best of your abilities. Your counselor may not be able to see you immediately; however, your needs will be addressed as soon as possible.",
+  "Very":"Very",
+  "NotVery":"NotVery"
 }

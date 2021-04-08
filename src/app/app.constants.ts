@@ -100,4 +100,7 @@ export class Constants {
     public static One = "One";
     ///Encrypt and Decrypt key
     public static EncodeKey="Apportis2021";
+    //Referral
+    public static Myself = "Myself";
+
 }
