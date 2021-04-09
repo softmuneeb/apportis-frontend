@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
 import { Role } from 'src/app/common';
@@ -32,7 +33,9 @@ export class ReferralListComponent implements OnInit {
     private userService: UserService,
     private modalService: NgbModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
-    private notifier: NotifierService
+    private notifier: NotifierService,
+    private router: Router, 
+
   ) { }
 
   ngOnInit(): void {
@@ -98,6 +101,13 @@ export class ReferralListComponent implements OnInit {
   viewReferedData(data) {
     console.log('view')
   }
+  viewReferral(referralId){
+   var encryptedCode= this.userService.encryptCode(referralId);
+    this.router.navigate(["/app/referrals/view/",encryptedCode]);
+
+
+  }
+
 
 }
 

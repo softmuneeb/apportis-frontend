@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Constants } from 'src/app/app.constants';
+import { UserService } from 'src/app/user/user.service';
 import { ReferralService } from '../referral.service';
 
 @Component({
@@ -10,7 +11,7 @@ import { ReferralService } from '../referral.service';
 })
 export class ViewReferralComponent implements OnInit {
 
-  constructor(private route: ActivatedRoute,private referralservice : ReferralService) { }
+  constructor(private route: ActivatedRoute, private referralservice: ReferralService, private userservice: UserService) { }
   referralId: number = 0;
   userDoclist: any[] = [];
   dob: any;
@@ -50,12 +51,12 @@ export class ViewReferralComponent implements OnInit {
   role: string;
   orgLogoImageUrl: string
   public currentpage: any;
-  referralInfo:any;
-  ShowDetails:boolean=false;
+  referralInfo: any;
+  ShowDetails: boolean = false;
   ngOnInit(): void {
 
     this.route.params.subscribe(params => {
-      this.referralId = params['referralId'];
+      this.referralId = this.userservice.decryptCode(params['referralId']);
       if (this.referralId > 0) {
         this.getReferralOuestions();
         this.getReferalInfo();
@@ -65,18 +66,18 @@ export class ViewReferralComponent implements OnInit {
 
   }
 
-  getReferalInfo(){
+  getReferalInfo() {
     this.referralservice.referralInfo(this.referralId).subscribe((info: any) => {
 
       if (info) {
-        this.referralInfo=info;
-        console.log("info",info)
+        this.referralInfo = info;
+        console.log("info", info)
 
       }
     });
   }
 
-  getReferralOuestions(){
+  getReferralOuestions() {
     this.referralservice.getReferralOuestions(this.referralId).subscribe((info: any) => {
 
       if (info) {
@@ -183,9 +184,9 @@ export class ViewReferralComponent implements OnInit {
         }
 
 
-     
-     
-        this.ShowDetails=true;
+
+
+        this.ShowDetails = true;
       }
       //
 
@@ -193,7 +194,7 @@ export class ViewReferralComponent implements OnInit {
 
     })
 
- 
+
   }
-  
+
 }

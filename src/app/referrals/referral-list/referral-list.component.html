@@ -41,7 +41,7 @@
               <td>{{obj.firstName}} {{obj.lastName}}</td>
               <td>{{obj.clinicName}}</td>
               <td>
-                <a title="View" class="grid-link mr-2" routerLink="/app/referrals/view/{{obj.referral_id}}">
+                <a title="View" class="grid-link mr-2" (click)="viewReferral(obj.referral_id)">
                   <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true"></i></span>
                 </a>
                 <a title="Delete" class="grid-link" *ngIf="!isOrgAdmin">
@@ -104,8 +104,8 @@
               <td>{{obj.firstName}} {{obj.lastName}}</td>
               <td>{{obj.clinicName}}</td>
               <td>
-                <a title="View" class="grid-link mr-2" routerLink="/app/referrals/view/{{obj.referral_id}}">
-                  <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true"></i></span>
+                <a title="View" class="grid-link mr-2" >
+                  <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true" (click)="viewReferral(obj.referral_id)"></i></span>
                 </a>
                 <a title="Delete" class="grid-link">
                   <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
@@ -142,7 +142,7 @@
               <td>{{obj.firstName}} {{obj.lastName}}</td>
               <td>{{obj.clinicName}}</td>
               <td>
-                <a title="View" class="grid-link mr-2" routerLink="/app/referrals/view/{{obj.referral_id}}">
+                <a title="View" class="grid-link mr-2" (click)="viewReferral(obj.referral_id)">
                   <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true"></i></span>
                 </a>
               </td>
@@ -174,7 +174,7 @@
               <td>{{obj.firstName}} {{obj.lastName}}</td>
               <td>{{obj.clinicName}}</td>
               <td>
-                <a title="View" class="grid-link mr-2" routerLink="/app/referrals/view/{{obj.referral_id}}">
+                <a title="View" class="grid-link mr-2" (click)="viewReferral(obj.referral_id)">
                   <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true"></i></span>
                 </a>
               </td>
