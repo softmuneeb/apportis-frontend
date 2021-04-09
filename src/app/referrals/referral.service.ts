@@ -19,11 +19,9 @@ export class ReferralService {
     return this.http.get(this.baseUrl + '/referral/types/list');
   }
 
-public getStudentgradelist() {
-  return this.http.get(this.baseUrl + '/referral/studentGrade/list');
-}
-
-
+  public getStudentgradelist() {
+    return this.http.get(this.baseUrl + '/referral/studentGrade/list');
+  }
 
   getClinicList() {
     return this.http.get(this.orgApiUrl + "/clinic");
@@ -36,21 +34,19 @@ public getStudentgradelist() {
   saveReferral(referralDetails) {
     return this.http.post(this.baseUrl + "/referral/save", referralDetails);
   }
-getReferralOuestions(referralId) {
-  debugger;
-  return this.http.get(this.baseUrl + '/referral/view/'+referralId);
-}
+  getReferralOuestions(referralId) {
+    return this.http.get(this.baseUrl + '/referral/view/' + referralId);
+  }
 
-referralInfo(referralId) {
-  debugger;
-  return this.http.get(this.baseUrl + '/referral/info/'+referralId);
-}
-  
+  referralInfo(referralId) {
+    return this.http.get(this.baseUrl + '/referral/info/' + referralId);
+  }
+
   public saveAssignedData(data) {
     return this.http.post(this.baseUrl + '/referral/', data);
   }
 
-  public deleteReferralForm(id: number){
+  public deleteReferralForm(id: number) {
     return this.http.delete(this.baseUrl + '/referral?referralId=' + id);
   }
 
