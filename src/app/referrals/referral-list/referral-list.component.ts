@@ -58,7 +58,6 @@ export class ReferralListComponent implements OnInit {
     this.referralList = [];
     this.referralservice.getReferralList(type).subscribe((info: any) => {
       if (info) {
-        console.log("info", info)
         if (info == 'No referal form') {
           this.noRecordLabel = this.orgSpecificPipe.transform("NoReferalForm");
         }
@@ -97,12 +96,11 @@ export class ReferralListComponent implements OnInit {
   }
 
   confirmDelete(data) {
-    console.log('delete')
     this.deleteConfirm = true;
     this.itemTobeDeleted = data;
   }
 
-  delete() {console.log(this.itemTobeDeleted,'item')
+  delete() {
     this.referralservice.deleteReferralForm(this.itemTobeDeleted.referral_id).subscribe(
       (data: any) => {
         this.getReferralList('ReferalList');
@@ -116,14 +114,10 @@ export class ReferralListComponent implements OnInit {
     this.deleteConfirm = false;
   }
 
-  viewReferedData(data) {
-    console.log('view')
-  }
+ 
   viewReferral(referralId) {
     var encryptedCode = this.userService.encryptCode(referralId);
     this.router.navigate(["/app/referrals/view/", encryptedCode]);
-
-
   }
 
 
