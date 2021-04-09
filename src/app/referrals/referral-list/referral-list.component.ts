@@ -20,7 +20,7 @@ export class ReferralListComponent implements OnInit {
   referralList: any[] = [];
   app_user_role: string;
   isClinician: boolean = false;
-
+  searchText: any;
   isOrgAdmin: boolean = false;
   noRecordLabel: string;
   public currentpage: any;
@@ -55,6 +55,7 @@ export class ReferralListComponent implements OnInit {
   }
 
   getReferralList(type: string) {
+    this.searchText = "";
     this.referralList = [];
     this.referralservice.getReferralList(type).subscribe((info: any) => {
       if (info) {

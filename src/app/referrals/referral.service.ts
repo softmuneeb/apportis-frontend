@@ -50,4 +50,8 @@ export class ReferralService {
     return this.http.delete(this.baseUrl + '/referral?referralId=' + id);
   }
 
+  public getClinicianReferralList(){
+    return this.http.get(this.baseUrl + '/referral/clinicianReferalList');
+  }
+
 }

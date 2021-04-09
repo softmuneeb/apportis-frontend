@@ -659,5 +659,7 @@
     "ReferralFormDeletedMessage": "Referral form has been deleted!",
     "ViewReferral": "View Referral Form",
     "Student": "Student",
+    "NewReferrals" : "New Referrals",
+    "ViewAll" : "View All",
     "Grade": "Grade"
 }

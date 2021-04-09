@@ -1,0 +1,11 @@
+
+.grid-namecol{
+    color: var(--btn-apportis-secondary);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.grid-td{
+    font-size: 15px;
+}
