@@ -36,7 +36,7 @@ export class ReferralListComponent implements OnInit {
     private modalService: NgbModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
     private notifier: NotifierService,
-    private router: Router, 
+    private router: Router,
 
   ) { }
 
@@ -58,7 +58,7 @@ export class ReferralListComponent implements OnInit {
     this.referralList = [];
     this.referralservice.getReferralList(type).subscribe((info: any) => {
       if (info) {
-        console.log("info",info)
+        console.log("info", info)
         if (info == 'No referal form') {
           this.noRecordLabel = this.orgSpecificPipe.transform("NoReferalForm");
         }
@@ -119,9 +119,9 @@ export class ReferralListComponent implements OnInit {
   viewReferedData(data) {
     console.log('view')
   }
-  viewReferral(referralId){
-   var encryptedCode= this.userService.encryptCode(referralId);
-    this.router.navigate(["/app/referrals/view/",encryptedCode]);
+  viewReferral(referralId) {
+    var encryptedCode = this.userService.encryptCode(referralId);
+    this.router.navigate(["/app/referrals/view/", encryptedCode]);
 
 
   }

@@ -60,7 +60,7 @@
 
                     </div>
                 </div>
-     
+
 
                 <div class="row">
                     <div class="col-md-4 form-group required">
@@ -91,7 +91,7 @@
                     </div>
                 </div>
 
-                <div class="row" style="padding-top: 10px; padding-bottom: 10px; font-size: 14px;" >
+                <div class="row" style="padding-top: 10px; padding-bottom: 10px; font-size: 14px;">
                     <div class="col-md-12">
                         {{ 'ReferralFormLabel' | translateOrgSpecific}}
                     </div>
@@ -136,14 +136,15 @@
                             {{ans.issueCategoryName}}
 
                         </div>
-                        <div >
-                            <label class="question-label  "> {{ans.questionText}}   <label *ngIf="ans.isrequired" style="color: red;"> *</label></label>
+                        <div>
+                            <label class="question-label  "> {{ans.questionText}} <label *ngIf="ans.isrequired"
+                                    style="color: red;"> *</label></label>
 
                         </div>
 
                         <div style="padding-left: 18px;" *ngIf="ans.questionText == 'How urgent is the issue?'">
                             <label>
-                                
+
                                 {{ 'NotVery' | translateOrgSpecific}}
 
                             </label>
@@ -155,7 +156,7 @@
                             <label>
                                 {{ 'Very' | translateOrgSpecific}}
 
-                                
+
                             </label>
                         </div>
 

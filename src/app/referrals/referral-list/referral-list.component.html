@@ -48,7 +48,7 @@
                   <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
                       (click)="confirmDelete(obj)"></i></span>
                 </a>
-                
+
               </td>
               <td>
                 <button class="btn btn-apportis-tertiary btn-sm grid-btn" *ngIf="isOrgAdmin"
@@ -69,7 +69,7 @@
   </div>
 </div>
 
-                 
+
 
 <div *ngIf="isClinician">
   <ul class="nav nav-tabs" id="myTab" role="tablist">
@@ -104,8 +104,9 @@
               <td>{{obj.firstName}} {{obj.lastName}}</td>
               <td>{{obj.clinicName}}</td>
               <td>
-                <a title="View" class="grid-link mr-2" >
-                  <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true" (click)="viewReferral(obj.referral_id)"></i></span>
+                <a title="View" class="grid-link mr-2">
+                  <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true"
+                      (click)="viewReferral(obj.referral_id)"></i></span>
                 </a>
                 <a title="Delete" class="grid-link">
                   <span class="grid-icon"><i class="fas fa-trash" aria-hidden="true"
@@ -193,7 +194,6 @@
     </div>
   </div>
 </div>
-
 
 
 

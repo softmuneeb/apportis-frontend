@@ -28,7 +28,7 @@ export class AssignReferralComponent implements OnInit {
     private orgSpecificPipe: TranslateOrgSpecificPipe,
     private userservices: UserService,
 
-    ) { }
+  ) { }
 
   ngOnInit(): void {
     this.getClinicList();
@@ -54,9 +54,9 @@ export class AssignReferralComponent implements OnInit {
   }
 
   onSubmit() {
-var encryptedCode= this.userservices.encryptCode(this.data.referral_id);
+    var encryptedCode = this.userservices.encryptCode(this.data.referral_id);
 
-    let assigndata = { clinicianId: this.clinicians, referralId: this.data.referral_id, clientName: this.data.firstName + " " + this.data.lastName,encryptReferralId : encryptedCode}
+    let assigndata = { clinicianId: this.clinicians, referralId: this.data.referral_id, clientName: this.data.firstName + " " + this.data.lastName, encryptReferralId: encryptedCode }
     this.referralservice.saveAssignedData(assigndata).subscribe((info: any) => {
       if (info) {
         this.notifier.notify("success", this.orgSpecificPipe.transform("AssignedSuccess"));

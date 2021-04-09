@@ -10,8 +10,9 @@
                 <label class="control-label label-page" for="title">{{ 'Clinic' | translateOrgSpecific }}</label>
             </div>
             <div class="col-md-8 form-group">
-                <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId"  #clinic="ngModel" name="clinic" required
-                    [fields]="{ text: 'clinicName', value: 'clinicId' }" (change)="getClinicianList($event.itemData.clinicId)">
+                <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId" #clinic="ngModel" name="clinic"
+                    required [fields]="{ text: 'clinicName', value: 'clinicId' }"
+                    (change)="getClinicianList($event.itemData.clinicId)">
                 </ejs-dropdownlist>
             </div>
         </div>
