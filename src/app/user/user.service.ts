@@ -445,6 +445,9 @@ export class UserService {
   return decrypted.toString(CryptoJS.enc.Utf8);
 }
 
- 
+decode(value:string) {
+  return this.http.get(this.userApiUrl + "/decode/?value=" + value);
+}
+
 
 }

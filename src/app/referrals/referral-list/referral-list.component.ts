@@ -116,8 +116,7 @@ export class ReferralListComponent implements OnInit {
 
  
   viewReferral(referralId) {
-    var encryptedCode = this.userService.encryptCode(referralId);
-    this.router.navigate(["/app/referrals/view/", encryptedCode]);
+    this.router.navigate(["/app/referrals/view/", referralId]);
   }
 
 

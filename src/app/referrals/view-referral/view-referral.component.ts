@@ -56,12 +56,15 @@ export class ViewReferralComponent implements OnInit {
   ngOnInit(): void {
 
     this.route.params.subscribe(params => {
-      this.referralId = this.userservice.decryptCode(params['referralId']);
-      if (this.referralId > 0) {
-        this.getReferralOuestions();
-        this.getReferalInfo();
+      if(params['referralId']!=undefined && params['referralId'] !=null){
+        this.userservice.decode(params['referralId']).subscribe(data=>{
+          this.referralId = Number(data);
+          if (this.referralId > 0) {
+            this.getReferralOuestions();
+            this.getReferalInfo();
+          }
+        })
       }
-
     })
 
   }
