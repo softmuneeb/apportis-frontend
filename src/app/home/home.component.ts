@@ -332,6 +332,14 @@ export class HomeComponent implements OnInit {
           else if (userInfo.roles[i] == Constants.Cliadmin && item.label == "Appointments" && userInfo.isCaseManagement) {
             return null
           }
+          else if(item.label == _this.translateOrgSpecific.transform("Tools")){
+            if(_this.isEnableReferal == true){
+              return item
+            }
+            else{
+              return null;
+            }
+          }
           else {
             return item;
           }
@@ -829,6 +837,12 @@ this.role=roleName;
       { label: this.translateOrgSpecific.transform("WaitingRoom"), faIcon: 'fas fa-user-friends', link: '/app/waitingroom', role: Role.Clinician + Role.CaseManager +Role.SocialWorker },
       { label: this.translateOrgSpecific.transform("Families"), faIcon: 'fas fa-home', link: '/app/family/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.SocialWorker},
       { label: this.translateOrgSpecific.transform("Clients"), faIcon: 'fas fa-users', link: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager + Role.LocationAdmin+ Role.SocialWorker },
+      {
+        label: this.translateOrgSpecific.transform("Tools"), faIcon: 'fas fa-tools', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff
+        , items: [
+          { label: this.translateOrgSpecific.transform("ReferalForms"), faIcon: 'fab fa-wpforms', link: '/app/referrals/list', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff }
+        ]
+      },
       { label: this.translateOrgSpecific.transform("Announcements"), faIcon: 'fas fa fa-bullhorn', link: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
       { label: this.translateOrgSpecific.transform("AppointmentTypes"), faIcon: 'fas fa-map-marker', link: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
       { label: this.translateOrgSpecific.transform("WaitingRoom"), faIcon: 'fas fa-user-check', link: this.is_caa ? '/app/checkin/checkin-casemangmnt' : '/app/checkin', role: Role.Patient + Role.Participants  },
@@ -841,14 +855,14 @@ this.role=roleName;
 
       
     ];
-    if(this.isEnableReferal){
-      this.allMenuItems.push({
-        label: this.translateOrgSpecific.transform("Tools"), faIcon: 'fas fa-chart-bar', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family
-        , items: [
-          { label: this.translateOrgSpecific.transform("ReferalForms"), faIcon: 'fas fa-user-plus', link: '/app/referrals/list', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family }
-        ]
-      })
-    }
+    // if(this.isEnableReferal){
+    //   this.allMenuItems.push({
+    //     label: this.translateOrgSpecific.transform("Tools"), faIcon: 'fas fa-tools', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff
+    //     , items: [
+    //       { label: this.translateOrgSpecific.transform("ReferalForms"), faIcon: 'fab fa-wpforms', link: '/app/referrals/list', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff }
+    //     ]
+    //   })
+    // }
     
     if (this.is_enable_covid_tracking) {
       this.allMenuItems.push(

@@ -50,4 +50,8 @@ referralInfo(referralId) {
     return this.http.post(this.baseUrl + '/referral/', data);
   }
 
+  public deleteReferralForm(id: number){
+    return this.http.delete(this.baseUrl + '/referral?referralId=' + id);
+  }
+
 }

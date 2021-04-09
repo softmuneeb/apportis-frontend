@@ -27,6 +27,8 @@ export class ReferralListComponent implements OnInit {
   public direct_currentpage: any;
   public assigned_CurrentPage: any;
   modalOption: NgbModalOptions = {};
+  deleteConfirm: boolean = false;
+  itemTobeDeleted: any;
 
   constructor(
     private referralservice: ReferralService,
@@ -96,6 +98,22 @@ export class ReferralListComponent implements OnInit {
 
   confirmDelete(data) {
     console.log('delete')
+    this.deleteConfirm = true;
+    this.itemTobeDeleted = data;
+  }
+
+  delete() {console.log(this.itemTobeDeleted,'item')
+    this.referralservice.deleteReferralForm(this.itemTobeDeleted.referral_id).subscribe(
+      (data: any) => {
+        this.getReferralList('ReferalList');
+        this.notifier.notify('success', this.orgSpecificPipe.transform("ReferralFormDeletedMessage"))
+        this.deleteConfirm = false;
+      }
+    )
+  }
+
+  cancelDelete() {
+    this.deleteConfirm = false;
   }
 
   viewReferedData(data) {
