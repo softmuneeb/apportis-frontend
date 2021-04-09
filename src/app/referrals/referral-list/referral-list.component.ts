@@ -72,8 +72,6 @@ export class ReferralListComponent implements OnInit {
     });
   }
 
-
-
   open() {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
@@ -82,8 +80,6 @@ export class ReferralListComponent implements OnInit {
     const dialogRef = this.modalService.open(AddReferralComponent, this.modalOption);
     dialogRef.result.then((result) => {
       this.getReferralList('ReferalList');
-
-
     });
   }
 
@@ -104,7 +100,6 @@ export class ReferralListComponent implements OnInit {
   }
 
   delete() {
-    console.log(this.itemTobeDeleted, 'item')
     this.referralservice.deleteReferralForm(this.itemTobeDeleted.referral_id).subscribe(
       (data: any) => {
         this.getReferralList('ReferalList');
@@ -118,7 +113,6 @@ export class ReferralListComponent implements OnInit {
     this.deleteConfirm = false;
   }
 
- 
   viewReferral(referralId) {
     this.router.navigate(["/app/referrals/view/", referralId]);
   }

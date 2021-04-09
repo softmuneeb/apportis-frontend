@@ -6,7 +6,6 @@ import { ReferralService } from 'src/app/referrals/referral.service';
 import { UserService } from 'src/app/user/user.service';
 import { Constants } from 'src/app/app.constants';
 import { OrgService } from 'src/app/organization/org.service';
-declare var $: any;
 
 @Component({
   selector: 'app-clinician-dashboard',
@@ -18,8 +17,8 @@ export class ClinicianDashboardComponent implements OnInit {
   announcementList: AnnouncementInfo[];
   noAvailAnnouncement: boolean;
   referralList: any[] = [];
-  
-  constructor(private announcementService: AnnouncementService, 
+
+  constructor(private announcementService: AnnouncementService,
     private router: Router,
     private userService: UserService,
     private referralservice: ReferralService,
@@ -28,7 +27,7 @@ export class ClinicianDashboardComponent implements OnInit {
   ngOnInit() {
     this.getOrgType();
     this.getAnnouncementList();
-    
+
   }
 
   getOrgType() {
@@ -58,9 +57,8 @@ export class ClinicianDashboardComponent implements OnInit {
     )
   }
 
-  onClickReferal(obj){
-    var encryptedCode = this.userService.encryptCode(obj.referral_id);
-    this.router.navigate(["/app/referrals/view/", encryptedCode]);
+  onClickReferal(obj) {
+    this.router.navigate(["/app/referrals/view/", obj.encode_referral_id]);
   }
 
 }
