@@ -9,11 +9,13 @@
   <div class="radio" *ngSwitchCase="'Radio Buttons'">
 
     <div *ngFor="let option of options">
+      <!-- <div *ngFor="let option of options" [ngClass]="{'horz-radio':horzColumn}" > -->
 
       <label style="font-size: 16px; padding-bottom: .3rem;"
         [ngClass]="{'color-checked':answeroptionid ==option.answerChoiceId}">
-        <input type="radio"  class="regular-radio" name="{{option.issueQuestionId}}" [(ngModel)]="answeroptionid"
-          (change)="onChange(option,'Radio')" value="{{option.answerChoiceId}}" [disabled]="columnDisable"> {{option.answerText}}
+        <input type="radio" class="regular-radio" name="{{option.issueQuestionId}}" [(ngModel)]="answeroptionid"
+          (change)="onChange(option,'Radio')" value="{{option.answerChoiceId}}" [disabled]="columnDisable">
+        {{option.answerText}}
       </label> <br>
       <div *ngIf="option.isShow">
         <div *ngFor="let ans of option.subAnswerList" style="padding-left: 10px;">
@@ -21,7 +23,8 @@
           <label style="font-size: 16px; padding-bottom: .3rem;"
             [ngClass]="{'color-checked':option.subAnswerText ==ans.nestedAnswerChoiceId}">
             <input type="radio" class="regular-radio" name="{{ans.answerHeadId}}" [(ngModel)]="option.subAnswerText"
-              (change)="onChange(ans,'Submenu')" value="{{ans.nestedAnswerChoiceId}}" [disabled]="columnDisable"> {{ans.answerText}}
+              (change)="onChange(ans,'Submenu')" value="{{ans.nestedAnswerChoiceId}}" [disabled]="columnDisable">
+            {{ans.answerText}}
           </label> <br>
           <div *ngIf="ans.subChoiceOtherOption" class="col-md-5">
             <input type="text" [(ngModel)]="ans.remarks" class="form-control">
@@ -31,7 +34,7 @@
         </div>
       </div>
     </div>
-  
+
   </div>
 
 
@@ -49,7 +52,8 @@
           <label style="font-size: 16px; padding-bottom: .3rem;"
             [ngClass]="{'color-checked':option.subAnswerText ==ans.nestedAnswerChoiceId}">
             <input type="radio" class="regular-radio" name="{{ans.answerHeadId}}" (change)="onChange(ans,'Submenu')"
-              [(ngModel)]="option.subAnswerText" value="{{ans.nestedAnswerChoiceId}}" [disabled]="columnDisable"> {{ans.answerText}}
+              [(ngModel)]="option.subAnswerText" value="{{ans.nestedAnswerChoiceId}}" [disabled]="columnDisable">
+            {{ans.answerText}}
 
           </label> <br>
 
@@ -64,9 +68,10 @@
   </div>
   <div class="texarea" *ngSwitchCase="'Text Area'">
 
-    <textarea class="form-control" rows="10" [(ngModel)]="comments" style="width: 95%;"  (change)="onChange(comments,'Text Area')" [disabled]="columnDisable"></textarea>
+    <textarea class="form-control" rows="7" [(ngModel)]="comments" style="width: 95%;"
+      (change)="onChange(comments,'Text Area')" [disabled]="columnDisable"></textarea>
 
   </div>
 
-  
+
 </div>

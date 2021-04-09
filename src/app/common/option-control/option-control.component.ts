@@ -11,10 +11,11 @@ export class OptionControlComponent implements OnInit {
   @Input() type: string;
   @Input() options: any = [];
   @Input() anstext: string;
-  @Input() comments: string;
+  @Input() comments: string = "";
   @Input() answeroptionid: number;
   @Input() public nme: string;
-  @Input() public columnDisable: boolean=false;
+  @Input() public columnDisable: boolean = false;
+  @Input() public horzColumn: boolean = false;
 
   is_sublevel: boolean = false;
   test: any;
@@ -23,6 +24,8 @@ export class OptionControlComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {
+    debugger;
+    this.comments;
     this.answeroptionid
   }
 

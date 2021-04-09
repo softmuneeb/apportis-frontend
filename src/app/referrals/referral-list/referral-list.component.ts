@@ -79,8 +79,10 @@ export class ReferralListComponent implements OnInit {
     this.modalOption.size = 'lg';
     this.modalOption.windowClass = 'invitestyle';
     const dialogRef = this.modalService.open(AddReferralComponent, this.modalOption);
-    // dialogRef.componentInstance.data = { participantId: this.patientId, caseId: 0 };
     dialogRef.result.then((result) => {
+      this.getReferralList('ReferalList');
+
+
     });
   }
 
@@ -101,6 +103,7 @@ export class ReferralListComponent implements OnInit {
   }
 
   delete() {
+    console.log(this.itemTobeDeleted, 'item')
     this.referralservice.deleteReferralForm(this.itemTobeDeleted.referral_id).subscribe(
       (data: any) => {
         this.getReferralList('ReferalList');

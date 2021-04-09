@@ -93,7 +93,14 @@
 
                 <div class="row" style="padding-top: 10px; padding-bottom: 10px; font-size: 14px;">
                     <div class="col-md-12">
-                        {{ 'ReferralFormLabel' | translateOrgSpecific}}
+                        <label for=""> {{ 'ReferralFormLabel' | translateOrgSpecific}}
+                            <label style="font-weight: bold; margin-right: 5px;"> {{ 'ReferralLabelEmail' |
+                                translateOrgSpecific}}</label>
+                            <label> {{ 'Orat' | translateOrgSpecific}}</label>
+                            <label style="font-weight: bold;margin-left: 5px;"> {{ 'ReferralLabelPhone' |
+                                translateOrgSpecific}}</label>
+
+                        </label>
                     </div>
 
                 </div>
@@ -108,16 +115,19 @@
             </div>
 
             <div class="modal-footer">
-                <div class="row">
-                    <div class="col-md-12 " align='right'>
+                <div class="row" style="display: contents;">
+                    <div class="col-md-2">
+                        1 of {{question_array_length + 1}}
+
+                    </div>
+                    <div class="col-md-10 " align='right'>
                         <div>
                             <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary btn-cancel"
                                 type="submit" routerLink="/app/referrals/list">{{ 'Cancel' | translateOrgSpecific
                                 }}</button>
-
+                            <!-- [disabled]="signupForm.invalid" -->
                             <button (click)="ShowQuestionNext()" style="width:100px;display: inline-block;"
-                                [disabled]="signupForm.invalid" class="btn btn-sm btn-apportis-tertiary "
-                                tabindex="6">{{
+                                class="btn btn-sm btn-apportis-tertiary " tabindex="6">{{
                                 'Next' | translateOrgSpecific }}</button>
                         </div>
                     </div>
@@ -143,17 +153,17 @@
                         </div>
 
                         <div style="padding-left: 18px;" *ngIf="ans.questionText == 'How urgent is the issue?'">
-                            <label>
+                            <label style="font-weight: bold;">
 
                                 {{ 'NotVery' | translateOrgSpecific}}
 
                             </label>
                         </div>
-                        <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd"
+                        <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd" []
                             [answeroptionid]=ans.answer (RadioChange)="onChange($event,ans)">
                         </app-option-control>
                         <div *ngIf="ans.questionText == 'How urgent is the issue?'" style="padding-left: 18px;">
-                            <label>
+                            <label style="font-weight: bold;">
                                 {{ 'Very' | translateOrgSpecific}}
 
 
@@ -173,23 +183,32 @@
             </div>
 
         </div>
-        <div class="question-footer" style="display: none">
+        <div class="question-footer" style="display: none; margin-top:6px;margin-bottom: 10px;">
             <div class="modal-footer">
+                <div class="row" style="display: contents;">
+                    <div class="col-md-2">
+                        {{count + 2}} of {{question_array_length + 1}}
 
-                <div class="col-md-12" align="right">
-                    <button class="btn btn-sm btn-apportis-tertiary " type="submit"
-                        style="width: 100px; margin-right: 10px;" (click)="prev()" *ngIf="is_prev_but">{{'Previous' |
-                        translateOrgSpecific}}</button>
-                    <button class="btn btn-sm btn-apportis-tertiary prev-but-gap" type="submit" *ngIf="!is_last_que"
-                        [disabled]="((!is_answered && !prev_clicked) || (is_others_choice  && !othersReason))"
-                        style="width: 100px; margin-right: 10px;" (click)="next()">{{'Next' |
-                        translateOrgSpecific}}</button>
+                    </div>
 
-                    <button class="btn btn-sm btn-apportis-tertiary prev-but-gap   " type="submit" *ngIf="is_last_que"
-                        [disabled]="((!is_answered )|| (is_others_choice  && !othersReason) )"
-                        style="width: 100px; margin-right: 10px;" (click)="submit()">{{'Submit' |
-                        translateOrgSpecific}}</button>
+                    <div class="col-md-10" align="right">
+                        <button class="btn btn-sm btn-apportis-tertiary " type="submit"
+                            style="width: 100px; margin-right: 10px;" (click)="prev()" *ngIf="is_prev_but">{{'Previous'
+                            |
+                            translateOrgSpecific}}</button>
+                        <button class="btn btn-sm btn-apportis-tertiary prev-but-gap" type="submit" *ngIf="!is_last_que"
+                            [disabled]="((!is_answered && !prev_clicked) || (is_others_choice  && !othersReason))"
+                            style="width: 100px; margin-right: 10px;" (click)="next()">{{'Next' |
+                            translateOrgSpecific}}</button>
+
+                        <button class="btn btn-sm btn-apportis-tertiary prev-but-gap   " type="submit"
+                            *ngIf="is_last_que" [disabled]="((!is_answered )|| (is_others_choice  && !othersReason) )"
+                            style="width: 100px; margin-right: 10px;" (click)="submit()">{{'Submit' |
+                            translateOrgSpecific}}</button>
+                    </div>
+
                 </div>
+
             </div>
         </div>
     </form>

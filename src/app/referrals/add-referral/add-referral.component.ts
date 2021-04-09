@@ -57,8 +57,8 @@ export class AddReferralComponent implements OnInit {
   studentList: any[] = [];
   gradeList: any[] = [];
   is_others_choice: boolean = false;
-  question_array_length: number;
-  count: number;
+  question_array_length: number = 0;
+  count: number = 0;
   is_last_que: boolean = false;
   is_prev_but: boolean = true;
   prev_clicked: boolean = false;
@@ -160,7 +160,6 @@ export class AddReferralComponent implements OnInit {
   }
 
   GetDefaultQuestionAnswer(orgid) {
-    debugger;
     this.userService.GetDefaultQuestionAnswer(orgid, true).subscribe((data: any) => {
       this.newCaseQuestions = data;
       this.question_array_length = this.newCaseQuestions.length;
@@ -174,61 +173,12 @@ export class AddReferralComponent implements OnInit {
 
 
   ShowQuestionNext() {
-    // this.case_question_block.style.display = 'block';
     this.signup_form_block.style.display = 'none';
     this.callFunction()
   }
 
-
-
-
-
-  // onChange(event) {
-  //   const qid = event.event.issueQuestionId;
-  //   const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
-  //   if (found) {
-  //     if (event.type == Constants.Radio) {
-  //       this.question_answer.splice(this.question_answer.indexOf(found), 1);
-  //       this.question_answer.push(event.event)
-  //     }
-
-
-  //     else if (event.type == Constants.Check) {
-  //       if (event.event.isChecked) {
-  //         this.question_answer.push(event.event)
-  //         if (event.event.answerText == Constants.Other) {
-  //           this.othersReason="";
-  //         }
-  //       }
-  //       else {
-  //         if (event.event.answerText == Constants.Other) {
-  //           this.is_others_check = false;
-  //         }
-  //         const delFound = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerChoiceId == event.event.answerChoiceId);
-
-  //         var index = this.question_answer.indexOf(delFound);
-  //         this.question_answer.splice(index, 1);
-  //       }
-  //     }
-  //   }
-  //   else {
-  //     this.question_answer.push(event.event)
-  //   }
-  //   const other_found = this.question_answer.find(ele => ele.answerText == Constants.Other);
-  //   if (other_found) {
-  //     this.is_others_check = true;
-  //   }
-  //   else {
-  //     this.is_others_check = false;
-  //   }
-
-  //   this.checkAllQuestionAnswered(this.question_answer.length)
-  // }
   onChange(event, ans) {
-    debugger;
     if (event.type == Constants.TextAreaType) {
-
-
       this.is_answered = true;
       const qid = ans.issueQuestionId;
       const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
@@ -418,7 +368,6 @@ export class AddReferralComponent implements OnInit {
     //   this.is_answered = true;
 
     // }
-    debugger;
     if (!this.newCaseQuestions[this.count + 1].isrequired) {
       this.is_answered = true;
 
@@ -516,9 +465,6 @@ export class AddReferralComponent implements OnInit {
         this.appUserdata = info;
         console.log(this.appUserdata)
         this.getReferralTypes();
-
-
-
       });
   }
   closeModal() {

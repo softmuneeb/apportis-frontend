@@ -650,8 +650,13 @@
     "PleaseSpecifyReason": "Please Specify Reason",
     "DeleteReferralMessage": "Are you sure you want to delete this referral form?",
     "ReferralFormDeletedMessage": "Referral form has been deleted!",
-    "ReferralFormLabel": "If you are completing this form and you need some assistance you can contact   Mrs. Monticelli at: smonticelli@claymontschools.org or at 740-922-5241",
-    "Referrallabel2": "This form is used to keep track of student referrals to the school counseling office and is kept completely confidential. Referrals can come from parents, teachers, or students  themselves. Please complete the following questions to the best of your abilities. Your counselor may not be able to see you immediately; however, your needs will be addressed as soon as possible.",
-    "Very": "Very",
-    "NotVery": "NotVery"
+    "ReferralFormLabel":"If you are completing this form and you need some assistance you can contact   Mrs. Monticelli at: ",
+    "ReferralLabelEmail":"smonticelli@claymontschools.org ",
+    "Orat":"or at",
+     "ReferralLabelPhone": "740-922-5241",    "Referrallabel2":"This form is used to keep track of student referrals to the school counseling office and is kept completely confidential. Referrals can come from parents, teachers, or students  themselves. Please complete the following questions to the best of your abilities. Your counselor may not be able to see you immediately; however, your needs will be addressed as soon as possible."
+,    "Very":"Very",
+    "NotVery":"Not Very",
+    "ViewReferral":"View Referral Form",
+    "Student":"Student",
+    "Grade":"Grade"
 }

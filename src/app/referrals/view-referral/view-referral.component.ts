@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Constants } from 'src/app/app.constants';
 import { UserService } from 'src/app/user/user.service';
 import { ReferralService } from '../referral.service';
@@ -11,7 +11,8 @@ import { ReferralService } from '../referral.service';
 })
 export class ViewReferralComponent implements OnInit {
 
-  constructor(private route: ActivatedRoute, private referralservice: ReferralService, private userservice: UserService) { }
+  constructor(private route: ActivatedRoute, private router: Router
+    , private referralservice: ReferralService, private userservice: UserService) { }
   referralId: number = 0;
   userDoclist: any[] = [];
   dob: any;
@@ -27,32 +28,27 @@ export class ViewReferralComponent implements OnInit {
   is_others_choice: boolean = false;
   othersReason: any;
 
-  profileimgurl: string;
-  is_image_available: boolean = false;
-  deleteConfirm: boolean = false;
-  itemTobeDeleted: any;
-  tabType: string;
-  last_element_call: boolean = true
+
   //general-tab
   general_question_answer: any[] = [];
 
   general_is_answered: boolean = false;
   is_gen_others_choice: boolean = false;
   GenothersReason: any;
-  generaltabClicked: boolean = false;
-  infotabClicked: boolean = false;
-  doctabClicked: boolean = false;
-  fullName: string;
-  age: string;
+
   //ForTopmenu
-  username: string;
-  isCaseManagement: boolean = false;
-  topMenuprofileImageUrl: string;
-  role: string;
-  orgLogoImageUrl: string
-  public currentpage: any;
+
   referralInfo: any;
   ShowDetails: boolean = false;
+  location: any;
+  phone: any;
+  defaultImageUrl: string = "assets/images/profile-icon.png";
+  student: any;
+  grade: any;
+  profileimgurl: string;
+  is_image_available: boolean = false;
+
+
   ngOnInit(): void {
 
     this.route.params.subscribe(params => {
@@ -74,7 +70,14 @@ export class ViewReferralComponent implements OnInit {
 
       if (info) {
         this.referralInfo = info;
-        console.log("info", info)
+        this.student = info.firstName + " " + info.lastName;
+        this.grade = info.studentGradevalue;
+        this.location = info.clinicName;
+        this.profileimgurl = info.imageLink;
+        if (info.imageLink != "") {
+          this.is_image_available = true;
+        }
+        this.phone = info.phone;
 
       }
     });
@@ -85,6 +88,7 @@ export class ViewReferralComponent implements OnInit {
 
       if (info) {
         this.GeneralQuestions = info;
+        console.log("onfo", info);
         if (this.newCaseQuestions.length > 0) {
           this.is_general_answered = true;
         }
@@ -197,6 +201,11 @@ export class ViewReferralComponent implements OnInit {
 
     })
 
+
+  }
+
+  backToList() {
+    this.router.navigate(["/app/referrals/list"]);
 
   }
 
