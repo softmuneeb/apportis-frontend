@@ -84,6 +84,8 @@
     padding-bottom: 10px;
     padding-left: 1rem;
     font-weight: bold;
+    height: 48px;
+
 }
 
 /* @-moz-document url-prefix() {

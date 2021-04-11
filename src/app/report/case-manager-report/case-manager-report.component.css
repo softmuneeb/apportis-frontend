@@ -129,6 +129,7 @@ hr{
     font-size: 16px;
     padding-top: 18px;
     padding-right: 1rem;
+    height: 48px;
 }
 @-moz-document url-prefix() {
     .nav-header{    
