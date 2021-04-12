@@ -13,6 +13,7 @@ export class ViewReferralComponent implements OnInit {
 
   constructor(private route: ActivatedRoute, private router: Router
     , private referralservice: ReferralService, private userservice: UserService) { }
+
   referralId: number = 0;
   userDoclist: any[] = [];
   dob: any;
@@ -28,16 +29,13 @@ export class ViewReferralComponent implements OnInit {
   is_others_choice: boolean = false;
   othersReason: any;
 
-
   //general-tab
   general_question_answer: any[] = [];
-
   general_is_answered: boolean = false;
   is_gen_others_choice: boolean = false;
   GenothersReason: any;
 
   //ForTopmenu
-
   referralInfo: any;
   ShowDetails: boolean = false;
   location: any;
@@ -48,12 +46,10 @@ export class ViewReferralComponent implements OnInit {
   profileimgurl: string;
   is_image_available: boolean = false;
 
-
   ngOnInit(): void {
-
     this.route.params.subscribe(params => {
-      if(params['referralId']!=undefined && params['referralId'] !=null){
-        this.userservice.decode(params['referralId']).subscribe(data=>{
+      if (params['referralId'] != undefined && params['referralId'] != null) {
+        this.userservice.decode(params['referralId']).subscribe(data => {
           this.referralId = Number(data);
           if (this.referralId > 0) {
             this.getReferralOuestions();
@@ -62,12 +58,10 @@ export class ViewReferralComponent implements OnInit {
         })
       }
     })
-
   }
 
   getReferalInfo() {
     this.referralservice.referralInfo(this.referralId).subscribe((info: any) => {
-
       if (info) {
         this.referralInfo = info;
         this.student = info.firstName + " " + info.lastName;
@@ -78,17 +72,14 @@ export class ViewReferralComponent implements OnInit {
           this.is_image_available = true;
         }
         this.phone = info.phone;
-
       }
     });
   }
 
   getReferralOuestions() {
     this.referralservice.getReferralOuestions(this.referralId).subscribe((info: any) => {
-
       if (info) {
         this.GeneralQuestions = info;
-        console.log("onfo", info);
         if (this.newCaseQuestions.length > 0) {
           this.is_general_answered = true;
         }
@@ -101,16 +92,13 @@ export class ViewReferralComponent implements OnInit {
             if (element.answer == 0) {
               let index = 0; // index of checkbox answerlist
               element.checkboxAnswerChoiceIdList.forEach(obj => {
-
                 var sub_found = element.answerChoice.find(ele => ele.answerChoiceId == obj);
                 var a
                 if (sub_found && sub_found.isShow && sub_found.subAnswerId > 0) {
                   a = { answer: element.answer, 'answerChoiceId': obj, 'answerText': element.checkboxAnswerTextList[index], 'issueQuestionId': element.issueQuestionId, 'remarks': element.checkboxRemarkList[index], 'isChecked': true, 'subAnswerId': sub_found.subAnswerId, isSublevel: true }
-
                 }
                 else {
                   a = { answer: element.answer, 'answerChoiceId': obj, 'answerText': element.checkboxAnswerTextList[index], 'issueQuestionId': element.issueQuestionId, 'remarks': element.checkboxRemarkList[index], 'isChecked': true }
-
                 }
                 this.general_question_answer.push(a);
                 index++;
@@ -126,87 +114,55 @@ export class ViewReferralComponent implements OnInit {
                     answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks, 'subAnswerId': sub_found.subAnswerId,
                     isSublevel: true, 'subAnswerString': sub_found.subAnswerString, 'subAnswerRemarks': sub_found.subAnswerRemarks
                   }
-
                 }
                 else {
                   arr = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks, 'subAnswerId': sub_found.subAnswerId, isSublevel: true }
-
                 }
-
               }
               else {
                 arr = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks }
-
               }
               this.general_question_answer.push(arr);
             }
-
             this.general_is_answered = true
-
           }
-
-
         });
 
         // below code for question type radio buttons answer binding
         if (this.GeneralQuestions[0].questiontypeCd == Constants.RadioButtonType) {
-
           var qid = this.GeneralQuestions[0].issueQuestionId;
-
           var found = this.general_question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
-
           if (!found) {
             this.is_gen_others_choice = false;
           }
-
           if (!found) {
-
             found = this.general_question_answer.find(ele => ele.issueQuestionId == qid);
           }
           const index = this.general_question_answer.indexOf(found)
           if (this.general_question_answer[index].remarks != "" && this.general_question_answer[index].answerText == Constants.Other) {
-
             this.is_gen_others_choice = true;
             this.GenothersReason = this.general_question_answer[index].remarks;
           }
           else {
             this.is_gen_others_choice = false;
-
           }
-
-
-
         }
         //Question type CheckBox, answer binding
         else if (this.GeneralQuestions[0].questiontypeCd == Constants.CheckBoxQuestion) {
-
           var question_id = this.GeneralQuestions[0].issueQuestionId;
           var other_found = this.general_question_answer.find(ele => ele.issueQuestionId == question_id && ele.answerText == Constants.Other);
-
           if (other_found) {
             this.is_gen_others_choice = true;
             this.GenothersReason = other_found.remarks;
           }
-
         }
-
-
-
-
         this.ShowDetails = true;
       }
-      //
-
-
-
     })
-
-
   }
 
   backToList() {
     this.router.navigate(["/app/referrals/list"]);
-
   }
 
 }
