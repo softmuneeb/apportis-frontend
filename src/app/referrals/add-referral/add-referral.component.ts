@@ -26,7 +26,7 @@ export class AddReferralComponent implements OnInit {
   is_others_check: boolean = false;
   answeroptionid: any;
   question_answer = [];
-  othersReason: any;
+  othersReason: string;
   all_answered: boolean;
   appUserdata: any;
   referalTypeOthers: boolean = false;
@@ -80,6 +80,7 @@ export class AddReferralComponent implements OnInit {
     this.GetclinicList();
     this.getStudentgradelist();
     // this.case_question_block = this.elementRef.nativeElement.querySelector('.case-question-div');
+    
     this.signup_form_block = this.elementRef.nativeElement.querySelector('.signup-form-div');
 
     this.question_footer = this.elementRef.nativeElement.querySelector('.question-footer');
@@ -141,7 +142,7 @@ export class AddReferralComponent implements OnInit {
 
 
   referralTypechange(event) {
-    debugger;
+    
     if (event.value == this.referralTypeOthersCode) {
       this.referalTypeOthers = true;
     }
@@ -313,7 +314,7 @@ export class AddReferralComponent implements OnInit {
         found = this.question_answer.find(ele => ele.issueQuestionId == qid);
       }
       const index = this.question_answer.indexOf(found)
-      debugger;
+      
       if (index != -1 && this.question_answer[index].remarks != "" && this.question_answer[index].answerText == Constants.Other) {
 
 
@@ -340,7 +341,7 @@ export class AddReferralComponent implements OnInit {
   }
 
   next() {
-    debugger;
+    
     let found;
     let index;
     let qid;

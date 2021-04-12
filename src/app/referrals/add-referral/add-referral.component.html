@@ -125,9 +125,9 @@
                             <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary btn-cancel"
                                 type="submit" routerLink="/app/referrals/list">{{ 'Cancel' | translateOrgSpecific
                                 }}</button>
-                            <!-- [disabled]="signupForm.invalid" -->
+                            <!--  -->
                             <button (click)="ShowQuestionNext()" style="width:100px;display: inline-block;"
-                                class="btn btn-sm btn-apportis-tertiary " tabindex="6">{{
+                                class="btn btn-sm btn-apportis-tertiary " tabindex="6" [disabled]="signupForm.invalid">{{
                                 'Next' | translateOrgSpecific }}</button>
                         </div>
                     </div>
@@ -159,7 +159,7 @@
 
                             </label>
                         </div>
-                        <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd" []
+                        <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd" 
                             [answeroptionid]=ans.answer (RadioChange)="onChange($event,ans)">
                         </app-option-control>
                         <div *ngIf="ans.questionText == 'How urgent is the issue?'" style="padding-left: 18px;">

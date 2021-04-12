@@ -24,14 +24,14 @@ export class OptionControlComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {
-    debugger;
+    
     this.comments;
     this.answeroptionid
   }
 
 
   public onChange(event: any, type: string) {
-    debugger;
+    
     if (type == Constants.Radio) {
       this.options.forEach(element => {
         if (element.isShow)
