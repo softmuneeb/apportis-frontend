@@ -6,8 +6,13 @@
     </div>
     <div class="col-md-2 " align="right">
         <div style="padding-bottom: 2%;cursor: pointer  !important; color: white;">
-            <i class="fa fa-arrow-left" aria-hidden="true" (click)="backToList()" style="cursor: pointer;"></i>
-            <a style="cursor: pointer;" (click)="backToList()"> {{ 'Back' | translateSignIn }}</a>
+
+            <a title="Back" class="grid-link mr-2" (click)="backToList()" style="color: #ffffff !important;">
+                <span ><i class="fa fa-arrow-left" aria-hidden="true"></i></span>
+              </a>
+            
+            <!-- <i class="fa fa-arrow-left" aria-hidden="true" (click)="backToList()" style="cursor: pointer;"></i>
+            <a style="cursor: pointer;" title="Back" (click)="backToList()"> {{ 'Back' | translateSignIn }}</a> -->
         </div>
     </div>
 </div>
