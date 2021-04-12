@@ -19,7 +19,7 @@ export class SideNavComponent implements OnInit {
   // New menu package related
 
   config = {
-    paddingAtStart: false,
+    paddingAtStart: true,
     interfaceWithRoute: true,
     fontColor: '#fff',
     listBackgroundColor: 'var(--background-tertiary)',

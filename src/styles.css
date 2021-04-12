@@ -820,11 +820,13 @@ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue"
 }
 
 .active-amml-item{
-    background-color: var(--background-secondary) !important
+    color: var(--background-secondary) !important;
+    font-weight:bold !important;
 }
 
 .amml-item:hover{
     background-color: var(--background-secondary) !important;
+    color: #fff !important;
 }
 
 .amml-icon-fa {
