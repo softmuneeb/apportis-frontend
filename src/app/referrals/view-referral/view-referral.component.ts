@@ -28,6 +28,8 @@ export class ViewReferralComponent implements OnInit {
   question_answer: any[] = [];
   is_others_choice: boolean = false;
   othersReason: any;
+  whoamReferring: any;
+
 
   //general-tab
   general_question_answer: any[] = [];
@@ -40,7 +42,7 @@ export class ViewReferralComponent implements OnInit {
   ShowDetails: boolean = false;
   location: any;
   phone: any;
-  defaultImageUrl: string = "assets/images/profile-icon.png";
+  defaultImageUrl: string = "assets/images/Profile-icon-withoutname.png";
   student: any;
   grade: any;
   profileimgurl: string;
@@ -64,10 +66,12 @@ export class ViewReferralComponent implements OnInit {
     this.referralservice.referralInfo(this.referralId).subscribe((info: any) => {
       if (info) {
         this.referralInfo = info;
+        console.log("insddfo",info);
         this.student = info.firstName + " " + info.lastName;
         this.grade = info.studentGradevalue;
         this.location = info.clinicName;
         this.profileimgurl = info.imageLink;
+        this.whoamReferring=info.referaltype;
         if (info.imageLink != "") {
           this.is_image_available = true;
         }

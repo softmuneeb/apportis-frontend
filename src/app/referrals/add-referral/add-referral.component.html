@@ -58,11 +58,12 @@
                             required tabindex="1"
                             [ngClass]="{ 'is-invalid': (f.others.touched||submitted)  && f.others.errors }">
 
+
                     </div>
                 </div>
 
 
-                <div class="row">
+                <div class="row" *ngIf="!hidePatientList">
                     <div class="col-md-4 form-group required">
                         <label class="control-label label-page" for="Client">{{'Client' | translateOrgSpecific
                             }}</label>
@@ -91,7 +92,7 @@
                     </div>
                 </div>
 
-                <div class="row" style="padding-top: 10px; padding-bottom: 10px; font-size: 14px;">
+                <div class="row" style="padding-top: 10px; padding-bottom: 10px; font-size: 12px;">
                     <div class="col-md-12">
                         <label for=""> {{ 'ReferralFormLabel' | translateOrgSpecific}}
                             <label style="font-weight: bold; margin-right: 5px;"> {{ 'ReferralLabelEmail' |
@@ -105,7 +106,7 @@
 
                 </div>
 
-                <div class="row" style="padding-top: 10px; padding-bottom: 10px;  font-size: 14px;">
+                <div class="row" style="padding-top: 10px; padding-bottom: 10px;  font-size: 12px;">
                     <div class="col-md-12">
                         {{ 'Referrallabel2' | translateOrgSpecific}}
                     </div>

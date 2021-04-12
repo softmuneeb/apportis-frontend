@@ -642,7 +642,7 @@
     "AddReferral": "Add Referral Form",
     "WhoAmIReferring": "Who am I referring ",
     "StudentGrade": "Students Grade",
-    "PleaseSpecifyReason": "Please Specify Reason",
+    "PleaseSpecifyReason": "Please Specify ",
     "ReferralFormLabel": "If you are completing this form and you need some assistance you can contact   Mrs. Monticelli at: ",
     "ReferralLabelEmail": "smonticelli@claymontschools.org ",
     "Orat": "or at",
@@ -661,5 +661,7 @@
     "Student": "Student",
     "NewReferrals" : "New Referrals",
     "ViewAll" : "View All",
-    "Grade": "Grade"
+    "Grade": "Grade",
+    "ReferralSaved":"Referral Information has been saved!"
+
 }

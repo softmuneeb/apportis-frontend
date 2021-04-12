@@ -643,7 +643,7 @@
     "AssignedSuccess": "Data assigned success",
     "WhoAmIReferring": "Who am I referring ",
     "StudentGrade": "Students Grade",
-    "PleaseSpecifyReason": "Please Specify Reason",
+    "PleaseSpecifyReason": "Please Specify ",
     "DeleteReferralMessage": "Are you sure you want to delete this referral form?",
     "ReferralFormDeletedMessage": "Referral form has been deleted!",
     "ReferralFormLabel": "If you are completing this form and you need some assistance you can contact   Mrs. Monticelli at: ",
@@ -657,5 +657,7 @@
     "Student": "Student",
     "NewReferrals" : "New Referrals",
     "ViewAll" : "View All",
-    "Grade": "Grade"
+    "Grade": "Grade",
+    "ReferralSaved":"Referral Information has been saved!"
+
 }

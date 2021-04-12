@@ -117,13 +117,15 @@ export class AddReferralComponent implements OnInit {
           this.referralTypeOthersCode = found[0].codeId;
           var Myselfound = data.filter(obj => obj.value == Constants.Myself);
           this.MyselfTypeCode = Myselfound[0].codeId;
+          debugger;
           if (this.role != Role.Participants && this.role != Role.Patient)
             this.referralTypes = data.filter(obj => obj.value != Constants.Myself);
+            else {
+              this.referralTypes = data;
+            }
 
         }
-        else {
-          this.referralTypes = data;
-        }
+     
       });
 
   }
@@ -147,12 +149,17 @@ export class AddReferralComponent implements OnInit {
       this.referalTypeOthers = true;
     }
     else {
-      this.referalTypeOthers = false;;
+      this.referalTypeOthers = false;
+
+      this.signupForm.get("others").patchValue(" ");
+            // 
 
     }
     if (event.value == this.MyselfTypeCode) {
 
       this.hidePatientList = true;
+      this.signupForm.get("client").patchValue(this.appUserdata.userId);
+
     }
     else {
       this.hidePatientList = false;
@@ -428,7 +435,12 @@ export class AddReferralComponent implements OnInit {
 
       }
       this.signupInfo.referred_by_cd = this.signupForm.value.whoamireferring;
+      if(this.referalTypeOthers)
       this.signupInfo.remarks = this.signupForm.value.others;
+      else{
+        this.signupInfo.remarks = "";
+
+      }
       this.signupInfo.studentGrade = this.signupForm.value.grade;
 
       // if (this.is_others_check) {
@@ -442,6 +454,8 @@ export class AddReferralComponent implements OnInit {
         (data: any) => {
           if (data) {
             this.closeModal();
+            this.notifier.notify('success', this.orgspecificpipe.transform("ReferralSaved"))
+
           }
         });
 

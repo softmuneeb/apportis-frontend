@@ -29,6 +29,15 @@
                         [ngModelOptions]="{standalone: true}" disabled>
                 </div>
             </div>
+            <div class="row  mt-2">
+                <div class="col-md-3">
+                    {{'WhoAmIReferring' | translateOrgSpecific}}
+                </div>
+                <div class="col-md-9">
+                    <input type="text" name="WhoamReferring" class="form-control" [(ngModel)]="whoamReferring"
+                        [ngModelOptions]="{standalone: true}" disabled>
+                </div>
+            </div>
             <div class="row mt-2">
                 <div class="col-md-3">
                     {{'Grade' | translateOrgSpecific}}
@@ -100,7 +109,7 @@
                 <div class=" pimg-class">
                     <img id="img2" src={{profileimgurl}} class="img-fluid" style="height:200px"
                         *ngIf="is_image_available">
-                    <img id="img2" src={{defaultImageUrl}} class="img-fluid" style="height:160px"
+                    <img id="img2" src={{defaultImageUrl}} class="img-fluid" style="height:170px"
                         *ngIf="!is_image_available">
                 </div>
             </div>
