@@ -195,12 +195,12 @@ a, a:hover {
     background-color: var(--background-primary);
     color: #ffffff;
     font-size: 16px;
-    padding-top: 0.5rem;
+    padding-top: 0.3rem;
     padding-right: 1rem;
     padding-bottom: 5px;
     padding-left: 1rem;
-    font-weight: bold;
-    height: 48px !important;
+    font-weight: 400;
+    height: 40px !important;
 }
 .e-multi-select-wrapper .e-delim-values{
     padding-left: 12px !important;
