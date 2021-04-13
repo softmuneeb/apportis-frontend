@@ -66,7 +66,6 @@ export class ViewReferralComponent implements OnInit {
     this.referralservice.referralInfo(this.referralId).subscribe((info: any) => {
       if (info) {
         this.referralInfo = info;
-        console.log("insddfo",info);
         this.student = info.firstName + " " + info.lastName;
         this.grade = info.studentGradevalue;
         this.location = info.clinicName;
