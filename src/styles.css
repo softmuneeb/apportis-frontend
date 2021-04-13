@@ -828,7 +828,7 @@ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue"
 }
 
 .active-amml-item{
-    color: var(--background-secondary) !important;
+    color: var(--background-menu-active) !important;
     font-weight:bold !important;
 }
 

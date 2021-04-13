@@ -8,6 +8,7 @@ export const themes = {
     '--btn-apportis-color': '#418d84',
     '--btn-apportis-secondary': '#56b0b6',
     '--btn-close-color': '#903737',
+    '--background-menu-active': '#133031',
   },
   Blue: {
     '--background-primary': '#0747A6',
@@ -18,6 +19,7 @@ export const themes = {
     '--btn-apportis-color': '#0052CC',
     '--btn-apportis-secondary': '#3572b0',
     '--btn-close-color': '#903737',
+    '--background-menu-active': '#060110',
   },
   Dark: {
     '--background-primary': '#121212',
@@ -28,6 +30,7 @@ export const themes = {
     '--btn-apportis-color': '#FF0266',
     '--btn-apportis-secondary': '#616161',
     '--btn-close-color': '#903737',
+    '--background-menu-active': '#BB86FC',
   },
   Cyan: {
     '--background-primary': '#156734',
@@ -38,6 +41,7 @@ export const themes = {
     '--btn-apportis-color': '#9D7D35',
     '--btn-apportis-secondary': '#156734',
     '--btn-close-color': '#903737',
+    '--background-menu-active': '#eecb14',
   },
   StrongRed: {
     '--background-primary': '#cc0033',
@@ -48,6 +52,7 @@ export const themes = {
     '--btn-apportis-color': '#666666',
     '--btn-apportis-secondary': '#cc0033',
     '--btn-close-color': '#903737',
+    '--background-menu-active': '#df184a',
   },
   DarkRed: {
     '--background-primary': '#800000',
@@ -58,6 +63,7 @@ export const themes = {
     '--btn-apportis-color': '#d7b740',
     '--btn-apportis-secondary': '#800000',
     '--btn-close-color': '#903737',
+    '--background-menu-active': '#800000',
   },
   Pearson: {
     '--background-primary': '#2d803a',
@@ -68,7 +74,8 @@ export const themes = {
     '--btn-apportis-color': '#1a1a18',
     '--btn-apportis-secondary': '#2d803a',
     '--btn-close-color': '#903737',
-    '--btn-hover-color': '#be9539'
+    '--btn-hover-color': '#be9539',
+    '--background-menu-active': '#be9539',
   },
   OhioUniversity: {
     '--background-primary': '#00694E',
@@ -79,7 +86,8 @@ export const themes = {
     '--btn-apportis-color': '#93a89e',
     '--btn-apportis-secondary': '#00694E',
     '--btn-close-color': '#903737',
-    '--btn-hover-color': '#00694E'
+    '--btn-hover-color': '#00694E',
+    '--background-menu-active': '#05ee8a',
   },
   Crosswinds: {
     '--background-primary': '#301e80',
@@ -90,6 +98,7 @@ export const themes = {
     '--btn-apportis-color': '#FF573D',
     '--btn-apportis-secondary': '#301e80',
     '--btn-close-color': '#FF573D',
+    '--background-menu-active': '#FF573D',
   },
   ClaymontSchools: {
     '--background-primary': '#f26722',
@@ -100,6 +109,7 @@ export const themes = {
     '--btn-apportis-color': '#4f2800',
     '--btn-apportis-secondary': '#f26722',
     '--btn-close-color': '#4f2800',
+    '--background-menu-active': '#4f2800',
   },
   WrightState: {
     '--background-primary': '#046A38',
@@ -110,6 +120,7 @@ export const themes = {
     '--btn-apportis-color': '#CBA052',
     '--btn-apportis-secondary': '#046A38',
     '--btn-close-color': '#CBA052',
+    '--background-menu-active': '#CBA052',
   },
   DarkGrey:{
     '--background-primary': '#212529',
@@ -120,7 +131,7 @@ export const themes = {
     '--btn-apportis-color': '#D3D3D3',
     '--btn-apportis-secondary': '#212529',
     '--btn-close-color': '#CBA052',
-
+    '--background-menu-active': '#CBA052',
   }
 
   
