@@ -8,17 +8,17 @@
 }
 
 #home-wrapper.active {
-  padding-left: 260px;
+  padding-left: 235px;
 }
 
 #side-nav {
   z-index: 999;
   position: fixed;
-  left: 260px;
+  left: 235px;
   width: 0;
   top: 65px;
   height: calc(100vh - 65px);
-  margin-left: -260px;
+  margin-left: -235px;
   overflow-y: hidden;
   overflow-x: hidden;
   background:var(--background-primary);
@@ -32,7 +32,7 @@
 }
 
 #home-wrapper.active #side-nav {
-  width: 260px;
+  width: 235px;
 }
 
 #main-content {
@@ -55,13 +55,13 @@
     padding-left: 0;
   }
   #home-wrapper {
-    padding-left: 260px;
+    padding-left: 235px;
   }
   #side-nav {
     width: 0;
   }
   #home-wrapper #side-nav {
-    width: 260px;
+    width: 235px;
   }
   #home-wrapper.active #side-nav {
     width: 0;

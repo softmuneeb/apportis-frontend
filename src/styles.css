@@ -840,7 +840,9 @@ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue"
 .amml-icon-fa {
     font-size: 15px !important;
 }
-
+.amml-item {
+    height: 40px !important;
+}
 .cal-week-view .cal-current-time-marker {
     background-color: transparent !important;
 }
