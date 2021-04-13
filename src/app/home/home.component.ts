@@ -819,10 +819,12 @@ export class HomeComponent implements OnInit {
 
   initializeMenu() {
     this.allMenuItems = [
-      { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin + Role.LocationAdmin + Role.Staff + Role.Family },
+      { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin + Role.LocationAdmin },
       { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/patient', role: Role.Patient + Role.Participants },
       { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/clinician', role: Role.CaseManager + Role.Clinician },
       { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/socialworker', role: Role.SocialWorker },
+      { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/family', role: Role.Family },
+      { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/staff', role: Role.Staff },
       { label: this.translateOrgSpecific.transform("Organizations"), faIcon: 'fas fa-sitemap', link: '/app/organization/list', role: Role.SysAdmin },
       { label: this.translateOrgSpecific.transform("ModuleConfiguration"), faIcon: 'fas fa-cogs', link: '/app/covidtracking/orglist', role: Role.SysAdmin },
       { label: this.translateOrgSpecific.transform("MyOrganization"), faIcon: 'fas fa-sitemap', link: '/app/organization/info', role: Role.OrgAdmin },
