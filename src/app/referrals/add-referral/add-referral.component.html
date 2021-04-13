@@ -92,7 +92,7 @@
                     </div>
                 </div>
 
-                <div class="row" style="padding-top: 10px; padding-bottom: 10px; font-size: 12px;">
+                <div class="row" style="padding-top: 10px;  font-size: 12px;">
                     <div class="col-md-12">
                         <label for=""> {{ 'ReferralFormLabel' | translateOrgSpecific}}
                             <label style="font-weight: bold; margin-right: 5px;"> {{ 'ReferralLabelEmail' |
@@ -106,7 +106,7 @@
 
                 </div>
 
-                <div class="row" style="padding-top: 10px; padding-bottom: 10px;  font-size: 12px;">
+                <div class="row" style="padding-top: 10px; padding-bottom: 5px;  font-size: 12px;">
                     <div class="col-md-12">
                         {{ 'Referrallabel2' | translateOrgSpecific}}
                     </div>
@@ -117,18 +117,19 @@
 
             <div class="modal-footer">
                 <div class="row" style="display: contents;">
-                    <div class="col-md-2">
+                    <div class="col-md-2" style="font-size: 12px;">
                         1 of {{question_array_length + 1}}
 
                     </div>
                     <div class="col-md-10 " align='right'>
                         <div>
                             <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary btn-cancel"
-                                type="submit"  (click)="closeModal()">{{ 'Cancel' | translateOrgSpecific
+                                type="submit" (click)="closeModal()">{{ 'Cancel' | translateOrgSpecific
                                 }}</button>
                             <!--  -->
                             <button (click)="ShowQuestionNext()" style="width:100px;display: inline-block;"
-                                class="btn btn-sm btn-apportis-tertiary " tabindex="6" [disabled]="signupForm.invalid">{{
+                                class="btn btn-sm btn-apportis-tertiary " tabindex="6"
+                                [disabled]="signupForm.invalid">{{
                                 'Next' | translateOrgSpecific }}</button>
                         </div>
                     </div>
@@ -160,7 +161,7 @@
 
                             </label>
                         </div>
-                        <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd" 
+                        <app-option-control [options]="ans.answerChoice" [type]="ans.questiontypeCd"
                             [answeroptionid]=ans.answer (RadioChange)="onChange($event,ans)">
                         </app-option-control>
                         <div *ngIf="ans.questionText == 'How urgent is the issue?'" style="padding-left: 18px;">
@@ -187,7 +188,7 @@
         <div class="question-footer" style="display: none; margin-top:6px;margin-bottom: 10px;">
             <div class="modal-footer">
                 <div class="row" style="display: contents;">
-                    <div class="col-md-2">
+                    <div class="col-md-2" style="font-size: 12px;">
                         {{count + 2}} of {{question_array_length + 1}}
 
                     </div>
