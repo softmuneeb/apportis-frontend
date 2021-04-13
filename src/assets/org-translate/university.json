@@ -659,8 +659,9 @@
     "NotVery": "Not Very",
     "ViewReferral": "View Referral Form",
     "Student": "Student",
-    "ReferralSaved":"Referral Information has been saved!",
-    "NewReferrals" : "New Referrals",
-    "ViewAll" : "View All",
-    "Grade": "Grade"
+    "ReferralSaved": "Referral Information has been saved!",
+    "NewReferrals": "New Referrals",
+    "ViewAll": "View All",
+    "Grade": "Grade",
+    "AssignReferral": "Assign Referral"
 }

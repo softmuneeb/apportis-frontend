@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
@@ -37,10 +38,12 @@ export class ReferralListComponent implements OnInit {
     private orgSpecificPipe: TranslateOrgSpecificPipe,
     private notifier: NotifierService,
     private router: Router,
-
+    private titleService: Title
   ) { }
 
   ngOnInit(): void {
+    //set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform("ReferralForm") + " | " + this.orgSpecificPipe.transform("PageTitle"));
     this.userInfo();
   }
 

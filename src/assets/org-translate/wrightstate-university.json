@@ -656,11 +656,12 @@
     "ReferralLabelPhone": "740-922-5241",
     "Referrallabel2": "This form is used to keep track of student referrals to the school counseling office and is kept completely confidential. Referrals can come from parents, teachers, or students  themselves. Please complete the following questions to the best of your abilities. Your counselor may not be able to see you immediately; however, your needs will be addressed as soon as possible.",
     "Very": "Very",
-    "ReferralSaved":"Referral Information has been saved!",
+    "ReferralSaved": "Referral Information has been saved!",
     "NotVery": "Not Very",
     "ViewReferral": "View Referral Form",
     "Student": "Student",
-    "NewReferrals" : "New Referrals",
-    "ViewAll" : "View All",
-    "Grade": "Grade"
+    "NewReferrals": "New Referrals",
+    "ViewAll": "View All",
+    "Grade": "Grade",
+    "AssignReferral": "Assign Referral"
 }

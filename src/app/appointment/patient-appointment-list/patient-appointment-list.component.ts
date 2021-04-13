@@ -124,7 +124,6 @@ export class PatientAppointmentListComponent implements OnInit {
         //show loading spinner
         this.userService.isSpinnerHide.next(false);
         this.apptList = data;
-        console.log("data",data);
         this.apptList.length == 0 ? this.noAvailAppointment = true : this.noAvailAppointment = false;
       }
     );

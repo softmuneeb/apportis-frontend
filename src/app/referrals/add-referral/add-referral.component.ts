@@ -425,7 +425,7 @@ export class AddReferralComponent implements OnInit {
     this.submitted = true;
     if (this.signupForm.valid) {
       this.signupInfo.location_id = this.signupForm.value.location;
-      debugger;
+      
       // if (!this.hidePatientList)
         this.signupInfo.client_id = this.signupForm.value.client;
       // else {
@@ -484,7 +484,6 @@ export class AddReferralComponent implements OnInit {
       (info: any) => {
         this.role = info.roles[0];
         this.appUserdata = info;
-        console.log(this.appUserdata)
         this.getReferralTypes();
       });
   }
