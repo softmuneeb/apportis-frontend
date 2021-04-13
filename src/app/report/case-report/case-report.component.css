@@ -121,9 +121,9 @@ hr{
     background-color: var(--background-primary);
     color: #ffffff;
     font-size: 16px;
-    padding-top: 18px;
+    padding-top: 10px;
     padding-right: 1rem;
-    height: 48px;
+    height: 40px;
 }
 @-moz-document url-prefix() {
     .nav-header{    
