@@ -32,6 +32,7 @@
               <th scope="col">{{'Client' | translateOrgSpecific}}</th>
               <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
               <th scope="col">{{'StudentGrade' | translateOrgSpecific}}</th>
+              <th scope="col">{{'SubmittedOn' | translateOrgSpecific}}</th>
               <th scope="col">{{'Action' | translateOrgSpecific}}</th>
               <th></th>
             </tr>
@@ -42,6 +43,7 @@
               <td>{{obj.firstName}} {{obj.lastName}}</td>
               <td>{{obj.clinicName}}</td>
               <td>{{obj.studentGradevalue}}</td>
+              <td>{{obj.createTs}}</td>
               <td>
                 <a title="View" class="grid-link mr-2" (click)="viewReferral(obj.encode_referral_id)">
                   <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true"></i></span>
@@ -105,6 +107,7 @@
               <th scope="col">{{'Client' | translateOrgSpecific}}</th>
               <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
               <th scope="col">{{'StudentGrade' | translateOrgSpecific}}</th>
+              <th scope="col">{{'SubmittedOn' | translateOrgSpecific}}</th>
               <th scope="col">{{'Action' | translateOrgSpecific}}</th>
             </tr>
           </thead>
@@ -114,6 +117,7 @@
               <td>{{obj.firstName}} {{obj.lastName}}</td>
               <td>{{obj.clinicName}}</td>
               <td>{{obj.studentGradevalue}}</td>
+              <td>{{obj.createTs}}</td>
               <td>
                 <a title="View" class="grid-link mr-2">
                   <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true"
@@ -153,6 +157,7 @@
               <th scope="col">{{'Client' | translateOrgSpecific}}</th>
               <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
               <th scope="col">{{'StudentGrade' | translateOrgSpecific}}</th>
+              <th scope="col">{{'SubmittedOn' | translateOrgSpecific}}</th>
               <th scope="col">{{'Action' | translateOrgSpecific}}</th>
             </tr>
           </thead>
@@ -162,6 +167,7 @@
               <td>{{obj.firstName}} {{obj.lastName}}</td>
               <td>{{obj.clinicName}}</td>
               <td>{{obj.studentGradevalue}}</td>
+              <td>{{obj.createTs}}</td>
               <td>
                 <a title="View" class="grid-link mr-2" (click)="viewReferral(obj.encode_referral_id)">
                   <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true"></i></span>
@@ -194,6 +200,7 @@
               <th scope="col">{{'Client' | translateOrgSpecific}}</th>
               <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
               <th scope="col">{{'StudentGrade' | translateOrgSpecific}}</th>
+              <th scope="col">{{'SubmittedOn' | translateOrgSpecific}}</th>
               <th scope="col">{{'Action' | translateOrgSpecific}}</th>
             </tr>
           </thead>
@@ -203,6 +210,7 @@
               <td>{{obj.firstName}} {{obj.lastName}}</td>
               <td>{{obj.clinicName}}</td>
               <td>{{obj.studentGradevalue}}</td>
+              <td>{{obj.createTs}}</td>
               <td>
                 <a title="View" class="grid-link mr-2" (click)="viewReferral(obj.encode_referral_id)">
                   <span class="grid-icon"><i class="far fa-eye ml-2" aria-hidden="true"></i></span>
