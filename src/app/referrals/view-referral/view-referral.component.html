@@ -7,10 +7,11 @@
     <div class="col-md-2 " align="right">
         <div style="padding-bottom: 2%;cursor: pointer  !important; color: white;">
 
-            <a title="Back To Referral Forms" class="grid-link mr-2" (click)="backToList()" style="color: #ffffff !important;">
-                <span ><i class="fa fa-arrow-left" aria-hidden="true"></i></span>
-              </a>
-            
+            <a title="Back To Referral Forms" class="grid-link mr-2" (click)="backToList()"
+                style="color: #ffffff !important;">
+                <span><i class="fa fa-arrow-left" aria-hidden="true"></i></span>
+            </a>
+
             <!-- <i class="fa fa-arrow-left" aria-hidden="true" (click)="backToList()" style="cursor: pointer;"></i>
             <a style="cursor: pointer;" title="Back" (click)="backToList()"> {{ 'Back' | translateSignIn }}</a> -->
         </div>
@@ -107,15 +108,28 @@
         <div class="col-md-3 mb-5 col-hide">
             <div class="row">
                 <div class=" pimg-class">
-                    <img id="img2" src={{profileimgurl}} class="img-fluid" style="height:200px"
+                    <img id="img2" src={{profileimgurl}}  style="height:200px"
                         *ngIf="is_image_available">
-                    <img id="img2" src={{defaultImageUrl}} class="img-fluid" style="height:170px"
-                        *ngIf="!is_image_available">
+                    <img id="img2" src={{defaultImageUrl}} style="height:170px" *ngIf="!is_image_available">
                 </div>
             </div>
-            <div class="row " style="margin-left:5px;" >
-                <label>{{phone | tel}}</label>
+            <div class="row " *ngIf="is_image_available">
+
+                <span style="padding-right: 5px;" *ngIf="phone != ''"><i class="fas fa-phone-square"
+                        style="transform: rotate(90deg);"></i>
+                </span> <label>{{phone | tel}}</label>
+
+
             </div>
+            <div class="row " style="padding-left: 20px;" *ngIf="!is_image_available">
+
+                <span style="padding-right: 5px;" *ngIf="phone != ''"><i class="fas fa-phone-square"
+                        style="transform: rotate(90deg);"></i>
+                </span> <label>{{phone | tel}}</label>
+
+
+            </div>
+
         </div>
     </div>
 
