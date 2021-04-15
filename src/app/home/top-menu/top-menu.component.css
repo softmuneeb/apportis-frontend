@@ -292,10 +292,11 @@ padding: 0px 0px  !important;
 }
 
 .flyout-title-container {
-    padding: 10px 15px 7px 10px;
+    padding: 15px 15px 7px 10px;
     color: #ffffff;
     background-color: var(--background-secondary);
     font-weight: bold;
+    height: 45px;
 }
 .model-title {
     font-size: 17px; 

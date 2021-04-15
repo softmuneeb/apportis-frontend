@@ -183,15 +183,24 @@ a, a:hover {
 .form-control-theme.is-invalid:focus {
     box-shadow: none;
 }
+.pad-top{
+    padding-top: 4px !important;
+}
+.open-filter-icon{
+    font-size: 18px;
+    cursor: pointer !important;
+    padding-top: 6px;
+}
 .page-header{
     background-color: var(--background-primary);
     color: #ffffff;
     font-size: 16px;
-    padding-top: 0.5rem;
+    padding-top: 0.3rem;
     padding-right: 1rem;
     padding-bottom: 5px;
     padding-left: 1rem;
-    font-weight: bold;
+    font-weight: 400;
+    height: 40px !important;
 }
 .e-multi-select-wrapper .e-delim-values{
     padding-left: 12px !important;
@@ -819,17 +828,21 @@ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue"
 }
 
 .active-amml-item{
-    background-color: var(--background-secondary) !important
+    color: var(--background-menu-active) !important;
+    font-weight:bold !important;
 }
 
 .amml-item:hover{
     background-color: var(--background-secondary) !important;
+    color: #fff !important;
 }
 
 .amml-icon-fa {
     font-size: 15px !important;
 }
-
+.amml-item {
+    height: 40px !important;
+}
 .cal-week-view .cal-current-time-marker {
     background-color: transparent !important;
 }

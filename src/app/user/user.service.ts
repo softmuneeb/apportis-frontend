@@ -11,6 +11,8 @@ import { UserData } from './user.data';
 import { SignUpInfo } from '../login/signup/SignupInfo';
 import { DatePipe } from '@angular/common';
 import jwt_decode from "jwt-decode";
+import * as CryptoJS from 'crypto-js'; 
+import { Constants } from '../app.constants';
 declare let gtag: Function;
 
 @Injectable({
@@ -271,8 +273,9 @@ export class UserService {
     return this.http.get(this.userApiUrl + '/NeedAssistanceIssueCategory/' + orgId);
   }
 
-  public GetDefaultQuestionAnswer(orgid) {
-    return this.http.get(this.userApiUrl + '/GetDefaultQuestionAnswer/' + orgid);
+  public GetDefaultQuestionAnswer(orgid,isReferal=false) {
+    return this.http.get(this.userApiUrl + '/GetDefaultQuestionAnswer/?orgid=' + orgid+"&isReferal="+isReferal);
+
   }
 
   public getcountyDetails(orgid) {
@@ -416,6 +419,35 @@ export class UserService {
   switchToOtherRole(roleId) {
     return this.http.get(this.userApiUrl + "/switchrole/?roleId=" + roleId );
   }
- 
+
+ public encryptCode(value){
+  var key = CryptoJS.enc.Utf8.parse(Constants.EncodeKey);
+  var iv = CryptoJS.enc.Utf8.parse(Constants.EncodeKey);
+  var encrypted = CryptoJS.AES.encrypt(CryptoJS.enc.Utf8.parse(value.toString()), key,
+  {
+      keySize: 128 / 8,
+      iv: iv,
+      mode: CryptoJS.mode.CBC,
+      padding: CryptoJS.pad.Pkcs7
+  });
+
+  return encrypted.toString();
+ }
+ public decryptCode(value){
+  var key = CryptoJS.enc.Utf8.parse(Constants.EncodeKey);
+  var iv = CryptoJS.enc.Utf8.parse(Constants.EncodeKey);
+  var decrypted = CryptoJS.AES.decrypt(value, key, {
+      keySize: 128 / 8,
+      iv: iv,
+      mode: CryptoJS.mode.CBC,
+      padding: CryptoJS.pad.Pkcs7
+  });
+  return decrypted.toString(CryptoJS.enc.Utf8);
+}
+
+decode(value:string) {
+  return this.http.get(this.userApiUrl + "/decode/?value=" + value);
+}
+
 
 }

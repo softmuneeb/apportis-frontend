@@ -11,8 +11,12 @@ export class OptionControlComponent implements OnInit {
   @Input() type: string;
   @Input() options: any = [];
   @Input() anstext: string;
+  @Input() comments: string = "";
   @Input() answeroptionid: number;
   @Input() public nme: string;
+  @Input() public columnDisable: boolean = false;
+  @Input() public horzColumn: boolean = false;
+
   is_sublevel: boolean = false;
   test: any;
   is_display: boolean = false;
@@ -20,11 +24,14 @@ export class OptionControlComponent implements OnInit {
   constructor() { }
 
   ngOnInit() {
+    
+    this.comments;
     this.answeroptionid
   }
 
 
   public onChange(event: any, type: string) {
+    
     if (type == Constants.Radio) {
       this.options.forEach(element => {
         if (element.isShow)

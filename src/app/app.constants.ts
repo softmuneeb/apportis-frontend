@@ -38,6 +38,7 @@ export class Constants {
     public static AgencyReferredTo = "Agency referred to";
     public static  CheckBoxQuestion="Check Boxes";
     public static RadioButtonType = "Radio Buttons";
+    public static TextAreaType = "Text Area";
     public static Document = "Document";
     public static Link = "Link";
     public static pdfType = "pdf";
@@ -97,4 +98,9 @@ export class Constants {
     //Multiple Clinician Values
     public static Multiple = "Multiple";
     public static One = "One";
+    ///Encrypt and Decrypt key
+    public static EncodeKey="Apportis2021";
+    //Referral
+    public static Myself = "Myself";
+
 }

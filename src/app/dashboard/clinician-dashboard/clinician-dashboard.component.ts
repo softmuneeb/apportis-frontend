@@ -1,7 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { AnnouncementService } from '../../announcement/announcement.service';
-import { Router } from '@angular/router';
 import { AnnouncementInfo } from '../../announcement/announcementInfo';
+import { Router } from '@angular/router';
+import { ReferralService } from 'src/app/referrals/referral.service';
+import { UserService } from 'src/app/user/user.service';
+import { Constants } from 'src/app/app.constants';
+import { OrgService } from 'src/app/organization/org.service';
 
 @Component({
   selector: 'app-clinician-dashboard',
@@ -12,11 +16,27 @@ export class ClinicianDashboardComponent implements OnInit {
 
   announcementList: AnnouncementInfo[];
   noAvailAnnouncement: boolean;
-  
-  constructor(private announcementService: AnnouncementService, private router: Router) { }
+  referralList: any[] = [];
+
+  constructor(private announcementService: AnnouncementService,
+    private router: Router,
+    private userService: UserService,
+    private referralservice: ReferralService,
+    private orgService: OrgService) { }
 
   ngOnInit() {
+    this.getOrgType();
     this.getAnnouncementList();
+
+  }
+
+  getOrgType() {
+    this.orgService.getCurrentOrganizationDetails().subscribe(
+      (data: any) => {
+        if (data.organizationType == Constants.University || data.organizationType == Constants.School) {
+          this.getReferralList();
+        }
+      });
   }
 
   getAnnouncementList() {
@@ -26,6 +46,19 @@ export class ClinicianDashboardComponent implements OnInit {
         this.announcementList.length == 0 ? this.noAvailAnnouncement = true : this.noAvailAnnouncement = false;
       }
     )
+  }
+
+  getReferralList() {
+    // get top 10 referral list
+    this.referralservice.getClinicianReferralList().subscribe(
+      (data: any) => {
+        this.referralList = data;
+      }
+    )
+  }
+
+  onClickReferal(obj) {
+    this.router.navigate(["/app/referrals/view/", obj.encode_referral_id]);
   }
 
 }

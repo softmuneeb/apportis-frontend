@@ -1,19 +1,52 @@
 <div class="row page-header">
-  <div class="col-md-3">
+  <div class="col-md-3 pad-top">
     <span>{{'Dashboard' | translateOrgSpecific}}</span>
   </div>
 </div>
 
+<div class="row">
+  <div [ngClass]="referralList.length > 0  ? 'col-md-7':'col-md-12'" style="padding-right: 0px !important;">
+    <div class="container mt-3">
+      <div>
+        <div class="panel-group" id="accordion" aria-multiselectable="true">
+          <app-announcement-display *ngFor="let announcement of announcementList"
+            [announcementTitle]="announcement.title" [startdate]="announcement.startDate"
+            [announcementText]="announcement.announcementText" [announcementId]="announcement.announcementId"
+            class="panel panel-default show"></app-announcement-display>
+        </div>
+      </div>
+    </div>
 
-<div class="container mt-3">
-  <div>
-    <div class="panel-group" id="accordion" aria-multiselectable="true">
-      <app-announcement-display *ngFor="let announcement of announcementList" [announcementTitle]="announcement.title" [startdate]="announcement.startDate"
-      [announcementText]="announcement.announcementText" [announcementId]="announcement.announcementId" class="panel panel-default show"></app-announcement-display>
+    <div align="center" *ngIf="noAvailAnnouncement">
+      {{'NoAvailableAnnouncementMsg' | translateOrgSpecific}}
+    </div>
   </div>
-  </div>
-</div>
+  <div class="col-md-5" *ngIf="referralList.length > 0">
+    <div>
+      <div class="container-fluid  table-responsive tabel-uniform-style">
 
-<div align="center" *ngIf="noAvailAnnouncement">
- {{'NoAvailableAnnouncementMsg' | translateOrgSpecific}}
+        <table class="table table-striped table-sm ">
+          <thead>
+            <tr>
+              <th colspan="3">{{ 'ReferalForms' | translateOrgSpecific }}</th>
+
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let ulObj of referralList ; index as i"  (click)="onClickReferal(ulObj)" style="cursor: pointer;">
+              <td class="grid-namecol">{{ulObj.firstName}} {{ulObj.lastName}}</td>
+              <td class="grid-td">{{ulObj.studentGradevalue}}</td>
+              <td class="grid-td">{{ulObj.createTs}}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="text-align: right;">
+          <a href="/app/referrals/list">{{ 'ViewAll' | translateOrgSpecific }}</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
 </div>

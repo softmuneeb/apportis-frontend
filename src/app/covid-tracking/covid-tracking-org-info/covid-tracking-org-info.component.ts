@@ -26,7 +26,7 @@ export class CovidTrackingOrgInfoComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("CovidTrackingMenu") + " | "+this.orgSpecificPipe.transform("PageTitle"));
+    this.titleService.setTitle(this.orgSpecificPipe.transform("ModuleConfiguration") + " | "+this.orgSpecificPipe.transform("PageTitle"));
     this.getOrganizationList();
   }
 
@@ -34,7 +34,6 @@ export class CovidTrackingOrgInfoComponent implements OnInit {
     this.orgService.getOrganizationList().subscribe(
       (data: any) => {
         if (data) {
-          debugger;
           this.orgList = data.filter(obj => obj.isActive == true);
         }
       }
@@ -42,7 +41,6 @@ export class CovidTrackingOrgInfoComponent implements OnInit {
   };
 
   editCovidTrackingOrg(event) {
-    debugger;
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     this.modalOption.size = 'lg';

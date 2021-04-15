@@ -52,7 +52,9 @@ export class HomeComponent implements OnInit {
   modalOption: NgbModalOptions = {};
   modelReference: any = [];
   orgName: string;
-  role:string;
+  role: string;
+  isEnableReferal: boolean = false;
+
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
     , private patientService: PatientService
@@ -74,7 +76,7 @@ export class HomeComponent implements OnInit {
 
         //Connect appointment
         this.apportisHubservice.connection.on('clinicianCheckedIn', (data: any) => {
-          
+
           this.confirmPopupInfo = new ConfirmPopupInfo();
           this.confirmPopupInfo.isReconnect = false;
           if (data) {
@@ -87,7 +89,7 @@ export class HomeComponent implements OnInit {
             this.confirmPopupInfo.appointmentId = data.appointmentId;
             this.confirmPopupInfo.isReconnect = false;
             this.confirmPopupInfo.timerOff = false;
-            this.role=data.roleName;
+            this.role = data.roleName;
             if (this.apportisHubservice.isConnected) {
               navigator.geolocation.getCurrentPosition(this.geoPosition.bind(this), () => {
                 this.geoPosition(null);
@@ -117,7 +119,7 @@ export class HomeComponent implements OnInit {
           this.confirmPopupInfo.timerOff = false;
           this.confirmPopupInfo.latitude = objAppt.latitude;
           this.confirmPopupInfo.longitude = objAppt.longitude;
-          
+
           if (this.checkSameSession(dbSessionId, this.ClinicianLabel) == false) {
             let modalRef = null;
             this.setUpModel();
@@ -164,7 +166,7 @@ export class HomeComponent implements OnInit {
         });
         //
         ///clinician disconnected
-        this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any, isAppointment: any, sessionId: any, userId: any,roleName:any) => {
+        this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any, isAppointment: any, sessionId: any, userId: any, roleName: any) => {
           if (objResult) {
             this.modelReference.forEach(element => {
               if (element.userId == userId) {
@@ -238,7 +240,7 @@ export class HomeComponent implements OnInit {
 
         //clinician trying to reconnect
         this.apportisHubservice.connection.on('clinicianReconnectToPatientAppointment', (sessionId: any
-          , patientId: any, clinicianId: any, clinicianName: any, dbSessionId: any, objappt: any,roleName:any) => {
+          , patientId: any, clinicianId: any, clinicianName: any, dbSessionId: any, objappt: any, roleName: any) => {
           var currentUrl = this.router.url;
           this.confirmPopupInfo = new ConfirmPopupInfo();
           this.confirmPopupInfo.sessionId = sessionId;
@@ -250,7 +252,7 @@ export class HomeComponent implements OnInit {
           this.confirmPopupInfo.dbSessionId = dbSessionId;
           this.confirmPopupInfo.isReconnect = true;
           this.confirmPopupInfo.timerOff = false;
-          this.role=roleName;
+          this.role = roleName;
           if (this.apportisHubservice.isConnected) {
             navigator.geolocation.getCurrentPosition(this.geoPosition.bind(this), () => {
               this.geoPosition(null);
@@ -296,8 +298,6 @@ export class HomeComponent implements OnInit {
 
   userInfoLoaded(userInfo) {
     this.orgName = userInfo.orgName;
-    if (userInfo.orgType == Constants.University || userInfo.orgType == Constants.School) {
-    }
     var _this = this
     this.userService.CurrentUser = userInfo;
     if (userInfo.isCaseManagement) {
@@ -306,6 +306,7 @@ export class HomeComponent implements OnInit {
       this.is_caa = true;
     }
     this.is_enable_covid_tracking = userInfo.isCovidTracking;
+    this.isEnableReferal = userInfo.isEnableReferal ? userInfo.isEnableReferal : false;
     if (userInfo.orgType == Constants.University || userInfo.orgType == Constants.School) {
       this.isUniversity = true;
     }
@@ -330,6 +331,14 @@ export class HomeComponent implements OnInit {
           }
           else if (userInfo.roles[i] == Constants.Cliadmin && item.label == "Appointments" && userInfo.isCaseManagement) {
             return null
+          }
+          else if (item.label == _this.translateOrgSpecific.transform("Tools")) {
+            if (_this.isEnableReferal == true) {
+              return item
+            }
+            else {
+              return null;
+            }
           }
           else {
             return item;
@@ -580,7 +589,7 @@ export class HomeComponent implements OnInit {
 
   clinicianCheckedInWaitingRoom() {
 
-    this.apportisHubservice.connection.on('clinicianCheckedInWaitingRoom', (sessionId: any, patientId: any, clinicianId: any, clinicianName: any, waitingRoomId: any,roleName:any) => {
+    this.apportisHubservice.connection.on('clinicianCheckedInWaitingRoom', (sessionId: any, patientId: any, clinicianId: any, clinicianName: any, waitingRoomId: any, roleName: any) => {
       this.confirmPopupInfo = new ConfirmPopupInfo();
       this.confirmPopupInfo.sessionId = sessionId;
       this.confirmPopupInfo.clinicianId = clinicianId;
@@ -589,7 +598,7 @@ export class HomeComponent implements OnInit {
       this.confirmPopupInfo.patientId = patientId;
       this.confirmPopupInfo.isReconnect = false;
       this.confirmPopupInfo.timerOff = false;
-      this.role=roleName;
+      this.role = roleName;
       if (this.apportisHubservice.isConnected) {
         navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
           this.getposition(null);
@@ -602,7 +611,7 @@ export class HomeComponent implements OnInit {
 
 
     ///reconnect session
-    this.apportisHubservice.connection.on('clinicianReconnectWaitingRoom', (sessionId: any, patientId: any, clinicianId: any, clinicianName: any, waitingRoomId: any, dbSessionId: any,roleName:any) => {
+    this.apportisHubservice.connection.on('clinicianReconnectWaitingRoom', (sessionId: any, patientId: any, clinicianId: any, clinicianName: any, waitingRoomId: any, dbSessionId: any, roleName: any) => {
       var currentUrl = this.router.url;
       this.confirmPopupInfo = new ConfirmPopupInfo();
       this.confirmPopupInfo.isReconnect = true;
@@ -613,7 +622,7 @@ export class HomeComponent implements OnInit {
       this.confirmPopupInfo.patientId = patientId;
       this.confirmPopupInfo.dbSessionId = dbSessionId;
       this.confirmPopupInfo.timerOff = false;
-this.role=roleName;
+      this.role = roleName;
       if (this.apportisHubservice.isConnected) {
         navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
           this.getposition(null);
@@ -810,10 +819,12 @@ this.role=roleName;
 
   initializeMenu() {
     this.allMenuItems = [
-      { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin + Role.LocationAdmin + Role.Staff + Role.Family },
+      { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin + Role.LocationAdmin },
       { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/patient', role: Role.Patient + Role.Participants },
       { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/clinician', role: Role.CaseManager + Role.Clinician },
-      { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/socialworker', role: Role.SocialWorker  },
+      { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/socialworker', role: Role.SocialWorker },
+      { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/family', role: Role.Family },
+      { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/staff', role: Role.Staff },
       { label: this.translateOrgSpecific.transform("Organizations"), faIcon: 'fas fa-sitemap', link: '/app/organization/list', role: Role.SysAdmin },
       { label: this.translateOrgSpecific.transform("ModuleConfiguration"), faIcon: 'fas fa-cogs', link: '/app/covidtracking/orglist', role: Role.SysAdmin },
       { label: this.translateOrgSpecific.transform("MyOrganization"), faIcon: 'fas fa-sitemap', link: '/app/organization/info', role: Role.OrgAdmin },
@@ -821,25 +832,32 @@ this.role=roleName;
       { label: this.translateOrgSpecific.transform("ClinicsAvailability"), faIcon: 'fas fa fa-calendar-alt', link: '/app/clinichour/clinicHours', role: Role.OrgAdmin + Role.ClinicAdmin },
       { label: this.translateOrgSpecific.transform("Users"), faIcon: 'fas fa-users', link: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin + Role.LocationAdmin },
       { label: this.translateOrgSpecific.transform("Availability"), faIcon: 'fas fa fa-calendar-alt', link: '/app/availability', role: Role.Clinician + Role.CaseManager + Role.SocialWorker },
-      { label: this.translateOrgSpecific.transform("Appointments"), faIcon: 'fas fa fa-calendar-check', link: '/app/appointment/list', role: Role.Clinician + Role.CaseManager+ Role.SocialWorker  },
+      { label: this.translateOrgSpecific.transform("Appointments"), faIcon: 'fas fa fa-calendar-check', link: '/app/appointment/list', role: Role.Clinician + Role.CaseManager + Role.SocialWorker },
       { label: this.translateOrgSpecific.transform("Appointments"), faIcon: 'fas fa fa-calendar-check', link: '/app/appointment/clinicadminlist', role: Role.ClinicAdmin },
       { label: this.translateOrgSpecific.transform("Appointments"), faIcon: 'fas fa fa-calendar', link: '/app/appointment/patientlist', role: Role.Patient + Role.Participants },
-      // { label: this.translateOrgSpecific.transform("Appointments"), faIcon: 'fas fa fa-calendar', link: '/app/appointment/socialworkerlist', role: Role.SocialWorker },
-      { label: this.translateOrgSpecific.transform("WaitingRoom"), faIcon: 'fas fa-user-friends', link: '/app/waitingroom', role: Role.Clinician + Role.CaseManager +Role.SocialWorker },
-      { label: this.translateOrgSpecific.transform("Families"), faIcon: 'fas fa-home', link: '/app/family/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.SocialWorker},
-      { label: this.translateOrgSpecific.transform("Clients"), faIcon: 'fas fa-users', link: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager + Role.LocationAdmin+ Role.SocialWorker },
+      { label: this.translateOrgSpecific.transform("WaitingRoom"), faIcon: 'fas fa-user-friends', link: '/app/waitingroom', role: Role.Clinician + Role.CaseManager + Role.SocialWorker },
+      { label: this.translateOrgSpecific.transform("Families"), faIcon: 'fas fa-home', link: '/app/family/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.SocialWorker },
+      { label: this.translateOrgSpecific.transform("Clients"), faIcon: 'fas fa-users', link: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager + Role.LocationAdmin + Role.SocialWorker },
+      {
+        label: this.translateOrgSpecific.transform("Tools"), faIcon: 'fas fa-tools', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff
+        , items: [
+          { label: this.translateOrgSpecific.transform("ReferalForms"), faIcon: 'fab fa-wpforms', link: '/app/referrals/list', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff }
+        ]
+      },
       { label: this.translateOrgSpecific.transform("Announcements"), faIcon: 'fas fa fa-bullhorn', link: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
       { label: this.translateOrgSpecific.transform("AppointmentTypes"), faIcon: 'fas fa-map-marker', link: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
-      { label: this.translateOrgSpecific.transform("WaitingRoom"), faIcon: 'fas fa-user-check', link: this.is_caa ? '/app/checkin/checkin-casemangmnt' : '/app/checkin', role: Role.Patient + Role.Participants  },
+      { label: this.translateOrgSpecific.transform("WaitingRoom"), faIcon: 'fas fa-user-check', link: this.is_caa ? '/app/checkin/checkin-casemangmnt' : '/app/checkin', role: Role.Patient + Role.Participants },
       { label: this.translateOrgSpecific.transform("ResourceCategories"), faIcon: 'fas fa-file', link: '/app/resourcescategory', role: Role.OrgAdmin + Role.SysAdmin },
-      { label: this.translateOrgSpecific.transform("Resources"), faIcon: 'fas fa-copy', link: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family + Role.Staff + Role.SysAdmin+ Role.SocialWorker },
+      { label: this.translateOrgSpecific.transform("Resources"), faIcon: 'fas fa-copy', link: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family + Role.Staff + Role.SysAdmin + Role.SocialWorker },
       { label: this.translateOrgSpecific.transform("MoveResources"), faIcon: 'fas fa-file-export', link: '/app/moveresource', role: Role.SysAdmin },
       { label: this.translateOrgSpecific.transform("EmailConfiguration"), faIcon: 'fas fa-envelope', link: '/app/emailConfig/list', role: Role.SysAdmin },
       { label: this.translateOrgSpecific.transform("ImportUsers"), faIcon: 'fas fa-upload', link: '/app/upload', role: Role.OrgAdmin },
+
     ];
+
     if (this.is_enable_covid_tracking) {
       this.allMenuItems.push(
-        { label: this.translateOrgSpecific.transform("CovidTrackingMenu"), faIcon: 'fas fa-clipboard-list', link: '/app/covidtracking/info', role: Role.Clinician + Role.CaseManager + Role.SocialWorker},
+        { label: this.translateOrgSpecific.transform("CovidTrackingMenu"), faIcon: 'fas fa-clipboard-list', link: '/app/covidtracking/info', role: Role.Clinician + Role.CaseManager + Role.SocialWorker },
       )
     }
     if (this.is_caa) {

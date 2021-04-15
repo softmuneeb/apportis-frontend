@@ -15,7 +15,7 @@
     margin-bottom: 5px;
 }
 
-.text{
+.texarea{
     margin-left: 30px;
     margin-top: 10px;
     margin-bottom: 20px;  
@@ -71,3 +71,7 @@
   border-right: none;
   transform: rotate(-45deg);
 }
+/* .horz-radio{
+    float: left; 
+    margin-right: 10px;
+} */
