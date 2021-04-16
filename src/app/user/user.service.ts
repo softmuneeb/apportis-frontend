@@ -449,5 +449,8 @@ decode(value:string) {
   return this.http.get(this.userApiUrl + "/decode/?value=" + value);
 }
 
+public verifyUserName(userName) {
+  return this.http.get(this.userApiUrl + '/verifyUsername?userName=' + userName);
+}
 
 }

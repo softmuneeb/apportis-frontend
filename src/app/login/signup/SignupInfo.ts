@@ -8,6 +8,6 @@ export class SignUpInfo {
     questionAndAnswer?:any[];
     orgId:number;
     countyId:number;
-
+    userName: string;
 
 }

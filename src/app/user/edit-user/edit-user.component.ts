@@ -11,6 +11,7 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Constants } from 'src/app/app.constants';
 import { Title } from '@angular/platform-browser';
+import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 
 @Component({
   selector: 'edit-user',
@@ -44,8 +45,9 @@ export class EditUserComponent implements OnInit {
   isSystemAdmin:boolean=false;
   StudentName:string=this.orgSpecificPipe.transform("Client");
   showStudentTextbox:boolean=false;
+  userNameBtnLabel: string = this.orgSpecificPipe.transform("VerifyAvailability");
 
-  constructor(private adminService: AdminService, private router: Router,
+  constructor(private adminService: AdminService, private router: Router, private tel: TelPipe,
     private patientService: PatientService, private userService: UserService,
     private orgSpecificPipe: TranslateOrgSpecificPipe, private titleService: Title,
     private route: ActivatedRoute, private notifier: NotifierService) { }
@@ -92,7 +94,9 @@ export class EditUserComponent implements OnInit {
         }
         this.userInfo.firstName = data['user']['firstName'];
         this.userInfo.lastName = data['user']['lastName'];
+        this.userInfo.userName = data['user']['userName'];
         this.userInfo.email = data['user']['email'];
+        this.userInfo.phone = this.tel.transform(data['user']['phone']);
         this.userInfo.roleId = data['user']['roleId'];
         this.userInfo.roleName = data['user']['roleName'];
         this.userInfo.apportisUserId = data['user']['apportisUserId'];
@@ -100,7 +104,7 @@ export class EditUserComponent implements OnInit {
         this.userInfo.timeZone = data['user']['timeZone'];
         this.userInfo.license = data['user']['license'];
         this.isClientAppointmentBook = data['user']['isClientAppointmentBook'];
-        this.userInfo.secondaryRoles=data['user']['secondaryRoles']
+        this.userInfo.secondaryRoles=data['user']['secondaryRoles'];
         this.showRoleSelect();
         this.onChange( this.userInfo.secondaryRoles);
       }
@@ -212,11 +216,15 @@ export class EditUserComponent implements OnInit {
     )
   }
 
-  saveUser() {
+  saveUser() {console.log(this.userInfo,'userinfo save')
     if (this.isClinician == true || this.isSocialWorker == true) {
       this.userInfo.isClientAppointmentBook = this.isClientAppointmentBook;
     }
-
+    if (this.userInfo.phone != null && this.userInfo.phone != undefined) {
+      let ph = this.userInfo.phone;
+      ph = ph.split('-').join('');
+      this.userInfo.phone = ph;
+    }
     if (this.userId > 0) {
       if (this.isClinician || this.isSocialWorker) {
         this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {
@@ -314,6 +322,19 @@ export class EditUserComponent implements OnInit {
 
     }
   }
+
+  onVerifyUsername(){
+    console.log(this.userInfo.userName,'verify')
+    this.userService.verifyUserName(this.userInfo.userName).subscribe((data: any) => {
+        console.log(data,'data')
+        if(data == true){
+            this.userNameBtnLabel = this.orgSpecificPipe.transform("InvalidUsername");
+        }
+        else{
+            this.userNameBtnLabel = this.orgSpecificPipe.transform("ValidUserName");
+        }
+    })
+}
 
 
 

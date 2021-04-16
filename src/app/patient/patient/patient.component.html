@@ -33,13 +33,28 @@
 
             <div class="row">
                 <div class="col-md-2 form-group required">
-                    <label class="control-label label-page" for="email">{{'Email' | translateOrgSpecific }}</label>
+                    <label class="control-label label-page" for="userName">{{'UserName' | translateOrgSpecific
+                        }}</label>
                 </div>
                 <div class="col-md-4 form-group required">
-                    <input name="email" type="email" required #email="ngModel"
+                    <input name="userName" type="text" required #userName="ngModel"
+                        class="form-control-theme textbox-height-class" id="userName" [(ngModel)]="userInfo.userName"
+                        maxlength="200" [class.is-invalid]="userName.invalid && userName.touched" [disabled]="userId?'':null"
+                        style="width: 100%;" />
+                </div>
+                <div class="col-md-5 form-group" *ngIf="!userId">
+                    <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-2 form-group">
+                    <label class="control-label label-page" for="email">{{'Email' | translateOrgSpecific }}</label>
+                </div>
+                <div class="col-md-4 form-group">
+                    <input name="email" type="email" #email="ngModel"
                         class="form-control-theme textbox-height-class" id="email" [(ngModel)]="userInfo.email"
-                        [class.is-invalid]="email.invalid && email.touched" [pattern]="emailPattern"
-                        [disabled]="userId?'':null" style="width: 100%;">
+                        [class.is-invalid]="email.invalid && email.touched" [pattern]="emailPattern" style="width: 100%;">
                 </div>
             </div>
 
@@ -221,10 +236,10 @@
                             routerLink="/app/patient/list">{{ 'Cancel' | translateOrgSpecific }}</button>
                         <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
                             (click)="savePatient(); "
-                            [disabled]="!userform.form.valid || (isEnableClientMap && role != ClinicianLabel && (!userInfo.clinicians && !userInfo.clinician)) || (!userInfo.clinics && !userInfo.clinic)  ">{{
+                            [disabled]="!userform.form.valid || (isEnableClientMap && role != ClinicianLabel && (!userInfo.clinicians && !userInfo.clinician)) || (!userInfo.clinics && !userInfo.clinic) || (!userInfo.phone && !userInfo.email)">{{
                             'Save' | translateOrgSpecific }}</button>
 
-                            <!-- [disabled]="!userform.form.valid || (isEnableClientMap && role != ClinicianLabel && (!userInfo.clinicians && !userInfo.clinician)) || (!userInfo.clinics && !userInfo.clinic) || ( isUniversitySchool && isSocialWorkerMapped && (!userInfo.socialWorkers && !userInfo.socialWorker))">{{ -->
+                        <!-- [disabled]="!userform.form.valid || (isEnableClientMap && role != ClinicianLabel && (!userInfo.clinicians && !userInfo.clinician)) || (!userInfo.clinics && !userInfo.clinic) || ( isUniversitySchool && isSocialWorkerMapped && (!userInfo.socialWorkers && !userInfo.socialWorker))">{{ -->
 
                     </div>
                 </div>

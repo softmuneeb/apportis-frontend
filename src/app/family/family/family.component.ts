@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
+import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { PatientService } from 'src/app/patient/patient.service';
 import { AdminService } from 'src/app/user/admin.service';
@@ -30,6 +31,7 @@ export class FamilyComponent implements OnInit {
   details: any[] = [];
   familyUserId: any;
   public clinicList: ClinicInfo[];
+  userNameBtnLabel: string = this.orgSpecificPipe.transform("VerifyAvailability");
 
   constructor(private orgSpecificPipe: TranslateOrgSpecificPipe
     , private router: Router
@@ -39,7 +41,8 @@ export class FamilyComponent implements OnInit {
     , private familyService: FamilyService
     , private route: ActivatedRoute
     , private adminService: AdminService
-    , private titleService: Title) { }
+    , private titleService: Title
+    , private tel: TelPipe) { }
 
   ngOnInit() {
     //set title
@@ -85,6 +88,11 @@ export class FamilyComponent implements OnInit {
       this.familyInfo.clinicsNotinAppuser.forEach(element => {
         this.familyInfo.clinics.push(element);
       });
+    }
+    if (this.familyInfo.phone != null && this.familyInfo.phone != undefined) {
+      let ph = this.familyInfo.phone;
+      ph = ph.split('-').join('');
+      this.familyInfo.phone = ph;
     }
     this.familyInfo.relationDetail = this.clientRelation;
     this.familyService.createFamily(this.familyInfo).subscribe(
@@ -145,10 +153,12 @@ export class FamilyComponent implements OnInit {
     }
 
     this.familyService.getFamilyUserInfo(id).subscribe(
-      (data: any) => {
+      (data: any) => {console.log(data,'data')
         this.familyInfo.firstName = data.firstName;
         this.familyInfo.lastName = data.lastName;
+        this.familyInfo.userName = data.userName;
         this.familyInfo.email = data.email;
+        this.familyInfo.phone = this.tel.transform(data.phone);
         this.familyInfo.clinics = data.clinics;
         this.familyInfo.clinicsNotinAppuser = data.clinicsNotinAppuser;
         this.familyInfo.apportisUserId = data.apportisUserId;
@@ -157,4 +167,18 @@ export class FamilyComponent implements OnInit {
       }
     )
   }
+
+  onVerifyUsername(){
+    console.log(this.familyInfo.userName,'verify')
+    this.userService.verifyUserName(this.familyInfo.userName).subscribe((data: any) => {
+        console.log(data,'data')
+        if(data == true){
+            this.userNameBtnLabel = this.orgSpecificPipe.transform("InvalidUsername");
+        }
+        else{
+            this.userNameBtnLabel = this.orgSpecificPipe.transform("ValidUserName");
+        }
+    })
+}
+
 }

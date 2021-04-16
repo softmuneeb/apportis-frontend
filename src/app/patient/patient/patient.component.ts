@@ -59,6 +59,7 @@ export class PatientComponent implements OnInit {
     socialWorkerList: any[] = [];
     isUniversitySchool: boolean = false;
     roleList: RoleInfo[] = [];
+    userNameBtnLabel: string;
 
     constructor(private userService: UserService
         , private adminService: AdminService
@@ -74,7 +75,8 @@ export class PatientComponent implements OnInit {
 
     ngOnInit(): void {
         //set title
-        this.titleService.setTitle(this.translateOrgSpecific.transform("Clients") + " | "+this.translateOrgSpecific.transform("PageTitle"));
+        this.titleService.setTitle(this.translateOrgSpecific.transform("Clients") + " | " + this.translateOrgSpecific.transform("PageTitle"));
+        this.userNameBtnLabel = this.translateOrgSpecific.transform("VerifyAvailability");
         this.getOrganisationDetails();
         this.getApplicationRole();
         this.userId = 0;
@@ -95,18 +97,16 @@ export class PatientComponent implements OnInit {
                         this.adminService.getApplicationRole().subscribe(
                             (data: any) => {
                                 data = data.filter(obj => obj.role_name == Role.Clinician);
-                
-                
+
+
                                 data.forEach(element => {
                                     element.role_name = this.translateOrgSpecific.transform(element.role_name)
                                 });
-                                var noneData={role_name:'None',application_role_id:-1};
+                                var noneData = { role_name: 'None', application_role_id: -1 };
                                 data.push(noneData)
                                 this.roleList = data;
                                 this.getPatientInfo();
-
                             });
-
                     }
                 )
             }
@@ -121,12 +121,12 @@ export class PatientComponent implements OnInit {
     getSocialWorkersList(clinics) {
         this.patientService.getSocialWorkersList(clinics).subscribe((data: any) => {
             if (data) {
-                if(this.userId > 0){
+                if (this.userId > 0) {
                     this.socialWorkerList = data.filter(obj => obj.socialWorkerId != this.userId)
                 }
-                else{
+                else {
                     this.socialWorkerList = data;
-                }                
+                }
             }
         });
 
@@ -159,7 +159,7 @@ export class PatientComponent implements OnInit {
     }
 
     getPatientInfo() {
-        this.patientService.getPatient(this.userId).subscribe((info: any) => {
+        this.patientService.getPatient(this.userId).subscribe((info: any) => {console.log(info,'info')
             if (info) {
                 this.orgService.getMappingClinicianList(info.clinics).subscribe((cinfo: any) => {
                     if (cinfo) {
@@ -209,10 +209,10 @@ export class PatientComponent implements OnInit {
                         }
                     }
                 });
-                if(info.secondaryRoles && info.secondaryRoles.length>0)
-                    this.userInfo.secondaryRoleClinician=info.secondaryRoles[0];
+                if (info.secondaryRoles && info.secondaryRoles.length > 0)
+                    this.userInfo.secondaryRoleClinician = info.secondaryRoles[0];
                 else
-                    this.userInfo.secondaryRoleClinician=-1;
+                    this.userInfo.secondaryRoleClinician = -1;
                 info.phone = this.tel.transform(info.phone);
                 this.addressInfo = info.address;
                 this.firstAddress = this.addressInfo.address1;
@@ -268,10 +268,10 @@ export class PatientComponent implements OnInit {
             ph = ph.split('-').join('');
             this.userInfo.phone = ph;
         }
-        if(this.userInfo.secondaryRoleClinician >0  && this.userInfo.secondaryRoleClinician != undefined )
-            this.userInfo.secondaryRoles=[this.userInfo.secondaryRoleClinician];
+        if (this.userInfo.secondaryRoleClinician > 0 && this.userInfo.secondaryRoleClinician != undefined)
+            this.userInfo.secondaryRoles = [this.userInfo.secondaryRoleClinician];
         else
-        this.userInfo.secondaryRoles = [];
+            this.userInfo.secondaryRoles = [];
         this.userInfo.dob = this.dob ? this.datepipe.transform(new Date(this.dob), 'yyyy-MM-dd') : null;
         this.userInfo.address.address1 = this.firstAddress;
         this.userInfo.address.address2 = this.secondAddress;
@@ -355,8 +355,6 @@ export class PatientComponent implements OnInit {
         else {
             this.savePatients(this.userInfo);
         }
-
-
     }
 
     savePatients(userInfo) {
@@ -368,7 +366,7 @@ export class PatientComponent implements OnInit {
             }
             else if (data == "exists") {
                 this.userInfo.phone = this.tel.transform(userInfo.phone);
-                this.notifier.notify('error', this.translateOrgSpecific.transform("EmailAlreadyExists"));
+                this.notifier.notify('error', this.translateOrgSpecific.transform("UsernameAlreadyExists"));
             }
         });
     }
@@ -407,25 +405,22 @@ export class PatientComponent implements OnInit {
             else {
                 this.clinicianList = [];
                 this.socialWorkerList = [];
-
             }
         }
-
     }
 
 
     GetMappingClinicianList(clinicIds) {
         this.orgService.getMappingClinicianList(clinicIds).subscribe((info: any) => {
             if (info) {
-                if(this.userId > 0){
+                if (this.userId > 0) {
                     this.clinicianList = info.filter(obj => obj.clinicianId != this.userId)
                 }
-                else{
+                else {
                     this.clinicianList = info;
                 }
             }
         });
-
     }
 
 
@@ -444,30 +439,32 @@ export class PatientComponent implements OnInit {
 
 
     getApplicationRole() {
-
         this.adminService.getApplicationRole().subscribe(
             (data: any) => {
                 data = data.filter(obj => obj.role_name == Role.Clinician);
-
-
                 data.forEach(element => {
                     element.role_name = this.translateOrgSpecific.transform(element.role_name)
                 });
-                 var noneData={role_name:'None',application_role_id:-1};
-                 data.push(noneData);
-    
+                var noneData = { role_name: 'None', application_role_id: -1 };
+                data.push(noneData);
                 this.roleList = data;
-                this.userInfo.secondaryRoleClinician=-1;
-
-
+                this.userInfo.secondaryRoleClinician = -1;
             });
-
-
-
-
     }
 
 
+    onVerifyUsername(){
+        console.log(this.userInfo.userName,'verify')
+        this.userService.verifyUserName(this.userInfo.userName).subscribe((data: any) => {
+            console.log(data,'data')
+            if(data == true){
+                this.userNameBtnLabel = this.translateOrgSpecific.transform("InvalidUsername");
+            }
+            else{
+                this.userNameBtnLabel = this.translateOrgSpecific.transform("ValidUserName");
+            }
+        })
+    }
 
 }
 

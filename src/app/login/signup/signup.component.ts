@@ -78,6 +78,7 @@ export class SignupComponent implements OnInit {
     this.signupForm = this.fb.group({
       'firstName': new FormControl(this.signupInfo.firstName, [Validators.required]),
       'lastName': new FormControl(this.signupInfo.lastName, [Validators.required]),
+      'userName': new FormControl(this.signupInfo.lastName, [Validators.required]),
       'phoneNumber': new FormControl(this.signupInfo.phoneNumber,),
       'email': new FormControl(this.signupInfo.email, [Validators.required, Validators.email]),
       'dob': new FormControl(this.signupInfo.dob, [Validators.required]),
@@ -196,6 +197,7 @@ export class SignupComponent implements OnInit {
       this.signupInfo.orgId = this.orgid
       this.signupInfo.firstName = this.signupForm.value.firstName;
       this.signupInfo.lastName = this.signupForm.value.lastName;
+      this.signupInfo.userName = this.signupForm.value.userName;
       this.signupInfo.email = this.signupForm.value.email;
       this.signupInfo.phoneNumber = this.signupForm.value.phoneNumber;
       this.signupInfo.dob = this.signupForm.value.dob;

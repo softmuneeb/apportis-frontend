@@ -662,5 +662,10 @@
     "Grade": "Grade",
     "ReferralSaved": "Referral Information has been saved!",
     "AssignReferral": "Assign Referral",
-    "SubmittedOn": "Submitted On"
+    "SubmittedOn": "Submitted On",
+    "UserName": "User Name",
+    "VerifyAvailability": "Verify Availability",
+    "ValidUserName": "Valid Username",
+    "InvalidUsername": "Invalid Username",
+    "UsernameAlreadyExists": "This username already exists, please use a different username"
 }

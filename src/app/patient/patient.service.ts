@@ -10,7 +10,7 @@ export class PatientService {
 
     constructor(private http: HttpClient, public datepipe: DatePipe,) { }
 
-    public getPatients(patient: string, clinic: number, status: any ="") {
+    public getPatients(patient: string, clinic: number, status: any = "") {
         return this.http.get(this.baseUrl + '/patient/list?patient=' + patient + '&clinic=' + clinic + '&status=' + status);
     }
 
@@ -106,8 +106,8 @@ export class PatientService {
         return this.http.get(this.baseUrl + '/patient/sendSecretCode/?uniqueId=' + uniqueId + '&secretCode=' + code);
     }
 
-    public insertSession(session: any,isHelpNow=false) {
-    session.isHelpNow=isHelpNow;
+    public insertSession(session: any, isHelpNow = false) {
+        session.isHelpNow = isHelpNow;
         return this.http.post(this.baseUrl + '/patient/createsession', session);
     }
 
@@ -185,7 +185,7 @@ export class PatientService {
     }
 
     public getExportData(patient: string, clinic: number, status: string) {
-       // return this.http.get(this.baseUrl + '/patient/exportlist?patient=' + patient + '&clinic=' + clinic);
+        // return this.http.get(this.baseUrl + '/patient/exportlist?patient=' + patient + '&clinic=' + clinic);
         return this.http.get(this.baseUrl + '/patient/exportlist?patient=' + patient + '&clinic=' + clinic + '&status=' + status);
     }
 
@@ -274,7 +274,9 @@ export class PatientService {
     }
 
     public getSocialWorkersList(clinicIds) {
-        return this.http.get(this.baseUrl + '/patient/socialworker/list?clinicIds='+clinicIds);
+        return this.http.get(this.baseUrl + '/patient/socialworker/list?clinicIds=' + clinicIds);
     }
+
+    
 
 }
