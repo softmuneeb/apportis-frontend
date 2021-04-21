@@ -31,6 +31,7 @@ export class ProfileComponent implements OnInit {
   showIsClientBook: boolean = false;
   familyRelationList: any = [];
   isCasemanagement: boolean = false;
+  countryPhCodeList: any[] = [];
 
   constructor(
     private userService: UserService,
@@ -46,6 +47,7 @@ export class ProfileComponent implements OnInit {
     //set title
     this.titleService.setTitle("Profile" + " | "+this.orgSpecificPipe.transform("PageTitle"));
     this.initDefaultForm();
+    this.getCountryCodeList();
     this.getEmergencyContactRelationsCategoryList();
     this.userService.getUserInfo().subscribe((info: any) => {
       if (info) {
@@ -103,7 +105,9 @@ export class ProfileComponent implements OnInit {
     this.userInfo.lastName = this.userform.value.lastname;
     this.userInfo.nickName = this.userform.value.nickname;
     this.userInfo.telemedicineUsername = this.userform.value.telemedicinename;
+    this.userInfo.userName = this.userform.value.userName;
     this.userInfo.email = this.userform.value.email;
+    this.userInfo.countryCodeId = this.userform.value.countryCodeId;
     this.userInfo.phone = this.userform.value.phone;
     if (this.userInfo.phone != null && this.userInfo.phone != undefined) {
       let ph = this.userInfo.phone;
@@ -144,7 +148,9 @@ export class ProfileComponent implements OnInit {
       'lastname': new FormControl(this.userInfo.lastName, Validators.required),
       'nickname': new FormControl(this.userInfo.nickName),
       'telemedicinename': new FormControl(this.userInfo.telemedicineUsername),
-      'email': new FormControl(this.userInfo.email, [Validators.required, Validators.email]),
+      'userName' : new FormControl(this.userInfo.userName, Validators.required),
+      'email': new FormControl(this.userInfo.email, [Validators.email]),
+      'countryCodeId' : new FormControl(this.userInfo.countryCodeId ? this.userInfo.countryCodeId : this.countryPhCodeList[0].codeId),
       'phone': new FormControl(this.userInfo.phone),
       'dob': new FormControl(this.userInfo.dob),
       'address1': new FormControl(this.addressInfo.address1),
@@ -166,7 +172,9 @@ export class ProfileComponent implements OnInit {
       'lastname': new FormControl('', Validators.required),
       'nickname': new FormControl(''),
       'telemedicinename': new FormControl(''),
-      'email': new FormControl('', [Validators.required, Validators.email]),
+      'userName' : new FormControl({value: '', disabled: true}, Validators.required),
+      'email': new FormControl('', [Validators.email]),
+      'countryCodeId' : new FormControl(''),
       'phone': new FormControl(''),
       'dob': new FormControl(''),
       'address1': new FormControl(''),
@@ -183,4 +191,16 @@ export class ProfileComponent implements OnInit {
   }
 
   get f() { return this.userform.controls; }
+
+  getCountryCodeList(){
+    this.userService.getCountryCodeList().subscribe((data: any) => {
+      if(data.length){
+        this.countryPhCodeList = data;
+        this.userform.patchValue({
+          countryCodeId: data[0].codeId
+        });
+      }
+    })
+  }
+
 }

@@ -55,4 +55,5 @@ export class UserInfo {
      secondaryRoles: number[];
      secondaryRoleClinician: number = 0;
      userName: string;
+     countryCodeId: number;
 }

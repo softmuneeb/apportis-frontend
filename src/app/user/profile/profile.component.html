@@ -30,20 +30,34 @@
       </div>
 
       <div class="row">
-        <div class="col-md-3 form-group required">
-          <label class="control-label label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label>
+        <div class="col-md-3 form-group required ">
+          <label class="control-label label-page" for="userName">{{ 'UserName' | translateOrgSpecific }}</label>
         </div>
-        <div class="col-md-6 form-group ">
-          <input type="email" formControlName="email" class="form-control-theme textbox-height-class" id="email"
-            required disabled [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
+        <div class="col-md-6 form-group">
+          <input type="text" formControlName="userName" class="form-control-theme textbox-height-class" id="userName" required>
         </div>
       </div>
 
       <div class="row">
         <div class="col-md-3 form-group">
-          <label for="phone" class="control-label label-page">{{ 'PhoneNumber' | translateOrgSpecific }}</label>
+          <label class="control-label label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label><span class="either-one">#</span>
         </div>
-        <div class="col-md-6 form-group">
+        <div class="col-md-6 form-group ">
+          <input type="email" formControlName="email" class="form-control-theme textbox-height-class" id="email"
+           [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-3 form-group">
+          <label for="phone" class="control-label label-page">{{ 'PhoneNumber' | translateOrgSpecific }}</label><span class="either-one">#</span>
+        </div>
+        <div class="col-md-2 form-group">
+          <ejs-dropdownlist [dataSource]='countryPhCodeList' [fields]="{text: 'value', value: 'codeId'}"
+            formControlName="countryCodeId">
+          </ejs-dropdownlist>
+        </div>
+        <div class="col-md-4 form-group">
           <input type="text" [value]="userform.get('phone').value | tel" formControlName="phone" maxlength="12"
             pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme textbox-height-class" id="phone">
         </div>
@@ -163,9 +177,14 @@
       <div class="row mt-3">
         <div class="col-md-9  " style="text-align: right;">
           <button style="width:100px;" type="submit" class="btn btn-apportis-tertiary btn-sm mb-3"
-            [disabled]="userform.invalid" (click)="onSave(); ">{{ 'Save' | translateOrgSpecific }}</button>
+            [disabled]="userform.invalid || (!userform.get('email').value && !userform.get('phone').value)" (click)="onSave(); ">{{ 'Save' | translateOrgSpecific }}</button>
         </div>
+      </div>      
+
+      <div>
+        <label class="control-label label-page" style="color: red;">#{{'EitherEmailOrPhone' | translateOrgSpecific}}</label>
       </div>
+
     </form>
 
     <div class="col-md-4 showImage">

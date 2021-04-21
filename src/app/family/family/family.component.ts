@@ -32,6 +32,7 @@ export class FamilyComponent implements OnInit {
   familyUserId: any;
   public clinicList: ClinicInfo[];
   userNameBtnLabel: string = this.orgSpecificPipe.transform("VerifyAvailability");
+  countryPhCodeList: any[] = [];
 
   constructor(private orgSpecificPipe: TranslateOrgSpecificPipe
     , private router: Router
@@ -50,6 +51,7 @@ export class FamilyComponent implements OnInit {
     this.getClinicList();
     this.getRelationList();
     this.getClientList();
+    this.getCountryCodeList();
 
     this.route.params.subscribe(param => {
       if (param['userid']) {
@@ -67,6 +69,15 @@ export class FamilyComponent implements OnInit {
       (data: any) => {
         this.clinicList = data;
       })
+  }
+
+  getCountryCodeList(){
+    this.userService.getCountryCodeList().subscribe((data: any) => {
+      if(data.length){
+        this.countryPhCodeList = data;
+        this.familyInfo.countryCodeId = data[0].codeId;
+      }
+    })
   }
 
 
@@ -102,7 +113,7 @@ export class FamilyComponent implements OnInit {
           this.router.navigate(["/app/family/list"])
         }
         else {
-          this.notifier.notify('error', this.orgSpecificPipe.transform("EmailAlreadyExists"));
+          this.notifier.notify('error', this.orgSpecificPipe.transform("UsernameAlreadyExists"));
         }
       });
   }
@@ -153,11 +164,12 @@ export class FamilyComponent implements OnInit {
     }
 
     this.familyService.getFamilyUserInfo(id).subscribe(
-      (data: any) => {console.log(data,'data')
+      (data: any) => {
         this.familyInfo.firstName = data.firstName;
         this.familyInfo.lastName = data.lastName;
         this.familyInfo.userName = data.userName;
         this.familyInfo.email = data.email;
+        this.familyInfo.countryCodeId = data.countryCodeId;
         this.familyInfo.phone = this.tel.transform(data.phone);
         this.familyInfo.clinics = data.clinics;
         this.familyInfo.clinicsNotinAppuser = data.clinicsNotinAppuser;
@@ -169,16 +181,20 @@ export class FamilyComponent implements OnInit {
   }
 
   onVerifyUsername(){
-    console.log(this.familyInfo.userName,'verify')
     this.userService.verifyUserName(this.familyInfo.userName).subscribe((data: any) => {
-        console.log(data,'data')
-        if(data == true){
+      if(data == true){
             this.userNameBtnLabel = this.orgSpecificPipe.transform("InvalidUsername");
         }
         else{
             this.userNameBtnLabel = this.orgSpecificPipe.transform("ValidUserName");
         }
     })
+}
+
+onSuggestUsername(){
+  this.userService.getSuggestedUsername(this.familyInfo.firstName,this.familyInfo.lastName).subscribe((data: any) => {
+    this.familyInfo.userName = data.username;
+  })
 }
 
 }

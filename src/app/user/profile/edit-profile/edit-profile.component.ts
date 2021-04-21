@@ -55,6 +55,7 @@ export class EditProfileComponent implements OnInit {
   fullName: string;
   age: string;
   delete_content_name: string;
+  countryPhCodeList: any[] = [];
 
   constructor(private resourceService: ResourcesService
     , private modalService: NgbModal
@@ -69,6 +70,7 @@ export class EditProfileComponent implements OnInit {
   ngOnInit() {
     //set title
     this.titleService.setTitle(this.translateOrgSpecific.transform("EditProfile") + " | "+this.translateOrgSpecific.transform("PageTitle"));
+    this.getCountryCodeList();
     this.route.params.subscribe(param => {
       if (param['id']) {
         if (param['type']) {
@@ -118,7 +120,9 @@ export class EditProfileComponent implements OnInit {
       if (result) {
         this.userInfo.firstName = result.firstName;
         this.userInfo.lastName = result.lastName;
+        this.userInfo.userName = result.userName;
         this.userInfo.email = result.email;
+        this.userInfo.countryCodeId = result.countryCodeId;
         this.userInfo.phone = this.tel.transform(result.phoneNumber);
         this.fullName = result.firstName + " " + result.lastName;
         this.age = result.age;
@@ -547,4 +551,14 @@ export class EditProfileComponent implements OnInit {
       this.getLibraryDocsList();
     });
   }
+
+  getCountryCodeList(){
+    this.userService.getCountryCodeList().subscribe((data: any) => {
+      if(data.length){
+        this.countryPhCodeList = data;
+        this.userInfo.countryCodeId = data[0].codeId;
+      }
+    })
+  }
+
 }

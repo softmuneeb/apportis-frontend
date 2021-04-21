@@ -28,6 +28,7 @@ export class SignupComponent implements OnInit {
   no_of_questio: any;
   all_answered: boolean;
   county_id: number = 0;
+  countryPhCodeList: any[] = [];
 
   constructor(private http: HttpClient
     , private fb: FormBuilder
@@ -62,7 +63,7 @@ export class SignupComponent implements OnInit {
     this.titleService.setTitle(this.orgspecificpipe.transform("Signup") + " | "+this.orgspecificpipe.transform("PageTitle"));
     this.case_question_block = this.elementRef.nativeElement.querySelector('.case-question-div');
     this.signup_form_block = this.elementRef.nativeElement.querySelector('.signup-form-div');
-
+    this.getCountryCodeList();
     //Display Logo
     var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
@@ -70,8 +71,6 @@ export class SignupComponent implements OnInit {
       this.orgid = res.clinicalOrgId;
       this.GetDefaultQuestionAnswer(this.orgid);
       this.getCountyDetails(this.orgid);
-
-
     });
 
     //Formbuilder Init Form
@@ -79,8 +78,9 @@ export class SignupComponent implements OnInit {
       'firstName': new FormControl(this.signupInfo.firstName, [Validators.required]),
       'lastName': new FormControl(this.signupInfo.lastName, [Validators.required]),
       'userName': new FormControl(this.signupInfo.lastName, [Validators.required]),
+      'countryCodeId' : new FormControl(this.signupInfo.countryCodeId),
       'phoneNumber': new FormControl(this.signupInfo.phoneNumber,),
-      'email': new FormControl(this.signupInfo.email, [Validators.required, Validators.email]),
+      'email': new FormControl(this.signupInfo.email, [Validators.email]),
       'dob': new FormControl(this.signupInfo.dob, [Validators.required]),
     })
   }
@@ -108,7 +108,7 @@ export class SignupComponent implements OnInit {
 
   }
 
-  Next() {
+  Next() {console.log(this.signupForm.value,'value')
     this.case_question_block.style.display = 'block';
     this.signup_form_block.style.display = 'none';
   }
@@ -199,6 +199,7 @@ export class SignupComponent implements OnInit {
       this.signupInfo.lastName = this.signupForm.value.lastName;
       this.signupInfo.userName = this.signupForm.value.userName;
       this.signupInfo.email = this.signupForm.value.email;
+      this.signupInfo.countryCodeId = this.signupForm.value.countryCodeId;
       this.signupInfo.phoneNumber = this.signupForm.value.phoneNumber;
       this.signupInfo.dob = this.signupForm.value.dob;
       this.signupInfo.countyId = this.county_id;
@@ -215,9 +216,21 @@ export class SignupComponent implements OnInit {
           this.router.navigate(['/signin']);
         }
         else if (data == this.orgspecificpipe.transform("Exists")) {
-          this.notifier.notify('error', this.orgspecificpipe.transform("EmailAlreadyExists"));
+          this.notifier.notify('error', this.orgspecificpipe.transform("UsernameAlreadyExists"));
         }
       });
     }
   }
+
+  getCountryCodeList(){
+    this.userService.getCountryCodeList().subscribe((data: any) => {
+      if(data.length){
+        this.countryPhCodeList = data;
+        this.signupForm.patchValue({
+          countryCodeId: data[0].codeId
+        });
+      }
+    })
+  }
+
 }

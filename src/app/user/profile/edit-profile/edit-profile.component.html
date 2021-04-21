@@ -52,20 +52,34 @@
             </div>
             <div class="row">
               <div class="col-md-3 form-group required">
-                <label class="control-label label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label>
+                <label class="control-label label-page" for="userName">{{ 'UserName' | translateOrgSpecific }}</label>
               </div>
               <div class="col-md-7 form-group">
-                <input name="email" type="email" required #email="ngModel"
-                  class="form-control-theme textbox-height-class" id="email" [(ngModel)]="userInfo.email" disabled
+                <input name="userName" type="text" required #userName="ngModel" disabled
+                  class="form-control-theme textbox-height-class" id="userName" [(ngModel)]="userInfo.userName"
+                  maxlength="200" [class.is-invalid]="userName.invalid && userName.touched" style="width: 100%;">
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-3 form-group required">
+                <label class="control-label label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label><span class="either-one">#</span>
+              </div>
+              <div class="col-md-7 form-group">
+                <input name="email" type="email" #email="ngModel"
+                  class="form-control-theme textbox-height-class" id="email" [(ngModel)]="userInfo.email" 
                   [class.is-invalid]="email.invalid && email.touched" style="width: 100%;">
               </div>
             </div>
 
             <div class="row">
               <div class="col-md-3 form-group ">
-                <label class=" label-page">{{ 'PhoneNumber' | translateOrgSpecific }}</label>
+                <label class=" label-page">{{ 'PhoneNumber' | translateOrgSpecific }}</label><span class="either-one">#</span>
               </div>
-              <div class="col-md-7 form-group">
+              <div class="col-md-1 form-group" style="padding-right: 0px !important;">
+                <ejs-dropdownlist #phcode="ngModel" name="phcode" [dataSource]='countryPhCodeList'
+                  [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="userInfo.countryCodeId"></ejs-dropdownlist>
+              </div>
+              <div class="col-md-6 form-group">
                 <input name="phone" type="text" #phone="ngModel" class="form-control-theme textbox-height-class"
                   id="phone" [(ngModel)]="userInfo.phone " [class.is-invalid]="phone.invalid && phone.touched"
                   style="width: 100%;" maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
@@ -121,11 +135,16 @@
                   <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit" (click)=cancel()>{{ 'Cancel'
                     | translateOrgSpecific }}</button>
                   <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
-                    [disabled]="!userForm.form.valid ||  (is_others_choice  && !othersReason)"
+                    [disabled]="!userForm.form.valid ||  (is_others_choice  && !othersReason)  || (userInfo.email == null && userInfo.phone == null)" 
                     (click)="submit()">{{'Save' | translateOrgSpecific}}</button>
                 </div>
               </div>
+            </div> 
+          
+            <div>
+              <label class="control-label label-page" style="color: red;">#{{'EitherEmailOrPhone' | translateOrgSpecific}}</label>
             </div>
+
           </div>
         </form>
         <div class="col-md-3 pimg-class">

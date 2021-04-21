@@ -101,7 +101,7 @@ export class SigninComponent implements OnInit {
         }
       });
       this.signinForm = this.fb.group({
-        'email': new FormControl(this.signinInfo.email, [Validators.required, Validators.email]),
+        'username': new FormControl(this.signinInfo.username, [Validators.required]),
         'password': new FormControl(this.signinInfo.password, [Validators.required])
       })
     }
@@ -252,22 +252,19 @@ export class SigninComponent implements OnInit {
   }
 
   public getIpAddress() {
-
     this.http.get<{ ip: string }>(environment.ipaddress)
       .subscribe(data => {
         this.ipAddress = data.ip;
         this.userService.setIpaddress(this.ipAddress);
       })
-
-
-
   }
 
   onSubmit() {
     this.submitted = true;
     if (this.signinForm.valid) {
-      this.signinInfo.email = this.signinForm.value.email;
+      this.signinInfo.username = this.signinForm.value.username;
       this.signinInfo.password = this.signinForm.value.password;
+      this.signinInfo.clinicalOrgId = this.orgId;
       this.userService.signIn(this.signinInfo).subscribe((data: HttpResponse<any>) => {
         this.onSigninSuccess(data);
       }, ((err: HttpErrorResponse) => {
@@ -277,12 +274,10 @@ export class SigninComponent implements OnInit {
         else {
           this.onSignInFail();
         }
-
       })
       )
     }
     else {
-
       this.notifier.notify('error', 'Invalid username/password');
     }
   }

@@ -453,4 +453,12 @@ public verifyUserName(userName) {
   return this.http.get(this.userApiUrl + '/verifyUsername?userName=' + userName);
 }
 
+public getCountryCodeList(){
+  return this.http.get(this.userApiUrl + '/countryCodeList');
+}
+
+public getSuggestedUsername(firstName,lastName){
+  return this.http.get(this.userApiUrl + '/suggestedUsername?firstName=' + firstName + "&lastName=" + lastName);
+}
+
 }

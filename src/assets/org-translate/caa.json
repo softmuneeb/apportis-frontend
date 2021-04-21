@@ -108,7 +108,7 @@
     "SomethingWentWrongMsg": "oops, something went wrong. Please try again later",
     "PasswordsNotMatch": "Your passwords did not match. Please try again!",
     "RedirectYouBackToSignInMsg": "Success! We will now redirect you back to sign in",
-    "PleaseEnterYourEmailAddress": "Please enter your email address",
+    "PleaseEnterYourUsername": "Please enter your username",
     "SlotSizeMinutes": "Slot Size (Minutes)",
     "BillingCode": "Billing Code",
     "Fee": "Fee",
@@ -667,5 +667,7 @@
     "VerifyAvailability": "Verify Availability",
     "ValidUserName": "Valid Username",
     "InvalidUsername": "Invalid Username",
-    "UsernameAlreadyExists": "This username already exists, please use a different username"
+    "UsernameAlreadyExists": "This username already exists, please use a different username",
+    "SuggestBtnLabel": "Suggested username",
+    "EitherEmailOrPhone": "Please enter either Email or Phone Number to enable the save button"
 }

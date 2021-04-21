@@ -21,6 +21,8 @@ export class PatientRegistrationComponent implements OnInit {
   public patientRegisterform: FormGroup;
   public userInfo: UserInfo = new UserInfo();
   submitted = false;
+  countryPhCodeList: any[] = [];
+  userNameBtnLabel: string = this.translateOrgSpecific.transform("VerifyAvailability");
   emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
   constructor(private fb: FormBuilder,
@@ -37,7 +39,9 @@ export class PatientRegistrationComponent implements OnInit {
     this.patientRegisterform = this.fb.group({
       firstName: new FormControl(null, Validators.required),
       lastName: new FormControl(null, Validators.required),
-      email: new FormControl(null, [Validators.required]),
+      userName : new FormControl(null, Validators.required),
+      email: new FormControl(null),
+      countryCodeId : new FormControl(null),
       phone: new FormControl(null),
       address1: new FormControl(null),
       address2: new FormControl(null),
@@ -45,6 +49,8 @@ export class PatientRegistrationComponent implements OnInit {
       state: new FormControl(null),
       zip: new FormControl(null),
     });
+
+    this.getCountryCodeList();
     
     this.userService.getUserInfo().subscribe((info: any) => {
       if (info) {
@@ -57,13 +63,26 @@ export class PatientRegistrationComponent implements OnInit {
 
   get f() { return this.patientRegisterform.controls; }
 
+  getCountryCodeList(){
+    this.userService.getCountryCodeList().subscribe((data: any) => {
+      if(data.length){
+        this.countryPhCodeList = data;
+        this.patientRegisterform.patchValue({
+          countryCodeId: data[0].codeId
+        });
+      }
+    })
+  }
+
   public savePatient() {
     let f: any = this.patientRegisterform.value;
     if (this.userInfo == null)
       this.userInfo = new UserInfo();
     this.userInfo.firstName = f.firstName;
     this.userInfo.lastName = f.lastName;
+    this.userInfo.userName = f.userName;
     this.userInfo.address = new AddressInfo();
+    this.userInfo.countryCodeId = f.countryCodeId;
     this.userInfo.phone = f.phone;
     if(this.userInfo.phone != null && this.userInfo.phone != undefined){
       let ph = this.userInfo.phone;
@@ -87,13 +106,32 @@ export class PatientRegistrationComponent implements OnInit {
         this.activeModal.close(data);
 
       }
-      if (data.apportisUserId == null) {
-        
-        this.notifier.notify('error', this.translateOrgSpecific.transform("EmailAlreadyExists"));
+      if (data.apportisUserId == null) {        
+        this.notifier.notify('error', this.translateOrgSpecific.transform("UsernameAlreadyExists"));
       }
     })
   }
   onClose(){
     this.activeModal.close();
   }
+
+  onVerifyUsername(){
+    this.userService.verifyUserName(this.userInfo.userName).subscribe((data: any) => {
+      if(data == true){
+            this.userNameBtnLabel = this.translateOrgSpecific.transform("InvalidUsername");
+        }
+        else{
+            this.userNameBtnLabel = this.translateOrgSpecific.transform("ValidUserName");
+        }
+    })
+}
+
+onSuggestUsername(){
+  this.userService.getSuggestedUsername(this.patientRegisterform.value.firstName,this.patientRegisterform.value.lastName).subscribe((data: any) => {
+    this.patientRegisterform.patchValue({
+      userName : data.username
+    })
+  })
+}
+
 }

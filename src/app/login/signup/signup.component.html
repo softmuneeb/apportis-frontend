@@ -22,22 +22,32 @@
           </div>
 
           <div class="form-group required">
-            <label for="LastName" class="control-label">{{ 'UserName' | translateSignIn }}</label>
+            <label for="UserName" class="control-label">{{ 'UserName' | translateSignIn }}</label>
             <input formControlName="userName" name="UserName" type="text" class="form-control" id="UserName" required
-              tabindex="4" [ngClass]="{ 'is-invalid': (f.userName.touched||submitted)  && f.userName.errors }">
+              tabindex="3" [ngClass]="{ 'is-invalid': (f.userName.touched||submitted)  && f.userName.errors }">
           </div>
 
           <div class="form-group">
-            <label for="PhoneNumber">{{ 'PhoneNumber' | translateSignIn }}</label>
-            <input formControlName="phoneNumber" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
-              [value]="signupForm.get('phoneNumber').value | tel" name="PhoneNumber" maxlength="12" type="text"
-              tabindex="3" class="form-control" id="PhoneNumber"
-              [ngClass]="{ 'is-invalid': (f.phoneNumber.touched||submitted)  && f.phoneNumber.errors }">
+            <label for="PhoneNumber">{{ 'PhoneNumber' | translateSignIn }}</label><span class="either-one">#</span>
+            <div class="row">
+              <div class="col-md-4">
+                <ejs-dropdownlist [dataSource]='countryPhCodeList' [fields]="{text: 'value', value: 'codeId'}"
+                  formControlName="countryCodeId" tabindex="4">
+                </ejs-dropdownlist>
+              </div>
+              <div class="col-md-8">
+                <input formControlName="phoneNumber" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                [value]="signupForm.get('phoneNumber').value | tel" name="PhoneNumber" maxlength="12" type="text"
+                tabindex="5" class="form-control" id="PhoneNumber"
+                [ngClass]="{ 'is-invalid': (f.phoneNumber.touched||submitted)  && f.phoneNumber.errors }">
+              </div>
+            </div>
+           
           </div>
 
           <div class="form-group">
-            <label class="control-label" for="email">{{ 'EmailAddress' | translateSignIn |titlecase }}</label>
-            <input formControlName="email" name="email" type="email" tabindex="5" class="form-control" id="email"
+            <label class="control-label" for="email">{{ 'EmailAddress' | translateSignIn |titlecase }}</label><span class="either-one">#</span>
+            <input formControlName="email" name="email" type="email" tabindex="6" class="form-control" id="email"
               aria-describedby="emailHelp" 
               [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
 
@@ -47,7 +57,7 @@
 
             <div class="input-group">
               <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
-                formControlName="dob" tabindex="6" (bsValueChange)="onValueChange($event)" placement="top">
+                formControlName="dob" tabindex="7" (bsValueChange)="onValueChange($event)" placement="top">
 
               <div class="input-group-append cal-icon">
                 <i class="far fa-calendar-alt calenderIcon" (click)="d.toggle()"></i>
@@ -55,10 +65,14 @@
             </div>
           </div>
 
-          <button (click)="Next()" style="width:100%;display: inline-block;" [disabled]="signupForm.invalid"
-            class="btn btn-apportis-primary btn-block mb-3" tabindex="7">{{ 'Next' | translateSignIn }}</button>
+          <button (click)="Next()" style="width:100%;display: inline-block;" [disabled]="signupForm.invalid || (!signupForm.get('email').value && !signupForm.get('phoneNumber').value)"
+            class="btn btn-apportis-primary btn-block mb-3" tabindex="8">{{ 'Next' | translateSignIn }}</button>
           <div class="mb-3" align="center"> <a class="SignUpLabel" routerLink="/signin">{{ 'Cancel' | translateSignIn
               }}</a>
+          </div>
+
+          <div>
+            <label class="control-label label-page" style="color: red;">#{{'EitherEmailOrPhone' | translateOrgSpecific}}</label>
           </div>
 
         </div>

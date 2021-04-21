@@ -1,5 +1,6 @@
 export class SignInInfo {
-    email: string;
+    username: string;
     password: string;
     roles: string[];
+    clinicalOrgId: number;
 }

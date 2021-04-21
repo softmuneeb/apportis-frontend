@@ -46,6 +46,7 @@ export class EditUserComponent implements OnInit {
   StudentName:string=this.orgSpecificPipe.transform("Client");
   showStudentTextbox:boolean=false;
   userNameBtnLabel: string = this.orgSpecificPipe.transform("VerifyAvailability");
+  countryPhCodeList: any[] = [];
 
   constructor(private adminService: AdminService, private router: Router, private tel: TelPipe,
     private patientService: PatientService, private userService: UserService,
@@ -55,11 +56,10 @@ export class EditUserComponent implements OnInit {
   ngOnInit() {
     //set title
     this.titleService.setTitle(this.orgSpecificPipe.transform("Users") + " | "+this.orgSpecificPipe.transform("PageTitle"));
-
+    this.getCountryCodeList();
     this.getApplicationRole();
     this.getUserTimezone();
     this.getClientAppointmentBook();
-
   
   }
 
@@ -86,8 +86,6 @@ export class EditUserComponent implements OnInit {
         if( (data['user']['roleName']) == Role.Patient ){
           this.showStudentTextbox=true;
           this.roleList  =  this.roleList.filter(obj => (obj.role_name == this.orgSpecificPipe.transform(Role.Clinician)  ||  obj.role_name == this.orgSpecificPipe.transform(Role.CaseManager)));
-
-
         }
         else{
           this.showStudentTextbox=false;
@@ -97,6 +95,7 @@ export class EditUserComponent implements OnInit {
         this.userInfo.userName = data['user']['userName'];
         this.userInfo.email = data['user']['email'];
         this.userInfo.phone = this.tel.transform(data['user']['phone']);
+        this.userInfo.countryCodeId = data['user']['countryCodeId'];
         this.userInfo.roleId = data['user']['roleId'];
         this.userInfo.roleName = data['user']['roleName'];
         this.userInfo.apportisUserId = data['user']['apportisUserId'];
@@ -216,7 +215,7 @@ export class EditUserComponent implements OnInit {
     )
   }
 
-  saveUser() {console.log(this.userInfo,'userinfo save')
+  saveUser() {
     if (this.isClinician == true || this.isSocialWorker == true) {
       this.userInfo.isClientAppointmentBook = this.isClientAppointmentBook;
     }
@@ -260,7 +259,7 @@ export class EditUserComponent implements OnInit {
           this.router.navigate(["/app/user"])
         }
         else {
-          this.notifier.notify('error', this.orgSpecificPipe.transform("EmailAlreadyExists"));
+          this.notifier.notify('error', this.orgSpecificPipe.transform("UsernameAlreadyExists"));
         }
       });
   }
@@ -324,9 +323,7 @@ export class EditUserComponent implements OnInit {
   }
 
   onVerifyUsername(){
-    console.log(this.userInfo.userName,'verify')
     this.userService.verifyUserName(this.userInfo.userName).subscribe((data: any) => {
-        console.log(data,'data')
         if(data == true){
             this.userNameBtnLabel = this.orgSpecificPipe.transform("InvalidUsername");
         }
@@ -337,6 +334,20 @@ export class EditUserComponent implements OnInit {
 }
 
 
+getCountryCodeList(){
+  this.userService.getCountryCodeList().subscribe((data: any) => {
+    if(data.length){
+      this.countryPhCodeList = data;
+      this.userInfo.countryCodeId = data[0].codeId;
+    }
+  })
+}
+
+onSuggestUsername(){
+  this.userService.getSuggestedUsername(this.userInfo.firstName,this.userInfo.lastName).subscribe((data: any) => {
+    this.userInfo.userName = data.username;
+  })
+}
 
 }
 

@@ -60,6 +60,7 @@ export class PatientComponent implements OnInit {
     isUniversitySchool: boolean = false;
     roleList: RoleInfo[] = [];
     userNameBtnLabel: string;
+    countryPhCodeList: any[] = [];
 
     constructor(private userService: UserService
         , private adminService: AdminService
@@ -77,6 +78,7 @@ export class PatientComponent implements OnInit {
         //set title
         this.titleService.setTitle(this.translateOrgSpecific.transform("Clients") + " | " + this.translateOrgSpecific.transform("PageTitle"));
         this.userNameBtnLabel = this.translateOrgSpecific.transform("VerifyAvailability");
+        this.getCountryCodeList();
         this.getOrganisationDetails();
         this.getApplicationRole();
         this.userId = 0;
@@ -97,8 +99,6 @@ export class PatientComponent implements OnInit {
                         this.adminService.getApplicationRole().subscribe(
                             (data: any) => {
                                 data = data.filter(obj => obj.role_name == Role.Clinician);
-
-
                                 data.forEach(element => {
                                     element.role_name = this.translateOrgSpecific.transform(element.role_name)
                                 });
@@ -357,7 +357,7 @@ export class PatientComponent implements OnInit {
         }
     }
 
-    savePatients(userInfo) {
+    savePatients(userInfo) {console.log(userInfo,'save')
         this.patientService.savePatient(userInfo).subscribe((data: any) => {
             if (data == "success") {
                 this.notifier.getConfig().behaviour.autoHide = 5000;
@@ -465,6 +465,21 @@ export class PatientComponent implements OnInit {
             }
         })
     }
+
+    getCountryCodeList(){
+        this.userService.getCountryCodeList().subscribe((data: any) => {
+          if(data.length){
+            this.countryPhCodeList = data;
+            this.userInfo.countryCodeId = data[0].codeId;
+          }
+        })
+      }
+
+      onSuggestUsername(){
+        this.userService.getSuggestedUsername(this.userInfo.firstName,this.userInfo.lastName).subscribe((data: any) => {
+          this.userInfo.userName = data.username;
+        })
+      }
 
 }
 
