@@ -33,6 +33,7 @@ export class FamilyComponent implements OnInit {
   public clinicList: ClinicInfo[];
   userNameBtnLabel: string = this.orgSpecificPipe.transform("VerifyAvailability");
   countryPhCodeList: any[] = [];
+  btnColorFlag: string = Constants.VerifyUserName;
 
   constructor(private orgSpecificPipe: TranslateOrgSpecificPipe
     , private router: Router
@@ -184,9 +185,11 @@ export class FamilyComponent implements OnInit {
     this.userService.verifyUserName(this.familyInfo.userName).subscribe((data: any) => {
       if(data == true){
             this.userNameBtnLabel = this.orgSpecificPipe.transform("InvalidUsername");
+            this.btnColorFlag = Constants.InvalidUserName;
         }
         else{
             this.userNameBtnLabel = this.orgSpecificPipe.transform("ValidUserName");
+            this.btnColorFlag = Constants.ValidUserName;
         }
     })
 }
@@ -195,6 +198,11 @@ onSuggestUsername(){
   this.userService.getSuggestedUsername(this.familyInfo.firstName,this.familyInfo.lastName).subscribe((data: any) => {
     this.familyInfo.userName = data.username;
   })
+}
+
+onUsernameChange(){
+  this.btnColorFlag = Constants.VerifyUserName;
+  this.userNameBtnLabel = this.orgSpecificPipe.transform("VerifyAvailability");
 }
 
 }

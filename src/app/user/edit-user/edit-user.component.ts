@@ -47,6 +47,7 @@ export class EditUserComponent implements OnInit {
   showStudentTextbox:boolean=false;
   userNameBtnLabel: string = this.orgSpecificPipe.transform("VerifyAvailability");
   countryPhCodeList: any[] = [];
+  btnColorFlag: string = Constants.VerifyUserName;
 
   constructor(private adminService: AdminService, private router: Router, private tel: TelPipe,
     private patientService: PatientService, private userService: UserService,
@@ -326,9 +327,11 @@ export class EditUserComponent implements OnInit {
     this.userService.verifyUserName(this.userInfo.userName).subscribe((data: any) => {
         if(data == true){
             this.userNameBtnLabel = this.orgSpecificPipe.transform("InvalidUsername");
+            this.btnColorFlag = Constants.InvalidUserName;
         }
         else{
             this.userNameBtnLabel = this.orgSpecificPipe.transform("ValidUserName");
+            this.btnColorFlag = Constants.ValidUserName;
         }
     })
 }
@@ -347,6 +350,11 @@ onSuggestUsername(){
   this.userService.getSuggestedUsername(this.userInfo.firstName,this.userInfo.lastName).subscribe((data: any) => {
     this.userInfo.userName = data.username;
   })
+}
+
+onUsernameChange(){
+  this.btnColorFlag = Constants.VerifyUserName;
+  this.userNameBtnLabel = this.orgSpecificPipe.transform("VerifyAvailability");
 }
 
 }

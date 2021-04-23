@@ -29,6 +29,8 @@ export class SignupComponent implements OnInit {
   all_answered: boolean;
   county_id: number = 0;
   countryPhCodeList: any[] = [];
+  userNameBtnLabel: string = this.orgspecificpipe.transform("VerifyAvailability");
+  btnColorFlag: string = Constants.VerifyUserName;
 
   constructor(private http: HttpClient
     , private fb: FormBuilder
@@ -108,7 +110,7 @@ export class SignupComponent implements OnInit {
 
   }
 
-  Next() {console.log(this.signupForm.value,'value')
+  Next() {
     this.case_question_block.style.display = 'block';
     this.signup_form_block.style.display = 'none';
   }
@@ -194,7 +196,7 @@ export class SignupComponent implements OnInit {
   onSubmit() {
     this.submitted = true;
     if (this.signupForm.valid) {
-      this.signupInfo.orgId = this.orgid
+      this.signupInfo.orgId = this.orgid;
       this.signupInfo.firstName = this.signupForm.value.firstName;
       this.signupInfo.lastName = this.signupForm.value.lastName;
       this.signupInfo.userName = this.signupForm.value.userName;
@@ -232,5 +234,32 @@ export class SignupComponent implements OnInit {
       }
     })
   }
+
+  onVerifyUsername(){
+    this.userService.verifyUserName(this.signupForm.value.userName, this.orgid).subscribe((data: any) => {
+        if(data == true){
+            this.userNameBtnLabel = this.orgspecificpipe.transform("InvalidUsername");
+            this.btnColorFlag = Constants.InvalidUserName;
+        }
+        else{
+            this.userNameBtnLabel = this.orgspecificpipe.transform("ValidUserName");
+            this.btnColorFlag = Constants.ValidUserName;
+        }
+    })
+}
+
+onSuggestUsername(){
+  this.userService.getSuggestedUsername(this.signupForm.value.firstName,this.signupForm.value.lastName, this.orgid).subscribe((data: any) => {
+    this.signupForm.patchValue({
+      userName : data.username
+    })
+  })
+}
+
+onUsernameChange(){
+  this.btnColorFlag = Constants.VerifyUserName;
+  this.userNameBtnLabel = this.orgspecificpipe.transform("VerifyAvailability");
+}
+
 
 }

@@ -23,6 +23,7 @@ export class PatientRegistrationComponent implements OnInit {
   submitted = false;
   countryPhCodeList: any[] = [];
   userNameBtnLabel: string = this.translateOrgSpecific.transform("VerifyAvailability");
+  btnColorFlag: string = Constants.VerifyUserName;
   emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
   constructor(private fb: FormBuilder,
@@ -116,12 +117,14 @@ export class PatientRegistrationComponent implements OnInit {
   }
 
   onVerifyUsername(){
-    this.userService.verifyUserName(this.userInfo.userName).subscribe((data: any) => {
+    this.userService.verifyUserName(this.patientRegisterform.value.userName).subscribe((data: any) => {
       if(data == true){
             this.userNameBtnLabel = this.translateOrgSpecific.transform("InvalidUsername");
+            this.btnColorFlag = Constants.InvalidUserName;
         }
         else{
             this.userNameBtnLabel = this.translateOrgSpecific.transform("ValidUserName");
+            this.btnColorFlag = Constants.ValidUserName;
         }
     })
 }
@@ -132,6 +135,11 @@ onSuggestUsername(){
       userName : data.username
     })
   })
+}
+
+onUsernameChange(){
+  this.btnColorFlag = Constants.VerifyUserName;
+  this.userNameBtnLabel = this.translateOrgSpecific.transform("VerifyAvailability");
 }
 
 }

@@ -102,5 +102,8 @@ export class Constants {
     public static EncodeKey="Apportis2021";
     //Referral
     public static Myself = "Myself";
+    public static InvalidUserName = "invalidUserName";
+    public static ValidUserName = "validUserName";
+    public static VerifyUserName = "verifyUserName";
 
 }

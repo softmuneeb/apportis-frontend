@@ -34,7 +34,7 @@ export class ResetPasswordComponent implements OnInit {
     //set title
     this.titleService.setTitle("Reset Password" + " | "+this.translateOrgSpecific.transform("PageTitle"));
     var cname = { "cname": this.url }
-    this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {console.log(res,'res')
+    this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
       this.clinicalOrgId = res.clinicalOrgId;
     });

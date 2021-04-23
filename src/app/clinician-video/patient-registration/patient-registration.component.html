@@ -30,23 +30,46 @@
         </div>
       </div>
   
-      <div class="row">
+      <!-- <div class="row">
         <div class="col-md-6">
           <div class="required">
             <label class="control-label" for="userName">{{'UserName' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group required">
-            <input type="text" required formControlName="userName" style="width: 100%;" class="form-control-theme"
+            <input type="text" required formControlName="userName" style="width: 100%;" class="form-control-theme" (input)="onUsernameChange()"
               [ngClass]="{ 'is-invalid': (f.userName.touched||submitted)  && f.userName.errors }" />
           </div>
         </div>
 
-        <div class="col-md-3 form-group">
-          <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
+        <div class="col-md-2 form-group">
+          <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag" type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
       </div>
-      <div class="col-md-3 form-group">
-        <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="onSuggestUsername()" [disabled]="!patientRegisterform.get('firstName').value && !patientRegisterform.get('lastName').value">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
+      <div class="col-md-4 form-group">
+        <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="onSuggestUsername()" [disabled]="!patientRegisterform.get('firstName').value || !patientRegisterform.get('lastName').value">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
     </div>
+  
+      </div> -->
+
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="required">
+            <label class="control-label" for="userName">{{'UserName' | translateOrgSpecific}}</label>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <input type="text" required formControlName="userName" style="width: 100%;" class="form-control-theme" (input)="onUsernameChange()"
+              [ngClass]="{ 'is-invalid': (f.userName.touched||submitted)  && f.userName.errors }" />
+            </div>
+            <div class="col-md-3 form-group">
+              <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag" type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
+          </div>
+          <div class="col-md-3 form-group" style="padding-left: 0px !important;padding-right: 0px !important;">
+            <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="onSuggestUsername()" [disabled]="!patientRegisterform.get('firstName').value || !patientRegisterform.get('lastName').value">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
+        </div>
+          </div>
+          
+        </div>      
   
       </div>
 
@@ -68,9 +91,9 @@
             <label for="phone">{{'Phone' | translateOrgSpecific}}</label><span  class="either-one">#</span>
           </div>
           <div class="row">
-            <div class="col-md-4 form-group">
+            <div class="col-md-4 form-group" class="form-control-theme">
               <ejs-dropdownlist [dataSource]='countryPhCodeList' [fields]="{text: 'value', value: 'codeId'}"
-              formControlName="countryCodeId">
+              formControlName="countryCodeId" >
             </ejs-dropdownlist>
             </div>
             <div class="col-md-8 form-group">

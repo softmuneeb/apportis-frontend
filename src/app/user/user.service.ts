@@ -449,16 +449,16 @@ decode(value:string) {
   return this.http.get(this.userApiUrl + "/decode/?value=" + value);
 }
 
-public verifyUserName(userName) {
-  return this.http.get(this.userApiUrl + '/verifyUsername?userName=' + userName);
+public verifyUserName(userName, orgId:number = 0) {
+  return this.http.get(this.userApiUrl + '/verifyUsername?userName=' + userName+ "&clinicalOrgId=" + orgId);
 }
 
 public getCountryCodeList(){
   return this.http.get(this.userApiUrl + '/countryCodeList');
 }
 
-public getSuggestedUsername(firstName,lastName){
-  return this.http.get(this.userApiUrl + '/suggestedUsername?firstName=' + firstName + "&lastName=" + lastName);
+public getSuggestedUsername(firstName,lastName, orgId:number = 0){
+  return this.http.get(this.userApiUrl + '/suggestedUsername?firstName=' + firstName + "&lastName=" + lastName + "&clinicalOrgId=" + orgId);
 }
 
 }

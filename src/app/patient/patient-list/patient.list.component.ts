@@ -238,7 +238,7 @@ export class PatientListComponent implements OnInit {
   resend() {
     let resendData: any[] = [];
     this.invitationResendList.forEach(element => {      
-      resendData.push({apportisUserId: element.patientId,firstName: element.firstName, email: element.email})
+      resendData.push({apportisUserId: element.patientId,firstName: element.firstName, email: element.email, phone: element.phone, countryCodeValue: element.countryCodeValue})
     });
     this.userService.resendMultipleInvitation(resendData).subscribe(
       (data: any) => {

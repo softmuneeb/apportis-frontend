@@ -939,3 +939,18 @@ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue"
         color: red;
         font-size: 12px;
     }
+
+    .verifyUserName{
+        background-color: var(--btn-apportis-color);
+        color: #fff;
+    }
+
+    .validUserName{
+        background-color: green;
+        color: #fff;
+    }
+
+    .invalidUserName{
+        background-color: red;
+        color: #fff;
+    }

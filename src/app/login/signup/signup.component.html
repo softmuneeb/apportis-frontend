@@ -23,8 +23,20 @@
 
           <div class="form-group required">
             <label for="UserName" class="control-label">{{ 'UserName' | translateSignIn }}</label>
-            <input formControlName="userName" name="UserName" type="text" class="form-control" id="UserName" required
+            <input formControlName="userName" name="UserName" type="text" class="form-control" id="UserName" required (input)="onUsernameChange()"
               tabindex="3" [ngClass]="{ 'is-invalid': (f.userName.touched||submitted)  && f.userName.errors }">
+              
+          </div>
+
+          <div class="form-group">
+            <div class="row">
+              <div class="col-md-6 form-group">
+                <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag"  type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
+            </div>
+            <div class="col-md-6 form-group">
+              <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="onSuggestUsername()" [disabled]="!signupForm.get('firstName').value || !signupForm.get('lastName').value">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
+          </div>
+            </div>
           </div>
 
           <div class="form-group">

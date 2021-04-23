@@ -38,12 +38,12 @@
                 </div>
                 <div class="col-md-4 form-group required">
                     <input name="userName" type="text" required #userName="ngModel"
-                        class="form-control-theme textbox-height-class" id="userName" [(ngModel)]="userInfo.userName"
+                        class="form-control-theme textbox-height-class" id="userName" [(ngModel)]="userInfo.userName" (input)="onUsernameChange()"
                         maxlength="200" [class.is-invalid]="userName.invalid && userName.touched" [disabled]="userId?'':null"
                         style="width: 100%;" />
                 </div>
                 <div class="col-md-2 form-group" *ngIf="!userId">
-                    <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
+                    <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag" type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
                 </div>
                 <div class="col-md-2 form-group" *ngIf="!userId">
                     <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="onSuggestUsername()" [disabled]="!userInfo.firstName && !userInfo.lastName">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>

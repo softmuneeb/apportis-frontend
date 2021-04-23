@@ -61,6 +61,7 @@ export class PatientComponent implements OnInit {
     roleList: RoleInfo[] = [];
     userNameBtnLabel: string;
     countryPhCodeList: any[] = [];
+    btnColorFlag: string = Constants.VerifyUserName;
 
     constructor(private userService: UserService
         , private adminService: AdminService
@@ -159,7 +160,7 @@ export class PatientComponent implements OnInit {
     }
 
     getPatientInfo() {
-        this.patientService.getPatient(this.userId).subscribe((info: any) => {console.log(info,'info')
+        this.patientService.getPatient(this.userId).subscribe((info: any) => {
             if (info) {
                 this.orgService.getMappingClinicianList(info.clinics).subscribe((cinfo: any) => {
                     if (cinfo) {
@@ -357,7 +358,7 @@ export class PatientComponent implements OnInit {
         }
     }
 
-    savePatients(userInfo) {console.log(userInfo,'save')
+    savePatients(userInfo) {
         this.patientService.savePatient(userInfo).subscribe((data: any) => {
             if (data == "success") {
                 this.notifier.getConfig().behaviour.autoHide = 5000;
@@ -454,14 +455,14 @@ export class PatientComponent implements OnInit {
 
 
     onVerifyUsername(){
-        console.log(this.userInfo.userName,'verify')
         this.userService.verifyUserName(this.userInfo.userName).subscribe((data: any) => {
-            console.log(data,'data')
             if(data == true){
                 this.userNameBtnLabel = this.translateOrgSpecific.transform("InvalidUsername");
+                this.btnColorFlag = Constants.InvalidUserName;
             }
             else{
                 this.userNameBtnLabel = this.translateOrgSpecific.transform("ValidUserName");
+                this.btnColorFlag = Constants.ValidUserName;
             }
         })
     }
@@ -479,6 +480,11 @@ export class PatientComponent implements OnInit {
         this.userService.getSuggestedUsername(this.userInfo.firstName,this.userInfo.lastName).subscribe((data: any) => {
           this.userInfo.userName = data.username;
         })
+      }
+
+      onUsernameChange(){
+        this.btnColorFlag = Constants.VerifyUserName;
+        this.userNameBtnLabel = this.translateOrgSpecific.transform("VerifyAvailability");
       }
 
 }
