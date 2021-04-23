@@ -64,7 +64,8 @@ export class AddReferralComponent implements OnInit {
   prev_clicked: boolean = false;
   is_answered: boolean = false;
   role: string;
-  hidePatientList: boolean = false;
+  hidePatientList: boolean = true;
+  isClient: boolean = false;
   ngOnInit(): void {
     //Formbuilder Init Form
     this.signupForm = this.fb.group({
@@ -116,15 +117,16 @@ export class AddReferralComponent implements OnInit {
           this.referralTypeOthersCode = found[0].codeId;
           var Myselfound = data.filter(obj => obj.value == Constants.Myself);
           this.MyselfTypeCode = Myselfound[0].codeId;
-          if (this.role != Role.Participants && this.role != Role.Patient)
+          if (!this.isClient) {
             this.referralTypes = data.filter(obj => obj.value != Constants.Myself);
-            else {
-              this.referralTypes = data.filter(obj => obj.value == Constants.Myself);
-              this.signupForm.get("whoamireferring").patchValue(this.MyselfTypeCode);
-              // this.signupForm.controls['whoamireferring'].disable();
-  
-              this.referralTypechange(this.MyselfTypeCode)
-            }
+            this.hidePatientList = false;
+          }
+          else {
+            this.referralTypes = data.filter(obj => obj.value == Constants.Myself);
+            this.signupForm.get("whoamireferring").patchValue(this.MyselfTypeCode);
+            this.referralTypechange(this.MyselfTypeCode)
+          }
+
 
         }
 
@@ -240,11 +242,8 @@ export class AddReferralComponent implements OnInit {
           this.is_answered = true;
 
         }
-
         else {
           var checkbox_datafind = this.question_answer.find(ele => ele.answerChoiceId == event.event.answerChoiceId);
-
-
           this.question_answer.splice(this.question_answer.indexOf(checkbox_datafind), 1);
           var answer_found = this.question_answer.find(ele => ele.issueQuestionId == qid);
           if (!answer_found) {
@@ -252,8 +251,6 @@ export class AddReferralComponent implements OnInit {
             this.is_answered = false;
 
           }
-
-
         }
         var others_answer_found = this.question_answer.find(ele => ele.issueQuestionId == event.event.issueQuestionId && ele.answerText == Constants.Other);
         if (!others_answer_found) {
@@ -312,7 +309,6 @@ export class AddReferralComponent implements OnInit {
 
 
       let found;
-      // this.is_answered = true;
       var qid = this.newCaseQuestions[this.count - 1].issueQuestionId;
       found = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
 
@@ -373,10 +369,7 @@ export class AddReferralComponent implements OnInit {
 
     // Next question already answered or not
     qid = this.newCaseQuestions[this.count + 1].issueQuestionId;
-    // if(this.newCaseQuestions[this.count + 1].questiontypeCd == Constants.TextAreaType){
-    //   this.is_answered = true;
 
-    // }
     if (!this.newCaseQuestions[this.count + 1].isrequired) {
       this.is_answered = true;
 
@@ -429,13 +422,7 @@ export class AddReferralComponent implements OnInit {
     this.submitted = true;
     if (this.signupForm.valid) {
       this.signupInfo.location_id = this.signupForm.value.location;
-      
-      // if (!this.hidePatientList)
-        this.signupInfo.client_id = this.signupForm.value.client;
-      // else {
-      //   this.signupInfo.client_id = this.appUserdata.userId;
-
-      // }
+      this.signupInfo.client_id = this.signupForm.value.client;
       this.signupInfo.referred_by_cd = this.signupForm.value.whoamireferring;
       if (this.referalTypeOthers)
         this.signupInfo.remarks = this.signupForm.value.others;
@@ -444,12 +431,6 @@ export class AddReferralComponent implements OnInit {
 
       }
       this.signupInfo.studentGrade = this.signupForm.value.grade;
-
-      // if (this.is_others_check) {
-      //   const found = this.question_answer.find(ele => ele.answerText == Constants.Other);
-      //   const index = this.question_answer.indexOf(found)
-      //   this.question_answer[index].remarks = this.othersReason
-      // }
       this.signupInfo.questionAndAnswer = this.question_answer
 
       this.referralService.saveReferral(this.signupInfo).subscribe(
@@ -466,20 +447,15 @@ export class AddReferralComponent implements OnInit {
 
   }
   locationChange(event) {
-    this.referralService.getpatientListByClinicId(event.value).subscribe(
-      (data: any) => {
-        if (data) {
-          if (this.orgspecificpipe.transform(this.role) == this.orgspecificpipe.transform(Role.Patient)) {
-            this.studentList = data.filter(obj => obj.apportisUserId != this.appUserdata.userId);
-
-          }
-          else {
+    if (!this.isClient) {
+      this.referralService.getpatientListByClinicId(event.value).subscribe(
+        (data: any) => {
+          if (data) {
             this.studentList = data;
-
           }
+        });
+    }
 
-        }
-      });
 
   }
 
@@ -487,6 +463,12 @@ export class AddReferralComponent implements OnInit {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
         this.role = info.roles[0];
+        if (this.role != Role.Participants && this.role != Role.Patient) {
+          this.isClient = false;
+        }
+        else {
+          this.isClient = true
+        }
         this.appUserdata = info;
         this.getReferralTypes();
       });
