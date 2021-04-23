@@ -119,8 +119,11 @@ export class AddReferralComponent implements OnInit {
           if (this.role != Role.Participants && this.role != Role.Patient)
             this.referralTypes = data.filter(obj => obj.value != Constants.Myself);
           else {
-            this.referralTypes = data;
+            this.referralTypes = data.filter(obj => obj.value == Constants.Myself);
+            this.signupForm.get("whoamireferring").patchValue(this.MyselfTypeCode);
+            this.referralTypechange(this.MyselfTypeCode)
           }
+        
 
         }
 
@@ -143,7 +146,7 @@ export class AddReferralComponent implements OnInit {
 
   referralTypechange(event) {
 
-    if (event.value == this.referralTypeOthersCode) {
+    if (event == this.referralTypeOthersCode) {
       this.referalTypeOthers = true;
     }
     else {
@@ -153,7 +156,7 @@ export class AddReferralComponent implements OnInit {
       // 
 
     }
-    if (event.value == this.MyselfTypeCode) {
+    if (event == this.MyselfTypeCode) {
 
       this.hidePatientList = true;
       this.signupForm.get("client").patchValue(this.appUserdata.userId);

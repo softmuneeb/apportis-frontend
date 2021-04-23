@@ -41,9 +41,9 @@
                             }}</label>
                     </div>
                     <div class="col-md-6 form-group required">
-                        <ejs-dropdownlist [dataSource]='referralTypes' required
+                        <ejs-dropdownlist [dataSource]='referralTypes' required  
                             [fields]="{ text: 'value', value: 'codeId' }" formControlName="whoamireferring"
-                            name="Whoamireferring" type="text" (change)="referralTypechange($event)"
+                            name="Whoamireferring" type="text" (change)="referralTypechange($event.value)"
                             id="Whoamireferring"
                             [ngClass]="{ 'is-invalid': (f.whoamireferring.touched||submitted)  && f.whoamireferring.errors }">
                         </ejs-dropdownlist>
