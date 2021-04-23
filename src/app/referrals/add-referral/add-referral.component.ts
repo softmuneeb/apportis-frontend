@@ -64,7 +64,8 @@ export class AddReferralComponent implements OnInit {
   prev_clicked: boolean = false;
   is_answered: boolean = false;
   role: string;
-  hidePatientList: boolean = false;
+  hidePatientList: boolean = true;
+  isClient: boolean = false;
   ngOnInit(): void {
     //Formbuilder Init Form
     this.signupForm = this.fb.group({
@@ -116,14 +117,16 @@ export class AddReferralComponent implements OnInit {
           this.referralTypeOthersCode = found[0].codeId;
           var Myselfound = data.filter(obj => obj.value == Constants.Myself);
           this.MyselfTypeCode = Myselfound[0].codeId;
-          if (this.role != Role.Participants && this.role != Role.Patient)
+          if (!this.isClient) {
             this.referralTypes = data.filter(obj => obj.value != Constants.Myself);
+            this.hidePatientList = false;
+          }
           else {
             this.referralTypes = data.filter(obj => obj.value == Constants.Myself);
             this.signupForm.get("whoamireferring").patchValue(this.MyselfTypeCode);
             this.referralTypechange(this.MyselfTypeCode)
           }
-        
+
 
         }
 
@@ -428,9 +431,9 @@ export class AddReferralComponent implements OnInit {
     this.submitted = true;
     if (this.signupForm.valid) {
       this.signupInfo.location_id = this.signupForm.value.location;
-      
+
       // if (!this.hidePatientList)
-        this.signupInfo.client_id = this.signupForm.value.client;
+      this.signupInfo.client_id = this.signupForm.value.client;
       // else {
       //   this.signupInfo.client_id = this.appUserdata.userId;
 
@@ -465,20 +468,15 @@ export class AddReferralComponent implements OnInit {
 
   }
   locationChange(event) {
-    this.referralService.getpatientListByClinicId(event.value).subscribe(
-      (data: any) => {
-        if (data) {
-          if (this.orgspecificpipe.transform(this.role) == this.orgspecificpipe.transform(Role.Patient)) {
-            this.studentList = data.filter(obj => obj.apportisUserId != this.appUserdata.userId);
-
-          }
-          else {
+    if (!this.isClient) {
+      this.referralService.getpatientListByClinicId(event.value).subscribe(
+        (data: any) => {
+          if (data) {
             this.studentList = data;
-
           }
+        });
+    }
 
-        }
-      });
 
   }
 
@@ -486,6 +484,12 @@ export class AddReferralComponent implements OnInit {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
         this.role = info.roles[0];
+        if (this.role != Role.Participants && this.role != Role.Patient) {
+          this.isClient = false;
+        }
+        else {
+          this.isClient = true
+        }
         this.appUserdata = info;
         this.getReferralTypes();
       });
