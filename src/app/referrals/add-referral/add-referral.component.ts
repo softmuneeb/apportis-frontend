@@ -242,11 +242,8 @@ export class AddReferralComponent implements OnInit {
           this.is_answered = true;
 
         }
-
         else {
           var checkbox_datafind = this.question_answer.find(ele => ele.answerChoiceId == event.event.answerChoiceId);
-
-
           this.question_answer.splice(this.question_answer.indexOf(checkbox_datafind), 1);
           var answer_found = this.question_answer.find(ele => ele.issueQuestionId == qid);
           if (!answer_found) {
@@ -254,8 +251,6 @@ export class AddReferralComponent implements OnInit {
             this.is_answered = false;
 
           }
-
-
         }
         var others_answer_found = this.question_answer.find(ele => ele.issueQuestionId == event.event.issueQuestionId && ele.answerText == Constants.Other);
         if (!others_answer_found) {
@@ -314,7 +309,6 @@ export class AddReferralComponent implements OnInit {
 
 
       let found;
-      // this.is_answered = true;
       var qid = this.newCaseQuestions[this.count - 1].issueQuestionId;
       found = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
 
@@ -375,10 +369,7 @@ export class AddReferralComponent implements OnInit {
 
     // Next question already answered or not
     qid = this.newCaseQuestions[this.count + 1].issueQuestionId;
-    // if(this.newCaseQuestions[this.count + 1].questiontypeCd == Constants.TextAreaType){
-    //   this.is_answered = true;
 
-    // }
     if (!this.newCaseQuestions[this.count + 1].isrequired) {
       this.is_answered = true;
 
@@ -431,13 +422,7 @@ export class AddReferralComponent implements OnInit {
     this.submitted = true;
     if (this.signupForm.valid) {
       this.signupInfo.location_id = this.signupForm.value.location;
-
-      // if (!this.hidePatientList)
       this.signupInfo.client_id = this.signupForm.value.client;
-      // else {
-      //   this.signupInfo.client_id = this.appUserdata.userId;
-
-      // }
       this.signupInfo.referred_by_cd = this.signupForm.value.whoamireferring;
       if (this.referalTypeOthers)
         this.signupInfo.remarks = this.signupForm.value.others;
@@ -446,12 +431,6 @@ export class AddReferralComponent implements OnInit {
 
       }
       this.signupInfo.studentGrade = this.signupForm.value.grade;
-
-      // if (this.is_others_check) {
-      //   const found = this.question_answer.find(ele => ele.answerText == Constants.Other);
-      //   const index = this.question_answer.indexOf(found)
-      //   this.question_answer[index].remarks = this.othersReason
-      // }
       this.signupInfo.questionAndAnswer = this.question_answer
 
       this.referralService.saveReferral(this.signupInfo).subscribe(
