@@ -15,7 +15,7 @@
             <label class="control-label" for="firstName">{{'FirstName' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group required">
-            <input type="text" required formControlName="firstName" style="width: 100%;" class="form-control-theme" maxlength="200"
+            <input type="text" required formControlName="firstName" style="width: 100%;" class="form-control" maxlength="200"
               [ngClass]="{ 'is-invalid': (f.firstName.touched||submitted)  && f.firstName.errors }" />
           </div>
         </div>
@@ -24,7 +24,7 @@
             <label class="control-label" for="lastName">{{'LastName' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group required">
-            <input type="text" required formControlName="lastName" style="width: 100%;" class="form-control-theme" maxlength="200"
+            <input type="text" required formControlName="lastName" style="width: 100%;" class="form-control" maxlength="200"
               [ngClass]="{ 'is-invalid': (f.lastName.touched||submitted)  && f.lastName.errors }" />
           </div>
         </div>
@@ -58,7 +58,7 @@
           </div>
           <div class="row">
             <div class="col-md-6">
-              <input type="text" required formControlName="userName" style="width: 100%;" class="form-control-theme" (input)="onUsernameChange()"
+              <input type="text" required formControlName="userName" style="width: 100%;" class="form-control" (input)="onUsernameChange()"
               [ngClass]="{ 'is-invalid': (f.userName.touched||submitted)  && f.userName.errors }" />
             </div>
             <div class="col-md-3 form-group">
@@ -81,7 +81,7 @@
             <label class="control-label" for="email">{{'Email' | translateOrgSpecific}}</label><span class="either-one">#</span>
           </div>
           <div class="form-group">
-            <input type="email" formControlName="email" style="width: 100%;" class="form-control-theme" [pattern]="emailPattern"
+            <input type="email" formControlName="email" style="width: 100%;" class="form-control" [pattern]="emailPattern"
               [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }" />
           </div>
         </div>
@@ -91,14 +91,14 @@
             <label for="phone">{{'Phone' | translateOrgSpecific}}</label><span  class="either-one">#</span>
           </div>
           <div class="row">
-            <div class="col-md-4 form-group" class="form-control-theme">
+            <div class="col-md-4 form-group">
               <ejs-dropdownlist [dataSource]='countryPhCodeList' [fields]="{text: 'value', value: 'codeId'}"
               formControlName="countryCodeId" >
             </ejs-dropdownlist>
             </div>
             <div class="col-md-8 form-group">
               <input type="text" [value]="patientRegisterform.get('phone').value | tel" formControlName="phone" style="width: 100%;" maxlength="12"
-               pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme" id="phone">
+               pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control" id="phone">
             </div>
           </div>
           
@@ -112,7 +112,7 @@
             <label for="address1">{{'Address1' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group">
-            <input type="text" formControlName="address1" style="width: 100%;" class="form-control-theme" id="address1">
+            <input type="text" formControlName="address1" style="width: 100%;" class="form-control" id="address1">
           </div>
         </div>
   
@@ -121,7 +121,7 @@
             <label for="address2">{{'Address2' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group">
-            <input type="text" formControlName="address2" style="width: 100%;" class="form-control-theme" id="address2">
+            <input type="text" formControlName="address2" style="width: 100%;" class="form-control" id="address2">
           </div>
         </div>
       </div>
@@ -132,7 +132,7 @@
             <label for="city">{{'City' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group">
-            <input type="text" formControlName="city" style="width: 100%;" class="form-control-theme" id="city">
+            <input type="text" formControlName="city" style="width: 100%;" class="form-control" id="city">
           </div>
         </div>
         <div class="col-md-6">
@@ -140,7 +140,7 @@
             <label for="state">{{'State' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group">
-            <input type="text" formControlName="state" style="width: 100%;" class="form-control-theme" id="state">
+            <input type="text" formControlName="state" style="width: 100%;" class="form-control" id="state">
           </div>
         </div>
       </div>
@@ -151,7 +151,7 @@
             <label for="zip">{{'Zipcode' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group">
-            <input type="text" formControlName="zip" minlength="5" maxlength="5" pattern="\d*"  style="width: 100%;" class="form-control-theme" id="zip">
+            <input type="text" formControlName="zip" minlength="5" maxlength="5" pattern="\d*"  style="width: 100%;" class="form-control" id="zip">
           </div>
         </div>
       </div>
