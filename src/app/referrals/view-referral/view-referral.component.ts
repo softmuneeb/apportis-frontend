@@ -27,7 +27,7 @@ export class ViewReferralComponent implements OnInit {
   is_general_answered: boolean = false;
   question_answer: any[] = [];
   is_others_choice: boolean = false;
-  othersReason: any;
+  othersReason: string='';
   whoamReferring: any;
 
 
@@ -71,6 +71,9 @@ export class ViewReferralComponent implements OnInit {
         this.location = info.clinicName;
         this.profileimgurl = info.imageLink;
         this.whoamReferring=info.referaltype;
+        if (info.remarks != "" && info.remarks != undefined   ) 
+        this.othersReason=info.remarks;
+     
         if (info.imageLink != "") {
           this.is_image_available = true;
         }

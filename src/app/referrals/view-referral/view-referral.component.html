@@ -39,6 +39,15 @@
                         [ngModelOptions]="{standalone: true}" disabled>
                 </div>
             </div>
+            <div class="row  mt-2" *ngIf="othersReason!= ''">
+                <div class="col-md-3">
+                    {{'PleaseSpecifyReason' | translateOrgSpecific}}
+                </div>
+                <div class="col-md-9">
+                    <input type="text" name="WhoamReferring" class="form-control" [(ngModel)]="othersReason"
+                        [ngModelOptions]="{standalone: true}" disabled>
+                </div>
+            </div>
             <div class="row mt-2">
                 <div class="col-md-3">
                     {{'Grade' | translateOrgSpecific}}
@@ -95,10 +104,10 @@
                                     [answeroptionid]=ans.answer (RadioChange)="onChange($event)" [columnDisable]="true">
                                 </app-option-control>
                                 <div class="col-md-11" style="padding-left:30px; padding-bottom: 10px; "
-                                    *ngIf="ans.otherChoiceAvailable && is_others_choice">
-                                    <input type="text" name="othersReason" class="form-control"
-                                        [(ngModel)]="othersReason" [ngModelOptions]="{standalone: true}">
-                                </div>
+                                *ngIf="ans.otherChoiceAvailable && ans.remarks !=''">
+                                <input type="text" name="othersReason" class="form-control"
+                                   [(ngModel)]="ans.remarks" [ngModelOptions]="{standalone: true}">
+                            </div>
                             </div>
                         </div>
                     </div>
