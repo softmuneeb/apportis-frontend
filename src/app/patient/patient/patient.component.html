@@ -46,7 +46,7 @@
                     <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag" type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
                 </div>
                 <div class="col-md-2 form-group" *ngIf="!userId">
-                    <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="onSuggestUsername()" [disabled]="!userInfo.firstName && !userInfo.lastName">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
+                    <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="onSuggestUsername()" [disabled]="!userInfo.firstName || !userInfo.lastName">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
                 </div>
             </div>
 
