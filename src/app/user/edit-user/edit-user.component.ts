@@ -220,6 +220,7 @@ export class EditUserComponent implements OnInit {
   }
 
   saveUser() {
+    this.userInfo.userName = this.userInfo.userName.trim();
     if (this.isClinician == true || this.isSocialWorker == true) {
       this.userInfo.isClientAppointmentBook = this.isClientAppointmentBook;
     }
@@ -327,7 +328,8 @@ export class EditUserComponent implements OnInit {
   }
 
   onVerifyUsername(){
-    this.userService.verifyUserName(this.userInfo.userName).subscribe((data: any) => {
+    if(this.userInfo.userName && this.userInfo.userName.trim() != ""){
+      this.userService.verifyUserName(this.userInfo.userName.trim()).subscribe((data: any) => {
         if(data == true){
             this.userNameBtnLabel = this.orgSpecificPipe.transform("InvalidUsername");
             this.btnColorFlag = Constants.InvalidUserName;
@@ -337,6 +339,7 @@ export class EditUserComponent implements OnInit {
             this.btnColorFlag = Constants.ValidUserName;
         }
     })
+    }
 }
 
 
@@ -350,9 +353,11 @@ getCountryCodeList(){
 }
 
 onSuggestUsername(){
-  this.userService.getSuggestedUsername(this.userInfo.firstName,this.userInfo.lastName).subscribe((data: any) => {
-    this.userInfo.userName = data.username;
-  })
+  if(this.userInfo.firstName && this.userInfo.firstName.trim() != "" && this.userInfo.lastName && this.userInfo.lastName.trim() != ""){
+    this.userService.getSuggestedUsername(this.userInfo.firstName.trim(),this.userInfo.lastName.trim()).subscribe((data: any) => {
+      this.userInfo.userName = data.username;
+    })
+  }
 }
 
 onUsernameChange(){

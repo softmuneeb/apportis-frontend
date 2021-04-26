@@ -81,7 +81,7 @@ export class PatientRegistrationComponent implements OnInit {
       this.userInfo = new UserInfo();
     this.userInfo.firstName = f.firstName;
     this.userInfo.lastName = f.lastName;
-    this.userInfo.userName = f.userName;
+    this.userInfo.userName = f.userName.trim();
     this.userInfo.address = new AddressInfo();
     this.userInfo.countryCodeId = f.countryCodeId;
     this.userInfo.phone = f.phone;
@@ -116,26 +116,30 @@ export class PatientRegistrationComponent implements OnInit {
     this.activeModal.close();
   }
 
-  onVerifyUsername(){
-    this.userService.verifyUserName(this.patientRegisterform.value.userName).subscribe((data: any) => {
-      if(data == true){
-            this.userNameBtnLabel = this.translateOrgSpecific.transform("InvalidUsername");
-            this.btnColorFlag = Constants.InvalidUserName;
+  onVerifyUsername() {
+    if (this.patientRegisterform.value.userName && this.patientRegisterform.value.userName.trim() != "") {
+      this.userService.verifyUserName(this.patientRegisterform.value.userName).subscribe((data: any) => {
+        if (data == true) {
+          this.userNameBtnLabel = this.translateOrgSpecific.transform("InvalidUsername");
+          this.btnColorFlag = Constants.InvalidUserName;
         }
-        else{
-            this.userNameBtnLabel = this.translateOrgSpecific.transform("ValidUserName");
-            this.btnColorFlag = Constants.ValidUserName;
+        else {
+          this.userNameBtnLabel = this.translateOrgSpecific.transform("ValidUserName");
+          this.btnColorFlag = Constants.ValidUserName;
         }
-    })
-}
+      })
+    }
+  }
 
-onSuggestUsername(){
-  this.userService.getSuggestedUsername(this.patientRegisterform.value.firstName,this.patientRegisterform.value.lastName).subscribe((data: any) => {
-    this.patientRegisterform.patchValue({
-      userName : data.username
-    })
-  })
-}
+  onSuggestUsername() {
+    if (this.patientRegisterform.value.firstName && this.patientRegisterform.value.firstName.trim() != "" && this.patientRegisterform.value.lastName && this.patientRegisterform.value.lastName.trim() != "") {
+      this.userService.getSuggestedUsername(this.patientRegisterform.value.firstName, this.patientRegisterform.value.lastName).subscribe((data: any) => {
+        this.patientRegisterform.patchValue({
+          userName: data.username
+        })
+      })
+    }
+  }
 
 onUsernameChange(){
   this.btnColorFlag = Constants.VerifyUserName;

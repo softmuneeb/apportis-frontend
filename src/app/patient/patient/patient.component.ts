@@ -260,7 +260,7 @@ export class PatientComponent implements OnInit {
     }
 
     public savePatient() {
-
+        this.userInfo.userName = this.userInfo.userName.trim();
         if (this.userInfo == null)
             this.userInfo = new UserInfo();
         this.userInfo.address = new AddressInfo();
@@ -455,17 +455,19 @@ export class PatientComponent implements OnInit {
     }
 
 
-    onVerifyUsername(){
-        this.userService.verifyUserName(this.userInfo.userName).subscribe((data: any) => {
-            if(data == true){
-                this.userNameBtnLabel = this.translateOrgSpecific.transform("InvalidUsername");
-                this.btnColorFlag = Constants.InvalidUserName;
-            }
-            else{
-                this.userNameBtnLabel = this.translateOrgSpecific.transform("ValidUserName");
-                this.btnColorFlag = Constants.ValidUserName;
-            }
-        })
+    onVerifyUsername() {
+        if (this.userInfo.userName && this.userInfo.userName.trim() != "") {
+            this.userService.verifyUserName(this.userInfo.userName.trim()).subscribe((data: any) => {
+                if (data == true) {
+                    this.userNameBtnLabel = this.translateOrgSpecific.transform("InvalidUsername");
+                    this.btnColorFlag = Constants.InvalidUserName;
+                }
+                else {
+                    this.userNameBtnLabel = this.translateOrgSpecific.transform("ValidUserName");
+                    this.btnColorFlag = Constants.ValidUserName;
+                }
+            })
+        }
     }
 
     getCountryCodeList(){
@@ -477,11 +479,13 @@ export class PatientComponent implements OnInit {
         })
       }
 
-      onSuggestUsername(){
-        this.userService.getSuggestedUsername(this.userInfo.firstName,this.userInfo.lastName).subscribe((data: any) => {
-          this.userInfo.userName = data.username;
-        })
-      }
+    onSuggestUsername() {
+        if (this.userInfo.firstName && this.userInfo.firstName.trim() != "" && this.userInfo.lastName && this.userInfo.lastName.trim() != "") {
+            this.userService.getSuggestedUsername(this.userInfo.firstName.trim(), this.userInfo.lastName.trim()).subscribe((data: any) => {
+                this.userInfo.userName = data.username;
+            })
+        }
+    }
 
       onUsernameChange(){
         this.btnColorFlag = Constants.VerifyUserName;

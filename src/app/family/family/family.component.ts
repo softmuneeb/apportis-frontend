@@ -95,7 +95,7 @@ export class FamilyComponent implements OnInit {
   }
 
   saveFamily() {
-
+    this.familyInfo.userName = this.familyInfo.userName.trim();
     if (this.familyInfo.clinicsNotinAppuser != undefined && this.familyInfo.clinicsNotinAppuser.length > 0) {
       this.familyInfo.clinicsNotinAppuser.forEach(element => {
         this.familyInfo.clinics.push(element);
@@ -182,24 +182,28 @@ export class FamilyComponent implements OnInit {
     )
   }
 
-  onVerifyUsername(){
-    this.userService.verifyUserName(this.familyInfo.userName).subscribe((data: any) => {
-      if(data == true){
-            this.userNameBtnLabel = this.orgSpecificPipe.transform("InvalidUsername");
-            this.btnColorFlag = Constants.InvalidUserName;
+  onVerifyUsername() {
+    if (this.familyInfo.userName && this.familyInfo.userName.trim() != "") {
+      this.userService.verifyUserName(this.familyInfo.userName.trim()).subscribe((data: any) => {
+        if (data == true) {
+          this.userNameBtnLabel = this.orgSpecificPipe.transform("InvalidUsername");
+          this.btnColorFlag = Constants.InvalidUserName;
         }
-        else{
-            this.userNameBtnLabel = this.orgSpecificPipe.transform("ValidUserName");
-            this.btnColorFlag = Constants.ValidUserName;
+        else {
+          this.userNameBtnLabel = this.orgSpecificPipe.transform("ValidUserName");
+          this.btnColorFlag = Constants.ValidUserName;
         }
-    })
-}
+      })
+    }
+  }
 
-onSuggestUsername(){
-  this.userService.getSuggestedUsername(this.familyInfo.firstName,this.familyInfo.lastName).subscribe((data: any) => {
-    this.familyInfo.userName = data.username;
-  })
-}
+  onSuggestUsername() {
+    if (this.familyInfo.firstName && this.familyInfo.firstName.trim() != "" && this.familyInfo.lastName && this.familyInfo.lastName.trim() != "") {
+      this.userService.getSuggestedUsername(this.familyInfo.firstName.trim(), this.familyInfo.lastName.trim()).subscribe((data: any) => {
+        this.familyInfo.userName = data.username;
+      })
+    }
+  }
 
 onUsernameChange(){
   this.btnColorFlag = Constants.VerifyUserName;
