@@ -640,7 +640,7 @@
   "DirectReferrals": "Direct Referrals",
   "AssignedReferrals": "Assigned Referrals",
   "NoReferalForm": "No referral form found",
-  "AssignedSuccess": "Data assigned success",
+  "AssignedSuccess": "Referral assigned successfully!",
   "WhoAmIReferring": "Who am I referring ",
   "PleaseSpecifyReason": "Please Specify ",
   "StudentGrade": "Students Grade",
