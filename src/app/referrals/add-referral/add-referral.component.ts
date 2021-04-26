@@ -436,7 +436,7 @@ export class AddReferralComponent implements OnInit {
       this.referralService.saveReferral(this.signupInfo).subscribe(
         (data: any) => {
           if (data) {
-            this.submitcloseModal();
+            this.activeModal.close();
             this.notifier.notify('success', this.orgspecificpipe.transform("ReferralSaved"))
 
           }
@@ -474,10 +474,7 @@ export class AddReferralComponent implements OnInit {
       });
   }
   closeModal() {
-    this.activeModal.close('Canceled');
-  }
-  submitcloseModal() {
-    this.activeModal.close('submited');
+    this.activeModal.close('Closed');
   }
 
 }
