@@ -35,7 +35,7 @@ export class EditUserComponent implements OnInit {
   showIsClientBook: boolean = false;
   isClientAppointmentBook: boolean = false;
   showClientBook_org: boolean = false;
-  userId: any;
+  userId: any = 0;
   isSocialWorker: boolean = false;
   filterRoleList: RoleInfo[] = [];
   orgAdminRoleId: number;
@@ -96,7 +96,10 @@ export class EditUserComponent implements OnInit {
         this.userInfo.userName = data['user']['userName'];
         this.userInfo.email = data['user']['email'];
         this.userInfo.phone = this.tel.transform(data['user']['phone']);
-        this.userInfo.countryCodeId = data['user']['countryCodeId'];
+        if(data['user']['countryCodeId'])
+        {
+          this.userInfo.countryCodeId = data['user']['countryCodeId'];
+        }
         this.userInfo.roleId = data['user']['roleId'];
         this.userInfo.roleName = data['user']['roleName'];
         this.userInfo.apportisUserId = data['user']['apportisUserId'];
@@ -108,7 +111,7 @@ export class EditUserComponent implements OnInit {
         this.showRoleSelect();
         this.onChange( this.userInfo.secondaryRoles);
       }
-    )
+    );
   }
 
   getApplicationRole() {
@@ -341,7 +344,7 @@ getCountryCodeList(){
   this.userService.getCountryCodeList().subscribe((data: any) => {
     if(data.length){
       this.countryPhCodeList = data;
-      this.userInfo.countryCodeId = data[0].codeId;
+        this.userInfo.countryCodeId = data[0].codeId;
     }
   })
 }

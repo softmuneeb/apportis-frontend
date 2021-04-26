@@ -268,6 +268,7 @@ export class PatientComponent implements OnInit {
             let ph = this.userInfo.phone;
             ph = ph.split('-').join('');
             this.userInfo.phone = ph;
+            this.userInfo.countryCodeId = this.userInfo.countryCodeId > 0 ? this.userInfo.countryCodeId : this.countryPhCodeList[0].codeId;
         }
         if (this.userInfo.secondaryRoleClinician > 0 && this.userInfo.secondaryRoleClinician != undefined)
             this.userInfo.secondaryRoles = [this.userInfo.secondaryRoleClinician];

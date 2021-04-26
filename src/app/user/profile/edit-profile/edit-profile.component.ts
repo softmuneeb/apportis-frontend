@@ -122,7 +122,9 @@ export class EditProfileComponent implements OnInit {
         this.userInfo.lastName = result.lastName;
         this.userInfo.userName = result.userName;
         this.userInfo.email = result.email;
-        this.userInfo.countryCodeId = result.countryCodeId;
+        if(result.countryCodeId > 0){
+          this.userInfo.countryCodeId = result.countryCodeId;
+        }    
         this.userInfo.phone = this.tel.transform(result.phoneNumber);
         this.fullName = result.firstName + " " + result.lastName;
         this.age = result.age;

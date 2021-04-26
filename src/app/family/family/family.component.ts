@@ -49,10 +49,10 @@ export class FamilyComponent implements OnInit {
   ngOnInit() {
     //set title
     this.titleService.setTitle(this.orgSpecificPipe.transform("Families") +" | "+this.orgSpecificPipe.transform("PageTitle"));
+    this.getCountryCodeList();
     this.getClinicList();
     this.getRelationList();
     this.getClientList();
-    this.getCountryCodeList();
 
     this.route.params.subscribe(param => {
       if (param['userid']) {
@@ -170,7 +170,8 @@ export class FamilyComponent implements OnInit {
         this.familyInfo.lastName = data.lastName;
         this.familyInfo.userName = data.userName;
         this.familyInfo.email = data.email;
-        this.familyInfo.countryCodeId = data.countryCodeId;
+        if(data.countryCodeId > 0)
+          this.familyInfo.countryCodeId = data.countryCodeId;
         this.familyInfo.phone = this.tel.transform(data.phone);
         this.familyInfo.clinics = data.clinics;
         this.familyInfo.clinicsNotinAppuser = data.clinicsNotinAppuser;
