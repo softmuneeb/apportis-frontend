@@ -665,12 +665,12 @@
     "Grade": "Grade",
     "AssignReferral": "Assign Referral",
     "SubmittedOn": "Submitted On",
-    "UserName": "User Name",
+    "UserName": "Username",
     "VerifyAvailability": "Verify Availability",
     "ValidUserName": "Valid Username",
     "InvalidUsername": "Invalid Username",
     "UsernameAlreadyExists": "This username already exists, please use a different username",
-    "SuggestBtnLabel": "Suggested username",
+    "SuggestBtnLabel": "Suggest a username",
     "EitherEmailOrPhone": "Please enter either Email or Phone Number to enable the save button",
     "UsernameNotAvailable":"Username not available"
 

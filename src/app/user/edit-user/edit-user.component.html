@@ -35,24 +35,23 @@
                 }}</label>
         </div>
         <div class="col-md-5 form-group required">
-            <input name="userName" type="text" required #userName="ngModel" (input)="onUsernameChange()"
+            <input name="userName" type="text" required #userName="ngModel" (input)="onUsernameChange($event.target.value)" (keydown.space)="$event.preventDefault()"
                 class="form-control-theme textbox-height-class" id="userName" [(ngModel)]="userInfo.userName"
-                maxlength="200" [class.is-invalid]="userName.invalid && userName.touched" [disabled]="userId?'':null"
+                maxlength="20" [class.is-invalid]="userName.invalid && userName.touched" [disabled]="userId?'':null"
                 style="width: 100%;" />
         </div>
-        <div class="col-md-2 form-group" *ngIf="!isEdit">
-            <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag"  type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
+        <div class="col-md-5" *ngIf="!isEdit">
+          <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag"  type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
+          <button class="btn btn-sm btn-apportis-tertiary" style="margin-left: 10px;" type="submit" (click)="onSuggestUsername()" [disabled]="!userInfo.firstName || !userInfo.lastName">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
         </div>
-        <div class="col-md-2 form-group" *ngIf="!isEdit">
-          <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="onSuggestUsername()" [disabled]="!userInfo.firstName || !userInfo.lastName">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
-      </div>
+  
     </div>
       <div class="row">
         <div class="col-md-2 form-group">
           <label class="label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label><span class="either-one">#</span>
         </div>
         <div class="col-md-5 form-group">
-          <input name="email" type="email" #email="ngModel" class="form-control-theme textbox-height-class"
+          <input name="email" type="email" #email="ngModel" class="form-control-theme textbox-height-class" (keydown.space)="$event.preventDefault()"
             id="email" [(ngModel)]="userInfo.email" [pattern]="emailPattern"
             [class.is-invalid]="email.invalid && email.touched" style="width: 100%;">
         </div>

@@ -220,40 +220,43 @@ export class EditUserComponent implements OnInit {
   }
 
   saveUser() {
-    this.userInfo.userName = this.userInfo.userName.trim();
-    if (this.isClinician == true || this.isSocialWorker == true) {
-      this.userInfo.isClientAppointmentBook = this.isClientAppointmentBook;
-    }
-    if (this.userInfo.phone != null && this.userInfo.phone != undefined) {
-      let ph = this.userInfo.phone;
-      ph = ph.split('-').join('');
-      this.userInfo.phone = ph;
-    }
-    if (this.userId > 0) {
-      if (this.isClinician || this.isSocialWorker) {
-        this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {
-          if (clinicsdata == "") {
-            this.userService.checkUnmappedClinicianWithPatient(this.userId, this.userInfo.clinics).subscribe((data: any) => {
-              if (data == "") {
-                this.saveUserConfirm();
-              }
-              else {
-                this.notifier.notify('error', this.orgSpecificPipe.transform("UnmapClinicsWithMappedPatientErrorMessage") + ' ' + data + '');
-              }
-            })
-          }
-          else {
-            this.notifier.notify('error', this.orgSpecificPipe.transform("UnmapClinicsWithMappedAppointmentErrorMessage") + ' ' + clinicsdata + '');
-          }
-        });
+    if(this.userInfo.userName.trim().length>0){
+      this.userInfo.userName = this.userInfo.userName.trim();
+      if (this.isClinician == true || this.isSocialWorker == true) {
+        this.userInfo.isClientAppointmentBook = this.isClientAppointmentBook;
+      }
+      if (this.userInfo.phone != null && this.userInfo.phone != undefined) {
+        let ph = this.userInfo.phone;
+        ph = ph.split('-').join('');
+        this.userInfo.phone = ph;
+      }
+      if (this.userId > 0) {
+        if (this.isClinician || this.isSocialWorker) {
+          this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {
+            if (clinicsdata == "") {
+              this.userService.checkUnmappedClinicianWithPatient(this.userId, this.userInfo.clinics).subscribe((data: any) => {
+                if (data == "") {
+                  this.saveUserConfirm();
+                }
+                else {
+                  this.notifier.notify('error', this.orgSpecificPipe.transform("UnmapClinicsWithMappedPatientErrorMessage") + ' ' + data + '');
+                }
+              })
+            }
+            else {
+              this.notifier.notify('error', this.orgSpecificPipe.transform("UnmapClinicsWithMappedAppointmentErrorMessage") + ' ' + clinicsdata + '');
+            }
+          });
+        }
+        else {
+          this.saveUserConfirm();
+        }
       }
       else {
         this.saveUserConfirm();
       }
     }
-    else {
-      this.saveUserConfirm();
-    }
+    
   }
 
   saveUserConfirm() {
@@ -360,9 +363,10 @@ onSuggestUsername(){
   }
 }
 
-onUsernameChange(){
+onUsernameChange(value){console.log(value,'value')
   this.btnColorFlag = Constants.VerifyUserName;
   this.userNameBtnLabel = this.orgSpecificPipe.transform("VerifyAvailability");
+  this.userInfo.userName = value.replace(/\s/g, "");
 }
 
 }

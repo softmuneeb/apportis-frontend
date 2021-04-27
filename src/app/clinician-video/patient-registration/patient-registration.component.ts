@@ -98,20 +98,21 @@ export class PatientRegistrationComponent implements OnInit {
     this.userInfo.address.zip = this.patientRegisterform.value.zip;
     this.userInfo.clinicians = [this.appuserId];
     this.submitted = true;
-
-    this.patientService.saveAnonymousPatient(this.userInfo).subscribe((data: any) => {
-      if (data.apportisUserId != null) {
-        this.notifier.getConfig().behaviour.autoHide = 5000;
-        this.notifier.notify('success', this.translateOrgSpecific.transform("ClientInfoSavedMsg"));
-        this.saveclickEvent.emit(data);
-        this.activeModal.close(data);
-
-      }
-      if (data.apportisUserId == null) {        
-        this.notifier.notify('error', this.translateOrgSpecific.transform("UsernameAlreadyExists"));
-      }
-    })
+    if(this.userInfo.userName.trim().length>0){
+      this.patientService.saveAnonymousPatient(this.userInfo).subscribe((data: any) => {
+        if (data.apportisUserId != null) {
+          this.notifier.getConfig().behaviour.autoHide = 5000;
+          this.notifier.notify('success', this.translateOrgSpecific.transform("ClientInfoSavedMsg"));
+          this.saveclickEvent.emit(data);
+          this.activeModal.close(data);  
+        }
+        if (data.apportisUserId == null) {        
+          this.notifier.notify('error', this.translateOrgSpecific.transform("UsernameAlreadyExists"));
+        }
+      })
+    }    
   }
+
   onClose(){
     this.activeModal.close();
   }
@@ -141,9 +142,12 @@ export class PatientRegistrationComponent implements OnInit {
     }
   }
 
-onUsernameChange(){
+onUsernameChange(value){
   this.btnColorFlag = Constants.VerifyUserName;
   this.userNameBtnLabel = this.translateOrgSpecific.transform("VerifyAvailability");
+  this.patientRegisterform.patchValue({
+    userName: value.replace(/\s/g, "")
+  })
 }
 
 }

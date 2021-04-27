@@ -1,5 +1,5 @@
 <div class="row" style="margin-right:0px;margin-left:0px;">
-  <div class="offset-md-3 col-md-6 " style="margin-top: 1%">
+  <div class="offset-md-3 col-md-6" style="margin-top: 1%">
 
     <div class="pt-5 pl-5 pr-5 bg-apportis-secondary">
       <div class="text-center mb-4" style="padding-bottom: .5rem;">
@@ -23,7 +23,7 @@
 
           <div class="form-group required">
             <label for="UserName" class="control-label">{{ 'UserName' | translateSignIn }}</label>
-            <input formControlName="userName" name="UserName" type="text" class="form-control" id="UserName" required (input)="onUsernameChange()"
+            <input formControlName="userName" name="UserName" type="text" class="form-control" id="UserName" required (input)="onUsernameChange($event.target.value)" maxlength="20" (keydown.space)="$event.preventDefault()"
               tabindex="3" [ngClass]="{ 'is-invalid': (f.userName.touched||submitted)  && f.userName.errors }">
               
           </div>
@@ -59,7 +59,7 @@
 
           <div class="form-group">
             <label class="control-label" for="email">{{ 'EmailAddress' | translateSignIn |titlecase }}</label><span class="either-one">#</span>
-            <input formControlName="email" name="email" type="email" tabindex="6" class="form-control" id="email"
+            <input formControlName="email" name="email" type="email" tabindex="6" class="form-control" id="email" (keydown.space)="$event.preventDefault()"
               aria-describedby="emailHelp" 
               [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
 

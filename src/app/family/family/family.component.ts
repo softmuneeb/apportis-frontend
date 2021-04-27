@@ -95,7 +95,8 @@ export class FamilyComponent implements OnInit {
   }
 
   saveFamily() {
-    this.familyInfo.userName = this.familyInfo.userName.trim();
+    if(this.familyInfo.userName.trim().length>0){
+      this.familyInfo.userName = this.familyInfo.userName.trim();
     if (this.familyInfo.clinicsNotinAppuser != undefined && this.familyInfo.clinicsNotinAppuser.length > 0) {
       this.familyInfo.clinicsNotinAppuser.forEach(element => {
         this.familyInfo.clinics.push(element);
@@ -117,6 +118,7 @@ export class FamilyComponent implements OnInit {
           this.notifier.notify('error', this.orgSpecificPipe.transform("UsernameAlreadyExists"));
         }
       });
+    }
   }
 
 
@@ -205,9 +207,10 @@ export class FamilyComponent implements OnInit {
     }
   }
 
-onUsernameChange(){
+onUsernameChange(value){
   this.btnColorFlag = Constants.VerifyUserName;
   this.userNameBtnLabel = this.orgSpecificPipe.transform("VerifyAvailability");
+  this.familyInfo.userName = value.replace(/\s/g, "");
 }
 
 }

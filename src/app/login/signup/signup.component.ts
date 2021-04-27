@@ -211,16 +211,17 @@ export class SignupComponent implements OnInit {
         this.question_answer[index].remarks = this.othersReason
       }
       this.signupInfo.questionAndAnswer = this.question_answer
-
-      this.userService.SignupUser(this.signupInfo).subscribe((data: any) => {
-        if (data == this.orgspecificpipe.transform("Success")) {
-          this.notifier.notify('success', this.orgspecificpipe.transform("YourInformationHasBeenSaved"));
-          this.router.navigate(['/signin']);
-        }
-        else if (data == this.orgspecificpipe.transform("Exists")) {
-          this.notifier.notify('error', this.orgspecificpipe.transform("UsernameAlreadyExists"));
-        }
-      });
+      if(this.signupInfo.userName.trim().length>0){
+        this.userService.SignupUser(this.signupInfo).subscribe((data: any) => {
+          if (data == this.orgspecificpipe.transform("Success")) {
+            this.notifier.notify('success', this.orgspecificpipe.transform("YourInformationHasBeenSaved"));
+            this.router.navigate(['/signin']);
+          }
+          else if (data == this.orgspecificpipe.transform("Exists")) {
+            this.notifier.notify('error', this.orgspecificpipe.transform("UsernameAlreadyExists"));
+          }
+        });
+      }     
     }
   }
 
@@ -235,30 +236,37 @@ export class SignupComponent implements OnInit {
     })
   }
 
-  onVerifyUsername(){
-    this.userService.verifyUserName(this.signupForm.value.userName, this.orgid).subscribe((data: any) => {
-        if(data == true){
-            this.userNameBtnLabel = this.orgspecificpipe.transform("InvalidUsername");
-            this.btnColorFlag = Constants.InvalidUserName;
+  onVerifyUsername() {
+    if (this.signupForm.value.userName && this.signupForm.value.userName.trim() != "") {
+      this.userService.verifyUserName(this.signupForm.value.userName, this.orgid).subscribe((data: any) => {
+        if (data == true) {
+          this.userNameBtnLabel = this.orgspecificpipe.transform("InvalidUsername");
+          this.btnColorFlag = Constants.InvalidUserName;
         }
-        else{
-            this.userNameBtnLabel = this.orgspecificpipe.transform("ValidUserName");
-            this.btnColorFlag = Constants.ValidUserName;
+        else {
+          this.userNameBtnLabel = this.orgspecificpipe.transform("ValidUserName");
+          this.btnColorFlag = Constants.ValidUserName;
         }
-    })
-}
+      })
+    }
+  }
 
-onSuggestUsername(){
-  this.userService.getSuggestedUsername(this.signupForm.value.firstName,this.signupForm.value.lastName, this.orgid).subscribe((data: any) => {
-    this.signupForm.patchValue({
-      userName : data.username
-    })
-  })
-}
+  onSuggestUsername() {
+    if (this.signupForm.value.firstName && this.signupForm.value.firstName.trim() != "" && this.signupForm.value.lastName && this.signupForm.value.lastName.trim() != "") {
+      this.userService.getSuggestedUsername(this.signupForm.value.firstName, this.signupForm.value.lastName, this.orgid).subscribe((data: any) => {
+        this.signupForm.patchValue({
+          userName: data.username
+        })
+      })
+    }
+  }
 
-onUsernameChange(){
+onUsernameChange(value){
   this.btnColorFlag = Constants.VerifyUserName;
   this.userNameBtnLabel = this.orgspecificpipe.transform("VerifyAvailability");
+  this.signupForm.patchValue({
+    userName: value.replace(/\s/g, "")
+  })
 }
 
 

@@ -360,17 +360,19 @@ export class PatientComponent implements OnInit {
     }
 
     savePatients(userInfo) {
-        this.patientService.savePatient(userInfo).subscribe((data: any) => {
-            if (data == "success") {
-                this.notifier.getConfig().behaviour.autoHide = 5000;
-                this.notifier.notify('success', this.ClientLabel + this.translateOrgSpecific.transform("SaveSuccessMessage"))
-                this.router.navigate(['app/patient/list']);
-            }
-            else if (data == "exists") {
-                this.userInfo.phone = this.tel.transform(userInfo.phone);
-                this.notifier.notify('error', this.translateOrgSpecific.transform("UsernameAlreadyExists"));
-            }
-        });
+        if(userInfo.username.trim().length > 0){
+            this.patientService.savePatient(userInfo).subscribe((data: any) => {
+                if (data == "success") {
+                    this.notifier.getConfig().behaviour.autoHide = 5000;
+                    this.notifier.notify('success', this.ClientLabel + this.translateOrgSpecific.transform("SaveSuccessMessage"))
+                    this.router.navigate(['app/patient/list']);
+                }
+                else if (data == "exists") {
+                    this.userInfo.phone = this.tel.transform(userInfo.phone);
+                    this.notifier.notify('error', this.translateOrgSpecific.transform("UsernameAlreadyExists"));
+                }
+            });
+        }        
     }
 
     getUserTimezone() {
@@ -487,9 +489,10 @@ export class PatientComponent implements OnInit {
         }
     }
 
-      onUsernameChange(){
+      onUsernameChange(value){
         this.btnColorFlag = Constants.VerifyUserName;
         this.userNameBtnLabel = this.translateOrgSpecific.transform("VerifyAvailability");
+        this.userInfo.userName = value.replace(/\s/g, "");
       }
 
 }
