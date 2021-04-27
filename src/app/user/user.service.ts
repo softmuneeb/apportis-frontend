@@ -40,6 +40,7 @@ export class UserService {
   public isReadyForEmergency: boolean = false;
   public IsOrgSwitched: boolean = false;
   public isHelpFromSignin: boolean = false;
+  public isCaseManagement: boolean = false;
   private _currentUser: UserData;
   public userInfo = new BehaviorSubject<UserData>(null);
   get CurrentUser(): UserData {

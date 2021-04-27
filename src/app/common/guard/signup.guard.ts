@@ -8,24 +8,21 @@ import { UserService } from 'src/app/user/user.service';
   providedIn: 'root'
 })
 export class SignupGuard implements CanActivate {
-  constructor(private userService: UserService, private router: Router,private orgservice :OrgService) { }
+  constructor(private userService: UserService, private router: Router, private orgservice: OrgService) { }
 
   canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-      var url = window.location.hostname;
-      var cname = { "cname": url }
-      this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
-        var is_casemanagement = res.isCasemanagement;
-        if(is_casemanagement){
-          return true;
-        }
-        else{
-          this.router.navigate(["/app"]);
-      return false;
-        }
-      });
+    var url = window.location.hostname;
+    var cname = { "cname": url }
+    if (this.userService.isCaseManagement != undefined && this.userService.isCaseManagement) {
       return true;
+    }
+    else {
+      this.router.navigate(["/not-found"]);
+      return false;
+    }
+    return true;
   }
-  
+
 }
