@@ -1,5 +1,5 @@
 <div class="row" style="margin-right:0px;margin-left:0px;">
-  <div class="offset-md-3 col-md-6" style="margin-top: 1%">
+  <div class="offset-md-3 col-md-6 maindiv" style="margin-top: 1%">
 
     <div class="pt-5 pl-5 pr-5 bg-apportis-secondary">
       <div class="text-center mb-4" style="padding-bottom: .5rem;">
@@ -7,7 +7,7 @@
       </div>
 
       <form [formGroup]="signupForm" autocomplete="off">
-        <div class="signup-form-div" style="margin-left: 18%; margin-right: 18%;">
+        <div class="signup-form-div signup-margin">
           <div style="color: black; padding-bottom: 10px; font-size: 18px;">{{ 'Signup' | translateSignIn }} </div>
           <div class="form-group required">
             <label for="FirstName " class="control-label">{{ 'FirstName' | translateSignIn }}</label>
@@ -24,22 +24,19 @@
           <div class="form-group required">
             <label for="UserName" class="control-label">{{ 'UserName' | translateSignIn }}</label>
             <input formControlName="userName" name="UserName" type="text" class="form-control" id="UserName" required (input)="onUsernameChange($event.target.value)" maxlength="20" (keydown.space)="$event.preventDefault()"
-              tabindex="3" [ngClass]="{ 'is-invalid': (f.userName.touched||submitted)  && f.userName.errors }">
-              
+              tabindex="3" [ngClass]="{ 'is-invalid': (f.userName.touched||submitted)  && f.userName.errors }">              
           </div>
 
-          <div class="form-group">
-            <div class="row">
-              <div class="col-md-6 form-group">
-                <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag"  type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
-            </div>
-            <div class="col-md-6 form-group">
-              <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="onSuggestUsername()" [disabled]="!signupForm.get('firstName').value || !signupForm.get('lastName').value">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
-          </div>
+          <div class="row">
+            <div class="col-md-12">
+              <div>
+                <button class="btn btn-sm btn-apportis-tertiary btn-mobile-view" style="margin-right: 10px;" [ngClass]="btnColorFlag"  type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
+                <button class="btn btn-sm btn-apportis-tertiary btn-mobile-view" type="submit" (click)="onSuggestUsername()" [disabled]="!signupForm.get('firstName').value || !signupForm.get('lastName').value">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
+              </div>
             </div>
           </div>
 
-          <div class="form-group">
+          <div class="form-group mt-3">
             <label for="PhoneNumber">{{ 'PhoneNumber' | translateSignIn }}</label><span class="either-one">#</span>
             <div class="row">
               <div class="col-md-4">
@@ -50,11 +47,10 @@
               <div class="col-md-8">
                 <input formControlName="phoneNumber" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
                 [value]="signupForm.get('phoneNumber').value | tel" name="PhoneNumber" maxlength="12" type="text"
-                tabindex="5" class="form-control" id="PhoneNumber"
+                tabindex="5" class="form-control phn-mobile-view" id="PhoneNumber"
                 [ngClass]="{ 'is-invalid': (f.phoneNumber.touched||submitted)  && f.phoneNumber.errors }">
               </div>
-            </div>
-           
+            </div>           
           </div>
 
           <div class="form-group">
@@ -84,7 +80,7 @@
           </div>
 
           <div>
-            <label class="control-label label-page" style="color: red;">#{{'EitherEmailOrPhone' | translateOrgSpecific}}</label>
+            <label class="label-page" style="color: red;">#{{'EitherEmailOrPhoneSignup' | translateOrgSpecific}}</label>
           </div>
 
         </div>

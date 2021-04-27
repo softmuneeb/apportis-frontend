@@ -38,23 +38,19 @@
           </div>
           <div class="row">
             <div class="col-md-6">
-              <input type="text" required formControlName="userName" style="width: 100%;" class="form-control" (input)="onUsernameChange($event.target.value)" maxlength="20" (keydown.space)="$event.preventDefault()"
+              <input type="text" required formControlName="userName" style="width: 100%;margin-bottom: 10px;" class="form-control" (input)="onUsernameChange($event.target.value)" maxlength="20" (keydown.space)="$event.preventDefault()"
               [ngClass]="{ 'is-invalid': (f.userName.touched||submitted)  && f.userName.errors }" />
             </div>
             <div class="col-md-6">
               <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag" type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
               <button class="btn btn-sm btn-apportis-tertiary" style="margin-left: 10px;" type="submit" (click)="onSuggestUsername()" [disabled]="!patientRegisterform.get('firstName').value || !patientRegisterform.get('lastName').value">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
-            </div>
-            
-          </div>
-          
-        </div>      
-  
+            </div>            
+          </div>          
+        </div> 
       </div>
 
 
-      <div class="row">
-        
+      <div class="row" style="margin-top: 10px;">        
         <div class="col-md-6">
           <div>
             <label class="control-label" for="email">{{'Email' | translateOrgSpecific}}</label><span class="either-one">#</span>
@@ -79,10 +75,8 @@
               <input type="text" [value]="patientRegisterform.get('phone').value | tel" formControlName="phone" style="width: 100%;" maxlength="12"
                pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control" id="phone">
             </div>
-          </div>
-          
-        </div>
-  
+          </div>          
+        </div>  
       </div>
   
       <div class="row">
@@ -143,7 +137,7 @@
       </div>
       
       <div>
-        <label class="control-label label-page" style="color: red;">#{{'EitherEmailOrPhone' | translateOrgSpecific}}</label>
+        <label class="label-page" style="color: red;">#{{'EitherEmailOrPhone' | translateOrgSpecific}}</label>
       </div>
 
   

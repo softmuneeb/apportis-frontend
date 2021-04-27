@@ -672,6 +672,7 @@
     "UsernameAlreadyExists": "This username already exists, please use a different username",
     "SuggestBtnLabel": "Suggest a username",
     "EitherEmailOrPhone": "Please enter either Email or Phone Number to enable the save button",
+    "EitherEmailOrPhoneSignup": "Please enter either Email or Phone Number to enable the next button",
     "UsernameNotAvailable":"Username not available"
 
 }
