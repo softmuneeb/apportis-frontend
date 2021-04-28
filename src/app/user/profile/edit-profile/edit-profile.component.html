@@ -62,7 +62,7 @@
             </div>
             <div class="row">
               <div class="col-md-3 form-group required">
-                <label class="control-label label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label><span class="either-one">#</span>
+                <label class="control-label label-page either-one-label" for="email">{{ 'Email' | translateOrgSpecific }}</label>
               </div>
               <div class="col-md-7 form-group">
                 <input name="email" type="email" #email="ngModel"
@@ -73,7 +73,7 @@
 
             <div class="row">
               <div class="col-md-3 form-group ">
-                <label class=" label-page">{{ 'PhoneNumber' | translateOrgSpecific }}</label><span class="either-one">#</span>
+                <label class=" label-page either-one-label">{{ 'PhoneNumber' | translateOrgSpecific }}</label>
               </div>
               <div class="col-md-1 form-group" style="padding-right: 0px !important;">
                 <ejs-dropdownlist #phcode="ngModel" name="phcode" [dataSource]='countryPhCodeList'

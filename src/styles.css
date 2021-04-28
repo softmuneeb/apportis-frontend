@@ -954,3 +954,8 @@ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue"
         background-color: red;
         color: #fff;
     }
+
+    .either-one-label:after {
+        content:"#";
+        color:red;
+    }

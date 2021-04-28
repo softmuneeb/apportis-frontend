@@ -40,7 +40,7 @@
 
       <div class="row">
         <div class="col-md-3 form-group">
-          <label class="control-label label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label><span class="either-one">#</span>
+          <label class="control-label label-page either-one-label" for="email">{{ 'Email' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group ">
           <input type="email" formControlName="email" class="form-control-theme textbox-height-class" id="email"
@@ -50,7 +50,7 @@
 
       <div class="row">
         <div class="col-md-3 form-group">
-          <label for="phone" class="control-label label-page">{{ 'PhoneNumber' | translateOrgSpecific }}</label><span class="either-one">#</span>
+          <label for="phone" class="control-label label-page either-one-label">{{ 'PhoneNumber' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-2 form-group">
           <ejs-dropdownlist [dataSource]='countryPhCodeList' [fields]="{text: 'value', value: 'codeId'}"
