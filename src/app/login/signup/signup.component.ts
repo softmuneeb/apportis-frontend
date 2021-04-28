@@ -61,30 +61,35 @@ export class SignupComponent implements OnInit {
   orgid: number;
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.orgspecificpipe.transform("Signup") + " | "+this.orgspecificpipe.transform("PageTitle"));
-    this.case_question_block = this.elementRef.nativeElement.querySelector('.case-question-div');
-    this.signup_form_block = this.elementRef.nativeElement.querySelector('.signup-form-div');
-    this.getCountryCodeList();
-    //Display Logo
     var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
+      if (!res.isCasemanagement) {
+        this.router.navigate(["/not-found"]);
+        return false;
+      }
+      //set title
+      this.titleService.setTitle(this.orgspecificpipe.transform("Signup") + " | " + this.orgspecificpipe.transform("PageTitle"));
+      this.case_question_block = this.elementRef.nativeElement.querySelector('.case-question-div');
+      this.signup_form_block = this.elementRef.nativeElement.querySelector('.signup-form-div');
+      this.getCountryCodeList();
+      //Display Logo
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
       this.orgid = res.clinicalOrgId;
       this.GetDefaultQuestionAnswer(this.orgid);
       this.getCountyDetails(this.orgid);
+      //Formbuilder Init Form
+      this.signupForm = this.fb.group({
+        'firstName': new FormControl(this.signupInfo.firstName, [Validators.required]),
+        'lastName': new FormControl(this.signupInfo.lastName, [Validators.required]),
+        'userName': new FormControl(this.signupInfo.lastName, [Validators.required]),
+        'countryCodeId': new FormControl(this.signupInfo.countryCodeId),
+        'phoneNumber': new FormControl(this.signupInfo.phoneNumber,),
+        'email': new FormControl(this.signupInfo.email, [Validators.email]),
+        'dob': new FormControl(this.signupInfo.dob, [Validators.required]),
+      })
+
     });
 
-    //Formbuilder Init Form
-    this.signupForm = this.fb.group({
-      'firstName': new FormControl(this.signupInfo.firstName, [Validators.required]),
-      'lastName': new FormControl(this.signupInfo.lastName, [Validators.required]),
-      'userName': new FormControl(this.signupInfo.lastName, [Validators.required]),
-      'countryCodeId' : new FormControl(this.signupInfo.countryCodeId),
-      'phoneNumber': new FormControl(this.signupInfo.phoneNumber,),
-      'email': new FormControl(this.signupInfo.email, [Validators.email]),
-      'dob': new FormControl(this.signupInfo.dob, [Validators.required]),
-    })
   }
 
   get f() { return this.signupForm.controls; }
@@ -142,7 +147,7 @@ export class SignupComponent implements OnInit {
         if (event.event.isChecked) {
           this.question_answer.push(event.event)
           if (event.event.answerText == Constants.Other) {
-            this.othersReason="";
+            this.othersReason = "";
           }
         }
         else {
@@ -211,7 +216,7 @@ export class SignupComponent implements OnInit {
         this.question_answer[index].remarks = this.othersReason
       }
       this.signupInfo.questionAndAnswer = this.question_answer
-      if(this.signupInfo.userName.trim().length>0){
+      if (this.signupInfo.userName.trim().length > 0) {
         this.userService.SignupUser(this.signupInfo).subscribe((data: any) => {
           if (data == this.orgspecificpipe.transform("Success")) {
             this.notifier.notify('success', this.orgspecificpipe.transform("YourInformationHasBeenSaved"));
@@ -221,13 +226,13 @@ export class SignupComponent implements OnInit {
             this.notifier.notify('error', this.orgspecificpipe.transform("UsernameAlreadyExists"));
           }
         });
-      }     
+      }
     }
   }
 
-  getCountryCodeList(){
+  getCountryCodeList() {
     this.userService.getCountryCodeList().subscribe((data: any) => {
-      if(data.length){
+      if (data.length) {
         this.countryPhCodeList = data;
         this.signupForm.patchValue({
           countryCodeId: data[0].codeId
@@ -261,13 +266,13 @@ export class SignupComponent implements OnInit {
     }
   }
 
-onUsernameChange(value){
-  this.btnColorFlag = Constants.VerifyUserName;
-  this.userNameBtnLabel = this.orgspecificpipe.transform("VerifyAvailability");
-  this.signupForm.patchValue({
-    userName: value.replace(/\s/g, "")
-  })
-}
+  onUsernameChange(value) {
+    this.btnColorFlag = Constants.VerifyUserName;
+    this.userNameBtnLabel = this.orgspecificpipe.transform("VerifyAvailability");
+    this.signupForm.patchValue({
+      userName: value.replace(/\s/g, "")
+    })
+  }
 
 
 }

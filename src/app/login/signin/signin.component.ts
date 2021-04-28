@@ -76,8 +76,6 @@ export class SigninComponent implements OnInit {
       this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
         this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
         this.is_casemanagement = res.isCasemanagement;
-        //for global settings
-        this.userService.isCaseManagement=res.isCasemanagement;
         if (this.is_casemanagement) {
           this.Is_Caa = true;
         }
