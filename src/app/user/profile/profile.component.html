@@ -43,7 +43,7 @@
           <label class="control-label label-page either-one-label" for="email">{{ 'Email' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-6 form-group ">
-          <input type="email" formControlName="email" class="form-control-theme textbox-height-class" id="email"
+          <input type="email" formControlName="email" class="form-control-theme textbox-height-class" id="email" (keydown.space)="$event.preventDefault()"
            [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
         </div>
       </div>

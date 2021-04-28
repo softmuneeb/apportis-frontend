@@ -56,6 +56,7 @@ export class EditProfileComponent implements OnInit {
   age: string;
   delete_content_name: string;
   countryPhCodeList: any[] = [];
+  emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
   constructor(private resourceService: ResourcesService
     , private modalService: NgbModal
