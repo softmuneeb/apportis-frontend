@@ -135,7 +135,7 @@
                   <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit" (click)=cancel()>{{ 'Cancel'
                     | translateOrgSpecific }}</button>
                   <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
-                    [disabled]="!userForm.form.valid ||  (is_others_choice  && !othersReason)  || (userInfo.email == null && userInfo.phone == null)" 
+                    [disabled]="!userForm.form.valid ||  (is_others_choice  && !othersReason)  || (!userInfo.email && !userInfo.phone)" 
                     (click)="submit()">{{'Save' | translateOrgSpecific}}</button>
                 </div>
               </div>
