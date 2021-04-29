@@ -77,6 +77,7 @@ export class SignupComponent implements OnInit {
       this.orgid = res.clinicalOrgId;
       this.GetDefaultQuestionAnswer(this.orgid);
       this.getCountyDetails(this.orgid);
+    });
       //Formbuilder Init Form
       this.signupForm = this.fb.group({
         'firstName': new FormControl(this.signupInfo.firstName, [Validators.required]),
@@ -87,8 +88,6 @@ export class SignupComponent implements OnInit {
         'email': new FormControl(this.signupInfo.email, [Validators.email]),
         'dob': new FormControl(this.signupInfo.dob, [Validators.required]),
       })
-
-    });
 
   }
 
