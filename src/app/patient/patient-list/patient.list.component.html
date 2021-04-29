@@ -64,7 +64,7 @@
                                     <td> {{pl.firstName}} </td>
                                     <td> {{pl.lastName}} </td>
                                     <td class="col3"> {{pl.email}} </td>
-                                    <td class="col2"><span *ngIf="pl.countryCodeValue">{{pl.countryCodeValue}}</span>{{pl.phone}} </td>
+                                    <td class="col2"><span *ngIf="pl.countryCodeValue">{{pl.countryCodeValue}} </span>{{pl.phone | tel}} </td>
                                     <td>
                                         <div class="cut-text">
                                             {{pl.secondaryRolesNamejoined }}
@@ -132,7 +132,7 @@
                                     <td> {{pl.firstName}} </td>
                                     <td> {{pl.lastName}} </td>
                                     <td class="col3"> {{pl.email}} </td>
-                                    <td><span *ngIf="pl.countryCodeValue">{{pl.countryCodeValue}}</span>{{pl.phone}} </td>
+                                    <td><span *ngIf="pl.countryCodeValue">{{pl.countryCodeValue}} </span>{{pl.phone | tel}} </td>
                                     <td>
                                         <div class="cut-text">
                                             {{pl.secondaryRolesNamejoined }}

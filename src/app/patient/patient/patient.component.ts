@@ -360,7 +360,7 @@ export class PatientComponent implements OnInit {
     }
 
     savePatients(userInfo) {
-        if(userInfo.username.trim().length > 0){
+        if(userInfo.userName.trim().length > 0){
             this.patientService.savePatient(userInfo).subscribe((data: any) => {
                 if (data == "success") {
                     this.notifier.getConfig().behaviour.autoHide = 5000;
