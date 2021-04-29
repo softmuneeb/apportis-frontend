@@ -11,7 +11,7 @@
         <div class="col-md-3 form-group required ">
           <label class="control-label label-page" for="firstname">{{ 'FirstName' | translateOrgSpecific }}</label>
         </div>
-        <div class="col-md-6 form-group ">
+        <div class="col-md-7 form-group ">
           <input type="text" formControlName="firstname" class="form-control-theme textbox-height-class" id="firstname"
             required [ngClass]="{ 'is-invalid': (f.firstname.touched||submitted)  && f.firstname.errors }"
             maxlength="200">
@@ -22,7 +22,7 @@
         <div class="col-md-3 form-group required ">
           <label class="control-label label-page" for="lastname">{{ 'LastName' | translateOrgSpecific }}</label>
         </div>
-        <div class="col-md-6 form-group ">
+        <div class="col-md-7 form-group ">
           <input type="text" formControlName="lastname" class="form-control-theme textbox-height-class" id="lastname"
             required [ngClass]="{ 'is-invalid': (f.lastname.touched||submitted)  && f.lastname.errors }"
             maxlength="200">
@@ -33,7 +33,7 @@
         <div class="col-md-3 form-group required ">
           <label class="control-label label-page" for="userName">{{ 'UserName' | translateOrgSpecific }}</label>
         </div>
-        <div class="col-md-6 form-group">
+        <div class="col-md-7 form-group">
           <input type="text" formControlName="userName" class="form-control-theme textbox-height-class" id="userName" required>
         </div>
       </div>
@@ -42,7 +42,7 @@
         <div class="col-md-3 form-group">
           <label class="control-label label-page either-one-label" for="email">{{ 'Email' | translateOrgSpecific }}</label>
         </div>
-        <div class="col-md-6 form-group ">
+        <div class="col-md-7 form-group ">
           <input type="email" formControlName="email" class="form-control-theme textbox-height-class" id="email" (keydown.space)="$event.preventDefault()"
            [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
         </div>
@@ -52,21 +52,22 @@
         <div class="col-md-3 form-group">
           <label for="phone" class="control-label label-page either-one-label">{{ 'PhoneNumber' | translateOrgSpecific }}</label>
         </div>
-        <div class="col-md-2 form-group">
+        <div class="col-md-2 form-group colmd1">
           <ejs-dropdownlist [dataSource]='countryPhCodeList' [fields]="{text: 'value', value: 'codeId'}"
             formControlName="countryCodeId">
           </ejs-dropdownlist>
         </div>
-        <div class="col-md-4 form-group">
+        <div class="col-md-5 form-group number-col">
           <input type="text" [value]="userform.get('phone').value | tel" formControlName="phone" maxlength="12"
             pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme textbox-height-class" id="phone">
         </div>
       </div>
+
       <div class="row" *ngIf="isPatient && isCasemanagement ">
         <div class="col-md-3 form-group">
           <label for="dob" class="control-label label-page">{{'DateOfBirth' | translateOrgSpecific }}</label>
         </div>
-        <div class="col-md-6">
+        <div class="col-md-7">
           <div class="input-group">
             <input type="text" placeholder="mm/dd/yyyy" formControlName="dob" class="form-control" id="dob" bsDatepicker
               #d="bsDatepicker">
@@ -81,7 +82,7 @@
         <div class="col-md-3 form-group">
           <label class="control-label label-page">{{ 'LicenseNo' | translateOrgSpecific }}</label>
         </div>
-        <div class="col-md-6 form-group">
+        <div class="col-md-7 form-group">
           <input type="text" class="form-control-theme textbox-height-class" formControlName="license">
         </div>
       </div>
@@ -91,7 +92,7 @@
           <label class="control-label label-page" for="isClientAppointmentBook">{{ 'ClientAppointment' |
             translateOrgSpecific }} </label>
         </div>
-        <div class="col-md-6 form-group">
+        <div class="col-md-7 form-group">
           <input type="checkbox" formControlName="isClientAppointmentBook" class="chk-box regular-checkbox">
         </div>
       </div>
@@ -101,7 +102,7 @@
           <label class="control-label label-page" for="emergencyContact">{{ 'EmergencyContact' | translateOrgSpecific }}
           </label>
         </div>
-        <div class="col-md-6 form-group">
+        <div class="col-md-7 form-group">
           <input type="text" formControlName="emergencyContact" maxlength="200"
             class="form-control-theme textbox-height-class" id="contact">
         </div>
@@ -110,7 +111,7 @@
         <div class="col-md-3 form-group">
           <label for="emergencyPh" class="control-label label-page"> {{ 'Relation' | translateOrgSpecific }} </label>
         </div>
-        <div class="col-md-6 form-group">
+        <div class="col-md-7 form-group">
           <ejs-dropdownlist [dataSource]='relationList' [fields]="{text: 'value', value: 'codeId'}" placeholder="Select"
             formControlName="emergencyContactRelation">
           </ejs-dropdownlist>
@@ -121,7 +122,7 @@
           <label for="emergencyPh" class="control-label label-page">
             {{ 'EmergencyPhone' | translateOrgSpecific }}</label>
         </div>
-        <div class="col-md-6 form-group">
+        <div class="col-md-7 form-group">
           <input type="text" [value]="userform.get('emergencyPhone').value | tel" formControlName="emergencyPhone"
             maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme textbox-height-class"
             id="phn">
@@ -132,7 +133,7 @@
         <div class="col-md-3 form-group">
           <label for="address1" class="control-label label-page">{{ 'Address1' | translateOrgSpecific }}</label>
         </div>
-        <div class="col-md-6 form-group">
+        <div class="col-md-7 form-group">
           <input type="text" formControlName="address1" class="form-control-theme textbox-height-class" id="address1">
         </div>
       </div>
@@ -141,7 +142,7 @@
         <div class="col-md-3 form-group">
           <label for="address2" class="control-label label-page">{{ 'Address2' | translateOrgSpecific }}</label>
         </div>
-        <div class="col-md-6 form-group">
+        <div class="col-md-7 form-group">
           <input type="text" formControlName="address2" class="form-control-theme textbox-height-class" id="address2">
         </div>
       </div>
@@ -150,7 +151,7 @@
         <div class="col-md-3 form-group">
           <label for="city" class="control-label label-page">{{ 'City' | translateOrgSpecific }}</label>
         </div>
-        <div class="col-md-6 form-group">
+        <div class="col-md-7 form-group">
           <input type="text" formControlName="city" class="form-control-theme textbox-height-class" id="city">
         </div>
       </div>
@@ -159,7 +160,7 @@
         <div class="col-md-3 form-group">
           <label for="state" class="control-label label-page">{{ 'State' | translateOrgSpecific }}</label>
         </div>
-        <div class="col-md-6 form-group">
+        <div class="col-md-7 form-group">
           <input type="text" formControlName="state" class="form-control-theme textbox-height-class" id="state">
         </div>
       </div>
@@ -168,14 +169,14 @@
         <div class="col-md-3 form-group">
           <label for="zip" class="control-label label-page">{{ 'Zipcode' | translateOrgSpecific }}</label>
         </div>
-        <div class="col-md-6 form-group">
+        <div class="col-md-7 form-group">
           <input type="text" formControlName="zip" class="form-control-theme textbox-height-class" id="zip"
             minlength="5" maxlength="5" pattern="\d*">
         </div>
       </div>
 
       <div class="row mt-3">
-        <div class="col-md-9  " style="text-align: right;">
+        <div class="col-md-10" style="text-align: right;">
           <button style="width:100px;" type="submit" class="btn btn-apportis-tertiary btn-sm mb-3"
             [disabled]="userform.invalid || (!userform.get('email').value && !userform.get('phone').value)" (click)="onSave(); ">{{ 'Save' | translateOrgSpecific }}</button>
         </div>

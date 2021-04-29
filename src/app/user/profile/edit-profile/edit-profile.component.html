@@ -34,7 +34,7 @@
                 <label class="control-label label-page " for="firstName">{{ 'FirstName' | translateOrgSpecific
                   }}</label>
               </div>
-              <div class="col-md-7 form-group">
+              <div class="col-md-8 form-group">
                 <input name="firstName" type="text" required #firstName="ngModel"
                   class="form-control-theme textbox-height-class" id="firstName" [(ngModel)]="userInfo.firstName"
                   [class.is-invalid]="firstName.invalid && firstName.touched" style="width: 100%;" maxlength="200">
@@ -44,7 +44,7 @@
               <div class="col-md-3 form-group required">
                 <label class="control-label label-page" for="lastName">{{ 'LastName' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-7 form-group">
+              <div class="col-md-8 form-group">
                 <input name="lastName" type="text" required #lastName="ngModel"
                   class="form-control-theme textbox-height-class" id="lastName" [(ngModel)]="userInfo.lastName"
                   maxlength="200" [class.is-invalid]="lastName.invalid && lastName.touched" style="width: 100%;">
@@ -54,7 +54,7 @@
               <div class="col-md-3 form-group required">
                 <label class="control-label label-page" for="userName">{{ 'UserName' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-7 form-group">
+              <div class="col-md-8 form-group">
                 <input name="userName" type="text" required #userName="ngModel" disabled
                   class="form-control-theme textbox-height-class" id="userName" [(ngModel)]="userInfo.userName"
                   maxlength="200" [class.is-invalid]="userName.invalid && userName.touched" style="width: 100%;">
@@ -64,7 +64,7 @@
               <div class="col-md-3 form-group">
                 <label class="label-page either-one-label" for="email">{{ 'Email' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-7 form-group">
+              <div class="col-md-8 form-group">
                 <input name="email" type="email" #email="ngModel" (keydown.space)="$event.preventDefault()"
                   class="form-control-theme textbox-height-class" id="email" [(ngModel)]="userInfo.email" 
                   [class.is-invalid]="email.invalid && email.touched" style="width: 100%;" [pattern]="emailPattern">
@@ -75,11 +75,11 @@
               <div class="col-md-3 form-group ">
                 <label class=" label-page either-one-label">{{ 'PhoneNumber' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-2 form-group" style="padding-right: 0px !important;">
+              <div class="col-md-2 form-group country-code-col">
                 <ejs-dropdownlist #phcode="ngModel" name="phcode" [dataSource]='countryPhCodeList'
                   [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="userInfo.countryCodeId"></ejs-dropdownlist>
               </div>
-              <div class="col-md-5 form-group">
+              <div class="col-md-6 form-group number-col">
                 <input name="phone" type="text" #phone="ngModel" class="form-control-theme textbox-height-class"
                   id="phone" [(ngModel)]="userInfo.phone " [class.is-invalid]="phone.invalid && phone.touched"
                   style="width: 100%;" maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
@@ -91,7 +91,7 @@
               <div class="col-md-3 form-group required">
                 <label class="control-label label-page">{{ 'DateOfBirth' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-7 form-group required">
+              <div class="col-md-8 form-group required">
                 <div class="input-group">
                   <input type="text" required placeholder="mm/dd/yyyy" class="form-control" bsDatepicker
                     #d="bsDatepicker" [(ngModel)]="userInfo.dob" #dob="ngModel" name="dob">
@@ -105,7 +105,7 @@
               <div class="col-md-3 form-group required">
                 <label class="control-label label-page">{{ 'County' | translateOrgSpecific }}</label>
               </div>
-              <div class="col-md-7 form-group required">
+              <div class="col-md-8 form-group required">
                 <ejs-dropdownlist required #cou="ngModel" name="cou" [dataSource]='countylist'
                   [fields]="{text: 'name', value: 'coutyId'}" [(ngModel)]="userInfo.countyId"
                   [class.is-invalid]="cou.invalid && cou.touched" placeholder="Select"></ejs-dropdownlist>
