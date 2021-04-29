@@ -29,7 +29,7 @@
             [class.is-invalid]="lastName.invalid && lastName.touched" style="width: 100%;">
         </div>
       </div>
-      <div class="row">
+      <!-- <div class="row">
         <div class="col-md-2 form-group required">
             <label class="control-label label-page" for="userName">{{'UserName' | translateOrgSpecific
                 }}</label>
@@ -45,7 +45,45 @@
           <button class="btn btn-sm btn-apportis-tertiary" style="margin-left: 10px;" type="submit" (click)="onSuggestUsername()" [disabled]="!userInfo.firstName || !userInfo.lastName">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
         </div>
   
+    </div> -->
+
+    <div class="row">
+      <div class="col-md-2 form-group required">
+          <label class="control-label label-page" for="userName">{{'UserName' | translateOrgSpecific
+              }}</label>
+      </div>
+      <div class="col-md-5 form-group required">
+          <input name="userName" type="text" required #userName="ngModel" (input)="onUsernameChange($event.target.value)" (keydown.space)="$event.preventDefault()"
+              class="form-control-theme textbox-height-class" id="userName" [(ngModel)]="userInfo.userName"
+              maxlength="20" [class.is-invalid]="userName.invalid && userName.touched" [disabled]="userId?'':null"
+              style="width: 100%;" />
+      </div>
+      <div class="col-md-5 col1" *ngIf="!isEdit">
+        <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag"  type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
+        <button class="btn btn-sm btn-apportis-tertiary" style="margin-left: 10px;" type="submit" (click)="onSuggestUsername()" [disabled]="!userInfo.firstName || !userInfo.lastName">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
+      </div>
+  </div>
+
+  <!-- <div class="row"  *ngIf="!isEdit">
+    <div class="col-md-2 form-group  show-btn"></div>   
+    <div class="col-md-3 form-group show-btn">
+      <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag"  type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
     </div>
+    <div class="col-md-3 form-group show-btn">
+      <button class="btn btn-sm btn-apportis-tertiary"  type="submit" (click)="onSuggestUsername()" [disabled]="!userInfo.firstName || !userInfo.lastName">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
+    </div>
+</div> -->
+
+<div class="row ">
+  <div class="col-md-2 form-group  show-btn"></div>
+ 
+  <div class="col-md-7 form-group show-btn " *ngIf="!isEdit">
+    <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag"  type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
+    <button class="btn btn-sm btn-apportis-tertiary" style="margin-left: 10px;" type="submit" (click)="onSuggestUsername()" [disabled]="!userInfo.firstName || !userInfo.lastName">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
+  </div>
+
+</div>
+
       <div class="row">
         <div class="col-md-2 form-group">
           <label class="label-page either-one-label" for="email">{{ 'Email' | translateOrgSpecific }}</label>
@@ -56,21 +94,23 @@
             [class.is-invalid]="email.invalid && email.touched" style="width: 100%;">
         </div>
       </div>
-      <div class="row">
-        <div class="col-md-2 form-group">
-            <label for="phone" class="label-page either-one-label">{{'PhoneNumber' | translateOrgSpecific }}</label>
-        </div>
-        <div class="col-md-1 form-group" style="padding-right: 0px !important;">
-          <ejs-dropdownlist #phcode="ngModel" name="phcode" [dataSource]='countryPhCodeList'
-            [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="userInfo.countryCodeId"></ejs-dropdownlist>
+     
+    <div class="row">
+      <div class="col-md-2 form-group">
+        <label for="phone" class="label-page either-one-label">{{'PhoneNumber' | translateOrgSpecific }}</label>
       </div>
-        <div class="col-md-4 form-group">
-            <input name="phone" type="text" #phone="ngModel" class="form-control-theme textbox-height-class"
-                id="phone" [(ngModel)]="userInfo.phone " [class.is-invalid]="phone.invalid && phone.touched"
-                style="width: 100%;" maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
-                [value]="userInfo.phone | tel">
-        </div>
+      <div class="col-md-1 colmd1  form-group" >
+        <ejs-dropdownlist #phcode="ngModel" name="phcode" [dataSource]='countryPhCodeList'
+          [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="userInfo.countryCodeId"></ejs-dropdownlist>
     </div>
+      <div class="col-md-4 form-group number-col">
+          <input name="phone" type="text" #phone="ngModel" class="form-control-theme textbox-height-class"
+              id="phone" [(ngModel)]="userInfo.phone " [class.is-invalid]="phone.invalid && phone.touched"
+              style="width: 100%;" maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+              [value]="userInfo.phone | tel">
+      </div>
+  </div>
+
       <div class="row">
         <div class="col-md-2 form-group required">
           <label class="control-label label-page" for="role" *ngIf="!isSystemAdmin">{{ 'DefaultRole' | translateOrgSpecific }}</label>
