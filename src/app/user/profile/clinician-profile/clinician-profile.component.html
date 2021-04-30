@@ -1,7 +1,7 @@
 <div class="container mt-3">
   <div class="row  container">
 
-    <form [formGroup]="clinicianProfileform" class="col-md-6">
+    <form [formGroup]="clinicianProfileform" class="col-md-7">
       <div class="row">
         <div class="col-md-3 showProfileImage">
           <app-profile-img #profileImgResize (onUploadChange)="onUploadChange($event)"></app-profile-img>
@@ -60,7 +60,7 @@
         </div>
       </div>
 
-      <div class="row">
+      <!-- <div class="row">
         <div class="col-md-4 form-group">
           <label for="phone" class="control-label label-page either-one-label">{{ 'PhoneNumber' | translateOrgSpecific }}</label>
         </div>
@@ -71,6 +71,32 @@
         <div class="col-md-4 form-group">
           <input type="text" [value]="clinicianProfileform.get('phone').value | tel" formControlName="phone"
             maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme " id="phone">
+        </div>
+      </div> -->
+
+      <div class="row">
+        <div class="col-md-4 form-group">
+          <label for="phone" class="control-label label-page either-one-label">{{ 'PhoneNumber' | translateOrgSpecific }}</label>
+        </div>
+        <div class="col-md-3 form-group show-phn">
+          <ejs-dropdownlist formControlName="countryCodeId" class="form-control-theme" [dataSource]='countryPhCodeList'
+            [fields]="{text: 'value', value: 'codeId'}" id="countryCodeId"></ejs-dropdownlist>
+        </div>
+        <div class="col-md-4 form-group show-phn">
+          <input type="text" [value]="clinicianProfileform.get('phone').value | tel" formControlName="phone"
+            maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme " id="phone">
+        </div>
+
+
+        <div class="col-md-7 show-phn-ipad">
+          <div class="mb-2">
+            <ejs-dropdownlist formControlName="countryCodeId" class="form-control-theme" [dataSource]='countryPhCodeList'
+              [fields]="{text: 'value', value: 'codeId'}" id="countryCodeId"></ejs-dropdownlist>
+          </div>
+          <div class="mb-3">
+            <input type="text" [value]="clinicianProfileform.get('phone').value | tel" formControlName="phone"
+              maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme " id="phone">
+          </div>
         </div>
       </div>
 
@@ -172,7 +198,7 @@
       </div>
 
     </form>
-    <div class="col-md-6 showImage">
+    <div class="col-md-5 showImage">
       <div class="row">
         <div class="col-md-3"
           style="padding-right: 0px!important;border: 1px solid #e0dbdb;padding-left: 0px!important;">

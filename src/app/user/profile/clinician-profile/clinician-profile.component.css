@@ -53,4 +53,25 @@ input[type=text],input[type=number],input[type=email]{
         display: none;
       }
     }
+
+    .show-phn-ipad {
+      display: none;
+    }
+
+    .show-phn {
+      display: block;
+    }
+
+    @media only screen 
+    and (max-device-width : 768px)  { 
+      .show-phn-ipad {
+        display: block;
+      }
+      .show-phn {
+        display: none;
+      }
+    }
+
+
+  
      
