@@ -19,6 +19,7 @@
         </div>
       </div>
 
+
       <div class="row ">
         <div class="col-md-4 form-group  required">
           <label class="control-label label-page">{{ 'File' | translateOrgSpecific }}</label>
@@ -40,6 +41,24 @@
               {{ 'BulkDataSupportOnly5Mb' | translateOrgSpecific }}
 
             </label>
+         
+          </div>
+          <div *ngIf="uploadFor > 0">
+            <a    title="Download" class="grid-link mr-2" style="text-decoration: underline;   text-decoration-color: var(--background-primary);   color: var(--background-primary); font-size: 14px;"
+              (click)=" downloadFile()" >
+              
+              {{ 'DownloadSample' | translateOrgSpecific }}
+
+                    </a>
+<!-- 
+                    <a href="https://apportisdev.blob.core.windows.net/download-sample-excel/others/Sample-file-client.xlsx"
+                      download="test.xlsx">
+asasa                    
+</a>
+
+<a href="https://apportisdev.blob.core.windows.net/download-sample-excel/others/Sample-file-client.xlsx" download="logo1">
+  Download with custom filename -> logo.png
+</a> -->
           </div>
         </div>
 
@@ -56,6 +75,4 @@
     <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
       [disabled]="!uploadFor  || !docUrl" (click)="saveUploadInfo(); ">{{ 'Submit' | translateOrgSpecific }}</button>
   </div>
-
-
 </div>

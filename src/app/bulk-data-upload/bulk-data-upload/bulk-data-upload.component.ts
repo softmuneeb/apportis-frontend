@@ -16,7 +16,7 @@ export class BulkDataUploadComponent implements OnInit {
     private dataUploadServices: BulkDataUploadService,
     private notifier: NotifierService
   ) { }
-  uploadFor: number;
+  uploadFor: number=0;
   docUrl: string;
   selectedFile: File = null;
   roleList: any[] = [];
@@ -117,6 +117,13 @@ export class BulkDataUploadComponent implements OnInit {
   //closePopup
   closeModal() {
     this.activeModal.close('Modal Closed');
+  }
+
+  downloadFile(){
+    this.dataUploadServices.DownloadSample(this.uploadFor).subscribe(data => {
+  window.open(data["fileUrl"], "_blank");
+      });
+
   }
 
 }
