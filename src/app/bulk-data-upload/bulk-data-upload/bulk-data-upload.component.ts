@@ -16,7 +16,7 @@ export class BulkDataUploadComponent implements OnInit {
     private dataUploadServices: BulkDataUploadService,
     private notifier: NotifierService
   ) { }
-  uploadFor: number=0;
+  uploadFor: number = 0;
   docUrl: string;
   selectedFile: File = null;
   roleList: any[] = [];
@@ -119,11 +119,17 @@ export class BulkDataUploadComponent implements OnInit {
     this.activeModal.close('Modal Closed');
   }
 
-  downloadFile(){
+  downloadFile() {
     this.dataUploadServices.DownloadSample(this.uploadFor).subscribe(data => {
-  window.open(data["fileUrl"], "_blank");
-      });
-
+      const downloadedFile = new Blob([data]);
+      const a = document.createElement('a');
+      a.setAttribute('style', 'display:none;');
+      document.body.appendChild(a);
+      a.download = "Sample-file.xlsx";
+      a.href = URL.createObjectURL(downloadedFile);
+      a.target = '_blank';
+      a.click();
+      document.body.removeChild(a);
+    });
   }
-
 }

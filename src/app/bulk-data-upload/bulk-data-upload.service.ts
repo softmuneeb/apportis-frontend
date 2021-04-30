@@ -25,7 +25,10 @@ export class BulkDataUploadService {
     return this.http.get(this.baseUrl + "/bulkUpload/refresh?processRequestId="+ processRequestId);
   }
   DownloadSample(roleId) {
-    return this.http.get(this.baseUrl + "/bulkUpload/download?roleId="+roleId);
+    return this.http.get(this.baseUrl + "/bulkUpload/download?roleId="+roleId,{
+      reportProgress:true,
+      responseType:'blob'
+    });
 
   }
 

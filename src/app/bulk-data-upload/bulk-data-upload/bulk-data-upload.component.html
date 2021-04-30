@@ -41,24 +41,14 @@
               {{ 'BulkDataSupportOnly5Mb' | translateOrgSpecific }}
 
             </label>
-         
+
           </div>
           <div *ngIf="uploadFor > 0">
-            <a    title="Download" class="grid-link mr-2" style="text-decoration: underline;   text-decoration-color: var(--background-primary);   color: var(--background-primary); font-size: 14px;"
-              (click)=" downloadFile()" >
-              
+            <a title="Download" class="grid-link mr-2"
+              style="text-decoration: underline;   text-decoration-color: var(--background-primary);   color: var(--background-primary); font-size: 14px;"
+              (click)=" downloadFile()">
               {{ 'DownloadSample' | translateOrgSpecific }}
-
-                    </a>
-<!-- 
-                    <a href="https://apportisdev.blob.core.windows.net/download-sample-excel/others/Sample-file-client.xlsx"
-                      download="test.xlsx">
-asasa                    
-</a>
-
-<a href="https://apportisdev.blob.core.windows.net/download-sample-excel/others/Sample-file-client.xlsx" download="logo1">
-  Download with custom filename -> logo.png
-</a> -->
+            </a>
           </div>
         </div>
 
