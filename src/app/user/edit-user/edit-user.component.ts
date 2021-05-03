@@ -363,7 +363,7 @@ onSuggestUsername(){
   }
 }
 
-onUsernameChange(value){console.log(value,'value')
+onUsernameChange(value){
   this.btnColorFlag = Constants.VerifyUserName;
   this.userNameBtnLabel = this.orgSpecificPipe.transform("VerifyAvailability");
   this.userInfo.userName = value.replace(/\s/g, "");
