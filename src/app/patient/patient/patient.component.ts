@@ -62,6 +62,7 @@ export class PatientComponent implements OnInit {
     userNameBtnLabel: string;
     countryPhCodeList: any[] = [];
     btnColorFlag: string = Constants.VerifyUserName;
+    isShowBtn: boolean = false;
 
     constructor(private userService: UserService
         , private adminService: AdminService
@@ -112,6 +113,7 @@ export class PatientComponent implements OnInit {
                 )
             }
             else {
+                this.isShowBtn = true;
                 this.getUserTimezone();
             }
         })

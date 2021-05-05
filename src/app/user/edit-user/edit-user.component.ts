@@ -48,6 +48,7 @@ export class EditUserComponent implements OnInit {
   userNameBtnLabel: string = this.orgSpecificPipe.transform("VerifyAvailability");
   countryPhCodeList: any[] = [];
   btnColorFlag: string = Constants.VerifyUserName;
+  isShowBtn: boolean = false;
 
   constructor(private adminService: AdminService, private router: Router, private tel: TelPipe,
     private patientService: PatientService, private userService: UserService,
@@ -138,6 +139,9 @@ export class EditUserComponent implements OnInit {
           if (param['user-id']) {
             this.getUser(param['user-id']);
             this.userId = param['user-id'];
+          }
+          else{
+            this.isShowBtn = true;
           }
         });
       }

@@ -34,6 +34,7 @@ export class FamilyComponent implements OnInit {
   userNameBtnLabel: string = this.orgSpecificPipe.transform("VerifyAvailability");
   countryPhCodeList: any[] = [];
   btnColorFlag: string = Constants.VerifyUserName;
+  isShowBtn: boolean = false;
 
   constructor(private orgSpecificPipe: TranslateOrgSpecificPipe
     , private router: Router
@@ -59,7 +60,9 @@ export class FamilyComponent implements OnInit {
         this.isEdit = true;
         this.familyUserId = param['userid'];
         this.getFamilyInfo(param['userid']);
-
+      }
+      else{
+        this.isShowBtn = true;
       }
     });
   }
