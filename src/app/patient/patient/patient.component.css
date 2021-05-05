@@ -39,23 +39,7 @@ padding-right: 0px  !important;
   }
  
 }
- 
-@media  (max-width: 800px){
- 
-.col1{
-  display: none;
-    }
-    .show-btn{
-      display: block !important;
-    }
-}
- 
-@media  (min-width: 801px){
- 
-  .show-btn{
-    display: none;
-}
-}
+
  
 @media screen and (min-width: 700px) and (max-width: 800px){
   .col-md-5

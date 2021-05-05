@@ -41,16 +41,16 @@
               maxlength="20" [class.is-invalid]="userName.invalid && userName.touched" [disabled]="userId?'':null"
               style="width: 100%;" />
       </div>
-      <div class="col-md-5 col1" *ngIf="isShowBtn">
+      <div class="col-md-5 col-hide-user" *ngIf="isShowBtn">
         <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag"  type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
         <button class="btn btn-sm btn-apportis-tertiary" style="margin-left: 10px;" type="submit" (click)="onSuggestUsername()" [disabled]="!userInfo.firstName || !userInfo.lastName">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
       </div>
   </div>
 
 <div class="row"  *ngIf="isShowBtn">
-  <div class="col-md-2 form-group  show-btn"></div>
+  <div class="col-md-2 form-group  show-btn-user"></div>
  
-  <div class="col-md-7 form-group show-btn ">
+  <div class="col-md-7 form-group show-btn-user ">
     <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag"  type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
     <button class="btn btn-sm btn-apportis-tertiary" style="margin-left: 10px;" type="submit" (click)="onSuggestUsername()" [disabled]="!userInfo.firstName || !userInfo.lastName">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
   </div>
