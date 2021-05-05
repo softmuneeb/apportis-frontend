@@ -8,6 +8,7 @@ import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Title } from '@angular/platform-browser';
+import { Role } from 'src/app/common';
 declare var $: any;
 
 @Component({
@@ -57,11 +58,10 @@ export class UserListComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("Users") + " | "+this.orgSpecificPipe.transform("PageTitle"));
+    this.titleService.setTitle(this.orgSpecificPipe.transform("Users") + " | " + this.orgSpecificPipe.transform("PageTitle"));
 
     this.userinfo();
     this.expandCollapse();
-    this.getUserList();
   }
 
   //  To get Appuser Role
@@ -72,6 +72,8 @@ export class UserListComponent implements OnInit {
         this.appuserid = info.apportisUserId;
         if (this.app_user_role == Constants.Orgadmin)
           this.isOrgAdmin = true;
+        this.getUserList();
+
         this.getApplicationRole();
       });
   }
@@ -98,8 +100,10 @@ export class UserListComponent implements OnInit {
               role.push(ob.role_name)
 
             });
-            element.secondaryRolesNamejoined = role.join(",");
-
+            if (this.app_user_role != Role.SysAdmin)
+              element.secondaryRolesNamejoined = role.join(",");
+            else
+              element.secondaryRolesNamejoined = element.roleName;
 
           });
           this.userList = data;
@@ -112,7 +116,6 @@ export class UserListComponent implements OnInit {
   getDeletedUserList() {
     this.adminService.getdeletedUserList(this.firstName, this.lastName, this.role, this.status).subscribe(
       (data: any) => {
-
         if (data) {
           data.forEach(element => {
             if (element.displayName.length > 45) {
