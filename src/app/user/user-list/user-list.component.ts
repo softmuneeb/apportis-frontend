@@ -124,12 +124,10 @@ export class UserListComponent implements OnInit {
             if (element.secondaryRoleList.length > 0) {
               let role = [];
               element.secondaryRoleList.forEach(ob => {
-                ob.role_name = this.orgSpecificPipe.transform(ob.role_name)
-                role.push(ob.role_name)
-
+                ob.role_name = this.orgSpecificPipe.transform(ob.role_name);
+                role.push(ob.role_name);
               });
               element.secondaryRolesNamejoined = role.join(",");
-
             }
           });
         }
@@ -245,7 +243,7 @@ export class UserListComponent implements OnInit {
   }
 
   activateUser(event) {
-    this.userService.activateUser(event.apportisUserId, event.email).subscribe(
+    this.userService.activateUser(event.apportisUserId).subscribe(
       (data: any) => {
         if (data == Constants.Success) {
           this.notifier.notify('success', this.orgSpecificPipe.transform("UserActivated"));

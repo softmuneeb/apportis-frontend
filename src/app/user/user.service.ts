@@ -389,8 +389,8 @@ export class UserService {
     return this.http.get(this.userApiUrl + '/updateUserConnection');
   }
 
-  activateUser(userId, email) {
-    return this.http.get(this.userApiUrl + "/activateUser/?userId=" + userId + "&email=" + email);
+  activateUser(userId) {
+    return this.http.get(this.userApiUrl + "/activateUser/?userId=" + userId );
   }
 
   gaEventEmitter(eventName, eventCategory, eventLabel, eventAction, eventValue, Organization = "") {
