@@ -25,6 +25,10 @@ export class AppComponent implements OnInit {
     this.url = window.location.hostname;
     window.onbeforeunload = () => {
       var currentUrl = this.router.url;
+      if(!currentUrl.includes("signin") && !currentUrl.includes("signup")){
+        this.userService.deleteActiveLogin(this.userService.CurrentUser ? this.userService.CurrentUser.userId : null);
+      }
+      
       if (!currentUrl.includes("clinicianvideo/participantprofile/") && !currentUrl.includes("clinicianvideo/editparticipantprofile/") && !currentUrl.includes("docview/") && !currentUrl.includes("signin")) {
         if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show") && !currentUrl.includes("clientvideo/show")) {
           this.userService.onclosedevent(this.userService.CurrentUser ? this.userService.CurrentUser.userId : null);

@@ -461,4 +461,19 @@ public getSuggestedUsername(firstName,lastName, orgId:number = 0){
   return this.http.get(this.userApiUrl + '/suggestedUsername?firstName=' + firstName + "&lastName=" + lastName + "&clinicalOrgId=" + orgId);
 }
 
+public setActiveLogin(){
+  return this.http.get(this.userApiUrl + '/setActiveLogin');
+}
+
+public deleteActiveLogin(userId?){
+ // return this.http.delete(this.userApiUrl + '/deleteActiveLogin');
+  fetch(this.userApiUrl + "/deleteActiveLogin?userId=" + userId, {
+    method: "GET",
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+    },
+    keepalive: true
+  })
+}
+
 }

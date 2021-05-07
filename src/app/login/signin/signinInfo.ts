@@ -3,4 +3,5 @@ export class SignInInfo {
     password: string;
     roles: string[];
     clinicalOrgId: number;
+    ipAddress: string;
 }

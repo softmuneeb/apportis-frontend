@@ -238,6 +238,10 @@ export class TopMenuComponent implements OnInit {
       if (url != "" && url != undefined)
         this.profileImageUrl = url;
     })
+
+    this.userService.setActiveLogin().subscribe((data: any) => {
+    });
+
   }
 
   ngAfterViewInit() {
@@ -560,6 +564,7 @@ export class TopMenuComponent implements OnInit {
   }
 
   signOut() {
+    this.userService.deleteActiveLogin(this.userService.CurrentUser.userId);
     this.apportisService.closeConenction();
     this.userService.CurrentUser = null;
     localStorage.clear();

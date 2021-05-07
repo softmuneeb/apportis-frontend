@@ -265,6 +265,7 @@ export class SigninComponent implements OnInit {
       this.signinInfo.username = this.signinForm.value.username;
       this.signinInfo.password = this.signinForm.value.password;
       this.signinInfo.clinicalOrgId = this.orgId;
+      this.signinInfo.ipAddress = this.ipAddress;
       this.userService.signIn(this.signinInfo).subscribe((data: HttpResponse<any>) => {
         this.onSigninSuccess(data);
       }, ((err: HttpErrorResponse) => {
