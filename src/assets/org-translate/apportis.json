@@ -670,5 +670,11 @@
   "EitherEmailOrPhone": "Please enter either Email or Phone Number to enable the save button",
   "EitherEmailOrPhoneSignup": "Please enter either Email or Phone Number to enable the next button",
   "UsernameNotAvailable":"Username not available",
-  "DownloadSample":"Download sample.xlsx file"
+  "DownloadSample":"Download sample.xlsx file",
+  "Waiting Room Cases":"Waiting Room Cases",
+  "CallDisconnected":"Call Disconnected",
+  "Unattended":"Unattended",
+  "Left":"Left",
+  "Active Users":"Active Users",
+  "New Users On-board":"New Users On-board"
 }

@@ -50,5 +50,18 @@ export class ReportService {
   getCaseReportList(data) {
     return this.http.post(this.reportApiUrl + '/caseReportlist', data);
   }
+  getWaitingRoomReport(data) {
+    return this.http.post(this.reportApiUrl + '/sysAdmin/waitingRoomReport', data);
+  }
+  getActiveUserReport(data) {
+    return this.http.post(this.reportApiUrl + '/sysAdmin/getActiveUserReport', data);
+  }
+  
+
+  getOrganizationList(){
+    return this.http.get(this.reportApiUrl + '/orgList');
+
+  }
+  
 
 }

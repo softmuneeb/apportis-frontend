@@ -4,5 +4,8 @@ export class ReportTypeConstants {
     type_client: string = 'Clients';
     type_participant: string = 'Participants';
     type_students: string = 'Students';
+type_WaitingRoomCases:string='Waiting Room Cases';
+type_ActiveUsers:string="Active Users"
+type_NewUsers:string="New Users On-board"
 
 }
