@@ -680,7 +680,8 @@
     "Unattended":"Unattended",
     "Left":"Left",
     "Active Users":"Active Users",
-    "New Users On-board":"New Users On-board"
-
+    "New Users On-board":"New Users On-board",
+    "Inactive Login":"Inactive Login",
+    "Active Sessions":"Active Sessions"
 
 }
