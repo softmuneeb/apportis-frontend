@@ -51,7 +51,7 @@ export class ReportComponent implements OnInit {
   appUserdata: any;
   isSysAdmin: boolean = true;
   orgList: any[] = [];
-  ExcelHeading:string;
+  ExcelHeading: string;
   constructor(private adminService: AdminService,
     private reportService: ReportService,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
@@ -168,7 +168,7 @@ export class ReportComponent implements OnInit {
       });
   }
 
-  getInActiveLogin(data){
+  getInActiveLogin(data) {
     this.reportService.getInActiveLogin(data).subscribe(
       (data: any) => {
         this.reportData = data;
@@ -194,7 +194,6 @@ export class ReportComponent implements OnInit {
       this.submitReport();
     }
   }
-
   submitReport() {
     this.data = new ReportparameterDto();
     this.data.fromdate = this.startDate;
@@ -222,7 +221,7 @@ export class ReportComponent implements OnInit {
       this.getActiveUserReport(this.data);
     }
     else if (this.reportType == this.reporttypes.type_NewUsers) {
-      this.data.isdateCheck=true;
+      this.data.isdateCheck = true;
       this.getActiveUserReport(this.data);
     }
     else if (this.reportType == this.reporttypes.type_InactiveLogin) {
@@ -241,11 +240,11 @@ export class ReportComponent implements OnInit {
   }
 
   onTextChange(event) {
-    this.ExcelHeading=event+" Report"
+    this.ExcelHeading = event +" "+ this.orgSpecificPipe.transform("Report")
     this.clinicIds = null;
     this.clinicId = null;
     this.reportData = null;
-    if ((event == this.reporttypes.type_ActiveUsers  || event == this.reporttypes.type_ActiveSessions || event == this.reporttypes.type_InactiveLogin ) && this.isSysAdmin ) {
+    if ((event == this.reporttypes.type_ActiveUsers || event == this.reporttypes.type_ActiveSessions || event == this.reporttypes.type_InactiveLogin) && this.isSysAdmin) {
       this.showDate = false;
     }
     else {
@@ -260,33 +259,33 @@ export class ReportComponent implements OnInit {
       for (let i = 0; i < this.reportData.length; i++) {
 
         if (this.reportType == this.reporttypes.type_WaitingRoomCases) {
-        obj = {
-          'Organization': this.reportData[i].orgName,
-          'Completed': this.reportData[i].completed ? this.reportData[i].completed : 0,
-          'Call Disconnected': this.reportData[i].calDisconnected ? this.reportData[i].calDisconnected : 0,
-          'Unattended': this.reportData[i].unattended ? this.reportData[i].unattended : 0,
-          'Left': this.reportData[i].left ? this.reportData[i].left : 0,
+          obj = {
+            'Organization': this.reportData[i].orgName,
+            'Completed': this.reportData[i].completed ? this.reportData[i].completed : 0,
+            'Call Disconnected': this.reportData[i].calDisconnected ? this.reportData[i].calDisconnected : 0,
+            'Unattended': this.reportData[i].unattended ? this.reportData[i].unattended : 0,
+            'Left': this.reportData[i].left ? this.reportData[i].left : 0,
 
+          }
         }
-      }
-      else if(this.reportType == this.reporttypes.type_ActiveUsers || this.reportType == this.reporttypes.type_NewUsers || this.reportType == this.reporttypes.type_ActiveSessions || this.reportType == this.reporttypes.type_InactiveLogin){
-        obj = {
-        'Organization': this.reportData[i].orgName,
-        'Organizaation Admin': this.reportData[i].orgAdmin ? this.reportData[i].orgAdmin : 0,
-        'Clinic Admin': this.reportData[i].clinicAdmin ? this.reportData[i].clinicAdmin : 0,
-        'Location Admin': this.reportData[i].locationAdmin ? this.reportData[i].locationAdmin : 0,
-        'School Admin': this.reportData[i].schoolAdmin ? this.reportData[i].schoolAdmin : 0,
-        'Clinician': this.reportData[i].clinician ? this.reportData[i].clinician : 0,
-        'Case Manager': this.reportData[i].caseManager ? this.reportData[i].caseManager : 0,
-        'Counselor': this.reportData[i].counselor ? this.reportData[i].counselor : 0,
-        'Social Worker': this.reportData[i].socialWorker ? this.reportData[i].socialWorker : 0,
-        'Client': this.reportData[i].client ? this.reportData[i].client : 0,
-        'Participant': this.reportData[i].participant ? this.reportData[i].participant : 0,
-        'Student': this.reportData[i].student ? this.reportData[i].student : 0,
-        'Staff': this.reportData[i].staff ? this.reportData[i].staff : 0,
-        'Family': this.reportData[i].family ? this.reportData[i].family : 0,
+        else if (this.reportType == this.reporttypes.type_ActiveUsers || this.reportType == this.reporttypes.type_NewUsers || this.reportType == this.reporttypes.type_ActiveSessions || this.reportType == this.reporttypes.type_InactiveLogin) {
+          obj = {
+            'Organization': this.reportData[i].orgName,
+            'Organizaation Admin': this.reportData[i].orgAdmin ? this.reportData[i].orgAdmin : 0,
+            'Clinic Admin': this.reportData[i].clinicAdmin ? this.reportData[i].clinicAdmin : 0,
+            'Location Admin': this.reportData[i].locationAdmin ? this.reportData[i].locationAdmin : 0,
+            'School Admin': this.reportData[i].schoolAdmin ? this.reportData[i].schoolAdmin : 0,
+            'Clinician': this.reportData[i].clinician ? this.reportData[i].clinician : 0,
+            'Case Manager': this.reportData[i].caseManager ? this.reportData[i].caseManager : 0,
+            'Counselor': this.reportData[i].counselor ? this.reportData[i].counselor : 0,
+            'Social Worker': this.reportData[i].socialWorker ? this.reportData[i].socialWorker : 0,
+            'Client': this.reportData[i].client ? this.reportData[i].client : 0,
+            'Participant': this.reportData[i].participant ? this.reportData[i].participant : 0,
+            'Student': this.reportData[i].student ? this.reportData[i].student : 0,
+            'Staff': this.reportData[i].staff ? this.reportData[i].staff : 0,
+            'Family': this.reportData[i].family ? this.reportData[i].family : 0,
+          }
         }
-      }
         newlist.push(obj);
       }
       this.exportService.exportAsExcelFile(newlist, this.ExcelHeading);
