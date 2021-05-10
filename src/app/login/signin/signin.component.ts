@@ -62,7 +62,7 @@ export class SigninComponent implements OnInit {
     , public dialog: MatDialog
     , private http: HttpClient
     , private orgservice: OrgService, private translateOrgSpecific: TranslateOrgSpecificPipe) {
-    this.getIpAddress();
+      this.getIpAddress();
     this.url = window.location.hostname;
   }
 
@@ -252,11 +252,9 @@ export class SigninComponent implements OnInit {
   }
 
   public getIpAddress() {
-    this.http.get<{ ip: string }>(environment.ipaddress)
-      .subscribe(data => {
-        this.ipAddress = data.ip;
-        this.userService.setIpaddress(this.ipAddress);
-      })
+    this.userService.setIpaddress().then(ip=>{
+      this.ipAddress=ip;
+    })
   }
 
   onSubmit() {

@@ -125,11 +125,9 @@ export class SignupComponent implements OnInit {
   }
 
   public getIpAddress() {
-    this.http.get<{ ip: string }>(environment.ipaddress)
-      .subscribe(data => {
-        this.ipAddress = data.ip;
-        this.userService.setIpaddress(this.ipAddress);
-      })
+    this.userService.setIpaddress().then(ip=>{
+      this.ipAddress=ip;
+    })
   }
 
   onChange(event) {

@@ -116,8 +116,16 @@ export class UserService {
     return localStorage.getItem("AuthToken");
   }
 
-  setIpaddress(ip: string) {
-    localStorage.setItem("ipaddress", ip);
+  setIpaddress() {
+    const publicIp = require('public-ip');
+    return new Promise((resolve, reject) => {
+      (async () => {
+        var ipAddress = await publicIp.v4();
+        localStorage.setItem("ipaddress", ipAddress);
+        resolve(ipAddress);
+      })();
+    });
+
   }
 
   getIpaddress() {
