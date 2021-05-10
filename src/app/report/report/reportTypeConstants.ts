@@ -8,7 +8,7 @@ type_WaitingRoomCases:string='Waiting Room Cases';
 type_ActiveUsers:string="Active Users";
 type_NewUsers:string="New Users On-board";
 type_InactiveLogin:string="Inactive Login"
-type_Sessions:string="Active Sessions"
+type_ActiveSessions:string="Active Sessions"
 
 
 }

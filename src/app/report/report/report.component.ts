@@ -51,6 +51,7 @@ export class ReportComponent implements OnInit {
   appUserdata: any;
   isSysAdmin: boolean = true;
   orgList: any[] = [];
+  ExcelHeading:string;
   constructor(private adminService: AdminService,
     private reportService: ReportService,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
@@ -177,7 +178,13 @@ export class ReportComponent implements OnInit {
 
 
   }
+  getInActiveLogin(data){
+    this.reportService.getInActiveLogin(data).subscribe(
+      (data: any) => {
+        this.reportData = data;
 
+      })
+  }
 
   onSubmit() {
     if (this.showDate) {
@@ -236,16 +243,25 @@ export class ReportComponent implements OnInit {
 
       this.getActiveUserReport(this.data);
     }
+    else if (this.reportType == this.reporttypes.type_InactiveLogin) {
+
+      this.getInActiveLogin(this.data);
+    }
+    else if (this.reportType == this.reporttypes.type_ActiveSessions) {
+
+      this.getActiveUserReport(this.data);
+    }
+
 
 
   }
 
   onTextChange(event) {
-    debugger
+    this.ExcelHeading=event+" Report"
     this.clinicIds = null;
     this.clinicId = null;
     this.reportData = null;
-    if (event == this.reporttypes.type_ActiveUsers && this.isSysAdmin) {
+    if ((event == this.reporttypes.type_ActiveUsers  || event == this.reporttypes.type_ActiveSessions || event == this.reporttypes.type_InactiveLogin ) && this.isSysAdmin ) {
       this.showDate = false;
     }
     else {
@@ -261,7 +277,6 @@ export class ReportComponent implements OnInit {
 
         if (this.reportType == this.reporttypes.type_WaitingRoomCases) {
         obj = {
-
           'Organization': this.reportData[i].orgName,
           'Completed': this.reportData[i].completed ? this.reportData[i].completed : 0,
           'Call Disconnected': this.reportData[i].calDisconnected ? this.reportData[i].calDisconnected : 0,
@@ -270,13 +285,13 @@ export class ReportComponent implements OnInit {
 
         }
       }
-      else if(this.reportType == this.reporttypes.type_ActiveUsers || this.reportType == this.reporttypes.type_NewUsers){
+      else if(this.reportType == this.reporttypes.type_ActiveUsers || this.reportType == this.reporttypes.type_NewUsers || this.reportType == this.reporttypes.type_ActiveSessions || this.reportType == this.reporttypes.type_InactiveLogin){
         obj = {
         'Organization': this.reportData[i].orgName,
         'Organizaation Admin': this.reportData[i].orgAdmin ? this.reportData[i].orgAdmin : 0,
         'Clinic Admin': this.reportData[i].clinicAdmin ? this.reportData[i].clinicAdmin : 0,
         'Location Admin': this.reportData[i].locationAdmin ? this.reportData[i].locationAdmin : 0,
-        'Student Admin': this.reportData[i].schoolAdmin ? this.reportData[i].schoolAdmin : 0,
+        'School Admin': this.reportData[i].schoolAdmin ? this.reportData[i].schoolAdmin : 0,
         'Clinician': this.reportData[i].clinician ? this.reportData[i].clinician : 0,
         'Case Manager': this.reportData[i].caseManager ? this.reportData[i].caseManager : 0,
         'Counselor': this.reportData[i].counselor ? this.reportData[i].counselor : 0,
@@ -290,42 +305,8 @@ export class ReportComponent implements OnInit {
       }
         newlist.push(obj);
       }
-      this.exportService.exportAsExcelFile(newlist, 'Waiting Room Cases Report');
+      this.exportService.exportAsExcelFile(newlist, this.ExcelHeading);
     }
   }
-
-  // expandCollapse() {
-  //   $(document).ready(function () {
-  //     // Toggle plus minus icon on show hide of collapse element
-  //     $(".collapse").on('show.bs.collapse', function () {
-  //       $(this).prev(".card-header").find(".fa").removeClass("fa-plus").addClass("fa-minus");
-  //     }).on('hide.bs.collapse', function () {
-  //       $(this).prev(".card-header").find(".fa").removeClass("fa-minus").addClass("fa-plus");
-  //     });
-  //     // Add minus icon for collapse element which is open by default
-  //     $(".collapse.show").each(function () {
-  //       $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
-  //     });
-
-  //     //default
-
-  //     $('#leftslide').click(function () {
-  //       $("#navInfo").css("width", "25%");
-  //       $("#navInfo").css("height", "99%");
-  //       $("#videoInfo").css("width", "75%");
-  //       $('#leftslide').hide();
-  //       $("#rowbody").css("display", "block")
-  //       $("#rowheader").css("display", "block")
-  //     });
-  //     $('#rightslide').click(function () {
-  //       $("#navInfo").css("width", "0%");
-  //       $("#videoInfo").css("width", "100%");
-  //       $('#leftslide').show();
-  //       $("#rowheader").css("display", "none")
-  //       $("#rowbody").css("display", "none")
-  //     });
-
-  //   });
-  // }
 
 }

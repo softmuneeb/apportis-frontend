@@ -56,6 +56,9 @@ export class ReportService {
   getActiveUserReport(data) {
     return this.http.post(this.reportApiUrl + '/sysAdmin/getActiveUserReport', data);
   }
+  getInActiveLogin(data) {
+    return this.http.post(this.reportApiUrl + '/sysAdmin/getInActiveLogin', data);
+  }
   
 
   getOrganizationList(){
