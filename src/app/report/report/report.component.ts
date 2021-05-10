@@ -69,18 +69,16 @@ export class ReportComponent implements OnInit {
     this.apptTypeReport = this.reporttypes.type_appointmenttype;
     this.getuserDetails();
     this.getReportTypeList();
-    // this.expandCollapse();
     this.getOrgDetails();
   }
 
   getOrgDetails() {
-
     this.reportService.getOrganizationList().subscribe(
       (data: any) => {
         this.orgList = data;
-        console.log("orglist", this.orgList)
       })
   }
+
   getuserDetails() {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
@@ -90,12 +88,8 @@ export class ReportComponent implements OnInit {
         }
         else {
           this.isSysAdmin = false;
-
           this.getClinicList();
-
         }
-
-
       });
   }
 
@@ -147,7 +141,6 @@ export class ReportComponent implements OnInit {
     this.reportService.getWaitingRoomReport(data).subscribe(
       (data: any) => {
         this.reportData = data;
-
       })
   }
 
@@ -169,20 +162,16 @@ export class ReportComponent implements OnInit {
   }
 
   getActiveUserReport(data) {
-
     this.reportService.getActiveUserReport(data).subscribe(
       (data: any) => {
         this.reportData = data;
-
-      })
-
-
+      });
   }
+
   getInActiveLogin(data){
     this.reportService.getInActiveLogin(data).subscribe(
       (data: any) => {
         this.reportData = data;
-
       })
   }
 
@@ -204,15 +193,9 @@ export class ReportComponent implements OnInit {
     else {
       this.submitReport();
     }
-
-
-
   }
 
-
-
   submitReport() {
-    debugger;
     this.data = new ReportparameterDto();
     this.data.fromdate = this.startDate;
     this.data.toDate = this.endDate;
@@ -240,20 +223,21 @@ export class ReportComponent implements OnInit {
     }
     else if (this.reportType == this.reporttypes.type_NewUsers) {
       this.data.isdateCheck=true;
-
       this.getActiveUserReport(this.data);
     }
     else if (this.reportType == this.reporttypes.type_InactiveLogin) {
-
       this.getInActiveLogin(this.data);
     }
     else if (this.reportType == this.reporttypes.type_ActiveSessions) {
-
-      this.getActiveUserReport(this.data);
+      this.getActiveSessionsReport(this.data);
     }
+  }
 
-
-
+  getActiveSessionsReport(data){
+    this.reportService.getActiveSessionsReport(data).subscribe(
+      (data: any) => {
+        this.reportData = data;
+      })
   }
 
   onTextChange(event) {
@@ -265,10 +249,10 @@ export class ReportComponent implements OnInit {
       this.showDate = false;
     }
     else {
-      this.showDate = true;;
-
+      this.showDate = true;
     }
   }
+
   exportXL(): void {
     let obj: any = {};
     var newlist: any[] = [];

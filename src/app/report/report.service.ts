@@ -59,11 +59,13 @@ export class ReportService {
   getInActiveLogin(data) {
     return this.http.post(this.reportApiUrl + '/sysAdmin/getInActiveLogin', data);
   }
-  
+
+  getActiveSessionsReport(data) {
+    return this.http.post(this.reportApiUrl + '/sysAdmin/getActiveSessionsReport', data);
+  }  
 
   getOrganizationList(){
     return this.http.get(this.reportApiUrl + '/orgList');
-
   }
   
 
