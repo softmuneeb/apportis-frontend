@@ -8,7 +8,6 @@ import { Label } from 'ng2-charts';
 import { ReportTypeConstants } from './reportTypeConstants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Title } from '@angular/platform-browser';
-import { Constants } from 'src/app/app.constants';
 import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common';
 import { NotifierService } from 'angular-notifier';
@@ -52,6 +51,10 @@ export class ReportComponent implements OnInit {
   isSysAdmin: boolean = true;
   orgList: any[] = [];
   ExcelHeading: string;
+  showUserTable: boolean = false;
+  showAppointmentReport: boolean = false;
+  showAppointmentStatus: boolean = false;
+
   constructor(private adminService: AdminService,
     private reportService: ReportService,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
@@ -219,32 +222,72 @@ export class ReportComponent implements OnInit {
     }
     else if (this.reportType == this.reporttypes.type_ActiveUsers) {
       this.getActiveUserReport(this.data);
+      this.showUserTable = true;
     }
     else if (this.reportType == this.reporttypes.type_NewUsers) {
       this.data.isdateCheck = true;
       this.getActiveUserReport(this.data);
+      this.showUserTable = true;
+
     }
     else if (this.reportType == this.reporttypes.type_InactiveLogin) {
       this.getInActiveLogin(this.data);
+      this.showUserTable = true;
+
     }
     else if (this.reportType == this.reporttypes.type_ActiveSessions) {
       this.getActiveSessionsReport(this.data);
+      this.showUserTable = true;
+    }
+    else if (this.reportType == this.reporttypes.type_ActiveAppointment) {
+      this.getActiveAppointment(this.data);
+      this.showAppointmentReport = true;
+      this.showAppointmentStatus = false;
+
+    }
+    else if (this.reportType == this.reporttypes.type_AppointmentHistory) {
+      this.getActiveAppointmentHistory(this.data);
+      this.showAppointmentStatus = true;
+      this.showAppointmentReport = true;
     }
   }
 
-  getActiveSessionsReport(data){
+  getActiveSessionsReport(data) {
     this.reportService.getActiveSessionsReport(data).subscribe(
       (data: any) => {
         this.reportData = data;
       })
   }
+  getActiveAppointment(data) {
+    this.reportService.getActiveAppointment(data).subscribe(
+      (data: any) => {
+        this.reportData = data;
+      })
+  }
+  getActiveAppointmentHistory(data) {
+    this.reportService.getAppointmentHistory(data).subscribe(
+      (data: any) => {
+        this.reportData = data;
+      })
+  }
+
+
 
   onTextChange(event) {
-    this.ExcelHeading = event +" "+ this.orgSpecificPipe.transform("Report")
+    var todayDate = new Date();
+    this.ExcelHeading = event + " " + this.orgSpecificPipe.transform("Report")
     this.clinicIds = null;
     this.clinicId = null;
     this.reportData = null;
-    if ((event == this.reporttypes.type_ActiveUsers || event == this.reporttypes.type_ActiveSessions || event == this.reporttypes.type_InactiveLogin) && this.isSysAdmin) {
+    this.showUserTable = false;
+    this.showAppointmentReport = false;
+    this.showAppointmentStatus = false;
+    this.startDate = todayDate
+    this.endDate = todayDate;
+    this.endDate.setDate(this.endDate.getDate() + 1);
+    this.startDate.setDate(this.endDate.getDate() - 1);
+
+    if ((event == this.reporttypes.type_ActiveUsers || event == this.reporttypes.type_ActiveSessions || event == this.reporttypes.type_InactiveLogin || event == this.reporttypes.type_ActiveAppointment) && this.isSysAdmin) {
       this.showDate = false;
     }
     else {
@@ -268,23 +311,46 @@ export class ReportComponent implements OnInit {
 
           }
         }
-        else if (this.reportType == this.reporttypes.type_ActiveUsers || this.reportType == this.reporttypes.type_NewUsers || this.reportType == this.reporttypes.type_ActiveSessions || this.reportType == this.reporttypes.type_InactiveLogin) {
+        else if (this.showUserTable) {
           obj = {
             'Organization': this.reportData[i].orgName,
             'Organizaation Admin': this.reportData[i].orgAdmin ? this.reportData[i].orgAdmin : 0,
-            'Clinic Admin': this.reportData[i].clinicAdmin ? this.reportData[i].clinicAdmin : 0,
-            'Location Admin': this.reportData[i].locationAdmin ? this.reportData[i].locationAdmin : 0,
-            'School Admin': this.reportData[i].schoolAdmin ? this.reportData[i].schoolAdmin : 0,
-            'Clinician': this.reportData[i].clinician ? this.reportData[i].clinician : 0,
-            'Case Manager': this.reportData[i].caseManager ? this.reportData[i].caseManager : 0,
-            'Counselor': this.reportData[i].counselor ? this.reportData[i].counselor : 0,
-            'Social Worker': this.reportData[i].socialWorker ? this.reportData[i].socialWorker : 0,
-            'Client': this.reportData[i].client ? this.reportData[i].client : 0,
-            'Participant': this.reportData[i].participant ? this.reportData[i].participant : 0,
-            'Student': this.reportData[i].student ? this.reportData[i].student : 0,
-            'Staff': this.reportData[i].staff ? this.reportData[i].staff : 0,
-            'Family': this.reportData[i].family ? this.reportData[i].family : 0,
+            'Clinic Admin': this.reportData[i].clinicAdmin ? this.reportData[i].clinicAdmin : (this.reportData[i].iscaa || this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
+            'Location Admin': this.reportData[i].locationAdmin ? this.reportData[i].locationAdmin : !this.reportData[i].iscaa ? "NA" : 0,
+            'School Admin': this.reportData[i].schoolAdmin ? this.reportData[i].schoolAdmin : (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
+            'Clinician': this.reportData[i].clinician ? this.reportData[i].clinician : (this.reportData[i].iscaa || this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
+            'Case Manager': this.reportData[i].caseManager ? this.reportData[i].caseManager : !this.reportData[i].iscaa ? "NA" : 0,
+            'Counselor': this.reportData[i].counselor ? this.reportData[i].counselor : (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
+            'Social Worker': this.reportData[i].socialWorker ? this.reportData[i].socialWorker : (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
+            'Client': this.reportData[i].client ? this.reportData[i].client : (this.reportData[i].iscaa || this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
+            'Participant': this.reportData[i].participant ? this.reportData[i].participant : !this.reportData[i].iscaa ? "NA" : 0,
+            'Student': this.reportData[i].student ? this.reportData[i].student : (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
+            'Staff': this.reportData[i].staff ? this.reportData[i].staff : (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
+            'Family': this.reportData[i].family ? this.reportData[i].family : (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
           }
+        }
+        else if (this.showAppointmentReport && !this.showAppointmentStatus) {
+
+          obj = {
+            'Organization': this.reportData[i].orgName,
+            'Clinic': this.reportData[i].clinicName ? this.reportData[i].clinicName : "",
+            'Count': this.reportData[i].count ? this.reportData[i].count : 0,
+
+          }
+
+        }
+        else if (this.showAppointmentStatus && this.showAppointmentReport) {
+          obj = {
+            'Organization': this.reportData[i].orgName,
+            'Clinic': this.reportData[i].clinicName ? this.reportData[i].clinicName : "",
+            'Total': this.reportData[i].count ? this.reportData[i].count : 0,
+            'Active': this.reportData[i].active ? this.reportData[i].active : 0,
+            'Auto Cancelled': this.reportData[i].autoCancelled ? this.reportData[i].autoCancelled : 0,
+            'Cancelled': this.reportData[i].cancelled ? this.reportData[i].cancelled : 0,
+            'Completed': this.reportData[i].completed ? this.reportData[i].completed : 0,
+
+          }
+
         }
         newlist.push(obj);
       }

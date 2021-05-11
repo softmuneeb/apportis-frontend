@@ -678,5 +678,12 @@
   "Active Users":"Active Users",
   "New Users On-board":"New Users On-board",
   "Inactive Login":"Inactive Login",
-  "Active Sessions":"Active Sessions"
+  "Active Sessions":"Active Sessions",
+  "Active Appointments":"Active Appointments",
+  "Appointment History":"Appointment History",
+  "Count":"Count",
+"AutoCancelled":"Auto Cancelled"
+
+  
+
 }
