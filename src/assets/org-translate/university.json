@@ -686,7 +686,8 @@
     "Active Appointments":"Active Appointments",
     "Appointment History":"Appointment History",
     "Count":"Count",
-"AutoCancelled":"Auto Cancelled"
-
+    "AutoCancelled":"Auto Cancelled",
+    "InQueue":"In-Queue"
+  
 
 }

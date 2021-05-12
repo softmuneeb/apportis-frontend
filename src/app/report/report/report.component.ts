@@ -348,7 +348,7 @@ export class ReportComponent implements OnInit {
             'Auto Cancelled': this.reportData[i].autoCancelled ? this.reportData[i].autoCancelled : 0,
             'Cancelled': this.reportData[i].cancelled ? this.reportData[i].cancelled : 0,
             'Completed': this.reportData[i].completed ? this.reportData[i].completed : 0,
-
+            'Call Disconnected': this.reportData[i].disConnected ? this.reportData[i].disConnected : 0,
           }
 
         }
