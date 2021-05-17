@@ -89,11 +89,11 @@
             </div>
 
             <div class="row">
-                <div class="col-md-2 form-group">
-                    <label for="dob" class="control-label label-page">{{'DateOfBirth' | translateOrgSpecific }}</label>
+                <div class="col-md-2 form-group " [ngClass]="{'required': isCaseManagement}">
+                    <label for="dob" class="control-label label-page ">{{'DateOfBirth' | translateOrgSpecific }}</label>
                 </div>
                 <div class="col-md-5">
-                    <div class="input-group">
+                    <div class="input-group" [ngClass]="{'required': isCaseManagement}">
                         <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
                             (bsValueChange)="onValueChange($event)" [(ngModel)]="dob"
                             [ngModelOptions]="{standalone: true}">
@@ -253,7 +253,7 @@
                             routerLink="/app/patient/list">{{ 'Cancel' | translateOrgSpecific }}</button>
                         <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
                             (click)="savePatient(); "
-                            [disabled]="!userform.form.valid || (isEnableClientMap && role != ClinicianLabel && (!userInfo.clinicians && !userInfo.clinician)) || (!userInfo.clinics && !userInfo.clinic) || (!userInfo.phone && !userInfo.email)">{{
+                            [disabled]="!userform.form.valid  || !ageAdded || (isEnableClientMap && role != ClinicianLabel && (!userInfo.clinicians && !userInfo.clinician)) || (!userInfo.clinics && !userInfo.clinic) || (!userInfo.phone && !userInfo.email)">{{
                             'Save' | translateOrgSpecific }}</button>
 
                         <!-- [disabled]="!userform.form.valid || (isEnableClientMap && role != ClinicianLabel && (!userInfo.clinicians && !userInfo.clinician)) || (!userInfo.clinics && !userInfo.clinic) || ( isUniversitySchool && isSocialWorkerMapped && (!userInfo.socialWorkers && !userInfo.socialWorker))">{{ -->

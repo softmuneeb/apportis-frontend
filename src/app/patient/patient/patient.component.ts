@@ -63,7 +63,8 @@ export class PatientComponent implements OnInit {
     countryPhCodeList: any[] = [];
     btnColorFlag: string = Constants.VerifyUserName;
     isShowBtn: boolean = false;
-
+    isCaseManagement:boolean=false;
+    ageAdded:boolean=true;
     constructor(private userService: UserService
         , private adminService: AdminService
         , private patientService: PatientService
@@ -89,6 +90,14 @@ export class PatientComponent implements OnInit {
                 this.isEnableClientMap = info.isEnableClientMap
                 this.role = info.roles[0];
                 this.appuserId = info.apportisUserId;
+                this.isCaseManagement=info.isCaseManagement;
+                if(info.isCaseManagement){
+                    this.ageAdded=false;
+                }
+                else{
+                    this.ageAdded=true;
+
+                }
             }
         });
         this.route.params.subscribe(param => {
@@ -431,6 +440,10 @@ export class PatientComponent implements OnInit {
 
 
     onValueChange(event) {
+        if(event != null)
+        this.ageAdded=true;
+        else
+        this.ageAdded=false;
         this.age = 0;
         if (event) {
             const today = new Date();
