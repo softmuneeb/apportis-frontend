@@ -442,7 +442,7 @@ export class PatientComponent implements OnInit {
     onValueChange(event) {
         if(event != null)
         this.ageAdded=true;
-        else
+        else if(this.isCaseManagement)
         this.ageAdded=false;
         this.age = 0;
         if (event) {
