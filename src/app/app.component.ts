@@ -7,6 +7,7 @@ import { OrgService } from './organization/org.service';
 import { PatientService } from './patient/patient.service';
 import { Role } from './common';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { OrgInfo } from './organization/org-info';
 declare let gtag: Function;
 @Component({
   selector: 'app-root',
@@ -82,8 +83,10 @@ export class AppComponent implements OnInit {
     }
     else {
       var cname = { "cname": this.url }
-      this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
-        if(res.resourceFilePath!=undefined)
+      this.userService.IsCheckOrgType=true;
+      this.orgservice.checkorgansiationtype(cname).subscribe((res: OrgInfo) => {
+        this.userService.OrgInfo.next(res);
+        if(res.resourceFilePath!=undefined && res.resourceFilePath!=""&&res.resourceFilePath!=null)
            json = res.resourceFilePath;
         this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
           this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);

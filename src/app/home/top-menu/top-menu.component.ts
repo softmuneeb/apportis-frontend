@@ -593,8 +593,6 @@ export class TopMenuComponent implements OnInit {
           this.isEnableDonation = data.isEnableDonation;
           this.paymentUrl = data.paymentUrl;
         }
-        if (this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Role.SocialWorker)
-          this.getPatientCount();
         if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (hospital)//
           this.is_hospital_organisation = true;
           this.is_university = false;
@@ -621,7 +619,6 @@ export class TopMenuComponent implements OnInit {
           this.themeService.orgLogoImageUrl.next('../../assets/logo.png')
           this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;
         }
-        //get initialize the apportis connection
         if (this.role == Role.Patient || this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Constants.Participants || this.role == Role.SocialWorker) {
           this.getPatientCount();
         }

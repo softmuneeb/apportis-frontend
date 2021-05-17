@@ -13,6 +13,7 @@ import { DatePipe } from '@angular/common';
 import jwt_decode from "jwt-decode";
 import * as CryptoJS from 'crypto-js'; 
 import { Constants } from '../app.constants';
+import { OrgInfo } from '../organization/org-info';
 declare let gtag: Function;
 
 @Injectable({
@@ -50,7 +51,8 @@ export class UserService {
     this.userInfoLoaded.next(user);
   }
   public OrgName = new BehaviorSubject<string>(null);
-
+  public OrgInfo=new BehaviorSubject<OrgInfo>(null);
+  public IsCheckOrgType:boolean=false;
   constructor(private http: HttpClient, public datepipe: DatePipe) { }
 
   signIn(signinInfo: SignInInfo) {

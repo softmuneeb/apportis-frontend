@@ -31,13 +31,19 @@ export class ClinicianDashboardComponent implements OnInit {
   }
 
   getOrgType() {
-    this.orgService.getCurrentOrganizationDetails().subscribe(
-      (data: any) => {
-        if (data.organizationType == Constants.University || data.organizationType == Constants.School) {
-          this.getReferralList();
-        }
-      });
+    if (this.userService.IsCheckOrgType) {
+      this.userService.OrgInfo.subscribe(info => {
+        if (info)
+          this.getReferralList(info.organizationType);
+      })
+    } else {
+      this.orgService.getCurrentOrganizationDetails().subscribe(
+        (data: any) => {
+          this.getReferralList(data.organizationType);
+        });
+    }
   }
+
 
   getAnnouncementList() {
     this.announcementService.getAnnouncementList().subscribe(
@@ -48,13 +54,15 @@ export class ClinicianDashboardComponent implements OnInit {
     )
   }
 
-  getReferralList() {
-    // get top 10 referral list
-    this.referralservice.getClinicianReferralList().subscribe(
-      (data: any) => {
-        this.referralList = data;
-      }
-    )
+  getReferralList(orgType) {
+    if (orgType == Constants.University || orgType == Constants.School) {
+      // get top 10 referral list
+      this.referralservice.getClinicianReferralList().subscribe(
+        (data: any) => {
+          this.referralList = data;
+        }
+      )
+    }
   }
 
   onClickReferal(obj) {
