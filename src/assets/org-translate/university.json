@@ -687,7 +687,9 @@
     "Appointment History":"Appointment History",
     "Count":"Count",
     "AutoCancelled":"Auto Cancelled",
-    "InQueue":"In-Queue"
-  
+    "InQueue":"In-Queue",
+    "DownloadUserImportTemplateFiles":"Download User Import Template Files",
+    "SampleTemplate":"Sample Template",
+    "XLSX":"XLSX"      
 
 }

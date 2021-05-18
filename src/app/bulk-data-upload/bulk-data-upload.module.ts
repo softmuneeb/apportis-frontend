@@ -8,6 +8,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { RouterModule } from "@angular/router";
 import { BulkuploadRoutes } from './bulk-data-upload.routing';
+import { UserImportTemplateFilesPopupComponent } from './user-import-template-files-popup/user-import-template-files-popup.component';
 
 @NgModule({
   imports: [
@@ -19,7 +20,7 @@ import { BulkuploadRoutes } from './bulk-data-upload.routing';
       ReactiveFormsModule,
       NgxPaginationModule
   ],
-  declarations: [BulkDataUploadListComponent, BulkDataUploadComponent],
-  entryComponents: [ BulkDataUploadComponent]
+  declarations: [BulkDataUploadListComponent, BulkDataUploadComponent, UserImportTemplateFilesPopupComponent],
+  entryComponents: [ BulkDataUploadComponent,UserImportTemplateFilesPopupComponent]
 })
 export class BulkDataUploadModule { }

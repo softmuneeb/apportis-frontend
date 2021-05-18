@@ -9,6 +9,7 @@ import { ResourcesService } from 'src/app/resources/resources.service';
 import { UserService } from 'src/app/user/user.service';
 import { BulkDataUploadService } from '../bulk-data-upload.service';
 import { BulkDataUploadComponent } from '../bulk-data-upload/bulk-data-upload.component';
+import { UserImportTemplateFilesPopupComponent } from '../user-import-template-files-popup/user-import-template-files-popup.component';
 
 @Component({
   selector: 'app-bulk-data-upload-list',
@@ -114,6 +115,18 @@ export class BulkDataUploadListComponent implements OnInit {
       });
 
 
+  }
+  openSampleTemplatePopup(){
+    this.modalOption.backdrop = 'static';
+    this.modalOption.keyboard = false;
+    this.modalOption.windowClass = 'invitestyle';
+    this.modalOption.size = 'sm'
+
+    const modalRef = this.modalService.open(UserImportTemplateFilesPopupComponent, this.modalOption);
+    modalRef.result.then((result) => {
+
+    }).catch((error) => {
+    });
   }
 
 }

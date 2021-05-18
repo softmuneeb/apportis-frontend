@@ -53,3 +53,13 @@
             padding: 7px !important;
         }
     }
+
+
+    ::ng-deep .invitestyle .modal-sm{
+        width: 420px !important;
+        max-width: 420px !important;
+      }
+      ::ng-deep .modal-title{
+        font-size:1.3rem;
+    
+    }
