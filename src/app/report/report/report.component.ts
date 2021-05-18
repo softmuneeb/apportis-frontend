@@ -110,6 +110,9 @@ export class ReportComponent implements OnInit {
       (data: any) => {
         data.forEach(element => {
           element = this.orgSpecificPipe.transform(element);
+          if(element == this.reporttypes.type_InactiveLogin){
+            element =this.reporttypes.InactiveLoginDays;
+          }
           this.reportTypeList.push(element);
         });
       })
@@ -224,13 +227,13 @@ export class ReportComponent implements OnInit {
       this.getActiveUserReport(this.data);
       this.showUserTable = true;
     }
-    else if (this.reportType == this.reporttypes.type_NewUsers) {
+    else if (this.reportType == this.reporttypes.type_NewUsersOnboarded) {
       this.data.isdateCheck = true;
       this.getActiveUserReport(this.data);
       this.showUserTable = true;
 
     }
-    else if (this.reportType == this.reporttypes.type_InactiveLogin) {
+    else if (this.reportType == this.reporttypes.InactiveLoginDays) {
       this.getInActiveLogin(this.data);
       this.showUserTable = true;
 
@@ -245,7 +248,7 @@ export class ReportComponent implements OnInit {
       this.showAppointmentStatus = false;
 
     }
-    else if (this.reportType == this.reporttypes.type_AppointmentHistory) {
+    else if (this.reportType == this.reporttypes.type_AppointmentSummary) {
       this.getActiveAppointmentHistory(this.data);
       this.showAppointmentStatus = true;
       this.showAppointmentReport = true;
@@ -287,7 +290,7 @@ export class ReportComponent implements OnInit {
     this.endDate.setDate(this.endDate.getDate() + 1);
     this.startDate.setDate(this.endDate.getDate() - 1);
 
-    if ((event == this.reporttypes.type_ActiveUsers || event == this.reporttypes.type_ActiveSessions || event == this.reporttypes.type_InactiveLogin || event == this.reporttypes.type_ActiveAppointment) && this.isSysAdmin) {
+    if ((event == this.reporttypes.type_ActiveUsers || event == this.reporttypes.type_ActiveSessions || event == this.reporttypes.InactiveLoginDays || event == this.reporttypes.type_ActiveAppointment) && this.isSysAdmin) {
       this.showDate = false;
     }
     else {
