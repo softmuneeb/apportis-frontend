@@ -15,20 +15,20 @@ declare var $: any;
   styleUrls: ['./family-list.component.css']
 })
 export class FamilyListComponent implements OnInit {
-  delete_content_name:string;
+  delete_content_name: string;
   firstName: string = '';
   lastName: string = '';
-  familyList: any[] = []; 
+  familyList: any[] = [];
   deleteConfirm: boolean = false;
   itemTobeDeleted: UserInfo;
   resendInvitationConfirm: boolean = false;
   userData: any = null;
   public noAvailFamilyList: boolean;
   public currentpage: any;
-  public nameToResentInvitation:string;
+  public nameToResentInvitation: string;
   selectAll: boolean = false;
-  role: string ;
-  invitationResendList: any[] =[];
+  role: string;
+  invitationResendList: any[] = [];
   showResendBtn: boolean = false;
   status: string = Constants.Active;
   public inactive_curPage: any;
@@ -39,11 +39,11 @@ export class FamilyListComponent implements OnInit {
     , private notifier: NotifierService
     , private userService: UserService
     , private titleService: Title
-    ) { }
+  ) { }
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("Families") + " | "+this.orgSpecificPipe.transform("PageTitle"));
+    this.titleService.setTitle(this.orgSpecificPipe.transform("Families") + " | " + this.orgSpecificPipe.transform("PageTitle"));
     this.expandCollapse();
     this.getFamilyList()
     this.getUserdetails()
@@ -52,7 +52,7 @@ export class FamilyListComponent implements OnInit {
   getUserdetails() {
     this.userService.getUserInfo().subscribe((info: any) => {
       if (info) {
-      
+
         this.role = this.orgSpecificPipe.transform(info.roles[0]);
       }
     });
@@ -66,20 +66,20 @@ export class FamilyListComponent implements OnInit {
         $("#videoInfo").css("width", "75%");
         $('#leftslide').hide();
         $("#rowbody").css("display", "block")
-        $("#rowheader").css("display", "block")        
+        $("#rowheader").css("display", "block")
       });
       $('#rightslide').click(function () {
         $("#navInfo").css("width", "0%");
         $("#videoInfo").css("width", "100%");
         $('#leftslide').show();
         $("#rowheader").css("display", "none")
-        $("#rowbody").css("display", "none")       
+        $("#rowbody").css("display", "none")
       });
     });
   }
 
 
-  getFamilyList(){
+  getFamilyList() {
     this.selectAll = false;
     this.invitationResendList = [];
     this.familyService.getFamilyList(this.firstName, this.lastName, this.status).subscribe(
@@ -94,11 +94,11 @@ export class FamilyListComponent implements OnInit {
     this.router.navigate(["/app/family/family"]);
   }
 
-  editFamily(obj){
+  editFamily(obj) {
     this.router.navigate(["/app/family/editFamily", obj.apportisUserId]);
   }
 
-  
+
 
   delete() {
     this.familyService.deleteFamilyUser(this.itemTobeDeleted.apportisUserId).subscribe(
@@ -113,7 +113,7 @@ export class FamilyListComponent implements OnInit {
   }
 
   confirmDelete(user: UserInfo) {
-    this.delete_content_name="("+user.firstName+" "+user.lastName+") ?";
+    this.delete_content_name = "(" + user.firstName + " " + user.lastName + ") ?";
     this.deleteConfirm = true;
     this.itemTobeDeleted = user;
   }
@@ -134,7 +134,12 @@ export class FamilyListComponent implements OnInit {
   resend() {
     this.userService.resendMultipleInvitation(this.invitationResendList).subscribe(
       (data: any) => {
-        this.getFamilyList();
+
+        this.familyList.forEach(element => {
+          element.checked = false;
+        });
+
+
         if (data.status) {
           this.notifier.notify('success', this.orgSpecificPipe.transform("InvitationResendSuccessMessage"))
         }
@@ -148,19 +153,19 @@ export class FamilyListComponent implements OnInit {
   onTabClick(tabName) {
     this.familyList = [];
     if (tabName == Constants.Active) {
-     this.showResendBtn = false;
-     this.status = tabName;
+      this.showResendBtn = false;
+      this.status = tabName;
       this.getFamilyList();
     }
-    else if(tabName == Constants.Inactive){
+    else if (tabName == Constants.Inactive) {
       this.showResendBtn = true;
       this.status = tabName;
       this.getFamilyList();
     }
-    
+
   }
 
-  checkBoxClick(data){
+  checkBoxClick(data) {
     var totalSelected = 0;
     this.familyList.forEach(element => {
       if (element.checked) {

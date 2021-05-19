@@ -207,7 +207,13 @@ export class UserListComponent implements OnInit {
   resend() {
     this.userService.resendMultipleInvitation(this.invitationResendList).subscribe(
       (data: any) => {
-        this.getUserList();
+        this.userList.forEach(element => {
+
+          element.checked = false;
+
+        });
+
+
         if (data.status) {
           this.notifier.notify('success', this.orgSpecificPipe.transform("InvitationResendSuccessMessage"))
         }
@@ -256,9 +262,6 @@ export class UserListComponent implements OnInit {
   }
 
   onClick(tabName) {
-    // this.selectAll = false;
-    // this.invitationResendList = [];
-
     if (tabName == Constants.Active) {
       this.showResendBtn = false;
       this.status = tabName;
@@ -275,7 +278,6 @@ export class UserListComponent implements OnInit {
       this.getDeletedUserList();
     }
   }
-
   filterUserList() {
     if (this.status == Constants.Active || this.status == Constants.Inactive) {
       this.getUserList();
@@ -284,7 +286,6 @@ export class UserListComponent implements OnInit {
       this.getDeletedUserList();
     }
   }
-
   checkBoxClick(data) {
     var totalSelected = 0;
     this.userList.forEach(element => {
@@ -296,7 +297,6 @@ export class UserListComponent implements OnInit {
     this.invitationResendList = this.userList.filter(obj => obj.checked == true);
     return true;
   }
-
   onSelectAll() {
     this.selectAll = !this.selectAll;
     this.userList.forEach(element => {
@@ -304,5 +304,4 @@ export class UserListComponent implements OnInit {
     });
     this.invitationResendList = this.userList.filter(obj => obj.checked == true);
   }
-
 }
