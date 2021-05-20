@@ -83,7 +83,7 @@ export class ReferralListComponent implements OnInit {
     const dialogRef = this.modalService.open(AddReferralComponent, this.modalOption);
     dialogRef.result.then((result) => {
       if(result !='Closed')
-      this.getReferralList('ReferalList');
+         this.getReferralList('ReferalList');
     });
   }
 

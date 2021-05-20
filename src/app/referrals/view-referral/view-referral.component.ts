@@ -70,10 +70,9 @@ export class ViewReferralComponent implements OnInit {
         this.grade = info.studentGradevalue;
         this.location = info.clinicName;
         this.profileimgurl = info.imageLink;
-        this.whoamReferring=info.referaltype;
-        if (info.remarks != "" && info.remarks != undefined   ) 
+        if (info.remarks != "" && info.remarks != undefined   )
         this.othersReason=info.remarks;
-     
+             this.whoamReferring=info.referaltype;
         if (info.imageLink != "") {
           this.is_image_available = true;
         }
