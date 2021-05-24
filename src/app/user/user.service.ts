@@ -486,4 +486,8 @@ public deleteActiveLogin(userId?){
   })
 }
 
+getToken(token: string) {
+  return this.http.get(this.userApiUrl + "/getToken/" + token);
+}
+
 }
