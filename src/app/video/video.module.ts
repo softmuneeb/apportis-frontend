@@ -8,13 +8,15 @@ import { ApportisCommonModule } from '../common';
 import { BackButtonDisableModule } from 'angular-disable-browser-back-button';
 import { RouterModule } from '@angular/router';
 import { videoroutes } from './video.routing';
+import { CallInvitationComponent } from './call-invitation/call-invitation.component';
 
 
 @NgModule({
     declarations: [
         TokboxComponent,
         PublisherComponent,
-        SubscriberComponent
+        SubscriberComponent,
+        CallInvitationComponent
     ],
     imports: [
         CommonModule,
