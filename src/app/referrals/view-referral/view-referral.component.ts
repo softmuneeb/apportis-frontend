@@ -27,7 +27,7 @@ export class ViewReferralComponent implements OnInit {
   is_general_answered: boolean = false;
   question_answer: any[] = [];
   is_others_choice: boolean = false;
-  othersReason: string='';
+  othersReason: string = '';
   whoamReferring: any;
 
 
@@ -70,9 +70,9 @@ export class ViewReferralComponent implements OnInit {
         this.grade = info.studentGradevalue;
         this.location = info.clinicName;
         this.profileimgurl = info.imageLink;
-        if (info.remarks != "" && info.remarks != undefined   ) 
-        this.othersReason=info.remarks;
-             this.whoamReferring=info.referaltype;
+        if (info.remarks != "" && info.remarks != undefined)
+          this.othersReason = info.remarks;
+        this.whoamReferring = info.referaltype;
         if (info.imageLink != "") {
           this.is_image_available = true;
         }
