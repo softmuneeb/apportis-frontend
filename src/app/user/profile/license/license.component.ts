@@ -19,12 +19,12 @@ export class LicenseComponent implements OnInit {
   license: string;
   licenseList: any = [];
   stateList: any = [];
-  isAdd: boolean = false;
-  isEdit: boolean = false;
+  isAdd = false;
+  isEdit = false;
   licenseInfo: LicenseInfo = new LicenseInfo();
-  btnLabel: string = this.orgSpecificPipe.transform("Save");
+  btnLabel: string = this.orgSpecificPipe.transform('Save');
   licenseInfoId: number = null;
-  isExist: boolean = false;
+  isExist = false;
 
   constructor(public activeModal: NgbActiveModal,
     private userService: UserService,
