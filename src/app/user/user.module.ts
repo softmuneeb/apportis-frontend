@@ -6,7 +6,7 @@ import { UserListComponent } from './user-list/user-list.component';
 import { EditUserComponent } from './edit-user/edit-user.component';
 import { MatTableModule } from '@angular/material/table';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { ApportisCommonModule } from "../common";
+import { ApportisCommonModule } from '../common';
 import { ClinicianProfileComponent } from './profile/clinician-profile/clinician-profile.component';
 import { LicenseComponent } from './profile/license/license.component';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
@@ -48,7 +48,7 @@ import { userRoutes } from './user.routing';
         MyLibraryModule,
         NgxPaginationModule
     ],
-    exports: [ParticipantProfileComponent,AddGeneralQuestionComponent],
+    exports: [ParticipantProfileComponent, AddGeneralQuestionComponent],
     providers: [],
     entryComponents: [
         LicenseComponent,

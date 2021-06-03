@@ -13,16 +13,14 @@ export class WaitingComponent implements OnInit {
         { name: 'Sarah woods', apptTime: '11:00 AM', timeIn: '10:40 AM', appointmentId: 2 },
         { name: 'James Andrews', apptTime: '12:00 PM', timeIn: '11:50 AM', appointmentId: 3 },
         { name: 'Louis Philippe', apptTime: '12:30 PM', timeIn: '12:20 PM', appointmentId: 4 }
-    ];;
+    ];
 
     constructor() { }
 
     ngOnInit(): void {
-
-
     }
 
     public connect(element: any) {
-        alert(element.appointmentId)
+        alert(element.appointmentId);
     }
 }

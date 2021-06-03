@@ -25,22 +25,29 @@ export class ThemeDirective implements OnInit, OnDestroy {
   ngOnInit() {
     if (this.userService.getAuthToken()) {
       this.orgService.getOrganizationTheme().subscribe((theme: any) => {
-        if (theme != null && theme != "") {
-          if (theme.name != null && theme.name != "") {
-            if (theme.name == Constants.StrongRedFromDB)
+        if (theme != null && theme != '') {
+          if (theme.name != null && theme.name != '') {
+            if (theme.name == Constants.StrongRedFromDB) {
               this.themeName = Constants.StrongRed;
-            else if (theme.name == Constants.DarkRedFromDB)
+            }
+            else if (theme.name == Constants.DarkRedFromDB) {
               this.themeName = Constants.DarkRed;
-            else if (theme.name == Constants.OhioUniversityFromDB)
+            }
+            else if (theme.name == Constants.OhioUniversityFromDB) {
               this.themeName = Constants.OhioUniversity;
-            else if (theme.name == Constants.ClaymontSchoolsFromDB)
+            }
+            else if (theme.name == Constants.ClaymontSchoolsFromDB) {
               this.themeName = Constants.ClaymontSchools;
-              else if (theme.name == Constants.WrightStateUFromDB)
-              this.themeName=Constants.WrightState;
-              else if (theme.name == Constants.DarkGreyFromDB)
-              this.themeName=Constants.DarkGrey;
-            else
+            }
+            else if (theme.name == Constants.WrightStateUFromDB) {
+              this.themeName = Constants.WrightState;
+            }
+            else if (theme.name == Constants.DarkGreyFromDB) {
+              this.themeName = Constants.DarkGrey;
+            }
+            else {
               this.themeName = theme.name;
+            }
           }
         }
         this.updateTheme(this.themeName);

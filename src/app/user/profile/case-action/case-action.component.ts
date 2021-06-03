@@ -14,18 +14,18 @@ export class CaseActionComponent implements OnInit {
   @Input() public casedata;
   public actionTypeList: any[];
   public agencyReferredList: any[];
-  actionTypePlaceHolder: string = 'select';
+  actionTypePlaceHolder = 'select';
   actionTypeOptions: any[];
-  actionId: number = 0;
-  actionTypeId: number = 0;
-  agencyReferredId: number = 0;
-  isOtherChoice: boolean = false;
+  actionId = 0;
+  actionTypeId = 0;
+  agencyReferredId = 0;
+  isOtherChoice = false;
   notes: string;
   caseAction = new CaseAction();
-  caseActionId: number = 0;
-  prevIndex: number = 0;
-  isOther: boolean = false;
-  isAgency: boolean = false;
+  caseActionId = 0;
+  prevIndex = 0;
+  isOther = false;
+  isAgency = false;
   othersReason: string;
 
   constructor(private userService: UserService
@@ -64,25 +64,23 @@ export class CaseActionComponent implements OnInit {
       }
       this.othersReason = null;
       this.agencyReferredId = 0;
-    })
+    });
   }
 
   actionChange(action, index) {
     this.actionId = action.actionId;
-    if (action.actionName == Constants.Other) {
+    if (action.actionName === Constants.Other) {
       action.isOther = true;
       this.isOther = true;
-    }
-    else {
+    } else {
       this.actionTypeOptions[this.prevIndex].isOther = false;
       this.isOther = false;
       this.othersReason = null;
     }
-    if (action.actionName == Constants.AgencyReferredTo) {
+    if (action.actionName === Constants.AgencyReferredTo) {
       action.isAgencyRefered = true;
       this.isAgency = true;
-    }
-    else {
+    } else {
       this.actionTypeOptions[this.prevIndex].isAgencyRefered = false;
       this.isAgency = false;
       this.agencyReferredId = 0;

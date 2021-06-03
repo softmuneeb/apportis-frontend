@@ -122,7 +122,7 @@ export const themes = {
     '--btn-close-color': '#CBA052',
     '--background-menu-active': '#CBA052',
   },
-  DarkGrey:{
+  DarkGrey: {
     '--background-primary': '#212529',
     '--background-secondary': '#D3D3D3',
     '--background-tertiary': '#212529',
@@ -134,7 +134,7 @@ export const themes = {
     '--background-menu-active': '#CBA052',
   }
 
-  
+
 
 
 };

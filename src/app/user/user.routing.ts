@@ -8,13 +8,12 @@ import { EditProfileComponent } from './profile/edit-profile/edit-profile.compon
 import { AdminRoleGuard } from '../common/guard/admin-role.guard';
 
 export const userRoutes: Routes = [
-    { path: '', component: UserListComponent,canActivate:[AdminRoleGuard]},
-    { path: 'edituser/:user-id', component: EditUserComponent},
-    { path: 'edituser', component: EditUserComponent},
-    { path: 'profile', component: ProfileComponent},
-    { path: 'clinician-profile', component: ClinicianProfileComponent},
-    { path: 'participant-profile/:id', component: ParticipantProfileComponent},
-    { path: 'edit-profile/:id/:type', component: EditProfileComponent}
+    { path: '', component: UserListComponent, canActivate: [AdminRoleGuard] },
+    { path: 'edituser/:user-id', component: EditUserComponent },
+    { path: 'edituser', component: EditUserComponent },
+    { path: 'profile', component: ProfileComponent },
+    { path: 'clinician-profile', component: ClinicianProfileComponent },
+    { path: 'participant-profile/:id', component: ParticipantProfileComponent },
+    { path: 'edit-profile/:id/:type', component: EditProfileComponent }
 
-]
-
+];

@@ -35,10 +35,10 @@ export class LicenseComponent implements OnInit {
 
   ngOnInit() {
 
-    if (this.data.action == 'edit') {
+    if (this.data.action === 'edit') {
       this.isEdit = true;
       this.isExist = false;
-      this.btnLabel = this.orgSpecificPipe.transform("Update");;
+      this.btnLabel = this.orgSpecificPipe.transform('Update');
       this.userService.getStateList().subscribe((result: any) => {
         this.stateList = result;
         this.stateId = this.data.stateId;
@@ -47,7 +47,7 @@ export class LicenseComponent implements OnInit {
       });
 
     }
-    if (this.data.action == 'add') {
+    if (this.data.action === 'add') {
       this.isAdd = true;
       this.userService.getStateList().subscribe((result: any) => {
         this.stateList = result;
@@ -73,7 +73,7 @@ export class LicenseComponent implements OnInit {
     this.licenseInfo.licenseNumber = this.license;
     this.licenseInfo.clinicianLicenseInfoId = this.licenseInfoId;
 
-    var filter = this.licenseList.filter(x => x.stateId == this.stateId && x.clinicianLicenseInfoId != this.licenseInfoId);
+    const filter = this.licenseList.filter(x => x.stateId == this.stateId && x.clinicianLicenseInfoId != this.licenseInfoId);
     this.isExist = filter.length > 0 ? true : false;
 
     if (this.isExist == false) {
@@ -83,14 +83,13 @@ export class LicenseComponent implements OnInit {
           (data: any) => {
             this.onClose();
           }
-        )
-      }
-      else {
+        );
+      } else {
         this.userService.saveLicense(this.licenseInfo).subscribe(
           (data: any) => {
             this.onClose();
           }
-        )
+        );
       }
     }
   }

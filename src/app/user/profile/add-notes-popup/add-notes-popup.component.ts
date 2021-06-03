@@ -18,15 +18,15 @@ export class AddNotesPopupComponent implements OnInit {
   ngOnInit() {
   }
 
-  onCancel(){
+  onCancel() {
     this.activeModal.close();
   }
 
-  saveNotes(){
-    const savedata = {noteText: this.notes, caseId:this.casedata.caseId};
+  saveNotes() {
+    const savedata = { noteText: this.notes, caseId: this.casedata.caseId };
     this.userService.saveCaseNotes(savedata).subscribe((result: any) => {
       this.onCancel();
-    })
+    });
   }
 
 }

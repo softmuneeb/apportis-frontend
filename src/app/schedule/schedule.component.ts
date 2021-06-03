@@ -8,14 +8,14 @@ import { TranslateOrgSpecificPipe } from '../common/pipes/translate-org-specific
   templateUrl: './schedule.component.html',
   styleUrls: ['./schedule.component.css']
 })
-export class ScheduleComponent  {
+export class ScheduleComponent {
 
   constructor(private translateOrgSpecific: TranslateOrgSpecificPipe
     , private titleService: Title) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("Availability") + " | "+this.translateOrgSpecific.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform('Availability') + ' | ' + this.translateOrgSpecific.transform('PageTitle'));
   }
-  
+
 }

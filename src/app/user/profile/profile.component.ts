@@ -4,7 +4,7 @@ import { HttpResponse, HttpErrorResponse } from '@angular/common/http';
 import { AddressInfo } from 'src/app/user/AddressInfo';
 import { UserInfo } from '../UserInfo';
 import { UserService } from '../user.service';
-import { NotifierService } from "angular-notifier";
+import { NotifierService } from 'angular-notifier';
 import { Role } from 'src/app/common';
 import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
@@ -18,19 +18,19 @@ import { Title } from '@angular/platform-browser';
 })
 export class ProfileComponent implements OnInit {
   @ViewChild('profileImg') profileImg;
-  @ViewChild('profileImgResize') profileImgResize; //Profile image set for small resolution
+  @ViewChild('profileImgResize') profileImgResize; // Profile image set for small resolution
 
   userform: FormGroup;
   userInfo: UserInfo;
   addressInfo: AddressInfo = new AddressInfo();
   submitted = false;
-  isClinician: boolean = false;
-  isPatient: boolean = false;
+  isClinician = false;
+  isPatient = false;
   relationList: any = [];
-  isClientAppointmentBook: boolean = false;
-  showIsClientBook: boolean = false;
+  isClientAppointmentBook = false;
+  showIsClientBook = false;
   familyRelationList: any = [];
-  isCasemanagement: boolean = false;
+  isCasemanagement = false;
   countryPhCodeList: any[] = [];
 
   constructor(
@@ -44,8 +44,8 @@ export class ProfileComponent implements OnInit {
   }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle("Profile" + " | "+this.orgSpecificPipe.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle('Profile' + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
     this.initDefaultForm();
     this.getCountryCodeList();
     this.getEmergencyContactRelationsCategoryList();
@@ -62,8 +62,8 @@ export class ProfileComponent implements OnInit {
       }
       this.userInfo = result.userInfo;
       this.familyRelationList = this.userInfo.relationDetail;
-      this.isClinician = this.userInfo.roleName == Role.CaseManager ? true : false || this.userInfo.roleName == Role.Clinician ? true : false;  //return true Clinician or Case manger Role
-      this.isPatient = this.userInfo.roleName == Role.Patient ? true : false || this.userInfo.roleName == Role.Participants ? true : false; //return true Patient or ParticipantRole Role
+      this.isClinician = this.userInfo.roleName == Role.CaseManager ? true : false || this.userInfo.roleName == Role.Clinician ? true : false;  // return true Clinician or Case manger Role
+      this.isPatient = this.userInfo.roleName == Role.Patient ? true : false || this.userInfo.roleName == Role.Participants ? true : false; // return true Patient or ParticipantRole Role
       this.addressInfo = result.addressInfo;
       if (this.addressInfo.zip != null && this.addressInfo.zip != undefined && this.addressInfo.zip.length > 5) {
         this.addressInfo.zip = this.addressInfo.zip.substring(0, 5);
@@ -92,9 +92,10 @@ export class ProfileComponent implements OnInit {
       this.relationList = list;
       if (this.userInfo != undefined && this.userInfo.emergencyContactRelation != undefined &&
         this.userInfo.emergencyContactRelation != null && this.userInfo.emergencyContactRelation != 0) {
-        var result = list.filter(obj => obj.codeId == this.userInfo.emergencyContactRelation);
-        if (result.length > 0)
+        const result = list.filter(obj => obj.codeId == this.userInfo.emergencyContactRelation);
+        if (result.length > 0) {
           this.userInfo.emergencyContactRelation = result[0].codeId;
+        }
       }
     });
   }
@@ -134,12 +135,12 @@ export class ProfileComponent implements OnInit {
     this.addressInfo.zip = this.userform.value.zip;
     this.submitted = true;
     this.userService.updateUserProfile(this.userInfo, this.addressInfo).subscribe((data: HttpResponse<any>) => {
-      this.notifier.notify('success', this.orgSpecificPipe.transform("YourInformationHasBeenSaved"));
+      this.notifier.notify('success', this.orgSpecificPipe.transform('YourInformationHasBeenSaved'));
     },
       ((err: HttpErrorResponse) => {
 
       })
-    )
+    );
   }
 
   initForm() {
@@ -148,9 +149,9 @@ export class ProfileComponent implements OnInit {
       'lastname': new FormControl(this.userInfo.lastName, Validators.required),
       'nickname': new FormControl(this.userInfo.nickName),
       'telemedicinename': new FormControl(this.userInfo.telemedicineUsername),
-      'userName' : new FormControl(this.userInfo.userName, Validators.required),
+      'userName': new FormControl(this.userInfo.userName, Validators.required),
       'email': new FormControl(this.userInfo.email, [Validators.email]),
-      'countryCodeId' : new FormControl(this.userInfo.countryCodeId ? this.userInfo.countryCodeId : this.countryPhCodeList[0].codeId),
+      'countryCodeId': new FormControl(this.userInfo.countryCodeId ? this.userInfo.countryCodeId : this.countryPhCodeList[0].codeId),
       'phone': new FormControl(this.userInfo.phone),
       'dob': new FormControl(this.userInfo.dob),
       'address1': new FormControl(this.addressInfo.address1),
@@ -172,9 +173,9 @@ export class ProfileComponent implements OnInit {
       'lastname': new FormControl('', Validators.required),
       'nickname': new FormControl(''),
       'telemedicinename': new FormControl(''),
-      'userName' : new FormControl({value: '', disabled: true}, Validators.required),
+      'userName': new FormControl({ value: '', disabled: true }, Validators.required),
       'email': new FormControl('', [Validators.email]),
-      'countryCodeId' : new FormControl(''),
+      'countryCodeId': new FormControl(''),
       'phone': new FormControl(''),
       'dob': new FormControl(''),
       'address1': new FormControl(''),
@@ -192,15 +193,15 @@ export class ProfileComponent implements OnInit {
 
   get f() { return this.userform.controls; }
 
-  getCountryCodeList(){
+  getCountryCodeList() {
     this.userService.getCountryCodeList().subscribe((data: any) => {
-      if(data.length){
+      if (data.length) {
         this.countryPhCodeList = data;
         this.userform.patchValue({
           countryCodeId: data[0].codeId
         });
       }
-    })
+    });
   }
 
 }

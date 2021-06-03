@@ -5,7 +5,7 @@ import { UserService } from 'src/app/user/user.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { PublisherComponent } from '../publisher/publisher.component';
 import { Role } from 'src/app/common';
-import { NotifierService } from "angular-notifier";
+import { NotifierService } from 'angular-notifier';
 import { PatientService } from 'src/app/patient/patient.service';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -21,20 +21,20 @@ const options = {
     minRatio: 9 / 16,            // The widest ratio that will be used (default 16x9)
     fixedRatio: false,         // If this is true then the aspect ratio of the video is maintained and minRatio and maxRatio are ignored (default false)
     alignItems: 'center',      // Can be 'start', 'center' or 'end'. Determines where to place items when on a row or column that is not full
-    bigClass: "OT_big",        // The class to add to elements that should be sized bigger
+    bigClass: 'OT_big',        // The class to add to elements that should be sized bigger
     bigPercentage: 0.8,       // The maximum percentage of space the big ones should take up
     bigFixedRatio: false,      // fixedRatio for the big ones
     bigAlignItems: 'center',   // How to align the big items
     smallAlignItems: 'center', // How to align the small row or column of items if there is a big one
-    maxWidth: Infinity,        // The maximum width of the elements 
+    maxWidth: Infinity,        // The maximum width of the elements
     maxHeight: Infinity,       // The maximum height of the elements
-    smallMaxWidth: Infinity,   // The maximum width of the small elements 
+    smallMaxWidth: Infinity,   // The maximum width of the small elements
     smallMaxHeight: Infinity,  // The maximum height of the small elements
     bigMaxWidth: Infinity,     // The maximum width of the big elements
     bigMaxHeight: Infinity,    // The maximum height of the big elements
     bigMaxRatio: 3 / 2,          // The narrowest ratio to use for the big elements (default 2x3)
     bigMinRatio: 9 / 16,         // The widest ratio to use for the big elements (default 16x9)
-    bigFirst: true,            // Whether to place the big one in the top left (true) or bottom right (false). 
+    bigFirst: true,            // Whether to place the big one in the top left (true) or bottom right (false).
     // You can also pass 'column' or 'row' to change whether big is first when you are in a row (bottom) or a column (right) layout
     animate: true,              // Whether you want to animate the transitions
     window: window,            // Lets you pass in your own window object which should be the same window that the element is in
@@ -54,30 +54,30 @@ export class TokboxComponent implements OnInit, OnDestroy {
     public subscribers: Array<any> = [];
     public subscriber: OT.Subscriber;
     secretCode: any;
-    invitation: boolean = false;
+    invitation = false;
     public name: string;
     public session_id: string;
     public tokenId: string;
     public s_id: number;
-    //publisher: OT.Publisher;
+    // publisher: OT.Publisher;
     @ViewChild('publisher') publisher: PublisherComponent;
     @ViewChild('msgbox') msgbox: MsgBoxComponent;
     // @ViewChild('subscriberDiv') subscriberDiv: ElementRef;
     layout;
     localStream: OT.Stream;
-    isPatient: boolean = false;
-    isAnonymous: boolean = false;
+    isPatient = false;
+    isAnonymous = false;
     clTimeout;
-    VideoCallCloseConfirm: boolean = false;
-    clinicainId: number = 0;
-    waitingRoomId: number = 0;
+    VideoCallCloseConfirm = false;
+    clinicainId = 0;
+    waitingRoomId = 0;
     meetingdisconnected = false;
-    isAudioOnly: boolean = false;
-    enableWaitingSign: boolean = true;
+    isAudioOnly = false;
+    enableWaitingSign = true;
     isRefreshed = false;
     isTimer: any;
     counterDate: any;
-    role_sw_or_cli:string;
+    role_sw_or_cli: string;
     constructor(private changeDetectorRef: ChangeDetectorRef
         , private tokboxService: TokboxService
         , private userService: UserService
@@ -94,19 +94,20 @@ export class TokboxComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit() {
-        //set title
-        this.titleService.setTitle(this.orgSpecific.transform("Video") + " | "+this.orgSpecific.transform("PageTitle"));
-        var _this = this;
+        // set title
+        this.titleService.setTitle(this.orgSpecific.transform('Video') + ' | ' + this.orgSpecific.transform('PageTitle'));
+        const _this = this;
         this.route.params.subscribe(params => {
             if (params['sessionId']) {
                 this.session_id = params['sessionId'];
-                //timeout for unable to connect the user
+                // timeout for unable to connect the user
                 this.isTimer = timer(75000);
                 this.isTimer.subscribe(x => {
                     if (this.enableWaitingSign) {
                         _this.notifier.notify('error', 'Your call has dropped, please make sure you have an internet connection and try again!');
-                        if (this.publisher)
+                        if (this.publisher) {
                             this.publisher.sessionDisconnect();
+                        }
                         setTimeout(() => {
                             window.location.replace('/app/dashboard/patient');
                         }, 3000);
@@ -115,62 +116,57 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 /// Update user status
                 this.userService.updateUserConnection().subscribe((info: any) => {
                 });
-               
+
                 if (params['waitingroomId'] != 'undefined' && params['waitingroomId'] != undefined) {
                     this.waitingRoomId = params['waitingroomId'];
                 }
                 if (params['s_id'] != 'undefined' && params['s_id'] != undefined) {
                     this.s_id = params['s_id'];
-                    //set db sessionId into 
-                    this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
+                    // set db sessionId into
+                    this.userService.setSessionStorageItem(this.s_id.toString(), 'SessionId');
                 }
-                ///get secretcode
+                /// get secretcode
                 if (this.apportisHubService.isConnected) {
                     this.apportisHubService.connection.on('helpNowSecretCode', (code: any) => {
                         this.secretCode = code;
                     });
                 }
-
                 if (params['name'] != 'undefined' && params['name'] != undefined) {
                     this.name = params['name'];
-                }
-                else {
-                    this.name = "";
+                } else {
+                    this.name = '';
                 }
                 if (params['clinicianId'] != 'undefined' && params['clinicianId'] != undefined) {
                     this.clinicainId = params['clinicianId'];
                     this.userService.getRolenameByUserId(this.clinicainId).subscribe(
                         (info: any) => {
-                          this.role_sw_or_cli = info[0];
-                          this.initialize(params['invitation'],params['token'],params['sessionId'],this.role_sw_or_cli);
+                            this.role_sw_or_cli = info[0];
+                            this.initialize(params['invitation'], params['token'], params['sessionId'], this.role_sw_or_cli);
 
                         });
-
-                    
+                } else {
+                    this.initialize(params['invitation'], params['token'], params['sessionId'], Constants.Clinician);
                 }
-                else{
-                    this.initialize(params['invitation'],params['token'],params['sessionId'],Constants.Clinician);
-                }
-            }
-            else {
+            } else {
                 window.location.replace('/app/dashboard/patient');
             }
-        })
-        //window resize
-        var resizeTimeout;
+        });
+        // window resize
+        let resizeTimeout;
         window.onresize = function () {
             clearTimeout(resizeTimeout);
             resizeTimeout = setTimeout(function () {
-                if (_this.layout != undefined)
+                if (_this.layout != undefined) {
                     _this.layout();
+                }
             }, 20);
         };
     }
 
-    initialize(invitation,token,sessionId,roleName){
-        var _this = this;
+    initialize(invitation, token, sessionId, roleName) {
+        const _this = this;
         if (invitation != undefined && invitation) {
-            //connected to signlar for invited user
+            // connected to signlar for invited user
             if (!this.apportisHubService.isConnected) {
                 this.apportisHubService.iniitializeHub(false);
             }
@@ -188,97 +184,78 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                 this.apportisHubService.connection.on('ConnectionId', (id) => {
                                     this.apportisHubService.connection.off('ConnectionId');
                                     this.patientService.updateInvitation(id, token).subscribe(data => {
-                                        //notify for meeting disconnecting
+                                        // notify for meeting disconnecting
                                         this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any, host: any) => {
                                             this.apportisHubService.connection.off('MeetingDisconnect');
                                             if (objResult) {
-                                                if(roleName == Role.SocialWorker){
-                                                    this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(Role.SocialWorker) + " ");
-
-                                                }
-                                                else{
-                                                    this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(host) + " ");
-
+                                                if (roleName == Role.SocialWorker) {
+                                                    this.notifier.notify('error', 'Call is completed by the ' + this.orgSpecific.transform(Role.SocialWorker) + ' ');
+                                                } else {
+                                                    this.notifier.notify('error', 'Call is completed by the ' + this.orgSpecific.transform(host) + ' ');
                                                 }
                                                 this.ConfirmClose();
                                             }
                                         });
-
-                                    })
+                                    });
                                 });
                                 this.apportisHubService.connection.on('BrowserClose', (objResult: any) => {
                                     this.apportisHubService.connection.off('BrowserClose');
                                     if (objResult) {
-
-                                        if(roleName == Role.SocialWorker){
-                                            this.notifier.notify('error', this.orgSpecific.transform("SocialWorkerBrowserCloseMessage"));
-
+                                        if (roleName == Role.SocialWorker) {
+                                            this.notifier.notify('error', this.orgSpecific.transform('SocialWorkerBrowserCloseMessage'));
+                                        } else {
+                                            this.notifier.notify('error', this.orgSpecific.transform('ClinicianBrowserCloseMessage'));
                                         }
-                                        else{
-                                            this.notifier.notify('error', this.orgSpecific.transform("ClinicianBrowserCloseMessage"));
-
-                                        }
-
-
                                     }
                                 });
                             }
                         }
-
                     });
                 },
                     (err: HttpErrorResponse) => {
                         this.publisher.sessionDisconnect();
                         window.location.replace('/error');
                     }
-                )
-
+                );
             } else {
                 this.publisher.sessionDisconnect();
                 window.location.replace('/error');
             }
-        }
-        else {
+        } else {
             if (this.userService.CurrentUser) {
                 if ((this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1)) {
-                }
-                else if ((this.userService.CurrentUser.roles.indexOf(Role.Patient) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.Participants) > -1)) {
+                } else if ((this.userService.CurrentUser.roles.indexOf(Role.Patient) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.Participants) > -1)) {
                     this.isPatient = true;
                 }
-            }
-            else {
+            } else {
                 this.isAnonymous = true;
             }
         }
         if (this.apportisHubService.isConnected) {
             this.apportisHubService.connection.on('SessionCode', (code: any, clinicianId: any) => {
                 this.s_id = code;
-                //set db sessionId into 
-                this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
+                // set db sessionId into
+                this.userService.setSessionStorageItem(this.s_id.toString(), 'SessionId');
                 this.clinicainId = clinicianId;
             });
         }
-        ///clinician snooze the call
+        /// clinician snooze the call
         if (this.apportisHubService.isConnected) {
             this.apportisHubService.connection.on('clinicianSnoozeAppointment', (obj: any) => {
                 this.apportisHubService.connection.off('clinicianSnoozeAppointment');
                 this.isRefreshed = true;
                 if (obj) {
-                    if (this.s_id > 0)
-                        this.userService.setSessionStorageItem("0", "SessionId");
-                    
-                        if(roleName == Role.SocialWorker){
-                            this.notifier.notify('error', this.orgSpecific.transform("SocialWorkerSnoozedTheCall"));
-
-                        }
-                        else{
-                            this.notifier.notify('error', this.orgSpecific.transform("ClinicianSnoozedTheCall"));
-
-                        }
-
-
-                    if (this.publisher)
+                    if (this.s_id > 0) {
+                        this.userService.setSessionStorageItem('0', 'SessionId');
+                    }
+                    if (roleName == Role.SocialWorker) {
+                        this.notifier.notify('error', this.orgSpecific.transform('SocialWorkerSnoozedTheCall'));
+                    } else {
+                        this.notifier.notify('error', this.orgSpecific.transform('ClinicianSnoozedTheCall'));
+                    }
+                    if (this.publisher) {
                         this.publisher.sessionDisconnect();
+                    }
                     setTimeout(() => {
                         window.location.replace('/app/dashboard/patient');
                     }, 3000);
@@ -289,29 +266,21 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 if (objResult) {
                     this.meetingdisconnected = true;
                     this.isRefreshed = true;
-                    if(roleName == Role.SocialWorker){
-                        this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(Role.SocialWorker));
-
+                    if (roleName == Role.SocialWorker) {
+                        this.notifier.notify('error', 'Call is completed by the ' + this.orgSpecific.transform(Role.SocialWorker));
+                    } else {
+                        this.notifier.notify('error', 'Call is completed by the ' + this.orgSpecific.transform(host));
                     }
-                    else{
-                        this.notifier.notify('error', "Call is completed by the " + this.orgSpecific.transform(host));
-
-                    }
-
                     this.ConfirmClose();
                 }
             });
             this.apportisHubService.connection.on('BrowserClose', (objResult: any) => {
                 this.apportisHubService.connection.off('BrowserClose');
                 if (objResult && !this.isRefreshed) {
-
-                    if(roleName == Role.SocialWorker){
-
-                    this.notifier.notify('error', this.orgSpecific.transform("SocialWorkerBrowserCloseMessage"));
-                    }
-                    else{
-                        this.notifier.notify('error', this.orgSpecific.transform("ClinicianBrowserCloseMessage"));
-
+                    if (roleName == Role.SocialWorker) {
+                        this.notifier.notify('error', this.orgSpecific.transform('SocialWorkerBrowserCloseMessage'));
+                    } else {
+                        this.notifier.notify('error', this.orgSpecific.transform('ClinicianBrowserCloseMessage'));
                     }
                 }
             });
@@ -319,20 +288,17 @@ export class TokboxComponent implements OnInit, OnDestroy {
                 this.apportisHubService.connection.off('NoResponse');
                 this.isRefreshed = true;
                 if (objResult) {
-                    if (this.s_id > 0)
-                        this.userService.setSessionStorageItem("0", "SessionId");
-
-                    if(roleName == Role.SocialWorker){
-
-                        this.notifier.notify('error', this.orgSpecific.transform("SocialWorkerNotResponseMsg"));
+                    if (this.s_id > 0) {
+                        this.userService.setSessionStorageItem('0', 'SessionId');
                     }
-                        else{
-                            this.notifier.notify('error', this.orgSpecific.transform("ClinicianNotResponseMsg"));
-    
-                        }
-
-                    if (this.publisher)
+                    if (roleName == Role.SocialWorker) {
+                        this.notifier.notify('error', this.orgSpecific.transform('SocialWorkerNotResponseMsg'));
+                    } else {
+                        this.notifier.notify('error', this.orgSpecific.transform('ClinicianNotResponseMsg'));
+                    }
+                    if (this.publisher) {
                         this.publisher.sessionDisconnect();
+                    }
                     setTimeout(() => {
                         window.location.replace('/app/dashboard/patient');
                     }, 3000);
@@ -354,22 +320,21 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                 (err: HttpErrorResponse) => {
                                     window.location.replace('/error');
                                 }
-                            )
-                        }
-                        else {
+                            );
+                        } else {
                             window.location.replace('/error');
                         }
                     }
                     this.enableWaitingSign = false;
                     this.streams.push(event.stream);
                     this.localStream = event.stream;
-                    //set the layout
-                    var layoutContainer = document.getElementById("layoutContainer");
+                    // set the layout
+                    const layoutContainer = document.getElementById('layoutContainer');
                     // Initialize the layout container and get a reference to the layout method
                     this.layout = initLayoutContainer(layoutContainer, options).layout;
                     this.subscriber = this.session.subscribe(event.stream,
                         layoutContainer, {
-                        insertMode: "append"
+                        insertMode: 'append'
                     }, (err) => {
                         if (err) {
                             console.log(err.message);
@@ -409,43 +374,42 @@ export class TokboxComponent implements OnInit, OnDestroy {
                     if (this.session['isConnected']()) {
                         this.publisher.publish();
                     }
-                    //this.enableWaitingSign=true;
+                    // this.enableWaitingSign=true;
                 }))
                 .catch((err) => {
-                    this.notifier.notify('error', this.orgSpecific.transform("UnableConnectContactAdministrator"));
+                    this.notifier.notify('error', this.orgSpecific.transform('UnableConnectContactAdministrator'));
                 });
-        })
+        });
     }
 
     ngOnDestroy(): void {
         // this.session = null;
         this.changeDetectorRef.detach();
     }
+
     public closeVideo() {
         this.VideoCallCloseConfirm = true;
     }
+
     private redirect() {
         if (this.userService.CurrentUser) {
             if ((this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1)) {
                 if (this.userService.appointmentId) {
                     this.router.navigate(['/app/appointment/complete', this.userService.appointmentId, 0]);
-                }
-                else {
+                } else {
                     window.location.replace('/app/dashboard/patient');
                 }
-            }
-            else {
+            } else {
                 window.location.replace('/app/dashboard/patient');
             }
-        }
-        else {
+        } else {
             window.location.replace('/signin');
         }
     }
 
     flexlayout() {
-        var _this = this;
-        ///window.dispatchEvent(new Event('resize'));
+        const _this = this;
+        /// window.dispatchEvent(new Event('resize'));
         clearTimeout(_this.clTimeout);
         _this.clTimeout = setTimeout(function () {
             if (_this.layout != undefined) {
@@ -456,40 +420,38 @@ export class TokboxComponent implements OnInit, OnDestroy {
             }
         }, 1000);
     }
+
     cancelCloseVideo() {
         this.VideoCallCloseConfirm = false;
     }
+
     ConfirmClose() {
         this.VideoCallCloseConfirm = false;
-        var _this = this;
+        const _this = this;
         if (this.invitation) {
             this.patientService.updateInviteUserSessiontoExpired(this.tokenId).subscribe((info: any) => {
             });
             this.disconnect();
-        }
-        else if (this.isPatient) {
-            if (this.s_id > 0)
+        } else if (this.isPatient) {
+            if (this.s_id > 0) {
                 this.updateDetails();
-            else {
+            } else {
                 this.waitingRoomService.getDbSessionId(this.waitingRoomId, this.userService.appointmentId > 0 ? this.userService.appointmentId : 0).then((info: any) => {
                     if (info > 0) {
                         this.s_id = info;
-                        //set db sessionId into 
-                        this.userService.setSessionStorageItem(this.s_id.toString(), "SessionId");
+                        // set db sessionId into
+                        this.userService.setSessionStorageItem(this.s_id.toString(), 'SessionId');
                         this.updateDetails();
-                    }
-                    else {
+                    } else {
                         if (!this.meetingdisconnected) {
                             this.patientService.clientDisconnected(this.clinicainId, this.s_id).subscribe((info: any) => {
                             });
                         }
                         this.disconnect();
                     }
-                })
+                });
             }
-
-        }
-        else {
+        } else {
             if (this.s_id > 0) {
                 if (!this.meetingdisconnected && !this.invitation) {
                     this.patientService.clientDisconnected(this.clinicainId, this.s_id).subscribe((info: any) => {
@@ -498,25 +460,27 @@ export class TokboxComponent implements OnInit, OnDestroy {
             }
             this.disconnect();
         }
-
     }
+
     disconnect() {
-        if (this.publisher)
+        if (this.publisher) {
             this.publisher.sessionDisconnect();
+        }
         if (!this.changeDetectorRef['destroyed']) {
             this.changeDetectorRef.detectChanges();
         }
         setTimeout(() => {
             if (this.isAnonymous || this.invitation) {
-                //getting connectionId
-                var signlRurl = (this.apportisHubService.connection as any).connection.transport.webSocket.url;
-                var connectionId: any;
-                connectionId = this.apportisHubService.getParameterByName("id", signlRurl);
+                // getting connectionId
+                const signlRurl = (this.apportisHubService.connection as any).connection.transport.webSocket.url;
+                let connectionId: any;
+                connectionId = this.apportisHubService.getParameterByName('id', signlRurl);
                 this.apportisHubService.closeConenction(connectionId);
             }
             this.redirect();
         }, 3000);
     }
+
     updateDetails() {
         this.patientService.updateUserSessiontoExpired(this.s_id).subscribe((info: any) => {
         });
@@ -526,19 +490,20 @@ export class TokboxComponent implements OnInit, OnDestroy {
         }
         if (this.waitingRoomId > 0 && this.s_id > 0) {
             this.waitingRoomService.UpdateEndTime(this.waitingRoomId).subscribe((info: any) => {
-            })
+            });
         }
         this.disconnect();
     }
-    ///
+
     public audio() {
         this.publisher.audio();
         // this.subscriber.subscribeToVideo(false);
         this.isAudioOnly = true;
     }
+
     public video() {
         this.publisher.video();
-        //this.subscriber.subscribeToVideo(true);
+        // this.subscriber.subscribeToVideo(true);
         this.isAudioOnly = false;
     }
 }

@@ -8,8 +8,8 @@ import { environment } from 'src/environments/environment';
 export class TokboxService {
     session: OT.Session;
     token: string;
-    SESSION_ID: string;//= '2_MX40NjI1NTE0Mn5-MTU0OTk3NjY5NTY2NX51Q3RwUUZzd3NtUmF1WnRidW5KTmpxOWR-UH4';
-    private videoApiUrl = environment.apibaseUrl + "/video/";
+    SESSION_ID: string; // = '2_MX40NjI1NTE0Mn5-MTU0OTk3NjY5NTY2NX51Q3RwUUZzd3NtUmF1WnRidW5KTmpxOWR-UH4';
+    private videoApiUrl = environment.apibaseUrl + '/video/';
 
     constructor(private http: HttpClient) { }
 
@@ -19,7 +19,7 @@ export class TokboxService {
 
     public getToken(sessionId): Observable<any> {
         this.SESSION_ID = sessionId;
-        return this.http.get(this.videoApiUrl + "Tookboxtoken?sessionId=" + encodeURIComponent(sessionId));
+        return this.http.get(this.videoApiUrl + 'Tookboxtoken?sessionId=' + encodeURIComponent(sessionId));
     }
 
 
@@ -42,9 +42,11 @@ export class TokboxService {
     }
 
     disconnect() {
-        if (this.session)
+        if (this.session) {
             this.session.disconnect();
+        }
     }
+
     leave(stream) {
         if (this.session) {
             return new Promise((resolve, reject) => {
@@ -54,7 +56,7 @@ export class TokboxService {
                     } else {
                         resolve(this.session);
                     }
-                })
+                });
             });
         }
     }

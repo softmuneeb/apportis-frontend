@@ -30,28 +30,28 @@ export class EditProfileComponent implements OnInit {
   Defaultcaseid: number;
   newCaseQuestions: any[] = [];
   GeneralQuestions: any[] = [];
-  is_general_answered: boolean = false;
+  is_general_answered = false;
   question_answer: any[] = [];
-  is_others_choice: boolean = false;
+  is_others_choice = false;
   othersReason: any;
   newCase = new NewCase();
   GeneralCase = new NewCase();
-  defaultImageUrl: string = "assets/images/profile-icon.png";
+  defaultImageUrl = 'assets/images/profile-icon.png';
   profileimgurl: string;
-  is_image_available: boolean = false;
-  deleteConfirm: boolean = false;
+  is_image_available = false;
+  deleteConfirm = false;
   itemTobeDeleted: any;
   tabType: string;
-  last_element_call: boolean = true
-  //general-tab
+  last_element_call = true;
+  // general-tab
   general_question_answer: any[] = [];
   public currentpage: any;
-  general_is_answered: boolean = false;
-  is_gen_others_choice: boolean = false;
+  general_is_answered = false;
+  is_gen_others_choice = false;
   GenothersReason: any;
-  generaltabClicked: boolean = false;
-  infotabClicked: boolean = false;
-  doctabClicked: boolean = false;
+  generaltabClicked = false;
+  infotabClicked = false;
+  doctabClicked = false;
   fullName: string;
   age: string;
   delete_content_name: string;
@@ -69,8 +69,8 @@ export class EditProfileComponent implements OnInit {
     , private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("EditProfile") + " | " + this.translateOrgSpecific.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform('EditProfile') + ' | ' + this.translateOrgSpecific.transform('PageTitle'));
     this.getCountryCodeList();
     this.route.params.subscribe(param => {
       if (param['id']) {
@@ -90,20 +90,18 @@ export class EditProfileComponent implements OnInit {
       this.infotabClicked = false;
       this.doctabClicked = false;
       this.general_question_answer = [];
-      this.getGeneralAnswerList()
-    }
-    else if (this.tabType == 'basicInfo') {
+      this.getGeneralAnswerList();
+    } else if (this.tabType == 'basicInfo') {
       this.infotabClicked = true;
       this.generaltabClicked = false;
       this.doctabClicked = false;
       this.question_answer = [];
       this.getCountyDetails();
-    }
-    else if (this.tabType == 'Docs') {
+    } else if (this.tabType == 'Docs') {
       this.doctabClicked = true;
       this.generaltabClicked = false;
       this.infotabClicked = false;
-      this.getLibraryDocsList()
+      this.getLibraryDocsList();
     }
   }
 
@@ -113,7 +111,7 @@ export class EditProfileComponent implements OnInit {
   }
 
   cancel() {
-    this.router.navigate(["/app/user/participant-profile", this.userId]);
+    this.router.navigate(['/app/user/participant-profile', this.userId]);
   }
 
   getParicipantDetails() {
@@ -127,19 +125,20 @@ export class EditProfileComponent implements OnInit {
           this.userInfo.countryCodeId = result.countryCodeId;
         }
         this.userInfo.phone = this.tel.transform(result.phoneNumber);
-        this.fullName = result.firstName + " " + result.lastName;
+        this.fullName = result.firstName + ' ' + result.lastName;
         this.age = result.age;
-        if (result.profileUrl != "") {
+        if (result.profileUrl != '') {
           this.is_image_available = true;
-          this.profileimgurl = result.profileUrl
+          this.profileimgurl = result.profileUrl;
         }
-        if (result.dob)
+        if (result.dob) {
           this.userInfo.dob = new Date(result.dob);
+        }          
         this.userInfo.countyId = result.countyId;
         this.Defaultcaseid = result.caseId;
         this.DefaultCaseAnswerAndQuestion();
       }
-    })
+    });
   }
 
   DefaultCaseAnswerAndQuestion() {
@@ -148,21 +147,20 @@ export class EditProfileComponent implements OnInit {
         this.newCaseQuestions = result;
         this.question_answer = [];
 
-        //  Below foreach for save allready answered questions to question_answer array  
-        //elementanswer== 0 means ,question have multipile answers(checkbox type)
-        //elementanswer= null means ,question not answered(client created cases)
+        // Below foreach for save allready answered questions to question_answer array
+        // elementanswer== 0 means ,question have multipile answers(checkbox type)
+        // elementanswer= null means ,question not answered(client created cases)
         this.newCaseQuestions.forEach(element => {
-          if (element.answer != null && element.answer != "") {
+          if (element.answer != null && element.answer != '') {
             if (element.answer == 0) {
               let index = 0; // index of checkbox answerlist
               element.checkboxAnswerChoiceIdList.forEach(obj => {
-                var a = { answer: element.answer, 'answerChoiceId': obj, 'answerText': element.checkboxAnswerTextList[index], 'issueQuestionId': element.issueQuestionId, 'remarks': element.checkboxRemarkList[index], 'isChecked': true }
+                let a = { answer: element.answer, 'answerChoiceId': obj, 'answerText': element.checkboxAnswerTextList[index], 'issueQuestionId': element.issueQuestionId, 'remarks': element.checkboxRemarkList[index], 'isChecked': true };
                 this.question_answer.push(a);
                 index++;
               });
-
             } else {
-              var a = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks }
+              let a = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks };
               this.question_answer.push(a);
             }
           }
@@ -170,34 +168,33 @@ export class EditProfileComponent implements OnInit {
 
         // below code for question type radio buttons and other text  binding
         if (this.newCaseQuestions[0].questiontypeCd == Constants.RadioButtonType) {
-          var qid = this.newCaseQuestions[0].issueQuestionId;
-          var found = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
+          const qid = this.newCaseQuestions[0].issueQuestionId;
+          let found = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
           if (!found) {
             this.is_others_choice = false;
           }
           if (!found) {
             found = this.question_answer.find(ele => ele.issueQuestionId == qid);
           }
-          const index = this.question_answer.indexOf(found)
-          if (this.question_answer[index].remarks != "" && this.question_answer[index].answerText == Constants.Other) {
+          const index = this.question_answer.indexOf(found);
+          if (this.question_answer[index].remarks != '' && this.question_answer[index].answerText == Constants.Other) {
             this.is_others_choice = true;
             this.othersReason = this.question_answer[index].remarks;
-          }
-          else {
+          } else {
             this.is_others_choice = false;
           }
         }
-        //Question type CheckBox, answer binding
+        // Question type CheckBox, answer binding
         else if (this.newCaseQuestions[0].questiontypeCd == Constants.CheckBoxQuestion) {
-          var question_id = this.newCaseQuestions[0].issueQuestionId;
-          var other_found = this.question_answer.find(ele => ele.issueQuestionId == question_id && ele.answerText == Constants.Other);
+          const question_id = this.newCaseQuestions[0].issueQuestionId;
+          const other_found = this.question_answer.find(ele => ele.issueQuestionId == question_id && ele.answerText == Constants.Other);
           if (other_found) {
             this.is_others_choice = true;
             this.othersReason = other_found.remarks;
           }
         }
       }
-    })
+    });
   }
 
   getCountyDetails() {
@@ -212,35 +209,32 @@ export class EditProfileComponent implements OnInit {
   onChange(event) {
     if (event.event.answerText == Constants.Other) {
       this.is_others_choice = true;
-      this.othersReason = "";
+      this.othersReason = '';
     }
     const qid = event.event.issueQuestionId;
     const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
     if (event.type == Constants.Radio) {
       if (found) {
-        var index = this.question_answer.indexOf(found);
+        const index = this.question_answer.indexOf(found);
         this.question_answer.splice(index, 1);
-        this.question_answer.push(event.event)
+        this.question_answer.push(event.event);
+      } else {
+        this.question_answer.push(event.event);
       }
-      else {
-        this.question_answer.push(event.event)
-      }
-    }
-    else if (event.type == Constants.Check) {
+    } else if (event.type == Constants.Check) {
       if (event.event.isChecked) {
-        this.question_answer.push(event.event)
-      }
-      else {
+        this.question_answer.push(event.event);
+      } else {
         if (event.event.answerText == Constants.Other) {
           this.is_others_choice = false;
         }
-        var checkbox_datafind = this.question_answer.find(ele => ele.answerChoiceId == event.event.answerChoiceId);
+        const checkbox_datafind = this.question_answer.find(ele => ele.answerChoiceId == event.event.answerChoiceId);
         this.question_answer.splice((this.question_answer.indexOf(checkbox_datafind)), 1);
       }
-      var others_answer_found = this.question_answer.find(ele => ele.issueQuestionId == event.event.issueQuestionId && ele.answerText == Constants.Other);
+      let others_answer_found = this.question_answer.find(ele => ele.issueQuestionId == event.event.issueQuestionId && ele.answerText == Constants.Other);
       if (!others_answer_found) {
         this.is_others_choice = false;
-        this.othersReason = "";
+        this.othersReason = '';
       }
     }
   }
@@ -248,10 +242,10 @@ export class EditProfileComponent implements OnInit {
   submit() {
     if (this.is_others_choice) {
       const found = this.question_answer.find(ele => ele.answerText == Constants.Other);
-      const index = this.question_answer.indexOf(found)
-      this.question_answer[index].remarks = this.othersReason
+      const index = this.question_answer.indexOf(found);
+      this.question_answer[index].remarks = this.othersReason;
     }
-    this.newCase.case_id = this.Defaultcaseid
+    this.newCase.case_id = this.Defaultcaseid;
     this.newCase.county_id = this.userInfo.countyId;
     this.newCase.client_id = this.userId;
     this.newCase.questionAndAnswer = this.question_answer;
@@ -281,7 +275,7 @@ export class EditProfileComponent implements OnInit {
     });
   }
 
-  //Document Tab 
+  // Document Tab
   getLibraryDocsList() {
     this.resourceService.getLibraryDocsList(this.userId).subscribe((list: any) => {
       if (list) {
@@ -294,14 +288,14 @@ export class EditProfileComponent implements OnInit {
     this.resourceService.deleteLibraryResources(this.itemTobeDeleted.clientDocumentId, this.itemTobeDeleted.docUrl).subscribe(
       (data: any) => {
         this.getLibraryDocsList();
-        this.notifier.notify('success', this.translateOrgSpecific.transform("LibraryDocsDeleteed"))
+        this.notifier.notify('success', this.translateOrgSpecific.transform('LibraryDocsDeleteed'));
         this.getLibraryDocsList();
       });
     this.deleteConfirm = false;
   }
 
   confirmDelete(deleteData) {
-    this.delete_content_name = "(" + deleteData.documentTitle + ") ?";
+    this.delete_content_name = '(' + deleteData.documentTitle + ') ?';
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }
@@ -310,98 +304,93 @@ export class EditProfileComponent implements OnInit {
     this.deleteConfirm = false;
   }
 
-  //Document tab end
+  // Document tab end
 
-  //general question answer
+  // general question answer
   getGeneralAnswerList() {
     this.userService.getGeneralQuestionAndAnswer(this.userId).subscribe((data: any) => {
       if (data) {
-
         this.GeneralQuestions = data;
         this.general_question_answer = [];
         if (this.newCaseQuestions.length > 0) {
           this.is_general_answered = true;
         }
-        //  Below foreach for save allready answered questions to question_answer array  
-        //elementanswer== 0 means ,question have multipile answers(checkbox type)
-        //elementanswer= null means ,question not answered(client created cases)
+        // Below foreach for save allready answered questions to question_answer array
+        // elementanswer== 0 means ,question have multipile answers(checkbox type)
+        // elementanswer= null means ,question not answered(client created cases)
 
         this.GeneralQuestions.forEach(element => {
-          if (element.answer != null && element.answer != "") {
+          if (element.answer != null && element.answer != '') {
             if (element.answer == 0) {
               let index = 0; // index of checkbox answerlist
               element.checkboxAnswerChoiceIdList.forEach(obj => {
-                var sub_found = element.answerChoice.find(ele => ele.answerChoiceId == obj);
-                var a
+                let sub_found = element.answerChoice.find(ele => ele.answerChoiceId == obj);
+                let a;
                 if (sub_found && sub_found.isShow && sub_found.subAnswerId > 0) {
-                  a = { answer: element.answer, 'answerChoiceId': obj, 'answerText': element.checkboxAnswerTextList[index], 'issueQuestionId': element.issueQuestionId, 'remarks': element.checkboxRemarkList[index], 'isChecked': true, 'subAnswerId': sub_found.subAnswerId, isSublevel: true }
-                }
-                else {
-                  a = { answer: element.answer, 'answerChoiceId': obj, 'answerText': element.checkboxAnswerTextList[index], 'issueQuestionId': element.issueQuestionId, 'remarks': element.checkboxRemarkList[index], 'isChecked': true }
+                  a = { answer: element.answer, 'answerChoiceId': obj, 'answerText': element.checkboxAnswerTextList[index], 'issueQuestionId': element.issueQuestionId, 'remarks': element.checkboxRemarkList[index], 'isChecked': true, 'subAnswerId': sub_found.subAnswerId, isSublevel: true };
+                } else {
+                  a = { answer: element.answer, 'answerChoiceId': obj, 'answerText': element.checkboxAnswerTextList[index], 'issueQuestionId': element.issueQuestionId, 'remarks': element.checkboxRemarkList[index], 'isChecked': true };
                 }
                 this.general_question_answer.push(a);
                 index++;
               });
-              this.general_is_answered = true
+              this.general_is_answered = true;
 
             } else {
-              var sub_found = element.answerChoice.find(ele => ele.answerChoiceId == element.answer);
-              var arr
+              let sub_found = element.answerChoice.find(ele => ele.answerChoiceId == element.answer);
+              let arr;
               if (sub_found && sub_found.isShow && sub_found.subAnswerId > 0) {
                 if (sub_found.subAnswerString == Constants.Other) {
                   arr = {
                     answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks, 'subAnswerId': sub_found.subAnswerId,
                     isSublevel: true, 'subAnswerString': sub_found.subAnswerString, 'subAnswerRemarks': sub_found.subAnswerRemarks
-                  }
+                  };
+                } else {
+                  arr = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks, 'subAnswerId': sub_found.subAnswerId, isSublevel: true };
                 }
-                else {
-                  arr = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks, 'subAnswerId': sub_found.subAnswerId, isSublevel: true }
-                }
-              }
-              else {
-                arr = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks }
+              } else {
+                arr = { answer: element.answer, 'answerChoiceId': element.answer, 'answerText': element.answerText, 'issueQuestionId': element.issueQuestionId, 'remarks': element.remarks };
               }
               this.general_question_answer.push(arr);
             }
-            this.general_is_answered = true
+            this.general_is_answered = true;
           }
         });
 
         // below code for question type radio buttons answer binding
         if (this.GeneralQuestions[0].questiontypeCd == Constants.RadioButtonType) {
-          var qid = this.GeneralQuestions[0].issueQuestionId;
-          var found = this.general_question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
+          const qid = this.GeneralQuestions[0].issueQuestionId;
+          let found = this.general_question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
           if (!found) {
             this.is_gen_others_choice = false;
           }
           if (!found) {
             found = this.general_question_answer.find(ele => ele.issueQuestionId == qid);
           }
-          const index = this.general_question_answer.indexOf(found)
-          if (this.general_question_answer[index].remarks != "" && this.general_question_answer[index].answerText == Constants.Other) {
+          const index = this.general_question_answer.indexOf(found);
+          if (this.general_question_answer[index].remarks != '' && this.general_question_answer[index].answerText == Constants.Other) {
             this.is_gen_others_choice = true;
             this.GenothersReason = this.general_question_answer[index].remarks;
-          }
-          else {
+          } else {
             this.is_gen_others_choice = false;
           }
         }
-        //Question type CheckBox, answer binding
+        // Question type CheckBox, answer binding
         else if (this.GeneralQuestions[0].questiontypeCd == Constants.CheckBoxQuestion) {
-          var question_id = this.GeneralQuestions[0].issueQuestionId;
-          var other_found = this.general_question_answer.find(ele => ele.issueQuestionId == question_id && ele.answerText == Constants.Other);
+          const question_id = this.GeneralQuestions[0].issueQuestionId;
+          let other_found = this.general_question_answer.find(ele => ele.issueQuestionId == question_id && ele.answerText == Constants.Other);
           if (other_found) {
             this.is_gen_others_choice = true;
             this.GenothersReason = other_found.remarks;
           }
         }
       }
-    })
+    });
   }
 
-  //general end
+  // general end
 
-  //General change event
+  // General change event
 
   GenonChange(event, other) {
     if (event.event.answerText == Constants.Other && event.type != Constants.Submenu) {
@@ -414,21 +403,18 @@ export class EditProfileComponent implements OnInit {
       if (event.event.answerText != Constants.Other) {
         other.otherTextBoxclicked = false;
         other.otherChoiceAvailable = false;
-        other.remarks = "";
+        other.remarks = '';
       }
       if (found) {
         this.general_question_answer.splice(this.general_question_answer.indexOf(found), 1);
-        this.general_question_answer.push(event.event)
+        this.general_question_answer.push(event.event);
+      } else {
+        this.general_question_answer.push(event.event);
       }
-      else {
-        this.general_question_answer.push(event.event)
-      }
-    }
-    else if (event.type == Constants.Check) {
+    } else if (event.type == Constants.Check) {
       if (event.event.isChecked) {
-        this.general_question_answer.push(event.event)
-      }
-      else {
+        this.general_question_answer.push(event.event);
+      } else {
         var checkbox_datafind = this.general_question_answer.find(ele => ele.answerChoiceId == event.event.answerChoiceId);
         this.general_question_answer.splice(this.general_question_answer.indexOf(checkbox_datafind), 1);
         var answer_found = this.general_question_answer.find(ele => ele.issueQuestionId == qid);
@@ -437,19 +423,18 @@ export class EditProfileComponent implements OnInit {
         if (event.event.answerText == Constants.Other) {
           other.otherTextBoxclicked = false;
           other.otherChoiceAvailable = false;
-          other.remarks = "";
+          other.remarks = '';
         }
       }
       var others_answer_found = this.general_question_answer.find(ele => ele.issueQuestionId == event.event.issueQuestionId && ele.answerText == Constants.Other);
       if (!others_answer_found) {
         this.is_gen_others_choice = false;
-        this.GenothersReason = "";
+        this.GenothersReason = '';
       }
-    }
-    else if (event.type == 'Submenu') {
+    } else if (event.type == 'Submenu') {
       var sub_answer_available = this.general_question_answer.find(ele => ele.answerChoiceId == event.event.answerHeadId);
       if (sub_answer_available) {
-        const index = this.general_question_answer.indexOf(sub_answer_available)
+        const index = this.general_question_answer.indexOf(sub_answer_available);
         this.general_question_answer[index].subAnswerId = event.event.nestedAnswerChoiceId;
         this.general_question_answer[index].subAnswerString = event.event.answerText;
       }
@@ -463,24 +448,24 @@ export class EditProfileComponent implements OnInit {
     var others_txtbox_filled = false;
     this.GeneralCase.client_id = this.userId;
     this.GeneralQuestions.forEach(element => {
-      if (element.remarks != "" && element.remarks != undefined) {
+      if (element.remarks != '' && element.remarks != undefined) {
         const found = this.general_question_answer.find(ele => ele.answerText == Constants.Other && ele.issueQuestionId == element.issueQuestionId);
         if (found) {
-          const index = this.general_question_answer.indexOf(found)
+          const index = this.general_question_answer.indexOf(found);
           this.general_question_answer[index].remarks = element.remarks;
-          if (element.remarks != undefined && element.remarks != null && element.remarks != "")
+          if (element.remarks != undefined && element.remarks != null && element.remarks != '')
             count_others = count_others + 1;
         }
       }
       element.answerChoice.forEach(obj => {
         if (obj.isSublevel) {
           obj.subAnswerList.forEach(sub_obj => {
-            if (sub_obj.remarks != "" && sub_obj.remarks != undefined) {
+            if (sub_obj.remarks != '' && sub_obj.remarks != undefined) {
               const found = this.general_question_answer.find(ele => ele.subAnswerString == Constants.Other && ele.subAnswerId == sub_obj.nestedAnswerChoiceId);
               if (found) {
-                const index = this.general_question_answer.indexOf(found)
+                const index = this.general_question_answer.indexOf(found);
                 this.general_question_answer[index].subAnswerRemarks = sub_obj.remarks;
-                if (sub_obj.remarks != undefined && sub_obj.remarks != null && sub_obj.remarks != "")
+                if (sub_obj.remarks != undefined && sub_obj.remarks != null && sub_obj.remarks != '')
                   sub_other_count = sub_other_count + 1;
               }
             }
@@ -489,34 +474,28 @@ export class EditProfileComponent implements OnInit {
       });
     });
     this.GeneralCase.questionAndAnswer = this.general_question_answer;
-    var sub_arry = this.general_question_answer.filter(obj => (obj.answerText == Constants.Other))
-    var sub_other_arry = this.general_question_answer.filter(obj => (obj.subAnswerString == Constants.Other))
+    var sub_arry = this.general_question_answer.filter(obj => (obj.answerText == Constants.Other));
+    var sub_other_arry = this.general_question_answer.filter(obj => (obj.subAnswerString == Constants.Other));
 
     if (sub_arry.length > 0) {
       if (count_others == sub_arry.length) {
         others_txtbox_filled = true;
-      }
-      else {
+      } else {
         others_txtbox_filled = false;
       }
-    }
-    else {
+    } else {
       others_txtbox_filled = true;
     }
-
     if (sub_other_arry.length > 0 && others_txtbox_filled) {
       if (sub_other_count == sub_other_arry.length) {
         others_txtbox_filled = true;
-      }
-      else {
+      } else {
         others_txtbox_filled = false;
       }
     }
-
     if (others_txtbox_filled) {
       this.saveGeneralService();
-    }
-    else {
+    } else {
       this.notifier.notify('error', this.translateOrgSpecific.transform('OthersTextboxError'));
     }
   }
@@ -525,7 +504,7 @@ export class EditProfileComponent implements OnInit {
     this.userService.saveGeneralCase(this.GeneralCase).subscribe(
       (data: any) => {
         if (data) {
-          this.notifier.notify('success', this.translateOrgSpecific.transform("GeneralQuestionUpdated"))
+          this.notifier.notify('success', this.translateOrgSpecific.transform('GeneralQuestionUpdated'));
         }
       }
     );
@@ -564,7 +543,7 @@ export class EditProfileComponent implements OnInit {
         this.countryPhCodeList = data;
         this.userInfo.countryCodeId = data[0].codeId;
       }
-    })
+    });
   }
 
 }

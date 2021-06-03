@@ -23,7 +23,7 @@ import { resourceCategoryRoutes } from './resource-category-list.routing';
   ],
   bootstrap: [ResourceCategoryListComponent,],
 
-  entryComponents: [ ]
+  entryComponents: []
 
 })
 export class ResourceCategoryListModule { }

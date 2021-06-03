@@ -13,7 +13,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatButtonModule } from '@angular/material/button';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
-import { ScheduleService } from "./ScheduleService";
+import { ScheduleService } from './ScheduleService';
 import { SpecialDayComponent } from './special-day';
 import { ApportisCalendarViewComponent } from './scheduler';
 import { SchedulePopupComponent } from './schedule-popup';

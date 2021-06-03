@@ -6,5 +6,5 @@ export const scheduleRoutes: Routes = [
         path: '',
         component: ScheduleComponent
     }
-]
+];
 
