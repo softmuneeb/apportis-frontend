@@ -54,5 +54,6 @@ export class UserInfo {
      socialWorker: number = 0;
      secondaryRoles: number[];
      secondaryRoleClinician: number = 0;
-
+     userName: string;
+     countryCodeId: number;
 }

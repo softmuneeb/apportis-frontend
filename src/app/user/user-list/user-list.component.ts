@@ -8,6 +8,7 @@ import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Title } from '@angular/platform-browser';
+import { Role } from 'src/app/common';
 declare var $: any;
 
 @Component({
@@ -57,11 +58,10 @@ export class UserListComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("Users") + " | "+this.orgSpecificPipe.transform("PageTitle"));
+    this.titleService.setTitle(this.orgSpecificPipe.transform("Users") + " | " + this.orgSpecificPipe.transform("PageTitle"));
 
     this.userinfo();
     this.expandCollapse();
-    this.getUserList();
   }
 
   //  To get Appuser Role
@@ -72,6 +72,8 @@ export class UserListComponent implements OnInit {
         this.appuserid = info.apportisUserId;
         if (this.app_user_role == Constants.Orgadmin)
           this.isOrgAdmin = true;
+        this.getUserList();
+
         this.getApplicationRole();
       });
   }
@@ -98,8 +100,10 @@ export class UserListComponent implements OnInit {
               role.push(ob.role_name)
 
             });
-            element.secondaryRolesNamejoined = role.join(",");
-
+            if (this.app_user_role != Role.SysAdmin)
+              element.secondaryRolesNamejoined = role.join(",");
+            else
+              element.secondaryRolesNamejoined = element.roleName;
 
           });
           this.userList = data;
@@ -112,7 +116,6 @@ export class UserListComponent implements OnInit {
   getDeletedUserList() {
     this.adminService.getdeletedUserList(this.firstName, this.lastName, this.role, this.status).subscribe(
       (data: any) => {
-
         if (data) {
           data.forEach(element => {
             if (element.displayName.length > 45) {
@@ -121,12 +124,10 @@ export class UserListComponent implements OnInit {
             if (element.secondaryRoleList.length > 0) {
               let role = [];
               element.secondaryRoleList.forEach(ob => {
-                ob.role_name = this.orgSpecificPipe.transform(ob.role_name)
-                role.push(ob.role_name)
-
+                ob.role_name = this.orgSpecificPipe.transform(ob.role_name);
+                role.push(ob.role_name);
               });
               element.secondaryRolesNamejoined = role.join(",");
-
             }
           });
         }
@@ -206,7 +207,13 @@ export class UserListComponent implements OnInit {
   resend() {
     this.userService.resendMultipleInvitation(this.invitationResendList).subscribe(
       (data: any) => {
-        this.getUserList();
+        this.userList.forEach(element => {
+
+          element.checked = false;
+
+        });
+
+
         if (data.status) {
           this.notifier.notify('success', this.orgSpecificPipe.transform("InvitationResendSuccessMessage"))
         }
@@ -242,7 +249,7 @@ export class UserListComponent implements OnInit {
   }
 
   activateUser(event) {
-    this.userService.activateUser(event.apportisUserId, event.email).subscribe(
+    this.userService.activateUser(event.apportisUserId).subscribe(
       (data: any) => {
         if (data == Constants.Success) {
           this.notifier.notify('success', this.orgSpecificPipe.transform("UserActivated"));
@@ -255,9 +262,6 @@ export class UserListComponent implements OnInit {
   }
 
   onClick(tabName) {
-    // this.selectAll = false;
-    // this.invitationResendList = [];
-
     if (tabName == Constants.Active) {
       this.showResendBtn = false;
       this.status = tabName;
@@ -274,7 +278,6 @@ export class UserListComponent implements OnInit {
       this.getDeletedUserList();
     }
   }
-
   filterUserList() {
     if (this.status == Constants.Active || this.status == Constants.Inactive) {
       this.getUserList();
@@ -283,7 +286,6 @@ export class UserListComponent implements OnInit {
       this.getDeletedUserList();
     }
   }
-
   checkBoxClick(data) {
     var totalSelected = 0;
     this.userList.forEach(element => {
@@ -295,7 +297,6 @@ export class UserListComponent implements OnInit {
     this.invitationResendList = this.userList.filter(obj => obj.checked == true);
     return true;
   }
-
   onSelectAll() {
     this.selectAll = !this.selectAll;
     this.userList.forEach(element => {
@@ -303,5 +304,4 @@ export class UserListComponent implements OnInit {
     });
     this.invitationResendList = this.userList.filter(obj => obj.checked == true);
   }
-
 }

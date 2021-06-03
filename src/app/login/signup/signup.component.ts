@@ -28,6 +28,9 @@ export class SignupComponent implements OnInit {
   no_of_questio: any;
   all_answered: boolean;
   county_id: number = 0;
+  countryPhCodeList: any[] = [];
+  userNameBtnLabel: string = this.orgspecificpipe.transform("VerifyAvailability");
+  btnColorFlag: string = Constants.VerifyUserName;
 
   constructor(private http: HttpClient
     , private fb: FormBuilder
@@ -58,30 +61,34 @@ export class SignupComponent implements OnInit {
   orgid: number;
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.orgspecificpipe.transform("Signup") + " | "+this.orgspecificpipe.transform("PageTitle"));
-    this.case_question_block = this.elementRef.nativeElement.querySelector('.case-question-div');
-    this.signup_form_block = this.elementRef.nativeElement.querySelector('.signup-form-div');
-
-    //Display Logo
     var cname = { "cname": this.url }
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
+      if (!res.isCasemanagement) {
+        this.router.navigate(["/not-found"]);
+        return false;
+      }
+      //set title
+      this.titleService.setTitle(this.orgspecificpipe.transform("Signup") + " | " + this.orgspecificpipe.transform("PageTitle"));
+      this.case_question_block = this.elementRef.nativeElement.querySelector('.case-question-div');
+      this.signup_form_block = this.elementRef.nativeElement.querySelector('.signup-form-div');
+      this.getCountryCodeList();
+      //Display Logo
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
       this.orgid = res.clinicalOrgId;
       this.GetDefaultQuestionAnswer(this.orgid);
       this.getCountyDetails(this.orgid);
-
-
     });
+      //Formbuilder Init Form
+      this.signupForm = this.fb.group({
+        'firstName': new FormControl(this.signupInfo.firstName, [Validators.required]),
+        'lastName': new FormControl(this.signupInfo.lastName, [Validators.required]),
+        'userName': new FormControl(this.signupInfo.lastName, [Validators.required]),
+        'countryCodeId': new FormControl(this.signupInfo.countryCodeId),
+        'phoneNumber': new FormControl(this.signupInfo.phoneNumber,),
+        'email': new FormControl(this.signupInfo.email, [Validators.email]),
+        'dob': new FormControl(this.signupInfo.dob, [Validators.required]),
+      })
 
-    //Formbuilder Init Form
-    this.signupForm = this.fb.group({
-      'firstName': new FormControl(this.signupInfo.firstName, [Validators.required]),
-      'lastName': new FormControl(this.signupInfo.lastName, [Validators.required]),
-      'phoneNumber': new FormControl(this.signupInfo.phoneNumber,),
-      'email': new FormControl(this.signupInfo.email, [Validators.required, Validators.email]),
-      'dob': new FormControl(this.signupInfo.dob, [Validators.required]),
-    })
   }
 
   get f() { return this.signupForm.controls; }
@@ -118,11 +125,9 @@ export class SignupComponent implements OnInit {
   }
 
   public getIpAddress() {
-    this.http.get<{ ip: string }>(environment.ipaddress)
-      .subscribe(data => {
-        this.ipAddress = data.ip;
-        this.userService.setIpaddress(this.ipAddress);
-      })
+    this.userService.setIpaddress().then(ip=>{
+      this.ipAddress=ip;
+    })
   }
 
   onChange(event) {
@@ -139,7 +144,7 @@ export class SignupComponent implements OnInit {
         if (event.event.isChecked) {
           this.question_answer.push(event.event)
           if (event.event.answerText == Constants.Other) {
-            this.othersReason="";
+            this.othersReason = "";
           }
         }
         else {
@@ -193,10 +198,12 @@ export class SignupComponent implements OnInit {
   onSubmit() {
     this.submitted = true;
     if (this.signupForm.valid) {
-      this.signupInfo.orgId = this.orgid
+      this.signupInfo.orgId = this.orgid;
       this.signupInfo.firstName = this.signupForm.value.firstName;
       this.signupInfo.lastName = this.signupForm.value.lastName;
+      this.signupInfo.userName = this.signupForm.value.userName;
       this.signupInfo.email = this.signupForm.value.email;
+      this.signupInfo.countryCodeId = this.signupForm.value.countryCodeId;
       this.signupInfo.phoneNumber = this.signupForm.value.phoneNumber;
       this.signupInfo.dob = this.signupForm.value.dob;
       this.signupInfo.countyId = this.county_id;
@@ -206,16 +213,63 @@ export class SignupComponent implements OnInit {
         this.question_answer[index].remarks = this.othersReason
       }
       this.signupInfo.questionAndAnswer = this.question_answer
-
-      this.userService.SignupUser(this.signupInfo).subscribe((data: any) => {
-        if (data == this.orgspecificpipe.transform("Success")) {
-          this.notifier.notify('success', this.orgspecificpipe.transform("YourInformationHasBeenSaved"));
-          this.router.navigate(['/signin']);
-        }
-        else if (data == this.orgspecificpipe.transform("Exists")) {
-          this.notifier.notify('error', this.orgspecificpipe.transform("EmailAlreadyExists"));
-        }
-      });
+      if (this.signupInfo.userName.trim().length > 0) {
+        this.userService.SignupUser(this.signupInfo).subscribe((data: any) => {
+          if (data == this.orgspecificpipe.transform("Success")) {
+            this.notifier.notify('success', this.orgspecificpipe.transform("YourInformationHasBeenSaved"));
+            this.router.navigate(['/signin']);
+          }
+          else if (data == this.orgspecificpipe.transform("Exists")) {
+            this.notifier.notify('error', this.orgspecificpipe.transform("UsernameAlreadyExists"));
+          }
+        });
+      }
     }
   }
+
+  getCountryCodeList() {
+    this.userService.getCountryCodeList().subscribe((data: any) => {
+      if (data.length) {
+        this.countryPhCodeList = data;
+        this.signupForm.patchValue({
+          countryCodeId: data[0].codeId
+        });
+      }
+    })
+  }
+
+  onVerifyUsername() {
+    if (this.signupForm.value.userName && this.signupForm.value.userName.trim() != "") {
+      this.userService.verifyUserName(this.signupForm.value.userName, this.orgid).subscribe((data: any) => {
+        if (data == true) {
+          this.userNameBtnLabel = this.orgspecificpipe.transform("InvalidUsername");
+          this.btnColorFlag = Constants.InvalidUserName;
+        }
+        else {
+          this.userNameBtnLabel = this.orgspecificpipe.transform("ValidUserName");
+          this.btnColorFlag = Constants.ValidUserName;
+        }
+      })
+    }
+  }
+
+  onSuggestUsername() {
+    if (this.signupForm.value.firstName && this.signupForm.value.firstName.trim() != "" && this.signupForm.value.lastName && this.signupForm.value.lastName.trim() != "") {
+      this.userService.getSuggestedUsername(this.signupForm.value.firstName, this.signupForm.value.lastName, this.orgid).subscribe((data: any) => {
+        this.signupForm.patchValue({
+          userName: data.username
+        })
+      })
+    }
+  }
+
+  onUsernameChange(value) {
+    this.btnColorFlag = Constants.VerifyUserName;
+    this.userNameBtnLabel = this.orgspecificpipe.transform("VerifyAvailability");
+    this.signupForm.patchValue({
+      userName: value.replace(/\s/g, "")
+    })
+  }
+
+
 }

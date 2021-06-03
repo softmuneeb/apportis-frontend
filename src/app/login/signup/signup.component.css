@@ -1,3 +1,45 @@
 .question-label{
     padding-left: 30px;
 }
+
+@media  (max-width: 768px){
+    .maindiv{
+        margin-left: 8.333333%;
+        flex: 0 0 83.333333%;
+        max-width: 83.333333%;
+    }
+    .btn-mobile-view{
+        width: 100%;
+        margin-bottom: 10px;
+    }
+    .phn-mobile-view{
+        width: 100%;
+        /* margin-top: 10px; */
+    }
+}
+
+
+@media (max-width: 500px){
+    .btn-mobile-view{
+        width: 100%;
+        margin-bottom: 10px;
+        font-size: 10px;
+    }
+    .phn-mobile-view{
+        margin-top: 10px;
+    }
+}
+
+.signup-margin{
+    margin-left: 18%;
+    margin-right: 18%;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1120px){
+    .signup-margin{
+        margin-left: 10%;
+        margin-right: 10%;
+    }
+    
+    }
+

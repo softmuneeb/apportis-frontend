@@ -13,6 +13,7 @@ import { DatePipe } from '@angular/common';
 import jwt_decode from "jwt-decode";
 import * as CryptoJS from 'crypto-js'; 
 import { Constants } from '../app.constants';
+import { OrgInfo } from '../organization/org-info';
 declare let gtag: Function;
 
 @Injectable({
@@ -50,7 +51,8 @@ export class UserService {
     this.userInfoLoaded.next(user);
   }
   public OrgName = new BehaviorSubject<string>(null);
-
+  public OrgInfo=new BehaviorSubject<OrgInfo>(null);
+  public IsCheckOrgType:boolean=false;
   constructor(private http: HttpClient, public datepipe: DatePipe) { }
 
   signIn(signinInfo: SignInInfo) {
@@ -116,8 +118,16 @@ export class UserService {
     return localStorage.getItem("AuthToken");
   }
 
-  setIpaddress(ip: string) {
-    localStorage.setItem("ipaddress", ip);
+  setIpaddress() {
+    const publicIp = require('public-ip');
+    return new Promise((resolve, reject) => {
+      (async () => {
+        var ipAddress = await publicIp.v4();
+        localStorage.setItem("ipaddress", ipAddress);
+        resolve(ipAddress);
+      })();
+    });
+
   }
 
   getIpaddress() {
@@ -389,8 +399,8 @@ export class UserService {
     return this.http.get(this.userApiUrl + '/updateUserConnection');
   }
 
-  activateUser(userId, email) {
-    return this.http.get(this.userApiUrl + "/activateUser/?userId=" + userId + "&email=" + email);
+  activateUser(userId) {
+    return this.http.get(this.userApiUrl + "/activateUser/?userId=" + userId );
   }
 
   gaEventEmitter(eventName, eventCategory, eventLabel, eventAction, eventValue, Organization = "") {
@@ -449,5 +459,35 @@ decode(value:string) {
   return this.http.get(this.userApiUrl + "/decode/?value=" + value);
 }
 
+public verifyUserName(userName, orgId:number = 0) {
+  return this.http.get(this.userApiUrl + '/verifyUsername?userName=' + userName+ "&clinicalOrgId=" + orgId);
+}
+
+public getCountryCodeList(){
+  return this.http.get(this.userApiUrl + '/countryCodeList');
+}
+
+public getSuggestedUsername(firstName,lastName, orgId:number = 0){
+  return this.http.get(this.userApiUrl + '/suggestedUsername?firstName=' + firstName + "&lastName=" + lastName + "&clinicalOrgId=" + orgId);
+}
+
+public setActiveLogin(){
+  return this.http.get(this.userApiUrl + '/setActiveLogin');
+}
+
+public deleteActiveLogin(userId?){
+ // return this.http.delete(this.userApiUrl + '/deleteActiveLogin');
+  fetch(this.userApiUrl + "/deleteActiveLogin?userId=" + userId, {
+    method: "GET",
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+    },
+    keepalive: true
+  })
+}
+
+getToken(token: string) {
+  return this.http.get(this.userApiUrl + "/getToken/" + token);
+}
 
 }

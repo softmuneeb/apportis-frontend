@@ -1,19 +1,34 @@
 <div class="row page-header">
-  <div class="col-md-3 pad-top">
+  <div class="col-md-6 pad-top">
     <span>{{'Report' | translateOrgSpecific }}</span>
+  </div>
+  <div class="col-md-6 " style="text-align: right;" *ngIf="isSysAdmin">
+    <button class="btn btn-sm float-right btn-apportis-tertiary" style="width: 85px;" type="button" (click)="exportXL()"
+      [disabled]="(!reportData ||(reportData && reportData.length == 0)) && isSysAdmin">
+      <i class="fas fa-file-excel" style="color: #ffffff;"></i> {{'Export' | translateOrgSpecific}}</button>
   </div>
 </div>
 
 <div class="container mt-4">
   <div class="row">
-    <div class="col-md-3 form-group required ">
+    <div class=" form-group required  " [ngClass]="{'col-md-3': showDate,'col-md-4': !showDate}">
       <label class="control-label label-page">{{'Report' | translateOrgSpecific }}</label>
-      <ejs-dropdownlist (change)="onTextChange()" required #report="ngModel" name="report" [dataSource]='reportTypeList'
-        [fields]="{text: 'codeValue', value: 'codeId'}" [(ngModel)]="reportType"
+      <ejs-dropdownlist (change)="onTextChange($event.value)" required #report="ngModel" name="report"
+        [dataSource]='reportTypeList' [fields]="{text: 'codeValue', value: 'codeId'}" [(ngModel)]="reportType"
         [class.is-invalid]="report.invalid && report.touched" tabindex="1" style="font-size: 12px;"></ejs-dropdownlist>
     </div>
 
-    <div class="col-md-3 form-group required ">
+    <div class=" form-group " *ngIf="isSysAdmin" [ngClass]="{'col-md-3': showDate,'col-md-4': !showDate}">
+      <label class="control-label label-page">{{'Organization' | translateOrgSpecific }}</label>
+
+
+
+      <multi-select-dropdown #organization="ngModel" name="organization" [textField]="'clinicalOrgName'"
+        [dataSource]="orgList" [showSelectAll]="true" [(ngModel)]="clinicIds" [valueField]="'clinicalOrgId'"
+        tabindex="2"></multi-select-dropdown>
+    </div>
+
+    <div class="col-md-3 form-group required " *ngIf="!isSysAdmin">
       <label class="control-label label-page">{{'Clinic' | translateOrgSpecific }}</label>
       <ejs-dropdownlist *ngIf="reportType=='Appointment Types'" required #clinic="ngModel" name="clinic"
         [dataSource]='clinicList' [fields]="{text: 'clinicName', value: 'clinicId'}" [(ngModel)]="clinicId"
@@ -23,7 +38,7 @@
         [(ngModel)]="clinicIds" [valueField]="'clinicId'" [class.is-invalid]="clinics.invalid && clinics.touched"
         tabindex="2"></multi-select-dropdown>
     </div>
-    <div class="col-md-3 form-group required">
+    <div class=" form-group required col-md-3" *ngIf="showDate">
       <label class="control-label label-page">{{'From' | translateOrgSpecific }}</label>
       <div class="input-group">
         <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
@@ -35,7 +50,7 @@
       </div>
 
     </div>
-    <div class="col-md-3 form-group required">
+    <div class=" form-group required col-md-3" *ngIf="showDate">
       <label class="control-label label-page">{{'ToDateLabel' | translateOrgSpecific }}</label>
       <div class="input-group ">
         <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ded="bsDatepicker"
@@ -46,20 +61,241 @@
         </div>
       </div>
     </div>
+
+    <div class="col-md-3 form-group required " *ngIf="isSysAdmin && !showDate" style="padding-top: 5%;">
+      <button class="btn btn-sm btn-apportis-tertiary" [disabled]=" !reportType|| !startDate|| !endDate " type="submit"
+        (click)="onSubmit()" style="width: 90px;">{{'Submit' | translateOrgSpecific }}</button>
+    </div>
+
+
+  </div>
+  <div class="row">
+    <div [ngClass]="{'col-md-12': showDate,'col-md-8': !showDate}">
+      <div class="pt-3 pb-3" align="right">
+        <button *ngIf=" !isSysAdmin && (reportType==reporttypes.type_appointmenttype)"
+          class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicId || !reportType|| !startDate|| !endDate "
+          type="submit" (click)="onSubmit()">{{'Submit' |
+          translateOrgSpecific }}</button>
+        <button *ngIf="!isSysAdmin && (!reportType || reportType !=reporttypes.type_appointmenttype)"
+          class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicIds || !reportType|| !startDate|| !endDate "
+          type="submit" (click)="onSubmit()">{{'Submit' | translateOrgSpecific }}</button>
+        <button *ngIf="isSysAdmin && showDate" class="btn btn-sm btn-apportis-tertiary"
+          [disabled]=" !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">{{'Submit' |
+          translateOrgSpecific }}</button>
+      </div>
+    </div>
+
   </div>
 
-  <div class="pt-3 pb-3" align="right">
-    <button *ngIf="reportType==reporttypes.type_appointmenttype" class="btn btn-sm btn-apportis-tertiary"
-      [disabled]="!clinicId || !reportType|| !startDate|| !endDate " type="submit" (click)="onSubmit()">{{'Submit' |
-      translateOrgSpecific }}</button>
-    <button *ngIf="!reportType || reportType !=reporttypes.type_appointmenttype"
-      class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicIds || !reportType|| !startDate|| !endDate "
-      type="submit" (click)="onSubmit()">{{'Submit' | translateOrgSpecific }}</button>
-  </div>
 </div>
 
-<div style="display: block;" *ngIf="reportData ">
+<div style="display: block;" *ngIf="reportData && !isSysAdmin ">
   <canvas baseChart [datasets]="barChartData" [labels]="barChartLabels" [options]="barChartOptions"
     [plugins]="barChartPlugins" [legend]="barChartLegend" [chartType]="barChartType">
   </canvas>
+</div>
+<div class="container-fluid  tabel-uniform-style"
+  *ngIf="reportData && isSysAdmin && reportType==reporttypes.type_WaitingRoomCases ">
+
+  <table class="table table-striped table-sm ">
+    <thead>
+      <tr>
+        <th scope="col">{{'Organization' | translateOrgSpecific}}</th>
+        <th scope="col">{{'InQueue' | translateOrgSpecific}}</th>
+        <th scope="col">{{'Completed' | translateOrgSpecific}}</th>
+        <th scope="col">{{'CallDisconnected' | translateOrgSpecific}}</th>
+        <th scope="col">{{'Unattended' | translateOrgSpecific}}</th>
+        <th scope="col">{{'Left' | translateOrgSpecific}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let obj of reportData  | paginate: { itemsPerPage: 10, currentPage: currentpage }; index as i">
+        <td> {{obj.orgName}} </td>
+        <td><label> {{obj.queue ? obj.queue : 0}} </label>
+        <td><label> {{obj.completed ? obj.completed : 0}} </label>
+        </td>
+
+        <td><label> {{obj.calDisconnected ? obj.calDisconnected : 0}}</label>
+        </td>
+        <td><label> {{obj.unattended ? obj.unattended : 0}} </label>
+        </td>
+        <td><label> {{obj.left ? obj.left : 0}} </label>
+        </td>
+
+      </tr>
+    </tbody>
+  </table>
+
+  <div align="center" *ngIf="reportData && reportData.length == 0">
+    {{ 'NoRecordsFound' | translateOrgSpecific }}
+  </div>
+
+  <div style="text-align: right;" *ngIf="reportData && reportData.length > 0">
+    <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event">
+    </pagination-controls>
+  </div>
+
+</div>
+<div class="container-fluid  tabel-uniform-style" *ngIf="reportData && isSysAdmin && showAppointmentReport  ">
+
+  <table class="table table-striped table-sm ">
+    <thead>
+
+      <tr>
+        <th scope="col" style="width: 180px;">{{'Organization' | translateOrgSpecific}}</th>
+        <th scope="col">{{'Clinic' | translateOrgSpecific}}</th>
+        <th scope="col" *ngIf="!showAppointmentStatus">{{'Count' | translateOrgSpecific}}</th>
+        <th scope="col" *ngIf="showAppointmentStatus">{{'TotalRecords' | translateOrgSpecific}}</th>
+        <th scope="col" *ngIf="showAppointmentStatus">{{'Active' | translateOrgSpecific}}</th>
+        <th scope="col" *ngIf="showAppointmentStatus">{{'AutoCancelled' | translateOrgSpecific}}</th>
+        <th scope="col" *ngIf="showAppointmentStatus">{{'Cancelled' | translateOrgSpecific}}</th>
+        <th scope="col" *ngIf="showAppointmentStatus">{{'Completed' | translateOrgSpecific}}</th>
+        <th scope="col" *ngIf="showAppointmentStatus">{{'CallDisconnected' | translateOrgSpecific}}</th>
+
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let obj of reportData  | paginate: { itemsPerPage: 10, currentPage: currentpage }; index as i">
+        <td> {{obj.orgName}} </td>
+        <td><label> {{obj.clinicName}} </label>
+        </td>
+        <td><label> {{obj.count ? obj.count : 0}} </label>
+
+        </td>
+        <td *ngIf="showAppointmentStatus"><label> {{obj.active ? obj.active : 0}} </label>
+
+        </td>
+        <td *ngIf="showAppointmentStatus"><label> {{obj.autoCancelled ? obj.autoCancelled : 0}} </label>
+
+        </td>
+        <td *ngIf="showAppointmentStatus"><label> {{obj.cancelled ? obj.cancelled : 0}} </label>
+
+        </td>
+        <td *ngIf="showAppointmentStatus"><label> {{obj.completed ? obj.completed : 0}} </label>
+
+        </td>
+        <td *ngIf="showAppointmentStatus"><label> {{obj.disConnected ? obj.disConnected : 0}} </label>
+
+        </td>
+
+
+      </tr>
+    </tbody>
+  </table>
+
+  <div align="center" *ngIf="reportData && reportData.length == 0">
+    {{ 'NoRecordsFound' | translateOrgSpecific }}
+  </div>
+
+  <div style="text-align: right;" *ngIf="reportData && reportData.length > 0">
+    <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event">
+    </pagination-controls>
+  </div>
+
+</div>
+
+<div style="font-size: 11px !important;" class="container-fluid  tabel-uniform-style"
+  *ngIf="reportData && isSysAdmin && showUserTable">
+
+
+  <table class="table table-striped table-sm ">
+    <thead>
+      <tr>
+        <th scope="col" style="font-size: 11px !important;">{{'Organization' | translateOrgSpecific}}</th>
+        <th scope="col " style="font-size: 11px !important;">Org Admin</th>
+        <th scope="col" style="font-size: 11px !important;">Clinic Admin</th>
+        <th scope="col" style="font-size: 11px !important;">Loc Admin</th>
+        <th scope="col" style="font-size: 11px !important;">School Admin</th>
+        <th scope="col" style="font-size: 11px !important;">Clinician</th>
+        <th scope="col" style="font-size: 11px !important;">Case Manager</th>
+        <th scope="col" style="font-size: 11px !important;">Counselor</th>
+        <th scope="col" style="font-size: 11px !important;">{{'Social Worker' | translateOrgSpecific}}</th>
+        <th scope="col" style="font-size: 11px !important;">Client</th>
+        <th scope="col" style="font-size: 11px !important;">Participant</th>
+        <th scope="col" style="font-size: 11px !important;">Student</th>
+        <th scope="col" style="font-size: 11px !important;">Staff</th>
+        <th scope="col" style="font-size: 11px !important;">Family</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let obj of reportData  | paginate: { itemsPerPage: 10, currentPage: currentpage }; index as i">
+        <td> {{obj.orgName}} </td>
+        <td><label> {{obj.orgAdmin ? obj.orgAdmin : 0}} </label>
+        </td>
+        <td><label *ngIf="obj.clinicAdmin"> {{obj.clinicAdmin}} </label>
+          <label *ngIf="!obj.clinicAdmin && !obj.iscaa && !obj.isHosPitalOrScholl"> 0 </label>
+          <label *ngIf="!obj.clinicAdmin && (obj.iscaa || obj.isHosPitalOrScholl)"> NA </label>
+        </td>
+        <td><label *ngIf="obj.locationAdmin"> {{obj.locationAdmin}} </label>
+          <label *ngIf="!obj.locationAdmin && obj.iscaa "> 0 </label>
+          <label *ngIf="!obj.locationAdmin && !obj.iscaa "> NA </label>
+
+
+        </td>
+        <td><label *ngIf="obj.schoolAdmin"> {{obj.schoolAdmin}} </label>
+          <label *ngIf="!obj.schoolAdmin && obj.isHosPitalOrScholl && !iscaa"> 0 </label>
+          <label *ngIf="!obj.schoolAdmin && (obj.iscaa || !obj.isHosPitalOrScholl)"> NA </label>
+
+
+        </td>
+
+        <td><label *ngIf="obj.clinician"> {{obj.clinician}} </label>
+          <label *ngIf="!obj.clinician && !obj.iscaa && !obj.isHosPitalOrScholl "> 0 </label>
+          <label *ngIf="!obj.clinician && (obj.iscaa || obj.isHosPitalOrScholl) "> NA </label>
+
+        </td>
+        <td><label *ngIf="obj.caseManager"> {{obj.caseManager}} </label>
+          <label *ngIf="!obj.caseManager && obj.iscaa"> 0 </label>
+          <label *ngIf="!obj.caseManager && !obj.iscaa"> NA </label>
+
+        </td>
+        <td><label *ngIf="obj.counselor"> {{obj.counselor}} </label>
+          <label *ngIf="!obj.counselor && obj.isHosPitalOrScholl && !iscaa"> 0 </label>
+          <label *ngIf="!obj.counselor && (obj.iscaa || !obj.isHosPitalOrScholl)"> NA </label>
+
+
+        </td>
+        <td><label *ngIf="obj.socialWorker"> {{obj.socialWorker}} </label>
+          <label *ngIf="!obj.socialWorker && obj.isHosPitalOrScholl && !iscaa"> 0 </label>
+          <label *ngIf="!obj.socialWorker && (obj.iscaa || !obj.isHosPitalOrScholl)"> NA </label>
+
+        </td>
+        <td><label *ngIf="obj.client"> {{obj.client}} </label>
+          <label *ngIf="!obj.client && !obj.iscaa && !obj.isHosPitalOrScholl"> 0 </label>
+          <label *ngIf="!obj.client && (obj.iscaa || obj.isHosPitalOrScholl)"> NA </label>
+        </td>
+        <td><label *ngIf="obj.participant"> {{obj.participant}} </label>
+          <label *ngIf="!obj.participant && obj.iscaa"> 0 </label>
+          <label *ngIf="!obj.participant && !obj.iscaa"> NA </label>
+
+        </td>
+        <td><label *ngIf="obj.student"> {{obj.student}} </label>
+          <label *ngIf="!obj.student && obj.isHosPitalOrScholl && !iscaa"> 0 </label>
+          <label *ngIf="!obj.student && (obj.iscaa || !obj.isHosPitalOrScholl)"> NA </label>
+
+        </td>
+        <td><label *ngIf="obj.staff"> {{obj.staff}} </label>
+          <label *ngIf="!obj.staff && obj.isHosPitalOrScholl && !iscaa"> 0 </label>
+          <label *ngIf="!obj.staff && (obj.iscaa || !obj.isHosPitalOrScholl)"> NA </label>
+
+        </td>
+        <td><label *ngIf="obj.family"> {{obj.family}} </label>
+          <label *ngIf="!obj.family && obj.isHosPitalOrScholl && !iscaa"> 0 </label>
+          <label *ngIf="!obj.family && (obj.iscaa || !obj.isHosPitalOrScholl)"> NA </label>
+
+        </td>
+
+      </tr>
+    </tbody>
+  </table>
+
+  <div align="center" *ngIf="reportData && reportData.length == 0">
+    {{ 'NoRecordsFound' | translateOrgSpecific }}
+  </div>
+
+  <div style="text-align: right;" *ngIf="reportData && reportData.length > 0">
+    <pagination-controls (pageChange)="currentpage = $event" (pageBoundsCorrection)="currentpage = $event">
+    </pagination-controls>
+  </div>
+
 </div>

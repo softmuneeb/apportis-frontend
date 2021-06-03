@@ -1,0 +1,46 @@
+<div class="modal-header">
+    <h4 class="modal-title">
+        {{ 'DownloadUserImportTemplateFiles' | translateOrgSpecific }}
+    </h4>
+    <a><i class="fas fa-times closebtn" (click)="activeModal.dismiss()"></i></a>
+  </div>
+  <div class="modal-body">
+        <div class="container-fluid  tabel-uniform-style">
+            <table class="table table-striped table-sm">
+              <thead>
+                <tr>
+                  <th scope="col">{{'Role' | translateOrgSpecific}}</th>
+                  <th scope="col" style="width: 46%;">{{'SampleTemplate' | translateOrgSpecific}}</th>
+                 
+                </tr>
+              </thead>
+              <tbody>
+                 <tr
+                  *ngFor="let obj of roleList ">
+                  <td>
+                    {{obj.role_name}}
+                  </td>
+                  <td> 
+
+                    <a title="Download" class="grid-link mr-2"
+                    style="text-decoration: underline;   text-decoration-color: var(--background-primary);   color: var(--background-primary); font-size: 14px;"
+                    (click)=" downloadFile(obj)">
+                    {{obj.role_name }} .{{'XLSX' | translateOrgSpecific | lowercase}}
+                  </a>
+                  </td>
+                </tr> 
+              </tbody>
+            </table>
+    
+            
+    </div>
+  </div>
+  
+  <div class="modal-footer">
+    <div>
+      <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit">{{
+        'Close' | translateOrgSpecific }}</button>
+  
+     
+    </div>
+  </div>

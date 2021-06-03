@@ -29,16 +29,61 @@
             [class.is-invalid]="lastName.invalid && lastName.touched" style="width: 100%;">
         </div>
       </div>
+
+    <div class="row">
+      <div class="col-md-2 form-group required">
+          <label class="control-label label-page" for="userName">{{'UserName' | translateOrgSpecific
+              }}</label>
+      </div>
+      <div class="col-md-5 form-group required">
+          <input name="userName" type="text" required #userName="ngModel" (input)="onUsernameChange($event.target.value)" (keydown.space)="$event.preventDefault()"
+              class="form-control-theme textbox-height-class" id="userName" [(ngModel)]="userInfo.userName"
+              maxlength="20" [class.is-invalid]="userName.invalid && userName.touched" [disabled]="userId?'':null"
+              style="width: 100%;" />
+      </div>
+      <div class="col-md-5 col-hide-user" *ngIf="isShowBtn">
+        <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag"  type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
+        <button class="btn btn-sm btn-apportis-tertiary" style="margin-left: 10px;" type="submit" (click)="onSuggestUsername()" [disabled]="!userInfo.firstName || !userInfo.lastName">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
+      </div>
+  </div>
+
+<div class="row"  *ngIf="isShowBtn">
+  <div class="col-md-2 form-group  show-btn-user"></div>
+ 
+  <div class="col-md-7 form-group show-btn-user ">
+    <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag"  type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
+    <button class="btn btn-sm btn-apportis-tertiary" style="margin-left: 10px;" type="submit" (click)="onSuggestUsername()" [disabled]="!userInfo.firstName || !userInfo.lastName">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
+  </div>
+
+</div>
+
       <div class="row">
-        <div class="col-md-2 form-group required">
-          <label class="control-label label-page" for="email">{{ 'Email' | translateOrgSpecific }}</label>
+        <div class="col-md-2 form-group">
+          <label class="label-page either-one-label" for="email">{{ 'Email' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-5 form-group">
-          <input name="email" type="email" required #email="ngModel" class="form-control-theme textbox-height-class"
+          <input name="email" type="email" #email="ngModel" class="form-control-theme textbox-height-class" (keydown.space)="$event.preventDefault()"
             id="email" [(ngModel)]="userInfo.email" [pattern]="emailPattern"
-            [class.is-invalid]="email.invalid && email.touched" [disabled]="isEdit" style="width: 100%;">
+            [class.is-invalid]="email.invalid && email.touched" style="width: 100%;">
         </div>
       </div>
+     
+    <div class="row">
+      <div class="col-md-2 form-group">
+        <label for="phone" class="label-page either-one-label">{{'PhoneNumber' | translateOrgSpecific }}</label>
+      </div>
+      <div class="col-md-1 colmd1  form-group" >
+        <ejs-dropdownlist #phcode="ngModel" name="phcode" [dataSource]='countryPhCodeList'
+          [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="userInfo.countryCodeId"></ejs-dropdownlist>
+    </div>
+      <div class="col-md-4 form-group number-col">
+          <input name="phone" type="text" #phone="ngModel" class="form-control-theme textbox-height-class"
+              id="phone" [(ngModel)]="userInfo.phone " [class.is-invalid]="phone.invalid && phone.touched"
+              style="width: 100%;" maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+              [value]="userInfo.phone | tel">
+      </div>
+  </div>
+
       <div class="row">
         <div class="col-md-2 form-group required">
           <label class="control-label label-page" for="role" *ngIf="!isSystemAdmin">{{ 'DefaultRole' | translateOrgSpecific }}</label>
@@ -105,9 +150,12 @@
             <button class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit" routerLink="/app/user">{{ 'Cancel'
               | translateOrgSpecific }}</button>
             <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit" (click)="saveUser()"
-              [disabled]="!userForm.form.valid">{{ 'Save' | translateOrgSpecific }}</button>
+              [disabled]="!userForm.form.valid || (!userInfo.phone && !userInfo.email)">{{ 'Save' | translateOrgSpecific }}</button>
           </div>
         </div>
+      </div>
+      <div>
+        <label class="label-page" style="color: red;">#{{'EitherEmailOrPhone' | translateOrgSpecific}}</label>
       </div>
     </div>
   </form>

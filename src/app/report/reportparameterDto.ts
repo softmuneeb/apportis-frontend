@@ -3,5 +3,8 @@ export class ReportparameterDto {
     toDate: any;
     clinicIds: any[];
     clinicId: any;
+    orgIds: any[];
+    isdateCheck:boolean;
 
+    
 }

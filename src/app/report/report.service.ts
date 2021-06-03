@@ -50,5 +50,29 @@ export class ReportService {
   getCaseReportList(data) {
     return this.http.post(this.reportApiUrl + '/caseReportlist', data);
   }
+  getWaitingRoomReport(data) {
+    return this.http.post(this.reportApiUrl + '/sysAdmin/waitingRoomReport', data);
+  }
+  getActiveUserReport(data) {
+    return this.http.post(this.reportApiUrl + '/sysAdmin/getActiveUserReport', data);
+  }
+  getInActiveLogin(data) {
+    return this.http.post(this.reportApiUrl + '/sysAdmin/getInActiveLogin', data);
+  }
+
+  getActiveSessionsReport(data) {
+    return this.http.post(this.reportApiUrl + '/sysAdmin/getActiveSessionsReport', data);
+  }  
+  getActiveAppointment(data) {
+    return this.http.post(this.reportApiUrl + '/sysAdmin/getActiveAppointment', data);
+  }  
+  getAppointmentHistory(data) {
+    return this.http.post(this.reportApiUrl + '/sysAdmin/getAppointmentHistory', data);
+  }  
+
+  getOrganizationList(){
+    return this.http.get(this.reportApiUrl + '/orgList');
+  }
+  
 
 }

@@ -265,6 +265,7 @@ export class CaseManagementVideoComponent implements OnInit {
     
       signOut() {
         this.stopTimer();
+        this.userService.deleteActiveLogin(this.userService.CurrentUser.userId);
         this.apportisService.closeConenction();
         this.userService.CurrentUser = null;
         localStorage.clear();

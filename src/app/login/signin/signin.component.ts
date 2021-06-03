@@ -17,6 +17,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { OrgService } from 'src/app/organization/org.service';
 import { Title } from '@angular/platform-browser';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { OrgInfo } from 'src/app/organization/org-info';
 
 @Component({
   selector: 'app-signin',
@@ -49,7 +50,7 @@ export class SigninComponent implements OnInit {
   is_casemanagement: boolean = false;
   resourceFilePath: string;
   is_ohiounversity: boolean = false;
-
+  orgInfo: OrgInfo;
   constructor(private userService: UserService
     , private fb: FormBuilder
     , private router: Router
@@ -73,41 +74,56 @@ export class SigninComponent implements OnInit {
     else {
       this.themService.setActiveThem(Constants.Default);
       var cname = { "cname": this.url }
-      this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
-        this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
-        this.is_casemanagement = res.isCasemanagement;
-        if (this.is_casemanagement) {
-          this.Is_Caa = true;
-        }
-        this.resourceFilePath = res.resourceFilePath;
-        if (res.loginLogoHeight) {
-          this.logoHeight = res.loginLogoHeight;
-        }
-        if (res.loginLogoWidth) {
-          this.logoWidth = res.loginLogoWidth;
-        }
-        this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
-        this.orgName = res.clinicalOrgName;
-        if (res.clinicalOrgName == Constants.OhioUniversityOrgName)
-          this.is_ohiounversity = true;
-        this.userService.OrgName.next(this.orgName);
-        //redaing orgSpecific label json
-        this.readingJson(this.resourceFilePath);
-        if (res.isShowHelpNow == true) {
-          this.enableHelpnow = true;
-        }
-        else {
-          this.enableHelpnow = false
-        }
-      });
+      if (!this.userService.IsCheckOrgType) {
+        this.userService.IsCheckOrgType = true;
+        this.orgservice.checkorgansiationtype(cname).subscribe((res: OrgInfo) => {
+          this.checkOrganizationInfo(res);
+        });
+      } else {
+        this.userService.OrgInfo.subscribe(info => {
+          var isRead=false;
+          if(this.userService.getSessionItem(Constants.OrgSpecificResource))
+             isRead=true
+          if (info != undefined)
+            this.checkOrganizationInfo(info,isRead);
+        })
+      }
+
       this.signinForm = this.fb.group({
-        'email': new FormControl(this.signinInfo.email, [Validators.required, Validators.email]),
+        'username': new FormControl(this.signinInfo.username, [Validators.required]),
         'password': new FormControl(this.signinInfo.password, [Validators.required])
       })
     }
 
   }
-
+  checkOrganizationInfo(res: OrgInfo, isReadjson = false) {
+    this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
+    this.is_casemanagement = res.isCasemanagement;
+    if (this.is_casemanagement) {
+      this.Is_Caa = true;
+    }
+    this.resourceFilePath = res.resourceFilePath;
+    if (res.loginLogoHeight) {
+      this.logoHeight = res.loginLogoHeight;
+    }
+    if (res.loginLogoWidth) {
+      this.logoWidth = res.loginLogoWidth;
+    }
+    this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
+    this.orgName = res.clinicalOrgName;
+    if (res.clinicalOrgName == Constants.OhioUniversityOrgName)
+      this.is_ohiounversity = true;
+    this.userService.OrgName.next(this.orgName);
+    //redaing orgSpecific label json
+    if (!isReadjson)
+      this.readingJson(this.resourceFilePath);
+    if (res.isShowHelpNow == true) {
+      this.enableHelpnow = true;
+    }
+    else {
+      this.enableHelpnow = false
+    }
+  }
   public openPopup() {
     const dialogRef = this.dialog.open(SecretcodePopupComponent, {
       width: '25%',
@@ -252,22 +268,18 @@ export class SigninComponent implements OnInit {
   }
 
   public getIpAddress() {
-
-    this.http.get<{ ip: string }>(environment.ipaddress)
-      .subscribe(data => {
-        this.ipAddress = data.ip;
-        this.userService.setIpaddress(this.ipAddress);
-      })
-
-
-
+    this.userService.setIpaddress().then(ip => {
+      this.ipAddress = ip;
+    })
   }
 
   onSubmit() {
     this.submitted = true;
     if (this.signinForm.valid) {
-      this.signinInfo.email = this.signinForm.value.email;
+      this.signinInfo.username = this.signinForm.value.username;
       this.signinInfo.password = this.signinForm.value.password;
+      this.signinInfo.clinicalOrgId = this.orgId;
+      this.signinInfo.ipAddress = this.ipAddress;
       this.userService.signIn(this.signinInfo).subscribe((data: HttpResponse<any>) => {
         this.onSigninSuccess(data);
       }, ((err: HttpErrorResponse) => {
@@ -277,12 +289,10 @@ export class SigninComponent implements OnInit {
         else {
           this.onSignInFail();
         }
-
       })
       )
     }
     else {
-
       this.notifier.notify('error', 'Invalid username/password');
     }
   }

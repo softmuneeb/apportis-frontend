@@ -37,7 +37,7 @@
 
               <a role="button" data-toggle="collapse" [href]="'#collapse'+i" aria-expanded="true">
                 <!-- {{list.caseNumber}} - {{list.issuCgy}} - {{list.caseStatus}} -->
-                 {{list.issuCgy}} - {{list.caseStatus}}
+                {{list.issuCgy}} - {{list.caseStatus}}
 
                 <i class="fa fa-plus" style="float: right;" aria-hidden="true" data-toggle="collapse"></i>
               </a>
@@ -67,6 +67,10 @@
                   </div>
 
                   <br>
+                </div>
+
+                <div *ngIf="list.notesArray.length == 0">
+                  {{'NoRecordsFound' | translateOrgSpecific}}
                 </div>
               </div>
 

@@ -43,6 +43,7 @@ export class ClinicianProfileComponent implements OnInit {
   isClinician: boolean = false;
   roleName: string;
   orgType: string;
+  countryPhCodeList: any[] = [];
 
   constructor(private userService: UserService,
     private fb: FormBuilder,
@@ -57,6 +58,7 @@ export class ClinicianProfileComponent implements OnInit {
   ngOnInit() {
     //set title
     this.titleService.setTitle("Profile" + " | "+this.orgSpecificPipe.transform("PageTitle"));
+    this.getCountryCodeList();
     this.getClientAppointmentBook();
     this.initDefaultForm();
     this.userService.getUserProfileInfo().subscribe((result: any) => {
@@ -116,7 +118,9 @@ export class ClinicianProfileComponent implements OnInit {
     this.clinicianProfileform = this.fb.group({
       'firstname': new FormControl(this.userInfo.firstName, Validators.required),
       'lastname': new FormControl(this.userInfo.lastName, Validators.required),
-      'email': new FormControl(this.userInfo.email, [Validators.required, Validators.email]),
+      'userName' : new FormControl(this.userInfo.userName, Validators.required),
+      'email': new FormControl(this.userInfo.email, [Validators.email]),
+      'countryCodeId' : new FormControl(this.userInfo.countryCodeId ? this.userInfo.countryCodeId : this.countryPhCodeList[0].codeId),
       'phone': new FormControl(this.userInfo.phone),
       'address1': new FormControl(this.addressInfo.address1),
       'address2': new FormControl(this.addressInfo.address2),
@@ -135,7 +139,9 @@ export class ClinicianProfileComponent implements OnInit {
     this.clinicianProfileform = this.fb.group({
       'firstname': new FormControl('', Validators.required),
       'lastname': new FormControl('', Validators.required),
-      'email': new FormControl('', [Validators.required, Validators.email]),
+      'userName' : new FormControl('', Validators.required),
+      'email': new FormControl('', [Validators.email]),
+      'countryCodeId' : new FormControl(''),
       'phone': new FormControl(''),
       'address1': new FormControl(''),
       'address2': new FormControl(''),
@@ -156,7 +162,9 @@ export class ClinicianProfileComponent implements OnInit {
     this.userInfo.userId = 0;
     this.userInfo.firstName = this.clinicianProfileform.value.firstname;
     this.userInfo.lastName = this.clinicianProfileform.value.lastname;
+    this.userInfo.userName = this.clinicianProfileform.value.userName;
     this.userInfo.email = this.clinicianProfileform.value.email;
+    this.userInfo.countryCodeId = this.clinicianProfileform.value.countryCodeId;
     this.userInfo.phone = this.clinicianProfileform.value.phone;
     if (this.userInfo.phone != null && this.userInfo.phone != undefined) {
       let ph = this.userInfo.phone;
@@ -251,6 +259,17 @@ export class ClinicianProfileComponent implements OnInit {
 
   cancelDelete() {
     this.deleteConfirm = false;
+  }
+
+  getCountryCodeList(){
+    this.userService.getCountryCodeList().subscribe((data: any) => {
+      if(data.length){
+        this.countryPhCodeList = data;
+        this.clinicianProfileform.patchValue({
+          countryCodeId: data[0].codeId
+        });
+      }
+    })
   }
 
 }

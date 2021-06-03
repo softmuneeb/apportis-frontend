@@ -1,5 +1,5 @@
 <div class="row" style="margin-right:0px;margin-left:0px;">
-  <div class="offset-md-3 col-md-6 " style="margin-top: 1%">
+  <div class="offset-md-3 col-md-6 maindiv" style="margin-top: 1%">
 
     <div class="pt-5 pl-5 pr-5 bg-apportis-secondary">
       <div class="text-center mb-4" style="padding-bottom: .5rem;">
@@ -7,7 +7,7 @@
       </div>
 
       <form [formGroup]="signupForm" autocomplete="off">
-        <div class="signup-form-div" style="margin-left: 18%; margin-right: 18%;">
+        <div class="signup-form-div signup-margin">
           <div style="color: black; padding-bottom: 10px; font-size: 18px;">{{ 'Signup' | translateSignIn }} </div>
           <div class="form-group required">
             <label for="FirstName " class="control-label">{{ 'FirstName' | translateSignIn }}</label>
@@ -19,20 +19,44 @@
             <label for="LastName" class="control-label">{{ 'LastName' | translateSignIn }}</label>
             <input formControlName="lastName" name="LastName" type="text" class="form-control" id="LastName" required
               tabindex="2" [ngClass]="{ 'is-invalid': (f.lastName.touched||submitted)  && f.lastName.errors }">
-
           </div>
+
+          <div class="form-group required">
+            <label for="UserName" class="control-label">{{ 'UserName' | translateSignIn }}</label>
+            <input formControlName="userName" name="UserName" type="text" class="form-control" id="UserName" required (input)="onUsernameChange($event.target.value)" maxlength="20" (keydown.space)="$event.preventDefault()"
+              tabindex="3" [ngClass]="{ 'is-invalid': (f.userName.touched||submitted)  && f.userName.errors }">              
+          </div>
+
+          <div class="row">
+            <div class="col-md-12">
+              <div>
+                <button class="btn btn-sm btn-apportis-tertiary btn-mobile-view" style="margin-right: 10px;" [ngClass]="btnColorFlag"  type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
+                <button class="btn btn-sm btn-apportis-tertiary btn-mobile-view" type="submit" (click)="onSuggestUsername()" [disabled]="!signupForm.get('firstName').value || !signupForm.get('lastName').value">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group mt-3">
+            <label for="PhoneNumber" class="either-one-label">{{ 'PhoneNumber' | translateSignIn }}</label>
+            <div class="row">
+              <div class="col-md-4">
+                <ejs-dropdownlist [dataSource]='countryPhCodeList' [fields]="{text: 'value', value: 'codeId'}"
+                  formControlName="countryCodeId" tabindex="4">
+                </ejs-dropdownlist>
+              </div>
+              <div class="col-md-8">
+                <input formControlName="phoneNumber" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
+                [value]="signupForm.get('phoneNumber').value | tel" name="PhoneNumber" maxlength="12" type="text"
+                tabindex="5" class="form-control phn-mobile-view" id="PhoneNumber"
+                [ngClass]="{ 'is-invalid': (f.phoneNumber.touched||submitted)  && f.phoneNumber.errors }">
+              </div>
+            </div>           
+          </div>
+
           <div class="form-group">
-            <label for="PhoneNumber">{{ 'PhoneNumber' | translateSignIn }}</label>
-            <input formControlName="phoneNumber" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
-              [value]="signupForm.get('phoneNumber').value | tel" name="PhoneNumber" maxlength="12" type="text"
-              tabindex="3" class="form-control" id="PhoneNumber"
-              [ngClass]="{ 'is-invalid': (f.phoneNumber.touched||submitted)  && f.phoneNumber.errors }">
-          </div>
-
-          <div class="form-group required ">
-            <label class="control-label" for="email">{{ 'EmailAddress' | translateSignIn |titlecase }}</label>
-            <input formControlName="email" name="email" type="email" tabindex="4" class="form-control" id="email"
-              aria-describedby="emailHelp" required
+            <label class="control-label either-one-label" for="email">{{ 'EmailAddress' | translateSignIn |titlecase }}</label>
+            <input formControlName="email" name="email" type="email" tabindex="6" class="form-control" id="email" (keydown.space)="$event.preventDefault()"
+              aria-describedby="emailHelp" 
               [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }">
 
           </div>
@@ -41,7 +65,7 @@
 
             <div class="input-group">
               <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
-                formControlName="dob" tabindex="5" (bsValueChange)="onValueChange($event)" placement="top">
+                formControlName="dob" tabindex="7" (bsValueChange)="onValueChange($event)" placement="top">
 
               <div class="input-group-append cal-icon">
                 <i class="far fa-calendar-alt calenderIcon" (click)="d.toggle()"></i>
@@ -49,10 +73,14 @@
             </div>
           </div>
 
-          <button (click)="Next()" style="width:100%;display: inline-block;" [disabled]="signupForm.invalid"
-            class="btn btn-apportis-primary btn-block mb-3" tabindex="6">{{ 'Next' | translateSignIn }}</button>
+          <button (click)="Next()" style="width:100%;display: inline-block;" [disabled]="signupForm.invalid || (!signupForm.get('email').value && !signupForm.get('phoneNumber').value)"
+            class="btn btn-apportis-primary btn-block mb-3" tabindex="8">{{ 'Next' | translateSignIn }}</button>
           <div class="mb-3" align="center"> <a class="SignUpLabel" routerLink="/signin">{{ 'Cancel' | translateSignIn
               }}</a>
+          </div>
+
+          <div>
+            <label class="label-page" style="color: red;">#{{'EitherEmailOrPhoneSignup' | translateOrgSpecific}}</label>
           </div>
 
         </div>

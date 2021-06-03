@@ -82,6 +82,7 @@ export class TokenInterceptor implements HttpInterceptor {
   }
 
   public signOut() {
+    this.userService.deleteActiveLogin(this.userService.CurrentUser.userId);
     if (this.apportisHubservice != undefined && this.apportisHubservice.connection != undefined)
       this.apportisHubservice.closeConenction();
     this.userService.CurrentUser = null;

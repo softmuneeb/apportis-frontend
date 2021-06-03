@@ -88,4 +88,23 @@ height: calc(2em + .75rem + 2px) !important;
 
 }
   
-  
+
+
+
+ @media screen and (min-width: 760px) and (max-width: 1200px){
+  .colmd1    
+  {
+    flex: 0 0 32.333333% !important;
+    max-width: 32.333333% !important;
+  } 
+  .number-col{ 
+    flex: 0 0 37.333334% !important;
+    max-width: 37.333334% !important;
+  }
+  .col-md-7
+    {
+      flex: 0 0 69.666667%;
+      max-width: 69.666667%;  
+    }
+}
+

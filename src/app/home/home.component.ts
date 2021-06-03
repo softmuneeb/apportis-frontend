@@ -876,7 +876,7 @@ export class HomeComponent implements OnInit {
       })
     }
     else {
-      this.allMenuItems.push({ label: this.translateOrgSpecific.transform("Reports"), faIcon: 'fas fa-chart-bar', link: '/app/report/list', role: Role.OrgAdmin + Role.ClinicAdmin })
+      this.allMenuItems.push({ label: this.translateOrgSpecific.transform("Reports"), faIcon: 'fas fa-chart-bar', link: '/app/report/list', role: Role.OrgAdmin + Role.ClinicAdmin+Role.SysAdmin })
     }
     this.allMenuItems = this.allMenuItems.slice();
   }

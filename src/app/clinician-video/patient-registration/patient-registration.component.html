@@ -15,7 +15,7 @@
             <label class="control-label" for="firstName">{{'FirstName' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group required">
-            <input type="text" required formControlName="firstName" style="width: 100%;" class="form-control-theme" maxlength="200"
+            <input type="text" required formControlName="firstName" style="width: 100%;" class="form-control" maxlength="200"
               [ngClass]="{ 'is-invalid': (f.firstName.touched||submitted)  && f.firstName.errors }" />
           </div>
         </div>
@@ -24,32 +24,59 @@
             <label class="control-label" for="lastName">{{'LastName' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group required">
-            <input type="text" required formControlName="lastName" style="width: 100%;" class="form-control-theme" maxlength="200"
+            <input type="text" required formControlName="lastName" style="width: 100%;" class="form-control" maxlength="200"
               [ngClass]="{ 'is-invalid': (f.lastName.touched||submitted)  && f.lastName.errors }" />
           </div>
         </div>
       </div>
   
+      
       <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-12">
           <div class="required">
-            <label class="control-label" for="email">{{'Email' | translateOrgSpecific}}</label>
+            <label class="control-label" for="userName">{{'UserName' | translateOrgSpecific}}</label>
           </div>
-          <div class="form-group required">
-            <input type="email" required formControlName="email" style="width: 100%;" class="form-control-theme" [pattern]="emailPattern"
+          <div class="row">
+            <div class="col-md-6">
+              <input type="text" required formControlName="userName" style="width: 100%;margin-bottom: 10px;" class="form-control" (input)="onUsernameChange($event.target.value)" maxlength="20" (keydown.space)="$event.preventDefault()"
+              [ngClass]="{ 'is-invalid': (f.userName.touched||submitted)  && f.userName.errors }" />
+            </div>
+            <div class="col-md-6">
+              <button class="btn btn-sm btn-apportis-tertiary" [ngClass]="btnColorFlag" type="submit" (click)="onVerifyUsername()">{{ userNameBtnLabel }}</button>
+              <button class="btn btn-sm btn-apportis-tertiary" style="margin-left: 10px;" type="submit" (click)="onSuggestUsername()" [disabled]="!patientRegisterform.get('firstName').value || !patientRegisterform.get('lastName').value">{{ 'SuggestBtnLabel' | translateOrgSpecific }}</button>
+            </div>            
+          </div>          
+        </div> 
+      </div>
+
+
+      <div class="row" style="margin-top: 10px;">        
+        <div class="col-md-6">
+          <div>
+            <label class="control-label either-one-label" for="email">{{'Email' | translateOrgSpecific}}</label>
+          </div>
+          <div class="form-group">
+            <input type="email" formControlName="email" style="width: 100%;" class="form-control" [pattern]="emailPattern" (keydown.space)="$event.preventDefault()"
               [ngClass]="{ 'is-invalid': (f.email.touched||submitted)  && f.email.errors }" />
           </div>
         </div>
-  
+
         <div class="col-md-6">
           <div>
-            <label for="phone">{{'Phone' | translateOrgSpecific}}</label>
+            <label for="phone" class="either-one-label">{{'Phone' | translateOrgSpecific}}</label>
           </div>
-          <div class="form-group">
-            <input type="text" [value]="patientRegisterform.get('phone').value | tel" formControlName="phone" style="width: 100%;" maxlength="12"
-             pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme" id="phone">
-          </div>
-        </div>
+          <div class="row">
+            <div class="col-md-4 form-group">
+              <ejs-dropdownlist [dataSource]='countryPhCodeList' [fields]="{text: 'value', value: 'codeId'}"
+              formControlName="countryCodeId" >
+            </ejs-dropdownlist>
+            </div>
+            <div class="col-md-8 form-group">
+              <input type="text" [value]="patientRegisterform.get('phone').value | tel" formControlName="phone" style="width: 100%;" maxlength="12"
+               pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control" id="phone">
+            </div>
+          </div>          
+        </div>  
       </div>
   
       <div class="row">
@@ -58,7 +85,7 @@
             <label for="address1">{{'Address1' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group">
-            <input type="text" formControlName="address1" style="width: 100%;" class="form-control-theme" id="address1">
+            <input type="text" formControlName="address1" style="width: 100%;" class="form-control" id="address1">
           </div>
         </div>
   
@@ -67,7 +94,7 @@
             <label for="address2">{{'Address2' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group">
-            <input type="text" formControlName="address2" style="width: 100%;" class="form-control-theme" id="address2">
+            <input type="text" formControlName="address2" style="width: 100%;" class="form-control" id="address2">
           </div>
         </div>
       </div>
@@ -78,7 +105,7 @@
             <label for="city">{{'City' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group">
-            <input type="text" formControlName="city" style="width: 100%;" class="form-control-theme" id="city">
+            <input type="text" formControlName="city" style="width: 100%;" class="form-control" id="city">
           </div>
         </div>
         <div class="col-md-6">
@@ -86,7 +113,7 @@
             <label for="state">{{'State' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group">
-            <input type="text" formControlName="state" style="width: 100%;" class="form-control-theme" id="state">
+            <input type="text" formControlName="state" style="width: 100%;" class="form-control" id="state">
           </div>
         </div>
       </div>
@@ -97,7 +124,7 @@
             <label for="zip">{{'Zipcode' | translateOrgSpecific}}</label>
           </div>
           <div class="form-group">
-            <input type="text" formControlName="zip" minlength="5" maxlength="5" pattern="\d*"  style="width: 100%;" class="form-control-theme" id="zip">
+            <input type="text" formControlName="zip" minlength="5" maxlength="5" pattern="\d*"  style="width: 100%;" class="form-control" id="zip">
           </div>
         </div>
       </div>
@@ -105,9 +132,14 @@
       <div>
         <div>
           <button style="width:80px;margin-top: 10px;float:right;" class="btn btn-apportis-tertiary btn-sm mb-3"
-            (click)="savePatient(); " [disabled]="patientRegisterform.invalid">{{'Save' | translateOrgSpecific}}</button>
+            (click)="savePatient(); " [disabled]="patientRegisterform.invalid || (!patientRegisterform.get('email').value && !patientRegisterform.get('phone').value)">{{'Save' | translateOrgSpecific}}</button>
         </div>
       </div>
+      
+      <div>
+        <label class="label-page" style="color: red;">#{{'EitherEmailOrPhone' | translateOrgSpecific}}</label>
+      </div>
+
   
     </form>
   </div>

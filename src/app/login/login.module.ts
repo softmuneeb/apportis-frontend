@@ -15,6 +15,7 @@ import { SignupComponent } from './signup/signup.component';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { SignupCaseQuestionAnswerComponent } from './signup-case-question-answer/signup-case-question-answer.component';
 import { RouterModule } from '@angular/router';
+import { PasswordComponent } from './password/password.component';
 
 @NgModule({
     declarations: [
@@ -25,7 +26,8 @@ import { RouterModule } from '@angular/router';
         SecretcodePopupComponent,
         ErrorPageComponent,
         SignupComponent,
-        SignupCaseQuestionAnswerComponent
+        SignupCaseQuestionAnswerComponent,
+        PasswordComponent
     ],
     imports: [
         CommonModule,

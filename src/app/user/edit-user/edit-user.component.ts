@@ -11,6 +11,7 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Constants } from 'src/app/app.constants';
 import { Title } from '@angular/platform-browser';
+import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 
 @Component({
   selector: 'edit-user',
@@ -34,7 +35,7 @@ export class EditUserComponent implements OnInit {
   showIsClientBook: boolean = false;
   isClientAppointmentBook: boolean = false;
   showClientBook_org: boolean = false;
-  userId: any;
+  userId: any = 0;
   isSocialWorker: boolean = false;
   filterRoleList: RoleInfo[] = [];
   orgAdminRoleId: number;
@@ -44,8 +45,12 @@ export class EditUserComponent implements OnInit {
   isSystemAdmin:boolean=false;
   StudentName:string=this.orgSpecificPipe.transform("Client");
   showStudentTextbox:boolean=false;
+  userNameBtnLabel: string = this.orgSpecificPipe.transform("VerifyAvailability");
+  countryPhCodeList: any[] = [];
+  btnColorFlag: string = Constants.VerifyUserName;
+  isShowBtn: boolean = false;
 
-  constructor(private adminService: AdminService, private router: Router,
+  constructor(private adminService: AdminService, private router: Router, private tel: TelPipe,
     private patientService: PatientService, private userService: UserService,
     private orgSpecificPipe: TranslateOrgSpecificPipe, private titleService: Title,
     private route: ActivatedRoute, private notifier: NotifierService) { }
@@ -53,11 +58,10 @@ export class EditUserComponent implements OnInit {
   ngOnInit() {
     //set title
     this.titleService.setTitle(this.orgSpecificPipe.transform("Users") + " | "+this.orgSpecificPipe.transform("PageTitle"));
-
+    this.getCountryCodeList();
     this.getApplicationRole();
     this.getUserTimezone();
     this.getClientAppointmentBook();
-
   
   }
 
@@ -84,15 +88,19 @@ export class EditUserComponent implements OnInit {
         if( (data['user']['roleName']) == Role.Patient ){
           this.showStudentTextbox=true;
           this.roleList  =  this.roleList.filter(obj => (obj.role_name == this.orgSpecificPipe.transform(Role.Clinician)  ||  obj.role_name == this.orgSpecificPipe.transform(Role.CaseManager)));
-
-
         }
         else{
           this.showStudentTextbox=false;
         }
         this.userInfo.firstName = data['user']['firstName'];
         this.userInfo.lastName = data['user']['lastName'];
+        this.userInfo.userName = data['user']['userName'];
         this.userInfo.email = data['user']['email'];
+        this.userInfo.phone = this.tel.transform(data['user']['phone']);
+        if(data['user']['countryCodeId'])
+        {
+          this.userInfo.countryCodeId = data['user']['countryCodeId'];
+        }
         this.userInfo.roleId = data['user']['roleId'];
         this.userInfo.roleName = data['user']['roleName'];
         this.userInfo.apportisUserId = data['user']['apportisUserId'];
@@ -100,11 +108,11 @@ export class EditUserComponent implements OnInit {
         this.userInfo.timeZone = data['user']['timeZone'];
         this.userInfo.license = data['user']['license'];
         this.isClientAppointmentBook = data['user']['isClientAppointmentBook'];
-        this.userInfo.secondaryRoles=data['user']['secondaryRoles']
+        this.userInfo.secondaryRoles=data['user']['secondaryRoles'];
         this.showRoleSelect();
         this.onChange( this.userInfo.secondaryRoles);
       }
-    )
+    );
   }
 
   getApplicationRole() {
@@ -131,6 +139,9 @@ export class EditUserComponent implements OnInit {
           if (param['user-id']) {
             this.getUser(param['user-id']);
             this.userId = param['user-id'];
+          }
+          else{
+            this.isShowBtn = true;
           }
         });
       }
@@ -213,35 +224,43 @@ export class EditUserComponent implements OnInit {
   }
 
   saveUser() {
-    if (this.isClinician == true || this.isSocialWorker == true) {
-      this.userInfo.isClientAppointmentBook = this.isClientAppointmentBook;
-    }
-
-    if (this.userId > 0) {
-      if (this.isClinician || this.isSocialWorker) {
-        this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {
-          if (clinicsdata == "") {
-            this.userService.checkUnmappedClinicianWithPatient(this.userId, this.userInfo.clinics).subscribe((data: any) => {
-              if (data == "") {
-                this.saveUserConfirm();
-              }
-              else {
-                this.notifier.notify('error', this.orgSpecificPipe.transform("UnmapClinicsWithMappedPatientErrorMessage") + ' ' + data + '');
-              }
-            })
-          }
-          else {
-            this.notifier.notify('error', this.orgSpecificPipe.transform("UnmapClinicsWithMappedAppointmentErrorMessage") + ' ' + clinicsdata + '');
-          }
-        });
+    if(this.userInfo.userName.trim().length>0){
+      this.userInfo.userName = this.userInfo.userName.trim();
+      if (this.isClinician == true || this.isSocialWorker == true) {
+        this.userInfo.isClientAppointmentBook = this.isClientAppointmentBook;
+      }
+      if (this.userInfo.phone != null && this.userInfo.phone != undefined) {
+        let ph = this.userInfo.phone;
+        ph = ph.split('-').join('');
+        this.userInfo.phone = ph;
+      }
+      if (this.userId > 0) {
+        if (this.isClinician || this.isSocialWorker) {
+          this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {
+            if (clinicsdata == "") {
+              this.userService.checkUnmappedClinicianWithPatient(this.userId, this.userInfo.clinics).subscribe((data: any) => {
+                if (data == "") {
+                  this.saveUserConfirm();
+                }
+                else {
+                  this.notifier.notify('error', this.orgSpecificPipe.transform("UnmapClinicsWithMappedPatientErrorMessage") + ' ' + data + '');
+                }
+              })
+            }
+            else {
+              this.notifier.notify('error', this.orgSpecificPipe.transform("UnmapClinicsWithMappedAppointmentErrorMessage") + ' ' + clinicsdata + '');
+            }
+          });
+        }
+        else {
+          this.saveUserConfirm();
+        }
       }
       else {
         this.saveUserConfirm();
       }
     }
-    else {
-      this.saveUserConfirm();
-    }
+    
   }
 
   saveUserConfirm() {
@@ -252,7 +271,7 @@ export class EditUserComponent implements OnInit {
           this.router.navigate(["/app/user"])
         }
         else {
-          this.notifier.notify('error', this.orgSpecificPipe.transform("EmailAlreadyExists"));
+          this.notifier.notify('error', this.orgSpecificPipe.transform("UsernameAlreadyExists"));
         }
       });
   }
@@ -315,7 +334,44 @@ export class EditUserComponent implements OnInit {
     }
   }
 
+  onVerifyUsername(){
+    if(this.userInfo.userName && this.userInfo.userName.trim() != ""){
+      this.userService.verifyUserName(this.userInfo.userName.trim()).subscribe((data: any) => {
+        if(data == true){
+            this.userNameBtnLabel = this.orgSpecificPipe.transform("InvalidUsername");
+            this.btnColorFlag = Constants.InvalidUserName;
+        }
+        else{
+            this.userNameBtnLabel = this.orgSpecificPipe.transform("ValidUserName");
+            this.btnColorFlag = Constants.ValidUserName;
+        }
+    })
+    }
+}
 
+
+getCountryCodeList(){
+  this.userService.getCountryCodeList().subscribe((data: any) => {
+    if(data.length){
+      this.countryPhCodeList = data;
+        this.userInfo.countryCodeId = data[0].codeId;
+    }
+  })
+}
+
+onSuggestUsername(){
+  if(this.userInfo.firstName && this.userInfo.firstName.trim() != "" && this.userInfo.lastName && this.userInfo.lastName.trim() != ""){
+    this.userService.getSuggestedUsername(this.userInfo.firstName.trim(),this.userInfo.lastName.trim()).subscribe((data: any) => {
+      this.userInfo.userName = data.username;
+    })
+  }
+}
+
+onUsernameChange(value){
+  this.btnColorFlag = Constants.VerifyUserName;
+  this.userNameBtnLabel = this.orgSpecificPipe.transform("VerifyAvailability");
+  this.userInfo.userName = value.replace(/\s/g, "");
+}
 
 }
 

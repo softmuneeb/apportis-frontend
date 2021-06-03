@@ -55,6 +55,8 @@ export class EditProfileComponent implements OnInit {
   fullName: string;
   age: string;
   delete_content_name: string;
+  countryPhCodeList: any[] = [];
+  emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
   constructor(private resourceService: ResourcesService
     , private modalService: NgbModal
@@ -68,7 +70,8 @@ export class EditProfileComponent implements OnInit {
 
   ngOnInit() {
     //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("EditProfile") + " | "+this.translateOrgSpecific.transform("PageTitle"));
+    this.titleService.setTitle(this.translateOrgSpecific.transform("EditProfile") + " | " + this.translateOrgSpecific.transform("PageTitle"));
+    this.getCountryCodeList();
     this.route.params.subscribe(param => {
       if (param['id']) {
         if (param['type']) {
@@ -118,7 +121,11 @@ export class EditProfileComponent implements OnInit {
       if (result) {
         this.userInfo.firstName = result.firstName;
         this.userInfo.lastName = result.lastName;
+        this.userInfo.userName = result.userName;
         this.userInfo.email = result.email;
+        if (result.countryCodeId > 0) {
+          this.userInfo.countryCodeId = result.countryCodeId;
+        }
         this.userInfo.phone = this.tel.transform(result.phoneNumber);
         this.fullName = result.firstName + " " + result.lastName;
         this.age = result.age;
@@ -139,6 +146,7 @@ export class EditProfileComponent implements OnInit {
     this.userService.DefaultCaseAnswerAndQuestion(this.Defaultcaseid).subscribe((result: any) => {
       if (result) {
         this.newCaseQuestions = result;
+        this.question_answer = [];
 
         //  Below foreach for save allready answered questions to question_answer array  
         //elementanswer== 0 means ,question have multipile answers(checkbox type)
@@ -308,7 +316,9 @@ export class EditProfileComponent implements OnInit {
   getGeneralAnswerList() {
     this.userService.getGeneralQuestionAndAnswer(this.userId).subscribe((data: any) => {
       if (data) {
+
         this.GeneralQuestions = data;
+        this.general_question_answer = [];
         if (this.newCaseQuestions.length > 0) {
           this.is_general_answered = true;
         }
@@ -547,4 +557,14 @@ export class EditProfileComponent implements OnInit {
       this.getLibraryDocsList();
     });
   }
+
+  getCountryCodeList() {
+    this.userService.getCountryCodeList().subscribe((data: any) => {
+      if (data.length) {
+        this.countryPhCodeList = data;
+        this.userInfo.countryCodeId = data[0].codeId;
+      }
+    })
+  }
+
 }

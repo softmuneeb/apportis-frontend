@@ -23,7 +23,7 @@ export class PatientListComponent implements OnInit {
   delete_content_name: string;
   public clinicList: any[] = [];
   public patients: any[] = [];
-  public inactivePatients: any[] =[];
+  public inactivePatients: any[] = [];
   public patientName: string = '';
   public clinicId: number = 0;
   public patientNote: any = [];
@@ -44,10 +44,10 @@ export class PatientListComponent implements OnInit {
   ClientLabel: string = this.translateOrgSpecific.transform("Client");
   ClinicianLabel: string = this.translateOrgSpecific.transform("Clinician");
   isCaseManagement: boolean = false;
-  nameToResentInvitation:string;
+  nameToResentInvitation: string;
   is_ActivePatientlist: boolean = true;
   selectAll: boolean = false;
-  invitationResendList: any[] =[];
+  invitationResendList: any[] = [];
 
   constructor(
     private adminService: AdminService
@@ -60,11 +60,11 @@ export class PatientListComponent implements OnInit {
     , private translateOrgSpecific: TranslateOrgSpecificPipe
     , public datepipe: DatePipe
     , private titleService: Title) { }
-    
-    
+
+
   ngOnInit(): void {
     //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("Clients") + " | "+this.translateOrgSpecific.transform("PageTitle"));
+    this.titleService.setTitle(this.translateOrgSpecific.transform("Clients") + " | " + this.translateOrgSpecific.transform("PageTitle"));
 
     this.getUserdetails();
     this.loadClinics();
@@ -95,16 +95,16 @@ export class PatientListComponent implements OnInit {
         if (element.lastName.length > 35) {
           element.lastName = element.lastName.substring(0, 35);
         }
-        if(element.secondaryRoleList.length>0){
+        if (element.secondaryRoleList.length > 0) {
 
-          element.secondaryRolesNamejoined =this.translateOrgSpecific.transform("Client")+","+ this.translateOrgSpecific.transform(element.secondaryRoleList[0].role_name)
+          element.secondaryRolesNamejoined = this.translateOrgSpecific.transform("Client") + "," + this.translateOrgSpecific.transform(element.secondaryRoleList[0].role_name)
         }
-        else{
+        else {
           element.secondaryRolesNamejoined = this.translateOrgSpecific.transform("Client")
 
         }
 
-        
+
       });
     });
   }
@@ -184,7 +184,7 @@ export class PatientListComponent implements OnInit {
     this.patientService.deletePatient(this.itemTobeDeleted.patientId).subscribe(
       (data: any) => {
         if (data.status == Constants.Success) {
-          if(this.is_ActivePatientlist){
+          if (this.is_ActivePatientlist) {
             this.loadPatients();
           }
           else {
@@ -229,7 +229,7 @@ export class PatientListComponent implements OnInit {
     this.resendInvitationConfirm = true;
   }
 
-  
+
 
   cancelResend() {
     this.resendInvitationConfirm = false;
@@ -237,12 +237,16 @@ export class PatientListComponent implements OnInit {
 
   resend() {
     let resendData: any[] = [];
-    this.invitationResendList.forEach(element => {      
-      resendData.push({apportisUserId: element.patientId,firstName: element.firstName, email: element.email})
+    this.invitationResendList.forEach(element => {
+      resendData.push({ apportisUserId: element.patientId, firstName: element.firstName, userName: element.userName, email: element.email, phone: element.phone, countryCodeValue: element.countryCodeValue })
     });
     this.userService.resendMultipleInvitation(resendData).subscribe(
       (data: any) => {
-        this.loadInactivePatients();
+        this.inactivePatients.forEach(element => {
+          element.checked = false;
+        });
+
+
         if (data.status) {
           this.notifier.notify('success', this.translateOrgSpecific.transform("ResendInvitation"))
         }
@@ -422,7 +426,7 @@ export class PatientListComponent implements OnInit {
   }
 
   getpatientList() {
-    if(this.is_ActivePatientlist){
+    if (this.is_ActivePatientlist) {
       this.loadPatients();
     }
     else {
@@ -457,12 +461,12 @@ export class PatientListComponent implements OnInit {
           if (element.lastName.length > 35) {
             element.lastName = element.lastName.substring(0, 35);
           }
-          if(element.secondaryRoleList.length>0){
+          if (element.secondaryRoleList.length > 0) {
 
-            element.secondaryRolesNamejoined = this.translateOrgSpecific.transform("Client") + ", "+ this.translateOrgSpecific.transform(element.secondaryRoleList[0].role_name)
+            element.secondaryRolesNamejoined = this.translateOrgSpecific.transform("Client") + ", " + this.translateOrgSpecific.transform(element.secondaryRoleList[0].role_name)
 
           }
-          else{
+          else {
             element.secondaryRolesNamejoined = this.translateOrgSpecific.transform("Client")
 
           }
@@ -473,7 +477,7 @@ export class PatientListComponent implements OnInit {
     });
   }
 
-  checkBoxClick(data){
+  checkBoxClick(data) {
     var totalSelected = 0;
     this.inactivePatients.forEach(element => {
       if (element.checked) {

@@ -19,6 +19,7 @@
         </div>
       </div>
 
+
       <div class="row ">
         <div class="col-md-4 form-group  required">
           <label class="control-label label-page">{{ 'File' | translateOrgSpecific }}</label>
@@ -40,7 +41,9 @@
               {{ 'BulkDataSupportOnly5Mb' | translateOrgSpecific }}
 
             </label>
+
           </div>
+        
         </div>
 
       </div>
@@ -56,6 +59,4 @@
     <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
       [disabled]="!uploadFor  || !docUrl" (click)="saveUploadInfo(); ">{{ 'Submit' | translateOrgSpecific }}</button>
   </div>
-
-
 </div>

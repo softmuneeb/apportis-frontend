@@ -16,13 +16,28 @@
 </div>
 
 <div class="container-fluid">
+  <div class="row">
+    <div class="col-md-6">
+      <div style="padding-top: 0.8rem;padding-left:15px;">
+        <a title="Download User Import Template Files" class="grid-link mr-2"
+        style="text-decoration: underline;   text-decoration-color: var(--background-primary);   color: var(--background-primary); font-size: 14px;"
+        (click)=" openSampleTemplatePopup()">
+        {{ 'DownloadUserImportTemplateFiles' | translateOrgSpecific }}
+      </a>
+      </div>
+    
+    </div>
+<div class="col-md-6">
   <div class=" search-box-align">
     <div class="input-icons">
       <i class="fas fa-search icon-padding "></i>
-      <input class="search-txt-box form-control  " type="text" style="width: 45%;" [(ngModel)]="searchText"
+      <input class="search-txt-box form-control  " type="text" style="width: 90%;" [(ngModel)]="searchText"
         autocomplete="true">
     </div>
   </div>
+</div>
+  </div>
+ 
   <div class="row">
     <div class="col-md-12 ">
       <div class="container-fluid  tabel-uniform-style">
