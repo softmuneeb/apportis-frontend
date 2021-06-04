@@ -469,7 +469,8 @@ export class UserService {
   }
 
   public getSuggestedUsername(firstName, lastName, orgId: number = 0) {
-    return this.http.get(this.userApiUrl + '/suggestedUsername?firstName=' + firstName + '&lastName=' + lastName + '&clinicalOrgId=' + orgId);
+    return this.http.get(this.userApiUrl + '/suggestedUsername?firstName=' + firstName +
+     '&lastName=' + lastName + '&clinicalOrgId=' + orgId);
   }
 
   public setActiveLogin() {

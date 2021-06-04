@@ -14,7 +14,7 @@ import { Title } from '@angular/platform-browser';
 import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 
 @Component({
-  selector: 'edit-user',
+  selector: 'app-edit-user',
   templateUrl: './edit-user.component.html',
   styleUrls: ['./edit-user.component.css']
 })
@@ -86,7 +86,9 @@ export class EditUserComponent implements OnInit {
       (data: any) => {
         if ((data['user']['roleName']) == Role.Patient) {
           this.showStudentTextbox = true;
-          this.roleList = this.roleList.filter(obj => (obj.role_name == this.orgSpecificPipe.transform(Role.Clinician) || obj.role_name == this.orgSpecificPipe.transform(Role.CaseManager)));
+          this.roleList = this.roleList.filter(obj => (obj.role_name ==
+                        this.orgSpecificPipe.transform(Role.Clinician) || obj.role_name ==
+                        this.orgSpecificPipe.transform(Role.CaseManager)));
         } else {
           this.showStudentTextbox = false;
         }
@@ -178,7 +180,8 @@ export class EditUserComponent implements OnInit {
           this.showLicenceField = false;
         }
       );
-    } else if (strRoleName == this.orgSpecificPipe.transform(Role.Clinician) || strRoleName == this.orgSpecificPipe.transform(Role.SocialWorker)) {
+    } else if (strRoleName == this.orgSpecificPipe.transform(Role.Clinician) ||
+              strRoleName == this.orgSpecificPipe.transform(Role.SocialWorker)) {
       this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;
@@ -238,7 +241,8 @@ export class EditUserComponent implements OnInit {
                 }
               });
             } else {
-              this.notifier.notify('error', this.orgSpecificPipe.transform('UnmapClinicsWithMappedAppointmentErrorMessage') + ' ' + clinicsdata + '');
+              this.notifier.notify('error', this.orgSpecificPipe.transform('UnmapClinicsWithMappedAppointmentErrorMessage') + ' '
+               + clinicsdata + '');
             }
           });
         } else {
@@ -291,7 +295,7 @@ export class EditUserComponent implements OnInit {
             } else if (this.ClinicianRoleId == obj || this.socialWorkerRoleId == obj) {
               this.isClinician = true;
               this.isSocialWorker = true;
-              const filter = this.clinicList.filter(obj => (obj.isClientAppointmentBook == true));
+              const filter = this.clinicList.filter(filt => (filt.isClientAppointmentBook == true));
               if (filter.length) {
                 this.showIsClientBook = true;
               }

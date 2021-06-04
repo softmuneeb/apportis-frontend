@@ -62,8 +62,12 @@ export class ProfileComponent implements OnInit {
       }
       this.userInfo = result.userInfo;
       this.familyRelationList = this.userInfo.relationDetail;
-      this.isClinician = this.userInfo.roleName == Role.CaseManager ? true : false || this.userInfo.roleName == Role.Clinician ? true : false;  // return true Clinician or Case manger Role
-      this.isPatient = this.userInfo.roleName == Role.Patient ? true : false || this.userInfo.roleName == Role.Participants ? true : false; // return true Patient or ParticipantRole Role
+      this.isClinician = this.userInfo.roleName == Role.CaseManager ? true : false ||
+        this.userInfo.roleName == Role.Clinician ? true : false;
+      // return true Clinician or Case manger Role
+      this.isPatient = this.userInfo.roleName == Role.Patient ? true : false ||
+        this.userInfo.roleName == Role.Participants ? true : false;
+      // return true Patient or ParticipantRole Role
       this.addressInfo = result.addressInfo;
       if (this.addressInfo.zip != null && this.addressInfo.zip != undefined && this.addressInfo.zip.length > 5) {
         this.addressInfo.zip = this.addressInfo.zip.substring(0, 5);

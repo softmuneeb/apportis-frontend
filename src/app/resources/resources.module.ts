@@ -28,9 +28,9 @@ import { resourceRoutes } from './resources.routing';
     ResourcesListComponent,
 
   ],
-  bootstrap: [ResourcesListComponent,],
+  bootstrap: [ResourcesListComponent],
   providers: [ResourceSearchfilterPipe],
-  entryComponents: [AddResourcesComponent,]
+  entryComponents: [AddResourcesComponent]
 
 })
 export class ResourcesModule { }

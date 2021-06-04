@@ -11,28 +11,28 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 export class SchedulePopupComponent implements OnInit {
     @Input() public data;
     public isExist: boolean;
-    public sun: boolean = false;
-    public mon: boolean = false;
-    public tue: boolean = false;
-    public wed: boolean = false;
-    public thu: boolean = false;
-    public fri: boolean = false;
-    public sat: boolean = false;
+    public sun = false;
+    public mon = false;
+    public tue = false;
+    public wed = false;
+    public thu = false;
+    public fri = false;
+    public sat = false;
     public times = [];
     public endTimes;
     public startTime;
     public endTime;
-    public hideWeekDays: boolean = false;
+    public hideWeekDays = false;
     private eventId: number;
-    public showMessage: boolean = false;
-    public showOverlappingMessage: boolean = false;
-    public overlappingMessage: string = '';
-    public isSubmitted: boolean = false;
+    public showMessage = false;
+    public showOverlappingMessage = false;
+    public overlappingMessage = '';
+    public isSubmitted = false;
     public timepickerFrom: any;
     public timepickerTo: any;
-    public isSchoolUniversity: boolean = false;
-    public endtimeError: boolean = false;
-    public invalidTime: boolean = false;
+    public isSchoolUniversity = false;
+    public endtimeError = false;
+    public invalidTime = false;
 
     constructor(
         public activeModal: NgbActiveModal
@@ -54,11 +54,15 @@ export class SchedulePopupComponent implements OnInit {
     private setEndTime() {
         if (this.data.event) {
             if (this.isSchoolUniversity) {
-                this.timepickerFrom = { "hour": this.data.event.start.getHours(), "minute": this.data.event.start.getMinutes(), "second": 0 }
-                this.timepickerTo = { "hour": this.data.event.end.getHours(), "minute": this.data.event.end.getMinutes(), "second": 0 }
-
-            }
-            else {
+                this.timepickerFrom = {
+                    'hour': this.data.event.start.getHours(),
+                    'minute': this.data.event.start.getMinutes(), 'second': 0
+                };
+                this.timepickerTo = {
+                    'hour': this.data.event.end.getHours(),
+                    'minute': this.data.event.end.getMinutes(), 'second': 0
+                };
+            } else {
                 this.endTime = this.formatAMPM(this.data.event.end);
                 this.startTime = this.formatAMPM(this.data.event.start);
             }
@@ -68,67 +72,59 @@ export class SchedulePopupComponent implements OnInit {
     }
 
     private formatAMPM(date) {
-        var hours = date.getHours();
-        var minutes = date.getMinutes();
-        var ampm = hours >= 12 ? 'PM' : 'AM';
+        let hours = date.getHours();
+        let minutes = date.getMinutes();
+        const ampm = hours >= 12 ? 'PM' : 'AM';
         hours = hours % 12;
         hours = hours ? hours : 12;
         minutes = minutes < 10 ? '0' + minutes : minutes;
-        var strTime = ("0" + hours).slice(-2) + ':' + minutes + ' ' + ampm;
+        const strTime = ('0' + hours).slice(-2) + ':' + minutes + ' ' + ampm;
         return strTime;
     }
 
     private loadTimes() {
         if (this.data.isHourly == false) {
-            this.times.push({ 'name': ("12:00 AM"), 'value': "12:00 AM" });
-            this.times.push({ 'name': ("12:30 AM"), 'value': "12:30 AM" });
+            this.times.push({ 'name': ('12:00 AM'), 'value': '12:00 AM' });
+            this.times.push({ 'name': ('12:30 AM'), 'value': '12:30 AM' });
             for (let i = 1; i < 12; i++) {
-                this.times.push({ 'name': ("0" + i).slice(-2) + ':00 AM', 'value': ("0" + i).slice(-2) + ':00 AM' });
-                this.times.push({ 'name': ("0" + i).slice(-2) + ':30 AM', 'value': ("0" + i).slice(-2) + ':30 AM' });
+                this.times.push({ 'name': ('0' + i).slice(-2) + ':00 AM', 'value': ('0' + i).slice(-2) + ':00 AM' });
+                this.times.push({ 'name': ('0' + i).slice(-2) + ':30 AM', 'value': ('0' + i).slice(-2) + ':30 AM' });
             }
-            this.times.push({ 'name': ("12:00 PM"), 'value': "12:00 PM" });
-            this.times.push({ 'name': ("12:30 PM"), 'value': "12:30 PM" });
+            this.times.push({ 'name': ('12:00 PM'), 'value': '12:00 PM' });
+            this.times.push({ 'name': ('12:30 PM'), 'value': '12:30 PM' });
             for (let i = 1; i < 12; i++) {
-                this.times.push({ 'name': ("0" + i).slice(-2) + ':00 PM', 'value': ("0" + i).slice(-2) + ':00 PM' });
-                this.times.push({ 'name': ("0" + i).slice(-2) + ':30 PM', 'value': ("0" + i).slice(-2) + ':30 PM' });
+                this.times.push({ 'name': ('0' + i).slice(-2) + ':00 PM', 'value': ('0' + i).slice(-2) + ':00 PM' });
+                this.times.push({ 'name': ('0' + i).slice(-2) + ':30 PM', 'value': ('0' + i).slice(-2) + ':30 PM' });
             }
             this.endTimes = JSON.parse(JSON.stringify(this.times));
-            //  this.endTimes.push({ 'name': '12:00 AM', 'value': '12:00 AM' })
             if (this.isSchoolUniversity) {
-                this.timepickerFrom = { "hour": this.data.date.getHours(), "minute": this.data.date.getMinutes(), "second": 0 }
+                this.timepickerFrom = { 'hour': this.data.date.getHours(), 'minute': this.data.date.getMinutes(), 'second': 0 };
 
-            }
-            else {
+            } else {
                 this.startTime = this.formatAMPM(this.data.date);
-
             }
-        }
-        else if (this.data.isHourly == true) {
-            this.times.push({ 'name': ("12:00 AM"), 'value': "12:00 AM" });
+        } else if (this.data.isHourly == true) {
+            this.times.push({ 'name': ('12:00 AM'), 'value': '12:00 AM' });
             for (let i = 1; i < 12; i++) {
-                this.times.push({ 'name': ("0" + i).slice(-2) + ':00 AM', 'value': ("0" + i).slice(-2) + ':00 AM' });
+                this.times.push({ 'name': ('0' + i).slice(-2) + ':00 AM', 'value': ('0' + i).slice(-2) + ':00 AM' });
             }
-            this.times.push({ 'name': ("12:00 PM"), 'value': "12:00 PM" });
+            this.times.push({ 'name': ('12:00 PM'), 'value': '12:00 PM' });
             for (let i = 1; i < 12; i++) {
-                this.times.push({ 'name': ("0" + i).slice(-2) + ':00 PM', 'value': ("0" + i).slice(-2) + ':00 PM' });
+                this.times.push({ 'name': ('0' + i).slice(-2) + ':00 PM', 'value': ('0' + i).slice(-2) + ':00 PM' });
             }
             this.endTimes = JSON.parse(JSON.stringify(this.times));
-            //  this.endTimes.push({ 'name': '12:00 AM', 'value': '12:00 AM' })
             if (this.isSchoolUniversity) {
-                this.timepickerFrom = { "hour": this.data.date.getHours(), "minute": this.data.date.getMinutes(), "second": 0 }
-
-            }
-            else {
+                this.timepickerFrom = { 'hour': this.data.date.getHours(), 'minute': this.data.date.getMinutes(), 'second': 0 };
+            } else {
                 this.startTime = this.formatAMPM(this.data.date);
-
             }
         }
     }
 
     private isValid() {
-        let date: Date = new Date();
-        let start: Date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.startTime);
-        let end: Date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.endTime);
+        const date: Date = new Date();
+        const start: Date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.startTime);
+        const end: Date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.endTime);
         if (isNaN(end.getTime())) {
             return false;
         }
@@ -138,9 +134,11 @@ export class SchedulePopupComponent implements OnInit {
             return false;
         }
         if (this.data.scheduleHours != null && this.data.scheduleHours != undefined) {
-            for (let hour of this.data.scheduleHours) {
-                let scheduleStartTime = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + hour.startTime);
-                let scheduleEndTime = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + hour.endTime);
+            for (const hour of this.data.scheduleHours) {
+                const scheduleStartTime = new Date(date.getFullYear() + '/' + (date.getMonth() + 1)
+                    + '/' + date.getDate() + ' ' + hour.startTime);
+                const scheduleEndTime = new Date(date.getFullYear() + '/' + (date.getMonth() + 1)
+                    + '/' + date.getDate() + ' ' + hour.endTime);
 
                 if (this.sun && hour.dayofWeek == 0) {
                     if (this.checkHourOverlap(start, end, scheduleStartTime, scheduleEndTime) == false) {
@@ -183,49 +181,50 @@ export class SchedulePopupComponent implements OnInit {
     }
 
     public addSchedule() {
-     let defaultDate=   this.datepipe.transform(new Date(), 'MM/dd/yyyy')
+        const defaultDate = this.datepipe.transform(new Date(), 'MM/dd/yyyy');
         if (this.isSchoolUniversity) {
-            var Fromtime = defaultDate +" ," + this.timepickerFrom.hour.toString() + ":" + this.timepickerFrom.minute.toString();
+            const Fromtime = defaultDate + ' ,' + this.timepickerFrom.hour.toString() + ':' + this.timepickerFrom.minute.toString();
             this.startTime = this.datepipe.transform(new Date(Fromtime), 'h:mm a');
             if (this.timepickerTo != undefined && this.timepickerFrom.hour != undefined && this.timepickerFrom.minute != undefined) {
-                var Totime =  defaultDate +" ," + this.timepickerTo.hour.toString() + ":" + this.timepickerTo.minute.toString();
-                this.endTime = this.datepipe.transform(new Date(Totime), 'h:mm a')
-            }
-            else if (this.timepickerTo && this.timepickerFrom.hour != undefined || this.timepickerTo && this.timepickerFrom.minute != undefined) {
+                const Totime = defaultDate + ' ,' + this.timepickerTo.hour.toString() + ':' + this.timepickerTo.minute.toString();
+                this.endTime = this.datepipe.transform(new Date(Totime), 'h:mm a');
+            } else if (this.timepickerTo && this.timepickerFrom.hour != undefined ||
+                this.timepickerTo && this.timepickerFrom.minute != undefined) {
                 this.invalidTime = true;
-            }
-            else {
+            } else {
                 this.endtimeError = true;
             }
-
-
-        }
-        else {
+        } else {
             if (this.endTime == undefined || this.endTime == '') {
                 this.endtimeError = true;
-
             }
         }
         this.showMessage = false;
         this.isSubmitted = true;
         if (this.isValid()) {
-            let data: any = {};
+            const data: any = {};
             data.weekdays = [];
-            if (this.sun)
+            if (this.sun) {
                 data.weekdays.push(0);
-            if (this.mon)
+            }
+            if (this.mon) {
                 data.weekdays.push(1);
-            if (this.tue)
+            }
+            if (this.tue) {
                 data.weekdays.push(2);
-            if (this.wed)
+            }
+            if (this.wed) {
                 data.weekdays.push(3);
-            if (this.thu)
+            }
+            if (this.thu) {
                 data.weekdays.push(4);
-            if (this.fri)
+            }
+            if (this.fri) {
                 data.weekdays.push(5);
-            if (this.sat)
+            }
+            if (this.sat) {
                 data.weekdays.push(6);
-
+            }
             data.startTime = this.startTime;
             data.endTime = this.endTime;
             data.id = this.eventId;
@@ -282,14 +281,14 @@ export class SchedulePopupComponent implements OnInit {
     checkHourOverlap(start: Date, end: Date, scheduleStartTime: Date, scheduleEndTime: Date) {
         if ((scheduleStartTime.getTime() < start.getTime()) && (start.getTime() < scheduleEndTime.getTime())) {
             this.showOverlappingMessage = true;
-            this.overlappingMessage = this.orgSpecificPipe.transform("StartTimeOverlapError");
+            this.overlappingMessage = this.orgSpecificPipe.transform('StartTimeOverlapError');
 
             this.showMessage = false;
             return false;
         }
         if (start.getTime() < scheduleStartTime.getTime() && end.getTime() > scheduleStartTime.getTime()) {
             this.showOverlappingMessage = true;
-            this.overlappingMessage = this.orgSpecificPipe.transform("EndTimeOverlapError");
+            this.overlappingMessage = this.orgSpecificPipe.transform('EndTimeOverlapError');
             this.showMessage = false;
             return false;
         }

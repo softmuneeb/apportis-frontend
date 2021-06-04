@@ -19,8 +19,10 @@ const initLayoutContainer = require('opentok-layout-js');
 const options = {
     maxRatio: 3 / 2,             // The narrowest ratio that will be used (default 2x3)
     minRatio: 9 / 16,            // The widest ratio that will be used (default 16x9)
-    fixedRatio: false,         // If this is true then the aspect ratio of the video is maintained and minRatio and maxRatio are ignored (default false)
-    alignItems: 'center',      // Can be 'start', 'center' or 'end'. Determines where to place items when on a row or column that is not full
+    fixedRatio: false,
+    // If this is true then the aspect ratio of the video is maintained and minRatio and maxRatio are ignored (default false)
+    alignItems: 'center',
+    // Can be 'start', 'center' or 'end'. Determines where to place items when on a row or column that is not full
     bigClass: 'OT_big',        // The class to add to elements that should be sized bigger
     bigPercentage: 0.8,       // The maximum percentage of space the big ones should take up
     bigFixedRatio: false,      // fixedRatio for the big ones
@@ -37,8 +39,10 @@ const options = {
     bigFirst: true,            // Whether to place the big one in the top left (true) or bottom right (false).
     // You can also pass 'column' or 'row' to change whether big is first when you are in a row (bottom) or a column (right) layout
     animate: true,              // Whether you want to animate the transitions
-    window: window,            // Lets you pass in your own window object which should be the same window that the element is in
-    ignoreClass: 'OT_ignore',  // Elements with this class will be ignored and not positioned. This lets you do things like picture-in-picture
+    window: window,
+    // Lets you pass in your own window object which should be the same window that the element is in
+    ignoreClass: 'OT_ignore',
+    // Elements with this class will be ignored and not positioned. This lets you do things like picture-in-picture
 };
 @Component({
     selector: 'app-tokbox',
@@ -183,15 +187,17 @@ export class TokboxComponent implements OnInit, OnDestroy {
                                 this.apportisHubService.sendMessage('GetConnectionId');
                                 this.apportisHubService.connection.on('ConnectionId', (id) => {
                                     this.apportisHubService.connection.off('ConnectionId');
-                                    this.patientService.updateInvitation(id, token).subscribe(data => {
+                                    this.patientService.updateInvitation(id, token).subscribe(dat => {
                                         // notify for meeting disconnecting
                                         this.apportisHubService.connection.on('MeetingDisconnect', (objResult: any, host: any) => {
                                             this.apportisHubService.connection.off('MeetingDisconnect');
                                             if (objResult) {
                                                 if (roleName == Role.SocialWorker) {
-                                                    this.notifier.notify('error', 'Call is completed by the ' + this.orgSpecific.transform(Role.SocialWorker) + ' ');
+                                                    this.notifier.notify('error', 'Call is completed by the '
+                                                     + this.orgSpecific.transform(Role.SocialWorker) + ' ');
                                                 } else {
-                                                    this.notifier.notify('error', 'Call is completed by the ' + this.orgSpecific.transform(host) + ' ');
+                                                    this.notifier.notify('error', 'Call is completed by the '
+                                                     + this.orgSpecific.transform(host) + ' ');
                                                 }
                                                 this.ConfirmClose();
                                             }
@@ -223,8 +229,10 @@ export class TokboxComponent implements OnInit, OnDestroy {
             }
         } else {
             if (this.userService.CurrentUser) {
-                if ((this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1)) {
-                } else if ((this.userService.CurrentUser.roles.indexOf(Role.Patient) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.Participants) > -1)) {
+                if ((this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1) ||
+                 (this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1)) {
+                } else if ((this.userService.CurrentUser.roles.indexOf(Role.Patient) > -1) ||
+                 (this.userService.CurrentUser.roles.indexOf(Role.Participants) > -1)) {
                     this.isPatient = true;
                 }
             } else {
@@ -393,7 +401,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
 
     private redirect() {
         if (this.userService.CurrentUser) {
-            if ((this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) || (this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1)) {
+            if ((this.userService.CurrentUser.roles.indexOf(Role.Clinician) > -1) ||
+             (this.userService.CurrentUser.roles.indexOf(Role.CaseManager) > -1)) {
                 if (this.userService.appointmentId) {
                     this.router.navigate(['/app/appointment/complete', this.userService.appointmentId, 0]);
                 } else {
@@ -436,7 +445,8 @@ export class TokboxComponent implements OnInit, OnDestroy {
             if (this.s_id > 0) {
                 this.updateDetails();
             } else {
-                this.waitingRoomService.getDbSessionId(this.waitingRoomId, this.userService.appointmentId > 0 ? this.userService.appointmentId : 0).then((info: any) => {
+                this.waitingRoomService.getDbSessionId(this.waitingRoomId, this.userService.appointmentId > 0 ?
+                     this.userService.appointmentId : 0).then((info: any) => {
                     if (info > 0) {
                         this.s_id = info;
                         // set db sessionId into
@@ -444,7 +454,7 @@ export class TokboxComponent implements OnInit, OnDestroy {
                         this.updateDetails();
                     } else {
                         if (!this.meetingdisconnected) {
-                            this.patientService.clientDisconnected(this.clinicainId, this.s_id).subscribe((info: any) => {
+                            this.patientService.clientDisconnected(this.clinicainId, this.s_id).subscribe((inf: any) => {
                             });
                         }
                         this.disconnect();

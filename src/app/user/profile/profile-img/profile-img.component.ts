@@ -9,7 +9,7 @@ import { NotifierService } from 'angular-notifier';
   styleUrls: ['./profile-img.component.css']
 })
 export class ProfileImgComponent implements OnInit {
-  @Output() onUploadChange = new EventEmitter<any>();
+  @Output() uploadChange = new EventEmitter<any>();
   selectedFile: File = null;
   imageUrl = 'assets/images/profile-icon.png';
   isImageSet = false;
@@ -45,7 +45,7 @@ export class ProfileImgComponent implements OnInit {
 
   onUploadSucess(imageUrl: string) {
     this.profileImageUrl = imageUrl;
-    this.onUploadChange.emit(imageUrl);
+    this.uploadChange.emit(imageUrl);
     this.userService.imageUrl.next(imageUrl);
   }
 
@@ -68,9 +68,9 @@ export class ProfileImgComponent implements OnInit {
         // 2MB checking
         if (files[0].size < 2097152) {
           const reader = new FileReader();
-          reader.onload = function (e: any) {
+          reader.onload = function (el: any) {
             _the.isImageSet = true;
-            _the.imageUrl = e.target.result;
+            _the.imageUrl = el.target.result;
           };
           reader.readAsDataURL(files[0]);
           this.selectedFile = files[0];

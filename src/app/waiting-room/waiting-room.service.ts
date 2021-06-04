@@ -37,7 +37,8 @@ export class WaitingRoomService {
 
   getDbSessionId(waitingRoomId = 0, appointmentId = 0) {
     return new Promise<number>((resolve, reject) => {
-      this.http.get(this.baseUrl + '/waitingRoom/get/sessionId?waitingRoomId=' + waitingRoomId + '&appointmentId=' + appointmentId).subscribe((data: number) => {
+      this.http.get(this.baseUrl + '/waitingRoom/get/sessionId?waitingRoomId=' + waitingRoomId
+       + '&appointmentId=' + appointmentId).subscribe((data: number) => {
         resolve(data);
       });
     });

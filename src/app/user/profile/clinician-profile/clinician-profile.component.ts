@@ -102,8 +102,8 @@ export class ClinicianProfileComponent implements OnInit {
         if (data && data.isClientAppointmentBook == true) {
           this.isClientAppointmentBook = true;
           this.adminService.getClinicList().subscribe(
-            (data: any) => {
-              const filter = data.filter(obj => (obj.isClientAppointmentBook == true));
+            (lst: any) => {
+              const filter = lst.filter(obj => (obj.isClientAppointmentBook == true));
               if (filter.length) {
                 this.showIsClientBook = true;
               }
@@ -195,7 +195,11 @@ export class ClinicianProfileComponent implements OnInit {
 
   licensePopup(action: string) {
     const dialogRef = this.modalService.open(LicenseComponent, { size: 'lg', windowClass: 'invitestyle' });
-    dialogRef.componentInstance.data = { action: action, clinicianLicenseInfoId: this.clinicianLicenseInfoId, stateId: this.stateId, licenseNumber: this.licenseNumber };
+    dialogRef.componentInstance.data = {
+      action: action,
+      clinicianLicenseInfoId: this.clinicianLicenseInfoId,
+      stateId: this.stateId, licenseNumber: this.licenseNumber
+    };
     dialogRef.result.then((result) => {
       this.i = action == 'add' ? 0 : this.i;
       this.getLicenseList();

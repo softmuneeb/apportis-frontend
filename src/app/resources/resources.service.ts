@@ -71,8 +71,6 @@ export class ResourcesService {
     return this.http.get(this.baseUrl + '/resources/agencytype');
   }
 
-  // Client-Library 
-
   getResourceType() {
     return this.http.get(this.baseUrl + '/resources/type');
   }

@@ -92,7 +92,7 @@ export class UserListComponent implements OnInit {
             if (element.displayName.length > 45) {
               element.displayName = element.displayName.substring(0, 45);
             }
-            let role = [];
+            const role = [];
             element.secondaryRoleList.forEach(ob => {
               ob.role_name = this.orgSpecificPipe.transform(ob.role_name);
               role.push(ob.role_name);
@@ -119,7 +119,7 @@ export class UserListComponent implements OnInit {
               element.displayName = element.displayName.substring(0, 45);
             }
             if (element.secondaryRoleList.length > 0) {
-              let role = [];
+              const role = [];
               element.secondaryRoleList.forEach(ob => {
                 ob.role_name = this.orgSpecificPipe.transform(ob.role_name);
                 role.push(ob.role_name);

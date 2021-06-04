@@ -29,23 +29,17 @@ export class ThemeDirective implements OnInit, OnDestroy {
           if (theme.name != null && theme.name != '') {
             if (theme.name == Constants.StrongRedFromDB) {
               this.themeName = Constants.StrongRed;
-            }
-            else if (theme.name == Constants.DarkRedFromDB) {
+            } else if (theme.name == Constants.DarkRedFromDB) {
               this.themeName = Constants.DarkRed;
-            }
-            else if (theme.name == Constants.OhioUniversityFromDB) {
+            } else if (theme.name == Constants.OhioUniversityFromDB) {
               this.themeName = Constants.OhioUniversity;
-            }
-            else if (theme.name == Constants.ClaymontSchoolsFromDB) {
+            } else if (theme.name == Constants.ClaymontSchoolsFromDB) {
               this.themeName = Constants.ClaymontSchools;
-            }
-            else if (theme.name == Constants.WrightStateUFromDB) {
+            } else if (theme.name == Constants.WrightStateUFromDB) {
               this.themeName = Constants.WrightState;
-            }
-            else if (theme.name == Constants.DarkGreyFromDB) {
+            } else if (theme.name == Constants.DarkGreyFromDB) {
               this.themeName = Constants.DarkGrey;
-            }
-            else {
+            } else {
               this.themeName = theme.name;
             }
           }
@@ -57,8 +51,7 @@ export class ThemeDirective implements OnInit, OnDestroy {
             this.updateTheme(themeName);
           });
       });
-    }
-    else {
+    } else {
       this.updateTheme(this.themeName);
       this.themService.getActiveTheme()
         .subscribe(themeName => {
@@ -72,13 +65,17 @@ export class ThemeDirective implements OnInit, OnDestroy {
     const element = this.elementRef.nativeElement;
     const them = themes[themeName];
     for (const key in them) {
-      element.style.setProperty(key, them[key]);
-      this.document.body.style.setProperty(key, them[key]);
+      if (them.hasOwnProperty(key)) {
+        element.style.setProperty(key, them[key]);
+        this.document.body.style.setProperty(key, them[key]);
+      }
     }
   }
 
   ngOnDestroy() {
-    if (this.themServiceSubscription) this.themServiceSubscription.unsubscribe();
+    if (this.themServiceSubscription) {
+      this.themServiceSubscription.unsubscribe();
+    }
   }
 
 }

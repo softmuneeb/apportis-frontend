@@ -19,15 +19,15 @@ declare var $: any;
 export class ResourcesListComponent implements OnInit {
 
   resourceList: any[] = [];
-  caseManagement: boolean = false;
-  //check for app user details
+  caseManagement = false;
+  // check for app user details
   role: string;
-  is_Org_or_Cli_admin: boolean = true;
+  is_Org_or_Cli_admin = true;
   delete_content_name: string;
-  //Check and item for delete
-  deleteConfirm: boolean = false;
+  // Check and item for delete
+  deleteConfirm = false;
   itemTobeDeleted: any;
-  public county: number = 0;
+  public county = 0;
   foodandshelterList: any[] = [];
   groupfoodandshelterList: any[] = [];
   countyEmergencyInfo: any[] = [];
@@ -37,10 +37,10 @@ export class ResourcesListComponent implements OnInit {
   searchLinkText: any;
   caseCountyList: any[] = [];
   selectedCounty: any;
-  isvisible: boolean = false;
-  ishidden: boolean = false;
+  isvisible = false;
+  ishidden = false;
   externalLinkList: any[] = [];
-  isSystemAdmin: boolean = true;
+  isSystemAdmin = true;
   public currentpage: any = 1;
   public doc_currentPage: any = 1;
   public caselink_page: any = 1;
@@ -62,8 +62,8 @@ export class ResourcesListComponent implements OnInit {
     private titleService: Title) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("Resources") + " | "+this.orgSpecificPipe.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform('Resources') + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
 
     this.checkCaseManagementOrgansation();
     this.userinfo();
@@ -71,42 +71,40 @@ export class ResourcesListComponent implements OnInit {
     this.ExternalLinkList();
     this.getCaseCountyList();
     this.getagencyTypeList();
-    //assigning the first data as default in county dropdown
-
   }
 
   checkCaseManagementOrgansation() {
     if (this.userService.CurrentUser) {
-      if (this.userService.CurrentUser.isCaseManagement)
+      if (this.userService.CurrentUser.isCaseManagement) {
         this.caseManagement = true;
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+      }
+    } else {
+      const userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.isCaseManagement)
+          if (this.userService.CurrentUser.isCaseManagement) {
             this.caseManagement = true;
+          }
           userLoaded.unsubscribe();
         }
-      })
+      });
     }
   }
 
-  //  To get Appuser name
+  // To get Appuser name
   userinfo() {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
         this.role = info.roles[0];
         if (this.role == Constants.Orgadmin || this.role == Constants.Cliadmin) {
           this.is_Org_or_Cli_admin = true;
-        }
-        else {
+        } else {
           this.is_Org_or_Cli_admin = false;
         }
         this.isSystemAdmin = this.role == Constants.sysadmin ? true : false;
       });
   }
 
-  //upload resource popup
+  // upload resource popup
   open(id?) {
     const modalRef = this.modalService.open(AddResourcesComponent);
     modalRef.componentInstance.id = id;
@@ -119,7 +117,7 @@ export class ResourcesListComponent implements OnInit {
     });
   }
 
-  //get all list of resource to uploaded
+  // get all list of resource to uploaded
   getResourceList() {
     this.resourceService.getResourceList().subscribe((list: any) => {
       if (list) {
@@ -158,25 +156,25 @@ export class ResourcesListComponent implements OnInit {
     }
   }
 
-  //get food and shelterdetails
+  // get food and shelterdetails
   getfoodandsheelterDetails(cid, agencytype_id) {
     this.resourceService.getFoodandShelterDetails(cid, agencytype_id).subscribe(
       (data: any) => {
         this.foodandshelterList = data;
-        var groups = new Set(this.foodandshelterList.map(item => item.agencyType)),
+        const groups = new Set(this.foodandshelterList.map(item => item.agencyType)),
           results = [];
         groups.forEach(g =>
           results.push({
             name: g,
             values: this.foodandshelterList.filter(i => i.agencyType === g)
           }
-          ))
+          ));
         this.groupfoodandshelterList = results;
       });
   }
 
 
-  //get county-emergency-info
+  // get county-emergency-info
   getCountyEmergencyInfo(cid) {
     this.resourceService.getCountyEmergencyInfo(cid).subscribe(
       (data: any) => {
@@ -195,57 +193,49 @@ export class ResourcesListComponent implements OnInit {
         this.getfoodandsheelterDetails(this.county, 0);
         this.getCountyEmergencyInfo(this.county);
       }
-    )
+    );
   }
 
   getagencyTypeList() {
     this.resourceService.getagencyTypelist().subscribe(
       (data: any) => {
-        this.agencyType.push({ agencyTypeId: -1, agencyTypeName: "All" })
+        this.agencyType.push({ agencyTypeId: -1, agencyTypeName: 'All' });
         data.forEach(g =>
           this.agencyType.push({
             agencyTypeId: g.agencyTypeId,
             agencyTypeName: g.agencyTypeName
           }
           ));
-        if (this.agencyType.length > 0)
+        if (this.agencyType.length > 0) {
           this.selectedagent = this.agencyType[0].agencyTypeId;
+        }
       }
-    )
+    );
   }
 
-  //To delete resource from list
+  // To delete resource from list
   delete() {
     this.resourceService.deleteresources(this.itemTobeDeleted.resourceId, this.itemTobeDeleted.docUrl).subscribe(
       (data: any) => {
         this.getResourceList();
         this.ExternalLinkList();
         if (data) {
-          this.notifier.notify('error', this.orgSpecificPipe.transform("ResourceCannotdelete"));
-        }
-        else {
-          this.notifier.notify('success', this.orgSpecificPipe.transform("ResourcedeletedSuccessmessage"));
+          this.notifier.notify('error', this.orgSpecificPipe.transform('ResourceCannotdelete'));
+        } else {
+          this.notifier.notify('success', this.orgSpecificPipe.transform('ResourcedeletedSuccessmessage'));
         }
         this.deleteConfirm = false;
       });
   }
 
   confirmDelete(deleteData) {
-    this.delete_content_name = "(" + deleteData.documentTitle + ") ?";
+    this.delete_content_name = '(' + deleteData.documentTitle + ') ?';
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }
 
   cancelDelete() {
     this.deleteConfirm = false;
-  }
-
-  // To download uploaded file from cloud, Access clinic admin ,org admin, clinician and patient  
-  downloadFile(fileUrl) {
-    // this.resourceService.getUrl(fileUrl).subscribe(data => {
-    //   window.open(data["fileUrl"], "_blank");
-    // });
-    // this.router.navigate
   }
 
   editResource(id) {
@@ -269,22 +259,21 @@ export class ResourcesListComponent implements OnInit {
   }
 
   onSearchChange(searchValue: string): void {
-    var list = this.foodandshelterList.filter(i => i.agencyType === searchValue)
+    const list = this.foodandshelterList.filter(i => i.agencyType === searchValue);
   }
 
   view_document(element) {
     if (element) {
-      var orgName = this.userService.CurrentUser ? this.userService.CurrentUser.orgName : "";
+      const orgName = this.userService.CurrentUser ? this.userService.CurrentUser.orgName : '';
     }
   }
 
   sort() {
     this.ascNumberSort = !this.ascNumberSort;
     if (this.ascNumberSort) {
-        this.searchedDocItems.sort((a, b) => a.category.localeCompare(b.category));     
-    }
-    else {
-        this.searchedDocItems.sort((a, b) => b.category.localeCompare(a.category));
+      this.searchedDocItems.sort((a, b) => a.category.localeCompare(b.category));
+    } else {
+      this.searchedDocItems.sort((a, b) => b.category.localeCompare(a.category));
     }
   }
 
@@ -292,8 +281,7 @@ export class ResourcesListComponent implements OnInit {
     this.ascLinkSort = !this.ascLinkSort;
     if (this.ascLinkSort) {
       this.searchedLinkItems.sort((a, b) => a.category.localeCompare(b.category));
-    }
-    else {
+    } else {
       this.searchedLinkItems.sort((a, b) => b.category.localeCompare(a.category));
     }
   }

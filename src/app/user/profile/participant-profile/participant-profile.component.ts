@@ -82,18 +82,18 @@ export class ParticipantProfileComponent implements OnInit {
       if (result.length != 0) {
         this.caseDetailsList = result;
         this.caseDetailsList.forEach(element => {
-          const temp = new Date(element.create_ts).toLocaleString('en-US');
+          let temp = new Date(element.create_ts).toLocaleString('en-US');
           element.create_ts = new Date(temp + ' UTC');
           if (element.assistanceHistory) {
-            element.assistanceHistory.forEach(element => {
-              const temp = new Date(element.createTs).toLocaleString('en-US');
-              element.createTs = new Date(temp + ' UTC');
+            element.assistanceHistory.forEach(elehis => {
+              temp = new Date(elehis.createTs).toLocaleString('en-US');
+              elehis.createTs = new Date(temp + ' UTC');
             });
           }
           if (element.notesArray) {
-            element.notesArray.forEach(element => {
-              const temp = new Date(element.noteDate).toLocaleString('en-US');
-              element.noteDate = new Date(temp + ' UTC');
+            element.notesArray.forEach(ele => {
+              temp = new Date(ele.noteDate).toLocaleString('en-US');
+              ele.noteDate = new Date(temp + ' UTC');
             });
           }
         });
@@ -139,7 +139,10 @@ export class ParticipantProfileComponent implements OnInit {
     this.modalOption.size = 'lg';
     this.modalOption.windowClass = 'invitestyle';
     const dialogRef = this.modalService.open(AddNotesPopupComponent, this.modalOption);
-    dialogRef.componentInstance.casedata = { caseName: this.caseName, caseCode: this.caseCode, participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId };
+    dialogRef.componentInstance.casedata = {
+      caseName: this.caseName, caseCode: this.caseCode,
+      participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId
+    };
     dialogRef.result.then((result) => {
       this.refreshCaseList(this.caseId);
       this.getParicipantCaseDetails();
@@ -159,7 +162,6 @@ export class ParticipantProfileComponent implements OnInit {
     });
   }
   EditCase(code) {
-    this.caseId;
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     this.modalOption.size = 'lg';
@@ -180,12 +182,10 @@ export class ParticipantProfileComponent implements OnInit {
           this.caseDetailsList[this.selectedIndex].caseStatus = data.status;
           this.isButtonDisabled = true;
           this.closeConfirm = false;
-        }
-        else if (data.status == Constants.ExistsAppointment) {
+        } else if (data.status == Constants.ExistsAppointment) {
           this.notifier.notify('error', this.translateOrgSpecific.transform('CaseCloseErrMsgFromAppt'));
           this.closeConfirm = false;
-        }
-        else if (data.status == Constants.ExistsWaitingRoom) {
+        } else if (data.status == Constants.ExistsWaitingRoom) {
           this.notifier.notify('error', this.translateOrgSpecific.transform('CaseCloseErrMsgFromWaiting'));
           this.closeConfirm = false;
         }
@@ -217,7 +217,11 @@ export class ParticipantProfileComponent implements OnInit {
     this.modalOption.size = 'lg';
     this.modalOption.windowClass = 'invitestyle';
     const dialogRef = this.modalService.open(CaseActionComponent, this.modalOption);
-    dialogRef.componentInstance.casedata = { caseName: this.caseName, caseCode: this.caseCode, participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId, countyId: this.countyId };
+    dialogRef.componentInstance.casedata = {
+      caseName: this.caseName, caseCode: this.caseCode,
+      participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId,
+      countyId: this.countyId
+    };
     dialogRef.result.then((result) => {
       if (result && result.caseActionId) {
         this.notifier.notify('success', this.translateOrgSpecific.transform('AssistanceSavedSuccessfully'));

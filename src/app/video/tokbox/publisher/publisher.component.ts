@@ -18,7 +18,7 @@ export class PublisherComponent implements OnInit {
 
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   @Input() session: OT.Session;
-  @Input('name') name: string;
+  @Input() name: string;
   @Output() videoClosed = new EventEmitter();
   publisher: OT.Publisher;
   publishing: Boolean;
@@ -54,7 +54,8 @@ export class PublisherComponent implements OnInit {
             this.msgbox.alert('Request timed out, publishing your video failed. Please close the browser and try again later.');
             break;
           // default:
-          //   this.msgbox.alert("An unknown error occurred while trying to publish your video. Please close the browser and try again later.");
+          //   this.msgbox.alert("An unknown error occurred while trying to
+          // publish your video. Please close the browser and try again later.");
         }
         // this.publisher.destroy();
         // this.publisher = null;
