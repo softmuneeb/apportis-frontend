@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AdminService } from 'src/app/user/admin.service';
 import { ResourcesService } from '../resources.service';
-import { docinfo } from '../docinfo';
+import { DocInfo } from '../docinfo';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Constants } from 'src/app/app.constants';
 import { NotifierService } from 'angular-notifier';
@@ -21,15 +21,15 @@ export class AddResourcesComponent implements OnInit {
   selectedFile: File = null;
   clinicList: any;
   categoryList: any;
-  Heading: string = this.orgSpecificPipe.transform("AddResource");
-  public resourceInfo = new docinfo;
+  Heading: string = this.orgSpecificPipe.transform('AddResource');
+  public resourceInfo = new DocInfo;
   resourceDetails: any;
   resourceDetailsById: any = [];
   resourceTargetList: any[] = [];
   resourceTypeList: any[] = [];
   filetypes: string[] = ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'jpg', 'jpeg', 'png', 'pdf', 'mp4'];
   role: string;
-  isSystemAdmin: boolean = true;
+  isSystemAdmin = true;
 
   constructor(
     public activeModal: NgbActiveModal,
@@ -42,13 +42,13 @@ export class AddResourcesComponent implements OnInit {
 
   ) { }
 
-  // below code for file upload  
-  fileUrl: string = "";
-  isFileSet: boolean = false;
-  is_edit: boolean = false;
-  is_externalLink: boolean = false;
+  // below code for file upload
+  fileUrl = '';
+  isFileSet = false;
+  is_edit = false;
+  is_externalLink = false;
   public _resourceFileUrl: string;
-  is_university: boolean = false;
+  is_university = false;
   get resourceFileUrl(): any {
     return this._resourceFileUrl;
   }
@@ -61,11 +61,10 @@ export class AddResourcesComponent implements OnInit {
     this.role = this.userService.CurrentUser.roles[0];
     this.isSystemAdmin = this.role == Constants.sysadmin ? true : false;
     if (this.id != null) {
-      this.Heading = this.orgSpecificPipe.transform("EditResource");
+      this.Heading = this.orgSpecificPipe.transform('EditResource');
       this.is_edit = true;
       this.initilize();
-    }
-    else {
+    } else {
       this.initilize();
     }
   }
@@ -85,17 +84,16 @@ export class AddResourcesComponent implements OnInit {
     this.getResourceType();
     this.GetOrgType();
   }
-  //closePopup
+  // closePopup
   closeModal() {
     this.activeModal.close('Modal Closed');
   }
 
-  //to get all clinic list for dropdown
+  // to get all clinic list for dropdown
   getClinicList() {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
         this.clinicList = data;
-        //load target
       });
   }
 
@@ -104,7 +102,7 @@ export class AddResourcesComponent implements OnInit {
     this.resourceService.getResourceType().subscribe((list: any) => {
       this.resourceTypeList = list;
       if (!this.is_edit) {
-        var a = this.resourceTypeList.find(e => e.value == Constants.Document)
+        const a = this.resourceTypeList.find(e => e.value == Constants.Document);
         this.resourceInfo.type = a.codeId;
       }
     });
@@ -113,8 +111,7 @@ export class AddResourcesComponent implements OnInit {
   onTypeChange(e) {
     if (e.element.textContent == Constants.Document) {
       this.is_externalLink = false;
-    }
-    else if (e.element.textContent == Constants.Link) {
+    } else if (e.element.textContent == Constants.Link) {
       this.is_externalLink = true;
     }
   }
@@ -123,17 +120,17 @@ export class AddResourcesComponent implements OnInit {
     this.resourceService.getTargetList().subscribe((list: any) => {
       if (list) {
         list.forEach(element => {
-          element.value = this.orgSpecificPipe.transform(element.value)
+          element.value = this.orgSpecificPipe.transform(element.value);
         });
         this.resourceTargetList = list;
         this.resourceTargetList.sort((a, b) => a.value.localeCompare(b.value));
       }
-      //load category
+      // load category
       this.getCategoryList();
     });
   }
 
-  //to get list of category 
+  // to get list of category
   getCategoryList() {
     this.resourceService.getInternalResourcecategory().subscribe((list: any) => {
       this.categoryList = list;
@@ -143,20 +140,19 @@ export class AddResourcesComponent implements OnInit {
     });
   }
 
-  //submit to api
+  // submit to api
   saveResources(rid?) {
     if (rid != null) {
       this.resourceService.updateResource(rid, this.resourceInfo).subscribe((list: any) => {
         this.resourceDetails = list;
-        this.notifier.notify('success', this.orgSpecificPipe.transform("ResourceSavedMessage"));
+        this.notifier.notify('success', this.orgSpecificPipe.transform('ResourceSavedMessage'));
         this.closeModal();
       });
-    }
-    else {
+    } else {
       this.resourceInfo.resourceFile = this.selectedFile;
       this.resourceService.saveResource(this.resourceInfo).subscribe((list: any) => {
         this.resourceDetails = list;
-        this.notifier.notify('success', this.orgSpecificPipe.transform("ResourceSavedMessage"));
+        this.notifier.notify('success', this.orgSpecificPipe.transform('ResourceSavedMessage'));
         this.closeModal();
       });
     }
@@ -164,30 +160,28 @@ export class AddResourcesComponent implements OnInit {
 
   // file event: for convert  file to  url format
   fileChanged(files, e) {
-    var _the = this;
-    var fileName, fileExtension;
+    const _the = this;
+    let fileName, fileExtension;
     if (files && files[0]) {
       fileName = files[0].name;
       fileExtension = fileName.replace(/^.*\./, '');
       if (this.filetypes.find(ele => ele == fileExtension)) {
         if (files[0].size < 5242880) {
-          var reader = new FileReader();
-          reader.onload = function (e: any) {
-            _the.fileUrl = e.target.result;
-          }
+          const reader = new FileReader();
+          reader.onload = function (el: any) {
+            _the.fileUrl = el.target.result;
+          };
           reader.readAsDataURL(files[0]);
           this.selectedFile = files[0];
           this.isFileSet = true;
           reader.onload = (_event) => {
             this.resourceFileUrl = reader.result;
-          }
-        }
-        else {
+          };
+        } else {
           this.notifier.notify('error', 'Failed to upload a file . The file maximum size is 5MB !');
           this.resourceInfo.docUrl = '';
         }
-      }
-      else {
+      } else {
         this.resourceInfo.docUrl = '';
       }
     }

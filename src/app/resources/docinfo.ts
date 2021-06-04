@@ -1,4 +1,4 @@
-export class docinfo {
+export class DocInfo {
     documentTitle: string;
     description: string;
     clinicalOrgId: number;

@@ -1,17 +1,15 @@
 export class ReportTypeConstants {
-    type_appointment: string = 'Appointments';
-    type_appointmenttype: string = 'Appointment Types';
-    type_client: string = 'Clients';
-    type_participant: string = 'Participants';
-    type_students: string = 'Students';
-    type_WaitingRoomCases: string = 'Waiting Room Summary';
-    type_ActiveUsers: string = "Active Users";
-    type_NewUsersOnboarded: string = "New Users On-boarded";
-    type_InactiveLogin: string = "Inactive Login"
-    type_ActiveSessions: string = "Active Sessions"
-    type_ActiveAppointment: string = "Active Appointments"
-    type_AppointmentSummary: string = "Appointment Summary"
-    InactiveLoginDays: string = "Inactive Login (30 Days)";
-
-   
+    type_appointment = 'Appointments';
+    type_appointmenttype = 'Appointment Types';
+    type_client = 'Clients';
+    type_participant = 'Participants';
+    type_students = 'Students';
+    type_WaitingRoomCases = 'Waiting Room Summary';
+    type_ActiveUsers = 'Active Users';
+    type_NewUsersOnboarded = 'New Users On-boarded';
+    type_InactiveLogin = 'Inactive Login';
+    type_ActiveSessions = 'Active Sessions';
+    type_ActiveAppointment = 'Active Appointments';
+    type_AppointmentSummary = 'Appointment Summary';
+    InactiveLoginDays = 'Inactive Login (30 Days)';
 }
