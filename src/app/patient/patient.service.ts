@@ -8,9 +8,9 @@ import { DatePipe } from '@angular/common';
 export class PatientService {
     private baseUrl = environment.apibaseUrl;
 
-    constructor(private http: HttpClient, public datepipe: DatePipe,) { }
+    constructor(private http: HttpClient, public datepipe: DatePipe) { }
 
-    public getPatients(patient: string, clinic: number, status: any = "") {
+    public getPatients(patient: string, clinic: number, status: any = '') {
         return this.http.get(this.baseUrl + '/patient/list?patient=' + patient + '&clinic=' + clinic + '&status=' + status);
     }
 
@@ -51,14 +51,16 @@ export class PatientService {
     }
 
     public reconnectClinicianWaitingRoom(clinicianId, waitingRoomId, sessionId, dbsessionId, latitude, longitude) {
-        return this.http.post(this.baseUrl + '/patient/Reconnect/Clinician/WaitingRoom?waitingRoomId=' + waitingRoomId + '&clinicianId=' + clinicianId + '&sessionId=' + sessionId + '&dbSessionId=' + dbsessionId, {
+        return this.http.post(this.baseUrl + '/patient/Reconnect/Clinician/WaitingRoom?waitingRoomId=' + waitingRoomId +
+         '&clinicianId=' + clinicianId + '&sessionId=' + sessionId + '&dbSessionId=' + dbsessionId, {
             Latitude: latitude,
             Longitude: longitude
         });
     }
 
     public patientConnected(zipcode, county, sessionId, clinicianId) {
-        return this.http.get(this.baseUrl + '/patient/PatientConnected?zipcode=' + zipcode + '&county=' + county + '&sessionId=' + sessionId + '&clinicianId=' + clinicianId);
+        return this.http.get(this.baseUrl + '/patient/PatientConnected?zipcode=' + zipcode +
+         '&county=' + county + '&sessionId=' + sessionId + '&clinicianId=' + clinicianId);
     }
 
     public patientDeclinedAppointment(patientId, clinicianId) {
@@ -74,8 +76,8 @@ export class PatientService {
     }
 
     public deletePatient(id: number) {
-        var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-        return this.http.delete(this.baseUrl + '/patient/?userid=' + id + "&loginTime=" + loginTime);
+        const loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
+        return this.http.delete(this.baseUrl + '/patient/?userid=' + id + '&loginTime=' + loginTime);
     }
 
     public ValidCasesAvailabelwithPatient(id: number) {
@@ -91,7 +93,7 @@ export class PatientService {
     }
 
     public getUserContactInfo(zipcode: string, county: string) {
-        let info: any = {
+        const info: any = {
             ZipCode: zipcode,
             County: county
         };
@@ -118,7 +120,8 @@ export class PatientService {
     }
 
     public getSessionDurationDetails(s_id: number, date: any, appointmentId: number) {
-        return this.http.get(this.baseUrl + '/patient/sessionDuration/?s_id=' + s_id + '&datetime=' + date + '&appointmentId=' + appointmentId);
+        return this.http.get(this.baseUrl + '/patient/sessionDuration/?s_id=' + s_id +
+         '&datetime=' + date + '&appointmentId=' + appointmentId);
     }
 
     public insertNotes(notes: any) {
@@ -134,7 +137,7 @@ export class PatientService {
     }
 
     public connectToClinician(clinicianId: number, uniqueId: string, sessionId) {
-        let info: any = {
+        const info: any = {
             Clinician: clinicianId,
             UniqueId: uniqueId,
             SessionId: sessionId
@@ -143,7 +146,7 @@ export class PatientService {
     }
 
     public updateInvitation(connectionId: string, tokenId: string) {
-        let info: any = {
+        const info: any = {
             connectionId: connectionId,
             token_id: tokenId
         };
@@ -166,10 +169,10 @@ export class PatientService {
         return this.http.get(this.baseUrl + '/patient/validation/?token=' + token);
     }
 
-    //checking
+    // checking
 
     public CheckUnmappedClinicswithAppointments(userId, clinics) {
-        let info: any = {
+        const info: any = {
             ApportisUserId: userId,
             Clinics: clinics,
         };
@@ -177,7 +180,7 @@ export class PatientService {
     }
 
     public CheckUnmappedClinicianwithAppointments(userId, clinicianIds) {
-        let info: any = {
+        const info: any = {
             ApportisUserId: userId,
             Clinicians: clinicianIds,
         };
@@ -228,7 +231,7 @@ export class PatientService {
         });
     }
 
-    caseNotebyParticipant(patient_id: number,) {
+    caseNotebyParticipant(patient_id: number) {
         return this.http.get(this.baseUrl + '/patient/caseNotebyParticipant?patientId=' + patient_id);
     }
 
@@ -245,11 +248,13 @@ export class PatientService {
     }
 
     public getReconnectToAppointmentByClinician(patientId: number, appointmentId: number, sessionId: string, dbSessionId: string) {
-        return this.http.get(this.baseUrl + '/patient/ReconnectPatientAppointment?patientId=' + patientId + '&appointmentId=' + appointmentId + '&sessionId=' + sessionId + '&dbSessionId=' + dbSessionId);
+        return this.http.get(this.baseUrl + '/patient/ReconnectPatientAppointment?patientId=' +
+         patientId + '&appointmentId=' + appointmentId + '&sessionId=' + sessionId + '&dbSessionId=' + dbSessionId);
     }
 
     public getReconnectToAppointmentByClient(clinicianId: number, appointmentId: number, sessionId: string, dbSessionId: string, lat, lng) {
-        return this.http.post(this.baseUrl + '/patient/ReconnectClinicianAppointment?clinicianId=' + clinicianId + '&appointmentId=' + appointmentId + '&sessionId=' + sessionId + '&dbSessionId=' + dbSessionId, {
+        return this.http.post(this.baseUrl + '/patient/ReconnectClinicianAppointment?clinicianId=' + clinicianId +
+         '&appointmentId=' + appointmentId + '&sessionId=' + sessionId + '&dbSessionId=' + dbSessionId, {
             Latitude: lat,
             Longitude: lng
         });
@@ -264,19 +269,16 @@ export class PatientService {
     }
 
     onclosedevent(userId, isClient, dbsessionId) {
-        fetch(this.baseUrl + "/patient/unRregisterUser?userId=" + userId + "&isClient=" + isClient + "&sessionId=" + dbsessionId, {
-            method: "GET",
+        fetch(this.baseUrl + '/patient/unRregisterUser?userId=' + userId + '&isClient=' + isClient + '&sessionId=' + dbsessionId, {
+            method: 'GET',
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
             },
             keepalive: true
-        })
+        });
     }
 
     public getSocialWorkersList(clinicIds) {
         return this.http.get(this.baseUrl + '/patient/socialworker/list?clinicIds=' + clinicIds);
     }
-
-    
-
 }

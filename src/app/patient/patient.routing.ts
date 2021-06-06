@@ -8,5 +8,5 @@ export const patientRoutes: Routes = [
     { path: '', component: PatientComponent },
     { path: 'info/:id', component: PatientComponent },
     { path: 'note/:id', component: PatientNoteComponent}
-]
+];
 
