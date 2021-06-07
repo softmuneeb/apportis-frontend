@@ -7,19 +7,19 @@ import { HttpClient, HttpParams, HttpHeaders, HttpRequest } from '@angular/commo
   providedIn: 'root'
 })
 export class OrgService {
-  public orgApiUrl = environment.apibaseUrl + "/organization";
-  orgListLoad: boolean = false;
-  orgImageURL: string = '';
+  public orgApiUrl = environment.apibaseUrl + '/organization';
+  orgListLoad = false;
+  orgImageURL = '';
 
   constructor(private http: HttpClient) {
   }
 
   getOrganizationList() {
-    return this.http.get(this.orgApiUrl + "/organizationlist");
+    return this.http.get(this.orgApiUrl + '/organizationlist');
   }
 
   getOrganizationDetails(orgId) {
-    return this.http.get(this.orgApiUrl + "/organizationdetails/?organizationId=" + orgId);
+    return this.http.get(this.orgApiUrl + '/organizationdetails/?organizationId=' + orgId);
   }
 
   saveOrganization(orgName: string, orgId, logoImage: any, appointmentTypesList: number[],
@@ -52,8 +52,8 @@ export class OrgService {
     if (sponsorLogoList.length > 0) {
       sponsorLogoList.forEach(element => {
         if (element.sponsorLogoImage != null) {
-          details.append("SponsorLogo", element.sponsorLogoImage as any)
-          details.append("WebsiteUrl", element.websiteUrl as any)
+          details.append('SponsorLogo', element.sponsorLogoImage as any);
+          details.append('WebsiteUrl', element.websiteUrl as any);
         }
       });
     }
@@ -62,44 +62,44 @@ export class OrgService {
 
     if (removedSponsorIdList.length > 0) {
       removedSponsorIdList.forEach(element => {
-        details.append("RemovedSponsorIdList", JSON.stringify(element));
+        details.append('RemovedSponsorIdList', JSON.stringify(element));
       });
     }
 
-    return this.http.post(this.orgApiUrl + "/SaveClinicalOrganisation", details);
+    return this.http.post(this.orgApiUrl + '/SaveClinicalOrganisation', details);
   }
 
-  //Get organization based on the user org id
+  // Get organization based on the user org id
   getCurrentOrganizationDetails() {
-    return this.http.get(this.orgApiUrl + "/organizationdetails");
+    return this.http.get(this.orgApiUrl + '/organizationdetails');
   }
-  
+
   getThemes() {
-    return this.http.get(this.orgApiUrl + "/theme");
+    return this.http.get(this.orgApiUrl + '/theme');
   }
 
   getOrgThemes(OrgId) {
-    return this.http.get(this.orgApiUrl + "/orgThemeList?ClinicaOrgId=" + OrgId);
+    return this.http.get(this.orgApiUrl + '/orgThemeList?ClinicaOrgId=' + OrgId);
   }
 
   getOrganizationTheme() {
-    return this.http.get(this.orgApiUrl + "/orgtheme");
+    return this.http.get(this.orgApiUrl + '/orgtheme');
   }
 
   getOrganizationType() {
-    return this.http.get(this.orgApiUrl + "/organizationType");
+    return this.http.get(this.orgApiUrl + '/organizationType');
   }
 
   getWaitingRoomLevelType() {
-    return this.http.get(this.orgApiUrl + "/waitingRoomLeveltype");
+    return this.http.get(this.orgApiUrl + '/waitingRoomLeveltype');
   }
 
   public checkorgansiationtype(cname) {
-    return this.http.post(this.orgApiUrl + "/checkorgansiationtype", cname);
+    return this.http.post(this.orgApiUrl + '/checkorgansiationtype', cname);
   }
 
   getMappingClinicianList(clinicIds) {
-    return this.http.post(this.orgApiUrl + "/mappingClinicianList", clinicIds);
+    return this.http.post(this.orgApiUrl + '/mappingClinicianList', clinicIds);
   }
 
   getSponsorLogoList() {
