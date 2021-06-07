@@ -16,29 +16,26 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
 
   @Input() public id;
   @Input() public userId;
-
-
   selectedFile: File = null;
   clinicList: any;
   categoryList: any;
-  Heading: string = this.orgSpecificPipe.transform("AddDoc");
+  Heading: string = this.orgSpecificPipe.transform('AddDoc');
   public resourceInfo = new participantdocinfo;
   resourceDetails: any;
   resourceDetailsById: any = [];
   resourceTypeList: any[] = [];
   filetypes: string[] = ['doc', 'docx', 'xls', 'xlsx', 'ppt', 'pptx', 'jpg', 'jpeg', 'png', 'pdf', 'mp4'];
+
   constructor(private modalService: NgbModal,
     public activeModal: NgbActiveModal,
     public adminService: AdminService,
     private resourceService: MyLibraryService,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
-    private notifier: NotifierService
-  ) { }
+    private notifier: NotifierService) { }
 
-  // below code for file upload  
-  fileUrl: string = "";
-  isFileSet: boolean = false;
-  is_edit: boolean = false;
+  fileUrl = '';
+  isFileSet = false;
+  is_edit = false;
   public _resourceFileUrl: string;
 
   get resourceFileUrl(): any {
@@ -54,17 +51,15 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
 
     if (this.userId) {
       this.resourceInfo.clientId = Number(this.userId);
-    }
-    else {
+    } else {
       this.resourceInfo.clientId = 0;
     }
 
     if (this.id != null) {
-      this.Heading = this.orgSpecificPipe.transform("EditDoc");
+      this.Heading = this.orgSpecificPipe.transform('EditDoc');
       this.is_edit = true;
       this.initilize();
-    }
-    else {
+    } else {
       this.initilize();
     }
 
@@ -73,104 +68,77 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
 
   initilize() {
     this.getCategoryList();
-
   }
-  //closePopup
+
+  // closePopup
   closeModal() {
     this.activeModal.close('Modal Closed');
   }
 
-
-  //to get list of category 
+  // To get list of category
   getCategoryList() {
     this.resourceService.getExternalResourcecategory().subscribe((list: any) => {
       this.categoryList = list;
       if (this.id > 0) {
         this.getDetails(this.id);
       }
-    });
 
+    });
   }
 
-  //submit to api
+  // submit to api
   saveResources(rid?) {
-
-
     if (rid != null) {
       this.resourceService.updateParticipantDocs(rid, this.resourceInfo).subscribe((list: any) => {
         this.resourceDetails = list;
         this.closeModal();
       });
-    }
-    else {
+    } else {
       this.resourceInfo.resourceFile = this.selectedFile;
       this.resourceService.saveParticipantDocs(this.resourceInfo).subscribe((list: any) => {
         this.resourceDetails = list;
         this.closeModal();
       });
     }
-
-
   }
-
   // file event: for convert  file to  url format
   fileChanged(files, e) {
-    var _the = this;
-
-    var fileName, fileExtension;
-
+    const _the = this;
+    let fileName, fileExtension;
     if (files && files[0]) {
-
       fileName = files[0].name;
       fileExtension = fileName.replace(/^.*\./, '');
       if (this.filetypes.find(ele => ele == fileExtension)) {
         if (files[0].size < 5242880) {
-          var reader = new FileReader();
+          const reader = new FileReader();
           reader.onload = function (e: any) {
             _the.fileUrl = e.target.result;
-          }
+          };
           reader.readAsDataURL(files[0]);
           this.selectedFile = files[0];
           this.isFileSet = true;
           reader.onload = (_event) => {
             this.resourceFileUrl = reader.result;
-          }
-        }
-        else {
+          };
+        } else {
           this.notifier.notify('error', 'Failed to upload a file . The file maximum size is 5MB !');
-
           this.resourceInfo.docUrl = '';
-
         }
-      }
-
-      else {
+      } else {
         this.resourceInfo.docUrl = '';
-
       }
-
-
     }
   }
   getDetails(r_id) {
     this.resourceService.editClientDoc(r_id).subscribe((details: any) => {
       this.resourceDetailsById = details;
-
       if (details) {
         this.resourceInfo.documentTitle = details.documentTitle;
         this.resourceInfo.description = details.description;
         this.resourceInfo.categoryCd = details.categoryCd;
-
-
-
       }
-
-
     });
-
   }
-
-
 }
 
 
