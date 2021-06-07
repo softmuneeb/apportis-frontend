@@ -5,7 +5,7 @@ import { OrgListComponent } from './org-list';
 import { MatTableModule } from '@angular/material/table';
 import { OrganizationComponent } from './organization/organization.component';
 import { ReactiveFormsModule, FormsModule  } from '@angular/forms';
-import { ApportisCommonModule } from "../common";
+import { ApportisCommonModule } from '../common';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { RouterModule } from '@angular/router';
 

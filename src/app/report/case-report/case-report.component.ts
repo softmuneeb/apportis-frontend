@@ -173,7 +173,7 @@ export class CaseReportComponent implements OnInit {
       this.reportService.getCaseReportList(reportParams).subscribe(
         (data: any) => {
           if (data) {
-            this.reportList = data;    
+            this.reportList = data;
           }
         }
       );

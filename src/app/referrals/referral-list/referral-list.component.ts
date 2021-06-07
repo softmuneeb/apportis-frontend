@@ -58,7 +58,7 @@ export class ReferralListComponent implements OnInit {
   }
 
   getReferralList(type: string) {
-    this.searchText = "";
+    this.searchText = '';
     this.referralList = [];
     this.referralservice.getReferralList(type).subscribe((info: any) => {
       if (info) {
