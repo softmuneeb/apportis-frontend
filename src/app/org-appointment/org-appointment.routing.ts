@@ -6,5 +6,5 @@ export const orgAppointmentRoutes: Routes = [
     { path: 'list', component: OrgAppointmentListComponent },
     { path: '', component: OrgAppointmentComponent },
     { path: 'info/:apptId', component: OrgAppointmentComponent }
-]
+];
 

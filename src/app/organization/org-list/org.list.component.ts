@@ -47,7 +47,7 @@ export class OrgListComponent implements OnInit {
             (data: any) => {
                 this.orgList = data;
             }
-        )
+        );
     }
 
     editOrganization(clinicalOrgId: any) {
@@ -64,11 +64,10 @@ export class OrgListComponent implements OnInit {
                 this.userService.setAuthToken(data['token']);
                 if (data['theme'] != null && data['theme'] != '') {
                     // set current theme
-                    this.themService.currentTheme.next(data['theme'])
-                }
-                else {
+                    this.themService.currentTheme.next(data['theme']);
+                } else {
                     // set current theme
-                    this.themService.currentTheme.next(Constants.Default)
+                    this.themService.currentTheme.next(Constants.Default);
                 }
                 window.location.replace('/app');
             },
@@ -87,14 +86,14 @@ export class OrgListComponent implements OnInit {
                 this.getOrganizationList();
             }
         }
-        )
+        );
     }
 
     confirmActive(orgDetails, flag) {
         this.IsactiveAlert = flag;
         this.deleteConfirm = true;
         this.clinicalOrgId = orgDetails.clinicalOrgId;
-        this.activeInactiveOrgname = "(" + orgDetails.clinicalOrgName + ")";
+        this.activeInactiveOrgname = '(' + orgDetails.clinicalOrgName + ')';
         this.activeinacvtiveFlag = flag;
     }
 

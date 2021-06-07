@@ -10,7 +10,7 @@ import { NotifierService } from 'angular-notifier';
 import { UserService } from 'src/app/user/user.service';
 import { AdminService } from 'src/app/user/admin.service';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Constants } from "src/app/app.constants";
+import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Title } from '@angular/platform-browser';
 
@@ -49,6 +49,7 @@ export class OrgAppointmentComponent implements OnInit {
     role: string;
     clinicList: any[];
     is_map_with_Appointment = false;
+
     constructor(private route: ActivatedRoute
         , private apptService: OrgAppointmentService
         , private router: Router
@@ -97,8 +98,7 @@ export class OrgAppointmentComponent implements OnInit {
                         this.clinicIds = data.clinicIds;
                     }
                 );
-            }
-            else {
+            } else {
                 this.isEdit = false;
             }
         });
@@ -113,24 +113,20 @@ export class OrgAppointmentComponent implements OnInit {
         if (this.role == 'Clinic Admin' && (this.clinicIds == undefined || this.clinicIds.length == 0)) {
             this.notifier.getConfig().behaviour.autoHide = 5000;
             this.notifier.notify('error', this.translateOrgSpecific.transform('YouShouldAssociateAtleastOneClinicMsg'));
-        }
-        else if (this.appSlotSizes.length == 0) {
+        } else if (this.appSlotSizes.length == 0) {
             this.notifier.getConfig().behaviour.autoHide = 5000;
             this.notifier.notify('error', this.translateOrgSpecific.transform('YouNeedToHaveMinimumOneAppointmentSlot'));
-        }
-        else {
+        } else {
             this.isPageLoad = false;
             this.apptService.appoinmentTypeNameIsExist(this.apptInfo).subscribe(
                 (data: any) => {
                     if (data.status != '') {
                         if (this.is_clinic_admin) {
                             this.notifier.notify('error', 'Appointment type is already existing for ' + data.status + ' clinic(s).Please provide a unique name');
-                        }
-                        else {
+                        } else {
                             this.notifier.notify('error', this.translateOrgSpecific.transform('AppointmentTypeAlreadyExists'));
                         }
-                    }
-                    else {
+                    } else {
                         this.appoinmentIsExistRelatedToAppoinmentType();
                     }
                 });
@@ -144,13 +140,11 @@ export class OrgAppointmentComponent implements OnInit {
                 (data: any) => {
                     if (data.status != '') {
                         this.notifier.notify('error', 'You can not edit appointment type, since it is already associated with  ' + data.status + ' existing appointments !');
-                    }
-                    else {
+                    } else {
                         this.saveOrganisationAppoinment();
                     }
                 });
-        }
-        else {
+        } else {
             this.saveOrganisationAppoinment();
         }
     }
@@ -202,8 +196,7 @@ export class OrgAppointmentComponent implements OnInit {
                         this.notifier.notify('error', this.translateOrgSpecific.transform('YouCannotDeleteAppointmentSlot'));
                     }
                 });
-            }
-            else if (this.role == 'System Admin' || this.role == 'Organization Admin') {
+            } else if (this.role == 'System Admin' || this.role == 'Organization Admin') {
                 this.apptService.getTypeAssociateWithOrganizationClinic(this.apptId).subscribe((data: boolean) => {
                     this.is_map_with_Appointment = data;
                     if (this.is_map_with_Appointment == false) {
@@ -211,15 +204,15 @@ export class OrgAppointmentComponent implements OnInit {
                     }
                     if (data) {
                         this.notifier.getConfig().behaviour.autoHide = 7000;
-                        if (this.role == 'System Admin')
+                        if (this.role == 'System Admin') {
                             this.notifier.notify('error', this.translateOrgSpecific.transform('YouCannotEditThisAppointmentType'));
-                        else
+                        } else {
                             this.notifier.notify('error', this.translateOrgSpecific.transform('YouCannotEditThisAppointmentTypeSinceAssociatedWithClinics'));
+                        }
                     }
                 });
             }
-        }
-        else {
+        } else {
             this.slotDetails.splice(index, 1);
         }
     }
@@ -241,14 +234,13 @@ export class OrgAppointmentComponent implements OnInit {
                             this.slotDetails[index].slotSize = this.modelSlotsize;
                             this.slotDetails[index].billingCode = this.modelbillingcode;
                             if (this.isCharged) {
-                                this.slotDetails[index].fee = this.fee
-                            }
-                            else {
+                                this.slotDetails[index].fee = this.fee;
+                            } else {
                                 this.slotDetails[index].fee = 0;
                             }
                             this.fee = 0;
                             this.modelSlotsize = null;
-                            this.modelbillingcode = "";
+                            this.modelbillingcode = '';
                         }
                             , (reason) => {
                                 this.modalService.dismissAll();
@@ -256,12 +248,10 @@ export class OrgAppointmentComponent implements OnInit {
                     }
                     if (data) {
                         this.notifier.getConfig().behaviour.autoHide = 7000;
-                        this.notifier.notify('error', this.translateOrgSpecific.transform("YouCannotEditThisAppointmentSlot"));
+                        this.notifier.notify('error', this.translateOrgSpecific.transform('YouCannotEditThisAppointmentSlot'));
                     }
                 });
-
-            }
-            else if (this.role == "System Admin" || this.role == "Organization Admin") {
+            } else if (this.role == 'System Admin' || this.role == 'Organization Admin') {
                 this.apptService.getTypeAssociateWithOrganizationClinic(this.apptId).subscribe((data: boolean) => {
                     this.is_map_with_Appointment = data;
                     if (this.is_map_with_Appointment == false) {
@@ -269,14 +259,13 @@ export class OrgAppointmentComponent implements OnInit {
                             this.slotDetails[index].slotSize = this.modelSlotsize;
                             this.slotDetails[index].billingCode = this.modelbillingcode;
                             if (this.isCharged) {
-                                this.slotDetails[index].fee = this.fee
-                            }
-                            else {
+                                this.slotDetails[index].fee = this.fee;
+                            } else {
                                 this.slotDetails[index].fee = 0;
                             }
                             this.fee = 0;
                             this.modelSlotsize = null;
-                            this.modelbillingcode = "";
+                            this.modelbillingcode = '';
                         }
                             , (reason) => {
                                 this.modalService.dismissAll();
@@ -284,43 +273,41 @@ export class OrgAppointmentComponent implements OnInit {
                     }
                     if (data) {
                         this.notifier.getConfig().behaviour.autoHide = 7000;
-                        if (this.role == "System Admin")
-                            this.notifier.notify('error', this.translateOrgSpecific.transform("YouCannotEditThisAppointmentType"));
-                        else
-                            this.notifier.notify('error', this.translateOrgSpecific.transform("YouCannotEditThisAppointmentTypeSinceAssociatedWithClinics"));
+                        if (this.role == 'System Admin') {
+                            this.notifier.notify('error', this.translateOrgSpecific.transform('YouCannotEditThisAppointmentType'));
+                        } else {
+                            this.notifier.notify('error', this.translateOrgSpecific.transform('YouCannotEditThisAppointmentTypeSinceAssociatedWithClinics'));
+                        }
                     }
                 });
             }
-        }
-        else {
+        } else {
             this.modalService.open(content, { centered: true }).result.then((result) => {
                 this.slotDetails[index].slotSize = this.modelSlotsize;
                 this.slotDetails[index].billingCode = this.modelbillingcode;
                 if (this.isCharged) {
-                    this.slotDetails[index].fee = this.fee
-                }
-                else {
-                    this.slotDetails[index].fee = "";
+                    this.slotDetails[index].fee = this.fee;
+                } else {
+                    this.slotDetails[index].fee = '';
                 }
                 this.fee = 0;
                 this.modelSlotsize = null;
-                this.modelbillingcode = "";
+                this.modelbillingcode = '';
             }
                 , (reason) => {
                     this.modalService.dismissAll();
                 });
         }
-
     }
 
     open(content) {
         this.modelSlotsize = null;
-        this.modelbillingcode = "";
+        this.modelbillingcode = '';
         const modalRef = this.modalService.open(content, { centered: true }).result.then((result) => {
             this.slotDetails.push({ slotSize: this.modelSlotsize, billingCode: this.modelbillingcode, fee: this.fee });
             this.appSlotSizes = this.slotDetails;
             this.modelSlotsize = null;
-            this.modelbillingcode = "";
+            this.modelbillingcode = '';
             this.fee = 0;
         }, (reason) => {
             this.modalService.dismissAll();
@@ -332,7 +319,7 @@ export class OrgAppointmentComponent implements OnInit {
             this.is_map_with_Appointment = data;
             if (data) {
                 this.notifier.getConfig().behaviour.autoHide = 7000;
-                this.notifier.notify('error', this.translateOrgSpecific.transform("YouCannotEditThisAppointmentTypeSinceAssociatedWithAppointments"));
+                this.notifier.notify('error', this.translateOrgSpecific.transform('YouCannotEditThisAppointmentTypeSinceAssociatedWithAppointments'));
             }
         });
     }
@@ -342,10 +329,11 @@ export class OrgAppointmentComponent implements OnInit {
             this.is_map_with_Appointment = data;
             if (data) {
                 this.notifier.getConfig().behaviour.autoHide = 7000;
-                if (this.role == "System Admin")
-                    this.notifier.notify('error', this.translateOrgSpecific.transform("YouCannotEditThisAppointmentType"));
-                else
-                    this.notifier.notify('error', this.translateOrgSpecific.transform("YouCannotEditThisAppointmentTypeSinceAssociatedWithClinics"));
+                if (this.role == 'System Admin') {
+                    this.notifier.notify('error', this.translateOrgSpecific.transform('YouCannotEditThisAppointmentType'));
+                } else {
+                    this.notifier.notify('error', this.translateOrgSpecific.transform('YouCannotEditThisAppointmentTypeSinceAssociatedWithClinics'));
+                }
             }
         });
     }
@@ -362,12 +350,12 @@ export class OrgAppointmentComponent implements OnInit {
     }
 
     chargeEntered(fee) {
-        var invalidChars = [
-            "-",
-            "+",
-            "e",
+        const invalidChars = [
+            '-',
+            '+',
+            'e',
         ];
-        document.getElementById("feeInput").addEventListener("keydown", function (e) {
+        document.getElementById('feeInput').addEventListener('keydown', function (e) {
             if (invalidChars.includes(e.key)) {
                 e.preventDefault();
             }

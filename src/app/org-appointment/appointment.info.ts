@@ -1,7 +1,7 @@
-import { AppointmentSlot } from "./org-appointment/AppointmentSlot";
+import { AppointmentSlot } from './org-appointment/AppointmentSlot';
 
 export class AppointmentInfo {
-    AppointmentTypeId:number;
+    AppointmentTypeId: number;
     AppointmentTypeName: string;
     SlotSizes: AppointmentSlot[];
     ClinicIds: number[];

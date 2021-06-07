@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { OrgAppointmentListComponent } from './org-appointment-list/org-appointment-list.component';
 import { OrgAppointmentComponent } from './org-appointment/org-appointment.component';
-import { ApportisCommonModule } from "../common";
+import { ApportisCommonModule } from '../common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatInputModule } from '@angular/material/input';
@@ -28,8 +28,7 @@ import { orgAppointmentRoutes } from './org-appointment.routing';
     MatInputModule,
     ApportisCommonModule,
     NgxPaginationModule
-  ]
-  ,
+  ],
   exports: [],
   providers: [],
 })
