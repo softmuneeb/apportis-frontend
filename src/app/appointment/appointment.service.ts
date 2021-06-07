@@ -39,7 +39,7 @@ export class AppointmentService {
   }
 
   public getAppointments() {
-    var nowTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+    const nowTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
 
     return this.http.get(this.baseUrl + '/appointment/list?nowTime=' + nowTime);
   }
@@ -49,18 +49,18 @@ export class AppointmentService {
   }
 
   public getPastAppointmentList() {
-    var nowTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+    const nowTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
 
     return this.http.get(this.baseUrl + '/appointment/pastAppointmentlist?nowTime=' + nowTime);
   }
 
   public getAppointment(appointmentId: number) {
-    return this.http.get(this.baseUrl + '/appointment/info?appointmentId=' + appointmentId)
+    return this.http.get(this.baseUrl + '/appointment/info?appointmentId=' + appointmentId);
   }
 
   public cancelAppointment(info) {
 
-    return this.http.put(this.baseUrl + '/appointment/cancel', info)
+    return this.http.put(this.baseUrl + '/appointment/cancel', info);
   }
 
   public completeAppointment(info) {
@@ -68,7 +68,7 @@ export class AppointmentService {
   }
 
   public getClinicAppointmentType(clinicId: number) {
-    return this.http.get(this.baseUrl + '/appointment/clinic/types?clinicId=' + clinicId)
+    return this.http.get(this.baseUrl + '/appointment/clinic/types?clinicId=' + clinicId);
   }
 
   public checkIn(appointmentId, latitude, longitude, ip, browserType) {
@@ -81,7 +81,7 @@ export class AppointmentService {
   }
 
   public getClinicianList(clinicId, patientId) {
-    return this.http.get(this.baseUrl + '/appointment/clinician/list?clinicId=' + clinicId + '&patientId=' + patientId)
+    return this.http.get(this.baseUrl + '/appointment/clinician/list?clinicId=' + clinicId + '&patientId=' + patientId);
 
   }
 
@@ -117,7 +117,7 @@ export class AppointmentService {
     return this.http.get(this.baseUrl + '/appointment/selectedCases?caseIdList=' + caseIdList);
   }
   GetAppoinmentCanceledOrNot(appoinmentId) {
-    return this.http.get(this.baseUrl + "/appointment/appoinmentcanceledornot/" + appoinmentId);
+    return this.http.get(this.baseUrl + '/appointment/appoinmentcanceledornot/' + appoinmentId);
 
 
   }

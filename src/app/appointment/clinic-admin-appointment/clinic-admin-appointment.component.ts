@@ -17,25 +17,22 @@ import { Title } from '@angular/platform-browser';
   styleUrls: ['./clinic-admin-appointment.component.css']
 })
 export class ClinicAdminAppointmentComponent implements OnInit {
-  deleteConfirm: boolean = false;
+  deleteConfirm = false;
   itemTobeDeleted: any;
   public displayedColumns: string[] = ['appointmentDt', 'patientName', 'startTime', 'endTime', 'isPatientCheckedIn', 'appointmentId', 'appointmentdl'];
   public apptList: any[] = [];
   public noAvailAppointment: boolean;
-  public cancelledapptList: any[]=[];
+  public cancelledapptList: any[] = [];
   public noCancelAppointment: boolean;
   public pastApptList: any[] = [];
   public noPastAppointment: boolean;
-  public is_case_mgmt: boolean = false;
-  is_UniversityorSchoolOrg: boolean = false
+  public is_case_mgmt = false;
+  is_UniversityorSchoolOrg = false;
   private appointmentListUpdate: Subscription;
   public currentpage: any;
   public past_CurrentPage: any;
   public cancel_CurrentPage: any;
-
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
-
-
   constructor(private appointmentService: AppointmentService
     , private router: Router
     , private userService: UserService
@@ -46,15 +43,14 @@ export class ClinicAdminAppointmentComponent implements OnInit {
     , private titleService: Title) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("Appointments") + " | "+this.translateOrgSpecific.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform('Appointments ') + ' |  '
+      + this.translateOrgSpecific.transform('PageTitle '));
     this.getAppointmentList();
     this.isCaseManagementOrgansation();
-    //get  Scheduled appointment list  in every 30 seconds
-
     this.appointmentListUpdate = interval(30000).subscribe(
       (val) => {
-        //hide laoding spinner
+        // hide laoding spinner
         this.userService.isSpinnerHide.next(true);
         this.getAppointmentList();
 
@@ -71,36 +67,33 @@ export class ClinicAdminAppointmentComponent implements OnInit {
         this.is_case_mgmt = true;
 
       }
-      if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School)
+      if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School) {
         this.is_UniversityorSchoolOrg = true;
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+      }
+    } else {
+      const userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
           if (this.userService.CurrentUser.isCaseManagement) {
             this.is_case_mgmt = true;
 
           }
-          if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School)
+          if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School) {
             this.is_UniversityorSchoolOrg = true;
+          }
           userLoaded.unsubscribe();
         }
-      })
+      });
     }
-
   }
-
-
-
   getAppointmentList() {
     this.appointmentService.getAppointments().subscribe(
       (data: any) => {
-        //show loading spinner
+        // show loading spinner
         this.userService.isSpinnerHide.next(false);
         this.apptList = data;
         this.apptList.length == 0 ? this.noAvailAppointment = true : this.noAvailAppointment = false;
       }
-    )
+    );
   }
   getCancelledAppointmentList() {
     this.appointmentService.getCancelledAppointments().subscribe(
@@ -108,7 +101,7 @@ export class ClinicAdminAppointmentComponent implements OnInit {
         this.cancelledapptList = data;
         this.cancelledapptList.length == 0 ? this.noCancelAppointment = true : this.noCancelAppointment = false;
       }
-    )
+    );
   }
   getPastAppointmentList() {
     this.appointmentService.getPastAppointmentList().subscribe(
@@ -116,7 +109,7 @@ export class ClinicAdminAppointmentComponent implements OnInit {
         this.pastApptList = data;
         this.pastApptList.length == 0 ? this.noPastAppointment = true : this.noPastAppointment = false;
       }
-    )
+    );
   }
 
   public editAppointment(element) {
@@ -127,7 +120,7 @@ export class ClinicAdminAppointmentComponent implements OnInit {
     this.appointmentService.cancelAppointment(this.itemTobeDeleted).subscribe(
       (data: any) => {
         this.getAppointmentList();
-        this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentCancelledMsg"))
+        this.notifier.notify('success', this.translateOrgSpecific.transform('AppointmentCancelledMsg '));
         this.deleteConfirm = false;
         this.getCancelledAppointmentList();
       });
@@ -140,11 +133,12 @@ export class ClinicAdminAppointmentComponent implements OnInit {
     this.deleteConfirm = false;
   }
   onClick(tabname) {
-    if (tabname == Constants.Past)
+    if (tabname == Constants.Past) {
       this.getPastAppointmentList();
-    else if (tabname == Constants.Scheduled)
+    } else if (tabname == Constants.Scheduled) {
       this.getAppointmentList();
-    else if (tabname == Constants.Cancelled)
+    } else if (tabname == Constants.Cancelled) {
       this.getCancelledAppointmentList();
+    }
   }
 }

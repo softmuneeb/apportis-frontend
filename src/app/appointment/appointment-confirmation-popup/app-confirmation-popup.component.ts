@@ -15,7 +15,6 @@ import { Role } from 'src/app/common';
 
 })
 export class AppointmentConfirmationPopupComponent implements OnInit {
-
     public patientName: string;
     public appointmentDate: Date;
     public description: string;
@@ -47,7 +46,6 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         this.dialogRef.close('close');
     }
     public confirm() {
-
         const appt: any = {};
         appt.description = this.description;
         appt.slotId = this.appointmentService.AppointmentInfo.slotSizeId;

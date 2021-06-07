@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AppointmentService } from '../appointment.service';
 import { Appointment } from '../appointment';
-import {  ActivatedRoute } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { CalendarDate } from '../../common/calendar/apportis.calendar.component';
 import * as moment from 'moment';
 import { MatDialog } from '@angular/material/dialog';
@@ -26,46 +26,46 @@ import { Role } from 'src/app/common';
 export class AppointmentComponent implements OnInit {
 
   public patients: any[] = [];
-  public clinician: number = 0;
-  public patientId: number = 0;
+  public clinician = 0;
+  public patientId = 0;
   public selectedDate = new Date();
   public schedules: any[] = [];
   public appointmentTypes: any[];
-  public typeId: number = 0;
+  public typeId = 0;
   public slots: any[];
   public slotSizeId: number;
   public appointmentId: number;
   public dateSaved: CalendarDate;
   public time: string;
-  is_caa_edit: boolean = true;
-  public participantId: number = 0;
+  is_caa_edit = true;
+  public participantId = 0;
   private dialogRef;
   clinicianlist: any = [];
   temp_slotId: number;
-  //Variables for setting appointmentType on a clinic level
+  // Variables for setting appointmentType on a clinic level
   clinicList: any[];
-  clinicId: number = 0;
+  clinicId = 0;
   appointmentTypeList: any[];
   role: string;
-  is_client: boolean = false;
-  is_admin: boolean = false;
+  is_client = false;
+  is_admin = false;
   appUserId: any;
   clinicianName: any;
   clinicname: any[];
-  is_edit: boolean = true;
+  is_edit = true;
   clientPlaceHolder: string;
   clinicianPlaceHolder: string;
-  isCaseManagement: boolean;
+  isCaseManagement;
   caseIdList: any;
   selectedCases: any;
-  is_UniversityorSchoolOrg: boolean = false;
-  isVirtual: boolean = true;
+  is_UniversityorSchoolOrg = false;
+  isVirtual = true;
   modalOption: NgbModalOptions = {};
-  heading: string = this.translateOrgSpecific.transform("NewAppointment");
-  clinicLabelPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
-  tempClinicId: number = 0;
-  selectedClient: number = 0;
-appuserdata:any;
+  heading: string = this.translateOrgSpecific.transform('NewAppointment');
+  clinicLabelPlaceHolder = this.translateOrgSpecific.transform('Select') + ' ' + this.translateOrgSpecific.transform('Clinic');
+  tempClinicId = 0;
+  selectedClient = 0;
+  appuserdata: any;
   constructor(private appointmentService: AppointmentService
     , private route: ActivatedRoute
     , public dialog: MatDialog
@@ -80,50 +80,48 @@ appuserdata:any;
   ) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("Appointments") + " | "+this.translateOrgSpecific.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform('Appointments') + ' | ' + this.translateOrgSpecific.transform('PageTitle'));
     if (this.route.snapshot.queryParams['case-id'] != null) {
       this.caseIdList = this.route.snapshot.queryParams['case-id'];
     }
     this.checkCaseManagementOrg();
-    this.clientPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Client");
-    this.clinicianPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinician");
+    this.clientPlaceHolder = this.translateOrgSpecific.transform('Select') + ' ' + this.translateOrgSpecific.transform('Client');
+    this.clinicianPlaceHolder = this.translateOrgSpecific.transform('Select') + ' ' + this.translateOrgSpecific.transform('Clinician');
     this.appointmentId = 0;
     this.time = null;
     this.route.params.subscribe(params => {
       if (params['id']) {
-        this.heading = this.translateOrgSpecific.transform("EditAppointment");
+        this.heading = this.translateOrgSpecific.transform('EditAppointment');
         this.appointmentId = params['id'];
         this.getUserRole();
-      }
-      else {
+      } else {
         this.is_edit = false;
         this.getUserRole();
       }
     });
-
-
   }
 
   checkCaseManagementOrg() {
     if (this.userService.CurrentUser) {
-      if (this.userService.CurrentUser.isCaseManagement)
+      if (this.userService.CurrentUser.isCaseManagement) {
         this.isCaseManagement = true;
-      if (this.isCaseManagement && this.caseIdList) {
-        this.getSelectedCaseDetails(this.caseIdList)
       }
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+      if (this.isCaseManagement && this.caseIdList) {
+        this.getSelectedCaseDetails(this.caseIdList);
+      }
+    } else {
+      const userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
-          if (this.userService.CurrentUser.isCaseManagement)
+          if (this.userService.CurrentUser.isCaseManagement) {
             this.isCaseManagement = true;
+          }
           if (this.isCaseManagement && this.caseIdList) {
-            this.getSelectedCaseDetails(this.caseIdList)
+            this.getSelectedCaseDetails(this.caseIdList);
           }
           userLoaded.unsubscribe();
         }
-      })
+      });
     }
   }
 
@@ -133,37 +131,34 @@ appuserdata:any;
       if (!this.is_client && !this.is_admin) {
         if (this.selectedCases.length > 0) {
           if (this.is_caa_edit) {
-
             this.participantId = this.selectedCases[0].client_id;
-
-            this.patientChange(this.selectedCases[0].client_id)
+            this.patientChange(this.selectedCases[0].client_id);
             this.is_caa_edit = false;
           }
 
         }
       }
-    })
+    });
   }
 
 
   getUserRole() {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
-        if (info.orgType == Constants.University || info.orgType == Constants.School)
+        if (info.orgType == Constants.University || info.orgType == Constants.School) {
           this.is_UniversityorSchoolOrg = true;
+        }
         this.role = info.roles[0];
         this.appUserId = info.apportisUserId;
         if (this.role == Constants.Patient || this.role == Constants.Participants) {
-          this.is_client = true
+          this.is_client = true;
           this.patientId = this.appUserId;
           this.selectedClient = this.appUserId;
-        }
-        else if (this.role == Constants.Cliadmin) {
-          this.is_admin = true
-        }
-        else {
-          this.is_client = false
-          this.clinician = this.appUserId
+        } else if (this.role == Constants.Cliadmin) {
+          this.is_admin = true;
+        } else {
+          this.is_client = false;
+          this.clinician = this.appUserId;
         }
         this.loadPatients();
       }
@@ -179,54 +174,40 @@ appuserdata:any;
       }
       this.isVirtual = info.isVirtual;
 
-      let d = <CalendarDate>{};
+      const d = <CalendarDate>{};
       d.mDate = moment(new Date(info.appointmentDt));
       this.dateSaved = d;
       this.selectedDate = new Date(info.appointmentDt);
       this.time = info.startTime + ' - ' + info.endTime;
       if (info.patientId > 0) {
-
         this.patientId = info.patientId;
-
-        this.patientChange(this.patientId)
-
-
+        this.patientChange(this.patientId);
       }
       if (info.clinicId > 0) {
         this.tempClinicId = info.clinicId;
         this.temp_slotId = info.slotId;
-
-
         this.getClinicAppointmentTypeChangeEventFunction(this.tempClinicId, info.typeId);
-
       }
-      //  this.typeChanged();
       if (this.tempClinicId > 0) {
         this.clinicianList(info.clinicId, info.clinicianId);
       }
-
     });
   }
 
   private loadPatients() {
-    if(this.is_client){
+    if (this.is_client) {
       this.getClinicList();
-    }
-    else{
-    this.appointmentService.getPatientslookup().subscribe((patients: any) => {
-
-      this.patients= patients.filter(obj => (obj.patientId != this.appUserId ))
-
-      if (this.isCaseManagement && this.patients.length == 0) {
-        this.notifier.notify('error', this.translateOrgSpecific.transform("ParticipantVisibilityerror"));
-      }
-      else {
-       
+    } else {
+      this.appointmentService.getPatientslookup().subscribe((patients: any) => {
+        this.patients = patients.filter(obj => (obj.patientId != this.appUserId));
+        if (this.isCaseManagement && this.patients.length == 0) {
+          this.notifier.notify('error', this.translateOrgSpecific.transform('ParticipantVisibilityerror'));
+        } else {
           this.loadAppointmentTypes();
-      }
+        }
 
-    })
-  }
+      });
+    }
   }
 
   private loadAppointmentTypes() {
@@ -236,16 +217,15 @@ appuserdata:any;
       if (this.appointmentId > 0) {
         this.loadAppointment();
       }
-    })
+    });
   }
 
   public typeChanged() {
-    let _the = this;
+    const _the = this;
     setTimeout(() => {
 
-      //if (_the.typeId && this.appointmentTypes) {
       if (_the.typeId && this.appointmentTypeList) {
-        let types = this.appointmentTypeList.filter(function (item) {
+        const types = this.appointmentTypeList.filter(function (item) {
           return item.typeId == _the.typeId;
 
         });
@@ -264,10 +244,10 @@ appuserdata:any;
 
   private getSlotSize() {
     if (this.slots) {
-      let _the = this;
-      let slots = this.slots.filter(function (item) {
+      const _the = this;
+      const slots = this.slots.filter(function (item) {
         return item.appointmentTypeSlotId == _the.slotSizeId;
-      })
+      });
       if (slots.length > 0) {
         return slots[0].slotSize;
       }
@@ -277,30 +257,30 @@ appuserdata:any;
 
   private loadSchedules() {
 
-    let slotSize = this.getSlotSize();
+    const slotSize = this.getSlotSize();
     if (slotSize > 0 && this.selectedDate) {
 
-      let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
+      const sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
       if (this.role == Constants.Clinician || this.role == Constants.CaseManager || this.role == Role.SocialWorker) {
-        this.clinician = this.appUserId
+        this.clinician = this.appUserId;
       }
-      if(this.role != Constants.Participants && this.role != Constants.Patient){
+      if (this.role != Constants.Participants && this.role != Constants.Patient) {
         this.selectedClient = this.patientId;
       }
-      let selectedDt = this.datepipe.transform(this.selectedDate, 'M/d/yy');
-      let slots = [];
-      let today = new Date();
+      const selectedDt = this.datepipe.transform(this.selectedDate, 'M/d/yy');
+      const slots = [];
+      const today = new Date();
       today.setMinutes(today.getMinutes() + 15);
       if (sDate != undefined && slotSize != undefined && this.clinician > 0) {
-        
+
 
         this.appointmentService.getAppointmentSlots(sDate, slotSize, this.clinician, this.selectedClient).subscribe((info: any) => {
           if (info) {
             for (let i = 0; i < info.slots.length; i++) {
-              var sdate = selectedDt + ',' + info.slots[i].startTime;
-              var dateObj = new Date(sdate);
+              const sdate = selectedDt + ',' + info.slots[i].startTime;
+              const dateObj = new Date(sdate);
               if (dateObj >= today) {
-                slots.push(info.slots[i])
+                slots.push(info.slots[i]);
               }
             }
             this.schedules = slots;
@@ -323,21 +303,20 @@ appuserdata:any;
   }
 
   public bookNow(schedule) {
-    let _the = this;
+    const _the = this;
     if (this.role == Constants.Patient || this.role == Constants.Participants) {
       _the.patientId = this.appUserId;
     }
 
     if (_the.patientId && this.selectedDate) {
       this.appointmentService.AppointmentInfo = <Appointment>{};
-      let patients = this.patients.filter(function (item) {
+      const patients = this.patients.filter(function (item) {
         return item.patientId == _the.patientId;
       });
-      if(this.is_client){
-        this.appointmentService.AppointmentInfo.patientName ="" ;
- 
-      }
-      else{
+      if (this.is_client) {
+        this.appointmentService.AppointmentInfo.patientName = '';
+
+      } else {
         this.appointmentService.AppointmentInfo.patientName = patients[0].displayName;
 
       }
@@ -356,14 +335,13 @@ appuserdata:any;
       if (this.role == Constants.Patient || this.role == Constants.Participants || this.role == Constants.Cliadmin) {
         this.appointmentService.AppointmentInfo.clinicianId = this.clinician;
         const clinicianArray = this.clinicianlist.filter(obj => obj.clinicianId == this.clinician);
-        this.clinicianName = clinicianArray[0].clinicianName
+        this.clinicianName = clinicianArray[0].clinicianName;
+      } else {
+        this.clinicianName = '';
       }
-      else {
-        this.clinicianName = "";
-      }
-      
 
-      let dialogReference = this.dialog.open(AppointmentConfirmationPopupComponent, {
+
+      const dialogReference = this.dialog.open(AppointmentConfirmationPopupComponent, {
         height: '300px',
         width: '600px',
         data: { isAdmin: this.is_admin, source: this.is_client, clinicName: this.clinicname[0].clinicName, clinicianName: this.clinicianName, caseIdList: this.caseIdList },
@@ -381,13 +359,13 @@ appuserdata:any;
   getClinicList() {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
-        this.clinicList = data.filter(obj => (obj.isClientAppointmentBook == true))
+        this.clinicList = data.filter(obj => (obj.isClientAppointmentBook == true));
         this.loadAppointmentTypes();
       });
   }
 
 
-  //event Not equal null
+  // event Not equal null
   getClinicAppointmentTypeChangeEventFunction(clinicId, typeId = 0) {
 
     this.appointmentService.getClinicAppointmentType(clinicId).subscribe(
@@ -395,15 +373,13 @@ appuserdata:any;
 
         this.appointmentTypeList = data;
         this.appointmentTypeList.sort((a, b) => a.typeName.localeCompare(b.typeName));
-        if (typeId > 0)
+        if (typeId > 0) {
           this.typeId = typeId;
+        }
         this.typeChanged();
       }
     );
   }
-
-
-  //getappointmentByClinicId
 
   getAppointmentByClinicId() {
     this.appointmentService.getClinicAppointmentType(this.clinicId).subscribe(
@@ -416,9 +392,6 @@ appuserdata:any;
       }
     );
   }
-
-
-
   // get clinic appoinment types
   getClinicAppointmentType(event: any) {
 
@@ -429,28 +402,25 @@ appuserdata:any;
       this.clinicId = event.itemData.clinicId;
       this.clinicianList(event.itemData.clinicId, 0);
       this.getClinicAppointmentTypeChangeEventFunction(event.itemData.clinicId);
-    }
-    else {
+    } else {
       this.getAppointmentByClinicId();
     }
   }
 
-  //get clinician list
+  // get clinician list
   clinicianList(clinicId, clinicianId) {
-    
+
     if (this.role == Constants.Patient || this.role == Constants.Participants) {    // set patient id for client create appoinments)
       this.patientId = 0;
     }
     if ((clinicId != null && clinicId != undefined) && (this.patientId != null && this.patientId != undefined)) {
       this.appointmentService.getClinicianList(clinicId, this.patientId).subscribe((data: any) => {
-     
+
         if (this.is_client) {
-           this.clinicianlist = data.filter(obj => obj.isClientAppointmentBook == true && obj.clinicianId != this.appUserId  )
-          //this.clinicianlist = data;
-        }
-        else {
-          this.clinicianlist= data.filter(obj => (obj.clinicianId != this.patientId ))
-     
+          this.clinicianlist = data.filter(obj => obj.isClientAppointmentBook == true && obj.clinicianId != this.appUserId);
+        } else {
+          this.clinicianlist = data.filter(obj => (obj.clinicianId != this.patientId));
+
 
         }
         if (clinicianId > 0) {
@@ -471,25 +441,25 @@ appuserdata:any;
     this.adminService.getClinicListByUserId(pid).subscribe(
       (data: any) => {
         if (this.role == Constants.Patient || this.role == Constants.Participants) {
-          this.clinicList = data.filter(obj => (obj.isClientAppointmentBook == true))
-        }
-        else {
+          this.clinicList = data.filter(obj => (obj.isClientAppointmentBook == true));
+        } else {
           this.clinicList = data;
         }
         if (this.is_edit) {
           this.loadAppointmentTypes();
           this.is_edit = false;
         }
-        if(this.tempClinicId>0)
-        this.clinicId = this.tempClinicId;
-        this.clinicianList( this.clinicId, 0);
+        if (this.tempClinicId > 0) {
+          this.clinicId = this.tempClinicId;
+        }
+        this.clinicianList(this.clinicId, 0);
       });
   }
 
   changeReason() {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
-    this.modalOption.size = 'lg'
+    this.modalOption.size = 'lg';
     if (this.is_client) {
       const dialogRef = this.modalService.open(PatientCaseComponent, this.modalOption);
       dialogRef.componentInstance.appointmentId = this.appointmentId;
@@ -500,8 +470,7 @@ appuserdata:any;
         }
         this.getSelectedCaseDetails(this.caseIdList);
       });
-    }
-    else {
+    } else {
       const dialogRef = this.modalService.open(CasemanagerCasePopupComponent, this.modalOption);
       dialogRef.componentInstance.data = { appointmentId: this.appointmentId, caseIds: this.caseIdList, participantId: this.participantId };
 
