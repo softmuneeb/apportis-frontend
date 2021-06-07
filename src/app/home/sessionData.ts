@@ -1,4 +1,4 @@
-export class SessionData{
+export class SessionData {
 sessionId: number;
 sessionDate: Date;
 appointmentId: number;

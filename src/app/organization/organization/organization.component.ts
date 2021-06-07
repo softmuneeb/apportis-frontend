@@ -122,9 +122,9 @@ export class OrganizationComponent implements OnInit {
                 // 2MB checking
                 if (files[0].size < 2097152) {
                     const reader = new FileReader();
-                    reader.onload = function (e: any) {
+                    reader.onload = function (ev: any) {
                         _the.isImageSet = true;
-                        _the.imageUrl = e.target.result;
+                        _the.imageUrl = ev.target.result;
                     };
 
                     reader.readAsDataURL(files[0]);
@@ -151,9 +151,9 @@ export class OrganizationComponent implements OnInit {
                 // 2MB checking
                 if (files[0].size < 2097152) {
                     const reader = new FileReader();
-                    reader.onload = function (e: any) {
+                    reader.onload = function (ev: any) {
                         _the.isSponsorImageSet = true;
-                        _the.imageSponsorUrl = e.target.result;
+                        _the.imageSponsorUrl = ev.target.result;
                     };
 
                     reader.readAsDataURL(files[0]);
@@ -366,7 +366,9 @@ export class OrganizationComponent implements OnInit {
                 this.waitingRoomlevelId, this.isClientAppointmentBook, !this.isEnableClientMap,
                 this.appLogoheight, this.appLogowidth, this.loginLogoHeight,
                 this.loginLogoWidth, this.isEnableSponsor, this.sponsorLogoList,
-                this.removedSponsorIdList, this.isEnableDonation, this.paymentUrl, this.isAllowMultipleClinician, this.isAllowMultipleLocation, this.numberOfSocialWorkers).subscribe((data: HttpResponse<any>) => {
+                this.removedSponsorIdList, this.isEnableDonation, this.paymentUrl,
+                 this.isAllowMultipleClinician, this.isAllowMultipleLocation, this.numberOfSocialWorkers)
+                 .subscribe((data: HttpResponse<any>) => {
                     this.orgService.orgListLoad = true;
                     // only navigate to organization list if user role is System admin.
                     // Otherwise, stay in the current routes
@@ -453,8 +455,10 @@ export class OrganizationComponent implements OnInit {
     }
 
     addSponsorDetails() {
-        const data = { sponsorLogoUrl: this.sponsorImageUrl, websiteUrl: this.websiteUrl, sponsorLogoImage: this.selectedSponsorFile };
-        this.sponsorLogoList.push({ sponsorLogoUrl: this.sponsorImageUrl, websiteUrl: this.websiteUrl, sponsorLogoImage: this.selectedSponsorFile });
+        const data = { sponsorLogoUrl: this.sponsorImageUrl, websiteUrl: this.websiteUrl,
+             sponsorLogoImage: this.selectedSponsorFile };
+        this.sponsorLogoList.push({ sponsorLogoUrl: this.sponsorImageUrl, websiteUrl: this.websiteUrl,
+             sponsorLogoImage: this.selectedSponsorFile });
         this.sponsorImageUrl = null;
         this.websiteUrl = null;
         this.isSponsorImageSet = false;

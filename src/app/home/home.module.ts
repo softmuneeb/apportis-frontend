@@ -33,7 +33,6 @@ import { MultilevelMenuService, NgMaterialMultilevelMenuModule } from 'ng-materi
         , ThemeModule
         , NgbModule
         , NgImageSliderModule
-        //, DeviceDetectorModule.forRoot()
         , NgMaterialMultilevelMenuModule
     ],
     exports: [],

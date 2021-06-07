@@ -114,12 +114,12 @@ export class SigninComponent implements OnInit {
     }
     this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
     this.orgName = res.clinicalOrgName;
-    if (res.clinicalOrgName == Constants.OhioUniversityOrgName){
+    if (res.clinicalOrgName == Constants.OhioUniversityOrgName) {
       this.is_ohiounversity = true;
     }
     this.userService.OrgName.next(this.orgName);
     // redaing orgSpecific label json
-    if (!isReadjson){
+    if (!isReadjson) {
       this.readingJson(this.resourceFilePath);
     }
     if (res.isShowHelpNow == true) {

@@ -26,7 +26,8 @@ export class OrgService {
     themeId, organizationTypeId, waitingRoomlevelId,
     isClientAppointmentBook, isEnableClientMap, appLogoheight, appLogowidth,
     loginLogoHeight, loginLogoWidth, isEnableSponsor,
-    sponsorLogoList, removedSponsorIdList, isEnableDonation, paymentUrl, isAllowMultipleClinician, isAllowMultipleLocation, numberOfSocialWorkers) {
+    sponsorLogoList, removedSponsorIdList, isEnableDonation, paymentUrl,
+     isAllowMultipleClinician, isAllowMultipleLocation, numberOfSocialWorkers) {
     const details = new FormData();
     details.append('ClinicalOrgId', orgId);
     details.append('ClinicalOrgName', orgName);
