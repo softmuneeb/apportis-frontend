@@ -31,43 +31,43 @@ export class ClinicAvailabilityComponent implements OnInit {
   }
 
   clinicId: number;
-  public viewDate: Date = new Date('2019/02/04'); //it should be monday
+  public viewDate: Date = new Date('2019/02/04'); // it should be monday
   public events: CalendarEvent[];
   public refresh: Subject<any> = new Subject();
   public schedules: any = [];
-  public isExist: boolean = false;
+  public isExist = false;
   public startDt: Date = new Date();
   public endDt: Date = new Date();
   public name: string;
   private scheduleId;
-  private eventId: number = 0;
+  private eventId = 0;
   public scheduleInfo: any = [];
-  public deleteConfirm: boolean = false;
+  public deleteConfirm = false;
   public itemTobeDeleted: any;
   private dialogRef;
-  delete_content_name:string;
+  delete_content_name: string;
   private color: any = 'blue';
   private schedule: any = {};
   delItem: any = {};
-  public validDate: boolean = true;
-  public validName: boolean = true;
-  public oldScheduleId: number = 0;
+  public validDate = true;
+  public validName = true;
+  public oldScheduleId = 0;
   public scheduleDates: any = [];
   public oldName;
-public is_schoolorUniversity:boolean=false;
+  public is_schoolorUniversity = false;
   constructor(private modalService: NgbModal
     , public datepipe: DatePipe
     , private notifier: NotifierService
     , private clinicHourService: ClinicHoursService
-    , private orgSpecificPipe: TranslateOrgSpecificPipe,
-    private userService :UserService) { }
+    , private orgSpecificPipe: TranslateOrgSpecificPipe
+    , private userService: UserService) { }
 
   ngOnInit() {
 
     this.userService.getUserInfo().subscribe(
       (info: any) => {
-        if (info.orgType == Constants.University || info.orgType == Constants.School){
-          this.is_schoolorUniversity=true;
+        if (info.orgType == Constants.University || info.orgType == Constants.School) {
+          this.is_schoolorUniversity = true;
         }
 
       });
@@ -91,7 +91,7 @@ public is_schoolorUniversity:boolean=false;
   public clearSchedule() {
     this.events = [];
     this.startDt = new Date();
-    this.endDt=new Date();
+    this.endDt = new Date();
     this.name = null;
     this.scheduleId = null;
     this.eventId = 0;
@@ -120,8 +120,8 @@ public is_schoolorUniversity:boolean=false;
 
   public deleteSchedule(schedule, e) {
     e.stopPropagation();
-    this.delete_content_name="("+schedule.name+") ?" ;
-       this.deleteConfirm = true;
+    this.delete_content_name = '(' + schedule.name + ') ?';
+    this.deleteConfirm = true;
     this.deleteConfirm = true;
     this.itemTobeDeleted = schedule.scheduleId;
   }
@@ -133,12 +133,10 @@ public is_schoolorUniversity:boolean=false;
   delete() {
     this.clinicHourService.deleteSchedule(this.itemTobeDeleted, this.clinicId).subscribe((data: any) => {
       if (data.status != Constants.Exists) {
-        this.notifier.notify('success', this.orgSpecificPipe.transform("ClinicScheduleDeleteSuccessMessage"));
+        this.notifier.notify('success', this.orgSpecificPipe.transform('ClinicScheduleDeleteSuccessMessage'));
         this.loadSchedules(this.clinicId);
-      }
-      else {
-        this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotdeletethisclinicschedules") );
-
+      } else {
+        this.notifier.notify('error', this.orgSpecificPipe.transform('Youcannotdeletethisclinicschedules'));
       }
       this.deleteConfirm = false;
       this.clearSchedule();
@@ -146,8 +144,8 @@ public is_schoolorUniversity:boolean=false;
   }
 
   public saveSchedule() {
-    let startdate = new Date(this.startDt).toLocaleDateString('en-US');
-    let endDate = new Date(this.endDt).toLocaleDateString('en-US');
+    const startdate = new Date(this.startDt).toLocaleDateString('en-US');
+    const endDate = new Date(this.endDt).toLocaleDateString('en-US');
     this.schedule = {};
     this.schedule.clinicId = this.clinicId;
     this.schedule.startDt = this.startDt;
@@ -160,7 +158,7 @@ public is_schoolorUniversity:boolean=false;
       this.schedule.startDt = this.datepipe.transform(new Date(this.startDt), 'yyyy-MM-dd');
       this.schedule.endDt = this.datepipe.transform(new Date(this.endDt), 'yyyy-MM-dd');
       this.schedule.scheduleId = this.scheduleId;
-      let schedules = [];
+      const schedules = [];
       let schedule;
       for (let i = 0; i < this.events.length; i++) {
         schedule = {};
@@ -173,69 +171,60 @@ public is_schoolorUniversity:boolean=false;
       this.schedule.scheduleHours = schedules;
 
       this.clinicHourService.saveSchedule(this.schedule).subscribe((data: any) => {
-        if (data.startEndDateError && data.startEndDateError != "") {
-          this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannoteditthisschedule") +"  "+this.datepipe.transform(new Date(data.startEndDateError), 'MM/dd/yyyy') + " "+this.orgSpecificPipe.transform("SinceParticpiantsarealreadycheckedintothewaitingroom") );
-
-        }
-        else {
+        if (data.startEndDateError && data.startEndDateError != '') {
+          this.notifier.notify('error', this.orgSpecificPipe.transform('Youcannoteditthisschedule') + '  ' + this.datepipe.transform(new Date(data.startEndDateError), 'MM/dd/yyyy') + ' ' + this.orgSpecificPipe.transform('SinceParticpiantsarealreadycheckedintothewaitingroom'));
+        } else {
           this.clearSchedule();
           this.loadSchedules(this.clinicId);
           this.oldScheduleId = 0; //  for reset sheduleId
         }
-
       });
     }
   }
 
   public isInValid(startdate, endDate) {
-
     this.validDate = true;
     this.validName = true;
     this.scheduleDates = [];
     for (let i = 0; i < this.schedules.length; i++) {
-      this.scheduleDates.push(this.schedules[i].startDt.split(" - "));
-
+      this.scheduleDates.push(this.schedules[i].startDt.split(' - '));
       if (this.oldScheduleId != this.schedules[i].scheduleId) {
-
         this.overlappedDates(this.scheduleDates[i], startdate, endDate);
         this.isInvalidName(this.schedules[i].name);
       }
     }
     if (!this.validName) {
-      this.notifier.notify('error', this.orgSpecificPipe.transform("UniqueNameErrorMessage"));
-
-    }
-    else if ((new Date(startdate)) > (new Date(endDate))) {
+      this.notifier.notify('error', this.orgSpecificPipe.transform('UniqueNameErrorMessage'));
+    } else if ((new Date(startdate)) > (new Date(endDate))) {
       this.validDate = false;
-      this.notifier.notify('error', this.orgSpecificPipe.transform("EndDateValidationMessage"));
-
-    }
-    else if (!this.validDate) {
-      this.notifier.notify('error', this.orgSpecificPipe.transform("DateOverlappedError"));
-
+      this.notifier.notify('error', this.orgSpecificPipe.transform('EndDateValidationMessage'));
+    } else if (!this.validDate) {
+      this.notifier.notify('error', this.orgSpecificPipe.transform('DateOverlappedError'));
     }
   }
 
   overlappedDates(scheduleDates: any[], start, end) {
     start = new Date(start);
     end = new Date(end);
-    let schStart = new Date(scheduleDates[0]);
-    let schEnd = new Date(scheduleDates[1]);
-    if ((start.getTime() >= schStart.getTime() && start.getTime() <= schEnd.getTime()) || (end.getTime() >= schStart.getTime() && end.getTime() <= schEnd.getTime()))
+    const schStart = new Date(scheduleDates[0]);
+    const schEnd = new Date(scheduleDates[1]);
+    if ((start.getTime() >= schStart.getTime() && start.getTime() <= schEnd.getTime()) || (end.getTime() >= schStart.getTime() && end.getTime() <= schEnd.getTime())) {
       this.validDate = false;
-    if ((start.getTime() <= schStart.getTime()) && (end.getTime() >= schStart.getTime()))
+    }
+    if ((start.getTime() <= schStart.getTime()) && (end.getTime() >= schStart.getTime())) {
       this.validDate = false;
-
+    }
   }
   isInvalidName(schName: string) {
-    if (this.name == schName)
+    if (this.name == schName) {
       this.validName = false;
+    }
   }
 
   onDayClick(e) {
     if (this.scheduleInfo) {
       this.dialogRef = this.modalService.open(ClinicSchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
-      this.dialogRef.componentInstance.data = { date: e.date, scheduleHours: this.scheduleInfo.scheduleHours,isSchoolUniversity:this.is_schoolorUniversity };
+      this.dialogRef.componentInstance.data = { date: e.date, scheduleHours: this.scheduleInfo.scheduleHours, isSchoolUniversity: this.is_schoolorUniversity };
     }
     this.editEvent(e.date);
   }
@@ -275,7 +264,7 @@ public is_schoolorUniversity:boolean=false;
             label: '<i class="fas fa-fw fa-edit"></i>',
             onClick: ({ event }: { event: CalendarEvent }): void => {
               this.dialogRef = this.modalService.open(ClinicSchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
-              this.dialogRef.componentInstance.data = { date: date, event: event ,isSchoolUniversity:this.is_schoolorUniversity};
+              this.dialogRef.componentInstance.data = { date: date, event: event, isSchoolUniversity: this.is_schoolorUniversity };
               this.editEvent(date);
             }
           },
@@ -295,17 +284,18 @@ public is_schoolorUniversity:boolean=false;
   }
 
   private isTimeExists(start: Date, end: Date) {
-    let isOverlapped: boolean = false;
+    let isOverlapped = false;
     for (let i = 0; i < this.events.length; i++) {
       isOverlapped = areRangesOverlapping(this.events[i].start, this.events[i].end, start, end);
-      if (isOverlapped)
+      if (isOverlapped) {
         return true;
+      }
     }
     return false;
   }
 
   private getDate(weekday, time: string): Date {
-    let date = this.viewDate
+    let date = this.viewDate;
     weekday = weekday === undefined ? 0 : weekday;
     date = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + time);
     date.setDate((date.getDate() - 1) + weekday);

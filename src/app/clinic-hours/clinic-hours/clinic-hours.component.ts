@@ -11,7 +11,7 @@ import { AdminService } from 'src/app/user/admin.service';
 })
 export class ClinicHoursComponent implements OnInit {
 
-  clinic: number = 0;
+  clinic = 0;
   clinicList: any = [];
 
   constructor(private adminService: AdminService
@@ -19,9 +19,8 @@ export class ClinicHoursComponent implements OnInit {
     , private titleService: Title) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("ClinicsAvailability") + " | "+this.translateOrgSpecific.transform("PageTitle"));
-
+    // set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform('ClinicsAvailability') + ' | ' + this.translateOrgSpecific.transform('PageTitle'));
     this.getClinicList();
   }
 
@@ -29,11 +28,11 @@ export class ClinicHoursComponent implements OnInit {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
         this.clinicList = data;
-        if(this.clinicList.length > 0){
+        if (this.clinicList.length > 0) {
           this.clinic = this.clinicList[0].clinicId;
-        }      
+        }
       }
-    )
+    );
   }
 
 }
