@@ -37,7 +37,7 @@ export class AnnouncementListComponent implements OnInit {
       (data: any) => {
         this.announcementList = data;
       }
-    )
+    );
   }
 
   edit(announcement: AnnouncementInfo) {
@@ -51,7 +51,7 @@ export class AnnouncementListComponent implements OnInit {
         this.notifier.notify('success', this.translateOrgSpecific.transform('AnnouncementDeletedMessage'));
         this.deleteConfirm = false;
       }
-    )
+    );
   }
 
   confirmDelete(announcement: AnnouncementInfo) {

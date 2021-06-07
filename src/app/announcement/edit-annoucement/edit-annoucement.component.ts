@@ -41,7 +41,7 @@ export class EditAnnoucementComponent implements OnInit {
     this.titleService.setTitle(this.translateOrgSpecific.transform('Announcements') + ' | ' + this.translateOrgSpecific.transform('PageTitle'));
     this.announcementInfo.announcementText = '';
 
-    // add a day for end date 
+    // add a day for end date
     this.endDate.setDate(this.endDate.getDate() + 1);
     this.route.params.subscribe(param => {
       if (param['id']) {
@@ -56,7 +56,7 @@ export class EditAnnoucementComponent implements OnInit {
     this.resourceService.getTargetList().subscribe((list: any) => {
       if (list) {
         list.forEach(element => {
-          element.value = this.translateOrgSpecific.transform(element.value)
+          element.value = this.translateOrgSpecific.transform(element.value);
         });
         this.announcementTarget = list;
         this.announcementTarget.sort((a, b) => a.value.localeCompare(b.value));
@@ -94,7 +94,7 @@ export class EditAnnoucementComponent implements OnInit {
           this.notifier.getConfig().behaviour.autoHide = 5000;
           this.notifier.notify('success', this.translateOrgSpecific.transform('AnnouncementCreatedMessage'));
         }
-      )
+      );
     }
   }
 
@@ -111,7 +111,7 @@ export class EditAnnoucementComponent implements OnInit {
         this.announcementInfo.clinics = data.clinics;
         this.announcementInfo.clinicsNotinAppuser = data.clinicsNotinAppuser;
       }
-    )
+    );
   }
 
   getClinicList() {
