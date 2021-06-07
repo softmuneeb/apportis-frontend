@@ -24,29 +24,29 @@ export class PatientListComponent implements OnInit {
   public clinicList: any[] = [];
   public patients: any[] = [];
   public inactivePatients: any[] = [];
-  public patientName: string = '';
-  public clinicId: number = 0;
+  public patientName = '';
+  public clinicId = 0;
   public patientNote: any = [];
   public currentpage: any;
   public inactive_currentpage: any;
   layout;
   clTimeout;
 
-  //Check and item for delete
-  deleteConfirm: boolean = false;
+  // Check and item for delete
+  deleteConfirm = false;
   itemTobeDeleted: any;
   appUserdata: any = [];
   role: string;
-  resendInvitationConfirm: boolean = false;
+  resendInvitationConfirm = false;
   patientData: any = null;
   userData: UserInfo = new UserInfo();
-  isCAA: boolean = false;
-  ClientLabel: string = this.translateOrgSpecific.transform("Client");
-  ClinicianLabel: string = this.translateOrgSpecific.transform("Clinician");
-  isCaseManagement: boolean = false;
+  isCAA = false;
+  ClientLabel: string = this.translateOrgSpecific.transform('Client');
+  ClinicianLabel: string = this.translateOrgSpecific.transform('Clinician');
+  isCaseManagement = false;
   nameToResentInvitation: string;
-  is_ActivePatientlist: boolean = true;
-  selectAll: boolean = false;
+  is_ActivePatientlist = true;
+  selectAll = false;
   invitationResendList: any[] = [];
 
   constructor(
@@ -63,8 +63,9 @@ export class PatientListComponent implements OnInit {
 
 
   ngOnInit(): void {
-    //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("Clients") + " | " + this.translateOrgSpecific.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform('Clients') +
+      ' | ' + this.translateOrgSpecific.transform('PageTitle'));
 
     this.getUserdetails();
     this.loadClinics();
@@ -75,13 +76,12 @@ export class PatientListComponent implements OnInit {
 
   public getOrgisCAAorNot() {
     if (this.userService.CurrentUser) {
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+    } else {
+      const userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
           userLoaded.unsubscribe();
         }
-      })
+      });
     }
   }
 
@@ -97,10 +97,10 @@ export class PatientListComponent implements OnInit {
         }
         if (element.secondaryRoleList.length > 0) {
 
-          element.secondaryRolesNamejoined = this.translateOrgSpecific.transform("Client") + "," + this.translateOrgSpecific.transform(element.secondaryRoleList[0].role_name)
-        }
-        else {
-          element.secondaryRolesNamejoined = this.translateOrgSpecific.transform("Client")
+          element.secondaryRolesNamejoined = this.translateOrgSpecific.transform('Client') +
+            ',' + this.translateOrgSpecific.transform(element.secondaryRoleList[0].role_name);
+        } else {
+          element.secondaryRolesNamejoined = this.translateOrgSpecific.transform('Client');
 
         }
 
@@ -114,17 +114,17 @@ export class PatientListComponent implements OnInit {
   }
 
   loadClinics() {
-    var allClinics = { 'clinicName': Constants.All, 'clinicId': -1 };
+    const allClinics = { 'clinicName': Constants.All, 'clinicId': -1 };
     this.adminService.getClinicList().subscribe(
       (data: any) => {
         if (data) {
           this.clinicList = data;
           this.clinicList.unshift(allClinics);
-          var index = this.clinicList.indexOf(allClinics)
+          const index = this.clinicList.indexOf(allClinics);
           this.clinicId = this.clinicList[index].clinicId;
         }
       }
-    )
+    );
   }
 
   openNote(element) {
@@ -134,9 +134,9 @@ export class PatientListComponent implements OnInit {
           if (note) {
             this.patientNote = note;
             if (this.patientNote.length > 0) {
-              this.patientNote.forEach(element => {
-                element.notesArray.forEach(obj => {
-                  var temp = new Date(obj.noteDate).toLocaleString("en-US")
+              this.patientNote.forEach(ele => {
+                ele.notesArray.forEach(obj => {
+                  const temp = new Date(obj.noteDate).toLocaleString('en-US');
                   obj.noteDate = new Date(temp + ' UTC');
                 });
               });
@@ -145,15 +145,14 @@ export class PatientListComponent implements OnInit {
             ViewNotedialogRef.componentInstance.patientNote = this.patientNote;
           }
         });
-    }
-    else {
+    } else {
       this.patientService.getPatientNoteByPatientId(element.patientId).subscribe(
         (note: any) => {
           this.patientNote = note;
           if (this.patientNote.length > 0) {
-            this.patientNote.forEach(element => {
-              var temp = new Date(element.appointmentDate).toLocaleString("en-US")
-              element.appointmentDate = new Date(temp + ' UTC');
+            this.patientNote.forEach(ele => {
+              const temp = new Date(ele.appointmentDate).toLocaleString('en-US');
+              ele.appointmentDate = new Date(temp + ' UTC');
             });
           }
           const dialogRef = this.modalService.open(ClinicianPopupComponent, { size: 'lg', windowClass: 'modalstyle' });
@@ -166,16 +165,14 @@ export class PatientListComponent implements OnInit {
     if (this.isCaseManagement) {
       this.patientService.ValidCasesAvailabelwithPatient(this.itemTobeDeleted.patientId).subscribe(
         (data: any) => {
-          if (data == "") {
+          if (data == '') {
             this.DeleteMethod();
             this.deleteConfirm = false;
-          }
-          else {
-            this.notifier.notify('error', this.translateOrgSpecific.transform("UserDeleteerrorrelatedCases"))
+          } else {
+            this.notifier.notify('error', this.translateOrgSpecific.transform('UserDeleteerrorrelatedCases'));
           }
         });
-    }
-    else {
+    } else {
       this.DeleteMethod();
     }
   }
@@ -186,17 +183,14 @@ export class PatientListComponent implements OnInit {
         if (data.status == Constants.Success) {
           if (this.is_ActivePatientlist) {
             this.loadPatients();
-          }
-          else {
+          } else {
             this.loadInactivePatients();
           }
-          this.notifier.notify('success', this.ClientLabel + " " + this.translateOrgSpecific.transform("InformationDeleteMessage"))
-        }
-        else if (data.status == Constants.Exists) {
-          this.notifier.notify('error', this.translateOrgSpecific.transform("DeleteUserErrorMessageRelatedAppoinment"))
-        }
-        else if (data.status == Constants.CheckedIn) {
-          this.notifier.notify('error', this.translateOrgSpecific.transform("CannotDeleteUserMessage"))
+          this.notifier.notify('success', this.ClientLabel + ' ' + this.translateOrgSpecific.transform('InformationDeleteMessage'));
+        } else if (data.status == Constants.Exists) {
+          this.notifier.notify('error', this.translateOrgSpecific.transform('DeleteUserErrorMessageRelatedAppoinment'));
+        } else if (data.status == Constants.CheckedIn) {
+          this.notifier.notify('error', this.translateOrgSpecific.transform('CannotDeleteUserMessage'));
         }
         this.deleteConfirm = false;
       }
@@ -204,7 +198,7 @@ export class PatientListComponent implements OnInit {
   }
 
   confirmDelete(patient) {
-    this.delete_content_name = "(" + patient.firstName + " " + patient.lastName + ") ?";
+    this.delete_content_name = '(' + patient.firstName + ' ' + patient.lastName + ') ?';
     this.deleteConfirm = true;
     this.itemTobeDeleted = patient;
   }
@@ -236,9 +230,13 @@ export class PatientListComponent implements OnInit {
   }
 
   resend() {
-    let resendData: any[] = [];
+    const resendData: any[] = [];
     this.invitationResendList.forEach(element => {
-      resendData.push({ apportisUserId: element.patientId, firstName: element.firstName, userName: element.userName, email: element.email, phone: element.phone, countryCodeValue: element.countryCodeValue })
+      resendData.push({
+        apportisUserId: element.patientId, firstName: element.firstName,
+        userName: element.userName, email: element.email, phone: element.phone,
+        countryCodeValue: element.countryCodeValue
+      });
     });
     this.userService.resendMultipleInvitation(resendData).subscribe(
       (data: any) => {
@@ -248,22 +246,22 @@ export class PatientListComponent implements OnInit {
 
 
         if (data.status) {
-          this.notifier.notify('success', this.translateOrgSpecific.transform("ResendInvitation"))
+          this.notifier.notify('success', this.translateOrgSpecific.transform('ResendInvitation'));
         }
         this.resendInvitationConfirm = false;
         this.selectAll = false;
         this.invitationResendList = [];
       }
-    )
+    );
   }
 
   exportXL(): void {
     let exportpatients: any = [];
-    var newlist: any[] = [];
-    var filter: any[];
-    let isSame: boolean = false;
-    let sameRow: boolean = false;
-    var status = this.is_ActivePatientlist ? Constants.Active : Constants.Inactive;
+    const newlist: any[] = [];
+    let filter: any[];
+    let isSame = false;
+    let sameRow = false;
+    const status = this.is_ActivePatientlist ? Constants.Active : Constants.Inactive;
     this.patientService.getExportData(this.patientName, this.clinicId, status).subscribe((data: any) => {
       exportpatients = data;
       filter = exportpatients;
@@ -272,7 +270,7 @@ export class PatientListComponent implements OnInit {
         if (filter[i].notes && filter[i].notes.length) {
           for (let j = 0; j < filter[i].notes.length; j++) {
             if (isSame == false) {
-              let aptDate = new Date(new Date(filter[i].notes[j].appointmentDate).toLocaleString("en-US") + ' UTC');
+              const aptDate = new Date(new Date(filter[i].notes[j].appointmentDate).toLocaleString('en-US') + ' UTC');
               obj = {
                 'First name': filter[i].firstName,
                 'Last name': filter[i].lastName,
@@ -280,29 +278,27 @@ export class PatientListComponent implements OnInit {
                 'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
                 [this.ClinicianLabel]: filter[i].notes[j].clinicianName,
                 'Notes': filter[i].notes[j].note
-              }
+              };
               newlist.push(obj);
               isSame = true;
-            }
-            else {
-              let aptDate = new Date(new Date(filter[i].notes[j].appointmentDate).toLocaleString("en-US") + ' UTC');
+            } else {
+              const aptDate = new Date(new Date(filter[i].notes[j].appointmentDate).toLocaleString('en-US') + ' UTC');
               obj = {
                 'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
                 [this.ClinicianLabel]: filter[i].notes[j].clinicianName,
                 'Notes': filter[i].notes[j].note
-              }
+              };
               newlist.push(obj);
             }
           }
           isSame = false;
-        }
-        else if (filter[i].casenotes && filter[i].casenotes.length > 0) {
+        } else if (filter[i].casenotes && filter[i].casenotes.length > 0) {
           for (let j = 0; j < filter[i].casenotes.length; j++) {
             if (sameRow == false) {
               if (filter[i].casenotes[j].notesArray && filter[i].casenotes[j].notesArray.length) {
                 for (let k = 0; k < filter[i].casenotes[j].notesArray.length; k++) {
                   if (isSame == false) {
-                    let aptDate = new Date(new Date(filter[i].casenotes[j].notesArray[k].noteDate).toLocaleString("en-US") + ' UTC');
+                    const aptDate = new Date(new Date(filter[i].casenotes[j].notesArray[k].noteDate).toLocaleString('en-US') + ' UTC');
                     obj = {
                       'First name': filter[i].firstName,
                       'Last name': filter[i].lastName,
@@ -312,73 +308,67 @@ export class PatientListComponent implements OnInit {
                       'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
                       [this.ClinicianLabel]: filter[i].casenotes[j].notesArray[k].caseManager,
                       'Notes': filter[i].casenotes[j].notesArray[k].notes
-                    }
+                    };
                     isSame = true;
                     newlist.push(obj);
-                  }
-                  else {
-                    let aptDate = new Date(new Date(filter[i].casenotes[j].notesArray[k].noteDate).toLocaleString("en-US") + ' UTC');
+                  } else {
+                    const aptDate = new Date(new Date(filter[i].casenotes[j].notesArray[k].noteDate).toLocaleString('en-US') + ' UTC');
                     obj = {
                       'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
                       [this.ClinicianLabel]: filter[i].casenotes[j].notesArray[k].caseManager,
                       'Notes': filter[i].casenotes[j].notesArray[k].notes
-                    }
+                    };
                     newlist.push(obj);
                   }
                 }
                 isSame = false;
-              }
-              else {
+              } else {
                 obj = {
                   'First name': filter[i].firstName,
                   'Last name': filter[i].lastName,
                   'Email': filter[i].email,
                   'Case Name': filter[i].casenotes[j].issuCgy,
                   'Case Status': filter[i].casenotes[j].caseStatus,
-                }
+                };
                 newlist.push(obj);
               }
               sameRow = true;
-            }
-            else {
+            } else {
               if (filter[i].casenotes[j].notesArray && filter[i].casenotes[j].notesArray.length) {
                 for (let k = 0; k < filter[i].casenotes[j].notesArray.length; k++) {
                   if (isSame == false) {
-                    let aptDate = new Date(new Date(filter[i].casenotes[j].notesArray[k].noteDate).toLocaleString("en-US") + ' UTC');
+                    const aptDate = new Date(new Date(filter[i].casenotes[j].notesArray[k].noteDate).toLocaleString('en-US') + ' UTC');
                     obj = {
                       'Case Name': filter[i].casenotes[j].issuCgy,
                       'Case Status': filter[i].casenotes[j].caseStatus,
                       'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
                       [this.ClinicianLabel]: filter[i].casenotes[j].notesArray[k].caseManager,
                       'Notes': filter[i].casenotes[j].notesArray[k].notes
-                    }
+                    };
                     isSame = true;
                     newlist.push(obj);
-                  }
-                  else {
-                    let aptDate = new Date(new Date(filter[i].casenotes[j].notesArray[k].noteDate).toLocaleString("en-US") + ' UTC');
+                  } else {
+                    const aptDate = new Date(new Date(filter[i].casenotes[j].notesArray[k].noteDate).toLocaleString('en-US') + ' UTC');
                     obj = {
                       'Appointment Date': this.datepipe.transform(aptDate, 'MM/dd/yyyy hh:mm a'),
                       [this.ClinicianLabel]: filter[i].casenotes[j].notesArray[k].caseManager,
                       'Notes': filter[i].casenotes[j].notesArray[k].notes
-                    }
+                    };
                     newlist.push(obj);
                   }
                 }
                 isSame = false;
-              }
-              else {
+              } else {
                 obj = {
                   'Case Name': filter[i].casenotes[j].issuCgy,
                   'Case Status': filter[i].casenotes[j].caseStatus,
-                }
+                };
                 newlist.push(obj);
               }
             }
           }
           sameRow = false;
-        }
-        else {
+        } else {
           obj['First name'] = filter[i].firstName;
           obj['Last name'] = filter[i].lastName;
           obj['Email'] = filter[i].email;
@@ -392,35 +382,32 @@ export class PatientListComponent implements OnInit {
   expandCollapse() {
     $(document).ready(function () {
       // Toggle plus minus icon on show hide of collapse element
-      $(".collapse").on('show.bs.collapse', function () {
-        $(this).prev(".card-header").find(".fa").removeClass("fa-plus").addClass("fa-minus");
+      $('.collapse').on('show.bs.collapse', function () {
+        $(this).prev('.card-header').find('.fa').removeClass('fa-plus').addClass('fa-minus');
       }).on('hide.bs.collapse', function () {
-        $(this).prev(".card-header").find(".fa").removeClass("fa-minus").addClass("fa-plus");
+        $(this).prev('.card-header').find('.fa').removeClass('fa-minus').addClass('fa-plus');
       });
       // Add minus icon for collapse element which is open by default
-      $(".collapse.show").each(function () {
-        $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
+      $('.collapse.show').each(function () {
+        $(this).prev('.card-header').find('.fa').addClass('fa-minus').removeClass('fa-plus');
       });
 
-      //default
+      // default
 
       $('#leftslide').click(function () {
-        $("#navInfo").css("width", "25%");
-        $("#navInfo").css("height", "99%");
-        // $("#navInfo").css("display","block")
-        $("#videoInfo").css("width", "75%");
+        $('#navInfo').css('width', '25%');
+        $('#navInfo').css('height', '99%');
+        $('#videoInfo').css('width', '75%');
         $('#leftslide').hide();
-        $("#rowbody").css("display", "block")
-        $("#rowheader").css("display", "block")
-        // $("#videoInfo").addClass("rightSlideborder")
-
+        $('#rowbody').css('display', 'block');
+        $('#rowheader').css('display', 'block');
       });
       $('#rightslide').click(function () {
-        $("#navInfo").css("width", "0%");
-        $("#videoInfo").css("width", "100%");
+        $('#navInfo').css('width', '0%');
+        $('#videoInfo').css('width', '100%');
         $('#leftslide').show();
-        $("#rowheader").css("display", "none")
-        $("#rowbody").css("display", "none")
+        $('#rowheader').css('display', 'none');
+        $('#rowbody').css('display', 'none');
       });
     });
   }
@@ -428,8 +415,7 @@ export class PatientListComponent implements OnInit {
   getpatientList() {
     if (this.is_ActivePatientlist) {
       this.loadPatients();
-    }
-    else {
+    } else {
       this.loadInactivePatients();
     }
   }
@@ -444,41 +430,41 @@ export class PatientListComponent implements OnInit {
     if (tabName == Constants.Active) {
       this.is_ActivePatientlist = true;
       this.loadPatients();
-    }
-    else if (tabName == Constants.Inactive) {
+    } else if (tabName == Constants.Inactive) {
       this.is_ActivePatientlist = false;
       this.loadInactivePatients();
     }
   }
 
   loadInactivePatients() {
-    this.patientService.getPatients(this.patientName, this.clinicId != -1 ? this.clinicId : 0, Constants.Inactive).subscribe((data: any) => {
-      if (data) {
-        data.forEach(element => {
-          if (element.firstName.length > 35) {
-            element.firstName = element.firstName.substring(0, 35);
-          }
-          if (element.lastName.length > 35) {
-            element.lastName = element.lastName.substring(0, 35);
-          }
-          if (element.secondaryRoleList.length > 0) {
+    this.patientService.getPatients(this.patientName, this.clinicId != -1 ? this.clinicId : 0,
+      Constants.Inactive).subscribe((data: any) => {
+        if (data) {
+          data.forEach(element => {
+            if (element.firstName.length > 35) {
+              element.firstName = element.firstName.substring(0, 35);
+            }
+            if (element.lastName.length > 35) {
+              element.lastName = element.lastName.substring(0, 35);
+            }
+            if (element.secondaryRoleList.length > 0) {
 
-            element.secondaryRolesNamejoined = this.translateOrgSpecific.transform("Client") + ", " + this.translateOrgSpecific.transform(element.secondaryRoleList[0].role_name)
+              element.secondaryRolesNamejoined = this.translateOrgSpecific.transform('Client') +
+               ', ' + this.translateOrgSpecific.transform(element.secondaryRoleList[0].role_name);
 
-          }
-          else {
-            element.secondaryRolesNamejoined = this.translateOrgSpecific.transform("Client")
+            } else {
+              element.secondaryRolesNamejoined = this.translateOrgSpecific.transform('Client');
 
-          }
+            }
 
-        });
-        this.inactivePatients = data;
-      }
-    });
+          });
+          this.inactivePatients = data;
+        }
+      });
   }
 
   checkBoxClick(data) {
-    var totalSelected = 0;
+    let totalSelected = 0;
     this.inactivePatients.forEach(element => {
       if (element.checked) {
         totalSelected++;
@@ -496,5 +482,4 @@ export class PatientListComponent implements OnInit {
     });
     this.invitationResendList = this.inactivePatients.filter(obj => obj.checked == true);
   }
-
 }
