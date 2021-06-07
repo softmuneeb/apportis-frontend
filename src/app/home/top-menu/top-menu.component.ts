@@ -104,9 +104,7 @@ export class TopMenuComponent implements OnInit {
   public isShow = false;
   public DivisShow = false;
   private element: any;
-  ngOnDestroy(): void {
-    this.element.remove();
-  }
+
   ngOnInit() {
     // Flyout
     document.body.appendChild(this.element);
@@ -247,7 +245,9 @@ export class TopMenuComponent implements OnInit {
       });
     }
   }
-
+  ngOnDestroy(): void {
+    this.element.remove();
+  }
   initializeHub() {
     if (this.role == this.ClinicianLabel) {
       const isAvailable = this.userService.getSessionItem(Constants.Available);
@@ -256,7 +256,8 @@ export class TopMenuComponent implements OnInit {
           this.isReadyForEmergency = true;
           if (this.userOrganizationType == Constants.Opi_org) {
             this.userService.enableEmergency(true).subscribe();
-            this.apportisService.connection.on('helpNowRequested', (id: any, patientid: any, patientLat: any, patientLng: any, browserType: any, ipAddress: any, secretCode: any) => {
+            this.apportisService.connection.on('helpNowRequested', (id: any, patientid: any, patientLat: any,
+              patientLng: any, browserType: any, ipAddress: any, secretCode: any) => {
               if (!this.showHelp) {
                 this.uniqueId = id;
                 this.patientId = patientid;
@@ -265,7 +266,8 @@ export class TopMenuComponent implements OnInit {
                 this.browserType = browserType;
                 this.ipAddress = ipAddress;
                 this.secretCode = secretCode;
-                this.clinicianId = this.userService != undefined && this.userService.CurrentUser != undefined ? this.userService.CurrentUser.userId : 0;
+                this.clinicianId = this.userService != undefined
+                  && this.userService.CurrentUser != undefined ? this.userService.CurrentUser.userId : 0;
                 this.showHelp = true;
                 this.apportisService.connection.on('helpNowCancelled', () => {
                   this.showHelp = false;
@@ -323,9 +325,11 @@ export class TopMenuComponent implements OnInit {
                 if (data) {
                   const name = data.firstName + ' ' + data.lastName;
                   if (_this.is_CaseManagement) {
-                    _this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county, name]);
+                    _this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, _this.uniqueId, res.sessionId,
+                      res.secretCode, _this.patientId, zipcode, county, name]);
                   } else {
-                    _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county, name]);
+                    _this.router.navigate(['/clinicianvideo/show', info.sessionId,
+                      _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county, name]);
                   }
                 }
               });
@@ -489,8 +493,9 @@ export class TopMenuComponent implements OnInit {
             this.router.navigate(['/clientvideo/show', data.sessionId, name]);
           }
         });
-      } else
+      } else {
         this.msgbox.alert(this.translateOrgSpecific.transform('NoClinicianAvailable'), '');
+      }
     });
 
     let info: any = {};
@@ -574,8 +579,8 @@ export class TopMenuComponent implements OnInit {
           this.themeService.orgLogoImageUrl.next('../../assets/logo.png');
           this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;
         }
-        if (this.role == Role.Patient || this.role == Role.Clinician 
-           || this.role == Constants.CaseManager || this.role == Constants.Participants || this.role == Role.SocialWorker) {
+        if (this.role == Role.Patient || this.role == Role.Clinician
+          || this.role == Constants.CaseManager || this.role == Constants.Participants || this.role == Role.SocialWorker) {
           this.getPatientCount();
         }
       });
