@@ -21,7 +21,7 @@ export class PasswordComponent implements OnInit {
       if (param['token']) {
         this.token = param['token'];
         this.userService.getToken(this.token).subscribe((data: any) => {
-          this.router.navigate(["newpassword"], { queryParams: { token: data.token } });
+          this.router.navigate(['newpassword'], { queryParams: { token: data.token } });
         });
       }
     });
