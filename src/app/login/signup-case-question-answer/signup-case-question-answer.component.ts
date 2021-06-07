@@ -21,17 +21,15 @@ export class SignupCaseQuestionAnswerComponent implements OnInit {
     , private userService: UserService
     , private router: Router
     , private orgservice: OrgService
-    , private patientService: PatientService,
-    private elementRef: ElementRef
-
+    , private patientService: PatientService
+    , private elementRef: ElementRef
   ) {
-
     this.getIpAddress();
     this.url = window.location.hostname;
   }
 
   ngOnInit() {
-    var cname = { "cname": this.url }
+    const cname = { 'cname': this.url };
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
     });
@@ -39,12 +37,13 @@ export class SignupCaseQuestionAnswerComponent implements OnInit {
     this.currentTab = 0; // Current tab is set to be the first tab (0)
     // this.showTab(this.currentTab); // Display the current tab
   }
-  public getIpAddress() {
-    this.userService.setIpaddress().then(ip=>{
-      this.ipAddress=ip;
-    })
-  }
-  onSubmit() {
 
+  public getIpAddress() {
+    this.userService.setIpaddress().then(ip => {
+      this.ipAddress = ip;
+    });
+  }
+
+  onSubmit() {
   }
 }
