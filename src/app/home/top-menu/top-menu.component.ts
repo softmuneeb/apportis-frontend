@@ -148,7 +148,8 @@ export class TopMenuComponent implements OnInit {
             this.ResourceFilePath = info.resourceFilePath ? info.resourceFilePath : '';
             this.role = info.roles[0];
             // get initialize the apportis connection
-            if (this.role == Role.Patient || this.role == Role.SocialWorker || this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Constants.Participants) {
+            if (this.role == Role.Patient || this.role == Role.SocialWorker
+              || this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Constants.Participants) {
               this.apportisService.iniitializeHub();
             }
             if (this.role == Role.Participants || this.role == Role.Patient) {
@@ -234,11 +235,11 @@ export class TopMenuComponent implements OnInit {
   }
 
   ngAfterViewInit() {
-    let deviceInfo = this.deviceService.getDeviceInfo();
+    const deviceInfo = this.deviceService.getDeviceInfo();
     this.isIos = [
       'mac',
       'ios'
-    ].includes(deviceInfo.os)
+    ].includes(deviceInfo.os);
     if (this.isIos && (deviceInfo.browser.toLowerCase() == Constants.chrome || deviceInfo.browser.toLowerCase() == Constants.firefox)) {
       setTimeout(() => {
         this.msgbox.alert(this.translateOrgSpecific.transform('BrowserNotSupport'), 'Message', (() => {
@@ -249,7 +250,7 @@ export class TopMenuComponent implements OnInit {
 
   initializeHub() {
     if (this.role == this.ClinicianLabel) {
-      let isAvailable = this.userService.getSessionItem(Constants.Available);
+      const isAvailable = this.userService.getSessionItem(Constants.Available);
       if (isAvailable != undefined && isAvailable != '' && isAvailable != null) {
         if (isAvailable == 'true') {
           this.isReadyForEmergency = true;
@@ -337,7 +338,7 @@ export class TopMenuComponent implements OnInit {
         _this.patientService.handleEmergency(_this.uniqueId).subscribe((info: any) => {
 
           if (info.status) {
-            let session = {
+            const session = {
               appointmentId: 0,
               patientId: _this.patientId,
               clinicianId: 0,
@@ -347,9 +348,9 @@ export class TopMenuComponent implements OnInit {
               ipAddress: _this.ipAddress,
               browserType: _this.browserType,
               secretCode: _this.secretCode,
-              uniqueId: _this.uniqueId
-            }
-            //call the method for insert session
+              uniqueId: _this.uniqueId,
+            };
+            // call the method for insert session
             _this.patientService.insertSession(session).subscribe((res: any) => {
 
               _this.userService.getUserLicenceNumberandName().subscribe((data) => {
@@ -370,7 +371,7 @@ export class TopMenuComponent implements OnInit {
 
   ClinicainReconnectConfirm() {
     const _this = this;
-    let geocoder = new google.maps.Geocoder();
+    const geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
       let zipcode = '';
       let county = '';
@@ -407,9 +408,8 @@ export class TopMenuComponent implements OnInit {
   public emergencyChanged() {
 
     if (this.apportisService.isConnected) {
-      //set into session storage
-      this.userService.setSessionItem(this.isReadyForEmergency.toString(), Constants.Available)
-
+      // set into session storage
+      this.userService.setSessionItem(this.isReadyForEmergency.toString(), Constants.Available);
       if (this.userOrganizationType == Constants.Opi_org) { // check organisation type  like hospital or opi
 
         if (this.isReadyForEmergency) {  // EnableEmergency toggle enable or not
@@ -438,7 +438,7 @@ export class TopMenuComponent implements OnInit {
 
       } else if (this.userOrganizationType == Constants.Hospital_org || this.userOrganizationType == Constants.University || this.userOrganizationType == Constants.School) { // check organisation type  like hospital or opi
 
-        //check  telemedicine enable or not
+        // check  telemedicine enable or not
         if (this.isReadyForEmergency) {
           this.userService.teleMedicine(true).subscribe();
         } else {
@@ -468,7 +468,7 @@ export class TopMenuComponent implements OnInit {
 
   getposition(position) {
     this.isclinicianCheckIn = true;
-    let info: any = {};
+    const info: any = {};
     if (position) {
       this.patientLat = position.coords.latitude;
       this.patientLng = position.coords.longitude;
@@ -483,9 +483,9 @@ export class TopMenuComponent implements OnInit {
       this.apportisService.connection.off('ClinicianAvailable');
       this.isHelpNowRequested = false;
       if (data.status) {
-        this.userService.getUsername(this.patientId).subscribe((info) => {
-          if (info) {
-            const name = info.name;
+        this.userService.getUsername(this.patientId).subscribe((datas) => {
+          if (datas) {
+            const name = datas.name;
             this.router.navigate(['/clientvideo/show', data.sessionId, name]);
           }
         });
@@ -571,10 +571,11 @@ export class TopMenuComponent implements OnInit {
             this.logoWidth = data.appLogoWidth;
           }
         } else {
-          this.themeService.orgLogoImageUrl.next('../../assets/logo.png')
+          this.themeService.orgLogoImageUrl.next('../../assets/logo.png');
           this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;
         }
-        if (this.role == Role.Patient || this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Constants.Participants || this.role == Role.SocialWorker) {
+        if (this.role == Role.Patient || this.role == Role.Clinician 
+           || this.role == Constants.CaseManager || this.role == Constants.Participants || this.role == Role.SocialWorker) {
           this.getPatientCount();
         }
       });
