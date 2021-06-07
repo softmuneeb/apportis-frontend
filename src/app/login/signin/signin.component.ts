@@ -114,12 +114,14 @@ export class SigninComponent implements OnInit {
     }
     this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
     this.orgName = res.clinicalOrgName;
-    if (res.clinicalOrgName == Constants.OhioUniversityOrgName)
+    if (res.clinicalOrgName == Constants.OhioUniversityOrgName){
       this.is_ohiounversity = true;
+    }
     this.userService.OrgName.next(this.orgName);
     // redaing orgSpecific label json
-    if (!isReadjson)
+    if (!isReadjson){
       this.readingJson(this.resourceFilePath);
+    }
     if (res.isShowHelpNow == true) {
       this.enableHelpnow = true;
     } else {
@@ -191,8 +193,7 @@ export class SigninComponent implements OnInit {
             // this.apportisHubService.closeConenction();
             if (this.is_casemanagement) {
               this.msgbox.alert('No case manager available this time. Please try again after sometime', '');
-            }
-            else {
+            } else {
               this.alert('No clinician available this time. Please try again after sometime', '');
             }
           }

@@ -241,12 +241,14 @@ export class SignupComponent implements OnInit {
   }
 
   onSuggestUsername() {
-    if (this.signupForm.value.firstName && this.signupForm.value.firstName.trim() != '' && this.signupForm.value.lastName && this.signupForm.value.lastName.trim() != '') {
-      this.userService.getSuggestedUsername(this.signupForm.value.firstName, this.signupForm.value.lastName, this.orgid).subscribe((data: any) => {
-        this.signupForm.patchValue({
-          userName: data.username
+    if (this.signupForm.value.firstName && this.signupForm.value.firstName.trim() != ''
+      && this.signupForm.value.lastName && this.signupForm.value.lastName.trim() != '') {
+      this.userService.getSuggestedUsername(this.signupForm.value.firstName,
+        this.signupForm.value.lastName, this.orgid).subscribe((data: any) => {
+          this.signupForm.patchValue({
+            userName: data.username
+          });
         });
-      });
     }
   }
 
