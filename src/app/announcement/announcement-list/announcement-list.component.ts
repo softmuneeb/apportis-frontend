@@ -14,21 +14,21 @@ import { Title } from '@angular/platform-browser';
 export class AnnouncementListComponent implements OnInit {
 
   items: any[] = [];
-  announcementList: AnnouncementInfo[]=[];
+  announcementList: AnnouncementInfo[] = [];
   currentpage: any;
-  deleteConfirm: boolean = false;
+  deleteConfirm = false;
   itemTobeDeleted: AnnouncementInfo;
-  delete_content_name:String;
+  delete_content_name: String;
 
-  constructor(private announcementService: AnnouncementService, 
-    private router: Router, 
+  constructor(private announcementService: AnnouncementService,
+    private router: Router,
     private notifier: NotifierService,
     private translateOrgSpecific: TranslateOrgSpecificPipe,
     private titleService: Title) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("Announcements") + " | "+this.translateOrgSpecific.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform('Announcements') + ' | ' + this.translateOrgSpecific.transform('PageTitle'));
     this.getAnnouncementList();
   }
 
@@ -41,21 +41,21 @@ export class AnnouncementListComponent implements OnInit {
   }
 
   edit(announcement: AnnouncementInfo) {
-    this.router.navigate(["/app/announcement/editannouncement",announcement.announcementId]);
+    this.router.navigate(['/app/announcement/editannouncement', announcement.announcementId]);
   }
 
   delete() {
     this.announcementService.deleteAnnouncement(this.itemTobeDeleted.announcementId).subscribe(
       (data: any) => {
         this.getAnnouncementList();
-        this.notifier.notify('success', this.translateOrgSpecific.transform("AnnouncementDeletedMessage"))
+        this.notifier.notify('success', this.translateOrgSpecific.transform('AnnouncementDeletedMessage'));
         this.deleteConfirm = false;
       }
     )
   }
 
   confirmDelete(announcement: AnnouncementInfo) {
-    this.delete_content_name="("+announcement.title+") ?"
+    this.delete_content_name = '(' + announcement.title + ') ?';
     this.deleteConfirm = true;
     this.itemTobeDeleted = announcement;
   }
