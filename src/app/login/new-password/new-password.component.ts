@@ -4,7 +4,7 @@ import { UserService } from 'src/app/user/user.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { UserToken } from '../UserToken';
 import { HttpErrorResponse } from '@angular/common/http';
-import { NotifierService } from "angular-notifier";
+import { NotifierService } from 'angular-notifier';
 import { OrgService } from 'src/app/organization/org.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 
@@ -18,13 +18,13 @@ export class NewPasswordComponent implements OnInit {
   invitationForm: FormGroup;
   newPassword: string;
   confirmPassword: string;
-  submitted: boolean = false;
-  showpwd: boolean = false;
-  confshowpwd: boolean = false;
-  type = "password";
-  confirmtype = "password";
+  submitted = false;
+  showpwd = false;
+  confshowpwd = false;
+  type = 'password';
+  confirmtype = 'password';
   userToken: UserToken = new UserToken();
-  tokenIsValid: boolean = true;
+  tokenIsValid = true;
   orgUrl: string = null;
   url: any;
 
@@ -38,12 +38,12 @@ export class NewPasswordComponent implements OnInit {
   }
 
   ngOnInit() {
-    var cname = { "cname": this.url }
+    const cname = { 'cname': this.url };
     this.orgservice.checkorgansiationtype(cname).subscribe((res: any) => {
       this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
     });
     this.route.queryParams.subscribe(params => {
-      this.userToken.UserTokenId = params["token"];
+      this.userToken.UserTokenId = params['token'];
     });
     this.userService.getUserToken(this.userToken.UserTokenId).subscribe(
       (data: any) => {
@@ -52,7 +52,7 @@ export class NewPasswordComponent implements OnInit {
       (err: HttpErrorResponse) => {
         this.tokenIsValid = false;
       }
-    )
+    );
   }
 
   onSubmit() {
@@ -60,40 +60,39 @@ export class NewPasswordComponent implements OnInit {
       this.userToken.password = this.newPassword;
       this.userService.setUserPassword(this.userToken).subscribe(
         (data: any) => {
-          this.router.navigate(["/redirect"]);
+          this.router.navigate(['/redirect']);
         },
         (err: HttpErrorResponse) => {
 
           if (err.status === 500) {
-            this.notifier.notify('error', this.translateOrgSpecific.transform("InvitationExpired") + " " + this.translateOrgSpecific.transform("InvitationExpired2"));
+            this.notifier.notify('error', this.translateOrgSpecific.transform('InvitationExpired') + ' '
+              + this.translateOrgSpecific.transform('InvitationExpired2'));
           } else {
-            this.notifier.notify('error', this.translateOrgSpecific.transform("SomethingWentWrongMsg"));
+            this.notifier.notify('error', this.translateOrgSpecific.transform('SomethingWentWrongMsg'));
           }
         }
       );
     } else {
-      this.notifier.notify('error', this.translateOrgSpecific.transform("PasswordsNotMatch"));
+      this.notifier.notify('error', this.translateOrgSpecific.transform('PasswordsNotMatch'));
     }
   }
   showPassword() {
     this.showpwd = true;
-    this.type = "input"
+    this.type = 'input';
 
   }
   hidePassword() {
     this.showpwd = false;
 
-    this.type = "password"
+    this.type = 'password';
 
   }
   confirmHidePassword() {
     this.confshowpwd = false;
-    this.confirmtype = "password"
+    this.confirmtype = 'password';
   }
   confirmShowPassword() {
     this.confshowpwd = true;
-    this.confirmtype = "input"
+    this.confirmtype = 'input';
   }
 }
-
-

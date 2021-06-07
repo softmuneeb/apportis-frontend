@@ -45,5 +45,4 @@ import { PasswordComponent } from './password/password.component';
     entryComponents: [SecretcodePopupComponent]
 })
 export class LoginModule {
-
 }

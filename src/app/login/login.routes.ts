@@ -19,5 +19,5 @@ export const loginRoutes: Routes = [
     { path: 'signup/case-questions', component: SignupCaseQuestionAnswerComponent, canActivate: [AnonymousGuard] },
     { path: 'password/:token', component: PasswordComponent, canActivate: [AnonymousGuard] },
 
-]
+];
 
