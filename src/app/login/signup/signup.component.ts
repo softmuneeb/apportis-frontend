@@ -84,7 +84,7 @@ export class SignupComponent implements OnInit {
       'lastName': new FormControl(this.signupInfo.lastName, [Validators.required]),
       'userName': new FormControl(this.signupInfo.lastName, [Validators.required]),
       'countryCodeId': new FormControl(this.signupInfo.countryCodeId),
-      'phoneNumber': new FormControl(this.signupInfo.phoneNumber,),
+      'phoneNumber': new FormControl(this.signupInfo.phoneNumber),
       'email': new FormControl(this.signupInfo.email, [Validators.email]),
       'dob': new FormControl(this.signupInfo.dob, [Validators.required]),
     });

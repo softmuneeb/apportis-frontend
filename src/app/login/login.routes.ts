@@ -15,7 +15,7 @@ export const loginRoutes: Routes = [
     { path: 'resetpassword', component: ResetPasswordComponent, canActivate: [AnonymousGuard] },
     { path: 'redirect', component: RedirectComponent },
     { path: 'error', component: ErrorPageComponent },
-    { path: 'signup', component: SignupComponent, canActivate: [AnonymousGuard]},
+    { path: 'signup', component: SignupComponent, canActivate: [AnonymousGuard] },
     { path: 'signup/case-questions', component: SignupCaseQuestionAnswerComponent, canActivate: [AnonymousGuard] },
     { path: 'password/:token', component: PasswordComponent, canActivate: [AnonymousGuard] },
 
