@@ -10,7 +10,7 @@ import { Title } from '@angular/platform-browser';
 import { Constants } from 'src/app/app.constants';
 
 @Component({
-  selector: 'clinic-list',
+  selector: 'app-clinic-list',
   templateUrl: './cliniclist.component.html',
   styleUrls: ['./cliniclist.component.css']
 })
@@ -19,8 +19,8 @@ export class ClinicListComponent implements OnInit {
   public currentpage: any;
   clinicList: ClinicInfo[] = [];
 
-  //confirmation check and item for deleting clinic
-  deleteConfirm: boolean = false;
+  // confirmation check and item for deleting clinic
+  deleteConfirm = false;
   itemTobeDeleted: ClinicInfo;
   delete_content_name: string;
 
@@ -32,7 +32,7 @@ export class ClinicListComponent implements OnInit {
     , private titleService: Title) { }
 
   isOrgAdmin(): boolean {
-    var ret = false;
+    let ret = false;
     if (this.userService.CurrentUser !== undefined && this.userService.CurrentUser != null) {
       ret = this.userService.CurrentUser.roles[0].indexOf(Role.OrgAdmin) >= 0 ? true : false;
     }
@@ -40,9 +40,8 @@ export class ClinicListComponent implements OnInit {
   }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("Clinics") + " | "+this.translateOrgSpecific.transform("PageTitle"));
-
+    // set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform('Clinics') + ' | ' + this.translateOrgSpecific.transform('PageTitle'));
     this.getClinicList();
   }
 
@@ -51,25 +50,25 @@ export class ClinicListComponent implements OnInit {
       (data: any) => {
         this.clinicList = data;
       }
-    )
+    );
   }
 
   edit(clinic: ClinicInfo) {
-    this.router.navigate(["/app/clinics/editclinic", clinic.clinicId]);
+    this.router.navigate(['/app/clinics/editclinic', clinic.clinicId]);
   }
 
   delete() {
     this.adminService.deleteClinic(this.itemTobeDeleted.clinicId).subscribe(
       (data: any) => {
         this.getClinicList();
-        this.notifier.notify('success', this.translateOrgSpecific.transform("ClinicDeletedMsg"));
+        this.notifier.notify('success', this.translateOrgSpecific.transform('ClinicDeletedMsg'));
         this.deleteConfirm = false;
       }
-    )
+    );
   }
 
   confirmDelete(clinic: ClinicInfo) {
-    this.delete_content_name = "(" + clinic.clinicName + ") ?";
+    this.delete_content_name = '(' + clinic.clinicName + ') ?';
     this.deleteConfirm = true;
     this.itemTobeDeleted = clinic;
   }
