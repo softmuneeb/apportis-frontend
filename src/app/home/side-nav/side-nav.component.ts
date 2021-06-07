@@ -7,7 +7,7 @@ declare var $: any;
 })
 export class SideNavComponent implements OnInit {
 
-  @Input('menuItems') menuItems;
+  @Input() menuItems;
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
 
   constructor() { }
