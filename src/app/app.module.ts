@@ -21,7 +21,7 @@ import { AppComponent } from './app.component';
 import { AppRoutes } from './app.routes';
 import { LandingScreenComponent } from './landing-screen';
 import { ApportisCommonModule } from './common';
-import { NotifierModule,NotifierOptions } from 'angular-notifier';
+import { NotifierModule, NotifierOptions } from 'angular-notifier';
 import { CheckBoxModule, ButtonModule } from '@syncfusion/ej2-angular-buttons';
 import { NumericTextBoxModule } from '@syncfusion/ej2-angular-inputs';
 import { MultiSelectAllModule } from '@syncfusion/ej2-angular-dropdowns';
@@ -35,7 +35,7 @@ import { PatientService } from './patient/patient.service';
 import { TokboxService } from './video/tokbox/tokbox-viewer/tokbox.service';
 import { DocumentViewComponent } from './document-view/document-view.component';
 import { NgxDocViewerModule } from 'ngx-doc-viewer';
-import { ImageViewerModule } from "ngx-image-viewer";
+import { ImageViewerModule } from 'ngx-image-viewer';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { UnauthorizedComponent } from './unauthorized/unauthorized.component';
 import { InternalErrorComponent } from './internal-error/internal-error.component';
@@ -92,9 +92,7 @@ const customNotifierOptions: NotifierOptions = {
     PageNotFoundComponent,
     UnauthorizedComponent,
     InternalErrorComponent,
-
- 
-  ],
+ ],
   imports: [
     HomeModule,
     ApportisCommonModule,
@@ -111,13 +109,11 @@ const customNotifierOptions: NotifierOptions = {
     MatDividerModule,
     NgxTimerModule,
     RouterModule.forRoot(AppRoutes, {
-      //onSameUrlNavigation: 'ignore',
       onSameUrlNavigation: 'reload'
     }),
     FormsModule,
     HttpClientModule,
     ReactiveFormsModule,
-    //Ng4LoadingSpinnerModule.forRoot(),
     NgxSpinnerModule,
     BrowserAnimationsModule,
     NotifierModule.withConfig(customNotifierOptions),
@@ -126,10 +122,7 @@ const customNotifierOptions: NotifierOptions = {
     AvatarModule,
     NgxDocViewerModule,
     ImageViewerModule.forRoot()
-
-    
-    
-  ],
+ ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   providers: [
     [DatePipe],

@@ -21,5 +21,4 @@ export const AppRoutes: Routes = [
         redirectTo: '/not-found',
         pathMatch: 'full'
     }
-]
-
+];
