@@ -61,8 +61,8 @@ export class TopMenuComponent implements OnInit {
   appt_date: any;
   isClinician = false;
   ClientLabel = Constants.Client;
-  ClinicianLabel  = Constants.Clinician;
-  PatientLabel  = Constants.Patient;
+  ClinicianLabel = Constants.Clinician;
+  PatientLabel = Constants.Patient;
   is_Caa = false;
   is_CaseManagement = true;
   logoHeight: any = 50;
@@ -112,7 +112,7 @@ export class TopMenuComponent implements OnInit {
     document.body.appendChild(this.element);
     this.element.addEventListener('click', el => {
       if (this.isShow && el.target.className != 'dropdown-item selectedRole defaultRole ng-star-inserted') {
-        if (el.target.className != 'dropdown-item ng-star-inserted'){
+        if (el.target.className != 'dropdown-item ng-star-inserted') {
           this.closeSwitchRole();
         }
       }
@@ -133,12 +133,12 @@ export class TopMenuComponent implements OnInit {
             });
             this.allUserRoles = info.userAllRoles;
             this.allUserRoles.sort((a, b) => a.role_name.localeCompare(b.role_name));
-            if (info.orgType == Constants.University || info.orgType == Constants.School){
+            if (info.orgType == Constants.University || info.orgType == Constants.School) {
               this.university_school = true;
             }
-            if (info.orgType == Constants.Opi_org){
+            if (info.orgType == Constants.Opi_org) {
               this.is_criticalResponse = true;
-            }else{
+            } else {
               this.is_criticalResponse = false;
             }
             this.username = info.firstName + ' ' + info.lastName;
@@ -188,9 +188,9 @@ export class TopMenuComponent implements OnInit {
             this.isOrgSwitched = this.userService.CurrentUser.isOrgSwitched;
             this.getOrganizationDetails();
             this.themeService.orgLogoImageUrl.subscribe(logo => {
-              if (logo != undefined && logo != null){
+              if (logo != undefined && logo != null) {
                 this.orgLogoImageUrl = logo;
-              } else{
+              } else {
                 this.orgLogoImageUrl = '../../assets/logo.png';
               }
             });
@@ -219,13 +219,13 @@ export class TopMenuComponent implements OnInit {
             }
           });
         }
-        if (connected){
+        if (connected) {
           connected.unsubscribe();
         }
       }
     });
     this.userService.imageUrl.subscribe(url => {
-      if (url != '' && url != undefined){
+      if (url != '' && url != undefined) {
         this.profileImageUrl = url;
       }
     });
@@ -272,12 +272,10 @@ export class TopMenuComponent implements OnInit {
                 });
               }
             });
-          }
-          else {
+          } else {
             this.userService.teleMedicine(true).subscribe();
           }
-        }
-        else {
+        } else {
           this.isReadyForEmergency = false;
         }
       }
@@ -290,8 +288,8 @@ export class TopMenuComponent implements OnInit {
   public helpNowConfirm() {
     this.showHelp = false;
     // get county and zip
-    let _this = this;
-    let geocoder = new google.maps.Geocoder();
+    const _this = this;
+    const geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
       let zipcode = '';
       let county = '';
@@ -306,7 +304,7 @@ export class TopMenuComponent implements OnInit {
         }
         _this.patientService.handleEmergency(_this.uniqueId).subscribe((info: any) => {
           if (info.status) {
-            let session = {
+            const session = {
               appointmentId: 0,
               patientId: _this.patientId,
               clinicianId: _this.clinicianId,
