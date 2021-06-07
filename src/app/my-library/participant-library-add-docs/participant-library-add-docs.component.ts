@@ -3,7 +3,7 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { AdminService } from 'src/app/user/admin.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { NotifierService } from 'angular-notifier';
-import { participantdocinfo } from '../participantdocinfo';
+import { Participantdocinfo } from '../participantdocinfo';
 import { MyLibraryService } from '../my-library.service';
 
 @Component({
@@ -20,7 +20,7 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
   clinicList: any;
   categoryList: any;
   Heading: string = this.orgSpecificPipe.transform('AddDoc');
-  public resourceInfo = new participantdocinfo;
+  public resourceInfo = new Participantdocinfo;
   resourceDetails: any;
   resourceDetailsById: any = [];
   resourceTypeList: any[] = [];
@@ -111,8 +111,8 @@ export class ParticipantLibraryAddDocsComponent implements OnInit {
       if (this.filetypes.find(ele => ele == fileExtension)) {
         if (files[0].size < 5242880) {
           const reader = new FileReader();
-          reader.onload = function (e: any) {
-            _the.fileUrl = e.target.result;
+          reader.onload = function (ev: any) {
+            _the.fileUrl = ev.target.result;
           };
           reader.readAsDataURL(files[0]);
           this.selectedFile = files[0];
