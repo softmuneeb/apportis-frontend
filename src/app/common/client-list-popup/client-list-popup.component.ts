@@ -29,17 +29,17 @@ export class ClientListPopupComponent implements OnInit {
   loadPatients() {
     this.appointmentService.getPatientslookup().subscribe((patients: any) => {
       this.patients = patients;
-    })
+    });
   }
 
   CardClick(data) {
-    const index = this.patients.indexOf(data)
+    const index = this.patients.indexOf(data);
 
-    //for single selection
+    // for single selection
     this.patients.forEach(ele => {
       ele.isHighlight = true;
     });
-    //Card select or not(color change)
+    // Card select or not(color change)
     this.patients[index].isHighlight = !this.patients[index].isHighlight;
     this.selected_patient_id = data.patientId;
 
@@ -50,7 +50,7 @@ export class ClientListPopupComponent implements OnInit {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     this.modalOption.size = 'lg';
-    this.modalOption.windowClass='invitestyle';
+    this.modalOption.windowClass = 'invitestyle';
     this.activeModal.close('Modal Closed');
     const dialogRef = this.modalService.open(NewCaseComponent, this.modalOption);
     dialogRef.componentInstance.data = { participantId: this.selected_patient_id };
@@ -60,5 +60,4 @@ export class ClientListPopupComponent implements OnInit {
     });
 
   }
-
 }

@@ -10,95 +10,86 @@ import { CaseNote } from './case-note';
 })
 export class AddNotePopupComponent implements OnInit {
 
-  constructor( public activeModal: NgbActiveModal,
+  constructor(public activeModal: NgbActiveModal,
     private patientService: PatientService,
 
-    ) { }
-    @Input() public data;
-    waitingRoomId:any;
-    s_id:any;
-    patient_id:any;
-    caseList:any;
-    editCaseList:any;
-    notes:any;
-    caseId:any;
-    appoinmentId:any;
-    valueAvailable:boolean=false;
-    newCaseNote = new CaseNote();
-noteList:any=[];
- caseIds:any[]=[];
- list_availabel:boolean=false;
+  ) { }
+  @Input() public data;
+  waitingRoomId: any;
+  s_id: any;
+  patient_id: any;
+  caseList: any;
+  editCaseList: any;
+  notes: any;
+  caseId: any;
+  appoinmentId: any;
+  valueAvailable = false;
+  newCaseNote = new CaseNote();
+  noteList: any = [];
+  caseIds: any[] = [];
+  list_availabel = false;
 
-      ngOnInit() {
+  ngOnInit() {
 
-    if(this.data.waitingRoomId && this.data.waitingRoomId > 0 ){
-      this.waitingRoomId=this.data.waitingRoomId;
+    if (this.data.waitingRoomId && this.data.waitingRoomId > 0) {
+      this.waitingRoomId = this.data.waitingRoomId;
+    } else {
+      this.waitingRoomId = 0;
+      this.appoinmentId = this.data.appointment_id;
     }
-    else{
-      this.waitingRoomId=0;
-      this.appoinmentId=this.data.appointment_id;
-    }
-    this.s_id=this.data.s_id;
-    this.patient_id=this.data.patient_id;
-  this.getAllCasesForDropdown();
+    this.s_id = this.data.s_id;
+    this.patient_id = this.data.patient_id;
+    this.getAllCasesForDropdown();
 
   }
-  getAllCasesForDropdown(){
-
-
-    this.patientService.getCaseList(this.waitingRoomId,this.patient_id,this.s_id).subscribe((info: any) => {
+  getAllCasesForDropdown() {
+    this.patientService.getCaseList(this.waitingRoomId, this.patient_id, this.s_id).subscribe((info: any) => {
       this.caseList = info;
-      this.editCaseList=info;
+      this.editCaseList = info;
       this.caseList.forEach(ele => {
         this.caseIds.push(ele.case_id)
       })
       this.caseNoteList();
-      
     });
-   }
+  }
 
-   saveNotes(){
-  
-     this.newCaseNote.caseId=this.caseId;
-     this.newCaseNote.noteText=this.notes;
-     this.patientService.saveCaseNotes(this.newCaseNote).subscribe((info: any) => {
-      this.notes="";
-     this.caseNoteList();
+  saveNotes() {
+
+    this.newCaseNote.caseId = this.caseId;
+    this.newCaseNote.noteText = this.notes;
+    this.patientService.saveCaseNotes(this.newCaseNote).subscribe((info: any) => {
+      this.notes = '';
+      this.caseNoteList();
     });
-   }
+  }
   onClose() {
     this.activeModal.close();
-  } 
+  }
 
-caseNoteList(){
+  caseNoteList() {
 
-  let caseIds : any[]=[];
-  this.patientService.caseNoteList(this.caseIds,this.appoinmentId,this.waitingRoomId,this.s_id).subscribe((info: any) => {
-    if(info){
-      this.noteList=info;
-      if(this.noteList.length >0){
-        this.list_availabel=true;
+    const caseIds: any[] = [];
+    this.patientService.caseNoteList(this.caseIds, this.appoinmentId, this.waitingRoomId, this.s_id).subscribe((info: any) => {
+      if (info) {
+        this.noteList = info;
+        if (this.noteList.length > 0) {
+          this.list_availabel = true;
+        }
+        // Reset Drop down
+        this.noteList.forEach(ele => {
+          caseIds.push(ele.caseId);
+        });
+        this.caseList = this.caseList.filter((o) => !caseIds.includes(+o.case_id));
       }
-      // Reset Drop down
-      this.noteList.forEach(ele => {
-      caseIds.push(ele.caseId)
-      })
-      this.caseList = this.caseList.filter((o) => !caseIds.includes(+o.case_id));
 
-      
+    });
 
-    }
-
-   });
-
-}
-editNote(data){
-  this.caseList=this.editCaseList;
-  const index = this.noteList.indexOf(data);
-this.caseId =this.noteList[index].caseId;
-this.notes=this.noteList[index].noteText;
-this.newCaseNote.caseNoteId=this.noteList[index].caseNoteId;
-}
-
-  
+  }
+  editNote(data) {
+    this.caseList = this.editCaseList;
+    const index = this.noteList.indexOf(data);
+    this.caseId = this.noteList[index].caseId;
+    this.notes = this.noteList[index].noteText;
+    this.newCaseNote.caseNoteId = this.noteList[index].caseNoteId;
+  }
 }

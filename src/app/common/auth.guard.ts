@@ -8,16 +8,15 @@ import { UserService } from '../user/user.service';
 })
 export class AuthGuard implements CanActivate {
 
-  constructor(private userService: UserService, private router: Router){}
+  constructor(private userService: UserService, private router: Router) { }
 
   canActivate(
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
-    if(this.userService.getAuthToken()){
+    if (this.userService.getAuthToken()) {
       return true;
     }
-    this.router.navigate(["/signin"]);
+    this.router.navigate(['/signin']);
     return false;
   }
 }
-  

@@ -1,15 +1,15 @@
 import { Http, Response, Headers, RequestOptions } from '@angular/http';
-import 'rxjs/Rx';
+// import 'rxjs/Rx';
 import { Router } from '@angular/router';
-import { Injector } from "@angular/core";
+import { Injector } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { catchError, tap } from 'rxjs/operators';
 
-import { Observable , of} from 'rxjs'
+import { Observable, of } from 'rxjs';
 
 export class BaseService {
-    private isErrorOccured: boolean = false;
-    private serviceCount: number = 0;
+    private isErrorOccured = false;
+    private serviceCount = 0;
     private httpClient: HttpClient;
     constructor(private injector: Injector, protected baseURL: string) {
         this.httpClient = injector.get(HttpClient);
@@ -22,7 +22,7 @@ export class BaseService {
         } catch (err) {
             this.hideLoadingPanel(isNoLoadingPanel);
             console.error(err);
-            return of("getAsync");
+            return of('getAsync');
         }
     }
 
@@ -34,7 +34,7 @@ export class BaseService {
         } catch (err) {
             this.hideLoadingPanel(isNoLoadingPanel);
             console.error(err);
-            return of("postSync");
+            return of('postSync');
         }
     }
     protected async putSync(url: string, data: any, isNoLoadingPanel?: boolean): Promise<any> {
@@ -44,7 +44,7 @@ export class BaseService {
             return res;
         } catch (err) {
             this.hideLoadingPanel(isNoLoadingPanel);
-            return of("putSync");
+            return of('putSync');
         }
     }
     protected async deleteSync(url: string, isNoLoadingPanel?: boolean): Promise<any> {
@@ -55,7 +55,7 @@ export class BaseService {
         } catch (err) {
             this.hideLoadingPanel(isNoLoadingPanel);
             console.error(err);
-            return of("deleteSync");
+            return of('deleteSync');
         }
     }
 
@@ -64,7 +64,7 @@ export class BaseService {
             .pipe(
                 tap(_ => { this.hideLoadingPanel(isNoLoadingPanel); }),
                 catchError(this.handleError<any>('get'))
-            )
+            );
     }
 
     protected post(url: string, data: any, isNoLoadingPanel?: boolean): any {
@@ -72,26 +72,26 @@ export class BaseService {
             .pipe(
                 tap(_ => { this.hideLoadingPanel(isNoLoadingPanel); }),
                 catchError(this.handleError<any>('post'))
-            )
+            );
     }
     protected put(url: string, data: any, isNoLoadingPanel?: boolean): any {
         return this.httpClient.put(this.baseURL + url, JSON.stringify(data), this.getOptions(isNoLoadingPanel))
             .pipe(
                 tap(_ => { this.hideLoadingPanel(isNoLoadingPanel); }),
                 catchError(this.handleError<any>('put'))
-            )
+            );
     }
     protected delete(url: string, isNoLoadingPanel?: boolean): any {
         return this.httpClient.delete(this.baseURL + url, this.getOptions(isNoLoadingPanel))
             .pipe(
                 tap(_ => { this.hideLoadingPanel(isNoLoadingPanel); }),
                 catchError(this.handleError<any>('delete'))
-            )
+            );
     }
 
     private getOptions(isNoLoadingPanel: boolean): any {
         this.showLoadingPanel(isNoLoadingPanel);
-        let options: any = {};
+        const options: any = {};
         const token = localStorage.getItem('AuthToken');
         const headers = new HttpHeaders({ 'Content-Type': ['application/json'], 'Authorization': `Bearer ${token}` });
         options.headers = headers;
@@ -100,7 +100,7 @@ export class BaseService {
 
     private getOptionsForImage(isNoLoadingPanel: boolean): any {
         this.showLoadingPanel(isNoLoadingPanel);
-        let options: any = {};
+        const options: any = {};
         const token = localStorage.getItem('token');
         const headers = new HttpHeaders({ 'session-id': [token] });
         options.headers = headers;
@@ -112,7 +112,7 @@ export class BaseService {
             .pipe(
                 tap(_ => { this.hideLoadingPanel(isNoLoadingPanel); }),
                 catchError(this.handleError<any>('post'))
-            )
+            );
     }
 
     private handleError<T>(operation = 'operation', result?: T) {
@@ -122,7 +122,7 @@ export class BaseService {
 
             if (error.status == 401) {
                 localStorage.removeItem('token');
-                let router: Router = this.injector.get(Router);
+                const router: Router = this.injector.get(Router);
                 router.navigate(['/login']);
             }
 

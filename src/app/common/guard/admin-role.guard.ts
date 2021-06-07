@@ -18,8 +18,7 @@ export class AdminRoleGuard implements CanActivate {
         return true;
       }
     }
-    this.router.navigate(["/app"]);
+    this.router.navigate(['/app']);
     return false;
   }
-
 }

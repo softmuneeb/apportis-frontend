@@ -7,12 +7,12 @@ import { UserService } from '../user/user.service';
   providedIn: 'root'
 })
 export class AnonymousGuard implements CanActivate {
-  constructor(private userService: UserService, private router: Router){}
+  constructor(private userService: UserService, private router: Router) { }
   canActivate(
     next: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean> | Promise<boolean> | boolean {
-    if(this.userService.getAuthToken()){
-      this.router.navigate(["/app/dashboard"]);
+    if (this.userService.getAuthToken()) {
+      this.router.navigate(['/app/dashboard']);
       return true;
     }
     return true;

@@ -18,11 +18,11 @@ export class CasemanagerCasePopupComponent implements OnInit {
   selectedCases: any[] = [];
   modalOption: NgbModalOptions = {};
   @Input() public data;
-  savedCaseIds: string = "";
+  savedCaseIds = '';
   appoinmentId: any;
-  returnIds: string = "";
-  participantId: number = 0;
-  client_selected:boolean = false;
+  returnIds = '';
+  participantId = 0;
+  client_selected = false;
   constructor(public activeModal: NgbActiveModal,
     private appointmentService: AppointmentService
     , private modalService: NgbModal
@@ -35,14 +35,14 @@ export class CasemanagerCasePopupComponent implements OnInit {
   appid: number;
   ngOnInit() {
 
-    this.appid = this.data.appointmentId ? this.data.appointmentId : 0
+    this.appid = this.data.appointmentId ? this.data.appointmentId : 0;
 
-    this.savedCaseIds = this.data.caseIds ? this.data.caseIds : "";
+    this.savedCaseIds = this.data.caseIds ? this.data.caseIds : '';
     this.participantId = this.data.participantId ? this.data.participantId : 0;
     this.getCaseListWithParticipant();
 
   }
-  //closePopup
+  // closePopup
   closeModal() {
     this.activeModal.close();
     $('#appt-csmg').css('overflow', 'auto');
@@ -50,25 +50,25 @@ export class CasemanagerCasePopupComponent implements OnInit {
 
 
 
-  getCaseListWithParticipant(type: string = "") {
+  getCaseListWithParticipant(type: string = '') {
     this.appointmentService.getCaseListWithParticipant(this.appid).subscribe(
       (data: any) => {
         this.participantlist = data;
         if (this.appid > 0 && this.participantId > 0) {
-          this.participantlist = data.filter(obj => (obj.participantId == this.participantId))
+          this.participantlist = data.filter(obj => (obj.participantId == this.participantId));
         }
 
 
-        var ids = [];
+        let ids = [];
 
-        if (this.savedCaseIds != "")
-          ids = this.savedCaseIds.split(",");
+        if (this.savedCaseIds != '') {
+          ids = this.savedCaseIds.split(',');
+        }
 
-        if (this.returnIds != "")
-          ids = this.returnIds.split(",");
-
-
-        if (type == "callback" || ids.length > 0) {
+        if (this.returnIds != '') {
+          ids = this.returnIds.split(',');
+        }
+        if (type == 'callback' || ids.length > 0) {
           this.participantlist.forEach(element => {
             if (this.selectedCases.length > 0) {
               const found = this.selectedCases.find(ele => ele.case_id == element.case_id);
@@ -81,47 +81,44 @@ export class CasemanagerCasePopupComponent implements OnInit {
 
               if (found) {
                 element.isHighlight = true;
-                const data = this.participantlist.find(ele => ele.case_id == element.case_id);
+                const info = this.participantlist.find(ele => ele.case_id == element.case_id);
 
-                this.selectedCases.push(data);
+                this.selectedCases.push(info);
               }
             }
           });
         }
       }
-    )
+    );
   }
 
   CardClick(data) {
-    let is_sameuserId = false; //ensure selected  cases  are to the  same patient 
-    const index = this.participantlist.indexOf(data)
+    let is_sameuserId = false; // ensure selected  cases  are to the  same patient
+    const index = this.participantlist.indexOf(data);
     if (this.selectedCases.length > 0) {
       const found = this.selectedCases.find(ele => ele.participantId == data.participantId);
       if (found) {
         is_sameuserId = true;
+      } else {
+        this.notifier.notify('error', this.translateOrgSpecific.transform('MultipleParticipantSelectError'));
       }
-      else{
-        this.notifier.notify('error', this.translateOrgSpecific.transform("MultipleParticipantSelectError"));
-      }
-    }
-    else {
+    } else {
       this.selectedCases.push(data);
       this.participantlist[index].isHighlight = true;
     }
 
     // Return Selected array
     if (is_sameuserId) {
-      const selectedCases_index = this.selectedCases.indexOf(data)
+      const selectedCases_index = this.selectedCases.indexOf(data);
       const found = this.selectedCases.find(ele => ele.case_id == data.case_id);
       if (found) {
         this.selectedCases.splice(selectedCases_index, 1);
         this.participantlist[index].isHighlight = false;
-      }
-      else {
-        this.selectedCases.push(data)
+      } else {
+        this.selectedCases.push(data);
         this.participantlist[index].isHighlight = true;
       }
-      //Card select or not(color change)
+      // Card select or not(color change)
     }
 
   }
@@ -130,23 +127,21 @@ export class CasemanagerCasePopupComponent implements OnInit {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     this.modalOption.size = 'lg';
-    if(this.selectedCases.length > 0){
-      this.participantId =    this.selectedCases[0].participantId;
-      
+    if (this.selectedCases.length > 0) {
+      this.participantId = this.selectedCases[0].participantId;
 
-this.client_selected=true;
-    }
-    else{
-      this.client_selected=false;
 
+      this.client_selected = true;
+    } else {
+      this.client_selected = false;
     }
     const dialogRef = this.modalService.open(NewCaseComponent, this.modalOption);
-    dialogRef.componentInstance.data = { AppoinmentId: this.appid, EditAppoinmentPatientId: this.participantId,clientSelected:this.client_selected, };
+    dialogRef.componentInstance.data = { AppoinmentId: this.appid, EditAppoinmentPatientId: this.participantId, clientSelected: this.client_selected };
 
     dialogRef.result.then((result) => {
 
 
-      if (result != "" && result != undefined && result != null) {
+      if (result != '' && result != undefined && result != null) {
         this.getCaseListWithParticipant('callback');
         this.returnIds = result;
       }
@@ -158,19 +153,19 @@ this.client_selected=true;
   }
 
   CreateAppointment() {
-    let caseId: any[] = [];
+    const caseId: any[] = [];
     this.selectedCases.forEach(ele => {
-      caseId.push(ele.case_id)
-    })
-    let params: NavigationExtras = {
+      caseId.push(ele.case_id);
+    });
+    const params: NavigationExtras = {
       queryParams: {
-        "case-id": caseId.toString()
+        'case-id': caseId.toString()
       }
-    }
+    };
     this.activeModal.close(caseId.toString());
-    if (!this.data.appointmentId)
+    if (!this.data.appointmentId) {
       this.router.navigate(['/app/appointment'], params);
-
+    }
   }
 
 }

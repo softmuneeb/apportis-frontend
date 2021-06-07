@@ -89,7 +89,7 @@
 
   <div class="row" style="margin:auto;margin-top:20px;">
     <div class="col-md-5 marginbottom">
-      <app-apportis-calendar [dateSelected]="dateSaved" (onSelectDate)="dateSelected($event)">
+      <app-apportis-calendar [dateSelected]="dateSaved" (selectEvent)="dateSelected($event)">
       </app-apportis-calendar>
     </div>
     <div class="col-md-4 schedulesview">
@@ -191,7 +191,7 @@
 
   <div class="row" style="margin:auto;margin-top:20px;">
     <div class="col-md-5">
-      <app-apportis-calendar [dateSelected]="dateSaved" (onSelectDate)="dateSelected($event)">
+      <app-apportis-calendar [dateSelected]="dateSaved" (selectEvent)="dateSelected($event)">
       </app-apportis-calendar>
     </div>
     <div class="col-md-4">
