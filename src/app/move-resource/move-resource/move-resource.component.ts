@@ -17,11 +17,11 @@ export class MoveResourceComponent implements OnInit {
 
   resourceList: any[] = [];
   organizationList: any[] = [];
-  organizationId: number = 0;
+  organizationId = 0;
   resourceIdList: number[] = [];
   pushResourceList: any[] = [];
-  selectAll: boolean = false;
-  selectAllExternalLink: boolean = false;
+  selectAll = false;
+  selectAllExternalLink = false;
   externalLinkList: any[] = [];
   pushExternalList: any[] = [];
   searchText: any;
@@ -42,9 +42,10 @@ export class MoveResourceComponent implements OnInit {
     , private titleService: Title) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("MoveResources") + " | "+this.translateOrgSpecific.transform("PageTitle"));
-    
+    // set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform('MoveResources') +
+      ' | ' + this.translateOrgSpecific.transform('PageTitle'));
+
     this.getOrganizationList();
     this.getResourceList();
     this.getExternalLinkList();
@@ -58,7 +59,7 @@ export class MoveResourceComponent implements OnInit {
           this.organizationId = this.organizationList[0].clinicalOrgId;
         }
       }
-    )
+    );
   }
 
   getResourceList() {
@@ -80,9 +81,9 @@ export class MoveResourceComponent implements OnInit {
   }
 
   checkBoxClick(element) {
-    var totalSelected = 0;
-    this.searchedDocItems.forEach(element => {
-      if (element.checked) {
+    let totalSelected = 0;
+    this.searchedDocItems.forEach(el => {
+      if (el.checked) {
         totalSelected++;
       }
     });
@@ -102,14 +103,13 @@ export class MoveResourceComponent implements OnInit {
       this.searchLinkText = null;
       this.searchText = null;
       if (list && list.result) {
-        this.notifier.notify('warning', list.result + " already pushed to selected organization");
-      }
-      else {
-        this.notifier.notify('success', this.translateOrgSpecific.transform("ResourcePushedSuccess"));
+        this.notifier.notify('warning', list.result + ' already pushed to selected organization');
+      } else {
+        this.notifier.notify('success', this.translateOrgSpecific.transform('ResourcePushedSuccess'));
       }
       this.getResourceList();
       this.getExternalLinkList();
-    })
+    });
   }
 
   onSelectAll() {
@@ -121,9 +121,9 @@ export class MoveResourceComponent implements OnInit {
   }
 
   selectExternalLink(element) {
-    var totalSelected = 0;
-    this.searchedLinkItems.forEach(element => {
-      if (element.checked) {
+    let totalSelected = 0;
+    this.searchedLinkItems.forEach(el => {
+      if (el.checked) {
         totalSelected++;
       }
     });
@@ -142,7 +142,7 @@ export class MoveResourceComponent implements OnInit {
 
   onDocChange(value) {
     this.searchedDocItems = this.searchPipe.transform(this.resourceList, value);
-    var totalSelected = 0;
+    let totalSelected = 0;
     this.searchedDocItems.forEach(element => {
       if (element.checked) {
         totalSelected++;
@@ -153,13 +153,13 @@ export class MoveResourceComponent implements OnInit {
 
   onLinkChange(value) {
     this.searchedLinkItems = this.searchPipe.transform(this.externalLinkList, value);
-    var totalSelected = 0;
+    let totalSelected = 0;
     this.searchedLinkItems.forEach(element => {
       if (element.checked) {
         totalSelected++;
       }
     });
-    this.selectAllExternalLink = (totalSelected === this.searchedLinkItems.length && this.searchedLinkItems.length>0) ? true : false;
+    this.selectAllExternalLink = (totalSelected === this.searchedLinkItems.length && this.searchedLinkItems.length > 0) ? true : false;
   }
 
 
@@ -167,8 +167,7 @@ export class MoveResourceComponent implements OnInit {
     this.ascDocSort = !this.ascDocSort;
     if (this.ascDocSort) {
       this.searchedDocItems.sort((a, b) => a.category.localeCompare(b.category));
-    }
-    else {
+    } else {
       this.searchedDocItems.sort((a, b) => b.category.localeCompare(a.category));
     }
   }
@@ -177,10 +176,8 @@ export class MoveResourceComponent implements OnInit {
     this.ascLinkSort = !this.ascLinkSort;
     if (this.ascLinkSort) {
       this.searchedLinkItems.sort((a, b) => a.category.localeCompare(b.category));
-    }
-    else {
+    } else {
       this.searchedLinkItems.sort((a, b) => b.category.localeCompare(a.category));
     }
   }
-
 }

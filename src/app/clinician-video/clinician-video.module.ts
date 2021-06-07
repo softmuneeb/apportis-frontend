@@ -19,7 +19,6 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { PatientRegistrationComponent } from './patient-registration/patient-registration.component';
 import { BookAppointmentComponent } from './book-appointment/book-appointment.component';
 import { AppointmentService } from '../appointment/appointment.service';
-import { MultipartyVideoModule } from '../multiparty-video/multiparty-video.module';
 import { InvitePopupComponent } from './invite-popup/invite-popup.component';
 import { CaseManagementVideoComponent } from './case-management-video/case-management-video.component';
 import { UserModule } from '../user/user.module';
@@ -58,7 +57,6 @@ import { RouterModule } from '@angular/router';
     NgbModule,
     MatDialogModule,
     MatIconModule,
-    MultipartyVideoModule,
     BsDatepickerModule.forRoot(),
     MyLibraryModule,
     MatTableModule,

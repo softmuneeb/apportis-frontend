@@ -22,6 +22,6 @@ import { ResourceSearchfilterPipe } from '../common/pipes/resource-searchfilter.
     NgxPaginationModule,
   ],
   declarations: [MoveResourceComponent],
-  providers:[ResourceSearchfilterPipe]
+  providers: [ResourceSearchfilterPipe]
 })
 export class MoveResourceModule { }
