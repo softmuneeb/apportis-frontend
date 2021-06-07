@@ -1,6 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { AppointmentService } from '../appointment.service';
-import { ActivatedRoute, Router } from '@angular/router';
 import { StringUtil } from 'src/app/common/utils/string.util';
 import { PatientService } from 'src/app/patient/patient.service';
 import { DatePipe } from '@angular/common';
@@ -37,33 +36,33 @@ export class AppointmentCompletionComponent implements OnInit {
                     this.appt = appt;
                     this.appt.apptTime = new Date(StringUtil.replaceAll(appt.appointmentDt + ' ' + appt.startTime, '-', '/'));
                 }
-            })
+            });
         }
     }
 
     sessionDuration() {
-        var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
-        var appointmentId = this.userService.appointmentId;
+        const date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
+        const appointmentId = this.userService.appointmentId;
         this.patientservice.getSessionDurationDetails(this.s_id, date, appointmentId).subscribe((info: any) => {
-            var tempstarttime = new Date(info.startTime).toLocaleString("en-US")
+            const tempstarttime = new Date(info.startTime).toLocaleString('en-US');
             info.startTime = new Date(tempstarttime + ' UTC');
-            var tempendtime = new Date(info.endTime).toLocaleString("en-US")
+            const tempendtime = new Date(info.endTime).toLocaleString('en-US');
             info.endTime = new Date(tempendtime + ' UTC');
             this.sessionDetails = info;
         });
     }
 
     public complete() {
-        let appt: any = {};
+        const appt: any = {};
         appt.appointmentId = this.appointmentId;
         appt.notes = this.notes;
         this.appointmentServie.completeAppointment(appt).subscribe(() => {
             this.closeModal();
             window.location.replace('/app/dashboard/clinician');
-        })
+        });
     }
-      //closePopup
+    // closePopup
     closeModal() {
-    this.activeModal.close();
-  }
+        this.activeModal.close();
+    }
 }

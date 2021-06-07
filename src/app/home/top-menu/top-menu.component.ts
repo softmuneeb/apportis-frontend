@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter, ViewChild, Input, ElementRef } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ViewChild, Input, ElementRef, AfterViewInit, OnDestroy } from '@angular/core';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common/role';
@@ -22,7 +22,7 @@ import { DeviceDetectorService } from 'ngx-device-detector';
   styleUrls: ['./top-menu.component.css'],
   providers: [PatientService]
 })
-export class TopMenuComponent implements OnInit {
+export class TopMenuComponent implements  OnInit,OnDestroy,AfterViewInit {
 
   userInfo: UserInfo = new UserInfo();
   username: string;
@@ -318,7 +318,7 @@ export class TopMenuComponent implements OnInit {
               browserType: _this.browserType,
               secretCode: _this.secretCode,
               uniqueId: _this.uniqueId
-            }
+            };
             // call the method for insert session
             _this.patientService.insertSession(session, true).subscribe((res: any) => {
               _this.userService.getUserLicenceNumberandName().subscribe((data) => {
@@ -498,7 +498,7 @@ export class TopMenuComponent implements OnInit {
       }
     });
 
-    let info: any = {};
+    const info: any = {};
     if (position) {
       info.latitude = position.coords.latitude;
       info.longitude = position.coords.longitude;
