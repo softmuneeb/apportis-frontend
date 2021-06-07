@@ -112,7 +112,7 @@ export class OrganizationComponent implements OnInit {
         }
     }
 
-    fileChanged(files, e) {
+    fileChanged(files, a) {
         const _the = this;
         const mimeType = files[0].type;
         if (mimeType.match(/image\/*/) == null) {
@@ -141,7 +141,7 @@ export class OrganizationComponent implements OnInit {
         }
     }
 
-    sponsorfileChanged(files, e) {
+    sponsorfileChanged(files, a) {
         const _the = this;
         const mimeType = files[0].type;
         if (mimeType.match(/image\/*/) == null) {

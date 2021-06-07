@@ -8,13 +8,11 @@ declare var $: any;
 export class SideNavComponent implements OnInit {
 
   @Input('menuItems') menuItems;
-
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
 
   constructor() { }
-  isSubmenuActive: boolean = false;
-  isVisibleMenu: boolean = false
-  
+  isSubmenuActive = false;
+  isVisibleMenu = false;
 
   // New menu package related
 
@@ -23,13 +21,13 @@ export class SideNavComponent implements OnInit {
     interfaceWithRoute: true,
     fontColor: '#fff',
     listBackgroundColor: 'var(--background-tertiary)',
-   // backgroundColor: 'var(--background-secondary)',
+    // backgroundColor: 'var(--background-secondary)',
     selectedListFontColor: '#fff',
     highlightOnSelect: true,
     collapseOnSelect: true,
     useDividers: false,
     rtlLayout: false
-};
+  };
 
 
   ngOnInit() {
@@ -37,7 +35,7 @@ export class SideNavComponent implements OnInit {
   // If window window width is less than 992px toggle the sidebar after every click on the menuitem.
   @HostListener('click', ['$event'])
   onClick(e) {
-    if (e.target.className == "menuItem active" || e.target.className == "menuItem") {
+    if (e.target.className == 'menuItem active' || e.target.className == 'menuItem') {
       if (window.screen.width < 992) {
         this.toggleSidebar.emit();
       }
