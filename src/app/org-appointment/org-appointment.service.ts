@@ -9,10 +9,9 @@ import { AppointmentInfo } from './appointment.info';
 })
 export class OrgAppointmentService {
   public orgAppApiUrl = environment.apibaseUrl + '/orgappointmenttype';
-  orgApptLoad: boolean = false;
+  orgApptLoad = false;
 
-  constructor(private http: HttpClient) {
-  }
+  constructor(private http: HttpClient) { }
 
   getOrgAppointmentList() {
     return this.http.get(this.orgAppApiUrl + '/appointmenttypelist');
@@ -25,18 +24,23 @@ export class OrgAppointmentService {
   getOrgAppointmentDetails(apptId) {
     return this.http.get(this.orgAppApiUrl + '/appointmenttypeinfo/?orgAppointmentTypeId=' + apptId);
   }
+
   saveOrgAppointment(apptInfo: AppointmentInfo) {
     return this.http.post(this.orgAppApiUrl + '/saveappointmenttypeinfo', apptInfo);
   }
+
   getTypeAssociateWithAppointment(apptId) {
     return this.http.get(this.orgAppApiUrl + '/map-appointment/?orgAppointmentTypeId=' + apptId);
   }
+
   getTypeAssociateWithAppointmentslot(apptId) {
     return this.http.get(this.orgAppApiUrl + '/map-appointmentslot/?orgAppointmentTypeId=' + apptId);
   }
+
   getTypeAssociateWithOrganizationClinic(apptId) {
     return this.http.get(this.orgAppApiUrl + '/map/?orgAppointmentTypeId=' + apptId);
   }
+
   public deleteAppointmentType(apptId: number) {
     return this.http.delete(this.orgAppApiUrl + '/delete/?orgAppointmentTypeId=' + apptId);
   }

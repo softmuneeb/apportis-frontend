@@ -345,7 +345,7 @@ export class OrgAppointmentComponent implements OnInit {
 
     onchargeclick() {
         this.is_paid_appoinment = true;
-        this.fee = null
+        this.fee = null;
         this.isCharged = true;
     }
 
