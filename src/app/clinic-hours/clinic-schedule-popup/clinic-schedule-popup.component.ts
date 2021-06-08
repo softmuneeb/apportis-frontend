@@ -116,7 +116,7 @@ export class ClinicSchedulePopupComponent implements OnInit {
       return false;
     }
     if (this.data.scheduleHours != null && this.data.scheduleHours != undefined) {
-      for (let hour of this.data.scheduleHours) {
+      for (const hour of this.data.scheduleHours) {
         const scheduleStartTime = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + hour.startTime);
         const scheduleEndTime = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + hour.endTime);
 

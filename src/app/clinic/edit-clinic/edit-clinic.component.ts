@@ -1,5 +1,5 @@
 /// <reference types="googlemaps" />
-import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
 import { UserService } from 'src/app/user/user.service';
 import { Router } from '@angular/router';
 import { ClinicInfo } from '../ClinicInfo';
@@ -13,13 +13,12 @@ import { NotifierService } from 'angular-notifier';
 import { Title } from '@angular/platform-browser';
 import { Constants } from 'src/app/app.constants';
 
-
 @Component({
   selector: 'app-new-clinic',
   templateUrl: './edit-clinic.component.html',
   styleUrls: ['./edit-clinic.component.css']
 })
-export class EditClinicComponent implements OnInit {
+export class EditClinicComponent implements OnInit, AfterViewInit {
 
   clinicInfo: ClinicInfo = new ClinicInfo();
   addressInfo: AddressInfo = new AddressInfo();
@@ -57,10 +56,6 @@ export class EditClinicComponent implements OnInit {
 
   }
 
-  ngAfterViewInit() {
-    this.initializeGooglePlacesAutoComplete();
-  }
-
   ngOnInit() {
     // set title
     this.titleService.setTitle(this.translateOrgSpecific.transform('Clinics') + ' | ' + this.translateOrgSpecific.transform('PageTitle'));
@@ -68,6 +63,10 @@ export class EditClinicComponent implements OnInit {
     this.getApplicationRole();
     this.InitializeData();
     this.initDone = true;
+  }
+
+  ngAfterViewInit() {
+    this.initializeGooglePlacesAutoComplete();
   }
 
   getAppointmentTypeList(clinicId) {
@@ -84,7 +83,7 @@ export class EditClinicComponent implements OnInit {
                   const res = this.associateAppointmentType.find(a => a.appointmentTypeId == e1.appointmentTypeId);
                   if (res == undefined) {
                     finalarray.push(e1);
-                  }                    
+                  }
                 });
                 this.newclinicAppointmentList = finalarray;
               } else {
