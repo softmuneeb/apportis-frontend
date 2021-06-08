@@ -168,7 +168,7 @@ export class PatientCheckinComponent implements OnInit {
       if (info.clinicId) {
         this.GeneralHoursShow = false;
 
-      }else {
+      } else {
         this.GeneralHoursShow = true;
       }
       if (info.clinicianId != null) {

@@ -20,7 +20,7 @@ import { RouterModule } from '@angular/router';
     NgxPaginationModule
   ],
   declarations: [AddCountyEmergencyInfoComponent, CountyEmergencyInfoListComponent],
-  entryComponents: [ AddCountyEmergencyInfoComponent,]
+  entryComponents: [AddCountyEmergencyInfoComponent],
 
 })
 export class CountyEmergencyInfoModule { }
