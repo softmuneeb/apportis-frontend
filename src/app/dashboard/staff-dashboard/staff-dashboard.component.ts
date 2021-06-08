@@ -11,12 +11,12 @@ import { AnnouncementInfo } from 'src/app/announcement/announcementInfo';
 export class StaffDashboardComponent implements OnInit {
 
   constructor(private announcementService: AnnouncementService, private router: Router) { }
+
   announcementList: AnnouncementInfo[];
   noAvailAnnouncement: boolean;
+
   ngOnInit() {
-
     this.getAnnouncementList();
-
   }
 
   getAnnouncementList() {
@@ -25,7 +25,7 @@ export class StaffDashboardComponent implements OnInit {
         this.announcementList = data;
         this.announcementList.length == 0 ? this.noAvailAnnouncement = true : this.noAvailAnnouncement = false;
       }
-    )
+    );
   }
 
 }
