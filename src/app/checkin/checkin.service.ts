@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import { HttpClient } from '@angular/common/http';
 @Injectable({
-  providedIn: 'root' 
+  providedIn: 'root'
 })
 export class CheckinService {
 
@@ -10,45 +10,43 @@ export class CheckinService {
 
   constructor(private http: HttpClient) { }
 
+  addWaitingRoomCheckin(checkinData) {
 
-
-  addWaitingRoomCheckin(checkinData){
-
-    return this.http.post(this.baseUrl +'/waitingroom/checkin',checkinData);
+    return this.http.post(this.baseUrl + '/waitingroom/checkin', checkinData);
 
   }
 
-  public getClinicianList(clinicId){
+  public getClinicianList(clinicId) {
 
-    return this.http.get(this.baseUrl + '/patient/Available-Clinician?clinicId=' + clinicId)
-
-  }
-
-  getCheckInInfo(patientId,waitingroomlevel) {
-    return this.http.get(this.baseUrl + '/waitingroom/info?patientId='+patientId +"&wrlt="+waitingroomlevel);
-  }
-
-
-  getwaitingroomlimit(checkinData){
-    return this.http.post(this.baseUrl + "/waitingroom/Limit",checkinData);
+    return this.http.get(this.baseUrl + '/patient/Available-Clinician?clinicId=' + clinicId);
 
   }
-  leave_from_waiting_room(w_room_id,isCancel=false){
-    return this.http.post(this.baseUrl + "/waitingroom/leave",{
-      waitingRoomId:w_room_id,
-      isCancel:isCancel
-    } );
-    
+
+  getCheckInInfo(patientId, waitingroomlevel) {
+    return this.http.get(this.baseUrl + '/waitingroom/info?patientId=' + patientId + '&wrlt=' + waitingroomlevel);
   }
 
 
-  getclinicScheduleData(data){
-    return this.http.post(this.baseUrl + "/waitingroom/clinicScheduleData", data);
+  getwaitingroomlimit(checkinData) {
+    return this.http.post(this.baseUrl + '/waitingroom/Limit', checkinData);
+
+  }
+  leave_from_waiting_room(w_room_id, isCancel = false) {
+    return this.http.post(this.baseUrl + '/waitingroom/leave', {
+      waitingRoomId: w_room_id,
+      isCancel: isCancel
+    });
+
   }
 
-  public getSocialWorkerAvailable(clinicId){
 
-    return this.http.get(this.baseUrl + '/waitingroom/getSocialWorkerAvailable?clinicId=' + clinicId)
+  getclinicScheduleData(data) {
+    return this.http.post(this.baseUrl + '/waitingroom/clinicScheduleData', data);
+  }
+
+  public getSocialWorkerAvailable(clinicId) {
+
+    return this.http.get(this.baseUrl + '/waitingroom/getSocialWorkerAvailable?clinicId=' + clinicId);
 
   }
 }

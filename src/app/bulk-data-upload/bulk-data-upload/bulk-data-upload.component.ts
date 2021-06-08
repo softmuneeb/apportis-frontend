@@ -16,18 +16,18 @@ export class BulkDataUploadComponent implements OnInit {
     private dataUploadServices: BulkDataUploadService,
     private notifier: NotifierService
   ) { }
-  uploadFor: number = 0;
+  uploadFor = 0;
   docUrl: string;
   selectedFile: File = null;
   roleList: any[] = [];
   filetypes: string[] = ['xls', 'xlsx'];
-  fileUrl: string = "";
-  isFileSet: boolean = false;
-  is_edit: boolean = false;
-  is_valid: boolean = false;
-  is_externalLink: boolean = false;
+  fileUrl = '';
+  isFileSet = false;
+  is_edit = false;
+  is_valid = false;
+  is_externalLink = false;
   public _resourceFileUrl: string;
-  is_university: boolean = false;
+  is_university = false;
   get resourceFileUrl(): any {
     return this._resourceFileUrl;
   }
@@ -40,9 +40,9 @@ export class BulkDataUploadComponent implements OnInit {
     this.GetUserRoles();
   }
   fileChanged(files, e) {
-    var _the = this;
+    const _the = this;
 
-    var fileName, fileExtension;
+    let fileName, fileExtension;
 
     if (files && files[0]) {
 
@@ -52,43 +52,34 @@ export class BulkDataUploadComponent implements OnInit {
       fileExtension = fileName.replace(/^.*\./, '');
       if (this.filetypes.find(ele => ele == fileExtension)) {
         if (files[0].size < 5242880) {
-          var reader = new FileReader();
-          reader.onload = function (e: any) {
-            _the.fileUrl = e.target.result;
-          }
+          const reader = new FileReader();
+          reader.onload = function (el: any) {
+            _the.fileUrl = el.target.result;
+          };
           reader.readAsDataURL(files[0]);
           this.selectedFile = files[0];
           this.isFileSet = true;
           this.is_valid = true;
-
           reader.onload = (_event) => {
             this.resourceFileUrl = reader.result;
-          }
-        }
-        else {
-          this.notifier.notify("error", this.orgSpecificPipe.transform("FailedToUploadFile"));
-
+          };
+        } else {
+          this.notifier.notify('error', this.orgSpecificPipe.transform('FailedToUploadFile'));
           this.docUrl = '';
           this.is_valid = false;
-
         }
-      }
-
-      else {
+      } else {
         this.docUrl = '';
         this.is_valid = false;
-
       }
-
-
     }
   }
 
   sponsorImageClicked() {
-    var elem = document.getElementById('sponsorFile');
+    const elem = document.getElementById('sponsorFile');
     if (elem && document.createEvent) {
-      var evt = document.createEvent("MouseEvents");
-      evt.initEvent("click", true, false);
+      const evt = document.createEvent('MouseEvents');
+      evt.initEvent('click', true, false);
       elem.dispatchEvent(evt);
     }
   }
@@ -98,7 +89,7 @@ export class BulkDataUploadComponent implements OnInit {
     this.dataUploadServices.getuserRolelist().subscribe(
       (data: any) => {
         data.forEach(element => {
-          element.role_name = this.orgSpecificPipe.transform(element.role_name)
+          element.role_name = this.orgSpecificPipe.transform(element.role_name);
         });
         this.roleList = data;
         this.roleList.sort((a, b) => a.role_name.localeCompare(b.role_name));
@@ -108,16 +99,14 @@ export class BulkDataUploadComponent implements OnInit {
   saveUploadInfo() {
     this.dataUploadServices.uploadBulkData(this.uploadFor, this.docUrl, this.selectedFile).subscribe(
       (data: any) => {
-        this.notifier.notify("success", this.orgSpecificPipe.transform("UploadSuccessfully"));
+        this.notifier.notify('success', this.orgSpecificPipe.transform('UploadSuccessfully'));
 
         this.closeModal();
 
       });
   }
-  //closePopup
+  // closePopup
   closeModal() {
     this.activeModal.close('Modal Closed');
   }
-
- 
 }

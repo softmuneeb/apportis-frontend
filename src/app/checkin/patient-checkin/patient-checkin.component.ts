@@ -6,7 +6,7 @@ import { UserService } from 'src/app/user/user.service';
 import { OrgService } from 'src/app/organization/org.service';
 import { Constants } from 'src/app/app.constants';
 import { CheckinService } from '../checkin.service';
-import { checkininfo } from '../checkin-info';
+import { Checkininfo } from '../checkin-info';
 import { NotifierService } from 'angular-notifier';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
@@ -27,28 +27,28 @@ import { interval } from 'rxjs';
 export class PatientCheckinComponent implements OnInit {
 
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
-  is_checkin: boolean = false;
-  timeLeft: number = 60;
+  is_checkin = false;
+  timeLeft = 60;
   interval;
   clinicList: any = [];
   clinicianlist: any;
   clinicianid: number;
   clinicId: number;
-  is_clinician_level_waiting_room: boolean = false;
-  patientCheckinData = new checkininfo();
+  is_clinician_level_waiting_room = false;
+  patientCheckinData = new Checkininfo();
   appUserdata: any = [];
   orgDetails: any;
   usercheckininfo: any[];
   is_availabel_checkininfo: boolean;
-  is_error: boolean = false;
+  is_error = false;
   itemTobeUpdated: any;
-  deleteConfirm: boolean = false;
+  deleteConfirm = false;
   clinicianPlaceHolder: string;
-  isCaseManagement: boolean = false;
+  isCaseManagement = false;
   modalOption: NgbModalOptions = {};
   selectedCases: any;
   caseIdList: any;
-  clinicLabelPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
+  clinicLabelPlaceHolder = this.translateOrgSpecific.transform('Select') + ' ' + this.translateOrgSpecific.transform('Clinic');
   currentDt: any = new Date();
   clinicIdList: any = [];
   EmptyClinicDetails: any = [];
@@ -59,13 +59,13 @@ export class PatientCheckinComponent implements OnInit {
   waitingRoomId: number;
   sessionId: any;
   clinicScheduleInfo: any;
-  btnDisable: boolean = false;
-  isHoliday: boolean = false;
+  btnDisable = false;
+  isHoliday = false;
   private waitingRoomListUpdate: Subscription;
-  user_role: string = 'Clinician';
-  isUniversity_Or_School: boolean = false;
-  socialWorkeravailble: boolean = false;
-  GeneralHoursShow: boolean = false;
+  user_role = 'Clinician';
+  isUniversity_Or_School = false;
+  socialWorkeravailble = false;
+  GeneralHoursShow = false;
   constructor(private router: Router,
     private adminService: AdminService,
     private userService: UserService,
@@ -80,50 +80,51 @@ export class PatientCheckinComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("WaitingRoom") + " | "+this.translateOrgSpecific.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform('WaitingRoom') + ' | ' + this.translateOrgSpecific.transform('PageTitle'));
     this.getclinicSchedule();
   }
 
   getclinicSchedule() {
-    this.clinicianPlaceHolder = this.translateOrgSpecific.transform("SelectClinician");
+    this.clinicianPlaceHolder = this.translateOrgSpecific.transform('SelectClinician');
     this.getOrganisationDetails();
     let connected: any;
     connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         if (this.apportisHubservice.connection) {
           this.apportisHubservice.connection.on('patientNotify', (objAppt: any, iscancel: any, userId: any) => {
-            this.apportisHubservice.connection.off('patientNotify')
+            this.apportisHubservice.connection.off('patientNotify');
             if (objAppt) {
               if (userId != this.appUserdata.apportisUserId) {
                 this.checkInInfo();
-              }
-              else {
+              } else {
                 this.clear();
               }
             }
           });
           this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any, isAppointment: any) => {
-            this.apportisHubservice.connection.off('ClinicianDisconnect')
+            this.apportisHubservice.connection.off('ClinicianDisconnect');
             if (objResult && !isAppointment) {
-              this.caseIdList = "";
+              this.caseIdList = '';
               this.selectedCases = null;
               this.getOrganisationDetails();
               this.is_availabel_checkininfo = false;
             }
           });
         }
-        if (connected)
+        if (connected) {
           connected.unsubscribe();
+        }
       }
     });
 
     this.waitingRoomListUpdate = interval(15000).subscribe(
       (val) => {
-        //hide laoding spinner
+        // hide laoding spinner
         this.userService.isSpinnerHide.next(true);
-        if (this.orgDetails != null && this.orgDetails != undefined)
+        if (this.orgDetails != null && this.orgDetails != undefined) {
           this.checkInInfo();
+        }
       }
     );
   }
@@ -146,8 +147,7 @@ export class PatientCheckinComponent implements OnInit {
         }
         if (data.organizationType == Constants.University || data.organizationType == Constants.School) {
           this.isUniversity_Or_School = true;
-        }
-        else {
+        } else {
           this.isUniversity_Or_School = false;
 
         }
@@ -157,20 +157,20 @@ export class PatientCheckinComponent implements OnInit {
   }
 
   checkInInfo() {
-    const waitingroomlevel = this.orgDetails.waitingRoomlevel
+    const waitingroomlevel = this.orgDetails.waitingRoomlevel;
     const patientId = this.appUserdata.apportisUserId;
     this.checkinService.getCheckInInfo(patientId, waitingroomlevel).subscribe((info: any) => {
-      //show loading spinner
+      // show loading spinner
       this.userService.isSpinnerHide.next(false);
       this.usercheckininfo = info;
       this.clinicianid = info.clinicianId;
       this.clinicId = info.clinicId;
-      if(info.clinicId){
-        this.GeneralHoursShow=false;
+      if (info.clinicId) {
+        this.GeneralHoursShow = false;
 
       }
-      else{
-        this.GeneralHoursShow=true;
+      else {
+        this.GeneralHoursShow = true;
       }
       if (info.clinicianId != null) {
         this.is_availabel_checkininfo = true;
@@ -193,7 +193,6 @@ export class PatientCheckinComponent implements OnInit {
   }
 
   getClinicianList(clinicId) {
-    //const clinicid = event.itemData.clinicId;
     this.checkinService.getClinicianList(clinicId).subscribe((data: any) => {
       this.clinicianlist = data;
     });
@@ -205,14 +204,12 @@ export class PatientCheckinComponent implements OnInit {
       this.checkinService.getSocialWorkerAvailable(event).subscribe((data: any) => {
         if (data) {
           this.socialWorkeravailble = true;
-        }
-        else{
+        } else {
           this.socialWorkeravailble = false;
         }
         this.getClinicScheduleInfo();
       });
-    }
-    else {
+    } else {
       this.getClinicScheduleInfo();
     }
   }
@@ -222,19 +219,17 @@ export class PatientCheckinComponent implements OnInit {
         this.clinicScheduleInfo = info;
         if (info.clinicStatus != 'Open') {
           this.btnDisable = true;
-        }
-        else {
+        } else {
           this.btnDisable = false;
           this.getClinicianList(this.patientCheckinData.clinicId);
         }
         if (this.clinicScheduleInfo.clinicEmptyInfo[0].isHoliday) {
           this.isHoliday = true;
-        }
-        else {
+        } else {
           this.isHoliday = false;
         }
       }
-    })
+    });
   }
 
   checkIn() {
@@ -244,15 +239,12 @@ export class PatientCheckinComponent implements OnInit {
     if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
       if ((this.patientCheckinData.clinicId != null && this.patientCheckinData.clinicId != undefined) && (this.patientCheckinData.clinicianId != null && this.patientCheckinData.clinicianId != undefined)) {
         this.saveCheckin();
-      }
-      else {
+      } else {
         this.is_error = true;
       }
-    }
-    else if (this.orgDetails.waitingRoomlevel == Constants.ClinicWaitingRoomLevel && (this.patientCheckinData.clinicId != null || this.patientCheckinData.clinicId != undefined)) {
+    } else if (this.orgDetails.waitingRoomlevel == Constants.ClinicWaitingRoomLevel && (this.patientCheckinData.clinicId != null || this.patientCheckinData.clinicId != undefined)) {
       this.saveCheckin();
-    }
-    else {
+    } else {
       this.is_error = true;
     }
   }
@@ -261,24 +253,22 @@ export class PatientCheckinComponent implements OnInit {
     this.checkinService.getwaitingroomlimit(this.patientCheckinData).subscribe((data: any) => {
       const limit = data;
       if (limit < 10) {
-        this.checkinService.addWaitingRoomCheckin(this.patientCheckinData).subscribe((data: any) => {
-          const checkin = data;
+        this.checkinService.addWaitingRoomCheckin(this.patientCheckinData).subscribe((info: any) => {
+          const checkin = info;
           if (checkin == true) {
             this.notifier.getConfig().behaviour.autoHide = 5000;
-            this.notifier.notify('success', this.translateOrgSpecific.transform("CheckinSavedMsg"));
+            this.notifier.notify('success', this.translateOrgSpecific.transform('CheckinSavedMsg'));
             this.checkInInfo();
           }
         });
-      }
-      else {
+      } else {
         if (this.orgDetails.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
           this.notifier.getConfig().behaviour.autoHide = 5000;
-          this.notifier.notify('error', this.translateOrgSpecific.transform("ClinicianMeetingWithOtherParticipantsMsg"));
+          this.notifier.notify('error', this.translateOrgSpecific.transform('ClinicianMeetingWithOtherParticipantsMsg'));
           this.checkInInfo();
-        }
-        else if (this.orgDetails.waitingRoomlevel == Constants.ClinicWaitingRoomLevel) {
+        } else if (this.orgDetails.waitingRoomlevel == Constants.ClinicWaitingRoomLevel) {
           this.notifier.getConfig().behaviour.autoHide = 5000;
-          this.notifier.notify('error', this.translateOrgSpecific.transform("CliniciansMeetingWithOtherParticipantsMsg"));
+          this.notifier.notify('error', this.translateOrgSpecific.transform('CliniciansMeetingWithOtherParticipantsMsg'));
           this.checkInInfo();
         }
       }
@@ -297,9 +287,9 @@ export class PatientCheckinComponent implements OnInit {
   }
 
   clear() {
-    this.caseIdList = "";
+    this.caseIdList = '';
     this.selectedCases = null;
-    this.GeneralHoursShow=true;
+    this.GeneralHoursShow = true;
     this.is_availabel_checkininfo = false;
     this.getOrganisationDetails();
     this.user_role = Constants.Clinician;
@@ -323,28 +313,25 @@ export class PatientCheckinComponent implements OnInit {
         this.sessionId = element.tokBoxSessionId;
         this.dbSessionId = data.sessionId;
         this.clinicianid = data.clinicianId;
-        if(data.userSwitchedError){
-          this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianSwitchederror"));
+        if (data.userSwitchedError) {
+          this.notifier.notify('error', this.translateOrgSpecific.transform('ClinicianSwitchederror'));
 
-        }
-        else if (data.userBusy) {
-          this.notifier.notify("error", this.translateOrgSpecific.transform("UserBusyError"));
+        } else if (data.userBusy) {
+          this.notifier.notify('error', this.translateOrgSpecific.transform('UserBusyError'));
           this.checkInInfo();
-        }
-        else if (!data.isvalidSession) {
-          this.notifier.notify("error", this.translateOrgSpecific.transform("Reconnectsessionexpired"));
+        } else if (!data.isvalidSession) {
+          this.notifier.notify('error', this.translateOrgSpecific.transform('Reconnectsessionexpired'));
           this.checkInInfo();
-        }
-        else if (data.onlineStatusError && data.onlineStatus == 'Busy' && element.patientSessionId == element.clinicianSessionId) {
+        } else if (data.onlineStatusError && data.onlineStatus == 'Busy' && element.patientSessionId == element.clinicianSessionId) {
           this.GetCurrentPosition();
-        }
-        else if (data.onlineStatusError) {
-          if (data.onlineStatus != null && data.onlineStatus != undefined)
-            this.notifier.notify("error", this.translateOrgSpecific.transform("Clinician") + "  is  " + data.onlineStatus.toLowerCase() + ".");
-          else
-            this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianNotReadyMsg"));
-        }
-        else {
+        } else if (data.onlineStatusError) {
+          if (data.onlineStatus != null && data.onlineStatus != undefined) {
+            this.notifier.notify('error', this.translateOrgSpecific.transform('Clinician') + '  is  ' + data.onlineStatus.toLowerCase() + '.');
+
+          } else {
+            this.notifier.notify('error', this.translateOrgSpecific.transform('ClinicianNotReadyMsg'));
+          }
+        } else {
           this.GetCurrentPosition();
         }
       }
@@ -356,18 +343,17 @@ export class PatientCheckinComponent implements OnInit {
       navigator.geolocation.getCurrentPosition(this.sendConnect.bind(this), () => {
         this.sendConnect(null);
       }, { timeout: 3000 });
-    }
-    else {
-      this.msgbox.alert('', this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"));
+    } else {
+      this.msgbox.alert('', this.translateOrgSpecific.transform('ConnectionNotEstablishedMsg'));
     }
   }
 
   private sendConnect(position) {
-    var latitude = 0;
-    var longitude = 0;
+    let latitude = 0;
+    let longitude = 0;
     if (position) {
       latitude = position.coords.latitude;
-      longitude = position.coords.longitude
+      longitude = position.coords.longitude;
     }
     this.patientService.reconnectClinicianWaitingRoom(this.clinicianid, this.waitingRoomId, this.sessionId, this.dbSessionId, latitude, longitude).subscribe((info: any) => {
       if (info) {
@@ -377,10 +363,9 @@ export class PatientCheckinComponent implements OnInit {
             this.router.navigate(['/clientvideo/show', this.sessionId, name, this.dbSessionId, this.waitingRoomId, this.clinicianid]);
           }
         });
+      } else {
+        this.notifier.notify('error', this.translateOrgSpecific.transform('ClinicianNotReadyMsg'));
       }
-      else {
-        this.notifier.notify("error", this.translateOrgSpecific.transform("ClinicianNotReadyMsg"));
-      }
-    })
+    });
   }
 }

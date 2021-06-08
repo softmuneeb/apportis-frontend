@@ -24,7 +24,7 @@ export class UserImportTemplateFilesPopupComponent implements OnInit {
     this.dataUploadServices.getuserRolelist().subscribe(
       (data: any) => {
         data.forEach(element => {
-          element.role_name = this.orgSpecificPipe.transform(element.role_name)
+          element.role_name = this.orgSpecificPipe.transform(element.role_name);
         });
         this.roleList = data;
         this.roleList.sort((a, b) => a.role_name.localeCompare(b.role_name));
@@ -33,15 +33,13 @@ export class UserImportTemplateFilesPopupComponent implements OnInit {
   closeModal() {
     this.activeModal.close('Modal Closed');
   }
-
-
   downloadFile(obj) {
     this.dataUploadServices.DownloadSample(obj.application_role_id).subscribe(data => {
       const downloadedFile = new Blob([data]);
       const a = document.createElement('a');
       a.setAttribute('style', 'display:none;');
       document.body.appendChild(a);
-      a.download = obj.role_name + "-Template.xlsx"
+      a.download = obj.role_name + '-Template.xlsx';
       a.href = URL.createObjectURL(downloadedFile);
       a.target = '_blank';
       a.click();
