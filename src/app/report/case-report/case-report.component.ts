@@ -35,6 +35,7 @@ export class CaseReportComponent implements OnInit {
   reportDisplayList: any[] = [];
   caseStatusId: number;
   caseStatusList: any[] = [];
+  currentpage: any;
 
   constructor(private appointmentService: AppointmentService
     , private reportService: ReportService
