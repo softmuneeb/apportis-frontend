@@ -25,12 +25,12 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
   waitingRoomleveltype: any = [];
   orgDetails: any;
   waitingRoomlevelId: number;
-  isClientAppointmentBook: boolean = false;
-  isSchool_University: boolean = false;
-  isEnableDonation: boolean = false;
+  isClientAppointmentBook = false;
+  isSchool_University = false;
+  isEnableDonation = false;
   paymentUrl: string;
-  isEnableSponsor: boolean = false;
-  isEnableReferal: boolean = false;
+  isEnableSponsor = false;
+  isEnableReferal = false;
 
   constructor(public activeModal: NgbActiveModal,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
@@ -41,8 +41,8 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
 
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("ModuleConfiguration") + " | "+this.orgSpecificPipe.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform('ModuleConfiguration') + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
     this.getAllThemes();
     this.getOrganizationDetails();
     if (this.data) {
@@ -59,7 +59,7 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
     this.covidTrackingServices.saveModuleConfigInfo(this.orgId, this.isCovidTracking, this.isEnableTheme, this.themeIdList, this.waitingRoomlevelId, this.isClientAppointmentBook, this.isEnableDonation, this.paymentUrl, this.isEnableSponsor, this.isEnableReferal).subscribe((data: any) => {
       if (data) {
         this.closeModal();
-        this.notifier.notify("success", this.orgSpecificPipe.transform("OrgCovidConfigSavedSuccess"));
+        this.notifier.notify('success', this.orgSpecificPipe.transform('OrgCovidConfigSavedSuccess'));
       }
     });
   }
@@ -76,13 +76,13 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
           this.themeIdList = this.data.themeIdList;
         }
       }
-    )
+    );
   }
 
   getWaitingRoomLevelType() {
     this.orgService.getWaitingRoomLevelType().subscribe((list: any) => {
       list.forEach(element => {
-        element.value = this.orgSpecificPipe.transform(element.value)
+        element.value = this.orgSpecificPipe.transform(element.value);
       });
       this.waitingRoomleveltype = list;
       this.waitingRoomleveltype.sort((a, b) => a.value.localeCompare(b.value));
@@ -94,7 +94,7 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
     this.orgService.getOrganizationDetails(this.data.orgId).subscribe(
       (info: any) => {
         this.orgDetails = info;
-        if(this.orgDetails.organizationType == Constants.School || this.orgDetails.organizationType == Constants.University){
+        if (this.orgDetails.organizationType == Constants.School || this.orgDetails.organizationType == Constants.University) {
           this.isSchool_University = true;
         }
         this.isEnableWaitingRoom = this.orgDetails.waitingRoomlevel != Constants.None ? true : false;
@@ -104,7 +104,7 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
         this.isEnableSponsor = this.orgDetails.isEnableSponsor ? this.orgDetails.isEnableSponsor : false;
         this.isEnableReferal = this.orgDetails.isEnableReferal ? this.orgDetails.isEnableReferal : false;
         this.getWaitingRoomLevelType();
-      })
+      });
   }
 
 }

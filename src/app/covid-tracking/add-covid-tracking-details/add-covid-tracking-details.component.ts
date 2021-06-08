@@ -4,7 +4,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { CovidTrackingService } from '../covid-tracking.service';
-import { covidtrackinginfo } from '../covidtrackinginfo';
+import { Covidtrackinginfo } from '../covidtrackinginfo';
 
 @Component({
   selector: 'app-add-covid-tracking-details',
@@ -14,16 +14,16 @@ import { covidtrackinginfo } from '../covidtrackinginfo';
 export class AddCovidTrackingDetailsComponent implements OnInit {
   @Input() public id;
   @Input() public editclientId;
-  is_edit: boolean = false;
-  Heading: string = this.orgSpecificPipe.transform("COVIDvaccination");
+  is_edit = false;
+  Heading = this.orgSpecificPipe.transform('COVIDvaccination');
   patientlist: any[] = [];
   vaccineTypeList: any[] = [];
-  covidtrackingInformations = new covidtrackinginfo;
+  covidtrackingInformations = new Covidtrackinginfo;
   minDateSecondVaccinecompleteddate: Date;
-  dateDisabled: boolean = true;
+  dateDisabled = true;
   secondCompleteddateDisabled = true;
-  isalreadyhavecovid: boolean = false;
-  vaccinadded: boolean = false;
+  isalreadyhavecovid = false;
+  vaccinadded = false;
 
   constructor(
     public activeModal: NgbActiveModal,
@@ -38,8 +38,7 @@ export class AddCovidTrackingDetailsComponent implements OnInit {
     if (this.id != null) {
       this.is_edit = true;
       this.getpatientlist();
-    }
-    else {
+    } else {
       this.getpatientlist();
     }
   }
@@ -66,18 +65,18 @@ export class AddCovidTrackingDetailsComponent implements OnInit {
         this.covidtrackingInformations.isAlreadyHaveCovid = data.isAlreadyHaveCovid ? true : false;
         if (!data.isAlreadyHaveCovid) {
           this.covidtrackingInformations.typeOfVacine = data.typeOfVacine > 0 ? data.typeOfVacine : undefined;
-          if (data.firstShotCompletedDate != undefined && data.firstShotCompletedDate != null && data.firstShotCompletedDate != "") {
+          if (data.firstShotCompletedDate != undefined && data.firstShotCompletedDate != null && data.firstShotCompletedDate != '') {
             this.covidtrackingInformations.fiCoDate = new Date(data.firstShotCompletedDate);
             this.dateDisabled = false;
           }
-          if (data.secondShotDate != undefined && data.secondShotDate != null && data.secondShotDate != "") {
+          if (data.secondShotDate != undefined && data.secondShotDate != null && data.secondShotDate != '') {
             this.secondCompleteddateDisabled = false;
             this.covidtrackingInformations.seDate = new Date(data.secondShotDate);
           }
-          if (data.secondShotCompletedDate != undefined && data.secondShotCompletedDate != null && data.secondShotCompletedDate != "")
+          if (data.secondShotCompletedDate != undefined && data.secondShotCompletedDate != null && data.secondShotCompletedDate != '') {
             this.covidtrackingInformations.seCoDate = new Date(data.secondShotCompletedDate);
-        }
-        else {
+          }
+        } else {
           this.isalreadyhavecovid = true;
         }
       }
@@ -101,14 +100,14 @@ export class AddCovidTrackingDetailsComponent implements OnInit {
   }
 
   saveCovidTrackingInfo() {
-    if (this.covidtrackingInformations.fiCoDate != null || this.covidtrackingInformations.fiCoDate != undefined)
+    if (this.covidtrackingInformations.fiCoDate != null || this.covidtrackingInformations.fiCoDate != undefined) {
       this.covidtrackingInformations.firstShotCompletedDate = this.datepipe.transform(new Date(this.covidtrackingInformations.fiCoDate), 'yyyy-MM-dd');
-    if (this.covidtrackingInformations.seDate != null || this.covidtrackingInformations.seDate != undefined)
+    } if (this.covidtrackingInformations.seDate != null || this.covidtrackingInformations.seDate != undefined) {
       this.covidtrackingInformations.secondShotDate = this.datepipe.transform(new Date(this.covidtrackingInformations.seDate), 'yyyy-MM-dd');
-    if (this.covidtrackingInformations.seCoDate != null || this.covidtrackingInformations.seCoDate != undefined)
+    } if (this.covidtrackingInformations.seCoDate != null || this.covidtrackingInformations.seCoDate != undefined) {
       this.covidtrackingInformations.secondShotCompletedDate = this.datepipe.transform(new Date(this.covidtrackingInformations.seCoDate), 'yyyy-MM-dd');
-    this.covidTrackingServices.savePatientCovidTrackingdetails(this.covidtrackingInformations).subscribe((data: any) => {
-      this.notifier.notify('success', this.orgSpecificPipe.transform("CovidTrackingDetailsSavedSuccess"));
+    } this.covidTrackingServices.savePatientCovidTrackingdetails(this.covidtrackingInformations).subscribe((data: any) => {
+      this.notifier.notify('success', this.orgSpecificPipe.transform('CovidTrackingDetailsSavedSuccess'));
       this.editclientId = 0;
       this.closeModal();
     });
@@ -124,8 +123,7 @@ export class AddCovidTrackingDetailsComponent implements OnInit {
     if (event != null) {
       this.covidtrackingInformations.seDate = new Date();
       this.covidtrackingInformations.seDate.setDate(event.getDate() + 28);
-    }
-    else {
+    } else {
       this.covidtrackingInformations.seDate = undefined;
       this.covidtrackingInformations.seCoDate = undefined;
       this.dateDisabled = true;
@@ -136,8 +134,7 @@ export class AddCovidTrackingDetailsComponent implements OnInit {
   changeSecondcompletedvaccinDate(event: Date) {
     if (this.covidtrackingInformations.seDate != null && this.covidtrackingInformations.seDate != undefined) {
       this.covidtrackingInformations.seCoDate = event;
-    }
-    else {
+    } else {
       this.covidtrackingInformations.seCoDate = undefined;
     }
   }
@@ -145,8 +142,7 @@ export class AddCovidTrackingDetailsComponent implements OnInit {
   changeSecondcvaccinDate(event: Date) {
     if (event != null) {
       this.secondCompleteddateDisabled = false;
-    }
-    else {
+    } else {
       this.covidtrackingInformations.seCoDate = undefined;
       this.secondCompleteddateDisabled = true;
     }

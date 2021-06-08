@@ -14,7 +14,6 @@ import { AddCovidTrackingOrgInfoComponent } from '../add-covid-tracking-org-info
 export class CovidTrackingOrgInfoComponent implements OnInit {
 
   public currentpage: any;
-
   constructor(private orgService: OrgService
     , private modalService: NgbModal
     , private orgSpecificPipe: TranslateOrgSpecificPipe
@@ -25,8 +24,8 @@ export class CovidTrackingOrgInfoComponent implements OnInit {
   searchText: any;
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("ModuleConfiguration") + " | "+this.orgSpecificPipe.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform('ModuleConfiguration ') + ' |  ' + this.orgSpecificPipe.transform('PageTitle '));
     this.getOrganizationList();
   }
 
@@ -37,8 +36,8 @@ export class CovidTrackingOrgInfoComponent implements OnInit {
           this.orgList = data.filter(obj => obj.isActive == true);
         }
       }
-    )
-  };
+    );
+  }
 
   editCovidTrackingOrg(event) {
     this.modalOption.backdrop = 'static';
@@ -46,7 +45,7 @@ export class CovidTrackingOrgInfoComponent implements OnInit {
     this.modalOption.size = 'lg';
     this.modalOption.windowClass = 'modalstyle';
     const modalRef = this.modalService.open(AddCovidTrackingOrgInfoComponent, this.modalOption);
-    modalRef.componentInstance.data = { orgId: event.clinicalOrgId, orgName: event.clinicalOrgName, isCovidTracking: event.isCovidTracking ? true : false, isEnableTheme: event.isEnableTheme ? true : false, themeIdList: event.themeIdList }
+    modalRef.componentInstance.data = { orgId: event.clinicalOrgId, orgName: event.clinicalOrgName, isCovidTracking: event.isCovidTracking ? true : false, isEnableTheme: event.isEnableTheme ? true : false, themeIdList: event.themeIdList };
     modalRef.result.then((result) => {
       this.getOrganizationList();
     }).catch((error) => {
