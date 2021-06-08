@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
+import { AfterViewInit, Component, Input, OnInit } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { CalendarEvent } from 'angular-calendar';
 import { NotifierService } from 'angular-notifier';
@@ -18,7 +18,7 @@ declare var jQuery;
   templateUrl: './clinic-availability.component.html',
   styleUrls: ['./clinic-availability.component.css']
 })
-export class ClinicAvailabilityComponent implements OnInit {
+export class ClinicAvailabilityComponent implements OnInit, AfterViewInit {
 
   @Input('clinic')
   set clinic(clinic: any) {

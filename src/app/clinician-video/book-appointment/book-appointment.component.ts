@@ -16,12 +16,11 @@ import { Constants } from 'src/app/app.constants';
 })
 export class BookAppointmentComponent implements OnInit {
   @Input() public data;
-  clinicLabelPlaceHolder = this.translateOrgSpecific.transform("Select") + " " + this.translateOrgSpecific.transform("Clinic");
-
+  clinicLabelPlaceHolder = this.translateOrgSpecific.transform('Select') + ' ' + this.translateOrgSpecific.transform('Clinic');
   patientDetails: any;
   public appointmentTypes: any[];
   public appointmentId: number;
-  public typeId: number = 0;
+  public typeId = 0;
   appointmentTypeList: any[];
   public slots: any[];
   public dateSaved: CalendarDate;
@@ -33,10 +32,10 @@ export class BookAppointmentComponent implements OnInit {
   public slotSizeId: number;
   public schedules: any[] = [];
   selectedTime: any;
-  viewConfirm: boolean = false;
+  viewConfirm = false;
   savedata: any;
-  isVirtual: boolean = true;
-  is_UniversityorSchoolOrg: boolean = false;
+  isVirtual = true;
+  is_UniversityorSchoolOrg = false;
   editStartTime: any;
   editEndTime: any;
 
@@ -61,10 +60,11 @@ export class BookAppointmentComponent implements OnInit {
   }
 
   getPatientDetails() {
-    var date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
+    const date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
     this.patientService.getPatientInfo(this.data.patient_id, date, 0).subscribe((patientinfo: any) => {
-      if (patientinfo.orgType == Constants.University || patientinfo.orgType == Constants.School)
+      if (patientinfo.orgType == Constants.University || patientinfo.orgType == Constants.School) {
         this.is_UniversityorSchoolOrg = true;
+      }
       this.patientDetails = patientinfo;
     });
   }
@@ -72,12 +72,13 @@ export class BookAppointmentComponent implements OnInit {
   private loadAppointment() {
     this.appointmentService.getAppointment(this.appointmentId).subscribe((info: any) => {
       this.isVirtual = info.isVirtual;
-      let d = <CalendarDate>{};
+      const d = <CalendarDate>{};
       d.mDate = moment(new Date(info.appointmentDt));
       this.dateSaved = d;
       this.selectedDate = new Date(info.appointmentDt);
-      if (info.startTime)
+      if (info.startTime) {
         this.editStartTime = info.startTime;
+      }
       this.editEndTime = info.endTime;
       this.time = info.startTime + ' - ' + info.endTime;
       this.clinicId = info.clinicId;
@@ -90,13 +91,9 @@ export class BookAppointmentComponent implements OnInit {
           this.loadSchedules();
         });
       this.patientId = info.patientId;
-
-
       this.isVirtual = info.isVirtual;
-
     });
   }
-
 
   private loadAppointmentTypes() {
     this.appointmentService.getAppointmentTypes().subscribe((types: any) => {
@@ -105,19 +102,17 @@ export class BookAppointmentComponent implements OnInit {
       if (this.appointmentId > 0) {
         this.loadAppointment();
       }
-    })
+    });
   }
 
   public typeChanged() {
-    let _the = this;
+    const _the = this;
     setTimeout(() => {
       if (_the.typeId && this.appointmentTypeList) {
-        let types = this.appointmentTypeList.filter(function (item) {
+        const types = this.appointmentTypeList.filter(function (item) {
           return item.typeId == _the.typeId;
         });
-
         if (types.length > 0) {
-
           this.slots = types[0].slotSizes;
         }
       }
@@ -126,10 +121,10 @@ export class BookAppointmentComponent implements OnInit {
 
   private getSlotSize() {
     if (this.slots) {
-      let _the = this;
-      let slots = this.slots.filter(function (item) {
+      const _the = this;
+      const slots = this.slots.filter(function (item) {
         return item.appointmentTypeSlotId == _the.slotSizeId;
-      })
+      });
       if (slots.length > 0) {
         return slots[0].slotSize;
       }
@@ -139,28 +134,26 @@ export class BookAppointmentComponent implements OnInit {
 
   private loadSchedules() {
     const clinicianid = 0;
-    let slotSize = this.getSlotSize();
+    const slotSize = this.getSlotSize();
     if (slotSize > 0 && this.selectedDate) {
-      let sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
-
+      const sDate = this.selectedDate.getFullYear() + '-' + (this.selectedDate.getMonth() + 1) + '-' + this.selectedDate.getDate();
       this.appointmentService.getAppointmentSlots(sDate, slotSize, clinicianid, this.patientId).subscribe((info: any) => {
-        let selectedDt = this.datepipe.transform(this.selectedDate, 'M/d/yy');
-        let slots = [];
-        let today = new Date();
+        const selectedDt = this.datepipe.transform(this.selectedDate, 'M/d/yy');
+        const slots = [];
+        const today = new Date();
         today.setMinutes(today.getMinutes() + 15);
         for (let i = 0; i < info.slots.length; i++) {
-          var sdate = selectedDt + ',' + info.slots[i].startTime;
-          var dateObj = new Date(sdate);
+          const sdate = selectedDt + ',' + info.slots[i].startTime;
+          const dateObj = new Date(sdate);
           if (dateObj >= today) {
-            slots.push(info.slots[i])
+            slots.push(info.slots[i]);
           }
         }
         this.schedules = slots;
         this.schedules.forEach(element => {
           element.isSelect = false;
         });
-
-      })
+      });
     }
   }
 
@@ -181,8 +174,7 @@ export class BookAppointmentComponent implements OnInit {
       (data: any) => {
         this.clinicList = data;
         this.loadAppointmentTypes();
-      }
-    )
+      });
   }
 
   getClinicAppointmentType(event: any) {
@@ -194,10 +186,8 @@ export class BookAppointmentComponent implements OnInit {
           if (this.appointmentId > 0) {
             this.loadAppointment();
           }
-        }
-      )
-    }
-    else {
+        });
+    } else {
       this.appointmentService.getClinicAppointmentType(this.clinicId).subscribe(
         (data: any) => {
           this.appointmentTypeList = data;
@@ -205,8 +195,7 @@ export class BookAppointmentComponent implements OnInit {
           if (this.appointmentId > 0) {
             this.loadAppointment();
           }
-        }
-      )
+        });
     }
   }
 
@@ -215,7 +204,6 @@ export class BookAppointmentComponent implements OnInit {
     this.savedata = schedule;
     this.viewConfirm = true;
     this.time = schedule.startTime + ' to ' + schedule.endTime;
-
     this.schedules.forEach(x => {
       if (x.startTime != schedule.startTime && x.endTime != schedule.endTime) {
         x.isSelect = false;
@@ -224,34 +212,28 @@ export class BookAppointmentComponent implements OnInit {
   }
 
   onConfirm() {
-
-    let _the = this;
-    let appt: any = {};
-
-    //appt.description = this.description;
+    const _the = this;
+    const appt: any = {};
+    // appt.description = this.description;
     appt.slotId = _the.slotSizeId;
     appt.patientId = this.data.patient_id;
     if (this.savedata) {
-      appt.startTime = this.savedata.startTime
+      appt.startTime = this.savedata.startTime;
       appt.endTime = this.savedata.endTime;
-
-    }
-    else {
+    } else {
       appt.startTime = this.editStartTime;
       appt.endTime = this.editEndTime;
-
     }
-
     appt.appointmentId = this.appointmentId;
     appt.clinicId = this.clinicId;
-    let date = this.selectedDate;
+    const date = this.selectedDate;
     appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
     appt.isVirtual = this.isVirtual;
     this.appointmentService.createAppointment(appt).subscribe((data) => {
       this.notifier.getConfig().behaviour.autoHide = 5000;
-      this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentHasBeenSavedMsg"));
+      this.notifier.notify('success', this.translateOrgSpecific.transform('AppointmentHasBeenSavedMsg'));
       this.activeModal.close();
-    })
+    });
   }
 
   onClose() {
