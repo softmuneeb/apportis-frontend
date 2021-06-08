@@ -18,10 +18,9 @@ import { Title } from '@angular/platform-browser';
 })
 export class ParticipantProfileComponent implements OnInit {
   @Input() participantId: number;
-
   modalOption: NgbModalOptions = {};
-  selectedIndex: number = 0;
-  patientId: number = 0;
+  selectedIndex = 0;
+  patientId = 0;
   patientDetails: any;
   fullName: string;
   age: number;
@@ -31,18 +30,19 @@ export class ParticipantProfileComponent implements OnInit {
   caseName: string;
   caseCode: string;
   caseNotes: any[] = [];
-  caseId: number = 0;
+  caseId = 0;
   countyId: number;
-  closeConfirm: boolean = false;
+  closeConfirm = false;
   caseTobeClosed: any;
-  isButtonDisabled: boolean = false;
+  isButtonDisabled = false;
   caseQuestionAndAnswer: any[] = [];
   assistanceHistory: any[] = [];
   profileImageUrl: string;
   username: string;
-  isCaseManagement: boolean = false;
+  isCaseManagement = false;
   role: string;
   orgLogoImageUrl: string;
+
   constructor(private router: Router
     , private modalService: NgbModal
     , private route: ActivatedRoute
@@ -53,19 +53,20 @@ export class ParticipantProfileComponent implements OnInit {
     , private titleService: Title) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("ClientProfile") + " | "+this.translateOrgSpecific.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform('ClientProfile') + ' | ' + this.translateOrgSpecific.transform('PageTitle'));
     this.route.params.subscribe(params => {
       this.patientId = params['id'];
       if (this.patientId == 0 || this.patientId == undefined || this.patientId == null) {
-        if (this.participantId > 0)
+        if (this.participantId > 0) {
           this.patientId = this.participantId;
+        }
       }
       this.getParicipantDetails();
       this.getParicipantCaseDetails();
       this.getOrganizationDetails();
       this.GetUserDetails();
-    })
+    });
   }
 
   GetUserDetails() {
@@ -73,8 +74,7 @@ export class ParticipantProfileComponent implements OnInit {
       this.username = info.firstName + ' ' + info.lastName;
       if (info.isCaseManagement) {
         this.isCaseManagement = true;
-      }
-      else {
+      } else {
         this.isCaseManagement = false;
       }
       if (this.username.length > 35) {
@@ -82,7 +82,6 @@ export class ParticipantProfileComponent implements OnInit {
       }
       this.role = info.roles[0];
       this.role = this.translateOrgSpecific.transform(this.role);
-
       this.profileImageUrl = info.profileImageUrl;
       this.userService.CurrentUser = info;
     });
@@ -92,17 +91,14 @@ export class ParticipantProfileComponent implements OnInit {
     this.userService.getParicipantDetails(this.patientId).subscribe((result: any) => {
       if (result) {
         if (result.questionAndAnswer.length > 0) {
-
         }
-
         this.patientDetails = result;
         this.fullName = result.firstName + ' ' + result.lastName;
         this.age = result.age;
         this.gender = result.gender;
         this.profileImageUrl = result.profileUrl;
-
       }
-    })
+    });
   }
 
   getParicipantCaseDetails() {
@@ -110,24 +106,24 @@ export class ParticipantProfileComponent implements OnInit {
       if (result.length != 0) {
         this.caseDetailsList = result;
         this.caseDetailsList.forEach(element => {
-          var temp = new Date(element.create_ts).toLocaleString("en-US")
+          const temp = new Date(element.create_ts).toLocaleString('en-US');
           element.create_ts = new Date(temp + ' UTC');
           if (element.assistanceHistory) {
-            element.assistanceHistory.forEach(element => {
-              var temp = new Date(element.createTs).toLocaleString("en-US")
-              element.createTs = new Date(temp + ' UTC');
+            element.assistanceHistory.forEach(ele => {
+              const tempdt = new Date(ele.createTs).toLocaleString('en-US');
+              ele.createTs = new Date(tempdt + ' UTC');
             });
           }
           if (element.notesArray) {
-            element.notesArray.forEach(element => {
-              var temp = new Date(element.noteDate).toLocaleString("en-US")
-              element.noteDate = new Date(temp + ' UTC');
+            element.notesArray.forEach(el => {
+              const tempdt = new Date(el.noteDate).toLocaleString('en-US');
+              el.noteDate = new Date(tempdt + ' UTC');
             });
           }
         });
-        this.initialTabData(this.selectedIndex)
+        this.initialTabData(this.selectedIndex);
       }
-    })
+    });
   }
 
   initialTabData(i) {
@@ -140,21 +136,22 @@ export class ParticipantProfileComponent implements OnInit {
     }
     this.caseId = this.caseDetailsList[i].case_id;
     this.countyId = this.caseDetailsList[i].county_id;
-    this.isButtonDisabled = this.caseDetailsList[i].caseStatus == Constants.Closed ? true : false
+    this.isButtonDisabled = this.caseDetailsList[i].caseStatus == Constants.Closed ? true : false;
   }
+
   getOrganizationDetails() {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
         if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
           this.orgLogoImageUrl = data.orgLogoUrl;
-        }
-        else {
-          //setting this as a default image for now. We will need to replace University_Hospital with a generic placeholder image if the organization doesn't have a logo.
+        } else {
+          // setting this as a default image for now. We will need to replace University_Hospital with a generic placeholder image if the organization doesn't have a logo.
           this.orgLogoImageUrl = '../../assets/logo.png';
         }
       }
-    )
+    );
   }
+
   onClick(index, data) {
     this.selectedIndex = index;
     if (data.questionAndAnswer) {
@@ -198,8 +195,9 @@ export class ParticipantProfileComponent implements OnInit {
       this.getParicipantCaseDetails();
     });
   }
+
   EditCase(code) {
-    this.caseId;
+    // this.caseId;
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     this.modalOption.size = 'lg';
@@ -211,29 +209,28 @@ export class ParticipantProfileComponent implements OnInit {
     });
   }
 
-
   close() {
     this.userService.closeCase(this.caseId).subscribe(
       (data: any) => {
         if (data.status == Constants.Closed) {
-          this.notifier.notify('success', this.translateOrgSpecific.transform("CaseClosedSuccessfully"));
+          this.notifier.notify('success', this.translateOrgSpecific.transform('CaseClosedSuccessfully'));
           this.caseDetailsList[this.selectedIndex].caseStatus = data.status;
           this.isButtonDisabled = true;
           this.closeConfirm = false;
-        }
-        else if (data.status == Constants.ExistsAppointment) {
-          this.notifier.notify('error', this.translateOrgSpecific.transform("CaseCloseErrMsgFromAppt"));
+        } else if (data.status == Constants.ExistsAppointment) {
+          this.notifier.notify('error', this.translateOrgSpecific.transform('CaseCloseErrMsgFromAppt'));
           this.closeConfirm = false;
-        }
-        else if (data.status == Constants.ExistsWaitingRoom) {
-          this.notifier.notify('error', this.translateOrgSpecific.transform("CaseCloseErrMsgFromWaiting"));
+        } else if (data.status == Constants.ExistsWaitingRoom) {
+          this.notifier.notify('error', this.translateOrgSpecific.transform('CaseCloseErrMsgFromWaiting'));
           this.closeConfirm = false;
         }
       });
   }
+
   closeCase() {
     this.closeConfirm = true;
   }
+
   cancelClose() {
     this.closeConfirm = false;
   }
@@ -243,14 +240,13 @@ export class ParticipantProfileComponent implements OnInit {
       if (result) {
         this.caseNotes = result;
         this.caseNotes.forEach(element => {
-          var temp = new Date(element.noteDate).toLocaleString("en-US")
+          const temp = new Date(element.noteDate).toLocaleString('en-US');
           element.noteDate = new Date(temp + ' UTC');
         });
         this.caseDetailsList[this.selectedIndex].notesArray = this.caseNotes;
       }
-    })
+    });
   }
-
 
   addAction() {
     this.modalOption.backdrop = 'static';
@@ -261,16 +257,14 @@ export class ParticipantProfileComponent implements OnInit {
     dialogRef.componentInstance.casedata = { caseName: this.caseName, caseCode: this.caseCode, participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId, countyId: this.countyId };
     dialogRef.result.then((result) => {
       if (result && result.caseActionId) {
-        this.notifier.notify('success', this.translateOrgSpecific.transform("AssistanceSavedSuccessfully"));
+        this.notifier.notify('success', this.translateOrgSpecific.transform('AssistanceSavedSuccessfully'));
         this.getParicipantCaseDetails();
       }
     });
   }
 
-
-
   editProfile(tabType) {
-    this.router.navigate(["/clinicianvideo/editparticipantprofile/", this.patientId, tabType]);
+    this.router.navigate(['/clinicianvideo/editparticipantprofile/', this.patientId, tabType]);
   }
 
 }
