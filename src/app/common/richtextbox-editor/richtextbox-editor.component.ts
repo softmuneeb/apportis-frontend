@@ -49,7 +49,7 @@ export class RichtextboxEditorComponent implements OnInit {
     }.bind(this),
     file_picker_callback: function (cb, value, meta) {
       const context = this;
-      let input = document.createElement('input');
+      const input = document.createElement('input');
       input.setAttribute('type', 'file');
       input.setAttribute('accept', 'image/*');
       input.onchange = function (data) {
