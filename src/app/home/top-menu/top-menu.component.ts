@@ -22,7 +22,7 @@ import { DeviceDetectorService } from 'ngx-device-detector';
   styleUrls: ['./top-menu.component.css'],
   providers: [PatientService]
 })
-export class TopMenuComponent implements  OnInit,OnDestroy,AfterViewInit {
+export class TopMenuComponent implements OnInit, OnDestroy, AfterViewInit {
 
   userInfo: UserInfo = new UserInfo();
   username: string;
