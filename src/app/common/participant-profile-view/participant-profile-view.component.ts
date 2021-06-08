@@ -19,8 +19,8 @@ import { NewCaseComponent } from '../new-case/new-case.component';
 export class ParticipantProfileViewComponent implements OnInit {
   @Input() participantId: number;
   modalOption: NgbModalOptions = {};
-  selectedIndex: number = 0;
-  patientId: number = 0;
+  selectedIndex = 0;
+  patientId = 0;
   patientDetails: any;
   fullName: string;
   age: number;
@@ -30,15 +30,15 @@ export class ParticipantProfileViewComponent implements OnInit {
   caseName: string;
   caseCode: string;
   caseNotes: any[] = [];
-  caseId: number = 0;
+  caseId = 0;
   countyId: number;
   assistanceHistory: any[] = [];
   userDoclist: any[] = [];
-  deleteConfirm: boolean = false;
+  deleteConfirm = false;
   itemTobeDeleted: any;
-  closeConfirm: boolean = false;
+  closeConfirm = false;
   caseTobeClosed: any;
-  isButtonDisabled: boolean = false;
+  isButtonDisabled = false;
   constructor(private userService: UserService,
     private resourceService: ResourcesService
     , private notifier: NotifierService
@@ -76,7 +76,7 @@ export class ParticipantProfileViewComponent implements OnInit {
         this.age = result.age;
         this.gender = result.gender;
       }
-    })
+    });
   }
 
 
@@ -85,24 +85,24 @@ export class ParticipantProfileViewComponent implements OnInit {
       if (result.length != 0) {
         this.caseDetailsList = result;
         this.caseDetailsList.forEach(element => {
-          var temp = new Date(element.create_ts).toLocaleString("en-US")
+          const temp = new Date(element.create_ts).toLocaleString('en-US');
           element.create_ts = new Date(temp + ' UTC');
           if (element.assistanceHistory) {
-            element.assistanceHistory.forEach(element => {
-              var temp = new Date(element.createTs).toLocaleString("en-US")
-              element.createTs = new Date(temp + ' UTC');
+            element.assistanceHistory.forEach(ele => {
+              const tempdt = new Date(ele.createTs).toLocaleString('en-US');
+              ele.createTs = new Date(tempdt + ' UTC');
             });
           }
           if (element.notesArray) {
-            element.notesArray.forEach(element => {
-              var temp = new Date(element.noteDate).toLocaleString("en-US")
-              element.noteDate = new Date(temp + ' UTC');
+            element.notesArray.forEach(el => {
+              const tempdt = new Date(el.noteDate).toLocaleString('en-US');
+              el.noteDate = new Date(tempdt + ' UTC');
             });
           }
         });
-        this.initialTabData(this.selectedIndex)
+        this.initialTabData(this.selectedIndex);
       }
-    })
+    });
   }
 
   initialTabData(i) {
@@ -115,7 +115,7 @@ export class ParticipantProfileViewComponent implements OnInit {
     }
     this.caseId = this.caseDetailsList[i].case_id;
     this.countyId = this.caseDetailsList[i].county_id;
-    this.isButtonDisabled = this.caseDetailsList[i].caseStatus == Constants.Closed ? true : false
+    this.isButtonDisabled = this.caseDetailsList[i].caseStatus == Constants.Closed ? true : false;
 
   }
   onClick(index, data) {
@@ -139,7 +139,7 @@ export class ParticipantProfileViewComponent implements OnInit {
         this.getLibraryDocsList();
 
 
-        this.notifier.notify('success', this.translateOrgSpecific.transform("LibraryDocsDeleteed"))
+        this.notifier.notify('success', this.translateOrgSpecific.transform('LibraryDocsDeleteed'));
         this.getLibraryDocsList();
 
       });
@@ -183,7 +183,6 @@ export class ParticipantProfileViewComponent implements OnInit {
     });
   }
   EditCase(code) {
-    this.caseId;
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     this.modalOption.size = 'lg';
@@ -200,17 +199,15 @@ export class ParticipantProfileViewComponent implements OnInit {
     this.userService.closeCase(this.caseId).subscribe(
       (data: any) => {
         if (data.status == Constants.Closed) {
-          this.notifier.notify('success', this.translateOrgSpecific.transform("CaseClosedSuccessfully"));
+          this.notifier.notify('success', this.translateOrgSpecific.transform('CaseClosedSuccessfully'));
           this.caseDetailsList[this.selectedIndex].caseStatus = data.status;
           this.isButtonDisabled = true;
           this.closeConfirm = false;
-        }
-        else if (data.status == Constants.ExistsAppointment) {
-          this.notifier.notify('error', this.translateOrgSpecific.transform("CaseCloseErrMsgFromAppt"));
+        } else if (data.status == Constants.ExistsAppointment) {
+          this.notifier.notify('error', this.translateOrgSpecific.transform('CaseCloseErrMsgFromAppt'));
           this.closeConfirm = false;
-        }
-        else if (data.status == Constants.ExistsWaitingRoom) {
-          this.notifier.notify('error', this.translateOrgSpecific.transform("CaseCloseErrMsgFromWaiting"));
+        } else if (data.status == Constants.ExistsWaitingRoom) {
+          this.notifier.notify('error', this.translateOrgSpecific.transform('CaseCloseErrMsgFromWaiting'));
           this.closeConfirm = false;
         }
       });
@@ -227,12 +224,12 @@ export class ParticipantProfileViewComponent implements OnInit {
       if (result) {
         this.caseNotes = result;
         this.caseNotes.forEach(element => {
-          var temp = new Date(element.noteDate).toLocaleString("en-US")
+          const temp = new Date(element.noteDate).toLocaleString('en-US');
           element.noteDate = new Date(temp + ' UTC');
         });
         this.caseDetailsList[this.selectedIndex].notesArray = this.caseNotes;
       }
-    })
+    });
   }
 
 
@@ -245,7 +242,7 @@ export class ParticipantProfileViewComponent implements OnInit {
     dialogRef.componentInstance.casedata = { caseName: this.caseName, caseCode: this.caseCode, participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId, countyId: this.countyId };
     dialogRef.result.then((result) => {
       if (result && result.caseActionId) {
-        this.notifier.notify('success', this.translateOrgSpecific.transform("AssistanceSavedSuccessfully"));
+        this.notifier.notify('success', this.translateOrgSpecific.transform('AssistanceSavedSuccessfully'));
         this.getParicipantCaseDetails();
       }
     });

@@ -14,9 +14,9 @@ export class TranslateOrgSpecificPipe implements PipeTransform {
   private result: any = null;
   transform(value: string, args?: any) {
     this.result = null;
-    var obj = this.userService.getSessionItem(Constants.OrgSpecificResource);
+    const obj = this.userService.getSessionItem(Constants.OrgSpecificResource);
     if (obj && obj != undefined) {
-      var data = JSON.parse(obj);
+      const data = JSON.parse(obj);
       this.result = data[value];
     }
     return this.result;

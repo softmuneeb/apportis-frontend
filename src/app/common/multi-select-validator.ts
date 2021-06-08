@@ -10,7 +10,7 @@ import { NG_VALIDATORS, AbstractControl, ValidationErrors, Validator, FormContro
 export class MultiSelectValidator implements Validator {
     // This method is the one required by the Validator interface
     validate(c: FormControl): ValidationErrors | null {
-    // Here we call our static validator function 
+    // Here we call our static validator function
     return MultiSelectValidator.validateRequired(c);
     }
     static validateRequired(control: FormControl): ValidationErrors {

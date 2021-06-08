@@ -17,16 +17,16 @@ import { environment } from 'src/environments/environment';
 })
 export class RichtextboxEditorComponent implements OnInit {
   public apiKey: string = environment.tinyMceKey;
-  public isloading: boolean = true;
-  public editorVisible: boolean = true;
+  public isloading = true;
+  public editorVisible = true;
 
-  public content: string = '';
+  public content = '';
   public config: any = {
     menubar: true,
 
     statusbar: false,
     branding: false,
-    height: "300",
+    height: '300',
     plugins: [
       'advlist autolink lists link image charmap print preview anchor',
       'searchreplace visualblocks code  textcolor',
@@ -42,18 +42,18 @@ export class RichtextboxEditorComponent implements OnInit {
        alignleft aligncenter alignright alignjustify | table \
        bullist numlist outdent indent | removeformat ',
     setup: function (editor) {
-      var context = this;
+      const context = this;
       editor.on('init', function (e) {
         context.isloading = false;
       });
     }.bind(this),
     file_picker_callback: function (cb, value, meta) {
-      let context = this;
-      var input = document.createElement('input');
+      const context = this;
+      let input = document.createElement('input');
       input.setAttribute('type', 'file');
       input.setAttribute('accept', 'image/*');
       input.onchange = function (data) {
-        let file = data.currentTarget.files[0];
+        const file = data.currentTarget.files[0];
         context.announcementService.saveAnnouncementImages(file).subscribe(response => {
           if (response && response.docUrl) {
             cb(response.docUrl, { title: file.name });
@@ -67,7 +67,7 @@ export class RichtextboxEditorComponent implements OnInit {
 
 
   propagateChange: any = () => {
-  };
+  }
 
   constructor(private announcementService: AnnouncementService) { }
 
@@ -79,11 +79,11 @@ export class RichtextboxEditorComponent implements OnInit {
   }
   public uploadImage(blobInfo, success, failure) {
     this.announcementService.saveAnnouncementImages(blobInfo.blob()).subscribe(response => {
-      let res: any = response;
+      const res: any = response;
       if (res && res.docUrl) {
         success(res.docUrl);
       }
-    })
+    });
 
   }
 

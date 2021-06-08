@@ -18,30 +18,30 @@ export class PatientCaseComponent implements OnInit {
   patientCaseList: any[] = [];
   public currentlyClickedCardIndex: number;
   public array: any[] = [];
-  savedCaseIds: string = "";
+  savedCaseIds = '';
   modalOption: NgbModalOptions = {};
   constructor(public activeModal: NgbActiveModal
     , private appointmentService: AppointmentService
     , private modalService: NgbModal
     , private router: Router
-    , private translateOrgSpecific: TranslateOrgSpecificPipe,) { }
+    , private translateOrgSpecific: TranslateOrgSpecificPipe) { }
 
   ngOnInit() {
 
-    this.btnLabel = this.data ? this.translateOrgSpecific.transform("CheckIn") : this.translateOrgSpecific.transform("CreateAppointment");
-    this.savedCaseIds = this.caseIds ? this.caseIds : "";
+    this.btnLabel = this.data ? this.translateOrgSpecific.transform('CheckIn') : this.translateOrgSpecific.transform('CreateAppointment');
+    this.savedCaseIds = this.caseIds ? this.caseIds : '';
     this.getCaseListForPatient();
   }
 
-  getCaseListForPatient(type: string = "") {
+  getCaseListForPatient(type: string = '') {
     this.appointmentService.getCaseListForPatient().subscribe(
       (data: any) => {
         this.patientCaseList = data;
-        var ids = [];
-        if (this.savedCaseIds != "")
-          ids = this.savedCaseIds.split(",");
-
-        if (type == "callback" || ids.length > 0) {
+        let ids = [];
+        if (this.savedCaseIds != '') {
+          ids = this.savedCaseIds.split(',');
+        }
+        if (type == 'callback' || ids.length > 0) {
           this.patientCaseList.forEach(element => {
             if (this.array.length > 0) {
               const found = this.array.find(ele => ele.case_id == element.case_id);
@@ -53,36 +53,35 @@ export class PatientCaseComponent implements OnInit {
               const found = ids.find(ele => ele == element.case_id);
               if (found) {
                 element.isHighlight = true;
-                var casedata = { case_id: Number(found) };
+                const casedata = { case_id: Number(found) };
                 this.array.push(casedata);
               }
             }
           });
         }
       }
-    )
+    );
   }
 
   public setcurrentlyClickedCardIndex(caseData) {
-    //select or deselect
-    const index = this.patientCaseList.indexOf(caseData)
+    // select or deselect
+    const index = this.patientCaseList.indexOf(caseData);
     this.patientCaseList[index].isHighlight = !this.patientCaseList[index].isHighlight;
     // Return Selected array
     const array_index = this.array.findIndex(d => d.case_id === caseData.case_id);
     const found = this.array.find(ele => ele.case_id == caseData.case_id);
     if (found) {
       this.array.splice(array_index, 1);
-    }
-    else {
-      this.array.push(caseData)
+    } else {
+      this.array.push(caseData);
     }
 
   }
 
-  //closePopup
+  // closePopup
   closeModal() {
     this.activeModal.close();
-    $('#app-ptnt').css('overflow', 'auto')
+    $('#app-ptnt').css('overflow', 'auto');
     if (this.data && !this.caseIds) {
       this.router.navigate(['/app/dashboard']);
     }
@@ -90,15 +89,15 @@ export class PatientCaseComponent implements OnInit {
   }
 
   makeAppointment() {
-    let caseId: any[] = [];
+    const caseId: any[] = [];
     this.array.forEach(element => {
-      caseId.push(element.case_id)
-    })
-    let params: NavigationExtras = {
+      caseId.push(element.case_id);
+    });
+    const params: NavigationExtras = {
       queryParams: {
-        "case-id": caseId.toString()
+        'case-id': caseId.toString()
       }
-    }
+    };
     this.activeModal.close(caseId.toString());
     if (!this.appointmentId && !this.data) {
       this.router.navigate(['/app/appointment'], params);
@@ -111,9 +110,9 @@ export class PatientCaseComponent implements OnInit {
     this.modalOption.size = 'lg';
     const dialogRef = this.modalService.open(NewCaseComponent, this.modalOption);
     dialogRef.result.then((result) => {
-      if (result != "Modal Closed") {
+      if (result != 'Modal Closed') {
         this.savedCaseIds = result;
-        this.getCaseListForPatient("callback");
+        this.getCaseListForPatient('callback');
       }
     });
   }

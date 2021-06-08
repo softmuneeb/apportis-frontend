@@ -101,7 +101,7 @@ export class MultiSelectDropdownComponent implements OnInit {
         this.checkFields = { text: this.textField, value: this.valueField};
     }
 
-   public onChange(event:any) {
+   public onChange(event: any) {
     this.CheckChange.emit (event);
         let newValue = event.value;
         if (newValue !== undefined && newValue != null && newValue.length == 0) {

@@ -12,20 +12,20 @@ import { NgxSpinnerService } from 'ngx-spinner';
 })
 export class TokenInterceptor implements HttpInterceptor {
 
-  private spinnerCount: number = 0;
+  private spinnerCount = 0;
 
   excludeHosts: any[] = [
-    "maps.googleapis.com"
-  ]
+    'maps.googleapis.com'
+  ];
 
   constructor(private userService: UserService, private spinnerService: NgxSpinnerService
     , private router: Router, private apportisHubservice: ApportisHubService) { }
 
   intercept(request: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     this.spinnerCount += 1;
-    if (!this.userService.isSpinnerHide.value)
+    if (!this.userService.isSpinnerHide.value) {
       this.spinnerService.show();
-
+    }
     const token = localStorage.getItem('AuthToken');
 
     if (token && token != null && !this.excludeHosts.includes(this.parseHostname(request.url))) {
@@ -54,9 +54,9 @@ export class TokenInterceptor implements HttpInterceptor {
           }
           if (err.status == 401) {
             this.signOut();
-            //session expired
-             window.location.replace('/signin');
-            //window.location.replace('/unauthorized');
+            // session expired
+            window.location.replace('/signin');
+            // window.location.replace('/unauthorized');
 
           }
           if (err.status == 500) {
@@ -72,19 +72,19 @@ export class TokenInterceptor implements HttpInterceptor {
 
   // returns the hostname of the url passed.
   parseHostname(url: string) {
-    var match = url.match(/:\/\/(www[0-9]?\.)?(.[^/:]+)/i);
+    const match = url.match(/:\/\/(www[0-9]?\.)?(.[^/:]+)/i);
     if (match != null && match.length > 2 && typeof match[2] === 'string' && match[2].length > 0) {
       return match[2];
-    }
-    else {
+    } else {
       return null;
     }
   }
 
   public signOut() {
     this.userService.deleteActiveLogin(this.userService.CurrentUser.userId);
-    if (this.apportisHubservice != undefined && this.apportisHubservice.connection != undefined)
+    if (this.apportisHubservice != undefined && this.apportisHubservice.connection != undefined) {
       this.apportisHubservice.closeConenction();
+    }
     this.userService.CurrentUser = null;
     localStorage.clear();
   }
