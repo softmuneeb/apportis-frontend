@@ -16,7 +16,7 @@ export class EmailConfigComponent implements OnInit {
 
   emailConfigList: any[] = [];
   itemTobeDeleted: any;
-  deleteConfirm: boolean = false;
+  deleteConfirm = false;
   public currentpage: any;
 
   constructor(public emailconfigService: EmailConfigService
@@ -26,13 +26,13 @@ export class EmailConfigComponent implements OnInit {
     , private titleService: Title) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("EmailConfiguration") + " | "+this.orgSpecificPipe.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform('EmailConfiguration') + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
 
     this.getEmailConfigList();
   }
 
-  //get email config list
+  // get email config list
   getEmailConfigList() {
     this.emailconfigService.getEmailList().subscribe(
       (data: any) => {
@@ -56,12 +56,12 @@ export class EmailConfigComponent implements OnInit {
     });
   }
 
-  //To delete email from list
+  // To delete email from list
   delete() {
     this.emailconfigService.deleteEmailConfig(this.itemTobeDeleted.clinicalOrgId).subscribe(
       (data: any) => {
         this.getEmailConfigList();
-        this.notifier.notify('success', this.orgSpecificPipe.transform("DeleteEmailConfigSuccess"))
+        this.notifier.notify('success', this.orgSpecificPipe.transform('DeleteEmailConfigSuccess'));
         this.deleteConfirm = false;
       });
   }
