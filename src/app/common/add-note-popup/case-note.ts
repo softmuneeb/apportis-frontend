@@ -1,5 +1,5 @@
 export class CaseNote {
     caseId: number;
     noteText: string;
-    caseNoteId? = 0;
+    caseNoteId ? = 0;
 }

@@ -47,8 +47,8 @@ export class AddNotePopupComponent implements OnInit {
       this.caseList = info;
       this.editCaseList = info;
       this.caseList.forEach(ele => {
-        this.caseIds.push(ele.case_id)
-      })
+        this.caseIds.push(ele.case_id);
+      });
       this.caseNoteList();
     });
   }

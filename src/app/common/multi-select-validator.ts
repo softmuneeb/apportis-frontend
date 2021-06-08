@@ -14,9 +14,10 @@ export class MultiSelectValidator implements Validator {
     return MultiSelectValidator.validateRequired(c);
     }
     static validateRequired(control: FormControl): ValidationErrors {
-        if (control.value === undefined || control.value == null || control.value.length == 0)
+        if (control.value === undefined || control.value == null || control.value.length == 0) {
             return {multiselect : 'Value required'};
-        else 
+        } else {
             return null;
+        }
     }
 }

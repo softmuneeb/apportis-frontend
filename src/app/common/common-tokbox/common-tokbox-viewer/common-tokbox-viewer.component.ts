@@ -58,7 +58,7 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
   @Input() sessionId: string;
   @Input() s_id: number;
   @Input() patientId: number;
-  @Input() waitingRoomId: number = 0;
+  @Input() waitingRoomId = 0;
   @Input() name: string;
   @Output() callConnect: EventEmitter<any> = new EventEmitter();
 
@@ -334,12 +334,12 @@ export class CommonTokboxViewerComponent implements OnInit, OnDestroy {
       this.waitingRoomService.getDbSessionId(this.waitingRoomId, this.userService.appointmentId > 0 ? this.userService.appointmentId : 0).then((info: any) => {
         if (info > 0) {
           this.s_id = info;
-          // set db sessionId into 
+          // set db sessionId into
           this.userService.setSessionStorageItem(this.s_id.toString(), 'SessionId');
           this.updateDetails();
         } else {
           if (this.patientId > 0) {
-            this.patientservice.clinicianDisconnected(this.patientId, this.s_id, this.userService.appointmentId != undefined && this.userService.appointmentId > 0 ? true : false).subscribe((info: any) => {
+            this.patientservice.clinicianDisconnected(this.patientId, this.s_id, this.userService.appointmentId != undefined && this.userService.appointmentId > 0 ? true : false).subscribe((data: any) => {
             });
           }
           this.Disconnect();

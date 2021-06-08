@@ -46,10 +46,10 @@ export class MsgBoxPopupComponent {
         , public dialogRef: MatDialogRef<MsgBoxPopupComponent>) { }
 
     public ok() {
-        if (this.data.succsessFn)
-            this.data.succsessFn()
-             this.dialogRef.close();
-        
+        if (this.data.succsessFn) {
+            this.data.succsessFn();
+        }
+        this.dialogRef.close();
     }
 
     public cancel() {
