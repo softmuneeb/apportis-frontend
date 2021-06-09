@@ -132,7 +132,18 @@ export const themes = {
     '--btn-apportis-secondary': '#212529',
     '--btn-close-color': '#CBA052',
     '--background-menu-active': '#CBA052',
-  }
+  },
+  NP: {
+    '--background-primary': '#be1717',
+    '--background-secondary': '#242323',
+    '--background-tertiary': '#be1717',
+    '--foreground-color-primary': '#be1717',
+    '--foreground-color-secondary': '#242323',
+    '--btn-apportis-color': '#242323',
+    '--btn-apportis-secondary': '#be1717',
+    '--btn-close-color': '#242323',
+    '--background-menu-active': '#242323',
+  },
 
   
 
