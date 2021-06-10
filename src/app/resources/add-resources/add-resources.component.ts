@@ -83,7 +83,6 @@ export class AddResourcesComponent implements OnInit {
   initilize() {
     this.getClinicList();
     this.getResourceType();
-    this.GetOrgType();
   }
   //closePopup
   closeModal() {
@@ -95,7 +94,8 @@ export class AddResourcesComponent implements OnInit {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
         this.clinicList = data;
-        //load target
+        this.GetOrgType();
+
       });
   }
 
