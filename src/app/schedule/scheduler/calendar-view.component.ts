@@ -45,7 +45,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   public deleteConfirm = false;
   public itemTobeDeleted: any;
   public is_schoolorUniversity = false;
-
+  public timezoneoffset: string;
   @ViewChild('ctlMsgBox') ctlMsgBox;
 
   constructor(public dialog: MatDialog,
@@ -59,6 +59,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
   ) { }
 
   ngOnInit() {
+    this.timezoneoffset = new Date().getTimezoneOffset().toString();
     this.endDt.setDate(this.endDt.getDate() + 1);
     this.loadSchedules();
     this.events = [];
@@ -138,11 +139,14 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
         schedule = {};
         schedule.scheduleId = this.scheduleId;
         schedule.dayofWeek = this.events[i].start.getDay();
-        schedule.startTime = this.events[i].start.getHours() + ':' + this.events[i].start.getMinutes();
-        schedule.endTime = this.events[i].end.getHours() + ':' + this.events[i].end.getMinutes();
+        // schedule.startTime = this.events[i].start.getHours() + ':' + this.events[i].start.getMinutes();
+        // schedule.endTime = this.events[i].end.getHours() + ':' + this.events[i].end.getMinutes();
+        schedule.startTime = this.datepipe.transform(this.events[i].start, 'HH:mm:ss');
+        schedule.endTime = this.datepipe.transform(this.events[i].end, 'HH:mm:ss');
         schedules.push(schedule);
       }
       this.schedule.scheduleHours = schedules;
+      this.schedule.offset = this.timezoneoffset;
       this.scheduleService.saveSchedule(this.schedule).subscribe((data: any) => {
         if (data.startEndDateError && data.startEndDateError != '') {
           this.notifier.notify('error', this.orgSpecificPipe.transform('ErrorMessageForEditScheduleRelatedAppoinment') + ' '
@@ -203,7 +207,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
 
   public editSchedule(schedule) {
     this.scheduleId = schedule.scheduleId;
-    this.scheduleService.getSchedule(schedule.scheduleId).subscribe((info: any) => {
+    this.scheduleService.getSchedule(schedule.scheduleId, this.timezoneoffset).subscribe((info: any) => {
       this.isExist = info.isexist;
       this.scheduleInfo = info;
       this.startDt = new Date(info.startDt);
@@ -294,13 +298,18 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
             onClick: ({ event }: { event: CalendarEvent }): void => {
               const scheduleId = this.scheduleId;
               const dayofWeek = event.start.getDay();
-              this.scheduleService.deleteScheduleCheckAnyAppointmentOnDay(scheduleId, dayofWeek).subscribe((data: any) => {
-                if (data.status && data.status != '') {
-                  this.notifier.notify('error', this.orgSpecificPipe.transform('ErrorMessageScheduleDeleteRelatedAppoinment'));
-                } else {
-                  this.events = this.events.filter(iEvent => iEvent !== event);
-                }
-              });
+              if(scheduleId > 0){
+                this.scheduleService.deleteScheduleCheckAnyAppointmentOnDay(scheduleId, dayofWeek, this.timezoneoffset).subscribe((data: any) => {
+                  if (data.status && data.status != '') {
+                    this.notifier.notify('error', this.orgSpecificPipe.transform('ErrorMessageScheduleDeleteRelatedAppoinment'));
+                  } else {
+                    this.events = this.events.filter(iEvent => iEvent !== event);
+                  }
+                });
+              }
+             else{
+              this.events = this.events.filter(iEvent => iEvent !== event);
+             }
             }
           }
         ]
