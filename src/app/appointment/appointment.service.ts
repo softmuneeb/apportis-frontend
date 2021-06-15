@@ -9,6 +9,8 @@ export class AppointmentService {
 
   private baseUrl = environment.apibaseUrl;
 
+  public timezoneoffset = new Date().getTimezoneOffset();
+
   constructor(private http: HttpClient,
     public datepipe: DatePipe,
   ) { }
@@ -19,12 +21,11 @@ export class AppointmentService {
   set AppointmentInfo(appointment: Appointment) {
     this._appointment = appointment;
   }
-
   public getAppointmentTypes() {
     return this.http.get(this.baseUrl + '/appointment/types');
   }
   public getAppointmentSlots(date, minutes, clinicianId, patientId) {
-    return this.http.get(this.baseUrl + '/appointment/slots?dt=' + date + '&minutes=' + minutes + '&clinicianId=' + clinicianId + '&patientId=' + patientId);
+    return this.http.get(this.baseUrl + '/appointment/slots?dt=' + date + '&minutes=' + minutes + '&clinicianId=' + clinicianId + '&patientId=' + patientId + '&timezoneoffset=' + this.timezoneoffset);
   }
   public getPatients() {
     return this.http.get(this.baseUrl + '/patient/list');
@@ -35,31 +36,35 @@ export class AppointmentService {
   }
 
   public createAppointment(appt) {
+    appt.timezoneoffset = this.timezoneoffset;
+    const time=new Date().toString().match(/([A-Z]+[\+-][0-9]+.*)/)[1];
+    const tz=time.split('(')[1].split(')')[0].replace('Daylight','Standard');
+    appt.timezone=tz;
+
     return this.http.post(this.baseUrl + '/appointment', appt);
   }
 
   public getAppointments() {
-    const nowTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
-
-    return this.http.get(this.baseUrl + '/appointment/list?nowTime=' + nowTime);
+    return this.http.get(this.baseUrl + '/appointment/list?timezoneoffset=' + this.timezoneoffset);
   }
 
   public getCancelledAppointments() {
-    return this.http.get(this.baseUrl + '/appointment/cancelledlist');
+    return this.http.get(this.baseUrl + '/appointment/cancelledlist?timezoneoffset=' + this.timezoneoffset);
   }
 
   public getPastAppointmentList() {
-    const nowTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
 
-    return this.http.get(this.baseUrl + '/appointment/pastAppointmentlist?nowTime=' + nowTime);
+    return this.http.get(this.baseUrl + '/appointment/pastAppointmentlist?timezoneoffset=' + this.timezoneoffset);
   }
 
   public getAppointment(appointmentId: number) {
-    return this.http.get(this.baseUrl + '/appointment/info?appointmentId=' + appointmentId);
+    return this.http.get(this.baseUrl + '/appointment/info?appointmentId=' + appointmentId + '&timezoneoffset=' + this.timezoneoffset);
   }
 
   public cancelAppointment(info) {
-
+    const time=new Date().toString().match(/([A-Z]+[\+-][0-9]+.*)/)[1];
+    const tz=time.split('(')[1].split(')')[0].replace('Daylight','Standard');
+    info.timezone=tz;
     return this.http.put(this.baseUrl + '/appointment/cancel', info);
   }
 
@@ -76,7 +81,8 @@ export class AppointmentService {
       Latitude: latitude,
       Longitude: longitude,
       Ip: ip,
-      BrowserType: browserType
+      BrowserType: browserType,
+      timezoneoffset: this.timezoneoffset
     });
   }
 
