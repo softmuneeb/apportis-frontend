@@ -82,7 +82,6 @@ export class AppointmentComponent implements OnInit {
   ngOnInit() {
     // set title
     const timezoneoffset = new Date().getTimezoneOffset();
-    console.log("timezoneoffset",timezoneoffset)
     this.titleService.setTitle(this.translateOrgSpecific.transform('Appointments') + ' | ' + this.translateOrgSpecific.transform('PageTitle'));
     if (this.route.snapshot.queryParams['case-id'] != null) {
       this.caseIdList = this.route.snapshot.queryParams['case-id'];
