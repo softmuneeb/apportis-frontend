@@ -103,7 +103,7 @@ export class PatientService {
     }
 
     public getPatientInfo(id: number, date: any, appointmentId: number) {
-        return this.http.get(this.baseUrl + '/patient/PatientInfo/?id=' + id + '&datetime=' + date + '&appointmentId=' + appointmentId);
+        return this.http.get(this.baseUrl + '/patient/PatientInfo/?id=' + id + '&datetime=' + date + '&appointmentId=' + appointmentId + '&timezoneoffset=' + this.timezoneoffset);
     }
 
     public sendSecretCode(code: any, uniqueId: any) {
