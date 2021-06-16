@@ -216,9 +216,14 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
       this.oldName = info.name;
       this.oldScheduleId = schedule.scheduleId;
       this.events = [];
-      for (let i = 0; i < info.scheduleHours.length; i++) {
-        this.addEvent(info.scheduleHours[i].dayofWeek, info.scheduleHours[i].startTime,
-          info.scheduleHours[i].endTime, this.getDate(info.scheduleHours[i].dayofWeek, '00:00'), null);
+      if (info.timeZoneChangeError == true) {
+        this.notifier.notify('warning', this.orgSpecificPipe.transform('TimezoneChangedError'));
+      }
+      else {
+        for (let i = 0; i < info.scheduleHours.length; i++) {
+          this.addEvent(info.scheduleHours[i].dayofWeek, info.scheduleHours[i].startTime,
+            info.scheduleHours[i].endTime, this.getDate(info.scheduleHours[i].dayofWeek, '00:00'), null);
+        }
       }
       this.refresh.next();
       if (this.isExist) {
@@ -298,7 +303,7 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
             onClick: ({ event }: { event: CalendarEvent }): void => {
               const scheduleId = this.scheduleId;
               const dayofWeek = event.start.getDay();
-              if(scheduleId > 0){
+              if (scheduleId > 0) {
                 this.scheduleService.deleteScheduleCheckAnyAppointmentOnDay(scheduleId, dayofWeek, this.timezoneoffset).subscribe((data: any) => {
                   if (data.status && data.status != '') {
                     this.notifier.notify('error', this.orgSpecificPipe.transform('ErrorMessageScheduleDeleteRelatedAppoinment'));
@@ -307,9 +312,9 @@ export class ApportisCalendarViewComponent implements OnInit, AfterViewInit {
                   }
                 });
               }
-             else{
-              this.events = this.events.filter(iEvent => iEvent !== event);
-             }
+              else {
+                this.events = this.events.filter(iEvent => iEvent !== event);
+              }
             }
           }
         ]

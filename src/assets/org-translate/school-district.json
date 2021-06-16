@@ -690,5 +690,6 @@
     "InQueue":"In-Queue",
     "DownloadUserImportTemplateFiles":"Download User Import Template Files",
     "SampleTemplate":"Sample Template",
-    "XLSX":"XLSX"      
+    "XLSX":"XLSX",
+    "TimezoneChangedError":"The time zone has changed. Please reset availability based on current time zone"
 }

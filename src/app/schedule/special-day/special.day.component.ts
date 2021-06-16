@@ -209,8 +209,12 @@ export class SpecialDayComponent implements OnInit {
             this.specialDt = new Date(info.specialDt);
             this.isHoliday = info.isHoliday;
             this.events = [];
-            for (let i = 0; i < info.events.length; i++) {
-                this.addEvent(info.events[i], this.viewDate);
+            if (info.timeZoneChangeError == true) {
+                this.notifier.notify('warning', this.orgSpecificPipe.transform('TimezoneChangedError'));
+            } else {
+                for (let i = 0; i < info.events.length; i++) {
+                    this.addEvent(info.events[i], this.viewDate);
+                }
             }
             this.refresh.next();
         });
@@ -252,10 +256,10 @@ export class SpecialDayComponent implements OnInit {
                         onClick: ({ event }: { event: CalendarEvent }): void => {
                             this.dialogRef = this.modalService.open(SchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
                             this.dialogRef.componentInstance.data = {
-                                 date: date, hideWeekDays: true,
-                                 event: event, isHourly: this.isHourly,
-                                 isExist: this.isExist
-                                 };
+                                date: date, hideWeekDays: true,
+                                event: event, isHourly: this.isHourly,
+                                isExist: this.isExist
+                            };
                             this.editEvent(date);
                         }
                     },
@@ -264,7 +268,7 @@ export class SpecialDayComponent implements OnInit {
                         onClick: ({ event }: { event: CalendarEvent }): void => {
                             if (this.isExist) {
                                 this.notifier.notify('error',
-                                this.orgSpecificPipe.transform('DeleteSpecialdayErrorMessageRelatedAppoinment'));
+                                    this.orgSpecificPipe.transform('DeleteSpecialdayErrorMessageRelatedAppoinment'));
                             } else {
                                 this.events = this.events.filter(iEvent => iEvent !== event);
                             }
