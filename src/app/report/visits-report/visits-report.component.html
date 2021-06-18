@@ -1,0 +1,114 @@
+<div class="row page-header">
+    <div class="col-md-6 pad-top">
+        <span>{{'Visits' | translateOrgSpecific }}</span>
+    </div>
+    <div class="col-md-6 " style="text-align: right;">
+        <button class="btn btn-sm float-right btn-apportis-tertiary" style="width: 85px;" type="button"
+            (click)="exportXL()">
+            <i class="fas fa-file-excel" style="color: #ffffff;"></i> {{'Export' | translateOrgSpecific}}</button>
+    </div>
+</div>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class=" form-group required col-md-3">
+            <label class="control-label label-page">{{'From' | translateOrgSpecific }}</label>
+            <div class="input-group">
+                <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #d="bsDatepicker"
+                    [(ngModel)]="startDate" [ngModelOptions]="{standalone: true}" tabindex="1">
+
+                <div class="input-group-append cal-icon">
+                    <i class="far fa-calendar-alt calenderIcon" (click)="d.toggle()"></i>
+                </div>
+            </div>
+        </div>
+        <div class=" form-group required col-md-3">
+            <label class="control-label label-page">{{'ToDateLabel' | translateOrgSpecific }}</label>
+            <div class="input-group ">
+                <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #ded="bsDatepicker"
+                    [(ngModel)]="endDate" [ngModelOptions]="{standalone: true}" tabindex="2">
+
+                <div class="input-group-append cal-icon">
+                    <i class="far fa-calendar-alt calenderIcon" (click)="ded.toggle()"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 form-group required" style="padding-top: 4%;">
+            <button class="btn btn-sm btn-apportis-tertiary" type="submit" (click)="onSubmit()"
+                style="width: 90px;">{{'Submit' | translateOrgSpecific }}</button>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid  tabel-uniform-style">
+    <table class="table table-striped table-sm ">
+        <thead>
+            <tr>
+                <th scope="col">{{'VisitDate' | translateOrgSpecific}}</th>
+                <th scope="col">{{'Name' | translateOrgSpecific}}</th>
+                <th scope="col">{{'DOB' | translateOrgSpecific}}</th>
+                <th scope="col">{{'Age' | translateOrgSpecific}}</th>
+                <th scope="col">{{'Pregnant' | translateOrgSpecific}}</th>
+                <th scope="col">{{'BHP' | translateOrgSpecific}}</th>
+                <th scope="col">{{'Prenatal' | translateOrgSpecific}}</th>
+                <th scope="col">{{'DVS' | translateOrgSpecific}}</th>
+                <th scope="col">{{'HS' | translateOrgSpecific}}</th>
+                <th scope="col">{{'LocalHD' | translateOrgSpecific}}</th>
+                <th scope="col">{{'EduCenterJFS' | translateOrgSpecific}}</th>
+                <th scope="col">{{'SUD' | translateOrgSpecific}}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let obj of reportList">
+                <td>{{obj.visitDate | date: 'MM/dd/yyyy'}}</td>
+                <td>{{obj.name}}</td>
+                <td>{{obj.dob | date: 'MM/dd/yyyy'}}</td>
+                <td>{{obj.age}}</td>
+                <td>{{obj.pregnant}}</td>
+                <td>{{obj.bhp}}</td>
+                <td>{{obj.prenatal}}</td>
+                <td>{{obj.dvs}}</td>
+                <td>{{obj.hs}}</td>
+                <td>{{obj.localHD}}</td>
+                <td>{{obj.eduCenterJFS}}</td>
+                <td>{{obj.sud}}</td>
+            </tr>
+        </tbody>
+        <tfoot *ngIf="reportSummaryList.length>0">
+            <tr>
+                <th scope="col">Total Count</th>
+                <th scope="col"></th>
+                <th scope="col"></th>
+                <th scope="col">Average age</th>
+                <th scope="col">{{'Pregnant' | translateOrgSpecific}}</th>
+                <th scope="col">{{'BHP' | translateOrgSpecific}}</th>
+                <th scope="col">{{'Prenatal' | translateOrgSpecific}}</th>
+                <th scope="col">{{'DVS' | translateOrgSpecific}}</th>
+                <th scope="col">{{'HS' | translateOrgSpecific}}</th>
+                <th scope="col">{{'LocalHD' | translateOrgSpecific}}</th>
+                <th scope="col">{{'EduCenterJFS' | translateOrgSpecific}}</th>
+                <th scope="col">{{'SUD' | translateOrgSpecific}}</th>
+            </tr>
+            <tr *ngFor="let ob of reportSummaryList">
+                <td>{{ob.visitDate_count}}</td>
+                <td></td>
+                <td></td>
+                <td>{{ob.average_Age}}</td>
+                <td>{{ob.pregnant_count}}</td>
+                <td>{{ob.bhP_count}}</td>
+                <td>{{ob.prenatal_count}}</td>
+                <td>{{ob.dvS_count}}</td>
+                <td>{{ob.hS_count}}</td>
+                <td>{{ob.localHD_count}}</td>
+                <td>{{ob.eduCenterJFS_count}}</td>
+                <td>{{ob.suD_count}}</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div align="center" *ngIf="reportList && reportList.length == 0">
+        {{ 'NoRecordsFound' | translateOrgSpecific }}
+    </div>
+
+</div>

@@ -686,11 +686,16 @@
   "InQueue":"In-Queue",
   "DownloadUserImportTemplateFiles":"Download User Import Template Files",
   "SampleTemplate":"Sample Template",
-  "XLSX":"XLSX"
-  
-  
-
-
-  
+  "XLSX":"XLSX",
+  "Visits":"Visits",
+  "VisitDate":"Visit Date",
+  "DOB":"DOB",
+  "BHP":"BHP",
+  "Prenatal":"Prenatal",
+  "DVS":"DVS",
+  "HS":"HS",
+  "LocalHD":"Local HD",
+  "EduCenterJFS":"Edu Center JFS",
+  "SUD":"SUD"
 
 }

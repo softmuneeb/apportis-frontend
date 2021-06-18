@@ -11,6 +11,7 @@ import { CaseManagerReportComponent } from './case-manager-report/case-manager-r
 import { CaseReportComponent } from './case-report/case-report.component';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { RouterModule } from '@angular/router';
+import { VisitsReportComponent } from './visits-report/visits-report.component';
 
 @NgModule({
   imports: [
@@ -22,6 +23,6 @@ import { RouterModule } from '@angular/router';
     NgxPaginationModule,
     BsDatepickerModule.forRoot(),
   ],
-  declarations: [ReportComponent, CaseManagerReportComponent, CaseReportComponent]
+  declarations: [ReportComponent, CaseManagerReportComponent, CaseReportComponent, VisitsReportComponent]
 })
 export class ReportModule { }
