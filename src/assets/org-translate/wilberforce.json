@@ -699,8 +699,9 @@
     "DVS":"DVS",
     "HS":"HS",
     "LocalHD":"Local HD",
-    "EduCenterJFS":"Edu Center JFS",
-    "SUD":"SUD"
+    "EduCenterJFS":"Edu Center / JFS",
+    "SUD":"SUD",
+    "EduCenterJFSShot":"Edu. / JFS"
 
 
 }
