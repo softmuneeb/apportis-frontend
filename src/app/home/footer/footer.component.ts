@@ -12,8 +12,7 @@ export class FooterComponent implements OnInit {
   footerlogoList: any[] = [];
   imageObject: any[] = [];
 
-  constructor(private orgService: OrgService, private userService: UserService
-  ) { }
+  constructor(private orgService: OrgService, private userService: UserService) { }
 
   ngOnInit() {
     this.getSponsorLogoList();
