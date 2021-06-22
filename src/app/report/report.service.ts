@@ -73,4 +73,9 @@ export class ReportService {
   getOrganizationList() {
     return this.http.get(this.reportApiUrl + '/orgList');
   }
+
+  getVisitReportList(data){
+    return this.http.post(this.reportApiUrl + '/visitReportlist', data);
+  }
+  
 }
