@@ -689,6 +689,7 @@
     "DownloadUserImportTemplateFiles":"Download User Import Template Files",
     "SampleTemplate":"Sample Template",
     "XLSX":"XLSX",
+    "TimezoneChangedError":"Your time zone has changed. Please reset the availability based on current time zone",
     "Visits":"Visits",
     "VisitDate":"Visit Date",
     "DOB":"DOB",

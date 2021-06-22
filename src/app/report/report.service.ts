@@ -62,20 +62,20 @@ export class ReportService {
 
   getActiveSessionsReport(data) {
     return this.http.post(this.reportApiUrl + '/sysAdmin/getActiveSessionsReport', data);
-  }  
+  }
   getActiveAppointment(data) {
     return this.http.post(this.reportApiUrl + '/sysAdmin/getActiveAppointment', data);
-  }  
+  }
   getAppointmentHistory(data) {
     return this.http.post(this.reportApiUrl + '/sysAdmin/getAppointmentHistory', data);
-  }  
+  }
 
-  getOrganizationList(){
+  getOrganizationList() {
     return this.http.get(this.reportApiUrl + '/orgList');
   }
-  
+
   getVisitReportList(data){
     return this.http.post(this.reportApiUrl + '/visitReportlist', data);
   }
-
+  
 }
