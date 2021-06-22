@@ -17,19 +17,21 @@ export class FooterComponent implements OnInit {
   ngOnInit() {
     this.getSponsorLogoList();
   }
+
   imageClickHandler(event, x) {
-    let url = this.footerlogoList.filter(obj => (obj.sponsorLogoUrl == x.image));
-    var orgName = this.userService.CurrentUser ? this.userService.CurrentUser.orgName : "";
-    //   dataLayer.push({
-    //     event:'sponsor_logo_click'
-    //  })
-    window.open(url[0].websiteUrl, "_blank");
+    const url = this.footerlogoList.filter(obj => (obj.sponsorLogoUrl == x.image));
+    const orgName = this.userService.CurrentUser ? this.userService.CurrentUser.orgName : '';
+    // dataLayer.push({
+    //   event: 'sponsor_logo_click'
+    // });
+    window.open(url[0].websiteUrl, '_blank');
   }
+
   getSponsorLogoList() {
     this.orgService.getSponsorLogoList().subscribe((info: any) => {
       this.footerlogoList = info;
       info.forEach(element => {
-        this.imageObject.push({ image: element.sponsorLogoUrl, thumbImage: element.sponsorLogoUrl })
+        this.imageObject.push({ image: element.sponsorLogoUrl, thumbImage: element.sponsorLogoUrl });
       });
     });
   }
