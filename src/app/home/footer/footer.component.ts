@@ -21,9 +21,9 @@ export class FooterComponent implements OnInit {
   imageClickHandler(event, x) {
     const url = this.footerlogoList.filter(obj => (obj.sponsorLogoUrl == x.image));
     const orgName = this.userService.CurrentUser ? this.userService.CurrentUser.orgName : '';
-    dataLayer.push({
-      event: 'sponsor_logo_click'
-    });
+    // dataLayer.push({
+    //   event: 'sponsor_logo_click'
+    // });
     window.open(url[0].websiteUrl, '_blank');
   }
 

@@ -17,8 +17,8 @@ export class ScheduleService {
         return this.http.get(this.baseUrl + '/schedule/list');
     }
 
-    public getSchedule(scheduleId) {
-        return this.http.get(this.baseUrl + '/schedule?scheduleId=' + scheduleId);
+    public getSchedule(scheduleId, timezoneoffset) {
+        return this.http.get(this.baseUrl + '/schedule?scheduleId=' + scheduleId + '&timezoneoffset=' + timezoneoffset);
     }
 
     public deleteSchedule(scheduleId) {
@@ -33,16 +33,16 @@ export class ScheduleService {
         return this.http.get(this.baseUrl + '/schedule/specialdays');
     }
 
-    public getSpecialDay(specialDayId) {
-        return this.http.get(this.baseUrl + '/schedule/specialday?specialDayId=' + specialDayId);
+    public getSpecialDay(specialDayId, timezoneoffset) {
+        return this.http.get(this.baseUrl + '/schedule/specialday?specialDayId=' + specialDayId + '&timezoneoffset=' + timezoneoffset);
     }
 
     public deleteSpecialDay(specialDayId) {
         return this.http.delete(this.baseUrl + '/schedule/specialday?specialDayId=' + specialDayId);
     }
 
-    public deleteScheduleCheckAnyAppointmentOnDay(schId, weekofday) {
-        return this.http.get(this.baseUrl + '/schedule/deleteScheduleCheckAnyAppointmentOnDay?schId=' + schId + '&weekofday=' + weekofday);
+    public deleteScheduleCheckAnyAppointmentOnDay(schId, weekofday, timezoneoffset) {
+        return this.http.get(this.baseUrl + '/schedule/deleteScheduleCheckAnyAppointmentOnDay?schId=' + schId + '&weekofday=' + weekofday + '&timezoneoffset=' + timezoneoffset);
     }
 
 }

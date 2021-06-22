@@ -32,7 +32,7 @@ export class CovidTrackingDetailsListComponent implements OnInit {
     private titleService: Title) { }
 
   ngOnInit() {
-    this.titleService.setTitle(this.orgSpecificPipe.transform('CovidTrackingMenu ') + ' |  ' + this.orgSpecificPipe.transform('PageTitle '));
+    this.titleService.setTitle(this.orgSpecificPipe.transform('CovidTrackingMenu') + ' |  ' + this.orgSpecificPipe.transform('PageTitle'));
     this.getCovidDetails();
   }
 

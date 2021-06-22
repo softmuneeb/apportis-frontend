@@ -43,6 +43,7 @@ export class SpecialDayComponent implements OnInit {
     public deleteConfirm = false;
     public is_schoolorUniversity = false;
     public itemTobeDeleted: any;
+    public timezoneoffset: string;
     @ViewChild('ctlMsgBox') ctlMsgBox;
 
     constructor(public dialog: MatDialog,
@@ -56,6 +57,7 @@ export class SpecialDayComponent implements OnInit {
     ) { }
 
     ngOnInit(): void {
+        this.timezoneoffset = new Date().getTimezoneOffset().toString();
         this.events = [];
         this.userService.getUserInfo().subscribe(
             (info: any) => {
@@ -108,11 +110,14 @@ export class SpecialDayComponent implements OnInit {
             for (let i = 0; i < this.events.length; i++) {
                 schedule = {};
                 schedule.dayofWeek = this.events[i].start.getDay();
-                schedule.startTime = this.events[i].start.getHours() + ':' + this.events[i].start.getMinutes();
-                schedule.endTime = this.events[i].end.getHours() + ':' + this.events[i].end.getMinutes();
+                // schedule.startTime = this.events[i].start.getHours() + ':' + this.events[i].start.getMinutes();
+                // schedule.endTime = this.events[i].end.getHours() + ':' + this.events[i].end.getMinutes();
+                schedule.startTime = this.datepipe.transform(this.events[i].start, 'HH:mm:ss');
+                schedule.endTime = this.datepipe.transform(this.events[i].end, 'HH:mm:ss');
                 schedules.push(schedule);
             }
             this.specialDay.events = schedules;
+            this.specialDay.offset = this.timezoneoffset;
             this.scheduleService.saveSpecialDay(this.specialDay).subscribe((data: any) => {
                 if (data.holidayError && data.holidayError != '') {
                     if (data.specialDayId > 0) {
@@ -195,7 +200,7 @@ export class SpecialDayComponent implements OnInit {
 
     public editSpecialDay(specialday) {
         this.specialDayId = specialday.specialDayId;
-        this.scheduleService.getSpecialDay(specialday.specialDayId).subscribe((info: any) => {
+        this.scheduleService.getSpecialDay(specialday.specialDayId, this.timezoneoffset).subscribe((info: any) => {
             this.name = info.name;
             this.isExist = info.isexist;
             this.oldName = info.name;
@@ -204,8 +209,12 @@ export class SpecialDayComponent implements OnInit {
             this.specialDt = new Date(info.specialDt);
             this.isHoliday = info.isHoliday;
             this.events = [];
-            for (let i = 0; i < info.events.length; i++) {
-                this.addEvent(info.events[i], this.viewDate);
+            if (info.timeZoneChangeError == true) {
+                this.notifier.notify('warning', this.orgSpecificPipe.transform('TimezoneChangedError'));
+            } else {
+                for (let i = 0; i < info.events.length; i++) {
+                    this.addEvent(info.events[i], this.viewDate);
+                }
             }
             this.refresh.next();
         });
@@ -247,10 +256,10 @@ export class SpecialDayComponent implements OnInit {
                         onClick: ({ event }: { event: CalendarEvent }): void => {
                             this.dialogRef = this.modalService.open(SchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
                             this.dialogRef.componentInstance.data = {
-                                 date: date, hideWeekDays: true,
-                                 event: event, isHourly: this.isHourly,
-                                 isExist: this.isExist
-                                 };
+                                date: date, hideWeekDays: true,
+                                event: event, isHourly: this.isHourly,
+                                isExist: this.isExist
+                            };
                             this.editEvent(date);
                         }
                     },
@@ -259,7 +268,7 @@ export class SpecialDayComponent implements OnInit {
                         onClick: ({ event }: { event: CalendarEvent }): void => {
                             if (this.isExist) {
                                 this.notifier.notify('error',
-                                this.orgSpecificPipe.transform('DeleteSpecialdayErrorMessageRelatedAppoinment'));
+                                    this.orgSpecificPipe.transform('DeleteSpecialdayErrorMessageRelatedAppoinment'));
                             } else {
                                 this.events = this.events.filter(iEvent => iEvent !== event);
                             }

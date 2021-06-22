@@ -7,6 +7,7 @@ import { DatePipe } from '@angular/common';
 @Injectable()
 export class PatientService {
     private baseUrl = environment.apibaseUrl;
+    public timezoneoffset = new Date().getTimezoneOffset();
 
     constructor(private http: HttpClient, public datepipe: DatePipe) { }
 
@@ -23,7 +24,7 @@ export class PatientService {
     }
 
     public getPatient(patientId) {
-        return this.http.get(this.baseUrl + '/patient/PatientDetails?id=' + patientId);
+        return this.http.get(this.baseUrl + '/patient/PatientDetails?id=' + patientId + '&timezoneoffset=' + this.timezoneoffset);
     }
 
     public getClinics() {
@@ -39,6 +40,7 @@ export class PatientService {
     }
 
     public connectPatient(helpInfo) {
+        helpInfo.timezoneoffset=this.timezoneoffset;
         return this.http.post(this.baseUrl + '/patient/ConnectPatient?appointmentId=' + helpInfo.appointmentId, helpInfo);
     }
 
@@ -101,7 +103,7 @@ export class PatientService {
     }
 
     public getPatientInfo(id: number, date: any, appointmentId: number) {
-        return this.http.get(this.baseUrl + '/patient/PatientInfo/?id=' + id + '&datetime=' + date + '&appointmentId=' + appointmentId);
+        return this.http.get(this.baseUrl + '/patient/PatientInfo/?id=' + id + '&datetime=' + date + '&appointmentId=' + appointmentId + '&timezoneoffset=' + this.timezoneoffset);
     }
 
     public sendSecretCode(code: any, uniqueId: any) {
@@ -121,7 +123,7 @@ export class PatientService {
 
     public getSessionDurationDetails(s_id: number, date: any, appointmentId: number) {
         return this.http.get(this.baseUrl + '/patient/sessionDuration/?s_id=' + s_id +
-         '&datetime=' + date + '&appointmentId=' + appointmentId);
+         '&datetime=' + date + '&appointmentId=' + appointmentId + '&timezoneoffset=' + this.timezoneoffset);
     }
 
     public insertNotes(notes: any) {
@@ -249,12 +251,12 @@ export class PatientService {
 
     public getReconnectToAppointmentByClinician(patientId: number, appointmentId: number, sessionId: string, dbSessionId: string) {
         return this.http.get(this.baseUrl + '/patient/ReconnectPatientAppointment?patientId=' +
-         patientId + '&appointmentId=' + appointmentId + '&sessionId=' + sessionId + '&dbSessionId=' + dbSessionId);
+         patientId + '&appointmentId=' + appointmentId + '&sessionId=' + sessionId + '&dbSessionId=' + dbSessionId + '&timezoneoffset=' + this.timezoneoffset);
     }
 
     public getReconnectToAppointmentByClient(clinicianId: number, appointmentId: number, sessionId: string, dbSessionId: string, lat, lng) {
         return this.http.post(this.baseUrl + '/patient/ReconnectClinicianAppointment?clinicianId=' + clinicianId +
-         '&appointmentId=' + appointmentId + '&sessionId=' + sessionId + '&dbSessionId=' + dbSessionId, {
+         '&appointmentId=' + appointmentId + '&sessionId=' + sessionId + '&dbSessionId=' + dbSessionId+ '&timezoneoffset=' + this.timezoneoffset, {
             Latitude: lat,
             Longitude: lng
         });

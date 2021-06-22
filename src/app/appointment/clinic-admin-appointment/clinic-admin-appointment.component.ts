@@ -44,8 +44,8 @@ export class ClinicAdminAppointmentComponent implements OnInit {
 
   ngOnInit() {
     // set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform('Appointments ') + ' |  '
-      + this.translateOrgSpecific.transform('PageTitle '));
+    this.titleService.setTitle(this.translateOrgSpecific.transform('Appointments') + ' |  '
+      + this.translateOrgSpecific.transform('PageTitle'));
     this.getAppointmentList();
     this.isCaseManagementOrgansation();
     this.appointmentListUpdate = interval(30000).subscribe(

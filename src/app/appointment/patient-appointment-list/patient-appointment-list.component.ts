@@ -64,7 +64,7 @@ export class PatientAppointmentListComponent implements OnInit {
 
   ngOnInit() {
     // set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform('Appointments ') + ' |  ' + this.translateOrgSpecific.transform('PageTitle '));
+    this.titleService.setTitle(this.translateOrgSpecific.transform('Appointments') + ' |  ' + this.translateOrgSpecific.transform('PageTitle'));
     this.checkCaseManagementOrgansation();
     this.getUserRole();
     this.getAppointmentList();

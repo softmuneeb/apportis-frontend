@@ -210,8 +210,8 @@ export class ReportComponent implements OnInit {
       this.data.clinicId = this.clinicId;
       this.getAppointmentTypeReport(this.data);
     } else if (this.reportType == this.reporttypes.type_client ||
-       this.reportType == this.reporttypes.type_participant ||
-        this.reportType == this.reporttypes.type_students) {
+      this.reportType == this.reporttypes.type_participant ||
+      this.reportType == this.reporttypes.type_students) {
       this.getClientReport(this.data);
     } else if (this.reportType == this.reporttypes.type_WaitingRoomCases) {
       this.getWaitingRoomReport(this.data);
@@ -278,8 +278,8 @@ export class ReportComponent implements OnInit {
     this.startDate.setDate(this.endDate.getDate() - 1);
 
     if ((event == this.reporttypes.type_ActiveUsers || event == this.reporttypes.type_ActiveSessions ||
-       event == this.reporttypes.InactiveLoginDays || event == this.reporttypes.type_ActiveAppointment)
-        && this.isSysAdmin) {
+      event == this.reporttypes.InactiveLoginDays || event == this.reporttypes.type_ActiveAppointment)
+      && this.isSysAdmin) {
       this.showDate = false;
     } else {
       this.showDate = true;
@@ -306,28 +306,28 @@ export class ReportComponent implements OnInit {
             'Organization': this.reportData[i].orgName,
             'Organizaation Admin': this.reportData[i].orgAdmin ? this.reportData[i].orgAdmin : 0,
             'Clinic Admin': this.reportData[i].clinicAdmin ? this.reportData[i].clinicAdmin :
-             (this.reportData[i].iscaa || this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+              (this.reportData[i].iscaa || this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
             'Location Admin': this.reportData[i].locationAdmin ? this.reportData[i].locationAdmin :
-             !this.reportData[i].iscaa ? 'NA' : 0,
+              !this.reportData[i].iscaa ? 'NA' : 0,
             'School Admin': this.reportData[i].schoolAdmin ? this.reportData[i].schoolAdmin :
-             (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+              (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
             'Clinician': this.reportData[i].clinician ? this.reportData[i].clinician :
-             (this.reportData[i].iscaa || this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+              (this.reportData[i].iscaa || this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
             'Case Manager': this.reportData[i].caseManager ? this.reportData[i].caseManager :
-             !this.reportData[i].iscaa ? 'NA' : 0,
+              !this.reportData[i].iscaa ? 'NA' : 0,
             'Counselor': this.reportData[i].counselor ? this.reportData[i].counselor : (this.reportData[i].iscaa ||
-               !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+              !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
             'Social Worker': this.reportData[i].socialWorker ? this.reportData[i].socialWorker :
-             (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+              (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
             'Client': this.reportData[i].client ? this.reportData[i].client : (this.reportData[i].iscaa ||
-               this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+              this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
             'Participant': this.reportData[i].participant ? this.reportData[i].participant : !this.reportData[i].iscaa ? 'NA' : 0,
             'Student': this.reportData[i].student ? this.reportData[i].student : (this.reportData[i].iscaa ||
-               !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+              !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
             'Staff': this.reportData[i].staff ? this.reportData[i].staff : (this.reportData[i].iscaa ||
-               !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+              !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
             'Family': this.reportData[i].family ? this.reportData[i].family : (this.reportData[i].iscaa ||
-               !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+              !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
           };
         } else if (this.showAppointmentReport && !this.showAppointmentStatus) {
 
