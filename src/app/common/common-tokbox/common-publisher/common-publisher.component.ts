@@ -16,15 +16,15 @@ const publish = () => {
   styleUrls: ['./common-publisher.component.css']
 })
 export class CommonPublisherComponent implements OnInit {
-  @ViewChild('publisherDiv1', {static: true}) publisherDiv: ElementRef;
+  @ViewChild('publisherDiv1', { static: true }) publisherDiv: ElementRef;
 
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   @Input() session: OT.Session;
-  @Input("name") name: string;
+  @Input() name: string;
   @Output() videoClosed = new EventEmitter();
   publisher: OT.Publisher;
   publishing: Boolean;
-  isAudioOnly: boolean = false;
+  isAudioOnly = false;
   constructor(private opentokService: CommonTokboxService) {
     this.publishing = false;
   }
@@ -48,27 +48,27 @@ export class CommonPublisherComponent implements OnInit {
     this.session.publish(this.publisher, (err) => {
       if (err) {
         switch (err.name) {
-          case "OT_NOT_CONNECTED":
-            this.msgbox.alert("Publishing your video failed. You are not connected to the internet.Please close the browser and try again later.");
+          case 'OT_NOT_CONNECTED':
+            this.msgbox.alert('Publishing your video failed. You are not connected to the internet.Please close the browser and try again later.');
             break;
-          case "OT_CREATE_PEER_CONNECTION_FAILED":
-            this.msgbox.alert("Publishing your video failed. This could be due to a restrictive firewall.Please close the browser and try again later.");
+          case 'OT_CREATE_PEER_CONNECTION_FAILED':
+            this.msgbox.alert('Publishing your video failed. This could be due to a restrictive firewall.Please close the browser and try again later.');
             break;
-            case "OT_TIMEOUT":
-            this.msgbox.alert("Request timed out, publishing your video failed. Please close the browser and try again later.");
+          case 'OT_TIMEOUT':
+            this.msgbox.alert('Request timed out, publishing your video failed. Please close the browser and try again later.');
             break;
           // default:
-          //   this.msgbox.alert("An unknown error occurred while trying to publish your video. Please close the browser and try again later.");
+          // this.msgbox.alert("An unknown error occurred while trying to publish your video. Please close the browser and try again later.");
         }
         // this.publisher.destroy();
-        //this.publisher = null;
+        // this.publisher = null;
       } else {
         this.publishing = true;
       }
     });
   }
 
-  sessionDisconnect(){
+  sessionDisconnect() {
     if (this.session) {
       if (this.publisher) {
         this.session.unpublish(this.publisher);
@@ -80,7 +80,7 @@ export class CommonPublisherComponent implements OnInit {
     }
   }
   moveRightCorner() {
-    let element = jQuery(this.publisherDiv.nativeElement);
+    const element = jQuery(this.publisherDiv.nativeElement);
     element.find('div').css('height', '150px');
     element.find('div').css('width', '150px');
 
@@ -91,11 +91,11 @@ export class CommonPublisherComponent implements OnInit {
     element.parent().css('right', '0px');
   }
   public audio() {
-    this.publisher.publishVideo(false); 
+    this.publisher.publishVideo(false);
     this.isAudioOnly = true;
   }
   public video() {
     this.publisher.publishVideo(true);
-      this.isAudioOnly = false;
+    this.isAudioOnly = false;
   }
 }

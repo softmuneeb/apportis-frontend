@@ -20,7 +20,7 @@ import { foodShelterRoutes } from './food-shelters.routing';
     NgxPaginationModule
   ],
   declarations: [AddFoodSheltersComponent, FoodSheltersListComponent],
-  entryComponents: [AddFoodSheltersComponent,]
+  entryComponents: [AddFoodSheltersComponent]
 
 })
 export class FoodSheltersModule { }

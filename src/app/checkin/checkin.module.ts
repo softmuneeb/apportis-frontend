@@ -16,7 +16,7 @@ import { RouterModule } from '@angular/router';
     ApportisCommonModule,
     RouterModule.forChild(checkinRoutes),
     FormsModule,
-    ReactiveFormsModule,  
+    ReactiveFormsModule,
     TooltipModule.forRoot(),
     NgbModule
   ],
@@ -25,7 +25,7 @@ import { RouterModule } from '@angular/router';
     PatientCheckinCasemanagementComponent,
   ],
   providers: [
-    
+
     AppointmentService
   ],
   entryComponents: [],

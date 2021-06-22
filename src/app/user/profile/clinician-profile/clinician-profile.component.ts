@@ -28,19 +28,19 @@ export class ClinicianProfileComponent implements OnInit {
   userInfo: UserInfo;
   addressInfo: AddressInfo = new AddressInfo();
   submitted = false;
-  isClientAppointmentBook: boolean = false;
-  showIsClientBook: boolean = false;
+  isClientAppointmentBook = false;
+  showIsClientBook = false;
   licenseList: any = [];
   clinicianLicenseInfoId: number;
   licenseNumber: string;
   stateId: number;
   stateName: string;
-  i: number = 0;
-  deleteConfirm: boolean = false;
-  isPrevDisable: boolean = false;
-  isNextDisable: boolean = false;
-  isUniversity_Or_School: boolean = false;
-  isClinician: boolean = false;
+  i = 0;
+  deleteConfirm = false;
+  isPrevDisable = false;
+  isNextDisable = false;
+  isUniversity_Or_School = false;
+  isClinician = false;
   roleName: string;
   orgType: string;
   countryPhCodeList: any[] = [];
@@ -56,8 +56,8 @@ export class ClinicianProfileComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle("Profile" + " | "+this.orgSpecificPipe.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle('Profile' + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
     this.getCountryCodeList();
     this.getClientAppointmentBook();
     this.initDefaultForm();
@@ -67,7 +67,7 @@ export class ClinicianProfileComponent implements OnInit {
       this.roleName = result.userInfo.roleName;
       this.isClinician = this.roleName == Role.Clinician ? true : false;
       this.orgType = result.userInfo.orgType;
-      if(this.orgType == Constants.University || this.orgType == Constants.School){
+      if (this.orgType == Constants.University || this.orgType == Constants.School) {
         this.isUniversity_Or_School = true;
       }
       this.addressInfo = result.addressInfo;
@@ -102,8 +102,8 @@ export class ClinicianProfileComponent implements OnInit {
         if (data && data.isClientAppointmentBook == true) {
           this.isClientAppointmentBook = true;
           this.adminService.getClinicList().subscribe(
-            (data: any) => {
-              let filter = data.filter(obj => (obj.isClientAppointmentBook == true));
+            (lst: any) => {
+              const filter = lst.filter(obj => (obj.isClientAppointmentBook == true));
               if (filter.length) {
                 this.showIsClientBook = true;
               }
@@ -111,16 +111,16 @@ export class ClinicianProfileComponent implements OnInit {
           );
         }
       }
-    )
+    );
   }
 
   initForm() {
     this.clinicianProfileform = this.fb.group({
       'firstname': new FormControl(this.userInfo.firstName, Validators.required),
       'lastname': new FormControl(this.userInfo.lastName, Validators.required),
-      'userName' : new FormControl(this.userInfo.userName, Validators.required),
+      'userName': new FormControl(this.userInfo.userName, Validators.required),
       'email': new FormControl(this.userInfo.email, [Validators.email]),
-      'countryCodeId' : new FormControl(this.userInfo.countryCodeId ? this.userInfo.countryCodeId : this.countryPhCodeList[0].codeId),
+      'countryCodeId': new FormControl(this.userInfo.countryCodeId ? this.userInfo.countryCodeId : this.countryPhCodeList[0].codeId),
       'phone': new FormControl(this.userInfo.phone),
       'address1': new FormControl(this.addressInfo.address1),
       'address2': new FormControl(this.addressInfo.address2),
@@ -139,9 +139,9 @@ export class ClinicianProfileComponent implements OnInit {
     this.clinicianProfileform = this.fb.group({
       'firstname': new FormControl('', Validators.required),
       'lastname': new FormControl('', Validators.required),
-      'userName' : new FormControl('', Validators.required),
+      'userName': new FormControl('', Validators.required),
       'email': new FormControl('', [Validators.email]),
-      'countryCodeId' : new FormControl(''),
+      'countryCodeId': new FormControl(''),
       'phone': new FormControl(''),
       'address1': new FormControl(''),
       'address2': new FormControl(''),
@@ -186,16 +186,20 @@ export class ClinicianProfileComponent implements OnInit {
 
     this.submitted = true;
     this.userService.updateUserProfile(this.userInfo, this.addressInfo).subscribe((data: HttpResponse<any>) => {
-      this.notifier.notify('success', this.orgSpecificPipe.transform("YourInformationHasBeenSaved"));
+      this.notifier.notify('success', this.orgSpecificPipe.transform('YourInformationHasBeenSaved'));
     },
       ((err: HttpErrorResponse) => {
       })
-    )
+    );
   }
 
   licensePopup(action: string) {
     const dialogRef = this.modalService.open(LicenseComponent, { size: 'lg', windowClass: 'invitestyle' });
-    dialogRef.componentInstance.data = { action: action, clinicianLicenseInfoId: this.clinicianLicenseInfoId, stateId: this.stateId, licenseNumber: this.licenseNumber };
+    dialogRef.componentInstance.data = {
+      action: action,
+      clinicianLicenseInfoId: this.clinicianLicenseInfoId,
+      stateId: this.stateId, licenseNumber: this.licenseNumber
+    };
     dialogRef.result.then((result) => {
       this.i = action == 'add' ? 0 : this.i;
       this.getLicenseList();
@@ -216,8 +220,7 @@ export class ClinicianProfileComponent implements OnInit {
     if (this.i >= 0) {
       this.isPrevDisable = false;
       this.showData(this.i);
-    }
-    else {
+    } else {
       this.isPrevDisable = true;
       this.i = this.i + 1;
     }
@@ -228,8 +231,7 @@ export class ClinicianProfileComponent implements OnInit {
     if (this.i < this.licenseList.length) {
       this.isNextDisable = false;
       this.showData(this.i);
-    }
-    else {
+    } else {
       this.isNextDisable = true;
       this.i = this.i - 1;
     }
@@ -249,27 +251,27 @@ export class ClinicianProfileComponent implements OnInit {
   delete() {
     this.userService.deleteLicense(this.clinicianLicenseInfoId).subscribe(
       (data: any) => {
-        this.notifier.notify('success', this.orgSpecificPipe.transform("DeleteLicenseSuccessMessage"));
+        this.notifier.notify('success', this.orgSpecificPipe.transform('DeleteLicenseSuccessMessage'));
         this.deleteConfirm = false;
         this.i = 0;
         this.getLicenseList();
       }
-    )
+    );
   }
 
   cancelDelete() {
     this.deleteConfirm = false;
   }
 
-  getCountryCodeList(){
+  getCountryCodeList() {
     this.userService.getCountryCodeList().subscribe((data: any) => {
-      if(data.length){
+      if (data.length) {
         this.countryPhCodeList = data;
         this.clinicianProfileform.patchValue({
           countryCodeId: data[0].codeId
         });
       }
-    })
+    });
   }
 
 }

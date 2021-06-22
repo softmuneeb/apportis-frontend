@@ -1,5 +1,5 @@
 export class CaseAction {
-    actionTypeId: number
+    actionTypeId: number;
     actionId: number;
     notes: any;
     caseId: number;

@@ -13,13 +13,12 @@ export class ClinicianSocialworkerGuard implements CanActivate {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
     if (this.userService.getAuthToken()) {
-      var role = this.userService.getRole();
+      const role = this.userService.getRole();
       if (role == Constants.Clinician || role == Constants.CaseManager || role == Constants.SocialWorker) {
         return true;
       }
     }
-    this.router.navigate(["/app"]);
+    this.router.navigate(['/app']);
     return false;
   }
-
 }

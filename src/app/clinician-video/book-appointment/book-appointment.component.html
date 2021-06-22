@@ -82,7 +82,7 @@
   <div class="row" style="margin-top:20px;">
     <div style="padding-right: 50px!important;"
       [ngClass]="{'col-md-6': !is_UniversityorSchoolOrg ,'col-md-5': is_UniversityorSchoolOrg}">
-      <app-apportis-calendar [dateSelected]="dateSaved" (onSelectDate)="dateSelected($event)">
+      <app-apportis-calendar [dateSelected]="dateSaved" (selectEvent)="dateSelected($event)">
       </app-apportis-calendar>
     </div>
     <div style="margin-top: 12px;"

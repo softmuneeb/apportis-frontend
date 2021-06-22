@@ -4,7 +4,7 @@ import { FormGroup, FormBuilder, FormControl, Validators } from '@angular/forms'
 import { Router } from '@angular/router';
 import { UserService } from 'src/app/user/user.service';
 import { SignInInfo } from './signinInfo';
-import { NotifierService } from "angular-notifier";
+import { NotifierService } from 'angular-notifier';
 import { ApportisHubService } from 'src/app/apportis.hub.service';
 import { PatientService } from 'src/app/patient/patient.service';
 import { MsgBoxComponent, MsgBoxPopupComponent } from 'src/app/common/msg-box';
@@ -27,30 +27,31 @@ import { OrgInfo } from 'src/app/organization/org-info';
 })
 export class SigninComponent implements OnInit {
 
-  public isHelpNowRequested: boolean = false;
+  public isHelpNowRequested = false;
 
   signinForm: FormGroup;
   signinInfo: SignInInfo = new SignInInfo();
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   private subConnection;
-  type = "password";
+  type = 'password';
   submitted = false;
   ipAddress: any;
   secretCode: string;
   url: any;
-  enableHelpnow: boolean = false;
+  enableHelpnow = false;
   orgUrl: string = null;
   ClinicianLabel: string = Constants.Clinician;
-  orgId: number = 0;
+  orgId = 0;
   orgName: string = null;
-  Is_Caa: boolean = false;
-  showpwd: boolean = false;
+  Is_Caa = false;
+  showpwd = false;
   logoHeight: any;
   logoWidth: any;
-  is_casemanagement: boolean = false;
+  is_casemanagement = false;
   resourceFilePath: string;
-  is_ohiounversity: boolean = false;
+  is_ohiounversity = false;
   orgInfo: OrgInfo;
+
   constructor(private userService: UserService
     , private fb: FormBuilder
     , private router: Router
@@ -62,18 +63,18 @@ export class SigninComponent implements OnInit {
     , private titleService: Title
     , public dialog: MatDialog
     , private http: HttpClient
-    , private orgservice: OrgService, private translateOrgSpecific: TranslateOrgSpecificPipe) {
+    , private orgservice: OrgService
+    , private translateOrgSpecific: TranslateOrgSpecificPipe) {
     this.getIpAddress();
     this.url = window.location.hostname;
   }
 
   ngOnInit() {
     if (this.userService.getAuthToken()) {
-      this.router.navigate(["/app/dashboard"]);
-    }
-    else {
+      this.router.navigate(['/app/dashboard']);
+    } else {
       this.themService.setActiveThem(Constants.Default);
-      var cname = { "cname": this.url }
+      const cname = { 'cname': this.url };
       if (!this.userService.IsCheckOrgType) {
         this.userService.IsCheckOrgType = true;
         this.orgservice.checkorgansiationtype(cname).subscribe((res: OrgInfo) => {
@@ -81,21 +82,23 @@ export class SigninComponent implements OnInit {
         });
       } else {
         this.userService.OrgInfo.subscribe(info => {
-          var isRead=false;
-          if(this.userService.getSessionItem(Constants.OrgSpecificResource))
-             isRead=true
-          if (info != undefined)
-            this.checkOrganizationInfo(info,isRead);
-        })
+          let isRead = false;
+          if (this.userService.getSessionItem(Constants.OrgSpecificResource)) {
+            isRead = true;
+          }
+          if (info != undefined) {
+            this.checkOrganizationInfo(info, isRead);
+          }
+        });
       }
 
       this.signinForm = this.fb.group({
         'username': new FormControl(this.signinInfo.username, [Validators.required]),
         'password': new FormControl(this.signinInfo.password, [Validators.required])
-      })
+      });
     }
-
   }
+
   checkOrganizationInfo(res: OrgInfo, isReadjson = false) {
     this.orgUrl = res.orgLogoUrl ? res.orgLogoUrl : '../../assets/apportis-new-logo.png';
     this.is_casemanagement = res.isCasemanagement;
@@ -111,46 +114,44 @@ export class SigninComponent implements OnInit {
     }
     this.orgId = res.clinicalOrgId ? res.clinicalOrgId : 0;
     this.orgName = res.clinicalOrgName;
-    if (res.clinicalOrgName == Constants.OhioUniversityOrgName)
+    if (res.clinicalOrgName == Constants.OhioUniversityOrgName) {
       this.is_ohiounversity = true;
+    }
     this.userService.OrgName.next(this.orgName);
-    //redaing orgSpecific label json
-    if (!isReadjson)
+    // redaing orgSpecific label json
+    if (!isReadjson) {
       this.readingJson(this.resourceFilePath);
+    }
     if (res.isShowHelpNow == true) {
       this.enableHelpnow = true;
-    }
-    else {
-      this.enableHelpnow = false
+    } else {
+      this.enableHelpnow = false;
     }
   }
+
   public openPopup() {
     const dialogRef = this.dialog.open(SecretcodePopupComponent, {
       width: '25%',
-      data: ""
+      data: ''
     });
 
     dialogRef.componentInstance.messageEvent.subscribe(($event: any) => {
-      let event = $event;
-      if (event == "anonymous") {
+      const event = $event;
+      if (event == 'anonymous') {
         this.helpNow();
-      }
-      else {
+      } else {
         this.secretCode = event;
         this.patientService.getanonymousId(this.secretCode).subscribe((id: any) => {
           if (id > 0) {
             this.helpNow();
-          }
-          else {
+          } else {
             this.msgbox.alert('Invalid Request Code', '');
           }
         });
       }
-
-    })
-
-
+    });
   }
+
   public helpNow() {
     this.isHelpNowRequested = true;
     if (!this.apportisHubService.isConnected) {
@@ -158,8 +159,7 @@ export class SigninComponent implements OnInit {
       navigator.geolocation.getCurrentPosition(this.sendHelpNow.bind(this), () => {
         this.sendHelpNow(null);
       }, { timeout: 3000 });
-    }
-    else {
+    } else {
       navigator.geolocation.getCurrentPosition(this.helpNowProcess.bind(this), () => {
         this.helpNowProcess(null);
       }, { timeout: 3000 });
@@ -178,46 +178,44 @@ export class SigninComponent implements OnInit {
   }
 
   private helpNowProcess(position) {
-
     if (this.apportisHubService.connection && this.apportisHubService.isConnected) {
       this.apportisHubService.sendMessage('GetConnectionId');
       this.apportisHubService.connection.on('ConnectionId', (id) => {
         this.apportisHubService.connection.off('ConnectionId');
         this.apportisHubService.connection.on('ClinicianAvailable', (data: any) => {
           this.apportisHubService.connection.off('ClinicianAvailable');
-
           // this.apportisHubService.closeConenction();
           this.isHelpNowRequested = false;
           if (data.status) {
             this.userService.isHelpFromSignin = true;
-            this.router.navigate(['/clientvideo/show', data.sessionId, "Anonymous"])
-          }
-          else {
-            //this.apportisHubService.closeConenction();
-            if (this.is_casemanagement)
+            this.router.navigate(['/clientvideo/show', data.sessionId, 'Anonymous']);
+          } else {
+            // this.apportisHubService.closeConenction();
+            if (this.is_casemanagement) {
               this.msgbox.alert('No case manager available this time. Please try again after sometime', '');
-            else
+            } else {
               this.alert('No clinician available this time. Please try again after sometime', '');
+            }
           }
         });
-        let info: any = {};
+        const info: any = {};
         if (position) {
           info.latitude = position.coords.latitude;
           info.longitude = position.coords.longitude;
         }
         info.uniqueId = id;
 
-        //getting browser type and ipaddress
+        // getting browser type and ipaddress
         info.browserType = this.getBrowserType();
         info.ip = this.ipAddress;
         if (this.secretCode != undefined) {
           info.secretCode = this.secretCode;
         }
         info.clinicOrgId = this.orgId;
-        //-------
-        //getting connectionId
-        var signlRurl = (this.apportisHubService.connection as any).connection.transport.webSocket.url;
-        var connectionId = this.apportisHubService.getParameterByName("id", signlRurl);
+
+        // getting connectionId
+        const signlRurl = (this.apportisHubService.connection as any).connection.transport.webSocket.url;
+        const connectionId = this.apportisHubService.getParameterByName('id', signlRurl);
         this.patientService.helpNow(info).subscribe(status => {
           if (!status) {
             this.isHelpNowRequested = false;
@@ -231,12 +229,11 @@ export class SigninComponent implements OnInit {
           this.isHelpNowRequested = false;
           this.apportisHubService.closeConenction(connectionId);
         }));
-
       });
     }
   }
-  public alert(msg, title?, okFn?) {
 
+  public alert(msg, title?, okFn?) {
     this.dialog.open(MsgBoxPopupComponent, {
       disableClose: true,
       data: {
@@ -247,8 +244,9 @@ export class SigninComponent implements OnInit {
       }
     });
   }
+
   public getBrowserType() {
-    const agent = window.navigator.userAgent.toLowerCase()
+    const agent = window.navigator.userAgent.toLowerCase();
     switch (true) {
       case agent.indexOf('edge') > -1:
         return 'edge';
@@ -270,7 +268,7 @@ export class SigninComponent implements OnInit {
   public getIpAddress() {
     this.userService.setIpaddress().then(ip => {
       this.ipAddress = ip;
-    })
+    });
   }
 
   onSubmit() {
@@ -283,55 +281,50 @@ export class SigninComponent implements OnInit {
       this.userService.signIn(this.signinInfo).subscribe((data: HttpResponse<any>) => {
         this.onSigninSuccess(data);
       }, ((err: HttpErrorResponse) => {
-        if (err.error == "InactiveOrg") {
+        if (err.error == 'InactiveOrg') {
           this.notifier.notify('error', 'Login failed, your organization is inactive, please contact administrator');
-        }
-        else {
+        } else {
           this.onSignInFail();
         }
       })
-      )
-    }
-    else {
+      );
+    } else {
       this.notifier.notify('error', 'Invalid username/password');
     }
   }
 
-
   onSigninSuccess(data: any) {
     this.userService.setAuthToken(data['token']);
-    //set Theme
-    if (data['theme'] != null && data['theme'] != "") {
-      //set current theme
-      this.themService.currentTheme.next(data['theme'])
-      this.themService.setActiveThem(data['theme'])
+    // set Theme
+    if (data['theme'] != null && data['theme'] != '') {
+      // set current theme
+      this.themService.currentTheme.next(data['theme']);
+      this.themService.setActiveThem(data['theme']);
+    } else {
+      // set current theme
+      this.themService.currentTheme.next(Constants.Default);
+      this.themService.setActiveThem(Constants.Default);
     }
-    else {
-      //set current theme
-      this.themService.currentTheme.next(Constants.Default)
-      this.themService.setActiveThem(Constants.Default)
-    }
-    this.router.navigate(["/app/dashboard"]);
+    this.router.navigate(['/app/dashboard']);
   }
 
   onSignInFail() {
     this.notifier.notify('error', 'Wrong username or password. Please try again!');
   }
+
   get f() { return this.signinForm.controls; }
 
   readingJson(resourceFilePath) {
-    //reading json
-    var json = Constants.Apportis;
-
-    if (resourceFilePath != "" && resourceFilePath != null && resourceFilePath != undefined) {
+    // reading json
+    let json = Constants.Apportis;
+    if (resourceFilePath != '' && resourceFilePath != null && resourceFilePath != undefined) {
       json = resourceFilePath;
-
     }
 
-    this.http.get("assets/org-translate/" + json + ".json").subscribe(data => {
+    this.http.get('assets/org-translate/' + json + '.json').subscribe(data => {
       this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
-      //set title
-      this.titleService.setTitle("Sign In | " + this.translateOrgSpecific.transform("PageTitle"));
+      // set title
+      this.titleService.setTitle('Sign In | ' + this.translateOrgSpecific.transform('PageTitle'));
     });
   }
 

@@ -13,11 +13,11 @@ import { NotifierService } from 'angular-notifier';
 })
 export class EmailConfigPopupComponent implements OnInit {
   @Input() public id;
-  Heading: string = this.orgSpecificPipe.transform("AddConfiguration");
+  Heading: string = this.orgSpecificPipe.transform('AddConfiguration');
   public emailInfo = new EmailConfigDto;
   selectedOrg: any;
   orgList: any[] = [];
-  is_edit: boolean = false;
+  is_edit = false;
 
   constructor(public emailconfigService: EmailConfigService, private orgSpecificPipe: TranslateOrgSpecificPipe,
     public activeModal: NgbActiveModal, private orgService: OrgService
@@ -26,7 +26,7 @@ export class EmailConfigPopupComponent implements OnInit {
 
   ngOnInit() {
     if (this.id > 0) {
-      this.Heading = this.orgSpecificPipe.transform("EditConfiguration");
+      this.Heading = this.orgSpecificPipe.transform('EditConfiguration');
       this.is_edit = true;
     }
     this.getOrganizationList();
@@ -37,8 +37,7 @@ export class EmailConfigPopupComponent implements OnInit {
       (data: any) => {
         if (data.clinicalOrgId > 0) {
           this.emailInfo = data;
-        }
-        else {
+        } else {
           this.emailInfo.clinicalOrgId = id;
         }
       });
@@ -56,13 +55,12 @@ export class EmailConfigPopupComponent implements OnInit {
           if (this.is_edit) {
             this.getEmailConfigList(this.id);
           }
-        })
-    }
-    else {
+        });
+    } else {
       this.emailconfigService.getemailOrganizationList().subscribe(
         (data: any) => {
           this.orgList = data;
-        })
+        });
     }
   }
 
@@ -71,14 +69,13 @@ export class EmailConfigPopupComponent implements OnInit {
       this.emailconfigService.updateEmailConfig(this.emailInfo.clinicalOrgId, this.emailInfo).subscribe(
         (data: any) => {
           if (data.status) {
-            this.notifier.notify("error", this.orgSpecificPipe.transform("InvalidEmailConfiguration"));
-          }
-          else {
-            this.notifier.notify("success", this.orgSpecificPipe.transform("SuccessEmailConfiguration"));
+            this.notifier.notify('error', this.orgSpecificPipe.transform('InvalidEmailConfiguration'));
+          } else {
+            this.notifier.notify('success', this.orgSpecificPipe.transform('SuccessEmailConfiguration'));
             this.closeModal();
           }
         }
-      )
+      );
     }
   }
 }

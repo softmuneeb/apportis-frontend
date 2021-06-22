@@ -11,37 +11,35 @@ export class OptionControlComponent implements OnInit {
   @Input() type: string;
   @Input() options: any = [];
   @Input() anstext: string;
-  @Input() comments: string = "";
+  @Input() comments = '';
   @Input() answeroptionid: number;
   @Input() public nme: string;
-  @Input() public columnDisable: boolean = false;
-  @Input() public horzColumn: boolean = false;
+  @Input() public columnDisable = false;
+  @Input() public horzColumn = false;
 
-  is_sublevel: boolean = false;
+  is_sublevel = false;
   test: any;
-  is_display: boolean = false;
+  is_display = false;
 
   constructor() { }
 
   ngOnInit() {
-    
-    this.comments;
-    this.answeroptionid
+
   }
 
 
   public onChange(event: any, type: string) {
-    
     if (type == Constants.Radio) {
       this.options.forEach(element => {
-        if (element.isShow)
+        if (element.isShow) {
           element.isShow = false;
+        }
       });
     }
     if (event.isSublevel) {
 
-      //Default check dropDown
-      if (event.subAnswerText == "" && event.subAnswerList.length > 0) {
+      // Default check dropDown
+      if (event.subAnswerText == '' && event.subAnswerList.length > 0) {
         event.subAnswerId = event.subAnswerList[0].nestedAnswerChoiceId;
         event.subAnswerText = event.subAnswerId.toString();
       }
@@ -49,11 +47,9 @@ export class OptionControlComponent implements OnInit {
       // Hide/Show Sublevel Answers
       if (event.isChecked && type == Constants.Check) {
         event.isShow = true;
-      }
-      else if (type == Constants.Radio) {
+      } else if (type == Constants.Radio) {
         event.isShow = true;
-      }
-      else {
+      } else {
         event.isShow = false;
       }
 
@@ -62,15 +58,14 @@ export class OptionControlComponent implements OnInit {
       if (event.answerText == Constants.Other) {
         event.subChoiceOtherOption = true;
 
-      }
-      else {
+      } else {
         this.options.forEach(element => {
           if (element.isSublevel) {
 
             element.subAnswerList.forEach(ele => {
               if (ele.subChoiceOtherOption) {
                 ele.subChoiceOtherOption = false;
-                ele.remarks = "";
+                ele.remarks = '';
               }
 
             });
@@ -83,10 +78,10 @@ export class OptionControlComponent implements OnInit {
     }
 
 
-    //Emitevent onchange
-    var values = {
+    // Emitevent onchange
+    const values = {
       event, type
-    }
+    };
     this.RadioChange.emit(values);
   }
 

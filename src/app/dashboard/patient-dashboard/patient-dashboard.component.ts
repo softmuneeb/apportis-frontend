@@ -28,6 +28,6 @@ export class PatientDashboardComponent implements OnInit {
         this.announcementList = data;
         this.announcementList.length == 0 ? this.noAvailAnnouncement = true : this.noAvailAnnouncement = false;
       }
-    )
+    );
   }
 }

@@ -22,12 +22,12 @@ export class EditAnnoucementComponent implements OnInit {
 
   startDate: Date = new Date();
   endDate: Date = new Date();
-  header: any = this.translateOrgSpecific.transform("NewAnnouncement");
+  header: any = this.translateOrgSpecific.transform('NewAnnouncement');
   clinicList: ClinicInfo[] = [];
   announcementInfo: AnnouncementInfo = new AnnouncementInfo();
   announcementTarget: any[] = [];
-  is_university: boolean = false;
-  anouncementId: number = 0;
+  is_university = false;
+  anouncementId = 0;
 
   constructor(private announcementService: AnnouncementService,
     private adminService: AdminService, private router: Router, private titleService: Title,
@@ -37,17 +37,16 @@ export class EditAnnoucementComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("Announcements") + " | "+this.translateOrgSpecific.transform("PageTitle"));
-    this.announcementInfo.announcementText = "";
+    // set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform('Announcements') + ' | ' + this.translateOrgSpecific.transform('PageTitle'));
+    this.announcementInfo.announcementText = '';
 
-    // add a day for end date 
+    // add a day for end date
     this.endDate.setDate(this.endDate.getDate() + 1);
-
     this.route.params.subscribe(param => {
       if (param['id']) {
         this.anouncementId = param['id'];
-        this.header = this.translateOrgSpecific.transform("EditAnnouncement");
+        this.header = this.translateOrgSpecific.transform('EditAnnouncement');
       }
     });
     this.getOrgType();
@@ -57,7 +56,7 @@ export class EditAnnoucementComponent implements OnInit {
     this.resourceService.getTargetList().subscribe((list: any) => {
       if (list) {
         list.forEach(element => {
-          element.value = this.translateOrgSpecific.transform(element.value)
+          element.value = this.translateOrgSpecific.transform(element.value);
         });
         this.announcementTarget = list;
         this.announcementTarget.sort((a, b) => a.value.localeCompare(b.value));
@@ -71,21 +70,17 @@ export class EditAnnoucementComponent implements OnInit {
       (data: any) => {
         if (data.organizationType == Constants.University || data.organizationType == Constants.School) {
           this.is_university = true;
-        }
-        else {
+        } else {
           this.is_university = false;
         }
-
         this.getTargetList();
-
       });
   }
 
   saveAnnoucement() {
     if (this.startDate > this.endDate) {
-      this.notifier.notify('error', this.translateOrgSpecific.transform("EndDateValidationMessage"));
-    }
-    else {
+      this.notifier.notify('error', this.translateOrgSpecific.transform('EndDateValidationMessage'));
+    } else {
       if (this.announcementInfo.clinicsNotinAppuser != undefined && this.announcementInfo.clinicsNotinAppuser.length > 0) {
         this.announcementInfo.clinicsNotinAppuser.forEach(element => {
           this.announcementInfo.clinics.push(element);
@@ -95,13 +90,14 @@ export class EditAnnoucementComponent implements OnInit {
       this.announcementInfo.endDate = this.datepipe.transform(new Date(this.endDate), 'yyyy-MM-dd');
       this.announcementService.createAnnouncement(this.announcementInfo).subscribe(
         (data: any) => {
-          this.router.navigate(["/app/announcement"]);
+          this.router.navigate(['/app/announcement']);
           this.notifier.getConfig().behaviour.autoHide = 5000;
-          this.notifier.notify('success', this.translateOrgSpecific.transform("AnnouncementCreatedMessage"))
+          this.notifier.notify('success', this.translateOrgSpecific.transform('AnnouncementCreatedMessage'));
         }
-      )
+      );
     }
   }
+
   getAnnouncement(id: number) {
     this.announcementService.getAnnouncement(id).subscribe(
       (data: any) => {
@@ -115,7 +111,7 @@ export class EditAnnoucementComponent implements OnInit {
         this.announcementInfo.clinics = data.clinics;
         this.announcementInfo.clinicsNotinAppuser = data.clinicsNotinAppuser;
       }
-    )
+    );
   }
 
   getClinicList() {
@@ -124,7 +120,6 @@ export class EditAnnoucementComponent implements OnInit {
         this.clinicList = data;
         if (this.anouncementId > 0) {
           this.getAnnouncement(this.anouncementId);
-
         }
       }
     );

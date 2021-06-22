@@ -22,11 +22,11 @@ export class CaseManagerReportComponent implements OnInit {
   caseTypeList: any[] = [];
   ageList: any[] = [];
   countyList: any[] = [];
-  pregnentOptList: any[] = []
+  pregnentOptList: any[] = [];
   categorylist: any[] = [];
   assistanceList: any[] = [];
-  isAgeFilter: boolean = true;
-  isCountyFilter: boolean = true;
+  isAgeFilter = true;
+  isCountyFilter = true;
   reportList: any[] = [];
   reportDisplayList: any[] = [];
   fromDate: any = new Date();
@@ -39,7 +39,7 @@ export class CaseManagerReportComponent implements OnInit {
   casetype: any;
   category: any;
   assistance: any;
-  totalCount: number = 0;
+  totalCount = 0;
   peopleCountBy: string = Constants.ByBoth;
   public currentpage: any;
 
@@ -53,8 +53,8 @@ export class CaseManagerReportComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle("Age & County" + " | "+this.orgSpecificPipe.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle('Age & County' + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
     this.fromDate = new Date(this.fromDate.setDate(this.fromDate.getDate() - 1));
     for (let i = 14; i < 25; i++) {
       this.ageList.push(i);
@@ -71,7 +71,7 @@ export class CaseManagerReportComponent implements OnInit {
       (data: any) => {
         this.countyList = data;
       }
-    )
+    );
   }
 
   getPregnentOptions() {
@@ -79,7 +79,7 @@ export class CaseManagerReportComponent implements OnInit {
       (data: any) => {
         this.pregnentOptList = data;
         this.pregnentOptList.unshift({ codeId: 0, value: 'All' });
-      })
+      });
   }
 
   getCaseList() {
@@ -89,7 +89,7 @@ export class CaseManagerReportComponent implements OnInit {
         this.caseTypeList.sort((a, b) => a.issueCategoryName.localeCompare(b.issueCategoryName));
 
       }
-    )
+    );
   }
 
   onChange(event) {
@@ -102,7 +102,7 @@ export class CaseManagerReportComponent implements OnInit {
         (data: any) => {
           this.categorylist = data;
         }
-      )
+      );
     }
   }
 
@@ -113,31 +113,26 @@ export class CaseManagerReportComponent implements OnInit {
       this.reportService.getAssistanceList(event.value).subscribe(
         (data: any) => {
           this.assistanceList = data;
-        })
+        });
     }
   }
 
   getReportList() {
     if (this.fromDate == null) {
-      this.notifier.notify('error', this.orgSpecificPipe.transform("EnterFromDate"));
-    }
-    else if (this.toDate == null) {
-      this.notifier.notify('error', this.orgSpecificPipe.transform("EnterToDate"));
-    }
-    else if (this.fromDate > this.toDate) {
-      this.notifier.notify('error', this.orgSpecificPipe.transform("ToDateMustBeGreater"));
-    }
-    else {
+      this.notifier.notify('error', this.orgSpecificPipe.transform('EnterFromDate'));
+    } else if (this.toDate == null) {
+      this.notifier.notify('error', this.orgSpecificPipe.transform('EnterToDate'));
+    } else if (this.fromDate > this.toDate) {
+      this.notifier.notify('error', this.orgSpecificPipe.transform('ToDateMustBeGreater'));
+    } else {
       if (this.reportType == Constants.ByAge) {
         this.isAgeFilter = true;
         this.isCountyFilter = false;
 
-      }
-      else if (this.reportType == Constants.ByCounty) {
+      } else if (this.reportType == Constants.ByCounty) {
         this.isAgeFilter = false;
         this.isCountyFilter = true;
-      }
-      else {
+      } else {
         this.isAgeFilter = true;
         this.isCountyFilter = true;
       }
@@ -152,7 +147,7 @@ export class CaseManagerReportComponent implements OnInit {
         categoryIds: this.category,
         assistanceIds: this.assistance,
         filterType: this.reportType
-      }
+      };
       this.reportService.getReportList(reportParams).subscribe(
         (data: any) => {
           if (data) {
@@ -161,36 +156,34 @@ export class CaseManagerReportComponent implements OnInit {
             this.reportDisplayList = data;
             data.forEach(ele => {
               this.totalCount += ele.count;
-            })
+            });
           }
         }
-      )
+      );
     }
   }
 
   exportXL(): void {
     let obj: any = {};
-    var newlist: any[] = [];
+    const newlist: any[] = [];
     if (this.reportDisplayList) {
       for (let i = 0; i < this.reportDisplayList.length; i++) {
         if (this.peopleCountBy == Constants.ByCounty) {
           obj = {
             'County': this.reportDisplayList[i].countyName,
             'No. of people(By County)': this.reportDisplayList[i].count
-          }
-        }
-        else if (this.peopleCountBy == Constants.ByAge) {
+          };
+        } else if (this.peopleCountBy == Constants.ByAge) {
           obj = {
             'Age': this.reportDisplayList[i].age,
             'No. of people(By Age)': this.reportDisplayList[i].count
-          }
-        }
-        else {
+          };
+        } else {
           obj = {
             'County': this.reportDisplayList[i].countyName,
             'Age': this.reportDisplayList[i].age,
             'No. of people(By Age and County)': this.reportDisplayList[i].count
-          }
+          };
         }
         newlist.push(obj);
       }
@@ -201,32 +194,32 @@ export class CaseManagerReportComponent implements OnInit {
   expandCollapse() {
     $(document).ready(function () {
       // Toggle plus minus icon on show hide of collapse element
-      $(".collapse").on('show.bs.collapse', function () {
-        $(this).prev(".card-header").find(".fa").removeClass("fa-plus").addClass("fa-minus");
+      $('.collapse').on('show.bs.collapse', function () {
+        $(this).prev('.card-header').find('.fa').removeClass('fa-plus').addClass('fa-minus');
       }).on('hide.bs.collapse', function () {
-        $(this).prev(".card-header").find(".fa").removeClass("fa-minus").addClass("fa-plus");
+        $(this).prev('.card-header').find('.fa').removeClass('fa-minus').addClass('fa-plus');
       });
       // Add minus icon for collapse element which is open by default
-      $(".collapse.show").each(function () {
-        $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
+      $('.collapse.show').each(function () {
+        $(this).prev('.card-header').find('.fa').addClass('fa-minus').removeClass('fa-plus');
       });
 
-      //default
+      // default
 
       $('#leftslide').click(function () {
-        $("#navInfo").css("width", "25%");
-        $("#navInfo").css("height", "99%");
-        $("#videoInfo").css("width", "75%");
+        $('#navInfo').css('width', '25%');
+        $('#navInfo').css('height', '99%');
+        $('#videoInfo').css('width', '75%');
         $('#leftslide').hide();
-        $("#rowbody").css("display", "block")
-        $("#rowheader").css("display", "block")
+        $('#rowbody').css('display', 'block');
+        $('#rowheader').css('display', 'block');
       });
       $('#rightslide').click(function () {
-        $("#navInfo").css("width", "0%");
-        $("#videoInfo").css("width", "100%");
+        $('#navInfo').css('width', '0%');
+        $('#videoInfo').css('width', '100%');
         $('#leftslide').show();
-        $("#rowheader").css("display", "none")
-        $("#rowbody").css("display", "none")
+        $('#rowheader').css('display', 'none');
+        $('#rowbody').css('display', 'none');
       });
     });
   }

@@ -6,5 +6,5 @@ import { WaitingComponent } from './waiting';
 export const roomRoutes: Routes = [
     { path: 'emergency', component: EmergencyComponent },
     { path: 'waiting', component: WaitingComponent }
-]
+];
 

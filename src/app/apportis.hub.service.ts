@@ -31,35 +31,34 @@ export class ApportisHubService {
     }
 
     public iniitializeHub(reconnectOnError: boolean = true) {
-        this._isConnected == false;
+        this._isConnected = false;
         let url = environment.hubUrl;
         if (localStorage.getItem('AuthToken')) {
             url = url + '?token=' + localStorage.getItem('AuthToken');
         }
-        let protocol = new signalR.JsonHubProtocol();
+        const protocol = new signalR.JsonHubProtocol();
         this._connection = new signalR.HubConnectionBuilder()
             .withUrl(url)
-           // .configureLogging(signalR.LogLevel.Information)
-           // .withHubProtocol(protocol)
+            // .configureLogging(signalR.LogLevel.Information)
+            // .withHubProtocol(protocol)
             .build();
         this._connection.start().then(() => {
-            if((this._connection as any).connection.transport.webSocket!=undefined){
-            var signlRurl=(this._connection as any).connection.transport.webSocket.url;
-            var connectionId=this.getParameterByName("id",signlRurl);
-            console.log("Connection initialized....");
-            //Registered to the user
-            this.userService.createConnection(connectionId).subscribe(info => {
-                if (info) {
-                    this._isConnected = true;
-                    this.connectLoader.next(true);
-                }
-            })
-          }
-          else{
-            setTimeout(() => {
-                this.iniitializeHub(reconnectOnError);
-            }, 1000);
-          }
+            if ((this._connection as any).connection.transport.webSocket != undefined) {
+                const signlRurl = (this._connection as any).connection.transport.webSocket.url;
+                const connectionId = this.getParameterByName('id', signlRurl);
+                console.log('Connection initialized....');
+                // Registered to the user
+                this.userService.createConnection(connectionId).subscribe(info => {
+                    if (info) {
+                        this._isConnected = true;
+                        this.connectLoader.next(true);
+                    }
+                });
+            } else {
+                setTimeout(() => {
+                    this.iniitializeHub(reconnectOnError);
+                }, 1000);
+            }
             this._connection.onclose(error => {
                 if (this._isConnected && reconnectOnError) {
                     setTimeout(() => {
@@ -67,7 +66,7 @@ export class ApportisHubService {
                         this.iniitializeHub(reconnectOnError);
                     }, 1000);
                 }
-            })
+            });
         }, (reason) => {
             if (reconnectOnError || this._isConnected == false) {
                 console.log(reason);
@@ -77,34 +76,40 @@ export class ApportisHubService {
             }
         });
     }
-   public getParameterByName(name, url) {
+    public getParameterByName(name, url) {
         name = name.replace(/[\[\]]/g, '\\$&');
-        var regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
+        const regex = new RegExp('[?&]' + name + '(=([^&#]*)|&|#|$)'),
             results = regex.exec(url);
-        if (!results) return null;
-        if (!results[2]) return '';
+        if (!results) {
+            return null;
+        }
+        if (!results[2]) {
+            return '';
+        }
         return decodeURIComponent(results[2].replace(/\+/g, ' '));
     }
     public sendMessage(event: string, data?: any) {
         if (this._connection) {
-            if (data)
+            if (data) {
                 this._connection.invoke(event, data);
-            else
+            } else {
                 this._connection.invoke(event);
+            }
         }
     }
 
     public closeConenction(id?) {
-        if (this._isConnected != undefined)
+        if (this._isConnected != undefined) {
             this._isConnected = false;
+        }
         if (this._connection != undefined) {
-            //unregistered to the user
-            this.userService.deleteConnection(id).subscribe(info=>{
-                if(info){
-                 //   this._connection.invoke("UnRegisterUser");
+            // unregistered to the user
+            this.userService.deleteConnection(id).subscribe(info => {
+                if (info) {
+                    //   this._connection.invoke('UnRegisterUser');
                     this._connection.stop();
                 }
-            })
+            });
 
         }
     }

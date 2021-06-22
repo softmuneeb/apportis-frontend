@@ -15,12 +15,11 @@ import { Role } from 'src/app/common';
 
 })
 export class AppointmentConfirmationPopupComponent implements OnInit {
-
     public patientName: string;
     public appointmentDate: Date;
     public description: string;
-    public is_client_appoinment: boolean = false;
-    public is_admin: boolean = false;
+    public is_client_appoinment = false;
+    public is_admin = false;
     public clinicName: string;
     public clinicianName: string;
     constructor(private appointmentService: AppointmentService, private router: Router,
@@ -34,21 +33,20 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         this.is_admin = this.data.isAdmin;
         this.clinicName = this.data.clinicName;
         this.clinicianName = this.data.clinicianName;
-        if (!this.appointmentService.AppointmentInfo)
+        if (!this.appointmentService.AppointmentInfo) {
             this.router.navigate(['app/appointment']);
-        else {
-
+        } else {
             this.patientName = this.appointmentService.AppointmentInfo.patientName;
-            let date = new Date(this.appointmentService.AppointmentInfo.date);
-            this.appointmentDate = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' ' + this.appointmentService.AppointmentInfo.startTime)
+            const date = new Date(this.appointmentService.AppointmentInfo.date);
+            this.appointmentDate = new Date(date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate() + ' '
+                + this.appointmentService.AppointmentInfo.startTime);
         }
     }
     public closePopup() {
         this.dialogRef.close('close');
     }
     public confirm() {
-
-        let appt: any = {};
+        const appt: any = {};
         appt.description = this.description;
         appt.slotId = this.appointmentService.AppointmentInfo.slotSizeId;
         appt.patientId = this.appointmentService.AppointmentInfo.patientId;
@@ -58,56 +56,49 @@ export class AppointmentConfirmationPopupComponent implements OnInit {
         appt.clinicId = this.appointmentService.AppointmentInfo.clinicId;
         appt.clinicianId = this.appointmentService.AppointmentInfo.clinicianId;
         appt.isVirtual = this.appointmentService.AppointmentInfo.isvirtual;
-        let date = this.appointmentService.AppointmentInfo.date;
+        const date = this.appointmentService.AppointmentInfo.date;
         appt.appointmentDt = date.getFullYear() + '-' + (date.getMonth() + 1) + '-' + date.getDate();
         appt.caseIdList = this.data.caseIdList;
-        let today = new Date();
+        const today = new Date();
         today.setMinutes(today.getMinutes() + 10);
-        if(this.appointmentDate < today){
-          this.notifier.notify('error', this.translateOrgSpecific.transform("SelectedTimeSlotError"));
-          this.dialogRef.close('exists');
-        }
-        else{
-            if ((this.translateOrgSpecific.transform(this.appointmentService.AppointmentInfo.role) == this.translateOrgSpecific.transform(Constants.Clinician))||(this.translateOrgSpecific.transform(this.appointmentService.AppointmentInfo.role)==Role.SocialWorker)) {
+        if (this.appointmentDate < today) {
+            this.notifier.notify('error', this.translateOrgSpecific.transform('SelectedTimeSlotError'));
+            this.dialogRef.close('exists');
+        } else {
+            if ((this.translateOrgSpecific.transform(this.appointmentService.AppointmentInfo.role) == this.translateOrgSpecific.transform(Constants.Clinician)) || (this.translateOrgSpecific.transform(this.appointmentService.AppointmentInfo.role) == Role.SocialWorker)) {
                 this.appointmentService.createAppointment(appt).subscribe((data: any) => {
-                    if (data && data.status == "exists") {
-                        this.notifier.notify('error', this.translateOrgSpecific.transform("SelectedTimeSlotError"));
+                    if (data && data.status == 'exists') {
+                        this.notifier.notify('error', this.translateOrgSpecific.transform('SelectedTimeSlotError'));
                         this.dialogRef.close('exists');
-                    }
-                    else {
-                        this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentSavedSuccess"));
-                        this.dialogRef.close('success')
+                    } else {
+                        this.notifier.notify('success', this.translateOrgSpecific.transform('AppointmentSavedSuccess'));
+                        this.dialogRef.close('success');
                         this.router.navigate(['app/appointment/list']);
                     }
-                })
-            }
-            else if (this.appointmentService.AppointmentInfo.role == Constants.Patient || this.appointmentService.AppointmentInfo.role == Constants.Participants) {
+                });
+            } else if (this.appointmentService.AppointmentInfo.role == Constants.Patient || this.appointmentService.AppointmentInfo.role == Constants.Participants) {
                 this.appointmentService.createAppointment(appt).subscribe((data: any) => {
-                    if (data && data.status == "exists") {
-                        this.notifier.notify('error', this.translateOrgSpecific.transform("SelectedTimeSlotError"));
+                    if (data && data.status == 'exists') {
+                        this.notifier.notify('error', this.translateOrgSpecific.transform('SelectedTimeSlotError'));
                         this.dialogRef.close('exists');
-                    }
-                    else {
-                        this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentSavedSuccess"));
-                        this.dialogRef.close('success')
+                    } else {
+                        this.notifier.notify('success', this.translateOrgSpecific.transform('AppointmentSavedSuccess'));
+                        this.dialogRef.close('success');
                         this.router.navigate(['app/appointment/patientlist']);
                     }
-                })
-            }
-
-            else if (this.appointmentService.AppointmentInfo.role == Constants.Cliadmin) {
+                });
+            } else if (this.appointmentService.AppointmentInfo.role == Constants.Cliadmin) {
                 this.appointmentService.createAppointment(appt).subscribe((data: any) => {
-                    if (data && data.status == "exists") {
-                        this.notifier.notify('error', this.translateOrgSpecific.transform("SelectedTimeSlotError"));
+                    if (data && data.status == 'exists') {
+                        this.notifier.notify('error', this.translateOrgSpecific.transform('SelectedTimeSlotError'));
                         this.dialogRef.close('exists');
-                    }
-                    else {
-                        this.notifier.notify('success', this.translateOrgSpecific.transform("AppointmentSavedSuccess"));
-                        this.dialogRef.close('success')
+                    } else {
+                        this.notifier.notify('success', this.translateOrgSpecific.transform('AppointmentSavedSuccess'));
+                        this.dialogRef.close('success');
                         this.router.navigate(['app/appointment/clinicadminlist']);
                     }
-                })
-            }    
+                });
+            }
         }
     }
 }

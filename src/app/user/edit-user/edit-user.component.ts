@@ -6,7 +6,7 @@ import { UserInfo } from 'src/app/user/UserInfo';
 import { ClinicInfo } from 'src/app/clinic/ClinicInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common/role';
-import { NotifierService } from "angular-notifier";
+import { NotifierService } from 'angular-notifier';
 import { PatientService } from 'src/app/patient/patient.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Constants } from 'src/app/app.constants';
@@ -14,7 +14,7 @@ import { Title } from '@angular/platform-browser';
 import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 
 @Component({
-  selector: 'edit-user',
+  selector: 'app-edit-user',
   templateUrl: './edit-user.component.html',
   styleUrls: ['./edit-user.component.css']
 })
@@ -23,32 +23,32 @@ export class EditUserComponent implements OnInit {
   userList: UserInfo[] = [];
   roleList: RoleInfo[] = [];
   clinicList: ClinicInfo[] = [];
-  isEdit: boolean = false;
+  isEdit = false;
   userInfo: UserInfo = new UserInfo();
-  showClinicField: boolean = false;
-  showTimeZoneField: boolean = false;
+  showClinicField = false;
+  showTimeZoneField = false;
   emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-  title: string = this.orgSpecificPipe.transform("NewUser");
+  title: string = this.orgSpecificPipe.transform('NewUser');
   timeZoneList: any[] = [];
-  showLicenceField: boolean = false;
-  isClinician: boolean = false;
-  showIsClientBook: boolean = false;
-  isClientAppointmentBook: boolean = false;
-  showClientBook_org: boolean = false;
+  showLicenceField = false;
+  isClinician = false;
+  showIsClientBook = false;
+  isClientAppointmentBook = false;
+  showClientBook_org = false;
   userId: any = 0;
-  isSocialWorker: boolean = false;
+  isSocialWorker = false;
   filterRoleList: RoleInfo[] = [];
   orgAdminRoleId: number;
   ClinicianRoleId: number;
   socialWorkerRoleId: number;
   clinicAdminRoleID: number;
-  isSystemAdmin:boolean=false;
-  StudentName:string=this.orgSpecificPipe.transform("Client");
-  showStudentTextbox:boolean=false;
-  userNameBtnLabel: string = this.orgSpecificPipe.transform("VerifyAvailability");
+  isSystemAdmin = false;
+  StudentName: string = this.orgSpecificPipe.transform('Client');
+  showStudentTextbox = false;
+  userNameBtnLabel: string = this.orgSpecificPipe.transform('VerifyAvailability');
   countryPhCodeList: any[] = [];
   btnColorFlag: string = Constants.VerifyUserName;
-  isShowBtn: boolean = false;
+  isShowBtn = false;
 
   constructor(private adminService: AdminService, private router: Router, private tel: TelPipe,
     private patientService: PatientService, private userService: UserService,
@@ -56,13 +56,12 @@ export class EditUserComponent implements OnInit {
     private route: ActivatedRoute, private notifier: NotifierService) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("Users") + " | "+this.orgSpecificPipe.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform('Users') + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
     this.getCountryCodeList();
     this.getApplicationRole();
     this.getUserTimezone();
     this.getClientAppointmentBook();
-  
   }
 
   getClientAppointmentBook() {
@@ -73,32 +72,32 @@ export class EditUserComponent implements OnInit {
           this.showClientBook_org = true;
         }
       }
-    )
+    );
   }
 
   getUser(id: number) {
     if (id > 0) {
-      this.title = this.orgSpecificPipe.transform("EditUser");
+      this.title = this.orgSpecificPipe.transform('EditUser');
       this.isEdit = true;
+    } else {
+      this.title = this.orgSpecificPipe.transform('NewUser');
     }
-    else
-      this.title = this.orgSpecificPipe.transform("NewUser");
     this.userService.getAnyUserInfo(id).subscribe(
       (data: any) => {
-        if( (data['user']['roleName']) == Role.Patient ){
-          this.showStudentTextbox=true;
-          this.roleList  =  this.roleList.filter(obj => (obj.role_name == this.orgSpecificPipe.transform(Role.Clinician)  ||  obj.role_name == this.orgSpecificPipe.transform(Role.CaseManager)));
-        }
-        else{
-          this.showStudentTextbox=false;
+        if ((data['user']['roleName']) == Role.Patient) {
+          this.showStudentTextbox = true;
+          this.roleList = this.roleList.filter(obj => (obj.role_name ==
+                        this.orgSpecificPipe.transform(Role.Clinician) || obj.role_name ==
+                        this.orgSpecificPipe.transform(Role.CaseManager)));
+        } else {
+          this.showStudentTextbox = false;
         }
         this.userInfo.firstName = data['user']['firstName'];
         this.userInfo.lastName = data['user']['lastName'];
         this.userInfo.userName = data['user']['userName'];
         this.userInfo.email = data['user']['email'];
         this.userInfo.phone = this.tel.transform(data['user']['phone']);
-        if(data['user']['countryCodeId'])
-        {
+        if (data['user']['countryCodeId']) {
           this.userInfo.countryCodeId = data['user']['countryCodeId'];
         }
         this.userInfo.roleId = data['user']['roleId'];
@@ -108,9 +107,9 @@ export class EditUserComponent implements OnInit {
         this.userInfo.timeZone = data['user']['timeZone'];
         this.userInfo.license = data['user']['license'];
         this.isClientAppointmentBook = data['user']['isClientAppointmentBook'];
-        this.userInfo.secondaryRoles=data['user']['secondaryRoles'];
+        this.userInfo.secondaryRoles = data['user']['secondaryRoles'];
         this.showRoleSelect();
-        this.onChange( this.userInfo.secondaryRoles);
+        this.onChange(this.userInfo.secondaryRoles);
       }
     );
   }
@@ -118,7 +117,6 @@ export class EditUserComponent implements OnInit {
   getApplicationRole() {
     this.adminService.getApplicationRole().subscribe(
       (data: any) => {
-      
         const OrgAdmin_details = data.filter(obj => (obj.role_name == Role.OrgAdmin));
         this.orgAdminRoleId = OrgAdmin_details.length > 0 ? OrgAdmin_details[0].application_role_id : 0;
         const clinician_details = data.filter(obj => (obj.role_name == Role.Clinician || obj.role_name == Role.CaseManager));
@@ -128,9 +126,9 @@ export class EditUserComponent implements OnInit {
         const swRoledetails = data.filter(obj => (obj.role_name == Role.SocialWorker));
         this.socialWorkerRoleId = swRoledetails.length > 0 ? swRoledetails[0].application_role_id : 0;
         data.forEach(element => {
-          element.role_name = this.orgSpecificPipe.transform(element.role_name)
-          if(element.role_name ==Role.SysAdmin){
-          this.isSystemAdmin=true;
+          element.role_name = this.orgSpecificPipe.transform(element.role_name);
+          if (element.role_name == Role.SysAdmin) {
+            this.isSystemAdmin = true;
           }
         });
         this.roleList = data;
@@ -139,26 +137,25 @@ export class EditUserComponent implements OnInit {
           if (param['user-id']) {
             this.getUser(param['user-id']);
             this.userId = param['user-id'];
-          }
-          else{
+          } else {
             this.isShowBtn = true;
           }
         });
       }
-    )
+    );
   }
 
   showRoleSelect() {
-    if (this.userInfo.roleId > 0 && this.userInfo.roleId != undefined)
-      this.filterRoleList = this.roleList.filter(obj => (obj.application_role_id != this.userInfo.roleId.toString()))
-
+    if (this.userInfo.roleId > 0 && this.userInfo.roleId != undefined) {
+      this.filterRoleList = this.roleList.filter(obj => (obj.application_role_id != this.userInfo.roleId.toString()));
+    }
     if (this.userInfo.roleId === undefined || this.userInfo.roleId === null) {
       this.showClinicField = false;
       this.showTimeZoneField = false;
       this.showLicenceField = false;
       return;
     }
-    let strRoleName: string = "";
+    let strRoleName = '';
     for (let i = 0; i < this.roleList.length; i++) {
       if (this.roleList[i].application_role_id == this.userInfo.roleId.toString()) {
         strRoleName = this.roleList[i].role_name;
@@ -168,13 +165,13 @@ export class EditUserComponent implements OnInit {
 
     this.isClinician = strRoleName == this.orgSpecificPipe.transform(Role.Clinician) ? true : false;
     this.isSocialWorker = strRoleName == Role.SocialWorker ? true : false;
-    var a = this.orgSpecificPipe.transform(Role.Clinician);
+    const a = this.orgSpecificPipe.transform(Role.Clinician);
     if (strRoleName == this.orgSpecificPipe.transform(Role.ClinicAdmin)) {
       this.isClientAppointmentBook = false;
       this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;
-          let filter = this.clinicList.filter(obj => (obj.isClientAppointmentBook == true));
+          const filter = this.clinicList.filter(obj => (obj.isClientAppointmentBook == true));
           if (filter.length) {
             this.showIsClientBook = true;
           }
@@ -183,12 +180,12 @@ export class EditUserComponent implements OnInit {
           this.showLicenceField = false;
         }
       );
-    }
-    else if (strRoleName == this.orgSpecificPipe.transform(Role.Clinician) || strRoleName == this.orgSpecificPipe.transform(Role.SocialWorker)) {
+    } else if (strRoleName == this.orgSpecificPipe.transform(Role.Clinician) ||
+              strRoleName == this.orgSpecificPipe.transform(Role.SocialWorker)) {
       this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;
-          let filter = this.clinicList.filter(obj => (obj.isClientAppointmentBook == true));
+          const filter = this.clinicList.filter(obj => (obj.isClientAppointmentBook == true));
           if (filter.length) {
             this.showIsClientBook = true;
           }
@@ -197,8 +194,7 @@ export class EditUserComponent implements OnInit {
           this.showLicenceField = true;
         }
       );
-    }
-    else if (strRoleName == Role.Family || strRoleName == Role.Staff) {
+    } else if (strRoleName == Role.Family || strRoleName == Role.Staff) {
       this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;
@@ -207,8 +203,7 @@ export class EditUserComponent implements OnInit {
           this.showLicenceField = false;
         }
       );
-    }
-    else {
+    } else {
       this.showClinicField = false;
       this.showTimeZoneField = false;
       this.showLicenceField = false;
@@ -220,11 +215,11 @@ export class EditUserComponent implements OnInit {
       (data: any) => {
         this.clinicList = data;
       }
-    )
+    );
   }
 
   saveUser() {
-    if(this.userInfo.userName.trim().length>0){
+    if (this.userInfo.userName.trim().length > 0) {
       this.userInfo.userName = this.userInfo.userName.trim();
       if (this.isClinician == true || this.isSocialWorker == true) {
         this.userInfo.isClientAppointmentBook = this.isClientAppointmentBook;
@@ -237,41 +232,37 @@ export class EditUserComponent implements OnInit {
       if (this.userId > 0) {
         if (this.isClinician || this.isSocialWorker) {
           this.patientService.CheckUnmappedClinicswithAppointments(this.userId, this.userInfo.clinics).subscribe((clinicsdata: any) => {
-            if (clinicsdata == "") {
+            if (clinicsdata == '') {
               this.userService.checkUnmappedClinicianWithPatient(this.userId, this.userInfo.clinics).subscribe((data: any) => {
-                if (data == "") {
+                if (data == '') {
                   this.saveUserConfirm();
+                } else {
+                  this.notifier.notify('error', this.orgSpecificPipe.transform('UnmapClinicsWithMappedPatientErrorMessage') + ' ' + data + '');
                 }
-                else {
-                  this.notifier.notify('error', this.orgSpecificPipe.transform("UnmapClinicsWithMappedPatientErrorMessage") + ' ' + data + '');
-                }
-              })
-            }
-            else {
-              this.notifier.notify('error', this.orgSpecificPipe.transform("UnmapClinicsWithMappedAppointmentErrorMessage") + ' ' + clinicsdata + '');
+              });
+            } else {
+              this.notifier.notify('error', this.orgSpecificPipe.transform('UnmapClinicsWithMappedAppointmentErrorMessage') + ' '
+               + clinicsdata + '');
             }
           });
-        }
-        else {
+        } else {
           this.saveUserConfirm();
         }
-      }
-      else {
+      } else {
         this.saveUserConfirm();
       }
     }
-    
+
   }
 
   saveUserConfirm() {
     this.userService.createUser(this.userInfo).subscribe(
       (data: any) => {
-        if (data == this.orgSpecificPipe.transform("Success")) {
-          this.notifier.notify('success', this.orgSpecificPipe.transform("UserInformationSavedMessage"))
-          this.router.navigate(["/app/user"])
-        }
-        else {
-          this.notifier.notify('error', this.orgSpecificPipe.transform("UsernameAlreadyExists"));
+        if (data == this.orgSpecificPipe.transform('Success')) {
+          this.notifier.notify('success', this.orgSpecificPipe.transform('UserInformationSavedMessage'));
+          this.router.navigate(['/app/user']);
+        } else {
+          this.notifier.notify('error', this.orgSpecificPipe.transform('UsernameAlreadyExists'));
         }
       });
   }
@@ -281,15 +272,16 @@ export class EditUserComponent implements OnInit {
       (data: any) => {
         this.timeZoneList = data;
       }
-    )
+    );
   }
 
   getUserClinic(id: number) {
     this.adminService.getClinicInfo(id).subscribe(
       (data: any) => {
       }
-    )
+    );
   }
+
   onChange(event) {
     if (event.length > 0) {
       this.adminService.getClinicList().subscribe(
@@ -300,78 +292,68 @@ export class EditUserComponent implements OnInit {
               // if(!this.isClientAppointmentBook)
               // this.isClientAppointmentBook = false;
               this.showClinicField = true;
-            }
-            else if (this.ClinicianRoleId == obj || this.socialWorkerRoleId == obj) {
+            } else if (this.ClinicianRoleId == obj || this.socialWorkerRoleId == obj) {
               this.isClinician = true;
               this.isSocialWorker = true;
-              let filter = this.clinicList.filter(obj => (obj.isClientAppointmentBook == true));
+              const filter = this.clinicList.filter(filt => (filt.isClientAppointmentBook == true));
               if (filter.length) {
                 this.showIsClientBook = true;
-                
               }
               this.showClinicField = true;
               this.showTimeZoneField = true;
-
-            }
-            else if (this.orgAdminRoleId != obj) {
+            } else if (this.orgAdminRoleId != obj) {
               this.showClinicField = true;
             }
           });
         });
-
-    }
-    else {
+    } else {
       if (this.userInfo.roleId == this.orgAdminRoleId) {
         this.showClinicField = false;
       }
       if (this.userInfo.roleId != this.ClinicianRoleId && this.userInfo.roleId != this.socialWorkerRoleId) {
         this.showTimeZoneField = false;
         this.showIsClientBook = false;
-
-
       }
-
     }
   }
 
-  onVerifyUsername(){
-    if(this.userInfo.userName && this.userInfo.userName.trim() != ""){
+  onVerifyUsername() {
+    if (this.userInfo.userName && this.userInfo.userName.trim() != '') {
       this.userService.verifyUserName(this.userInfo.userName.trim()).subscribe((data: any) => {
-        if(data == true){
-            this.userNameBtnLabel = this.orgSpecificPipe.transform("InvalidUsername");
-            this.btnColorFlag = Constants.InvalidUserName;
+        if (data == true) {
+          this.userNameBtnLabel = this.orgSpecificPipe.transform('InvalidUsername');
+          this.btnColorFlag = Constants.InvalidUserName;
+        } else {
+          this.userNameBtnLabel = this.orgSpecificPipe.transform('ValidUserName');
+          this.btnColorFlag = Constants.ValidUserName;
         }
-        else{
-            this.userNameBtnLabel = this.orgSpecificPipe.transform("ValidUserName");
-            this.btnColorFlag = Constants.ValidUserName;
-        }
-    })
+      });
     }
-}
-
-
-getCountryCodeList(){
-  this.userService.getCountryCodeList().subscribe((data: any) => {
-    if(data.length){
-      this.countryPhCodeList = data;
-        this.userInfo.countryCodeId = data[0].codeId;
-    }
-  })
-}
-
-onSuggestUsername(){
-  if(this.userInfo.firstName && this.userInfo.firstName.trim() != "" && this.userInfo.lastName && this.userInfo.lastName.trim() != ""){
-    this.userService.getSuggestedUsername(this.userInfo.firstName.trim(),this.userInfo.lastName.trim()).subscribe((data: any) => {
-      this.userInfo.userName = data.username;
-    })
   }
-}
 
-onUsernameChange(value){
-  this.btnColorFlag = Constants.VerifyUserName;
-  this.userNameBtnLabel = this.orgSpecificPipe.transform("VerifyAvailability");
-  this.userInfo.userName = value.replace(/\s/g, "");
-}
+
+  getCountryCodeList() {
+    this.userService.getCountryCodeList().subscribe((data: any) => {
+      if (data.length) {
+        this.countryPhCodeList = data;
+        this.userInfo.countryCodeId = data[0].codeId;
+      }
+    });
+  }
+
+  onSuggestUsername() {
+    if (this.userInfo.firstName && this.userInfo.firstName.trim() != '' && this.userInfo.lastName && this.userInfo.lastName.trim() != '') {
+      this.userService.getSuggestedUsername(this.userInfo.firstName.trim(), this.userInfo.lastName.trim()).subscribe((data: any) => {
+        this.userInfo.userName = data.username;
+      });
+    }
+  }
+
+  onUsernameChange(value) {
+    this.btnColorFlag = Constants.VerifyUserName;
+    this.userNameBtnLabel = this.orgSpecificPipe.transform('VerifyAvailability');
+    this.userInfo.userName = value.replace(/\s/g, '');
+  }
 
 }
 

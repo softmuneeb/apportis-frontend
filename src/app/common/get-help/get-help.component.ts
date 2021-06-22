@@ -20,7 +20,7 @@ export class GetHelpComponent implements OnInit {
   ngOnInit() {
   }
 
-  initCall() {  
+  initCall() {
     this.service.initCall(this.username, this.password, this.receiver).subscribe(res => (window.open(res.data[0])));
   }
 

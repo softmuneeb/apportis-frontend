@@ -32,28 +32,28 @@ export class ClinicSpecialDayComponent implements OnInit {
 
   public viewDate = new Date();
   public specialDays = [];
-  public isHoliday: boolean = false;
+  public isHoliday = false;
   public name: string;
   public specialDt: Date;
 
   public sdate: Date;
   public events: CalendarEvent[];
-  private color: any = 'blue'
+  private color: any = 'blue';
   public refresh: Subject<any> = new Subject();
   public specialDay: any;
   private specialDayId;
   private dialogRef;
-  private eventId: number = 0;
-  public validDate: boolean = true;
-  public validName: boolean = true;
+  private eventId = 0;
+  public validDate = true;
+  public validName = true;
   public scheduleDates: any = [];
   public clinicId: number;
   public oldName: string;
-  public oldSpecialDayId: number = 0;
-  public isExist: boolean = false;
-  public deleteConfirm: boolean = false;
+  public oldSpecialDayId = 0;
+  public isExist = false;
+  public deleteConfirm = false;
   public itemTobeDeleted: any;
-  public is_schoolorUniversity: boolean = false;
+  public is_schoolorUniversity = false;
 
   constructor(private clinicHourService: ClinicHoursService,
     private notifier: NotifierService,
@@ -61,14 +61,14 @@ export class ClinicSpecialDayComponent implements OnInit {
     public datepipe: DatePipe,
     private router: Router,
     private userService: UserService,
-    private orgSpecificPipe: TranslateOrgSpecificPipe,) { }
+    private orgSpecificPipe: TranslateOrgSpecificPipe) { }
 
   ngOnInit() {
     this.events = [];
     this.userService.getUserInfo().subscribe(
       (info: any) => {
-        if (info.orgType == Constants.University || info.orgType == Constants.School){
-          this.is_schoolorUniversity=true;
+        if (info.orgType == Constants.University || info.orgType == Constants.School) {
+          this.is_schoolorUniversity = true;
         }
 
       });
@@ -82,7 +82,7 @@ export class ClinicSpecialDayComponent implements OnInit {
 
   public onHourClick(e) {
     this.dialogRef = this.modalService.open(ClinicSchedulePopupComponent, { size: 'lg', windowClass: 'modalstyle' });
-    this.dialogRef.componentInstance.data = { date: e.date, hideWeekDays: true,isSchoolUniversity:this.is_schoolorUniversity };
+    this.dialogRef.componentInstance.data = { date: e.date, hideWeekDays: true, isSchoolUniversity: this.is_schoolorUniversity };
     this.editEvent(e.date);
   }
 
@@ -146,11 +146,12 @@ export class ClinicSpecialDayComponent implements OnInit {
   }
 
   private isTimeExists(start: Date, end: Date) {
-    let isOverlapped: boolean = false;
+    let isOverlapped = false;
     for (let i = 0; i < this.events.length; i++) {
       isOverlapped = areRangesOverlapping(this.events[i].start, this.events[i].end, start, end);
-      if (isOverlapped)
+      if (isOverlapped) {
         return true;
+      }
     }
     return false;
   }
@@ -172,30 +173,28 @@ export class ClinicSpecialDayComponent implements OnInit {
       }
     }
     if (!this.validName) {
-      this.notifier.notify('error', this.orgSpecificPipe.transform("UniqueNameErrorMessage"));
-    }
-    else if (!this.validDate) {
-      this.notifier.notify('error', this.orgSpecificPipe.transform("UniqueDateErrorMessage"));
+      this.notifier.notify('error', this.orgSpecificPipe.transform('UniqueNameErrorMessage'));
+    } else if (!this.validDate) {
+      this.notifier.notify('error', this.orgSpecificPipe.transform('UniqueDateErrorMessage'));
     }
   }
 
   overlappedDates(scheduleDate, spDate) {
-
-    let schDate = new Date(scheduleDate);
-    let sDate = new Date(spDate);
-
-    if (sDate.getTime() == schDate.getTime())
+    const schDate = new Date(scheduleDate);
+    const sDate = new Date(spDate);
+    if (sDate.getTime() == schDate.getTime()) {
       this.validDate = false;
+    }
   }
+
   isInvalidName(schName: string) {
-    if (this.name.toLowerCase() == schName.toLowerCase())
+    if (this.name.toLowerCase() == schName.toLowerCase()) {
       this.validName = false;
+    }
   }
 
   public saveSpecialDay() {
-
-    let startdate = new Date(this.specialDt).toLocaleDateString();
-
+    const startdate = new Date(this.specialDt).toLocaleDateString();
     this.isInValid(startdate);
     if (this.validDate && this.validName) {
       this.specialDay = {};
@@ -205,7 +204,7 @@ export class ClinicSpecialDayComponent implements OnInit {
       this.specialDay.specialDt = this.datepipe.transform(new Date(this.specialDt), 'yyyy-MM-dd');
       this.specialDay.isHoliday = this.isHoliday;
       this.specialDay.specialDayId = this.specialDayId;
-      let schedules = [];
+      const schedules = [];
       let schedule;
       for (let i = 0; i < this.events.length; i++) {
         schedule = {};
@@ -216,31 +215,19 @@ export class ClinicSpecialDayComponent implements OnInit {
       }
       this.specialDay.events = schedules;
       this.clinicHourService.saveSpecialDay(this.specialDay).subscribe((data: any) => {
-        if (data.holidayError && data.holidayError != "") {
-
+        if (data.holidayError && data.holidayError != '') {
           if (data.specialDayId > 0) {
-            this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotcreateaholidayon") + "  " + this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + " ," + this.orgSpecificPipe.transform("SinceParticpiantsarealreadycheckedintothewaitingroom"));
-
+            this.notifier.notify('error', this.orgSpecificPipe.transform('Youcannotcreateaholidayon') + '  ' + this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + ' ,' + this.orgSpecificPipe.transform('SinceParticpiantsarealreadycheckedintothewaitingroom'));
+          } else {
+            this.notifier.notify('error', this.orgSpecificPipe.transform('Youcannotcreateaholidayon') + '  ' + this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + ' ,' + this.orgSpecificPipe.transform('SinceParticpiantsarealreadycheckedintothewaitingroom'));
           }
-          else {
-            this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotcreateaholidayon") + "  " + this.datepipe.transform(new Date(data.holidayError), 'MM/dd/yyyy') + " ," + this.orgSpecificPipe.transform("SinceParticpiantsarealreadycheckedintothewaitingroom"));
-
-          }
-
-
-        }
-        else if (data.specialDayError && data.specialDayError != "") {
+        } else if (data.specialDayError && data.specialDayError != '') {
           if (data.specialDayId > 0) {
-            this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannoteditthespecialdayon") + "  " + this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy') + " ," + this.orgSpecificPipe.transform("SinceParticpiantsarealreadycheckedintothewaitingroom"));
-
+            this.notifier.notify('error', this.orgSpecificPipe.transform('Youcannoteditthespecialdayon') + '  ' + this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy') + ' ,' + this.orgSpecificPipe.transform('SinceParticpiantsarealreadycheckedintothewaitingroom'));
+          } else {
+            this.notifier.notify('error', this.orgSpecificPipe.transform('Youcannotcreateaspecialdayon') + '  ' + this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy') + ' ,' + this.orgSpecificPipe.transform('SinceParticpiantsarealreadycheckedintothewaitingroom'));
           }
-          else {
-            this.notifier.notify('error', this.orgSpecificPipe.transform("Youcannotcreateaspecialdayon") + "  " + this.datepipe.transform(new Date(data.specialDayError), 'MM/dd/yyyy') + " ," + this.orgSpecificPipe.transform("SinceParticpiantsarealreadycheckedintothewaitingroom"));
-
-          }
-        }
-        else {
-
+        } else {
           this.clearSpecialDay();
           this.loadSpecialDays(this.clinicId);
         }
@@ -272,21 +259,19 @@ export class ClinicSpecialDayComponent implements OnInit {
   delete() {
     this.clinicHourService.deleteSpecialDay(this.itemTobeDeleted, this.clinicId).subscribe((data: any) => {
       if (data.status != Constants.Exists) {
-        this.notifier.notify('success', this.orgSpecificPipe.transform("SpecialDayDeletedSuccessmessage"));
+        this.notifier.notify('success', this.orgSpecificPipe.transform('SpecialDayDeletedSuccessmessage'));
         this.loadSpecialDays(this.clinicId);
         this.clearSpecialDay();
-      }
-      else {
+      } else {
         this.notifier.notify('error', 'you can not delete this special day , since it is already associated with existing  waiting room checkin(s)!.');
-
       }
       this.deleteConfirm = false;
     });
-
   }
+
   public deleteSpecialDay(specialDay, e) {
     e.stopPropagation();
-    this.delete_content_name = "(" + specialDay.name + ") ?";
+    this.delete_content_name = '(' + specialDay.name + ') ?';
     this.deleteConfirm = true;
     this.itemTobeDeleted = specialDay.specialDayId;
   }

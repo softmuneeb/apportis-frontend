@@ -21,9 +21,9 @@ export class UserListComponent implements OnInit {
 
   userList: UserInfo[] = [];
   deletedUserList: UserInfo[] = [];
-  firstName: string = '';
-  lastName: string = '';
-  role: string = '';
+  firstName = '';
+  lastName = '';
+  role = '';
   status: string = Constants.Active;
   disColumn: boolean;
   public currentpage: any;
@@ -31,21 +31,21 @@ export class UserListComponent implements OnInit {
   public active_curpage: any;
   public delete_curPage: any;
   app_user_role: string;
-  //Check and item for delete
-  deleteConfirm: boolean = false;
+  // Check and item for delete
+  deleteConfirm = false;
   itemTobeDeleted: UserInfo;
-  resendInvitationConfirm: boolean = false;
+  resendInvitationConfirm = false;
   userData: any = null;
   delete_content_name: string;
   roleList: any[];
   statusList: any[] = [{ id: 3, value: 'All' }, { id: 1, value: 'Active' }, { id: 2, value: 'Inactive' }];
-  showCol: boolean = true;
-  isOrgAdmin: boolean = false;
-  is_ActiveUserlist: boolean = true;
+  showCol = true;
+  isOrgAdmin = false;
+  is_ActiveUserlist = true;
   nameToResentInvitation: string;
-  selectAll: boolean = false;
+  selectAll = false;
   invitationResendList: any[] = [];
-  showResendBtn: boolean = false;
+  showResendBtn = false;
   appuserid: number;
   constructor(
     private userService: UserService
@@ -57,8 +57,8 @@ export class UserListComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("Users") + " | " + this.orgSpecificPipe.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform('Users') + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
 
     this.userinfo();
     this.expandCollapse();
@@ -70,10 +70,10 @@ export class UserListComponent implements OnInit {
       (info: any) => {
         this.app_user_role = info.roles[0];
         this.appuserid = info.apportisUserId;
-        if (this.app_user_role == Constants.Orgadmin)
+        if (this.app_user_role == Constants.Orgadmin) {
           this.isOrgAdmin = true;
+        }
         this.getUserList();
-
         this.getApplicationRole();
       });
   }
@@ -92,25 +92,22 @@ export class UserListComponent implements OnInit {
             if (element.displayName.length > 45) {
               element.displayName = element.displayName.substring(0, 45);
             }
-
-
-            let role = [];
+            const role = [];
             element.secondaryRoleList.forEach(ob => {
-              ob.role_name = this.orgSpecificPipe.transform(ob.role_name)
-              role.push(ob.role_name)
-
+              ob.role_name = this.orgSpecificPipe.transform(ob.role_name);
+              role.push(ob.role_name);
             });
-            if (this.app_user_role != Role.SysAdmin)
-              element.secondaryRolesNamejoined = role.join(",");
-            else
+            if (this.app_user_role != Role.SysAdmin) {
+              element.secondaryRolesNamejoined = role.join(',');
+            } else {
               element.secondaryRolesNamejoined = element.roleName;
-
+            }
           });
           this.userList = data;
           this.displayColumn();
         }
       }
-    )
+    );
   }
 
   getDeletedUserList() {
@@ -122,34 +119,33 @@ export class UserListComponent implements OnInit {
               element.displayName = element.displayName.substring(0, 45);
             }
             if (element.secondaryRoleList.length > 0) {
-              let role = [];
+              const role = [];
               element.secondaryRoleList.forEach(ob => {
                 ob.role_name = this.orgSpecificPipe.transform(ob.role_name);
                 role.push(ob.role_name);
               });
-              element.secondaryRolesNamejoined = role.join(",");
+              element.secondaryRolesNamejoined = role.join(',');
             }
           });
         }
         this.deletedUserList = data;
       }
-    )
+    );
   }
 
   getApplicationRole() {
-    var emptyRole = { 'role_name': Constants.All, 'application_role_id': 0 };
+    const emptyRole = { 'role_name': Constants.All, 'application_role_id': 0 };
     this.adminService.getApplicationRole().subscribe(
       (data: any) => {
         this.roleList = data;
         this.roleList.forEach(element => {
-          element.role_name = this.orgSpecificPipe.transform(element.role_name)
+          element.role_name = this.orgSpecificPipe.transform(element.role_name);
         });
         if (this.app_user_role != Constants.sysadmin) {
           this.roleList.push(emptyRole);
-          var index = this.roleList.indexOf(emptyRole)
+          const index = this.roleList.indexOf(emptyRole);
           this.role = this.roleList[index].application_role_id;
-        }
-        else {
+        } else {
           this.role = this.roleList[0].application_role_id;
         }
         this.roleList.sort((a, b) => a.role_name.localeCompare(b.role_name));
@@ -159,8 +155,7 @@ export class UserListComponent implements OnInit {
 
   edit(user: UserInfo) {
     if (this.appuserid != user.apportisUserId) {
-      this.router.navigate(["/app/user/edituser", user.apportisUserId]);
-
+      this.router.navigate(['/app/user/edituser', user.apportisUserId]);
     }
   }
 
@@ -172,21 +167,19 @@ export class UserListComponent implements OnInit {
     this.userService.deleteUser(this.itemTobeDeleted.apportisUserId).subscribe(
       (data: any) => {
         if (data.status == Constants.Success) {
-          this.notifier.notify('success', this.orgSpecificPipe.transform("UserHasBeenDeleted"));
+          this.notifier.notify('success', this.orgSpecificPipe.transform('UserHasBeenDeleted'));
           this.getUserList();
-        }
-        else if (data.status == Constants.Exists) {
-          this.notifier.notify('error', this.orgSpecificPipe.transform("DeleteUserErrorMessageRelatedAppoinment"))
+        } else if (data.status == Constants.Exists) {
+          this.notifier.notify('error', this.orgSpecificPipe.transform('DeleteUserErrorMessageRelatedAppoinment'));
         }
         this.deleteConfirm = false;
       }
-    )
+    );
   }
 
   confirmDelete(user: UserInfo) {
     if (this.appuserid != user.apportisUserId) {
-
-      this.delete_content_name = "(" + user.displayName + ") ?";
+      this.delete_content_name = '(' + user.displayName + ') ?';
       this.deleteConfirm = true;
       this.itemTobeDeleted = user;
     }
@@ -208,38 +201,34 @@ export class UserListComponent implements OnInit {
     this.userService.resendMultipleInvitation(this.invitationResendList).subscribe(
       (data: any) => {
         this.userList.forEach(element => {
-
           element.checked = false;
-
         });
-
-
         if (data.status) {
-          this.notifier.notify('success', this.orgSpecificPipe.transform("InvitationResendSuccessMessage"))
+          this.notifier.notify('success', this.orgSpecificPipe.transform('InvitationResendSuccessMessage'));
         }
         this.resendInvitationConfirm = false;
         this.selectAll = false;
         this.invitationResendList = [];
       }
-    )
+    );
   }
 
   expandCollapse() {
     $(document).ready(function () {
       $('#leftslide').click(function () {
-        $("#navInfo").css("width", "25%");
-        $("#navInfo").css("height", "99%");
-        $("#videoInfo").css("width", "75%");
+        $('#navInfo').css('width', '25%');
+        $('#navInfo').css('height', '99%');
+        $('#videoInfo').css('width', '75%');
         $('#leftslide').hide();
-        $("#rowbody").css("display", "block")
-        $("#rowheader").css("display", "block")
+        $('#rowbody').css('display', 'block');
+        $('#rowheader').css('display', 'block');
       });
       $('#rightslide').click(function () {
-        $("#navInfo").css("width", "0%");
-        $("#videoInfo").css("width", "100%");
+        $('#navInfo').css('width', '0%');
+        $('#videoInfo').css('width', '100%');
         $('#leftslide').show();
-        $("#rowheader").css("display", "none")
-        $("#rowbody").css("display", "none")
+        $('#rowheader').css('display', 'none');
+        $('#rowbody').css('display', 'none');
       });
     });
   }
@@ -252,11 +241,10 @@ export class UserListComponent implements OnInit {
     this.userService.activateUser(event.apportisUserId).subscribe(
       (data: any) => {
         if (data == Constants.Success) {
-          this.notifier.notify('success', this.orgSpecificPipe.transform("UserActivated"));
+          this.notifier.notify('success', this.orgSpecificPipe.transform('UserActivated'));
           this.getDeletedUserList();
-        }
-        else {
-          this.notifier.notify('error', this.orgSpecificPipe.transform("UserActivationfailed"));
+        } else {
+          this.notifier.notify('error', this.orgSpecificPipe.transform('UserActivationfailed'));
         }
       });
   }
@@ -266,28 +254,27 @@ export class UserListComponent implements OnInit {
       this.showResendBtn = false;
       this.status = tabName;
       this.getUserList();
-    }
-    else if (tabName == Constants.Inactive) {
+    } else if (tabName == Constants.Inactive) {
       this.showResendBtn = true;
       this.status = tabName;
       this.getUserList();
-    }
-    else if (tabName == Constants.Deleted) {
+    } else if (tabName == Constants.Deleted) {
       this.showResendBtn = false;
       this.status = null;
       this.getDeletedUserList();
     }
   }
+
   filterUserList() {
     if (this.status == Constants.Active || this.status == Constants.Inactive) {
       this.getUserList();
-    }
-    else {
+    } else {
       this.getDeletedUserList();
     }
   }
+
   checkBoxClick(data) {
-    var totalSelected = 0;
+    let totalSelected = 0;
     this.userList.forEach(element => {
       if (element.checked) {
         totalSelected++;
@@ -297,6 +284,7 @@ export class UserListComponent implements OnInit {
     this.invitationResendList = this.userList.filter(obj => obj.checked == true);
     return true;
   }
+
   onSelectAll() {
     this.selectAll = !this.selectAll;
     this.userList.forEach(element => {

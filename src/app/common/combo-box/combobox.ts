@@ -25,19 +25,19 @@ export const CUSTOM_COMBO_CONTROL_VALUE_ACCESSOR: any = {
 })
 export class ComboboxComponent implements OnInit, OnChanges, ControlValueAccessor {
 
-    @Input('data') data;
-    @Input('dropDownHeight') dropDownHeight;
-    @Input('dropDownWidth') dropDownWidth;
-    @Input('width') width = '100%';
-    @Input('displayMember') displayMember;
-    @Input('valueMember') valueMember;
-    @Input('titleMember') titleMember: string;
-    @Input('serverFiltering') serverFiltering: boolean = false;
-    @Input('placeHolder') placeHolder = 'search';
-    @Input('cClass') cClass;
-    @Input('isForGrid') isForGrid;
-    @Input('disabled') disabled = false;
-    @Input('checkBoxes') checkBoxes: boolean = false;
+    @Input() data;
+    @Input() dropDownHeight;
+    @Input() dropDownWidth;
+    @Input() width = '100%';
+    @Input() displayMember;
+    @Input() valueMember;
+    @Input() titleMember: string;
+    @Input() serverFiltering = false;
+    @Input() placeHolder = 'search';
+    @Input() cClass;
+    @Input() isForGrid;
+    @Input() disabled = false;
+    @Input() checkBoxes = false;
 
     @Output('textChanged') textChanged = new EventEmitter();
     @Output('selectedItemChanged') selectedItemChanged = new EventEmitter();
@@ -47,11 +47,11 @@ export class ComboboxComponent implements OnInit, OnChanges, ControlValueAccesso
     public _onChange: (value: any) => void = noop;
     public onTouchedCallback: () => void = noop;
 
-    public popUpInnerHeight: string = '200px';
+    public popUpInnerHeight = '200px';
     public fullData: any;
-    public showPopup: boolean = false;
-    public itemText: string = '';
-    public isTouched: boolean = false;
+    public showPopup = false;
+    public itemText = '';
+    public isTouched = false;
     public currentIndex = -1;
 
     public currentElement: ElementRef;
@@ -102,15 +102,13 @@ export class ComboboxComponent implements OnInit, OnChanges, ControlValueAccesso
                 if (items.length > 0) {
                     this.itemText = items[0][this.displayMember];
                 }
-            }
-            else {
+            } else {
                 if (this.selectedValue.length == 0) {
                     this.itemText = '';
                     this.data.map(function (item) {
                         item.checked = false;
                     });
-                }
-                else {
+                } else {
                     if (this.fullData) {
                         for (let i = 0; i < this.fullData.length; i++) {
                             for (let j = 0; j < this.selectedValue.length; j++) {
@@ -123,8 +121,7 @@ export class ComboboxComponent implements OnInit, OnChanges, ControlValueAccesso
                     }
                 }
             }
-        }
-        else {
+        } else {
             this.itemText = '';
         }
     }
@@ -142,8 +139,7 @@ export class ComboboxComponent implements OnInit, OnChanges, ControlValueAccesso
             this.showPopupClick();
             if (this.serverFiltering) {
                 this.textChanged.emit(e.target.value);
-            }
-            else {
+            } else {
                 if (this.fullData) {
                     const _the = this;
                     this.data = this.fullData.filter(function (item) {
@@ -160,8 +156,7 @@ export class ComboboxComponent implements OnInit, OnChanges, ControlValueAccesso
             const charCode = e.charCode || e.which;
             if (charCode == 40) {
                 this.setCurrent(false);
-            }
-            else if (charCode == 38) {
+            } else if (charCode == 38) {
                 this.setCurrent(true);
             }
         }
@@ -174,12 +169,11 @@ export class ComboboxComponent implements OnInit, OnChanges, ControlValueAccesso
                     if (this.currentIndex != (this.data.length - 1)) {
                         this.currentIndex++;
                     }
-                }
-                else if (this.currentIndex > 0) {
+                } else if (this.currentIndex > 0) {
                     this.currentIndex--;
                 }
                 const item = this.data[this.currentIndex];
-                this.data.forEach(item => item.isCurrent = false);
+                this.data.forEach(it => it.isCurrent = false);
                 item.isCurrent = true;
                 this.selectItem(item);
             }
@@ -190,8 +184,7 @@ export class ComboboxComponent implements OnInit, OnChanges, ControlValueAccesso
         if (!this.checkBoxes) {
             this.showPopup = false;
             this.selectItem(item);
-        }
-        else {
+        } else {
             if (item.checked) {
                 item.checked = false;
             } else {

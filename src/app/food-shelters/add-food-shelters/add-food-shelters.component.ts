@@ -7,7 +7,7 @@ import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { ResourcesService } from 'src/app/resources/resources.service';
 import { UserService } from 'src/app/user/user.service';
-import { agencyinfo } from '../agencyinfo';
+import { AgencyInfo } from '../agencyinfo';
 import { FoodSheltersService } from '../food-shelters.service';
 
 @Component({
@@ -17,9 +17,9 @@ import { FoodSheltersService } from '../food-shelters.service';
 })
 export class AddFoodSheltersComponent implements OnInit {
   @Input() public id;
-  is_edit: boolean = false;
-  Heading: string = this.orgSpecificPipe.transform("AddFoodandShelter");
-  foodshelterinformation = new agencyinfo;
+  is_edit = false;
+  Heading: string = this.orgSpecificPipe.transform('AddFoodandShelter');
+  foodshelterinformation = new AgencyInfo;
   agencyTypeList: any[] = [];
   caseCountyList: any[] = [];
   stateList: any[] = [];
@@ -36,11 +36,10 @@ export class AddFoodSheltersComponent implements OnInit {
 
   ngOnInit() {
     if (this.id != null) {
-      this.Heading = this.orgSpecificPipe.transform("EditFoodandShelter");
+      this.Heading = this.orgSpecificPipe.transform('EditFoodandShelter');
       this.is_edit = true;
       this.initilize();
-    }
-    else {
+    } else {
       this.initilize();
     }
   }
@@ -55,7 +54,7 @@ export class AddFoodSheltersComponent implements OnInit {
         this.caseCountyList = data;
         this.getDetails();
       }
-    )
+    );
   }
   getAgencytypes() {
     this.resourceService.getagencyTypelist().subscribe(
@@ -74,7 +73,7 @@ export class AddFoodSheltersComponent implements OnInit {
   saveAgency() {
     this.foodShelterServices.SaveFoodAndShelters(this.foodshelterinformation).subscribe(
       (data: any) => {
-        this.notifier.notify('success', this.orgSpecificPipe.transform("FoodAndShelterSaved"));
+        this.notifier.notify('success', this.orgSpecificPipe.transform('FoodAndShelterSaved'));
         this.closeModal();
       }
     );

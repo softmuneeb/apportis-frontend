@@ -8,8 +8,8 @@ import { MatDialogRef } from '@angular/material/dialog';
 })
 export class SecretcodePopupComponent implements OnInit {
 
-  secretcode: string = "";
-  isEnable: boolean = false;
+  secretcode = '';
+  isEnable = false;
   constructor(private dialogRef: MatDialogRef<SecretcodePopupComponent>) { }
   @Output() messageEvent = new EventEmitter<string>();
 
@@ -22,10 +22,9 @@ export class SecretcodePopupComponent implements OnInit {
 
   submit() {
 
-    if (this.secretcode == "" || this.secretcode == undefined) {
+    if (this.secretcode == '' || this.secretcode == undefined) {
       this.isEnable = true;
-    }
-    else {
+    } else {
       this.isEnable = false;
       this.messageEvent.emit(this.secretcode);
       this.dialogRef.close();
@@ -35,7 +34,7 @@ export class SecretcodePopupComponent implements OnInit {
 
   anony_click() {
 
-    this.messageEvent.emit("anonymous");
+    this.messageEvent.emit('anonymous');
     this.dialogRef.close();
   }
 

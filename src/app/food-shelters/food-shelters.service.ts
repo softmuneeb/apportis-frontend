@@ -12,7 +12,7 @@ export class FoodSheltersService {
 
 
   deleteFoodShelterAgency(agencyId: number) {
-    return this.http.delete(this.baseUrl + "/resources/food-shelters/delete?agencyId=" + agencyId);
+    return this.http.delete(this.baseUrl + '/resources/food-shelters/delete?agencyId=' + agencyId);
 
   }
   SaveFoodAndShelters(FoodandShelterdata) {
@@ -23,7 +23,7 @@ export class FoodSheltersService {
 
   getAgencyDetailsByid(agencyId) {
 
-    return this.http.get(this.baseUrl + "/resources/food-shelters/details?agencyId=" + agencyId);
+    return this.http.get(this.baseUrl + '/resources/food-shelters/details?agencyId=' + agencyId);
 
   }
 

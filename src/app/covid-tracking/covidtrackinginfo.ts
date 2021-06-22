@@ -1,12 +1,12 @@
-export class covidtrackinginfo {
+export class Covidtrackinginfo {
     patientId: number;
-    covidTrackingId?: number
-    isAlreadyHaveCovid: boolean = false;
+    covidTrackingId?: number;
+    isAlreadyHaveCovid = false;
     typeOfVacine: number;
     firstShotCompletedDate: string;
     secondShotDate: string;
     secondShotCompletedDate: string;
-    fiCoDate: Date
+    fiCoDate: Date;
     seDate: Date;
     seCoDate: Date;
 

@@ -9,6 +9,8 @@ export class AppointmentService {
 
   private baseUrl = environment.apibaseUrl;
 
+  public timezoneoffset = new Date().getTimezoneOffset();
+
   constructor(private http: HttpClient,
     public datepipe: DatePipe,
   ) { }
@@ -19,12 +21,11 @@ export class AppointmentService {
   set AppointmentInfo(appointment: Appointment) {
     this._appointment = appointment;
   }
-
   public getAppointmentTypes() {
     return this.http.get(this.baseUrl + '/appointment/types');
   }
   public getAppointmentSlots(date, minutes, clinicianId, patientId) {
-    return this.http.get(this.baseUrl + '/appointment/slots?dt=' + date + '&minutes=' + minutes + '&clinicianId=' + clinicianId + '&patientId=' + patientId);
+    return this.http.get(this.baseUrl + '/appointment/slots?dt=' + date + '&minutes=' + minutes + '&clinicianId=' + clinicianId + '&patientId=' + patientId + '&timezoneoffset=' + this.timezoneoffset);
   }
   public getPatients() {
     return this.http.get(this.baseUrl + '/patient/list');
@@ -35,32 +36,36 @@ export class AppointmentService {
   }
 
   public createAppointment(appt) {
+    appt.timezoneoffset = this.timezoneoffset;
+    const time=new Date().toString().match(/([A-Z]+[\+-][0-9]+.*)/)[1];
+    const tz=time.split('(')[1].split(')')[0].replace('Daylight','Standard');
+    appt.timezone=tz;
+
     return this.http.post(this.baseUrl + '/appointment', appt);
   }
 
   public getAppointments() {
-    var nowTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-
-    return this.http.get(this.baseUrl + '/appointment/list?nowTime=' + nowTime);
+    return this.http.get(this.baseUrl + '/appointment/list?timezoneoffset=' + this.timezoneoffset);
   }
 
   public getCancelledAppointments() {
-    return this.http.get(this.baseUrl + '/appointment/cancelledlist');
+    return this.http.get(this.baseUrl + '/appointment/cancelledlist?timezoneoffset=' + this.timezoneoffset);
   }
 
   public getPastAppointmentList() {
-    var nowTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
 
-    return this.http.get(this.baseUrl + '/appointment/pastAppointmentlist?nowTime=' + nowTime);
+    return this.http.get(this.baseUrl + '/appointment/pastAppointmentlist?timezoneoffset=' + this.timezoneoffset);
   }
 
   public getAppointment(appointmentId: number) {
-    return this.http.get(this.baseUrl + '/appointment/info?appointmentId=' + appointmentId)
+    return this.http.get(this.baseUrl + '/appointment/info?appointmentId=' + appointmentId + '&timezoneoffset=' + this.timezoneoffset);
   }
 
   public cancelAppointment(info) {
-
-    return this.http.put(this.baseUrl + '/appointment/cancel', info)
+    const time=new Date().toString().match(/([A-Z]+[\+-][0-9]+.*)/)[1];
+    const tz=time.split('(')[1].split(')')[0].replace('Daylight','Standard');
+    info.timezone=tz;
+    return this.http.put(this.baseUrl + '/appointment/cancel', info);
   }
 
   public completeAppointment(info) {
@@ -68,7 +73,7 @@ export class AppointmentService {
   }
 
   public getClinicAppointmentType(clinicId: number) {
-    return this.http.get(this.baseUrl + '/appointment/clinic/types?clinicId=' + clinicId)
+    return this.http.get(this.baseUrl + '/appointment/clinic/types?clinicId=' + clinicId);
   }
 
   public checkIn(appointmentId, latitude, longitude, ip, browserType) {
@@ -76,12 +81,13 @@ export class AppointmentService {
       Latitude: latitude,
       Longitude: longitude,
       Ip: ip,
-      BrowserType: browserType
+      BrowserType: browserType,
+      timezoneoffset: this.timezoneoffset
     });
   }
 
   public getClinicianList(clinicId, patientId) {
-    return this.http.get(this.baseUrl + '/appointment/clinician/list?clinicId=' + clinicId + '&patientId=' + patientId)
+    return this.http.get(this.baseUrl + '/appointment/clinician/list?clinicId=' + clinicId + '&patientId=' + patientId);
 
   }
 
@@ -117,7 +123,7 @@ export class AppointmentService {
     return this.http.get(this.baseUrl + '/appointment/selectedCases?caseIdList=' + caseIdList);
   }
   GetAppoinmentCanceledOrNot(appoinmentId) {
-    return this.http.get(this.baseUrl + "/appointment/appoinmentcanceledornot/" + appoinmentId);
+    return this.http.get(this.baseUrl + '/appointment/appoinmentcanceledornot/' + appoinmentId);
 
 
   }

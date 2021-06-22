@@ -9,10 +9,10 @@ import { NotifierService } from 'angular-notifier';
   styleUrls: ['./profile-img.component.css']
 })
 export class ProfileImgComponent implements OnInit {
-  @Output() onUploadChange = new EventEmitter<any>();
+  @Output() uploadChange = new EventEmitter<any>();
   selectedFile: File = null;
-  imageUrl: string = "assets/images/profile-icon.png";
-  isImageSet: boolean = false;
+  imageUrl = 'assets/images/profile-icon.png';
+  isImageSet = false;
   public _profileImageUrl: string;
 
   get profileImageUrl(): any {
@@ -33,54 +33,51 @@ export class ProfileImgComponent implements OnInit {
   onUpload() {
     this.userService.setProfileImg(this.selectedFile).subscribe((data: any) => {
       this.userService.getProfileImage().subscribe((res: any) => {
-        if (res["imageUrl"] != null) {
-          this.onUploadSucess(res["imageUrl"]);
+        if (res['imageUrl'] != null) {
+          this.onUploadSucess(res['imageUrl']);
         }
       });
     },
       ((err: HttpErrorResponse) => {
       })
-    )
+    );
   }
 
   onUploadSucess(imageUrl: string) {
     this.profileImageUrl = imageUrl;
-    this.onUploadChange.emit(imageUrl);
+    this.uploadChange.emit(imageUrl);
     this.userService.imageUrl.next(imageUrl);
   }
 
   imageClicked() {
-    var elem = document.getElementById('profileFile');
+    const elem = document.getElementById('profileFile');
     if (elem && document.createEvent) {
-      var evt = document.createEvent("MouseEvents");
-      evt.initEvent("click", true, false);
+      const evt = document.createEvent('MouseEvents');
+      evt.initEvent('click', true, false);
       elem.dispatchEvent(evt);
     }
   }
 
   fileChanged(files, e) {
-    var _the = this;
-    var mimeType = files[0].type;
+    const _the = this;
+    const mimeType = files[0].type;
     if (mimeType.match(/image\/*/) == null) {
       this.notifier.notify('error', 'The type of the uploaded file should be an image !');
-    }
-    else {
-
+    } else {
       if (files && files[0]) {
-        //2MB checking
+        // 2MB checking
         if (files[0].size < 2097152) {
-          var reader = new FileReader();
-          reader.onload = function (e: any) {
+          const reader = new FileReader();
+          reader.onload = function (el: any) {
             _the.isImageSet = true;
-            _the.imageUrl = e.target.result;
-          }
+            _the.imageUrl = el.target.result;
+          };
           reader.readAsDataURL(files[0]);
           this.selectedFile = files[0];
           this.isImageSet = true;
           this.onUpload();
-        }
-        else {
-          console.log("Image size error");
+        } else {
+          console.log('Image size error');
           this.notifier.notify('error', 'Failed to upload an image. The image maximum size is 2MB !');
 
         }

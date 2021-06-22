@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Constants } from '../app.constants';
 import { TranslateOrgSpecificPipe } from '../common/pipes/translate-org-specific.pipe';
@@ -8,14 +8,15 @@ import { TranslateOrgSpecificPipe } from '../common/pipes/translate-org-specific
   templateUrl: './schedule.component.html',
   styleUrls: ['./schedule.component.css']
 })
-export class ScheduleComponent  {
+export class ScheduleComponent implements OnInit {
 
   constructor(private translateOrgSpecific: TranslateOrgSpecificPipe
     , private titleService: Title) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("Availability") + " | "+this.translateOrgSpecific.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform('Availability') + ' | '
+              + this.translateOrgSpecific.transform('PageTitle'));
   }
-  
+
 }

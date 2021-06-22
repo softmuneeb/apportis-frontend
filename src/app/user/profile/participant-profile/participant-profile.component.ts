@@ -20,8 +20,8 @@ export class ParticipantProfileComponent implements OnInit {
   @Input() participantId: number;
 
   modalOption: NgbModalOptions = {};
-  selectedIndex: number = 0;
-  patientId: number = 0;
+  selectedIndex = 0;
+  patientId = 0;
   patientDetails: any;
   fullName: string;
   age: number;
@@ -31,11 +31,11 @@ export class ParticipantProfileComponent implements OnInit {
   caseName: string;
   caseCode: string;
   caseNotes: any[] = [];
-  caseId: number = 0;
+  caseId = 0;
   countyId: number;
-  closeConfirm: boolean = false;
+  closeConfirm = false;
   caseTobeClosed: any;
-  isButtonDisabled: boolean = false;
+  isButtonDisabled = false;
   caseQuestionAndAnswer: any[] = [];
   assistanceHistory: any[] = [];
 
@@ -49,17 +49,18 @@ export class ParticipantProfileComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.translateOrgSpecific.transform("ClientProfile") + " | "+this.translateOrgSpecific.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.translateOrgSpecific.transform('ClientProfile') + ' | ' + this.translateOrgSpecific.transform('PageTitle'));
     this.route.params.subscribe(params => {
       this.patientId = params['id'];
       if (this.patientId == 0 || this.patientId == undefined || this.patientId == null) {
-        if (this.participantId > 0)
+        if (this.participantId > 0) {
           this.patientId = this.participantId;
+        }
       }
       this.getParicipantDetails();
       this.getParicipantCaseDetails();
-    })
+    });
   }
 
   getParicipantDetails() {
@@ -73,7 +74,7 @@ export class ParticipantProfileComponent implements OnInit {
         this.age = result.age;
         this.gender = result.gender;
       }
-    })
+    });
   }
 
   getParicipantCaseDetails() {
@@ -81,24 +82,24 @@ export class ParticipantProfileComponent implements OnInit {
       if (result.length != 0) {
         this.caseDetailsList = result;
         this.caseDetailsList.forEach(element => {
-          var temp = new Date(element.create_ts).toLocaleString("en-US")
+          let temp = new Date(element.create_ts).toLocaleString('en-US');
           element.create_ts = new Date(temp + ' UTC');
           if (element.assistanceHistory) {
-            element.assistanceHistory.forEach(element => {
-              var temp = new Date(element.createTs).toLocaleString("en-US")
-              element.createTs = new Date(temp + ' UTC');
+            element.assistanceHistory.forEach(elehis => {
+              temp = new Date(elehis.createTs).toLocaleString('en-US');
+              elehis.createTs = new Date(temp + ' UTC');
             });
           }
           if (element.notesArray) {
-            element.notesArray.forEach(element => {
-              var temp = new Date(element.noteDate).toLocaleString("en-US")
-              element.noteDate = new Date(temp + ' UTC');
+            element.notesArray.forEach(ele => {
+              temp = new Date(ele.noteDate).toLocaleString('en-US');
+              ele.noteDate = new Date(temp + ' UTC');
             });
           }
         });
-        this.initialTabData(this.selectedIndex)
+        this.initialTabData(this.selectedIndex);
       }
-    })
+    });
   }
 
   initialTabData(i) {
@@ -111,7 +112,7 @@ export class ParticipantProfileComponent implements OnInit {
     }
     this.caseId = this.caseDetailsList[i].case_id;
     this.countyId = this.caseDetailsList[i].county_id;
-    this.isButtonDisabled = this.caseDetailsList[i].caseStatus == Constants.Closed ? true : false
+    this.isButtonDisabled = this.caseDetailsList[i].caseStatus == Constants.Closed ? true : false;
   }
 
   onClick(index, data) {
@@ -138,7 +139,10 @@ export class ParticipantProfileComponent implements OnInit {
     this.modalOption.size = 'lg';
     this.modalOption.windowClass = 'invitestyle';
     const dialogRef = this.modalService.open(AddNotesPopupComponent, this.modalOption);
-    dialogRef.componentInstance.casedata = { caseName: this.caseName, caseCode: this.caseCode, participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId };
+    dialogRef.componentInstance.casedata = {
+      caseName: this.caseName, caseCode: this.caseCode,
+      participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId
+    };
     dialogRef.result.then((result) => {
       this.refreshCaseList(this.caseId);
       this.getParicipantCaseDetails();
@@ -158,7 +162,6 @@ export class ParticipantProfileComponent implements OnInit {
     });
   }
   EditCase(code) {
-    this.caseId;
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     this.modalOption.size = 'lg';
@@ -175,17 +178,15 @@ export class ParticipantProfileComponent implements OnInit {
     this.userService.closeCase(this.caseId).subscribe(
       (data: any) => {
         if (data.status == Constants.Closed) {
-          this.notifier.notify('success', this.translateOrgSpecific.transform("CaseClosedSuccessfully"));
+          this.notifier.notify('success', this.translateOrgSpecific.transform('CaseClosedSuccessfully'));
           this.caseDetailsList[this.selectedIndex].caseStatus = data.status;
           this.isButtonDisabled = true;
           this.closeConfirm = false;
-        }
-        else if (data.status == Constants.ExistsAppointment) {
-          this.notifier.notify('error', this.translateOrgSpecific.transform("CaseCloseErrMsgFromAppt"));
+        } else if (data.status == Constants.ExistsAppointment) {
+          this.notifier.notify('error', this.translateOrgSpecific.transform('CaseCloseErrMsgFromAppt'));
           this.closeConfirm = false;
-        }
-        else if (data.status == Constants.ExistsWaitingRoom) {
-          this.notifier.notify('error', this.translateOrgSpecific.transform("CaseCloseErrMsgFromWaiting"));
+        } else if (data.status == Constants.ExistsWaitingRoom) {
+          this.notifier.notify('error', this.translateOrgSpecific.transform('CaseCloseErrMsgFromWaiting'));
           this.closeConfirm = false;
         }
       });
@@ -202,12 +203,12 @@ export class ParticipantProfileComponent implements OnInit {
       if (result) {
         this.caseNotes = result;
         this.caseNotes.forEach(element => {
-          var temp = new Date(element.noteDate).toLocaleString("en-US")
+          const temp = new Date(element.noteDate).toLocaleString('en-US');
           element.noteDate = new Date(temp + ' UTC');
         });
         this.caseDetailsList[this.selectedIndex].notesArray = this.caseNotes;
       }
-    })
+    });
   }
 
   addAction() {
@@ -216,17 +217,21 @@ export class ParticipantProfileComponent implements OnInit {
     this.modalOption.size = 'lg';
     this.modalOption.windowClass = 'invitestyle';
     const dialogRef = this.modalService.open(CaseActionComponent, this.modalOption);
-    dialogRef.componentInstance.casedata = { caseName: this.caseName, caseCode: this.caseCode, participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId, countyId: this.countyId };
+    dialogRef.componentInstance.casedata = {
+      caseName: this.caseName, caseCode: this.caseCode,
+      participantname: this.fullName, age: this.age, gender: this.gender, caseId: this.caseId,
+      countyId: this.countyId
+    };
     dialogRef.result.then((result) => {
       if (result && result.caseActionId) {
-        this.notifier.notify('success', this.translateOrgSpecific.transform("AssistanceSavedSuccessfully"));
+        this.notifier.notify('success', this.translateOrgSpecific.transform('AssistanceSavedSuccessfully'));
         this.getParicipantCaseDetails();
       }
     });
   }
 
   editProfile(tabType) {
-    this.router.navigate(["/app/user/edit-profile/", this.patientId, tabType]);
+    this.router.navigate(['/app/user/edit-profile/', this.patientId, tabType]);
   }
 
 }

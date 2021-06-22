@@ -23,7 +23,7 @@ export class ClinicAdminDashboardComponent implements OnInit {
       (data: any) => {
         this.announcementList = data;
       }
-    )
+    );
   }
 
 }

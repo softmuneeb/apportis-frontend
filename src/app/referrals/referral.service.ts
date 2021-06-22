@@ -6,7 +6,7 @@ import { environment } from 'src/environments/environment';
   providedIn: 'root'
 })
 export class ReferralService {
-  private orgApiUrl = environment.apibaseUrl + "/organization";
+  private orgApiUrl = environment.apibaseUrl + '/organization';
   private baseUrl = environment.apibaseUrl;
 
   constructor(private http: HttpClient) { }
@@ -24,7 +24,7 @@ export class ReferralService {
   }
 
   getClinicList() {
-    return this.http.get(this.orgApiUrl + "/clinic");
+    return this.http.get(this.orgApiUrl + '/clinic');
   }
 
   getpatientListByClinicId(clinicId) {
@@ -32,7 +32,7 @@ export class ReferralService {
   }
 
   saveReferral(referralDetails) {
-    return this.http.post(this.baseUrl + "/referral/save", referralDetails);
+    return this.http.post(this.baseUrl + '/referral/save', referralDetails);
   }
   getReferralOuestions(referralId) {
     return this.http.get(this.baseUrl + '/referral/view/' + referralId);
@@ -50,7 +50,7 @@ export class ReferralService {
     return this.http.delete(this.baseUrl + '/referral?referralId=' + id);
   }
 
-  public getClinicianReferralList(){
+  public getClinicianReferralList() {
     return this.http.get(this.baseUrl + '/referral/clinicianReferalList');
   }
 

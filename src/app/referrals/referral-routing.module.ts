@@ -6,11 +6,8 @@ import { ViewReferralComponent } from './view-referral/view-referral.component';
 export const referralsRoutes: Routes = [
     { path: '', component: ReferralListComponent },
     { path: 'form', component: AddReferralComponent },
-
     { path: 'list', component: ReferralListComponent },
     { path: 'view/:referralId', component: ViewReferralComponent },
-
-
 ];
 
 

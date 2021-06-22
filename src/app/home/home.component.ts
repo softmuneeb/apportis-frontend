@@ -22,15 +22,15 @@ import { ConfirmBoxComponent } from '../common/confirm-box/confirm-box.component
 })
 export class HomeComponent implements OnInit {
 
-  public showCheckIn: boolean = false;
-  public waiting_room_CheckIn: boolean = false;
+  public showCheckIn = false;
+  public waiting_room_CheckIn = false;
   public orgType: any;
   public waitingRoomType;
   public objAppt: any = {};
   private patientLat;
   private patientLng;
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
-  isSidenavActive: boolean = false;
+  isSidenavActive = false;
   public roleMenuitems;
   public isMenu = false;
   public allMenuItems: any[];
@@ -42,9 +42,9 @@ export class HomeComponent implements OnInit {
   patientId: any;
   ClientLabel: string = Constants.Client;
   ClinicianLabel: string = Constants.Clinician;
-  is_caa: boolean = false;
-  isUniversity: boolean = false;
-  is_enable_covid_tracking: boolean = false;
+  is_caa = false;
+  isUniversity = false;
+  is_enable_covid_tracking = false;
   dbSessionId: any;
   isReconnect = false;
   isTimer: any;
@@ -53,7 +53,7 @@ export class HomeComponent implements OnInit {
   modelReference: any = [];
   orgName: string;
   role: string;
-  isEnableReferal: boolean = false;
+  isEnableReferal = false;
 
   constructor(private userService: UserService
     , private apportisHubservice: ApportisHubService
@@ -74,7 +74,7 @@ export class HomeComponent implements OnInit {
     connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
 
-        //Connect appointment
+        // Connect appointment
         this.apportisHubservice.connection.on('clinicianCheckedIn', (data: any) => {
 
           this.confirmPopupInfo = new ConfirmPopupInfo();
@@ -84,8 +84,8 @@ export class HomeComponent implements OnInit {
             this.confirmPopupInfo.clinicianId = data.clinicianId;
             this.confirmPopupInfo.patientId = data.patientId;
             this.confirmPopupInfo.clinicianName = data.clinicianName;
-            let appDt = this.datepipe.transform(new Date(data.appointmentDt), 'M/d/yy');
-            this.confirmPopupInfo.appointmentDt = new Date(appDt + ',' + data.startTime)
+            const appDt = this.datepipe.transform(new Date(data.appointmentDt), 'M/d/yy');
+            this.confirmPopupInfo.appointmentDt = new Date(appDt + ',' + data.startTime);
             this.confirmPopupInfo.appointmentId = data.appointmentId;
             this.confirmPopupInfo.isReconnect = false;
             this.confirmPopupInfo.timerOff = false;
@@ -94,27 +94,24 @@ export class HomeComponent implements OnInit {
               navigator.geolocation.getCurrentPosition(this.geoPosition.bind(this), () => {
                 this.geoPosition(null);
               }, { timeout: 3000 });
+            } else {
+              this.msgbox.alert(this.translateOrgSpecific.transform('ConnectionNotEstablishedMsg'), '');
             }
-            else {
-              this.msgbox.alert(this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"), '');
-            }
+          } else {
+            this.msgbox.alert(this.translateOrgSpecific.transform('ClientNotAvailableThisTime'), '');
           }
-          else
-            this.msgbox.alert(this.translateOrgSpecific.transform("ClientNotAvailableThisTime"), '');
         });
 
-
-
-        //reconnecting appointment
+        // reconnecting appointment
         this.apportisHubservice.connection.on('PatientReconnectToClinicianAppointment', (sessionId: any, clinicianId: any, patientId: any, name: any, dbSessionId: any, objAppt: any) => {
-          var currentUrl = this.router.url;
+          const currentUrl = this.router.url;
           this.confirmPopupInfo = new ConfirmPopupInfo();
           this.confirmPopupInfo.patientId = objAppt.patientId;
           this.confirmPopupInfo.patientname = name;
           this.confirmPopupInfo.appointmentId = objAppt.appointmentId;
           this.confirmPopupInfo.sessionId = sessionId;
           this.confirmPopupInfo.dbSessionId = dbSessionId;
-          let appDt = this.datepipe.transform(new Date(objAppt.appointmentDt), 'M/d/yy');
+          const appDt = this.datepipe.transform(new Date(objAppt.appointmentDt), 'M/d/yy');
           this.confirmPopupInfo.appointmentDt = new Date(appDt + ',' + objAppt.startTime);
           this.confirmPopupInfo.timerOff = false;
           this.confirmPopupInfo.latitude = objAppt.latitude;
@@ -134,11 +131,9 @@ export class HomeComponent implements OnInit {
                 this.modelReference = this.modelReference.filter(x => x.userId != result.data.patientId);
                 if (result.result == 'Confirm') {
                   this.confirmReconnectAppointmentByClinician(result.data);
-                }
-                else if (result.result == 'Snooze') {
+                } else if (result.result == 'Snooze') {
                   this.snooze(result.data);
-                }
-                else if (result.result == this.translateOrgSpecific.transform("Timeout")) {
+                } else if (result.result == this.translateOrgSpecific.transform('Timeout')) {
                   this.patientService.noResponseFromClinician(result.data.patientId, true).subscribe((info: any) => {
                   });
                 }
@@ -155,50 +150,49 @@ export class HomeComponent implements OnInit {
             if (!is_update) {
               this.waiting_room_CheckIn = true;
               setTimeout(() => {
-                this.waiting_room_CheckIn = false;;
+                this.waiting_room_CheckIn = false;
               }, 5000);
-            }
-            else {
+            } else {
               this.waiting_room_CheckIn = false;
 
             }
           }
         });
-        //
-        ///clinician disconnected
+
+        // clinician disconnected
         this.apportisHubservice.connection.on('ClinicianDisconnect', (objResult: any, isAppointment: any, sessionId: any, userId: any, roleName: any) => {
           if (objResult) {
             this.modelReference.forEach(element => {
               if (element.userId == userId) {
                 element.model.close();
-                this.notifier.notify('error', "Your call is being disconnected, " + this.translateOrgSpecific.transform(roleName) + " will again try to reach you after sometimes");
+                this.notifier.notify('error', 'Your call is being disconnected, ' + this.translateOrgSpecific.transform(roleName) + ' will again try to reach you after sometimes');
               }
-            })
+            });
             this.modelReference = this.modelReference.filter(x => x.userId != userId);
           }
         });
 
 
-        ///client disconnected
+        // client disconnected
         this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any, isAppointment: any, sessionId: any, userId: any) => {
           if (objResult) {
-            var currentUrl = this.router.url;
-            if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show")) {
+            const currentUrl = this.router.url;
+            if (!currentUrl.includes('clinicianvideo/casemanagement/show') && !currentUrl.includes('clinicianvideo/show')) {
               this.modelReference.forEach(element => {
                 if (element.userId == userId) {
                   element.model.close();
-                  this.notifier.notify('error', "Your call is being disconnected by the " + this.translateOrgSpecific.transform(this.ClientLabel) + ". Please reconnect again");
+                  this.notifier.notify('error', 'Your call is being disconnected by the ' + this.translateOrgSpecific.transform(this.ClientLabel) + '. Please reconnect again');
                 }
-              })
+              });
               this.modelReference = this.modelReference.filter(x => x.userId != userId);
             }
           }
         });
 
 
-        //clinician confirm to patient waiting room reconnecting
+        // clinician confirm to patient waiting room reconnecting
         this.apportisHubservice.connection.on('patientReconnectWaitingRoom', (sessionId: any, patientId: any, clinicianId: any, waitingRoomId: any, dbSessionId: any, latitude: any, longitude: any, clientName: any) => {
-          var currentUrl = this.router.url;
+          const currentUrl = this.router.url;
           this.confirmPopupInfo = new ConfirmPopupInfo();
           this.confirmPopupInfo.sessionId = sessionId;
           this.confirmPopupInfo.clinicianId = clinicianId;
@@ -221,13 +215,11 @@ export class HomeComponent implements OnInit {
             modalRef.result.then((result) => {
               if (result) {
                 this.modelReference = this.modelReference.filter(x => x.userId != result.data.patientId);
-                if (result.result == this.translateOrgSpecific.transform("Confirm")) {
+                if (result.result == this.translateOrgSpecific.transform('Confirm')) {
                   this.ConfirmReconnectingWaitingRoomByClinician(result.data);
-                }
-                else if (result.result == this.translateOrgSpecific.transform("Snooze")) {
+                } else if (result.result == this.translateOrgSpecific.transform('Snooze')) {
                   this.ClinicianSnoozeReconnectingCall(result.data);
-                }
-                else if (result.result == this.translateOrgSpecific.transform("Timeout")) {
+                } else if (result.result == this.translateOrgSpecific.transform('Timeout')) {
                   this.patientService.noResponseFromClinician(result.data.patientId, false).subscribe((info: any) => {
                   });
                 }
@@ -238,10 +230,10 @@ export class HomeComponent implements OnInit {
         });
 
 
-        //clinician trying to reconnect
+        // clinician trying to reconnect
         this.apportisHubservice.connection.on('clinicianReconnectToPatientAppointment', (sessionId: any
           , patientId: any, clinicianId: any, clinicianName: any, dbSessionId: any, objappt: any, roleName: any) => {
-          var currentUrl = this.router.url;
+          const currentUrl = this.router.url;
           this.confirmPopupInfo = new ConfirmPopupInfo();
           this.confirmPopupInfo.sessionId = sessionId;
           this.confirmPopupInfo.clinicianId = clinicianId;
@@ -257,29 +249,29 @@ export class HomeComponent implements OnInit {
             navigator.geolocation.getCurrentPosition(this.geoPosition.bind(this), () => {
               this.geoPosition(null);
             }, { timeout: 3000 });
-          }
-          else {
-            this.msgbox.alert(this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"), '');
+          } else {
+            this.msgbox.alert(this.translateOrgSpecific.transform('ConnectionNotEstablishedMsg'), '');
           }
         });
-        this.clinicianCheckedInWaitingRoom()
-        if (connected)
+        this.clinicianCheckedInWaitingRoom();
+        if (connected) {
           connected.unsubscribe();
+        }
       }
     });
   }
 
   checkSameSession(sessionId, userRole) {
-    var result = false;
-    let currentUrl = this.router.url;
-    var s_id = this.userService.getSessionStorageItem("SessionId");
-    s_id == undefined ? 0 : s_id;
+    let result = false;
+    const currentUrl = this.router.url;
+    let s_id = this.userService.getSessionStorageItem('SessionId');
+    s_id = s_id == undefined ? '0' : s_id;
     if (userRole == Constants.Client || userRole == Constants.Participants) {
-      if (currentUrl.includes("clientvideo/show") && Number(sessionId) == Number(s_id)) {
+      if (currentUrl.includes('clientvideo/show') && Number(sessionId) == Number(s_id)) {
         result = true;
       }
     } else {
-      if ((currentUrl.includes("clinicianvideo/casemanagement/show") || currentUrl.includes("clinicianvideo/show")) && Number(sessionId) == Number(s_id)) {
+      if ((currentUrl.includes('clinicianvideo/casemanagement/show') || currentUrl.includes('clinicianvideo/show')) && Number(sessionId) == Number(s_id)) {
         result = true;
       }
     }
@@ -298,7 +290,7 @@ export class HomeComponent implements OnInit {
 
   userInfoLoaded(userInfo) {
     this.orgName = userInfo.orgName;
-    var _this = this
+    const _this = this;
     this.userService.CurrentUser = userInfo;
     if (userInfo.isCaseManagement) {
       this.ClientLabel = Constants.Participants;
@@ -311,36 +303,30 @@ export class HomeComponent implements OnInit {
       this.isUniversity = true;
     }
     this.isMenu = true;
-    var obj = this.userService.getSessionItem(Constants.OrgSpecificResource);
+    const obj = this.userService.getSessionItem(Constants.OrgSpecificResource);
     this.initializeMenu();
     this.roleMenuitems = this.allMenuItems.filter(function (item) {
-      if (item.role == '')
+      if (item.role == '') {
         return item;
-      for (let i = 0; i < userInfo.roles.length; i++) {
+      } for (let i = 0; i < userInfo.roles.length; i++) {
         if (item.role.indexOf(userInfo.roles[i]) > -1) {
-          if (item.label == "Waiting Room") {
+          if (item.label == 'Waiting Room') {
             if (userInfo.orgType != Constants.Opi_org && userInfo.waitingRoomType != Constants.None) {
               return item;
             }
-          }
-          else if (item.label == _this.translateOrgSpecific.transform("Families") && _this.isUniversity == true) {
-            return item
-          }
-          else if (item.label == _this.translateOrgSpecific.transform("Families") && _this.isUniversity == false) {
-            return null
-          }
-          else if (userInfo.roles[i] == Constants.Cliadmin && item.label == "Appointments" && userInfo.isCaseManagement) {
-            return null
-          }
-          else if (item.label == _this.translateOrgSpecific.transform("Tools")) {
+          } else if (item.label == _this.translateOrgSpecific.transform('Families') && _this.isUniversity == true) {
+            return item;
+          } else if (item.label == _this.translateOrgSpecific.transform('Families') && _this.isUniversity == false) {
+            return null;
+          } else if (userInfo.roles[i] == Constants.Cliadmin && item.label == 'Appointments' && userInfo.isCaseManagement) {
+            return null;
+          } else if (item.label == _this.translateOrgSpecific.transform('Tools')) {
             if (_this.isEnableReferal == true) {
-              return item
-            }
-            else {
+              return item;
+            } else {
               return null;
             }
-          }
-          else {
+          } else {
             return item;
           }
         }
@@ -350,28 +336,27 @@ export class HomeComponent implements OnInit {
   }
   public confirmCheckIn() {
     this.showCheckIn = false;
-    var _this = this;
-    _this.userService.appointmentId = _this.objAppt.appointmentId
-    var geocoder = new google.maps.Geocoder();
+    const _this = this;
+    _this.userService.appointmentId = _this.objAppt.appointmentId;
+    const geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: _this.objAppt.latitude, lng: _this.objAppt.longitude } }, function (results, status) {
-      var zipcode = "";
-      var county = "";
+      let zipcode = '';
+      let county = '';
       if (results[1]) {
-        for (var i = 0; i < results.length; i++) {
-          if (results[i].types[0] === "postal_code") {
+        for (let i = 0; i < results.length; i++) {
+          if (results[i].types[0] === 'postal_code') {
             zipcode = results[i].address_components[0].long_name;
           }
-          if (results[i].types[0] === "administrative_area_level_2") {
+          if (results[i].types[0] === 'administrative_area_level_2') {
             county = results[i].address_components[0].long_name;
           }
         }
+      } else {
+        zipcode = '';
+        county = '';
       }
-      else {
-        zipcode = "";
-        county = "";
-      }
-      //call the method for insert session
-      var session = {
+      // call the method for insert session
+      const session = {
         appointmentId: _this.objAppt.appointmentId,
         patientId: _this.objAppt.patientId,
         clinicianId: 0,
@@ -381,56 +366,52 @@ export class HomeComponent implements OnInit {
         ipAddress: _this.objAppt.ip,
         browserType: _this.objAppt.browserType,
         secretCode: 0
-      }
+      };
       _this.patientService.insertSession(session).subscribe((res: any) => {
         _this.userService.getUserLicenceNumberandName().subscribe((data) => {
           if (data) {
-            const name = data.firstName + " " + data.lastName;
+            const name = data.firstName + ' ' + data.lastName;
             if (_this.is_caa) {
               _this.router.navigate(['/clinicianvideo/casemanagement/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name, _this.objAppt.appointmentId]);
-            }
-            else {
+            } else {
               _this.router.navigate(['/clinicianvideo/show', _this.objAppt.sessionId, 0, res.sessionId, res.secretCode, _this.objAppt.patientId, zipcode, county, name, _this.objAppt.appointmentId]);
             }
           }
         });
-      })
+      });
     });
   }
 
   confirmReconnectAppointmentByClinician(details) {
-    var currentUrl = this.router.url;
-    var _this = this;
+    const currentUrl = this.router.url;
+    const _this = this;
     _this.userService.appointmentId = details.appointmentId;
-    var geocoder = new google.maps.Geocoder();
+    const geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: details.latitude, lng: details.longitude } }, function (results, status) {
-      var zipcode = "";
-      var county = "";
+      let zipcode = '';
+      let county = '';
       if (results[1]) {
-        for (var i = 0; i < results.length; i++) {
-          if (results[i].types[0] === "postal_code") {
+        for (let i = 0; i < results.length; i++) {
+          if (results[i].types[0] === 'postal_code') {
             zipcode = results[i].address_components[0].long_name;
           }
-          if (results[i].types[0] === "administrative_area_level_2") {
+          if (results[i].types[0] === 'administrative_area_level_2') {
             county = results[i].address_components[0].long_name;
           }
         }
-      }
-      else {
-        zipcode = "";
-        county = "";
+      } else {
+        zipcode = '';
+        county = '';
       }
       _this.userService.getUserLicenceNumberandName().subscribe((data) => {
         if (data) {
-          const name = data.firstName + " " + data.lastName;
-          if (currentUrl.includes("clinicianvideo/casemanagement/show") || currentUrl.includes("clinicianvideo/show")) {
+          const name = data.firstName + ' ' + data.lastName;
+          if (currentUrl.includes('clinicianvideo/casemanagement/show') || currentUrl.includes('clinicianvideo/show')) {
             _this.snooze(details);
-          }
-          else {
+          } else {
             if (_this.is_caa) {
               _this.router.navigate(['/clinicianvideo/casemanagement/show', details.sessionId, 0, details.dbSessionId, 0, details.patientId, zipcode, county, name, details.appointmentId]);
-            }
-            else {
+            } else {
               _this.router.navigate(['/clinicianvideo/show', details.sessionId, 0, details.dbSessionId, 0, details.patientId, zipcode, county, name, details.appointmentId]);
             }
           }
@@ -444,37 +425,34 @@ export class HomeComponent implements OnInit {
 
 
   ConfirmReconnectingWaitingRoomByClinician(details) {
-    var currentUrl = this.router.url;
-    var _this = this;
-    var geocoder = new google.maps.Geocoder();
+    const currentUrl = this.router.url;
+    const _this = this;
+    const geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: details.latitude, lng: details.longitude } }, function (results, status) {
-      var zipcode = "";
-      var county = "";
+      let zipcode = '';
+      let county = '';
       if (results[1]) {
-        for (var i = 0; i < results.length; i++) {
-          if (results[i].types[0] === "postal_code") {
+        for (let i = 0; i < results.length; i++) {
+          if (results[i].types[0] === 'postal_code') {
             zipcode = results[i].address_components[0].long_name;
           }
-          if (results[i].types[0] === "administrative_area_level_2") {
+          if (results[i].types[0] === 'administrative_area_level_2') {
             county = results[i].address_components[0].long_name;
           }
         }
-      }
-      else {
-        zipcode = "";
-        county = "";
+      } else {
+        zipcode = '';
+        county = '';
       }
       _this.userService.getUserLicenceNumberandName().subscribe((data) => {
         if (data) {
-          const name = data.firstName + " " + data.lastName;
-          if (currentUrl.includes("clinicianvideo/casemanagement/show") || currentUrl.includes("clinicianvideo/show")) {
+          const name = data.firstName + ' ' + data.lastName;
+          if (currentUrl.includes('clinicianvideo/casemanagement/show') || currentUrl.includes('clinicianvideo/show')) {
             _this.ClinicianSnoozeReconnectingCall(details);
-          }
-          else {
+          } else {
             if (_this.is_caa) {
               _this.router.navigate(['/clinicianvideo/casemanagement/show', details.sessionId, details.patientId, details.waitingRoomId, name, details.dbSessionId, zipcode, county]);
-            }
-            else {
+            } else {
               _this.router.navigate(['/clinicianvideo/show', details.sessionId, details.patientId, details.waitingRoomId, name, details.dbSessionId, zipcode, county]);
             }
           }
@@ -489,30 +467,28 @@ export class HomeComponent implements OnInit {
     this.isSidenavActive = !this.isSidenavActive;
   }
 
-
   ClinicainCheckInWaitingRoomConfirm(details) {
-    var currentUrl = this.router.url;
-    //get county and zip
-    var _this = this;
-    var geocoder = new google.maps.Geocoder();
+    const currentUrl = this.router.url;
+    // get county and zip
+    const _this = this;
+    const geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: details.latitude, lng: details.longitude } }, function (results, status) {
-      var zipcode = "";
-      var county = "";
+      let zipcode = '';
+      let county = '';
       if (results[1]) {
-        for (var i = 0; i < results.length; i++) {
-          if (results[i].types[0] === "postal_code") {
+        for (let i = 0; i < results.length; i++) {
+          if (results[i].types[0] === 'postal_code') {
             zipcode = results[i].address_components[0].long_name;
           }
-          if (results[i].types[0] === "administrative_area_level_2") {
+          if (results[i].types[0] === 'administrative_area_level_2') {
             county = results[i].address_components[0].long_name;
           }
         }
+      } else {
+        zipcode = '';
+        county = '';
       }
-      else {
-        zipcode = "";
-        county = "";
-      }
-      var session = {
+      const session = {
         appointmentId: 0,
         patientId: details.patientId,
         clinicianId: details.clinicianId,
@@ -522,68 +498,65 @@ export class HomeComponent implements OnInit {
         ipAddress: _this.userService.getIpaddress(),
         browserType: _this.userService.getBrowserType(),
         secretCode: null,
-        uniqueId: "0",
+        uniqueId: '0',
         waitingroomId: details.waitingRoomId
-      }
+      };
       _this.patientService.insertSession(session).subscribe((resp: any) => {
         _this.waitingRoomService.UpdateStartTime(details.waitingRoomId).subscribe(res => {
           _this.patientService.patientConnected(zipcode, county, resp.sessionId, details.clinicianId).subscribe((info: any) => {
             _this.userService.getUsername(details.patientId).subscribe((data) => {
               if (data) {
                 const name = data.name;
-                if (currentUrl.includes("clientvideo/show")) {
+                if (currentUrl.includes('clientvideo/show')) {
                   _this.CheckInCancel(details);
-                }
-                else {
+                } else {
                   _this.router.navigate(['/clientvideo/show', details.sessionId, name, resp.sessionId, details.waitingRoomId, details.clinicianId]);
                 }
 
               }
             });
           });
-        })
-      })
+        });
+      });
 
     });
   }
 
 
-  ///reconnectin confirmation for participants side
+  // reconnectin confirmation for participants side
   ConfirmReconnectingWaitingRoomByClient(details) {
-    var currentUrl = this.router.url;
-    //get county and zip
-    var _this = this;
-    var geocoder = new google.maps.Geocoder();
+    const currentUrl = this.router.url;
+    // get county and zip
+    const _this = this;
+    const geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: details.latitude, lng: details.longitude } }, function (results, status) {
-      var zipcode = "";
-      var county = "";
+      let zipcode = '';
+      let county = '';
       if (results[1]) {
-        for (var i = 0; i < results.length; i++) {
-          if (results[i].types[0] === "postal_code") {
+        for (let i = 0; i < results.length; i++) {
+          if (results[i].types[0] === 'postal_code') {
             zipcode = results[i].address_components[0].long_name;
           }
-          if (results[i].types[0] === "administrative_area_level_2") {
+          if (results[i].types[0] === 'administrative_area_level_2') {
             county = results[i].address_components[0].long_name;
           }
         }
-      }
-      else {
-        zipcode = "";
-        county = "";
+      } else {
+        zipcode = '';
+        county = '';
       }
       _this.patientService.patientConnected(zipcode, county, details.dbSessionId, details.clinicianId).subscribe((info: any) => {
         _this.userService.getUsername(details.patientId).subscribe((data) => {
           if (data) {
             const name = data.name;
-            if (currentUrl.includes("clientvideo/show")) {
+            if (currentUrl.includes('clientvideo/show')) {
               _this.CheckInCancel(details);
-            }
-            else {
+            } else {
               _this.router.navigate(['/clientvideo/show', details.sessionId, name, details.dbSessionId, details.waitingRoomId, details.clinicianId]);
             }
           }
         });
-      })
+      });
     });
   }
 
@@ -603,16 +576,15 @@ export class HomeComponent implements OnInit {
         navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
           this.getposition(null);
         }, { timeout: 3000 });
-      }
-      else {
-        this.msgbox.alert(this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"), '');
+      } else {
+        this.msgbox.alert(this.translateOrgSpecific.transform('ConnectionNotEstablishedMsg'), '');
       }
     });
 
 
-    ///reconnect session
+    // reconnect session
     this.apportisHubservice.connection.on('clinicianReconnectWaitingRoom', (sessionId: any, patientId: any, clinicianId: any, clinicianName: any, waitingRoomId: any, dbSessionId: any, roleName: any) => {
-      var currentUrl = this.router.url;
+      const currentUrl = this.router.url;
       this.confirmPopupInfo = new ConfirmPopupInfo();
       this.confirmPopupInfo.isReconnect = true;
       this.confirmPopupInfo.sessionId = sessionId;
@@ -627,9 +599,8 @@ export class HomeComponent implements OnInit {
         navigator.geolocation.getCurrentPosition(this.getposition.bind(this), () => {
           this.getposition(null);
         }, { timeout: 3000 });
-      }
-      else {
-        this.msgbox.alert(this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"), '');
+      } else {
+        this.msgbox.alert(this.translateOrgSpecific.transform('ConnectionNotEstablishedMsg'), '');
       }
     });
 
@@ -637,18 +608,17 @@ export class HomeComponent implements OnInit {
 
 
   getposition(position) {
-    let info: any = {};
+    const info: any = {};
     let modalRef = null;
     this.setUpModel();
     if (position) {
       this.confirmPopupInfo.latitude = position.coords.latitude;
       this.confirmPopupInfo.longitude = position.coords.longitude;
-    }
-    else {
+    } else {
       this.confirmPopupInfo.latitude = 0;
       this.confirmPopupInfo.longitude = 0;
     }
-    var isSessionSame = false;
+    let isSessionSame = false;
     if (this.confirmPopupInfo.isReconnect) {
       isSessionSame = this.checkSameSession(this.confirmPopupInfo.dbSessionId, this.ClientLabel);
     }
@@ -656,8 +626,7 @@ export class HomeComponent implements OnInit {
       modalRef = this.modalService.open(ConfirmBoxComponent, this.modalOption);
       if (this.confirmPopupInfo.isReconnect) {
         modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform(this.role) + ' (' + this.confirmPopupInfo.clinicianName + ') has been trying to reconnect you to the waiting room. Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
-      }
-      else {
+      } else {
         modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform(this.role) + ' (' + this.confirmPopupInfo.clinicianName + ') has been checked in to the waiting room. Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
       }
 
@@ -666,17 +635,14 @@ export class HomeComponent implements OnInit {
       modalRef.result.then((result) => {
         if (result) {
           this.modelReference = this.modelReference.filter(x => x.userId != result.data.clinicianId);
-          if (result.data.isReconnect && result.result == this.translateOrgSpecific.transform("Accept")) {
+          if (result.data.isReconnect && result.result == this.translateOrgSpecific.transform('Accept')) {
             this.ConfirmReconnectingWaitingRoomByClient(result.data);
-          }
-          else if (!result.data.isReconnect && result.result == this.translateOrgSpecific.transform("Accept")) {
+          } else if (!result.data.isReconnect && result.result == this.translateOrgSpecific.transform('Accept')) {
             this.ClinicainCheckInWaitingRoomConfirm(result.data);
-          }
-          else if (result.result == this.translateOrgSpecific.transform("Reject")) {
+          } else if (result.result == this.translateOrgSpecific.transform('Reject')) {
             this.CheckInCancel(result.data);
-          }
-          else if (result.result == this.translateOrgSpecific.transform("Timeout")) {
-            this.patientService.noResponseFromClient(result.data.clinicianId, false).subscribe((info: any) => {
+          } else if (result.result == this.translateOrgSpecific.transform('Timeout')) {
+            this.patientService.noResponseFromClient(result.data.clinicianId, false).subscribe((resp: any) => {
             });
           }
         }
@@ -698,16 +664,15 @@ export class HomeComponent implements OnInit {
     let modalRef = null;
     this.setUpModel();
 
-    let info: any = {};
+    const info: any = {};
     if (position) {
       this.confirmPopupInfo.latitude = position.coords.latitude;
       this.confirmPopupInfo.longitude = position.coords.longitude;
-    }
-    else {
+    } else {
       this.confirmPopupInfo.latitude = 0;
       this.confirmPopupInfo.longitude = 0;
     }
-    var isSessionSame = false;
+    let isSessionSame = false;
     if (this.confirmPopupInfo.isReconnect) {
       isSessionSame = this.checkSameSession(this.confirmPopupInfo.dbSessionId, this.ClientLabel);
     }
@@ -715,28 +680,23 @@ export class HomeComponent implements OnInit {
       modalRef = this.modalService.open(ConfirmBoxComponent, this.modalOption);
       if (this.confirmPopupInfo.isReconnect) {
         modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform(this.role) + ' (' + this.confirmPopupInfo.clinicianName + ') has been trying to reconnect you for the appointment scheduled at ' + this.datepipe.transform(new Date(this.confirmPopupInfo.appointmentDt), 'MMM d, y h:mm:ss a') + '.Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
-      }
-      else {
-        modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform("YouHaveAnAppointmentScheduledAt") + ' ' + this.datepipe.transform(new Date(this.confirmPopupInfo.appointmentDt), 'MMM d, y h:mm:ss a') + '.' + this.translateOrgSpecific.transform(this.role) + ' (' + this.confirmPopupInfo.clinicianName + ') has checked in. Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
+      } else {
+        modalRef.componentInstance.data = { message: this.translateOrgSpecific.transform('YouHaveAnAppointmentScheduledAt') + ' ' + this.datepipe.transform(new Date(this.confirmPopupInfo.appointmentDt), 'MMM d, y h:mm:ss a') + '.' + this.translateOrgSpecific.transform(this.role) + ' (' + this.confirmPopupInfo.clinicianName + ') has checked in. Do you want to check-in now?', user: this.ClientLabel, popupdata: this.confirmPopupInfo };
       }
       this.modelReference.push({ model: modalRef, userId: this.confirmPopupInfo.clinicianId });
       // after popup close
       modalRef.result.then((result) => {
-
         if (result) {
           this.modelReference = this.modelReference.filter(x => x.userId != result.data.clinicianId);
 
-          if (result.data.isReconnect && result.result == this.translateOrgSpecific.transform("Accept")) {
+          if (result.data.isReconnect && result.result == this.translateOrgSpecific.transform('Accept')) {
             this.ClinicainReconnectConfirm(result.data);
-          }
-          else if (!result.data.isReconnect && result.result == this.translateOrgSpecific.transform("Accept")) {
+          } else if (!result.data.isReconnect && result.result == this.translateOrgSpecific.transform('Accept')) {
             this.ClinicainCheckInConfirm(result.data);
-          }
-          else if (result.result == this.translateOrgSpecific.transform("Reject")) {
+          } else if (result.result == this.translateOrgSpecific.transform('Reject')) {
             this.rejectAppointment(result.data);
-          }
-          else if (result.result == this.translateOrgSpecific.transform("Timeout")) {
-            this.patientService.noResponseFromClient(result.data.clinicianId, true).subscribe((info: any) => {
+          } else if (result.result == this.translateOrgSpecific.transform('Timeout')) {
+            this.patientService.noResponseFromClient(result.data.clinicianId, true).subscribe((resp: any) => {
             });
           }
         }
@@ -744,9 +704,7 @@ export class HomeComponent implements OnInit {
     }
   }
 
-
-
-  //cancel click for connecting and  reconnecting waiting room from participants
+  // cancel click for connecting and  reconnecting waiting room from participants
   CheckInCancel(details) {
     this.checkinService.leave_from_waiting_room(details.waitingRoomId, true).subscribe((data: any) => {
       if (data) {
@@ -763,19 +721,19 @@ export class HomeComponent implements OnInit {
   }
 
   ClinicainReconnectConfirm(details) {
-    var currentUrl = this.router.url;
-    //get county and zip
-    var _this = this;
-    var geocoder = new google.maps.Geocoder();
+    const currentUrl = this.router.url;
+    // get county and zip
+    const _this = this;
+    const geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: details.latitude, lng: details.longitude } }, function (results, status) {
-      var zipcode = "";
-      var county = "";
+      let zipcode = '';
+      let county = '';
       if (results[1]) {
-        for (var i = 0; i < results.length; i++) {
-          if (results[i].types[0] === "postal_code") {
+        for (let i = 0; i < results.length; i++) {
+          if (results[i].types[0] === 'postal_code') {
             zipcode = results[i].address_components[0].long_name;
           }
-          if (results[i].types[0] === "administrative_area_level_2") {
+          if (results[i].types[0] === 'administrative_area_level_2') {
             county = results[i].address_components[0].long_name;
           }
         }
@@ -783,26 +741,25 @@ export class HomeComponent implements OnInit {
           _this.userService.getUsername(details.patientId).subscribe((data) => {
             if (data) {
               const name = data.name;
-              if (currentUrl.includes("clientvideo/show")) {
-                _this.rejectAppointment(details);
-              }
-              else {
+              if (currentUrl.includes('clientvideo/show')) {
+                {
+                  _this.rejectAppointment(details);
+                }
+              } else {
                 _this.router.navigate(['/clientvideo/show', details.sessionId, name, details.dbSessionId, details.clinicianId]);
               }
 
             }
           });
         });
-      }
-      else {
+      } else {
         _this.patientService.patientConnected(zipcode, county, details.sessionId, details.clinicianId).subscribe((info: any) => {
           _this.userService.getUsername(details.patientId).subscribe((data) => {
             if (data) {
               const name = data.name;
-              if (currentUrl.includes("clientvideo/show")) {
+              if (currentUrl.includes('clientvideo/show')) {
                 _this.rejectAppointment(details);
-              }
-              else {
+              } else {
                 _this.router.navigate(['/clientvideo/show', details.sessionId, name, details.dbSessionId, details.clinicianId]);
               }
             }
@@ -819,54 +776,54 @@ export class HomeComponent implements OnInit {
 
   initializeMenu() {
     this.allMenuItems = [
-      { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin + Role.LocationAdmin },
-      { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/patient', role: Role.Patient + Role.Participants },
-      { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/clinician', role: Role.CaseManager + Role.Clinician },
-      { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/socialworker', role: Role.SocialWorker },
-      { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/family', role: Role.Family },
-      { label: this.translateOrgSpecific.transform("Home"), faIcon: 'fas fa-home', link: '/app/dashboard/staff', role: Role.Staff },
-      { label: this.translateOrgSpecific.transform("Organizations"), faIcon: 'fas fa-sitemap', link: '/app/organization/list', role: Role.SysAdmin },
-      { label: this.translateOrgSpecific.transform("ModuleConfiguration"), faIcon: 'fas fa-cogs', link: '/app/covidtracking/orglist', role: Role.SysAdmin },
-      { label: this.translateOrgSpecific.transform("MyOrganization"), faIcon: 'fas fa-sitemap', link: '/app/organization/info', role: Role.OrgAdmin },
-      { label: this.translateOrgSpecific.transform("Clinics"), faIcon: 'fas fa-map-marker', link: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
-      { label: this.translateOrgSpecific.transform("ClinicsAvailability"), faIcon: 'fas fa fa-calendar-alt', link: '/app/clinichour/clinicHours', role: Role.OrgAdmin + Role.ClinicAdmin },
-      { label: this.translateOrgSpecific.transform("Users"), faIcon: 'fas fa-users', link: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin + Role.LocationAdmin },
-      { label: this.translateOrgSpecific.transform("Availability"), faIcon: 'fas fa fa-calendar-alt', link: '/app/availability', role: Role.Clinician + Role.CaseManager + Role.SocialWorker },
-      { label: this.translateOrgSpecific.transform("Appointments"), faIcon: 'fas fa fa-calendar-check', link: '/app/appointment/list', role: Role.Clinician + Role.CaseManager + Role.SocialWorker },
-      { label: this.translateOrgSpecific.transform("Appointments"), faIcon: 'fas fa fa-calendar-check', link: '/app/appointment/clinicadminlist', role: Role.ClinicAdmin },
-      { label: this.translateOrgSpecific.transform("Appointments"), faIcon: 'fas fa fa-calendar', link: '/app/appointment/patientlist', role: Role.Patient + Role.Participants },
-      { label: this.translateOrgSpecific.transform("WaitingRoom"), faIcon: 'fas fa-user-friends', link: '/app/waitingroom', role: Role.Clinician + Role.CaseManager + Role.SocialWorker },
-      { label: this.translateOrgSpecific.transform("Families"), faIcon: 'fas fa-home', link: '/app/family/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.SocialWorker },
-      { label: this.translateOrgSpecific.transform("Clients"), faIcon: 'fas fa-users', link: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager + Role.LocationAdmin + Role.SocialWorker },
+      { label: this.translateOrgSpecific.transform('Home'), faIcon: 'fas fa-home', link: '/app/dashboard/', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin + Role.LocationAdmin },
+      { label: this.translateOrgSpecific.transform('Home'), faIcon: 'fas fa-home', link: '/app/dashboard/patient', role: Role.Patient + Role.Participants },
+      { label: this.translateOrgSpecific.transform('Home'), faIcon: 'fas fa-home', link: '/app/dashboard/clinician', role: Role.CaseManager + Role.Clinician },
+      { label: this.translateOrgSpecific.transform('Home'), faIcon: 'fas fa-home', link: '/app/dashboard/socialworker', role: Role.SocialWorker },
+      { label: this.translateOrgSpecific.transform('Home'), faIcon: 'fas fa-home', link: '/app/dashboard/family', role: Role.Family },
+      { label: this.translateOrgSpecific.transform('Home'), faIcon: 'fas fa-home', link: '/app/dashboard/staff', role: Role.Staff },
+      { label: this.translateOrgSpecific.transform('Organizations'), faIcon: 'fas fa-sitemap', link: '/app/organization/list', role: Role.SysAdmin },
+      { label: this.translateOrgSpecific.transform('ModuleConfiguration'), faIcon: 'fas fa-cogs', link: '/app/covidtracking/orglist', role: Role.SysAdmin },
+      { label: this.translateOrgSpecific.transform('MyOrganization'), faIcon: 'fas fa-sitemap', link: '/app/organization/info', role: Role.OrgAdmin },
+      { label: this.translateOrgSpecific.transform('Clinics'), faIcon: 'fas fa-map-marker', link: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
+      { label: this.translateOrgSpecific.transform('ClinicsAvailability'), faIcon: 'fas fa fa-calendar-alt', link: '/app/clinichour/clinicHours', role: Role.OrgAdmin + Role.ClinicAdmin },
+      { label: this.translateOrgSpecific.transform('Users'), faIcon: 'fas fa-users', link: '/app/user', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin + Role.LocationAdmin },
+      { label: this.translateOrgSpecific.transform('Availability'), faIcon: 'fas fa fa-calendar-alt', link: '/app/availability', role: Role.Clinician + Role.CaseManager + Role.SocialWorker },
+      { label: this.translateOrgSpecific.transform('Appointments'), faIcon: 'fas fa fa-calendar-check', link: '/app/appointment/list', role: Role.Clinician + Role.CaseManager + Role.SocialWorker },
+      { label: this.translateOrgSpecific.transform('Appointments'), faIcon: 'fas fa fa-calendar-check', link: '/app/appointment/clinicadminlist', role: Role.ClinicAdmin },
+      { label: this.translateOrgSpecific.transform('Appointments'), faIcon: 'fas fa fa-calendar', link: '/app/appointment/patientlist', role: Role.Patient + Role.Participants },
+      { label: this.translateOrgSpecific.transform('WaitingRoom'), faIcon: 'fas fa-user-friends', link: '/app/waitingroom', role: Role.Clinician + Role.CaseManager + Role.SocialWorker },
+      { label: this.translateOrgSpecific.transform('Families'), faIcon: 'fas fa-home', link: '/app/family/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.SocialWorker },
+      { label: this.translateOrgSpecific.transform('Clients'), faIcon: 'fas fa-users', link: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager + Role.LocationAdmin + Role.SocialWorker },
       {
-        label: this.translateOrgSpecific.transform("Tools"), faIcon: 'fas fa-tools', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff
+        label: this.translateOrgSpecific.transform('Tools'), faIcon: 'fas fa-tools', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff
         , items: [
-          { label: this.translateOrgSpecific.transform("ReferalForms"), faIcon: 'fab fa-wpforms', link: '/app/referrals/list', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff }
+          { label: this.translateOrgSpecific.transform('ReferalForms'), faIcon: 'fab fa-wpforms', link: '/app/referrals/list', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff }
         ]
       },
-      { label: this.translateOrgSpecific.transform("Announcements"), faIcon: 'fas fa fa-bullhorn', link: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
-      { label: this.translateOrgSpecific.transform("AppointmentTypes"), faIcon: 'fas fa-map-marker', link: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
-      { label: this.translateOrgSpecific.transform("WaitingRoom"), faIcon: 'fas fa-user-check', link: this.is_caa ? '/app/checkin/checkin-casemangmnt' : '/app/checkin', role: Role.Patient + Role.Participants },
-      { label: this.translateOrgSpecific.transform("ResourceCategories"), faIcon: 'fas fa-file', link: '/app/resourcescategory', role: Role.OrgAdmin + Role.SysAdmin },
-      { label: this.translateOrgSpecific.transform("Resources"), faIcon: 'fas fa-copy', link: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family + Role.Staff + Role.SysAdmin + Role.SocialWorker },
-      { label: this.translateOrgSpecific.transform("MoveResources"), faIcon: 'fas fa-file-export', link: '/app/moveresource', role: Role.SysAdmin },
-      { label: this.translateOrgSpecific.transform("EmailConfiguration"), faIcon: 'fas fa-envelope', link: '/app/emailConfig/list', role: Role.SysAdmin },
-      { label: this.translateOrgSpecific.transform("ImportUsers"), faIcon: 'fas fa-upload', link: '/app/upload', role: Role.OrgAdmin },
+      { label: this.translateOrgSpecific.transform('Announcements'), faIcon: 'fas fa fa-bullhorn', link: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
+      { label: this.translateOrgSpecific.transform('AppointmentTypes'), faIcon: 'fas fa-map-marker', link: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
+      { label: this.translateOrgSpecific.transform('WaitingRoom'), faIcon: 'fas fa-user-check', link: this.is_caa ? '/app/checkin/checkin-casemangmnt' : '/app/checkin', role: Role.Patient + Role.Participants },
+      { label: this.translateOrgSpecific.transform('ResourceCategories'), faIcon: 'fas fa-file', link: '/app/resourcescategory', role: Role.OrgAdmin + Role.SysAdmin },
+      { label: this.translateOrgSpecific.transform('Resources'), faIcon: 'fas fa-copy', link: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family + Role.Staff + Role.SysAdmin + Role.SocialWorker },
+      { label: this.translateOrgSpecific.transform('MoveResources'), faIcon: 'fas fa-file-export', link: '/app/moveresource', role: Role.SysAdmin },
+      { label: this.translateOrgSpecific.transform('EmailConfiguration'), faIcon: 'fas fa-envelope', link: '/app/emailConfig/list', role: Role.SysAdmin },
+      { label: this.translateOrgSpecific.transform('ImportUsers'), faIcon: 'fas fa-upload', link: '/app/upload', role: Role.OrgAdmin },
 
     ];
 
     if (this.is_enable_covid_tracking) {
       this.allMenuItems.push(
-        { label: this.translateOrgSpecific.transform("CovidTrackingMenu"), faIcon: 'fas fa-clipboard-list', link: '/app/covidtracking/info', role: Role.Clinician + Role.CaseManager + Role.SocialWorker },
-      )
+        { label: this.translateOrgSpecific.transform('CovidTrackingMenu'), faIcon: 'fas fa-clipboard-list', link: '/app/covidtracking/info', role: Role.Clinician + Role.CaseManager + Role.SocialWorker },
+      );
     }
     if (this.is_caa) {
-      this.allMenuItems.push({ label: this.translateOrgSpecific.transform("FoodandShelters"), faIcon: 'fas fa-file-export', link: '/app/food-shelters', role: Role.OrgAdmin + Role.ClinicAdmin },
-        { label: this.translateOrgSpecific.transform("CountyEmergencyInfo"), faIcon: 'fas fa-file-export', link: '/app/county-emergency-info', role: Role.OrgAdmin + Role.ClinicAdmin },
-      )
+      this.allMenuItems.push({ label: this.translateOrgSpecific.transform('FoodandShelters'), faIcon: 'fas fa-file-export', link: '/app/food-shelters', role: Role.OrgAdmin + Role.ClinicAdmin },
+        { label: this.translateOrgSpecific.transform('CountyEmergencyInfo'), faIcon: 'fas fa-file-export', link: '/app/county-emergency-info', role: Role.OrgAdmin + Role.ClinicAdmin },
+      );
 
       this.allMenuItems.push({
-        label: this.translateOrgSpecific.transform("Reports"), faIcon: 'fas fa-chart-bar', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin
+        label: this.translateOrgSpecific.transform('Reports'), faIcon: 'fas fa-chart-bar', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin
         , items: [
           {
             label: 'Cases', faIcon: 'fas fa-list-alt ', link: '/app/report/caaCaseReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin
@@ -874,38 +831,36 @@ export class HomeComponent implements OnInit {
           { label: 'Age & County', faIcon: 'fas fa-address-card', link: '/app/report/caaReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin },
           { label: 'Visits', faIcon: 'fa fa-bars', link: '/app/report/visitReport', role: Role.CaseManager + Role.LocationAdmin + Role.OrgAdmin + Role.ClinicAdmin }
         ]
-      })
-    }
-    else {
-      this.allMenuItems.push({ label: this.translateOrgSpecific.transform("Reports"), faIcon: 'fas fa-chart-bar', link: '/app/report/list', role: Role.OrgAdmin + Role.ClinicAdmin+Role.SysAdmin })
+      });
+    } else {
+      this.allMenuItems.push({ label: this.translateOrgSpecific.transform('Reports'), faIcon: 'fas fa-chart-bar', link: '/app/report/list', role: Role.OrgAdmin + Role.ClinicAdmin + Role.SysAdmin });
     }
     this.allMenuItems = this.allMenuItems.slice();
   }
 
 
   public ClinicainCheckInConfirm(details) {
-    var currentUrl = this.router.url;
-    //get county and zip
-    var _this = this;
-    var geocoder = new google.maps.Geocoder();
+    const currentUrl = this.router.url;
+    // get county and zip
+    const _this = this;
+    const geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: details.latitude, lng: details.longitude } }, function (results, status) {
-      var zipcode = "";
-      var county = "";
+      let zipcode = '';
+      let county = '';
       if (results[1]) {
-        for (var i = 0; i < results.length; i++) {
-          if (results[i].types[0] === "postal_code") {
+        for (let i = 0; i < results.length; i++) {
+          if (results[i].types[0] === 'postal_code') {
             zipcode = results[i].address_components[0].long_name;
           }
-          if (results[i].types[0] === "administrative_area_level_2") {
+          if (results[i].types[0] === 'administrative_area_level_2') {
             county = results[i].address_components[0].long_name;
           }
         }
+      } else {
+        zipcode = '';
+        county = '';
       }
-      else {
-        zipcode = "";
-        county = "";
-      }
-      var session = {
+      const session = {
         appointmentId: details.appointmentId,
         patientId: details.patientId,
         clinicianId: details.clinicianId,
@@ -916,22 +871,21 @@ export class HomeComponent implements OnInit {
         browserType: _this.userService.getBrowserType(),
         secretCode: null,
         uniqueId: 0
-      }
+      };
       _this.patientService.insertSession(session).subscribe((res: any) => {
         _this.patientService.patientConnected(zipcode, county, res.sessionId, details.clinicianId).subscribe((info: any) => {
           _this.userService.getUsername(details.patientId).subscribe((data) => {
             if (data) {
               const name = data.name;
-              if (currentUrl.includes("clientvideo/show")) {
+              if (currentUrl.includes('clientvideo/show')) {
                 _this.rejectAppointment(details);
-              }
-              else {
+              } else {
                 _this.router.navigate(['/clientvideo/show', details.sessionId, name, res.sessionId, details.clinicianId]);
               }
             }
           });
         });
-      })
+      });
     });
   }
 

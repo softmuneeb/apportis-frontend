@@ -19,22 +19,22 @@ import { FamilyService } from '../family.service';
 })
 export class FamilyComponent implements OnInit {
 
-  title: string = this.orgSpecificPipe.transform("NewFamily");
+  title: string = this.orgSpecificPipe.transform('NewFamily');
   familyInfo: UserInfo = new UserInfo();
   relationList: any = [];
   clientList: any[] = [];
   emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-  isEdit: boolean = false;
+  isEdit = false;
   public clientRelation: any[] = [];
-  public patientName: string = '';
-  public clinicId: number = 0;
+  public patientName = '';
+  public clinicId = 0;
   details: any[] = [];
   familyUserId: any;
   public clinicList: ClinicInfo[];
-  userNameBtnLabel: string = this.orgSpecificPipe.transform("VerifyAvailability");
+  userNameBtnLabel: string = this.orgSpecificPipe.transform('VerifyAvailability');
   countryPhCodeList: any[] = [];
   btnColorFlag: string = Constants.VerifyUserName;
-  isShowBtn: boolean = false;
+  isShowBtn = false;
 
   constructor(private orgSpecificPipe: TranslateOrgSpecificPipe
     , private router: Router
@@ -48,8 +48,8 @@ export class FamilyComponent implements OnInit {
     , private tel: TelPipe) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("Families") +" | "+this.orgSpecificPipe.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform('Families') + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
     this.getCountryCodeList();
     this.getClinicList();
     this.getRelationList();
@@ -60,30 +60,27 @@ export class FamilyComponent implements OnInit {
         this.isEdit = true;
         this.familyUserId = param['userid'];
         this.getFamilyInfo(param['userid']);
-      }
-      else{
+      } else {
         this.isShowBtn = true;
       }
     });
   }
 
-
   getClinicList() {
     this.adminService.getClinicList().subscribe(
       (data: any) => {
         this.clinicList = data;
-      })
+      });
   }
 
-  getCountryCodeList(){
+  getCountryCodeList() {
     this.userService.getCountryCodeList().subscribe((data: any) => {
-      if(data.length){
+      if (data.length) {
         this.countryPhCodeList = data;
         this.familyInfo.countryCodeId = data[0].codeId;
       }
-    })
+    });
   }
-
 
   getRelationList() {
     this.userService.getRelationList().subscribe((list: any) => {
@@ -98,50 +95,48 @@ export class FamilyComponent implements OnInit {
   }
 
   saveFamily() {
-    if(this.familyInfo.userName.trim().length>0){
+    if (this.familyInfo.userName.trim().length > 0) {
       this.familyInfo.userName = this.familyInfo.userName.trim();
-    if (this.familyInfo.clinicsNotinAppuser != undefined && this.familyInfo.clinicsNotinAppuser.length > 0) {
-      this.familyInfo.clinicsNotinAppuser.forEach(element => {
-        this.familyInfo.clinics.push(element);
-      });
-    }
-    if (this.familyInfo.phone != null && this.familyInfo.phone != undefined) {
-      let ph = this.familyInfo.phone;
-      ph = ph.split('-').join('');
-      this.familyInfo.phone = ph;
-    }
-    this.familyInfo.relationDetail = this.clientRelation;
-    this.familyService.createFamily(this.familyInfo).subscribe(
-      (data: any) => {
-        if (data == this.orgSpecificPipe.transform("Success")) {
-          this.notifier.notify('success', this.orgSpecificPipe.transform("FamilyInformationSavedMessage"))
-          this.router.navigate(["/app/family/list"])
-        }
-        else {
-          this.notifier.notify('error', this.orgSpecificPipe.transform("UsernameAlreadyExists"));
-        }
-      });
+      if (this.familyInfo.clinicsNotinAppuser != undefined && this.familyInfo.clinicsNotinAppuser.length > 0) {
+        this.familyInfo.clinicsNotinAppuser.forEach(element => {
+          this.familyInfo.clinics.push(element);
+        });
+      }
+      if (this.familyInfo.phone != null && this.familyInfo.phone != undefined) {
+        let ph = this.familyInfo.phone;
+        ph = ph.split('-').join('');
+        this.familyInfo.phone = ph;
+      }
+      this.familyInfo.relationDetail = this.clientRelation;
+      this.familyService.createFamily(this.familyInfo).subscribe(
+        (data: any) => {
+          if (data == this.orgSpecificPipe.transform('Success')) {
+            this.notifier.notify('success', this.orgSpecificPipe.transform('FamilyInformationSavedMessage'));
+            this.router.navigate(['/app/family/list']);
+          } else {
+            this.notifier.notify('error', this.orgSpecificPipe.transform('UsernameAlreadyExists'));
+          }
+        });
     }
   }
 
 
   addClientRelation() {
-    let names: any = [];
-    let nameDisp;
+    const names: any = [];
+    // let nameDisp;
     for (let i = 0; i < this.familyInfo.family_clients.length; i++) {
-      let dup = this.clientRelation.filter(obj => {
+      const dup = this.clientRelation.filter(obj => {
         if (obj.client == this.familyInfo.family_clients[i]) {
-          names.push(obj.userName)
+          names.push(obj.userName);
         }
       });
     }
     if (names.length) {
-      this.notifier.notify('error', this.orgSpecificPipe.transform("DuplicateClientRelationErr") + ' ' + names.join(', '));
-    }
-    else {
-      let relation = this.relationList.filter(obj => obj.codeId == this.familyInfo.relation);
+      this.notifier.notify('error', this.orgSpecificPipe.transform('DuplicateClientRelationErr') + ' ' + names.join(', '));
+    } else {
+      const relation = this.relationList.filter(obj => obj.codeId == this.familyInfo.relation);
       for (let i = 0; i < this.familyInfo.family_clients.length; i++) {
-        let client = this.clientList.filter(obj => obj.patientId == this.familyInfo.family_clients[i]);
+        const client = this.clientList.filter(obj => obj.patientId == this.familyInfo.family_clients[i]);
         this.clientRelation.push({
           id: this.clientRelation.length + 1,
           client: client[0].patientId,
@@ -153,30 +148,27 @@ export class FamilyComponent implements OnInit {
       this.familyInfo.relation = null;
       this.familyInfo.family_clients = null;
     }
-
   }
-
 
   removeRelation(i: any) {
     if (this.clientRelation.length) {
       this.clientRelation.splice(i, 1);
     }
-
   }
 
   getFamilyInfo(id: number) {
     if (id > 0) {
-      this.title = this.orgSpecificPipe.transform("EditFamily");
+      this.title = this.orgSpecificPipe.transform('EditFamily');
     }
-
     this.familyService.getFamilyUserInfo(id).subscribe(
       (data: any) => {
         this.familyInfo.firstName = data.firstName;
         this.familyInfo.lastName = data.lastName;
         this.familyInfo.userName = data.userName;
         this.familyInfo.email = data.email;
-        if(data.countryCodeId > 0)
+        if (data.countryCodeId > 0) {
           this.familyInfo.countryCodeId = data.countryCodeId;
+        }
         this.familyInfo.phone = this.tel.transform(data.phone);
         this.familyInfo.clinics = data.clinics;
         this.familyInfo.clinicsNotinAppuser = data.clinicsNotinAppuser;
@@ -184,36 +176,35 @@ export class FamilyComponent implements OnInit {
         this.familyInfo.relationDetail = data.relationDetail;
         this.clientRelation = data.relationDetail;
       }
-    )
+    );
   }
 
   onVerifyUsername() {
-    if (this.familyInfo.userName && this.familyInfo.userName.trim() != "") {
+    if (this.familyInfo.userName && this.familyInfo.userName.trim() != '') {
       this.userService.verifyUserName(this.familyInfo.userName.trim()).subscribe((data: any) => {
         if (data == true) {
-          this.userNameBtnLabel = this.orgSpecificPipe.transform("InvalidUsername");
+          this.userNameBtnLabel = this.orgSpecificPipe.transform('InvalidUsername');
           this.btnColorFlag = Constants.InvalidUserName;
-        }
-        else {
-          this.userNameBtnLabel = this.orgSpecificPipe.transform("ValidUserName");
+        } else {
+          this.userNameBtnLabel = this.orgSpecificPipe.transform('ValidUserName');
           this.btnColorFlag = Constants.ValidUserName;
         }
-      })
+      });
     }
   }
 
   onSuggestUsername() {
-    if (this.familyInfo.firstName && this.familyInfo.firstName.trim() != "" && this.familyInfo.lastName && this.familyInfo.lastName.trim() != "") {
+    if (this.familyInfo.firstName && this.familyInfo.firstName.trim() != '' && this.familyInfo.lastName && this.familyInfo.lastName.trim() != '') {
       this.userService.getSuggestedUsername(this.familyInfo.firstName.trim(), this.familyInfo.lastName.trim()).subscribe((data: any) => {
         this.familyInfo.userName = data.username;
-      })
+      });
     }
   }
 
-onUsernameChange(value){
-  this.btnColorFlag = Constants.VerifyUserName;
-  this.userNameBtnLabel = this.orgSpecificPipe.transform("VerifyAvailability");
-  this.familyInfo.userName = value.replace(/\s/g, "");
-}
+  onUsernameChange(value) {
+    this.btnColorFlag = Constants.VerifyUserName;
+    this.userNameBtnLabel = this.orgSpecificPipe.transform('VerifyAvailability');
+    this.familyInfo.userName = value.replace(/\s/g, '');
+  }
 
 }

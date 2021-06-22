@@ -20,8 +20,8 @@ export class CallInvitationComponent implements OnInit {
       if (param['token']) {
         this.token = param['token'];
         this.userService.getToken(this.token).subscribe((data: any) => {
-          this.router.navigate(["clientvideo/show/" + data.token]);
-        })
+          this.router.navigate(['clientvideo/show/' + data.token]);
+        });
       }
     });
   }

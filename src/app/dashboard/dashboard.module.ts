@@ -21,7 +21,7 @@ import { SocialworkerdashboardComponent } from './socialworkerdashboard/socialwo
     declarations: [
         DashboardComponent,
         ClinicianDashboardComponent,
-        PatientDashboardComponent, 
+        PatientDashboardComponent,
         OrganizationAdminDashboardComponent,
         AnnouncementDisplayComponent,
         ClinicAdminDashboardComponent,

@@ -13,7 +13,7 @@ export class CountyEmergencyInfoService {
 
 
   deleteCountyEmergencyInfo(countyEmId: number) {
-    return this.http.delete(this.baseUrl + "/resources/county-emergency/delete?countyEmId=" + countyEmId);
+    return this.http.delete(this.baseUrl + '/resources/county-emergency/delete?countyEmId=' + countyEmId);
 
   }
   SaveCountyEmergencyInfo(CountyEmergencyInfo) {
@@ -24,7 +24,7 @@ export class CountyEmergencyInfoService {
 
   getcountyEmergencyDetailsByid(countyEmId) {
 
-    return this.http.get(this.baseUrl + "/resources/county-emergency/details?countyEmId=" + countyEmId);
+    return this.http.get(this.baseUrl + '/resources/county-emergency/details?countyEmId=' + countyEmId);
 
   }
 

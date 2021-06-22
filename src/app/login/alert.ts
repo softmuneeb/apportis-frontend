@@ -1,9 +1,9 @@
 export class Alert {
-    type: AlertType
-    param?: string
-    message: string
+    type: AlertType;
+    param?: string;
+    message: string;
 }
 
-export enum AlertType{
+export enum AlertType {
     danger, success
 }

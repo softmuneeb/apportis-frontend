@@ -12,13 +12,12 @@ export class ClinicAdminGuard implements CanActivate {
   canActivate(
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
-      if (this.userService.getAuthToken()) {
-        if (this.userService.getRole() == Constants.Cliadmin) {
-          return true;
-        }
+    if (this.userService.getAuthToken()) {
+      if (this.userService.getRole() == Constants.Cliadmin) {
+        return true;
       }
-      this.router.navigate(["/app"]);
-      return false;
+    }
+    this.router.navigate(['/app']);
+    return false;
   }
-  
 }

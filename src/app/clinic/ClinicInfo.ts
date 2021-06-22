@@ -1,4 +1,4 @@
-import { AddressInfo } from "../user/AddressInfo";
+import { AddressInfo } from '../user/AddressInfo';
 
 export class ClinicInfo {
     clinicId: number;
@@ -7,7 +7,7 @@ export class ClinicInfo {
     address_id: number;
     clinicImgId: string;
     address: AddressInfo;
-    AppointmentTypes: number [];
+    AppointmentTypes: number[];
     isClientAppointmentBook: boolean;
     timeZone: string;
     scheduleId: number;

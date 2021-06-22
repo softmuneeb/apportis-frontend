@@ -7,8 +7,8 @@ import { AnnouncementInfo } from './announcementInfo';
   providedIn: 'root'
 })
 export class AnnouncementService {
-  
-  private apiUrl = environment.apibaseUrl + "/announcement"
+
+  private apiUrl = environment.apibaseUrl + '/announcement';
 
   constructor(private http: HttpClient) { }
 
@@ -21,20 +21,17 @@ export class AnnouncementService {
   }
 
   getAnnouncement(id: number) {
-    return this.http.get(this.apiUrl + "/" + id);
+    return this.http.get(this.apiUrl + '/' + id);
   }
 
   deleteAnnouncement(id: number) {
-    return this.http.delete(this.apiUrl + "/?announcementid=" + id);
+    return this.http.delete(this.apiUrl + '/?announcementid=' + id);
   }
-saveAnnouncementImages(announcementImageFile){
-  const FileDetails = new FormData();
-  FileDetails.append('resourceFile', announcementImageFile);
-  return this.http.post(this.apiUrl + "/saveAnnouncementImages", FileDetails);
 
-
-
-}
-
+  saveAnnouncementImages(announcementImageFile) {
+    const FileDetails = new FormData();
+    FileDetails.append('resourceFile', announcementImageFile);
+    return this.http.post(this.apiUrl + '/saveAnnouncementImages', FileDetails);
+  }
 
 }

@@ -13,7 +13,7 @@ import { waitingRoomroutes } from './waiting-room.routing';
     ApportisCommonModule,
     RouterModule.forChild(waitingRoomroutes),
     FormsModule,
-    ReactiveFormsModule,   
+    ReactiveFormsModule,
     NgbModule,
     NgxPaginationModule
   ],

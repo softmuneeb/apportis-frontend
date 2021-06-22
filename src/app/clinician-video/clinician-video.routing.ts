@@ -16,5 +16,5 @@ export const videoRoutes: Routes = [
     { path: 'participantprofile/:id', component: ParticipantProfileComponent },
     { path: 'editparticipantprofile/:id/:type', component: EditParticipantProfileComponent }
 
-]
+];
 

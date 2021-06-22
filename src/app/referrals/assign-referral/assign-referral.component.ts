@@ -15,7 +15,7 @@ import { ReferralService } from '../referral.service';
 export class AssignReferralComponent implements OnInit {
 
   @Input() public data;
-  clinicId: number = 0;
+  clinicId = 0;
   clinicians: number[];
   clinicList: any[] = [];
   clinicianList: any[] = [];
@@ -42,7 +42,7 @@ export class AssignReferralComponent implements OnInit {
           this.clinicId = this.clinicList[0].clinicId;
           this.getClinicianList(this.clinicId);
         }
-      })
+      });
   }
 
   getClinicianList(clinicId) {
@@ -54,10 +54,13 @@ export class AssignReferralComponent implements OnInit {
   }
 
   onSubmit() {
-    let assigndata = { clinicianId: this.clinicians, referralId: this.data.referral_id, clientName: this.data.firstName + " " + this.data.lastName}
+    const assigndata = {
+      clinicianId: this.clinicians, referralId: this.data.referral_id,
+      clientName: this.data.firstName + ' ' + this.data.lastName
+    };
     this.referralservice.saveAssignedData(assigndata).subscribe((info: any) => {
       if (info) {
-        this.notifier.notify("success", this.orgSpecificPipe.transform("AssignedSuccess"));
+        this.notifier.notify('success', this.orgSpecificPipe.transform('AssignedSuccess'));
         this.closeModal();
       }
     });

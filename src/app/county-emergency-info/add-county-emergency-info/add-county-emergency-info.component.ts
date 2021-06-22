@@ -4,10 +4,8 @@ import { NgbActiveModal, NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
 import { AppointmentService } from 'src/app/appointment/appointment.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-import { ResourcesService } from 'src/app/resources/resources.service';
-import { UserService } from 'src/app/user/user.service';
 import { CountyEmergencyInfoService } from '../county-emergency-info.service';
-import { countyemergencyinfo } from '../countyemergencyinfo';
+import { Countyemergencyinfo } from '../countyemergencyinfo';
 
 @Component({
   selector: 'app-add-county-emergency-info',
@@ -16,9 +14,9 @@ import { countyemergencyinfo } from '../countyemergencyinfo';
 })
 export class AddCountyEmergencyInfoComponent implements OnInit {
   @Input() public id;
-  is_edit: boolean = false;
-  Heading: string = this.orgSpecificPipe.transform("AddCountyEmergencyInfo");
-  countyEmergencyInformation = new countyemergencyinfo;
+  is_edit = false;
+  Heading = this.orgSpecificPipe.transform('AddCountyEmergencyInfo');
+  countyEmergencyInformation = new Countyemergencyinfo;
   caseCountyList: any[] = [];
   constructor(
     public activeModal: NgbActiveModal,
@@ -31,11 +29,10 @@ export class AddCountyEmergencyInfoComponent implements OnInit {
   ngOnInit() {
 
     if (this.id != null) {
-      this.Heading = this.orgSpecificPipe.transform("EditCountyEmergencyInfo");
+      this.Heading = this.orgSpecificPipe.transform('EditCountyEmergencyInfo');
       this.is_edit = true;
       this.getCaseCountyList();
-    }
-    else {
+    } else {
       this.getCaseCountyList();
     }
   }
@@ -47,7 +44,7 @@ export class AddCountyEmergencyInfoComponent implements OnInit {
           this.getdetails();
         }
       }
-    )
+    );
   }
 
 
@@ -65,12 +62,12 @@ export class AddCountyEmergencyInfoComponent implements OnInit {
   saveCountyEmergencyInfo() {
     this.countyEmergencyservice.SaveCountyEmergencyInfo(this.countyEmergencyInformation).subscribe(
       (data: any) => {
-        this.notifier.notify('success', this.orgSpecificPipe.transform("CountyEmergencyInfoSaved"));
+        this.notifier.notify('success', this.orgSpecificPipe.transform('CountyEmergencyInfoSaved'));
         this.closeModal();
       }
     );
   }
-  
+
   closeModal() {
     this.activeModal.close('Modal Closed');
   }

@@ -21,7 +21,7 @@ declare var $: any;
 })
 export class ReportComponent implements OnInit {
   public currentpage: any;
-  public showDate: boolean = true;
+  public showDate = true;
   public barChartOptions: ChartOptions = {
     responsive: true,
     legend: {
@@ -48,12 +48,12 @@ export class ReportComponent implements OnInit {
   apptTypeReport: string;
   reporttypes: ReportTypeConstants;
   appUserdata: any;
-  isSysAdmin: boolean = true;
+  isSysAdmin = true;
   orgList: any[] = [];
   ExcelHeading: string;
-  showUserTable: boolean = false;
-  showAppointmentReport: boolean = false;
-  showAppointmentStatus: boolean = false;
+  showUserTable = false;
+  showAppointmentReport = false;
+  showAppointmentStatus = false;
 
   constructor(private adminService: AdminService,
     private reportService: ReportService,
@@ -65,8 +65,8 @@ export class ReportComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("Reports") + " | " + this.orgSpecificPipe.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform('Reports') + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
     this.endDate.setDate(this.endDate.getDate() + 1);
     this.reporttypes = new ReportTypeConstants();
     this.apptTypeReport = this.reporttypes.type_appointmenttype;
@@ -79,7 +79,7 @@ export class ReportComponent implements OnInit {
     this.reportService.getOrganizationList().subscribe(
       (data: any) => {
         this.orgList = data;
-      })
+      });
   }
 
   getuserDetails() {
@@ -88,8 +88,7 @@ export class ReportComponent implements OnInit {
         this.appUserdata = info;
         if (info.roles[0] == Role.SysAdmin) {
           this.isSysAdmin = true;
-        }
-        else {
+        } else {
           this.isSysAdmin = false;
           this.getClinicList();
         }
@@ -102,7 +101,7 @@ export class ReportComponent implements OnInit {
       (data: any) => {
         this.clinicList = data;
       }
-    )
+    );
   }
 
   getReportTypeList() {
@@ -110,93 +109,89 @@ export class ReportComponent implements OnInit {
       (data: any) => {
         data.forEach(element => {
           element = this.orgSpecificPipe.transform(element);
-          if(element == this.reporttypes.type_InactiveLogin){
-            element =this.reporttypes.InactiveLoginDays;
+          if (element == this.reporttypes.type_InactiveLogin) {
+            element = this.reporttypes.InactiveLoginDays;
           }
           this.reportTypeList.push(element);
         });
-      })
+      });
   }
 
   getAppointmentReport(data) {
     this.reportService.getAppoinmentDetailReport(data).subscribe(
-      (data: any) => {
-        this.reportData = data;
+      (info: any) => {
+        this.reportData = info;
         if (this.reportData.chartLabels.length > 2) {
           for (let i = 0; i < this.reportData.chartLabels.length; i++) {
             if (this.reportData.chartLabels[i].length > 25) {
-              this.reportData.chartLabels[i] = this.reportData.chartLabels[i].substring(0, 25) + ".....";
+              this.reportData.chartLabels[i] = this.reportData.chartLabels[i].substring(0, 25) + '.....';
             }
           }
         }
         this.barChartData = this.reportData.data;
         this.barChartLabels = this.reportData.chartLabels;
-      })
+      });
   }
 
   getAppointmentTypeReport(data) {
     this.reportService.getAppoinmentTypeReport(data).subscribe(
-      (data: any) => {
-        this.reportData = data;
+      (info: any) => {
+        this.reportData = info;
         this.barChartData = this.reportData.data;
         this.barChartLabels = this.reportData.chartLabels;
-      })
+      });
   }
 
   getWaitingRoomReport(data) {
     this.reportService.getWaitingRoomReport(data).subscribe(
-      (data: any) => {
-        this.reportData = data;
-      })
+      (info: any) => {
+        this.reportData = info;
+      });
   }
 
 
   getClientReport(data) {
     this.reportService.getClientReport(data).subscribe(
-      (data: any) => {
-        this.reportData = data;
+      (info: any) => {
+        this.reportData = info;
         if (this.reportData.chartLabels.length > 2) {
           for (let i = 0; i < this.reportData.chartLabels.length; i++) {
             if (this.reportData.chartLabels[i].length > 25) {
-              this.reportData.chartLabels[i] = this.reportData.chartLabels[i].substring(0, 25) + ".....";
+              this.reportData.chartLabels[i] = this.reportData.chartLabels[i].substring(0, 25) + '.....';
             }
           }
         }
         this.barChartData = this.reportData.data;
         this.barChartLabels = this.reportData.chartLabels;
-      })
+      });
   }
 
   getActiveUserReport(data) {
     this.reportService.getActiveUserReport(data).subscribe(
-      (data: any) => {
-        this.reportData = data;
+      (info: any) => {
+        this.reportData = info;
       });
   }
 
   getInActiveLogin(data) {
     this.reportService.getInActiveLogin(data).subscribe(
-      (data: any) => {
-        this.reportData = data;
-      })
+      (info: any) => {
+        this.reportData = info;
+      });
   }
 
   onSubmit() {
     if (this.showDate) {
       if (this.startDate == null) {
-        this.notifier.notify('error', this.orgSpecificPipe.transform("EnterFromDate"));
-      }
-      else if (this.endDate == null) {
-        this.notifier.notify('error', this.orgSpecificPipe.transform("EnterToDate"));
-      }
-      else if (this.startDate > this.endDate) {
-        this.notifier.notify('error', this.orgSpecificPipe.transform("ToDateMustBeGreater"));
-      }
-      else {
+        this.notifier.notify('error', this.orgSpecificPipe.transform('EnterFromDate'));
+      } else if (this.endDate == null) {
+        this.notifier.notify('error', this.orgSpecificPipe.transform('EnterToDate'));
+      } else if (this.startDate > this.endDate) {
+        this.notifier.notify('error', this.orgSpecificPipe.transform('ToDateMustBeGreater'));
+      } else {
         this.submitReport();
       }
-    }
-    else {
+    } else {
       this.submitReport();
     }
   }
@@ -206,49 +201,41 @@ export class ReportComponent implements OnInit {
     this.data.toDate = this.endDate;
     if (!this.isSysAdmin) {
       this.data.clinicIds = this.clinicIds;
-    }
-    else {
+    } else {
       this.data.orgIds = this.clinicIds;
     }
     if (this.reportType == this.reporttypes.type_appointment) {
       this.getAppointmentReport(this.data);
-    }
-    else if (this.reportType == this.reporttypes.type_appointmenttype) {
+    } else if (this.reportType == this.reporttypes.type_appointmenttype) {
       this.data.clinicId = this.clinicId;
-      this.getAppointmentTypeReport(this.data)
-    }
-    else if (this.reportType == this.reporttypes.type_client || this.reportType == this.reporttypes.type_participant || this.reportType == this.reporttypes.type_students) {
+      this.getAppointmentTypeReport(this.data);
+    } else if (this.reportType == this.reporttypes.type_client ||
+      this.reportType == this.reporttypes.type_participant ||
+      this.reportType == this.reporttypes.type_students) {
       this.getClientReport(this.data);
-    }
-    else if (this.reportType == this.reporttypes.type_WaitingRoomCases) {
+    } else if (this.reportType == this.reporttypes.type_WaitingRoomCases) {
       this.getWaitingRoomReport(this.data);
-    }
-    else if (this.reportType == this.reporttypes.type_ActiveUsers) {
+    } else if (this.reportType == this.reporttypes.type_ActiveUsers) {
       this.getActiveUserReport(this.data);
       this.showUserTable = true;
-    }
-    else if (this.reportType == this.reporttypes.type_NewUsersOnboarded) {
+    } else if (this.reportType == this.reporttypes.type_NewUsersOnboarded) {
       this.data.isdateCheck = true;
       this.getActiveUserReport(this.data);
       this.showUserTable = true;
 
-    }
-    else if (this.reportType == this.reporttypes.InactiveLoginDays) {
+    } else if (this.reportType == this.reporttypes.InactiveLoginDays) {
       this.getInActiveLogin(this.data);
       this.showUserTable = true;
 
-    }
-    else if (this.reportType == this.reporttypes.type_ActiveSessions) {
+    } else if (this.reportType == this.reporttypes.type_ActiveSessions) {
       this.getActiveSessionsReport(this.data);
       this.showUserTable = true;
-    }
-    else if (this.reportType == this.reporttypes.type_ActiveAppointment) {
+    } else if (this.reportType == this.reporttypes.type_ActiveAppointment) {
       this.getActiveAppointment(this.data);
       this.showAppointmentReport = true;
       this.showAppointmentStatus = false;
 
-    }
-    else if (this.reportType == this.reporttypes.type_AppointmentSummary) {
+    } else if (this.reportType == this.reporttypes.type_AppointmentSummary) {
       this.getActiveAppointmentHistory(this.data);
       this.showAppointmentStatus = true;
       this.showAppointmentReport = true;
@@ -257,50 +244,51 @@ export class ReportComponent implements OnInit {
 
   getActiveSessionsReport(data) {
     this.reportService.getActiveSessionsReport(data).subscribe(
-      (data: any) => {
-        this.reportData = data;
-      })
+      (info: any) => {
+        this.reportData = info;
+      });
   }
   getActiveAppointment(data) {
     this.reportService.getActiveAppointment(data).subscribe(
-      (data: any) => {
-        this.reportData = data;
-      })
+      (info: any) => {
+        this.reportData = info;
+      });
   }
   getActiveAppointmentHistory(data) {
     this.reportService.getAppointmentHistory(data).subscribe(
-      (data: any) => {
-        this.reportData = data;
-      })
+      (info: any) => {
+        this.reportData = info;
+      });
   }
 
 
 
   onTextChange(event) {
-    var todayDate = new Date();
-    this.ExcelHeading = event + " " + this.orgSpecificPipe.transform("Report")
+    const todayDate = new Date();
+    this.ExcelHeading = event + ' ' + this.orgSpecificPipe.transform('Report');
     this.clinicIds = null;
     this.clinicId = null;
     this.reportData = null;
     this.showUserTable = false;
     this.showAppointmentReport = false;
     this.showAppointmentStatus = false;
-    this.startDate = todayDate
+    this.startDate = todayDate;
     this.endDate = todayDate;
     this.endDate.setDate(this.endDate.getDate() + 1);
     this.startDate.setDate(this.endDate.getDate() - 1);
 
-    if ((event == this.reporttypes.type_ActiveUsers || event == this.reporttypes.type_ActiveSessions || event == this.reporttypes.InactiveLoginDays || event == this.reporttypes.type_ActiveAppointment) && this.isSysAdmin) {
+    if ((event == this.reporttypes.type_ActiveUsers || event == this.reporttypes.type_ActiveSessions ||
+      event == this.reporttypes.InactiveLoginDays || event == this.reporttypes.type_ActiveAppointment)
+      && this.isSysAdmin) {
       this.showDate = false;
-    }
-    else {
+    } else {
       this.showDate = true;
     }
   }
 
   exportXL(): void {
     let obj: any = {};
-    var newlist: any[] = [];
+    const newlist: any[] = [];
     if (this.reportData) {
       for (let i = 0; i < this.reportData.length; i++) {
 
@@ -312,47 +300,55 @@ export class ReportComponent implements OnInit {
             'Unattended': this.reportData[i].unattended ? this.reportData[i].unattended : 0,
             'Left': this.reportData[i].left ? this.reportData[i].left : 0,
 
-          }
-        }
-        else if (this.showUserTable) {
+          };
+        } else if (this.showUserTable) {
           obj = {
             'Organization': this.reportData[i].orgName,
             'Organizaation Admin': this.reportData[i].orgAdmin ? this.reportData[i].orgAdmin : 0,
-            'Clinic Admin': this.reportData[i].clinicAdmin ? this.reportData[i].clinicAdmin : (this.reportData[i].iscaa || this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
-            'Location Admin': this.reportData[i].locationAdmin ? this.reportData[i].locationAdmin : !this.reportData[i].iscaa ? "NA" : 0,
-            'School Admin': this.reportData[i].schoolAdmin ? this.reportData[i].schoolAdmin : (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
-            'Clinician': this.reportData[i].clinician ? this.reportData[i].clinician : (this.reportData[i].iscaa || this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
-            'Case Manager': this.reportData[i].caseManager ? this.reportData[i].caseManager : !this.reportData[i].iscaa ? "NA" : 0,
-            'Counselor': this.reportData[i].counselor ? this.reportData[i].counselor : (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
-            'Social Worker': this.reportData[i].socialWorker ? this.reportData[i].socialWorker : (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
-            'Client': this.reportData[i].client ? this.reportData[i].client : (this.reportData[i].iscaa || this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
-            'Participant': this.reportData[i].participant ? this.reportData[i].participant : !this.reportData[i].iscaa ? "NA" : 0,
-            'Student': this.reportData[i].student ? this.reportData[i].student : (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
-            'Staff': this.reportData[i].staff ? this.reportData[i].staff : (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
-            'Family': this.reportData[i].family ? this.reportData[i].family : (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? "NA" : 0,
-          }
-        }
-        else if (this.showAppointmentReport && !this.showAppointmentStatus) {
+            'Clinic Admin': this.reportData[i].clinicAdmin ? this.reportData[i].clinicAdmin :
+              (this.reportData[i].iscaa || this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+            'Location Admin': this.reportData[i].locationAdmin ? this.reportData[i].locationAdmin :
+              !this.reportData[i].iscaa ? 'NA' : 0,
+            'School Admin': this.reportData[i].schoolAdmin ? this.reportData[i].schoolAdmin :
+              (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+            'Clinician': this.reportData[i].clinician ? this.reportData[i].clinician :
+              (this.reportData[i].iscaa || this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+            'Case Manager': this.reportData[i].caseManager ? this.reportData[i].caseManager :
+              !this.reportData[i].iscaa ? 'NA' : 0,
+            'Counselor': this.reportData[i].counselor ? this.reportData[i].counselor : (this.reportData[i].iscaa ||
+              !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+            'Social Worker': this.reportData[i].socialWorker ? this.reportData[i].socialWorker :
+              (this.reportData[i].iscaa || !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+            'Client': this.reportData[i].client ? this.reportData[i].client : (this.reportData[i].iscaa ||
+              this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+            'Participant': this.reportData[i].participant ? this.reportData[i].participant : !this.reportData[i].iscaa ? 'NA' : 0,
+            'Student': this.reportData[i].student ? this.reportData[i].student : (this.reportData[i].iscaa ||
+              !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+            'Staff': this.reportData[i].staff ? this.reportData[i].staff : (this.reportData[i].iscaa ||
+              !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+            'Family': this.reportData[i].family ? this.reportData[i].family : (this.reportData[i].iscaa ||
+              !this.reportData[i].isHosPitalOrScholl) ? 'NA' : 0,
+          };
+        } else if (this.showAppointmentReport && !this.showAppointmentStatus) {
 
           obj = {
             'Organization': this.reportData[i].orgName,
-            'Clinic': this.reportData[i].clinicName ? this.reportData[i].clinicName : "",
+            'Clinic': this.reportData[i].clinicName ? this.reportData[i].clinicName : '',
             'Count': this.reportData[i].count ? this.reportData[i].count : 0,
 
-          }
+          };
 
-        }
-        else if (this.showAppointmentStatus && this.showAppointmentReport) {
+        } else if (this.showAppointmentStatus && this.showAppointmentReport) {
           obj = {
             'Organization': this.reportData[i].orgName,
-            'Clinic': this.reportData[i].clinicName ? this.reportData[i].clinicName : "",
+            'Clinic': this.reportData[i].clinicName ? this.reportData[i].clinicName : '',
             'Total': this.reportData[i].count ? this.reportData[i].count : 0,
             'Active': this.reportData[i].active ? this.reportData[i].active : 0,
             'Auto Cancelled': this.reportData[i].autoCancelled ? this.reportData[i].autoCancelled : 0,
             'Cancelled': this.reportData[i].cancelled ? this.reportData[i].cancelled : 0,
             'Completed': this.reportData[i].completed ? this.reportData[i].completed : 0,
             'Call Disconnected': this.reportData[i].disConnected ? this.reportData[i].disConnected : 0,
-          }
+          };
 
         }
         newlist.push(obj);

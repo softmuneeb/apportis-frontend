@@ -22,8 +22,8 @@ export class ApportisCalendarComponent implements OnInit, OnChanges {
     sortedDates: CalendarDate[] = [];
     private selectedDate: CalendarDate;
 
-    @Input() dateSelected: CalendarDate;;
-    @Output() onSelectDate = new EventEmitter<Date>();
+    @Input() dateSelected: CalendarDate;
+    @Output() selectEvent = new EventEmitter<Date>();
 
     constructor() { }
 
@@ -51,8 +51,7 @@ export class ApportisCalendarComponent implements OnInit, OnChanges {
     isSelected(date: moment.Moment): boolean {
         if (this.dateSelected) {
             return moment(date).isSame(this.dateSelected.mDate, 'day');
-        }
-        else {
+        } else {
             return false;
         }
     }
@@ -67,7 +66,7 @@ export class ApportisCalendarComponent implements OnInit, OnChanges {
         }
         this.selectedDate = date;
         date.selected = true;
-        this.onSelectDate.emit(date.mDate.toDate());
+        this.selectEvent.emit(date.mDate.toDate());
     }
 
     // actions from calendar

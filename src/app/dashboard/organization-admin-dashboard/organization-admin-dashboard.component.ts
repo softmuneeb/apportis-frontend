@@ -23,6 +23,6 @@ export class OrganizationAdminDashboardComponent implements OnInit {
       (data: any) => {
         this.announcementList = data;
       }
-    )
+    );
   }
 }

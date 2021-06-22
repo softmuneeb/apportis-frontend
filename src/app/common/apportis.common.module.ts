@@ -9,7 +9,7 @@ import { CheckBoxModule, ButtonModule } from '@syncfusion/ej2-angular-buttons';
 import { NumericTextBoxModule } from '@syncfusion/ej2-angular-inputs';
 import { MultiSelectAllModule } from '@syncfusion/ej2-angular-dropdowns';
 import { DropDownListModule } from '@syncfusion/ej2-angular-dropdowns';
-import { MultiSelectDropdownComponent } from './multi-select-dropdown/multi-select-dropdown.component'
+import { MultiSelectDropdownComponent } from './multi-select-dropdown/multi-select-dropdown.component';
 import { MultiSelectValidator } from './multi-select-validator';
 import { CommonSubscriberComponent } from './common-tokbox/common-subscriber/common-subscriber.component';
 import { ApportisCalendarComponent } from './calendar/apportis.calendar.component';

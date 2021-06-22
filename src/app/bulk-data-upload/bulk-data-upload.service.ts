@@ -14,34 +14,34 @@ export class BulkDataUploadService {
   constructor(private http: HttpClient, public datepipe: DatePipe) { }
 
   getuserRolelist() {
-    return this.http.get(this.baseUrl + "/bulkUpload/getUserRoleList");
+    return this.http.get(this.baseUrl + '/bulkUpload/getUserRoleList');
 
   }
   getUplaodDetails() {
-    return this.http.get(this.baseUrl + "/bulkUpload/list");
+    return this.http.get(this.baseUrl + '/bulkUpload/list');
 
   }
   RefreshCurrentRow(processRequestId) {
-    return this.http.get(this.baseUrl + "/bulkUpload/refresh?processRequestId="+ processRequestId);
+    return this.http.get(this.baseUrl + '/bulkUpload/refresh?processRequestId=' + processRequestId);
   }
   DownloadSample(roleId) {
-    return this.http.get(this.baseUrl + "/bulkUpload/download?roleId="+roleId,{
-      reportProgress:true,
-      responseType:'blob'
+    return this.http.get(this.baseUrl + '/bulkUpload/download?roleId=' + roleId, {
+      reportProgress: true,
+      responseType: 'blob'
     });
 
   }
 
 
-  uploadBulkData(uploadFor,docUrl,selectedFile) {
+  uploadBulkData(uploadFor, docUrl, selectedFile) {
 
-    //convert Formdata format
+    // convert Formdata format
     const details = new FormData();
     details.append('uploadFor', uploadFor);
     details.append('fileUrl', docUrl);
     details.append('selectedFile', selectedFile);
 
-    return this.http.post(this.baseUrl + "/bulkUpload/upload", details);
+    return this.http.post(this.baseUrl + '/bulkUpload/upload', details);
 
   }
 

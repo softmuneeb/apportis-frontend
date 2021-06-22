@@ -10,11 +10,11 @@ export class WaitingRoomService {
   constructor(private http: HttpClient) { }
 
   getpatientList(WaitingRoomLevelType) {
-    return this.http.get(this.baseUrl + "/waitingRoom/waitingroom-info?waitingRoomType=" + WaitingRoomLevelType);
+    return this.http.get(this.baseUrl + '/waitingRoom/waitingroom-info?waitingRoomType=' + WaitingRoomLevelType);
   }
 
   getPatientCount(waitingRoomType) {
-    return this.http.get(this.baseUrl + "/waitingRoom/queue-size?waitingRoomType=" + waitingRoomType);
+    return this.http.get(this.baseUrl + '/waitingRoom/queue-size?waitingRoomType=' + waitingRoomType);
   }
 
   UpdateStartTime(waitingRoomId) {
@@ -29,18 +29,19 @@ export class WaitingRoomService {
     });
   }
 
-  //Reconnect
+  // Reconnect
 
   GetHoldingCalls() {
-    return this.http.get(this.baseUrl + "/waitingRoom/holdingCall");
+    return this.http.get(this.baseUrl + '/waitingRoom/holdingCall');
   }
 
   getDbSessionId(waitingRoomId = 0, appointmentId = 0) {
     return new Promise<number>((resolve, reject) => {
-      this.http.get(this.baseUrl + "/waitingRoom/get/sessionId?waitingRoomId=" + waitingRoomId + "&appointmentId=" + appointmentId).subscribe((data: number) => {
+      this.http.get(this.baseUrl + '/waitingRoom/get/sessionId?waitingRoomId=' + waitingRoomId
+       + '&appointmentId=' + appointmentId).subscribe((data: number) => {
         resolve(data);
       });
-    })
+    });
   }
 
 }

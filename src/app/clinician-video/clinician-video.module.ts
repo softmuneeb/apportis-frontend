@@ -1,13 +1,13 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatExpansionModule } from '@angular/material/expansion';
-import { MatFormFieldModule } from '@angular/material/form-field'
-import { MatDividerModule } from '@angular/material/divider'
-import { MatDialogModule } from '@angular/material/dialog'
-import { MatIconModule } from '@angular/material/icon'
-import { MatTableModule } from '@angular/material/table'
-import { MatCheckboxModule } from '@angular/material/checkbox'
-import { MatSidenavModule } from '@angular/material/sidenav'
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatDividerModule } from '@angular/material/divider';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTableModule } from '@angular/material/table';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatSidenavModule } from '@angular/material/sidenav';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatRadioModule } from '@angular/material/radio';
 import { ClinicianComponent } from './clinician/clinician.component';
@@ -19,7 +19,6 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { PatientRegistrationComponent } from './patient-registration/patient-registration.component';
 import { BookAppointmentComponent } from './book-appointment/book-appointment.component';
 import { AppointmentService } from '../appointment/appointment.service';
-import { MultipartyVideoModule } from '../multiparty-video/multiparty-video.module';
 import { InvitePopupComponent } from './invite-popup/invite-popup.component';
 import { CaseManagementVideoComponent } from './case-management-video/case-management-video.component';
 import { UserModule } from '../user/user.module';
@@ -58,7 +57,6 @@ import { RouterModule } from '@angular/router';
     NgbModule,
     MatDialogModule,
     MatIconModule,
-    MultipartyVideoModule,
     BsDatepickerModule.forRoot(),
     MyLibraryModule,
     MatTableModule,

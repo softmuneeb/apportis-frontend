@@ -20,15 +20,15 @@ export class ReferralListComponent implements OnInit {
 
   referralList: any[] = [];
   app_user_role: string;
-  isClinician: boolean = false;
+  isClinician = false;
   searchText: any;
-  isOrgAdmin: boolean = false;
+  isOrgAdmin = false;
   noRecordLabel: string;
   public currentpage: any;
   public direct_currentpage: any;
   public assigned_CurrentPage: any;
   modalOption: NgbModalOptions = {};
-  deleteConfirm: boolean = false;
+  deleteConfirm = false;
   itemTobeDeleted: any;
 
   constructor(
@@ -42,8 +42,8 @@ export class ReferralListComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("ReferralForm") + " | " + this.orgSpecificPipe.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform('ReferralForm') + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
     this.userInfo();
   }
 
@@ -58,17 +58,15 @@ export class ReferralListComponent implements OnInit {
   }
 
   getReferralList(type: string) {
-    this.searchText = "";
+    this.searchText = '';
     this.referralList = [];
     this.referralservice.getReferralList(type).subscribe((info: any) => {
       if (info) {
         if (info == 'No referal form') {
-          this.noRecordLabel = this.orgSpecificPipe.transform("NoReferalForm");
-        }
-        else if (info.length == 0) {
-          this.noRecordLabel = this.orgSpecificPipe.transform("NoRecordsFound");
-        }
-        else {
+          this.noRecordLabel = this.orgSpecificPipe.transform('NoReferalForm');
+        } else if (info.length == 0) {
+          this.noRecordLabel = this.orgSpecificPipe.transform('NoRecordsFound');
+        } else {
           this.referralList = info;
         }
       }
@@ -82,8 +80,9 @@ export class ReferralListComponent implements OnInit {
     this.modalOption.windowClass = 'invitestyle';
     const dialogRef = this.modalService.open(AddReferralComponent, this.modalOption);
     dialogRef.result.then((result) => {
-      if (result != 'Closed')
+      if (result != 'Closed') {
         this.getReferralList('ReferalList');
+      }
     });
   }
 
@@ -107,10 +106,10 @@ export class ReferralListComponent implements OnInit {
     this.referralservice.deleteReferralForm(this.itemTobeDeleted.referral_id).subscribe(
       (data: any) => {
         this.getReferralList('ReferalList');
-        this.notifier.notify('success', this.orgSpecificPipe.transform("ReferralFormDeletedMessage"))
+        this.notifier.notify('success', this.orgSpecificPipe.transform('ReferralFormDeletedMessage'));
         this.deleteConfirm = false;
       }
-    )
+    );
   }
 
   cancelDelete() {
@@ -118,7 +117,7 @@ export class ReferralListComponent implements OnInit {
   }
 
   viewReferral(referralId) {
-    this.router.navigate(["/app/referrals/view/", referralId]);
+    this.router.navigate(['/app/referrals/view/', referralId]);
   }
 
 

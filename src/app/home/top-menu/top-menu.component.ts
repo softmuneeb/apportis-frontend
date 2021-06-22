@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter, ViewChild, Input, ElementRef } from '@angular/core';
+import { Component, OnInit, Output, EventEmitter, ViewChild, Input, ElementRef, AfterViewInit, OnDestroy } from '@angular/core';
 import { UserInfo } from 'src/app/user/UserInfo';
 import { UserService } from 'src/app/user/user.service';
 import { Role } from 'src/app/common/role';
@@ -22,17 +22,17 @@ import { DeviceDetectorService } from 'ngx-device-detector';
   styleUrls: ['./top-menu.component.css'],
   providers: [PatientService]
 })
-export class TopMenuComponent implements OnInit {
+export class TopMenuComponent implements OnInit, OnDestroy, AfterViewInit {
 
   userInfo: UserInfo = new UserInfo();
   username: string;
   role: string;
   orgName: string;
-  is_client: boolean = false;
-  public isOrgSwitched: boolean = false;
-  public isReadyForEmergency: boolean = false;
-  public showHelp: boolean = false;
-  public isclinicianCheckIn: boolean = false;
+  is_client = false;
+  public isOrgSwitched = false;
+  public isReadyForEmergency = false;
+  public showHelp = false;
+  public isclinicianCheckIn = false;
   private patientId;
   private uniqueId;
   private patientLat;
@@ -44,40 +44,40 @@ export class TopMenuComponent implements OnInit {
   private clinicianId;
   private sessionId;
   profileImageUrl: any;
-  orgLogoImageUrl: string = '../../assets/logo.png';
-  public isHelpNowRequested: boolean = false;
-  is_university: boolean = false;
-  public secondShotDetailsavailable: boolean = false;
+  orgLogoImageUrl = '../../assets/logo.png';
+  public isHelpNowRequested = false;
+  is_university = false;
+  public secondShotDetailsavailable = false;
   secondShotdate: string;
   @Output() toggleSidebar: EventEmitter<any> = new EventEmitter<any>();
   @Output() userInfoLoaded: EventEmitter<any> = new EventEmitter<any>();
   @ViewChild('msgbox') msgbox: MsgBoxComponent;
   userOrganizationType: string;
-  is_hospital_organisation: boolean = true;
+  is_hospital_organisation = true;
   count: any;
-  is_count_available: boolean = false;
+  is_count_available = false;
   waitingRoomlevel: string;
   clinicianName: string;
   appt_date: any;
-  isClinician: boolean = false;
-  ClientLabel: string = Constants.Client;
-  ClinicianLabel: string = Constants.Clinician;
-  PatientLabel: string = Constants.Patient;
-  is_Caa: boolean = false;
-  is_CaseManagement: boolean = true;
+  isClinician = false;
+  ClientLabel = Constants.Client;
+  ClinicianLabel = Constants.Clinician;
+  PatientLabel = Constants.Patient;
+  is_Caa = false;
+  is_CaseManagement = true;
   logoHeight: any = 50;
   logoWidth: any = 130;
-  university_school: boolean = false;
+  university_school = false;
   ResourceFilePath: string;
   isReconnect = false;
   dbSessionId: string;
-  //timeout;
+  // timeout;
   isClinicianDisconnect = false;
-  isIos: boolean = false;
-  isEnableDonation: boolean = false;
+  isIos = false;
+  isEnableDonation = false;
   paymentUrl: any = null;
-  isSocialWorker: boolean = false;
-  is_criticalResponse: boolean = false;
+  isSocialWorker = false;
+  is_criticalResponse = false;
   allUserRoles: any[] = [];
   defaultRole: string;
   constructor(private userService: UserService
@@ -95,68 +95,59 @@ export class TopMenuComponent implements OnInit {
     private deviceService: DeviceDetectorService,
     private el: ElementRef) {
     this.element = el.nativeElement;
-
-
   }
-  //Flyout
-  title: string = 'Switch Role';
-  isHideTitle: boolean = false;
-  isHideCloseButton: boolean = false;
-  width: number = 350;
-  public isShow: boolean = false;
-  public DivisShow: boolean = false;
-
+  // Flyout
+  title = 'Switch Role';
+  isHideTitle = false;
+  isHideCloseButton = false;
+  width = 350;
+  public isShow = false;
+  public DivisShow = false;
   private element: any;
 
-  ngOnDestroy(): void {
-    this.element.remove();
-  }
-
   ngOnInit() {
-    //Flyout
-
+    // Flyout
     document.body.appendChild(this.element);
     this.element.addEventListener('click', el => {
-      // if (el.target.className === 'modal-background ng-star-inserted') {
       if (this.isShow && el.target.className != 'dropdown-item selectedRole defaultRole ng-star-inserted') {
-        if (el.target.className != "dropdown-item ng-star-inserted")
+        if (el.target.className != 'dropdown-item ng-star-inserted') {
           this.closeSwitchRole();
+        }
       }
     });
-    //
-
     if (this.userService.isHelpFromSignin == undefined || !this.userService.isHelpFromSignin) {
       if (this.userService.getAuthToken()) {
         this.userService.getUserInfo().subscribe((info: any) => {
           if (info) {
-            if (info.token != null && info.token != undefined && info.token != "") {
+            if (info.token != null && info.token != undefined && info.token != '') {
               this.userService.setAuthToken(info.token);
               window.location.replace('/app');
             }
             info.userAllRoles.forEach(element => {
-              element.role_name = this.translateOrgSpecific.transform(element.role_name)
+              element.role_name = this.translateOrgSpecific.transform(element.role_name);
               if (element.isDefault) {
                 this.defaultRole = element.role_name;
-
               }
             });
             this.allUserRoles = info.userAllRoles;
             this.allUserRoles.sort((a, b) => a.role_name.localeCompare(b.role_name));
-
-            if (info.orgType == Constants.University || info.orgType == Constants.School)
+            if (info.orgType == Constants.University || info.orgType == Constants.School) {
               this.university_school = true;
-            if (info.orgType == Constants.Opi_org)
+            }
+            if (info.orgType == Constants.Opi_org) {
               this.is_criticalResponse = true;
-            else
+            } else {
               this.is_criticalResponse = false;
+            }
             this.username = info.firstName + ' ' + info.lastName;
             if (this.username.length > 35) {
               this.username = this.username.substring(0, 35);
             }
-            this.ResourceFilePath = info.resourceFilePath ? info.resourceFilePath : "";
+            this.ResourceFilePath = info.resourceFilePath ? info.resourceFilePath : '';
             this.role = info.roles[0];
-            ///get initialize the apportis connection
-            if (this.role == Role.Patient || this.role == Role.SocialWorker || this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Constants.Participants) {
+            // get initialize the apportis connection
+            if (this.role == Role.Patient || this.role == Role.SocialWorker
+              || this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Constants.Participants) {
               this.apportisService.iniitializeHub();
             }
             if (this.role == Role.Participants || this.role == Role.Patient) {
@@ -171,7 +162,7 @@ export class TopMenuComponent implements OnInit {
                 this.role = Role.LocationAdmin;
               }
             }
-            //reading Json
+            // reading Json
             this.readingJson(this.ResourceFilePath, info);
             // CAA labels
             if (this.is_CaseManagement) {
@@ -180,9 +171,8 @@ export class TopMenuComponent implements OnInit {
               this.ClinicianLabel = Constants.CaseManager;
               this.is_Caa = true;
             }
-            //Covid Tracking Info
+            // Covid Tracking Info
             if (info.isCovidTracking && (this.role == Role.Patient || this.role == Role.Participants)) {
-
               this.covidtrackingservices.getNextCovidVaccinationDate().subscribe((data: any) => {
                 if (data && data.isValidDate) {
                   this.secondShotDetailsavailable = true;
@@ -195,80 +185,79 @@ export class TopMenuComponent implements OnInit {
             this.profileImageUrl = info.profileImageUrl;
             this.userService.CurrentUser = info;
             this.isOrgSwitched = this.userService.CurrentUser.isOrgSwitched;
-            // this.userInfoLoaded.emit(info);
             this.getOrganizationDetails();
             this.themeService.orgLogoImageUrl.subscribe(logo => {
-              if (logo != undefined && logo != null)
+              if (logo != undefined && logo != null) {
                 this.orgLogoImageUrl = logo;
-              else
-                this.orgLogoImageUrl = '../../assets/logo.png'
+              } else {
+                this.orgLogoImageUrl = '../../assets/logo.png';
+              }
             });
           }
         });
       }
     }
     let connected: any;
-
     connected = this.apportisHubservice.connected.subscribe((status) => {
       if (status && this.apportisHubservice.connection) {
         if (this.apportisHubservice.connection) {
           this.initializeHub();
-          //clinician checkin
+          // clinician checkin
           this.apportisHubservice.connection.on('waitingRoomCheckedIn', (objAppt: any, name: any, is_updation: any) => {
             if (objAppt) {
               this.getPatientCount();
             }
           });
-          ///client disconnected
+          // client disconnected
           this.apportisHubservice.connection.on('ClientDisconnect', (objResult: any, isAppointment: any, sessionId: any) => {
             if (objResult) {
-              var currentUrl = this.router.url;
-              if (!currentUrl.includes("clinicianvideo/casemanagement/show") && !currentUrl.includes("clinicianvideo/show")) {
+              const currentUrl = this.router.url;
+              if (!currentUrl.includes('clinicianvideo/casemanagement/show') && !currentUrl.includes('clinicianvideo/show')) {
                 this.getPatientCount();
               }
             }
           });
-
         }
-        if (connected)
+        if (connected) {
           connected.unsubscribe();
+        }
       }
     });
     this.userService.imageUrl.subscribe(url => {
-      if (url != "" && url != undefined)
+      if (url != '' && url != undefined) {
         this.profileImageUrl = url;
-    })
-
+      }
+    });
     this.userService.setActiveLogin().subscribe((data: any) => {
     });
-
   }
 
   ngAfterViewInit() {
-    var deviceInfo = this.deviceService.getDeviceInfo();
+    const deviceInfo = this.deviceService.getDeviceInfo();
     this.isIos = [
       'mac',
       'ios'
-
-    ].includes(deviceInfo.os)
+    ].includes(deviceInfo.os);
     if (this.isIos && (deviceInfo.browser.toLowerCase() == Constants.chrome || deviceInfo.browser.toLowerCase() == Constants.firefox)) {
       setTimeout(() => {
-        this.msgbox.alert(this.translateOrgSpecific.transform("BrowserNotSupport"), 'Message', (() => {
-
+        this.msgbox.alert(this.translateOrgSpecific.transform('BrowserNotSupport'), 'Message', (() => {
         }));
       });
     }
   }
-
+  ngOnDestroy(): void {
+    this.element.remove();
+  }
   initializeHub() {
     if (this.role == this.ClinicianLabel) {
-      var isAvailable = this.userService.getSessionItem(Constants.Available);
-      if (isAvailable != undefined && isAvailable != "" && isAvailable != null) {
-        if (isAvailable == "true") {
+      const isAvailable = this.userService.getSessionItem(Constants.Available);
+      if (isAvailable != undefined && isAvailable != '' && isAvailable != null) {
+        if (isAvailable == 'true') {
           this.isReadyForEmergency = true;
           if (this.userOrganizationType == Constants.Opi_org) {
             this.userService.enableEmergency(true).subscribe();
-            this.apportisService.connection.on('helpNowRequested', (id: any, patientid: any, patientLat: any, patientLng: any, browserType: any, ipAddress: any, secretCode: any) => {
+            this.apportisService.connection.on('helpNowRequested', (id: any, patientid: any, patientLat: any,
+              patientLng: any, browserType: any, ipAddress: any, secretCode: any) => {
               if (!this.showHelp) {
                 this.uniqueId = id;
                 this.patientId = patientid;
@@ -277,7 +266,8 @@ export class TopMenuComponent implements OnInit {
                 this.browserType = browserType;
                 this.ipAddress = ipAddress;
                 this.secretCode = secretCode;
-                this.clinicianId = this.userService != undefined && this.userService.CurrentUser != undefined ? this.userService.CurrentUser.userId : 0;
+                this.clinicianId = this.userService != undefined
+                  && this.userService.CurrentUser != undefined ? this.userService.CurrentUser.userId : 0;
                 this.showHelp = true;
                 this.apportisService.connection.on('helpNowCancelled', () => {
                   this.showHelp = false;
@@ -285,12 +275,10 @@ export class TopMenuComponent implements OnInit {
                 });
               }
             });
-          }
-          else {
+          } else {
             this.userService.teleMedicine(true).subscribe();
           }
-        }
-        else {
+        } else {
           this.isReadyForEmergency = false;
         }
       }
@@ -302,25 +290,24 @@ export class TopMenuComponent implements OnInit {
 
   public helpNowConfirm() {
     this.showHelp = false;
-    //get county and zip
-    var _this = this;
-    var geocoder = new google.maps.Geocoder();
+    // get county and zip
+    const _this = this;
+    const geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
-      var zipcode = "";
-      var county = "";
+      let zipcode = '';
+      let county = '';
       if (results[1]) {
-        for (var i = 0; i < results.length; i++) {
-          if (results[i].types[0] === "postal_code") {
+        for (let i = 0; i < results.length; i++) {
+          if (results[i].types[0] === 'postal_code') {
             zipcode = results[i].address_components[0].long_name;
           }
-          if (results[i].types[0] === "administrative_area_level_2") {
+          if (results[i].types[0] === 'administrative_area_level_2') {
             county = results[i].address_components[0].long_name;
           }
         }
         _this.patientService.handleEmergency(_this.uniqueId).subscribe((info: any) => {
-
           if (info.status) {
-            var session = {
+            const session = {
               appointmentId: 0,
               patientId: _this.patientId,
               clinicianId: _this.clinicianId,
@@ -331,37 +318,31 @@ export class TopMenuComponent implements OnInit {
               browserType: _this.browserType,
               secretCode: _this.secretCode,
               uniqueId: _this.uniqueId
-            }
-            //call the method for insert session
+            };
+            // call the method for insert session
             _this.patientService.insertSession(session, true).subscribe((res: any) => {
               _this.userService.getUserLicenceNumberandName().subscribe((data) => {
                 if (data) {
-                  const name = data.firstName + " " + data.lastName;
+                  const name = data.firstName + ' ' + data.lastName;
                   if (_this.is_CaseManagement) {
-                    _this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county, name]);
-
+                    _this.router.navigate(['/clinicianvideo/casemanagement/show', info.sessionId, _this.uniqueId, res.sessionId,
+                      res.secretCode, _this.patientId, zipcode, county, name]);
+                  } else {
+                    _this.router.navigate(['/clinicianvideo/show', info.sessionId,
+                      _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county, name]);
                   }
-                  else {
-                    _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county, name]);
-
-                  }
-
-
                 }
               });
-            })
-
+            });
+          } else {
+            _this.msgbox.alert(this.translateOrgSpecific.transform('RequestAlreadyAttendedByAnotherClincian'));
           }
-          else {
-            _this.msgbox.alert(this.translateOrgSpecific.transform("RequestAlreadyAttendedByAnotherClincian"));
-          }
-        })
-      }
-      else {
+        });
+      } else {
         _this.patientService.handleEmergency(_this.uniqueId).subscribe((info: any) => {
 
           if (info.status) {
-            var session = {
+            const session = {
               appointmentId: 0,
               patientId: _this.patientId,
               clinicianId: 0,
@@ -371,40 +352,39 @@ export class TopMenuComponent implements OnInit {
               ipAddress: _this.ipAddress,
               browserType: _this.browserType,
               secretCode: _this.secretCode,
-              uniqueId: _this.uniqueId
-            }
-            //call the method for insert session
+              uniqueId: _this.uniqueId,
+            };
+            // call the method for insert session
             _this.patientService.insertSession(session).subscribe((res: any) => {
 
               _this.userService.getUserLicenceNumberandName().subscribe((data) => {
                 if (data) {
-                  const name = data.firstName + " " + data.lastName;
+                  const name = data.firstName + ' ' + data.lastName;
                   _this.router.navigate(['/clinicianvideo/show', info.sessionId, _this.uniqueId, res.sessionId, res.secretCode, _this.patientId, zipcode, county, name]);
                 }
               });
-            })
+            });
 
+          } else {
+            _this.msgbox.alert(this.translateOrgSpecific.transform('RequestAlreadyAttendedByAnotherClincian'));
           }
-          else {
-            _this.msgbox.alert(this.translateOrgSpecific.transform("RequestAlreadyAttendedByAnotherClincian"));
-          }
-        })
+        });
       }
     });
   }
 
   ClinicainReconnectConfirm() {
-    var _this = this;
-    var geocoder = new google.maps.Geocoder();
+    const _this = this;
+    const geocoder = new google.maps.Geocoder();
     geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
-      var zipcode = "";
-      var county = "";
+      let zipcode = '';
+      let county = '';
       if (results[1]) {
-        for (var i = 0; i < results.length; i++) {
-          if (results[i].types[0] === "postal_code") {
+        for (let i = 0; i < results.length; i++) {
+          if (results[i].types[0] === 'postal_code') {
             zipcode = results[i].address_components[0].long_name;
           }
-          if (results[i].types[0] === "administrative_area_level_2") {
+          if (results[i].types[0] === 'administrative_area_level_2') {
             county = results[i].address_components[0].long_name;
           }
         }
@@ -416,8 +396,7 @@ export class TopMenuComponent implements OnInit {
             }
           });
         });
-      }
-      else {
+      } else {
         _this.patientService.patientConnected(zipcode, county, _this.sessionId, _this.clinicianId).subscribe((info: any) => {
           _this.userService.getUsername(_this.patientId).subscribe((data) => {
             if (data) {
@@ -433,9 +412,8 @@ export class TopMenuComponent implements OnInit {
   public emergencyChanged() {
 
     if (this.apportisService.isConnected) {
-      //set into session storage
-      this.userService.setSessionItem(this.isReadyForEmergency.toString(), Constants.Available)
-
+      // set into session storage
+      this.userService.setSessionItem(this.isReadyForEmergency.toString(), Constants.Available);
       if (this.userOrganizationType == Constants.Opi_org) { // check organisation type  like hospital or opi
 
         if (this.isReadyForEmergency) {  // EnableEmergency toggle enable or not
@@ -457,30 +435,22 @@ export class TopMenuComponent implements OnInit {
               });
             }
           });
-        }
-        else {
+        } else {
           this.apportisService.connection.off('helpNowRequested');
           this.userService.enableEmergency(false).subscribe();
         }
 
-      }
-      else if (this.userOrganizationType == Constants.Hospital_org || this.userOrganizationType == Constants.University || this.userOrganizationType == Constants.School) { // check organisation type  like hospital or opi
+      } else if (this.userOrganizationType == Constants.Hospital_org || this.userOrganizationType == Constants.University || this.userOrganizationType == Constants.School) { // check organisation type  like hospital or opi
 
-        //check  telemedicine enable or not
+        // check  telemedicine enable or not
         if (this.isReadyForEmergency) {
           this.userService.teleMedicine(true).subscribe();
-        }
-        else {
-
+        } else {
           this.userService.teleMedicine(false).subscribe();
-
         }
-
       }
-
-    }
-    else {
-      this.msgbox.alert(this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"), '');
+    } else {
+      this.msgbox.alert(this.translateOrgSpecific.transform('ConnectionNotEstablishedMsg'), '');
       setTimeout(() => {
         this.isReadyForEmergency = false;
       });
@@ -493,9 +463,8 @@ export class TopMenuComponent implements OnInit {
       navigator.geolocation.getCurrentPosition(this.sendHelpNow.bind(this), () => {
         this.sendHelpNow(null);
       }, { timeout: 3000 });
-    }
-    else {
-      this.msgbox.alert(this.translateOrgSpecific.transform("ConnectionNotEstablishedMsg"), '');
+    } else {
+      this.msgbox.alert(this.translateOrgSpecific.transform('ConnectionNotEstablishedMsg'), '');
     }
   }
 
@@ -503,7 +472,7 @@ export class TopMenuComponent implements OnInit {
 
   getposition(position) {
     this.isclinicianCheckIn = true;
-    let info: any = {};
+    const info: any = {};
     if (position) {
       this.patientLat = position.coords.latitude;
       this.patientLng = position.coords.longitude;
@@ -518,46 +487,42 @@ export class TopMenuComponent implements OnInit {
       this.apportisService.connection.off('ClinicianAvailable');
       this.isHelpNowRequested = false;
       if (data.status) {
-        this.userService.getUsername(this.patientId).subscribe((info) => {
-          if (info) {
-            const name = info.name;
+        this.userService.getUsername(this.patientId).subscribe((datas) => {
+          if (datas) {
+            const name = datas.name;
             this.router.navigate(['/clientvideo/show', data.sessionId, name]);
-
           }
         });
-
+      } else {
+        this.msgbox.alert(this.translateOrgSpecific.transform('NoClinicianAvailable'), '');
       }
-      else
-        this.msgbox.alert(this.translateOrgSpecific.transform("NoClinicianAvailable"), '');
     });
 
-    let info: any = {};
+    const info: any = {};
     if (position) {
       info.latitude = position.coords.latitude;
       info.longitude = position.coords.longitude;
     }
-
-    //getting browser type and ipaddress
+    // getting browser type and ipaddress
     info.browserType = this.getBrowserType();
     info.ip = this.userService.getIpaddress();
-    info.secretCode = "";
-
+    info.secretCode = '';
     this.patientService.helpNow(info).subscribe(status => {
       if (!status) {
         this.isHelpNowRequested = false;
         this.apportisService.connection.off('ClinicianAvailable');
-        this.msgbox.alert(this.translateOrgSpecific.transform("ErrorOccured"), '');
+        this.msgbox.alert(this.translateOrgSpecific.transform('ErrorOccured'), '');
       }
     }, (err => {
       this.isHelpNowRequested = false;
       this.apportisService.connection.off('ClinicianAvailable');
-      this.msgbox.alert(this.translateOrgSpecific.transform("ErrorOccured"), '');
+      this.msgbox.alert(this.translateOrgSpecific.transform('ErrorOccured'), '');
     }));
   }
 
   checkLogIn() {
-    if (localStorage.getItem("username") != null) {
-      this.username = localStorage.getItem("username");
+    if (localStorage.getItem('username') != null) {
+      this.username = localStorage.getItem('username');
       return true;
     }
     return false;
@@ -577,10 +542,9 @@ export class TopMenuComponent implements OnInit {
       },
       (err: any) => {
 
-        this.notifier.notify('error', this.translateOrgSpecific.transform("FailedToExitOrganization"));
+        this.notifier.notify('error', this.translateOrgSpecific.transform('FailedToExitOrganization'));
       }
     );
-
     return false;
   }
 
@@ -593,15 +557,13 @@ export class TopMenuComponent implements OnInit {
           this.isEnableDonation = data.isEnableDonation;
           this.paymentUrl = data.paymentUrl;
         }
-        if (this.userOrganizationType == Constants.Hospital_org) {  //organisation type (hospital)//
+        if (this.userOrganizationType == Constants.Hospital_org) {
           this.is_hospital_organisation = true;
           this.is_university = false;
-        }
-        else if (this.userOrganizationType == Constants.University || this.userOrganizationType == Constants.School) {
+        } else if (this.userOrganizationType == Constants.University || this.userOrganizationType == Constants.School) {
           this.is_hospital_organisation = false;
           this.is_university = true;
-        }
-        else {
+        } else {
           this.is_hospital_organisation = false;
         }
         if (data.orgLogoUrl != null && data.orgLogoUrl != undefined && data.orgLogoUrl != '') {
@@ -613,22 +575,20 @@ export class TopMenuComponent implements OnInit {
           if (data.appLogoWidth) {
             this.logoWidth = data.appLogoWidth;
           }
-        }
-        else {
-          //setting this as a default image for now. We will need to replace University_Hospital with a generic placeholder image if the organization doesn't have a logo.
-          this.themeService.orgLogoImageUrl.next('../../assets/logo.png')
+        } else {
+          this.themeService.orgLogoImageUrl.next('../../assets/logo.png');
           this.orgLogoImageUrl = this.themeService.orgLogoImageUrl.value;
         }
-        if (this.role == Role.Patient || this.role == Role.Clinician || this.role == Constants.CaseManager || this.role == Constants.Participants || this.role == Role.SocialWorker) {
+        if (this.role == Role.Patient || this.role == Role.Clinician
+          || this.role == Constants.CaseManager || this.role == Constants.Participants || this.role == Role.SocialWorker) {
           this.getPatientCount();
         }
-      }
-    )
+      });
   }
 
 
   public getBrowserType() {
-    const agent = window.navigator.userAgent.toLowerCase()
+    const agent = window.navigator.userAgent.toLowerCase();
     switch (true) {
       case agent.indexOf('edge') > -1:
         return 'edge';
@@ -646,7 +606,7 @@ export class TopMenuComponent implements OnInit {
         return 'other';
     }
   }
-  //get waiting room queue size
+  // get waiting room queue size
   getPatientCount() {
 
     this.waitingroomService.getPatientCount(this.waitingRoomlevel).subscribe((count: any) => {
@@ -654,8 +614,7 @@ export class TopMenuComponent implements OnInit {
         if (count > 0 && this.userOrganizationType != Constants.Opi_org) {
           this.count = count;
           this.is_count_available = true;
-        }
-        else {
+        } else {
           this.count = count;
           this.is_count_available = false;
         }
@@ -668,14 +627,14 @@ export class TopMenuComponent implements OnInit {
   }
 
   readingJson(resourceFilePath, info) {
-    //reading jason
-    let promise = new Promise<void>((resolve, reject) => {
-      var json = Constants.Apportis;
-      if (resourceFilePath != null && resourceFilePath != undefined && resourceFilePath != "") {
+    // reading jason
+    const promise = new Promise<void>((resolve, reject) => {
+      let json = Constants.Apportis;
+      if (resourceFilePath != null && resourceFilePath != undefined && resourceFilePath != '') {
         json = resourceFilePath;
       }
 
-      this.http.get("assets/org-translate/" + json + ".json").toPromise().then(data => {
+      this.http.get('assets/org-translate/' + json + '.json').toPromise().then(data => {
         this.userService.setSessionItem(JSON.stringify(data), Constants.OrgSpecificResource);
         this.userInfoLoaded.emit(info);
       });
@@ -690,8 +649,7 @@ export class TopMenuComponent implements OnInit {
     this.allUserRoles.forEach(element => {
       if (event.role_name == element.role_name) {
         element.isActive = true;
-      }
-      else {
+      } else {
         element.isActive = false;
       }
     });
@@ -699,30 +657,27 @@ export class TopMenuComponent implements OnInit {
     this.userService.switchToOtherRole(event.application_role_id).subscribe(
       (data: any) => {
         this.userService.setAuthToken(data['token']);
-        if (data['theme'] != null && data['theme'] != "") {
-          //set current theme
-          this.themeService.currentTheme.next(data['theme'])
-        }
-        else {
-          //set current theme
-          this.themeService.currentTheme.next(Constants.Default)
+        if (data['theme'] != null && data['theme'] != '') {
+          // set current theme
+          this.themeService.currentTheme.next(data['theme']);
+        } else {
+          // set current theme
+          this.themeService.currentTheme.next(Constants.Default);
         }
         window.location.replace('/app');
       }
     );
 
   }
-  //Flyout
+  // Flyout
   openSwitchRole(): void {
     this.element.style.display = 'block';
     this.isShow = true;
     this.DivisShow = true;
-
     document.body.classList.add('flyout-open');
-
   }
   closeSwitchRole() {
-    this.isShow = false
+    this.isShow = false;
     setTimeout(() => {
       document.body.classList.remove('flyout-open');
       this.DivisShow = false;
@@ -733,6 +688,5 @@ export class TopMenuComponent implements OnInit {
     if (this.isShow) {
       this.closeSwitchRole();
     }
-
   }
 }

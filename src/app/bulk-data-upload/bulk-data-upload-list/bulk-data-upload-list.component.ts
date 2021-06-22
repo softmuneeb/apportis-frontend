@@ -34,11 +34,11 @@ export class BulkDataUploadListComponent implements OnInit {
   modalOption: NgbModalOptions = {};
   deleteConfirm = false;
   itemTobeDeleted: any;
-  editPatientId: number = 0;
+  editPatientId = 0;
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("ImportUsers") + " | "+this.orgSpecificPipe.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform('ImportUsers') + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
     this.GetuploadDetails();
   }
 
@@ -65,7 +65,7 @@ export class BulkDataUploadListComponent implements OnInit {
     //   (data: any) => {
     //     this.GetuploadDetails();
 
-    //     this.notifier.notify('success', this.orgSpecificPipe.transform("CovidTrackingDetailsDeleted"));
+    //     this.notifier.notify('success', this.orgSpecificPipe.transform('CovidTrackingDetailsDeleted'));
     //     this.deleteConfirm = false;
     //   });
   }
@@ -87,7 +87,7 @@ export class BulkDataUploadListComponent implements OnInit {
     this.dataUploadServices.getUplaodDetails().subscribe(
       (data: any) => {
         data.forEach(obj => {
-          let tempDate = new Date(new Date(obj.uploadedDate).toLocaleString("en-US") + ' UTC');
+          const tempDate = new Date(new Date(obj.uploadedDate).toLocaleString('en-US') + ' UTC');
           obj.uploadedDate = this.datepipe.transform(tempDate, 'MM/dd/yyyy hh:mm a');
 
 
@@ -97,7 +97,7 @@ export class BulkDataUploadListComponent implements OnInit {
   }
   downloadFile(fileUrl) {
     this.resourceService.getUrl(fileUrl, Constants.ErrorFile).subscribe(data => {
-      window.open(data["fileUrl"], "_blank");
+      window.open(data['fileUrl'], '_blank');
     });
   }
   RefreshCurrentRow(event) {
@@ -106,22 +106,21 @@ export class BulkDataUploadListComponent implements OnInit {
     this.dataUploadServices.RefreshCurrentRow(event.processRequestId).subscribe(
       (data: any) => {
         this.userService.isSpinnerHide.next(false);
-        let tempDate = new Date(new Date(data.uploadedDate).toLocaleString("en-US") + ' UTC');
+        const tempDate = new Date(new Date(data.uploadedDate).toLocaleString('en-US') + ' UTC');
         data.uploadedDate = this.datepipe.transform(tempDate, 'MM/dd/yyyy hh:mm a');
 
-        var array_index = this.uploadDetails.findIndex(d => d.processRequestId === data.processRequestId);
+        const array_index = this.uploadDetails.findIndex(d => d.processRequestId === data.processRequestId);
         this.uploadDetails[array_index] = data;
 
       });
 
 
   }
-  openSampleTemplatePopup(){
+  openSampleTemplatePopup() {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     this.modalOption.windowClass = 'invitestyle';
-    this.modalOption.size = 'sm'
-
+    this.modalOption.size = 'sm';
     const modalRef = this.modalService.open(UserImportTemplateFilesPopupComponent, this.modalOption);
     modalRef.result.then((result) => {
 

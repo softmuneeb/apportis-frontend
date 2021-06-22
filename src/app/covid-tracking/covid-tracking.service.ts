@@ -11,32 +11,32 @@ export class CovidTrackingService {
   constructor(private http: HttpClient, public datepipe: DatePipe) { }
 
   getvaccinTypeList() {
-    return this.http.get(this.baseUrl + "/covidtracking/vaccinType/list");
+    return this.http.get(this.baseUrl + '/covidtracking/vaccinType/list ');
   }
 
   getPatientCovidTrackingList() {
-    return this.http.get(this.baseUrl + "/covidtracking/list");
+    return this.http.get(this.baseUrl + '/covidtracking/list ');
   }
 
   savePatientCovidTrackingdetails(details) {
-    return this.http.post(this.baseUrl + "/covidtracking/save", details);
+    return this.http.post(this.baseUrl + '/covidtracking/save ', details);
   }
 
   deleteCovidTracking(CovidTrackingId: number) {
-    return this.http.delete(this.baseUrl + "/covidtracking/delete?covidTrackingId=" + CovidTrackingId);
+    return this.http.delete(this.baseUrl + '/covidtracking/delete?covidTrackingId= ' + CovidTrackingId);
   }
 
   getCovidTrackingdetails(CovidTrackingId) {
-    return this.http.get(this.baseUrl + "/covidtracking/edit?covidTrackingId=" + CovidTrackingId);
+    return this.http.get(this.baseUrl + '/covidtracking/edit?covidTrackingId= ' + CovidTrackingId);
   }
 
   getPatientListforCovidTracking(patientId) {
-    return this.http.get(this.baseUrl + "/covidtracking/patientList?patientId=" + patientId);
+    return this.http.get(this.baseUrl + '/covidtracking/patientList?patientId= ' + patientId);
   }
 
   getNextCovidVaccinationDate() {
-    var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-    return this.http.get(this.baseUrl + "/covidtracking/nextvaccinationDate?loginTime=" + loginTime);
+    const loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
+    return this.http.get(this.baseUrl + '/covidtracking/nextvaccinationDate?loginTime= ' + loginTime);
   }
 
   saveModuleConfigInfo(orgId, isCovidTracking, isEnableTheme, themeIdList, waitingRoomlevelId, isClientAppointmentBook, isEnableDonation, paymentUrl, isEnableSponsor, isEnableReferal) {
@@ -55,7 +55,7 @@ export class CovidTrackingService {
         details.append('themeIdList', JSON.stringify(element));
       });
     }
-    return this.http.post(this.baseUrl + "/covidtracking/saveModuleConfigInfo", details);
+    return this.http.post(this.baseUrl + '/covidtracking/saveModuleConfigInfo ', details);
   }
 
 }

@@ -6,7 +6,7 @@ import { Component, OnInit } from '@angular/core';
     styleUrls: ['./emergency.component.css']
 })
 export class EmergencyComponent implements OnInit {
-    public showPatient: boolean = false;
+    public showPatient = false;
     constructor() { }
 
     ngOnInit(): void {
@@ -14,10 +14,10 @@ export class EmergencyComponent implements OnInit {
         setTimeout(() => {
             this.showPatient = true;
         }, 5000);
-     }
+    }
 
-     public noClick(){
-         this.showPatient = false;
-     }
+    public noClick() {
+        this.showPatient = false;
+    }
 }
 

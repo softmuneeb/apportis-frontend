@@ -10,8 +10,8 @@ import { UserToken } from '../login/UserToken';
 import { UserData } from './user.data';
 import { SignUpInfo } from '../login/signup/SignupInfo';
 import { DatePipe } from '@angular/common';
-import jwt_decode from "jwt-decode";
-import * as CryptoJS from 'crypto-js'; 
+import jwt_decode from 'jwt-decode';
+import * as CryptoJS from 'crypto-js';
 import { Constants } from '../app.constants';
 import { OrgInfo } from '../organization/org-info';
 declare let gtag: Function;
@@ -30,17 +30,17 @@ export class UserService {
   public set appointmentId(v: number) {
     this._appointmentId = v;
   }
-  private userApiUrl = environment.apibaseUrl + "/user";
-  private caseApiUrl = environment.apibaseUrl + "/casemanagement";
+  private userApiUrl = environment.apibaseUrl + '/user';
+  private caseApiUrl = environment.apibaseUrl + '/casemanagement';
   private baseUrl = environment.apibaseUrl;
-  //for testing purposes
+  // for testing purposes
   private testUrl = environment.apibaseUrl;
 
   public CurrentUserAddress: AddressInfo = null;
   public userInfoLoaded = new BehaviorSubject<any>(null);
-  public isReadyForEmergency: boolean = false;
-  public IsOrgSwitched: boolean = false;
-  public isHelpFromSignin: boolean = false;
+  public isReadyForEmergency = false;
+  public IsOrgSwitched = false;
+  public isHelpFromSignin = false;
   private _currentUser: UserData;
   public userInfo = new BehaviorSubject<UserData>(null);
   get CurrentUser(): UserData {
@@ -51,13 +51,13 @@ export class UserService {
     this.userInfoLoaded.next(user);
   }
   public OrgName = new BehaviorSubject<string>(null);
-  public OrgInfo=new BehaviorSubject<OrgInfo>(null);
-  public IsCheckOrgType:boolean=false;
+  public OrgInfo = new BehaviorSubject<OrgInfo>(null);
+  public IsCheckOrgType = false;
   constructor(private http: HttpClient, public datepipe: DatePipe) { }
 
   signIn(signinInfo: SignInInfo) {
     this.isHelpFromSignin = false;
-    return this.http.post(this.userApiUrl + "/authenticate", signinInfo);
+    return this.http.post(this.userApiUrl + '/authenticate', signinInfo);
   }
 
   createUser(userInfo: UserInfo) {
@@ -69,61 +69,61 @@ export class UserService {
   }
 
   updateUserProfile(userInfo: UserInfo, addressInfo: AddressInfo) {
-    return this.http.put(this.userApiUrl + "/userprofile", { userInfo, addressInfo });
+    return this.http.put(this.userApiUrl + '/userprofile', { userInfo, addressInfo });
   }
 
   getUserProfileInfo() {
-    return this.http.get(this.userApiUrl + "/profileInfo");
+    return this.http.get(this.userApiUrl + '/profileInfo');
   }
 
-  //this is for getting the appUser info
+  // this is for getting the appUser info
   getUserInfo() {
-    return this.http.get(this.userApiUrl + "/Info");
+    return this.http.get(this.userApiUrl + '/Info');
   }
 
-  //this is for getting any user info
+  // this is for getting any user info
   getAnyUserInfo(id: number) {
-    return this.http.get(this.userApiUrl + "/Info/" + id);
+    return this.http.get(this.userApiUrl + '/Info/' + id);
   }
 
   getAddressInfo(id: number): any {
-    return this.http.get(this.userApiUrl + "/address/" + id);
+    return this.http.get(this.userApiUrl + '/address/' + id);
   }
 
-  //delete user 
+  // delete user
   deleteUser(id: number) {
-    var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-    return this.http.delete(this.userApiUrl + "/?userid=" + id + "&loginTime=" + loginTime);
+    const loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
+    return this.http.delete(this.userApiUrl + '/?userid=' + id + '&loginTime=' + loginTime);
   }
 
   scheduleAppoinment(appointmentInfo: AppointmentInfo) {
-    return this.http.post(this.testUrl + "/appointment", appointmentInfo);
+    return this.http.post(this.testUrl + '/appointment', appointmentInfo);
   }
 
   setProfileImg(image) {
-    let formdata = new FormData();
+    const formdata = new FormData();
     formdata.append('image', image);
-    return this.http.post(this.userApiUrl + "/image", formdata);
+    return this.http.post(this.userApiUrl + '/image', formdata);
   }
 
   getProfileImage() {
-    return this.http.get(this.userApiUrl + "/profile-image");
+    return this.http.get(this.userApiUrl + '/profile-image');
   }
 
   setAuthToken(token: string) {
-    localStorage.setItem("AuthToken", token);
+    localStorage.setItem('AuthToken', token);
   }
 
   getAuthToken() {
-    return localStorage.getItem("AuthToken");
+    return localStorage.getItem('AuthToken');
   }
 
   setIpaddress() {
     const publicIp = require('public-ip');
     return new Promise((resolve, reject) => {
       (async () => {
-        var ipAddress = await publicIp.v4();
-        localStorage.setItem("ipaddress", ipAddress);
+        const ipAddress = await publicIp.v4();
+        localStorage.setItem('ipaddress', ipAddress);
         resolve(ipAddress);
       })();
     });
@@ -131,20 +131,20 @@ export class UserService {
   }
 
   getIpaddress() {
-    return localStorage.getItem("ipaddress");
+    return localStorage.getItem('ipaddress');
   }
 
-  public getRole(){
-    if(this.getAuthToken()){
-      var token=this.getAuthToken();
-      var decodetoken= jwt_decode(token);
+  public getRole() {
+    if (this.getAuthToken()) {
+      const token = this.getAuthToken();
+      const decodetoken = jwt_decode(token);
       return (decodetoken as any).rolename;
     }
     return null;
   }
 
   public getBrowserType() {
-    const agent = window.navigator.userAgent.toLowerCase()
+    const agent = window.navigator.userAgent.toLowerCase();
     switch (true) {
       case agent.indexOf('edge') > -1:
         return 'edge';
@@ -179,23 +179,23 @@ export class UserService {
   }
 
   getUserToken(token: string) {
-    return this.http.get(this.userApiUrl + "/validation/" + token);
+    return this.http.get(this.userApiUrl + '/validation/' + token);
   }
 
   setUserPassword(userToken: UserToken) {
-    return this.http.post(this.userApiUrl + "/password", userToken);
+    return this.http.post(this.userApiUrl + '/password', userToken);
   }
 
   resetUserPassword(userInfo: UserInfo) {
-    return this.http.post(this.userApiUrl + "/resetpassword", userInfo);
+    return this.http.post(this.userApiUrl + '/resetpassword', userInfo);
   }
 
   switchOrganization(orgId: number) {
-    return this.http.get(this.userApiUrl + "/switchorg/" + orgId);
+    return this.http.get(this.userApiUrl + '/switchorg/' + orgId);
   }
 
   switchToSysAdmin() {
-    return this.http.get(this.userApiUrl + "/swittosysadmin");
+    return this.http.get(this.userApiUrl + '/swittosysadmin');
   }
 
   public enableEmergency(enable: boolean) {
@@ -213,79 +213,79 @@ export class UserService {
   // }
 
   resendMultipleInvitation(user: any) {
-    return this.http.post(this.userApiUrl + "/multipleInvitationResend", user);
+    return this.http.post(this.userApiUrl + '/multipleInvitationResend', user);
   }
 
   public getSessionId(): any {
-    return this.http.get(this.userApiUrl + "/SessionId");
+    return this.http.get(this.userApiUrl + '/SessionId');
   }
 
   public getUserTimezone(): any {
-    return this.http.get(this.userApiUrl + "/timezone");
+    return this.http.get(this.userApiUrl + '/timezone');
   }
 
   public getIPAddress() {
-    return this.http.get("http://api.ipify.org/?format=json");
+    return this.http.get('http://api.ipify.org/?format=json');
   }
 
   public getUserLicenceNumberandName(clinicianId?): any {
-    if (clinicianId == undefined || clinicianId == null)
+    if (clinicianId == undefined || clinicianId == null) {
       clinicianId = 0;
-    return this.http.get(this.userApiUrl + "/LicencenumberandName?clinicianId=" + clinicianId);
+    }
+    return this.http.get(this.userApiUrl + '/LicencenumberandName?clinicianId=' + clinicianId);
   }
+
   public getUsername(clientId?: number): any {
     if (clientId == undefined || clientId == 0) {
       clientId = 0;
     }
-    return this.http.get(this.userApiUrl + "/clientName?clientId=" + clientId);
+    return this.http.get(this.userApiUrl + '/clientName?clientId=' + clientId);
   }
 
   public getRelationList(): any {
-    return this.http.get(this.userApiUrl + "/relations");
+    return this.http.get(this.userApiUrl + '/relations');
   }
 
   public getStateList() {
-    return this.http.get(this.userApiUrl + "/stateList");
+    return this.http.get(this.userApiUrl + '/stateList');
   }
 
   saveLicense(licenseInfo) {
-    return this.http.post(this.userApiUrl + "/licenseInfo", licenseInfo);
+    return this.http.post(this.userApiUrl + '/licenseInfo', licenseInfo);
   }
 
   getLicenseList() {
-    return this.http.get(this.userApiUrl + "/licenseList");
+    return this.http.get(this.userApiUrl + '/licenseList');
   }
 
   deleteLicense(id: number) {
-    return this.http.delete(this.userApiUrl + "/deleteLicense?licenseInfoId=" + id);
+    return this.http.delete(this.userApiUrl + '/deleteLicense?licenseInfoId=' + id);
   }
 
   getLicenseInfoById(id: number) {
-    return this.http.get(this.userApiUrl + "/licenseInfo?licenseInfoId=" + id);
+    return this.http.get(this.userApiUrl + '/licenseInfo?licenseInfoId=' + id);
   }
 
   updateLicense(licenseInfo) {
-    return this.http.put(this.userApiUrl + "/updateLicense", licenseInfo);
+    return this.http.put(this.userApiUrl + '/updateLicense', licenseInfo);
   }
 
   public checkUnmappedClinicianWithPatient(userId, clinics) {
-    let info: any = {
+    const info: any = {
       ApportisUserId: userId,
       Clinics: clinics,
     };
     return this.http.post(this.userApiUrl + '/checkUnmappedClinicianWithPatient', info);
-
   }
 
-  //SignupService
+  // SignupService
 
   public getNeedAssistanceIssueCategory(orgId) {
     return this.http.get(this.userApiUrl + '/NeedAssistanceIssueCategory/' + orgId);
   }
 
-  public GetDefaultQuestionAnswer(orgid,isReferal=false) {
-    return this.http.get(this.userApiUrl + '/GetDefaultQuestionAnswer/?orgid=' + orgid+"&isReferal="+isReferal);
-
+  public GetDefaultQuestionAnswer(orgid, isReferal = false) {
+    return this.http.get(this.userApiUrl + '/GetDefaultQuestionAnswer/?orgid=' + orgid + '&isReferal=' + isReferal);
   }
 
   public getcountyDetails(orgid) {
@@ -317,19 +317,19 @@ export class UserService {
   }
 
   refreshCaseNoteList(caseId) {
-    return this.http.get(this.caseApiUrl + "/caseNoteList?caseId=" + caseId);
+    return this.http.get(this.caseApiUrl + '/caseNoteList?caseId=' + caseId);
   }
 
   getActionTypeList(caseId) {
-    return this.http.get(this.caseApiUrl + "/getActionTypeList?caseId=" + caseId);
+    return this.http.get(this.caseApiUrl + '/getActionTypeList?caseId=' + caseId);
   }
 
   getAgencyReferredList(countyId) {
-    return this.http.get(this.caseApiUrl + "/getAgencyReferredList?countyId=" + countyId);
+    return this.http.get(this.caseApiUrl + '/getAgencyReferredList?countyId=' + countyId);
   }
 
   getActionTypeOptions(actionTypeId) {
-    return this.http.get(this.caseApiUrl + "/getActionTypeOptions?actionTypeId=" + actionTypeId);
+    return this.http.get(this.caseApiUrl + '/getActionTypeOptions?actionTypeId=' + actionTypeId);
   }
 
   saveAction(actionInfo) {
@@ -337,31 +337,31 @@ export class UserService {
   }
 
   closeCase(caseId) {
-    var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-    return this.http.get(this.caseApiUrl + '/closeCase?caseId=' + caseId + "&loginTime=" + loginTime);
+    const loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
+    return this.http.get(this.caseApiUrl + '/closeCase?caseId=' + caseId + '&loginTime=' + loginTime);
   }
 
   getSavedActionData(caseId) {
     return this.http.get(this.caseApiUrl + '/caseActionInfo?caseId=' + caseId);
   }
 
-  //Reconnect
+  // Reconnect
   public getSessionIdForReconnect(clinicianId, appoinmentID): any {
-    return this.http.get(this.userApiUrl + "/getsessionId?clinicianId=" + clinicianId + "&appoinmentID=" + appoinmentID);
+    return this.http.get(this.userApiUrl + '/getsessionId?clinicianId=' + clinicianId + '&appoinmentID=' + appoinmentID);
   }
 
   public getSessionIdForReconnectWaitingRoom(waitingRoomId): any {
-    return this.http.get(this.userApiUrl + "/getsessionIdReconnectwaitingroom?waitingRoomId=" + waitingRoomId);
+    return this.http.get(this.userApiUrl + '/getsessionIdReconnectwaitingroom?waitingRoomId=' + waitingRoomId);
   }
 
-  //edit profile
+  // edit profile
 
   DefaultCaseAnswerAndQuestion(caseid: number) {
     return this.http.get(this.caseApiUrl + '/DefaultCaseAnswerAndQuestion?caseid=' + caseid);
   }
 
   Updateprofile(userinfo: UserInfo) {
-    return this.http.post(this.caseApiUrl + "/update/profile", userinfo);
+    return this.http.post(this.caseApiUrl + '/update/profile', userinfo);
   }
 
   getGeneralquestions() {
@@ -372,13 +372,14 @@ export class UserService {
     return this.http.post(this.caseApiUrl + '/saveGeneralCase', data);
   }
 
-  //create connection id for  user 
+  // create connection id for user
   createConnection(id: string) {
-    return this.http.get(this.userApiUrl + "/registerUser?connectionId=" + id);
+    return this.http.get(this.userApiUrl + '/registerUser?connectionId=' + id);
   }
-  //delete connection id for  user 
+
+  // delete connection id for user
   deleteConnection(id?) {
-    return this.http.get(this.userApiUrl + "/unRregisterUser?userId=" + id);
+    return this.http.get(this.userApiUrl + '/unRregisterUser?userId=' + id);
   }
 
   getGeneralQuestionAndAnswer(clientId: number) {
@@ -386,13 +387,13 @@ export class UserService {
   }
 
   onclosedevent(userId?) {
-    fetch(this.userApiUrl + "/unRregisterUser?userId=" + userId, {
-      method: "GET",
+    fetch(this.userApiUrl + '/unRregisterUser?userId=' + userId, {
+      method: 'GET',
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
       },
       keepalive: true
-    })
+    });
   }
 
   updateUserConnection() {
@@ -400,11 +401,11 @@ export class UserService {
   }
 
   activateUser(userId) {
-    return this.http.get(this.userApiUrl + "/activateUser/?userId=" + userId );
+    return this.http.get(this.userApiUrl + '/activateUser/?userId=' + userId);
   }
 
-  gaEventEmitter(eventName, eventCategory, eventLabel, eventAction, eventValue, Organization = "") {
-    if (Organization != "") {
+  gaEventEmitter(eventName, eventCategory, eventLabel, eventAction, eventValue, Organization = '') {
+    if (Organization != '') {
       gtag('event', eventName, {
         eventCategory: eventCategory,
         eventLabel: eventLabel,
@@ -423,71 +424,72 @@ export class UserService {
   }
 
   getRolenameByUserId(id: number): any {
-    return this.http.get(this.userApiUrl + "/getroleName/" + id);
+    return this.http.get(this.userApiUrl + '/getroleName/' + id);
   }
 
   switchToOtherRole(roleId) {
-    return this.http.get(this.userApiUrl + "/switchrole/?roleId=" + roleId );
+    return this.http.get(this.userApiUrl + '/switchrole/?roleId=' + roleId);
   }
 
- public encryptCode(value){
-  var key = CryptoJS.enc.Utf8.parse(Constants.EncodeKey);
-  var iv = CryptoJS.enc.Utf8.parse(Constants.EncodeKey);
-  var encrypted = CryptoJS.AES.encrypt(CryptoJS.enc.Utf8.parse(value.toString()), key,
-  {
+  public encryptCode(value) {
+    const key = CryptoJS.enc.Utf8.parse(Constants.EncodeKey);
+    const iv = CryptoJS.enc.Utf8.parse(Constants.EncodeKey);
+    const encrypted = CryptoJS.AES.encrypt(CryptoJS.enc.Utf8.parse(value.toString()), key,
+      {
+        keySize: 128 / 8,
+        iv: iv,
+        mode: CryptoJS.mode.CBC,
+        padding: CryptoJS.pad.Pkcs7
+      });
+    return encrypted.toString();
+  }
+
+  public decryptCode(value) {
+    const key = CryptoJS.enc.Utf8.parse(Constants.EncodeKey);
+    const iv = CryptoJS.enc.Utf8.parse(Constants.EncodeKey);
+    const decrypted = CryptoJS.AES.decrypt(value, key, {
       keySize: 128 / 8,
       iv: iv,
       mode: CryptoJS.mode.CBC,
       padding: CryptoJS.pad.Pkcs7
-  });
+    });
+    return decrypted.toString(CryptoJS.enc.Utf8);
+  }
 
-  return encrypted.toString();
- }
- public decryptCode(value){
-  var key = CryptoJS.enc.Utf8.parse(Constants.EncodeKey);
-  var iv = CryptoJS.enc.Utf8.parse(Constants.EncodeKey);
-  var decrypted = CryptoJS.AES.decrypt(value, key, {
-      keySize: 128 / 8,
-      iv: iv,
-      mode: CryptoJS.mode.CBC,
-      padding: CryptoJS.pad.Pkcs7
-  });
-  return decrypted.toString(CryptoJS.enc.Utf8);
-}
+  decode(value: string) {
+    return this.http.get(this.userApiUrl + '/decode/?value=' + value);
+  }
 
-decode(value:string) {
-  return this.http.get(this.userApiUrl + "/decode/?value=" + value);
-}
+  public verifyUserName(userName, orgId: number = 0) {
+    return this.http.get(this.userApiUrl + '/verifyUsername?userName=' + userName + '&clinicalOrgId=' + orgId);
+  }
 
-public verifyUserName(userName, orgId:number = 0) {
-  return this.http.get(this.userApiUrl + '/verifyUsername?userName=' + userName+ "&clinicalOrgId=" + orgId);
-}
+  public getCountryCodeList() {
+    return this.http.get(this.userApiUrl + '/countryCodeList');
+  }
 
-public getCountryCodeList(){
-  return this.http.get(this.userApiUrl + '/countryCodeList');
-}
+  public getSuggestedUsername(firstName, lastName, orgId: number = 0) {
+    return this.http.get(this.userApiUrl + '/suggestedUsername?firstName=' + firstName +
+     '&lastName=' + lastName + '&clinicalOrgId=' + orgId);
+  }
 
-public getSuggestedUsername(firstName,lastName, orgId:number = 0){
-  return this.http.get(this.userApiUrl + '/suggestedUsername?firstName=' + firstName + "&lastName=" + lastName + "&clinicalOrgId=" + orgId);
-}
+  public setActiveLogin() {
+    return this.http.get(this.userApiUrl + '/setActiveLogin');
+  }
 
-public setActiveLogin(){
-  return this.http.get(this.userApiUrl + '/setActiveLogin');
-}
+  public deleteActiveLogin(userId?) {
+    // return this.http.delete(this.userApiUrl + '/deleteActiveLogin');
+    fetch(this.userApiUrl + '/deleteActiveLogin?userId=' + userId, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+      },
+      keepalive: true
+    });
+  }
 
-public deleteActiveLogin(userId?){
- // return this.http.delete(this.userApiUrl + '/deleteActiveLogin');
-  fetch(this.userApiUrl + "/deleteActiveLogin?userId=" + userId, {
-    method: "GET",
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-    },
-    keepalive: true
-  })
-}
-
-getToken(token: string) {
-  return this.http.get(this.userApiUrl + "/getToken/" + token);
-}
+  getToken(token: string) {
+    return this.http.get(this.userApiUrl + '/getToken/' + token);
+  }
 
 }

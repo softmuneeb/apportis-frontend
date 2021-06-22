@@ -14,7 +14,7 @@ export class PatientNoteComponent implements OnInit {
 
   public patientNote: any = [];
   public userInfo: UserInfo = new UserInfo();
-  public emptyNote: boolean = false;
+  public emptyNote = false;
   ClientLabel: string = Constants.Client;
 
   constructor(
@@ -27,7 +27,7 @@ export class PatientNoteComponent implements OnInit {
       (info: any) => {
         this.userInfo = info;
       }
-    )
+    );
     if (this.route.snapshot.params) {
       this.patientService.getPatientNoteByPatientId(this.route.snapshot.params['id']).subscribe(
         (note: any) => {
@@ -43,16 +43,15 @@ export class PatientNoteComponent implements OnInit {
       if (this.userService.CurrentUser.isCaseManagement) {
         this.ClientLabel = Constants.Participants;
       }
-    }
-    else {
-      let userLoaded = this.userService.userInfoLoaded.subscribe(info => {
+    } else {
+      const userLoaded = this.userService.userInfoLoaded.subscribe(info => {
         if (this.userService.CurrentUser) {
           if (this.userService.CurrentUser.isCaseManagement) {
             this.ClientLabel = Constants.Participants;
           }
           userLoaded.unsubscribe();
         }
-      })
+      });
     }
   }
 

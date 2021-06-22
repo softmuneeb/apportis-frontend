@@ -6,5 +6,5 @@ export class AnnouncementInfo {
     clinics: number[];
     startDate: string;
     endDate: string;
-    clinicsNotinAppuser?: number[]; 
+    clinicsNotinAppuser?: number[];
 }

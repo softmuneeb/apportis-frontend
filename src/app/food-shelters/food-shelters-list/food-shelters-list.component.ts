@@ -26,17 +26,17 @@ export class FoodSheltersListComponent implements OnInit {
     private titleService: Title) { }
 
   delete_content_name: string;
-  countyId: number = 0;
-  agencyType: number = 0;
-  deleteConfirm: boolean = false;
+  countyId = 0;
+  agencyType = 0;
+  deleteConfirm = false;
   itemTobeDeleted: any;
   foodandshelterList: any[] = [];
   modalOption: NgbModalOptions = {};
   searchText: any;
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("FoodandShelters") + " | "+this.orgSpecificPipe.transform("PageTitle"));
+    // set title
+    this.titleService.setTitle(this.orgSpecificPipe.transform('FoodandShelters') + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
     this.getFoodandShelterDetails();
   }
 
@@ -55,13 +55,13 @@ export class FoodSheltersListComponent implements OnInit {
       (data: any) => {
         this.getFoodandShelterDetails();
 
-        this.notifier.notify('success', this.orgSpecificPipe.transform("FoodAndShelterAgencyDeleted"))
+        this.notifier.notify('success', this.orgSpecificPipe.transform('FoodAndShelterAgencyDeleted'));
 
         this.deleteConfirm = false;
       });
   }
   confirmDelete(deleteData) {
-    this.delete_content_name = "(" + deleteData.agencyName + ") ";
+    this.delete_content_name = '(' + deleteData.agencyName + ') ';
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }
@@ -71,7 +71,7 @@ export class FoodSheltersListComponent implements OnInit {
   open(id?) {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
-    this.modalOption.size = 'lg'
+    this.modalOption.size = 'lg';
 
     const modalRef = this.modalService.open(AddFoodSheltersComponent, this.modalOption);
     modalRef.componentInstance.id = id;

@@ -19,9 +19,9 @@ export class CovidTrackingDetailsListComponent implements OnInit {
   modalOption: NgbModalOptions = {};
   deleteConfirm = false;
   itemTobeDeleted: any;
-  editPatientId: number = 0;
+  editPatientId = 0;
   delete_content_name: string;
-  clientName: string = this.orgSpecificPipe.transform("Patient");
+  clientName: string = this.orgSpecificPipe.transform('Patient ');
   public currentpage: any;
 
   constructor(private modalService: NgbModal,
@@ -32,8 +32,7 @@ export class CovidTrackingDetailsListComponent implements OnInit {
     private titleService: Title) { }
 
   ngOnInit() {
-    //set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform("CovidTrackingMenu") + " | "+this.orgSpecificPipe.transform("PageTitle"));
+    this.titleService.setTitle(this.orgSpecificPipe.transform('CovidTrackingMenu') + ' |  ' + this.orgSpecificPipe.transform('PageTitle'));
     this.getCovidDetails();
   }
 
@@ -42,7 +41,7 @@ export class CovidTrackingDetailsListComponent implements OnInit {
       this.usercovidDetails = data;
       data.forEach(element => {
         if (element.displayName.length > 35) {
-          element.displayName = element.displayName.substring(0, 35) + "...";
+          element.displayName = element.displayName.substring(0, 35) + '... ';
         }
       });
     });
@@ -68,13 +67,13 @@ export class CovidTrackingDetailsListComponent implements OnInit {
     this.covidTrackingServices.deleteCovidTracking(this.itemTobeDeleted.covidTrackingId).subscribe(
       (data: any) => {
         this.getCovidDetails();
-        this.notifier.notify('success', this.orgSpecificPipe.transform("CovidTrackingDetailsDeleted"));
+        this.notifier.notify('success', this.orgSpecificPipe.transform('CovidTrackingDetailsDeleted '));
         this.deleteConfirm = false;
       });
   }
 
   confirmDelete(deleteData) {
-    this.delete_content_name = "(" + deleteData.displayName + ") ?";
+    this.delete_content_name = '( ' + deleteData.displayName + ') ? ';
     this.deleteConfirm = true;
     this.itemTobeDeleted = deleteData;
   }
@@ -91,17 +90,17 @@ export class CovidTrackingDetailsListComponent implements OnInit {
 
   exportXL(): void {
     let obj: any = {};
-    var newlist: any[] = [];
+    const newlist: any[] = [];
     if (this.usercovidDetails) {
       for (let i = 0; i < this.usercovidDetails.length; i++) {
         obj = {
           [this.clientName]: this.usercovidDetails[i].displayName,
           'Already Have COVID?': this.usercovidDetails[i].alreadyHaveCovid,
           'Vaccine': this.usercovidDetails[i].nameOfVacine,
-          '1st Shot Date': this.usercovidDetails[i].firstShotCompletedDate ? this.usercovidDetails[i].firstShotCompletedDate : "",
-          '2nd Shot Due Date': this.usercovidDetails[i].secondShotDate ? this.usercovidDetails[i].secondShotDate : "",
-          '2nd Shot Actual Date': this.usercovidDetails[i].secondShotCompletedDate ? this.usercovidDetails[i].secondShotCompletedDate : ""
-        }
+          '1st Shot Date': this.usercovidDetails[i].firstShotCompletedDate ? this.usercovidDetails[i].firstShotCompletedDate : ' ',
+          '2nd Shot Due Date': this.usercovidDetails[i].secondShotDate ? this.usercovidDetails[i].secondShotDate : ' ',
+          '2nd Shot Actual Date': this.usercovidDetails[i].secondShotCompletedDate ? this.usercovidDetails[i].secondShotCompletedDate : ' '
+        };
         newlist.push(obj);
       }
       this.exportService.exportAsExcelFile(newlist, 'Covid Tracking List');

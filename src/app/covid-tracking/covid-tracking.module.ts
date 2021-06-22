@@ -15,17 +15,17 @@ import { RouterModule } from '@angular/router';
 @NgModule({
   imports: [
     CommonModule,
-      NgbModule,
-      ApportisCommonModule,
-      RouterModule.forChild(covidTrackingRoutes),
-      FormsModule,
-      ReactiveFormsModule,
-      BsDatepickerModule.forRoot(),
-      NgxPaginationModule
-                                        
+    NgbModule,
+    ApportisCommonModule,
+    RouterModule.forChild(covidTrackingRoutes),
+    FormsModule,
+    ReactiveFormsModule,
+    BsDatepickerModule.forRoot(),
+    NgxPaginationModule
+
   ],
   declarations: [CovidTrackingDetailsListComponent, AddCovidTrackingDetailsComponent, CovidTrackingOrgInfoComponent, AddCovidTrackingOrgInfoComponent],
-  entryComponents: [ AddCovidTrackingDetailsComponent,AddCovidTrackingOrgInfoComponent]
+  entryComponents: [AddCovidTrackingDetailsComponent, AddCovidTrackingOrgInfoComponent]
 
 })
 export class CovidTrackingModule { }

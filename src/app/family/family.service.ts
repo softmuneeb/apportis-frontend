@@ -9,30 +9,29 @@ import { UserInfo } from '../user/UserInfo';
 })
 export class FamilyService {
 
-  private familyApiUrl = environment.apibaseUrl + "/family";
-  private userApiUrl = environment.apibaseUrl + "/user";
+  private familyApiUrl = environment.apibaseUrl + '/family';
+  private userApiUrl = environment.apibaseUrl + '/user';
 
   constructor(private http: HttpClient, public datepipe: DatePipe) { }
 
   getFamilyList(firstname: string, lastname: string, status: string) {
-    let formdata = new FormData();
+    const formdata = new FormData();
     formdata.append('firstname', firstname);
     formdata.append('lastname', lastname);
     formdata.append('status', status);
-    return this.http.post(this.familyApiUrl + "/familylist", formdata);
+    return this.http.post(this.familyApiUrl + '/familylist', formdata);
   }
 
-
   createFamily(familyInfo: UserInfo) {
-    return this.http.post(this.familyApiUrl + "/savefamily", familyInfo);
+    return this.http.post(this.familyApiUrl + '/savefamily', familyInfo);
   }
 
   deleteFamilyUser(id: number) {
-    var loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm')
-    return this.http.delete(this.familyApiUrl + "/?userid=" + id + "&loginTime=" + loginTime);
+    const loginTime = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
+    return this.http.delete(this.familyApiUrl + '/?userid=' + id + '&loginTime=' + loginTime);
   }
 
   getFamilyUserInfo(id: number) {
-    return this.http.get(this.familyApiUrl + "/familyInfo/" + id);
+    return this.http.get(this.familyApiUrl + '/familyInfo/' + id);
   }
 }
