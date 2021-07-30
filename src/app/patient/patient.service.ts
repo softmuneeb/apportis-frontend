@@ -281,6 +281,6 @@ export class PatientService {
     }
 
     public getSocialWorkersList(clinicIds) {
-        return this.http.get(this.baseUrl + '/patient/socialworker/list?clinicIds=' + clinicIds);
+        return this.http.post(this.baseUrl + '/patient/socialworker/list',clinicIds );
     }
 }
