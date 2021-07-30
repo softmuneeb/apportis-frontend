@@ -253,12 +253,12 @@
                             routerLink="/app/patient/list">{{ 'Cancel' | translateOrgSpecific }}</button>
                         <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
                             (click)="savePatient(); "
-                            [disabled]="!userform.form.valid  || !ageAdded || (isEnableClientMap && role != ClinicianLabel && (!userInfo.clinicians && !userInfo.clinician)) || (!userInfo.clinics && !userInfo.clinic) || (!userInfo.phone && !userInfo.email)">{{
+                            [disabled]="!userform.form.valid  || !ageAdded || (isEnableClientMap && role != ClinicianLabel && ((isAllowMultipleClinician && !userInfo.clinicians) ||(!isAllowMultipleClinician && !userInfo.clinician))) || (!userInfo.clinics && !userInfo.clinic) || (!userInfo.phone && !userInfo.email)">{{
                             'Save' | translateOrgSpecific }}</button>
 
-                        <!-- [disabled]="!userform.form.valid || (isEnableClientMap && role != ClinicianLabel && (!userInfo.clinicians && !userInfo.clinician)) || (!userInfo.clinics && !userInfo.clinic) || ( isUniversitySchool && isSocialWorkerMapped && (!userInfo.socialWorkers && !userInfo.socialWorker))">{{ -->
 
                     </div>
+                   
                 </div>
             </div>
 
