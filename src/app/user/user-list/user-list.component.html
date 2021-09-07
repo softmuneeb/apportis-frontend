@@ -57,7 +57,9 @@
                     *ngFor="let ulObj of userList | paginate: { id: 'users', itemsPerPage: 10, currentPage: currentpage }; index as i">
                     <td> {{ulObj.displayName}} </td>
                     <td class="col-mob-hide"> {{ulObj.email}} </td>
-                    <td class="col-mob-hide"><span *ngIf="ulObj.countryCodeValue">{{ulObj.countryCodeValue}}</span> {{ulObj.phone | tel}} </td>
+                    <td class="col-mob-hide"><span *ngIf="ulObj.countryCodeValue">{{ulObj.countryCodeValue}}   </span>{{ulObj.phone | tel: ulObj.isAfricaphoneCode }} </td>
+
+                   
                     <td *ngIf="showCol">
                       <ng-template #ActiveuserRoles>
 
@@ -113,7 +115,7 @@
                     *ngFor="let ulObj of userList | paginate: { id: 'inactiveUsers', itemsPerPage: 10, currentPage: inactive_curPage }; index as i">
                     <td> {{ulObj.displayName}} </td>
                     <td class="col-mob-hide"> {{ulObj.email}} </td>
-                    <td class="col-mob-hide"><span *ngIf="ulObj.countryCodeValue">{{ulObj.countryCodeValue}} </span>{{ulObj.phone | tel}} </td>
+                    <td class="col-mob-hide"><span *ngIf="ulObj.countryCodeValue">{{ulObj.countryCodeValue}}   </span>{{ulObj.phone | tel: ulObj.isAfricaphoneCode }} </td>
                     <td *ngIf="showCol">
                       <ng-template #InActiveuserRoles>
                         <div> {{ulObj.secondaryRolesNamejoined }}</div>
@@ -170,7 +172,9 @@
                     *ngFor="let ulObj of deletedUserList | paginate: { id: 'del_users', itemsPerPage: 10, currentPage: delete_curPage }; index as i">
                     <td> {{ulObj.displayName}} </td>
                     <td class="col-mob-hide"> {{ulObj.email}} </td>
-                    <td class="col-mob-hide"><span *ngIf="ulObj.countryCodeValue">{{ulObj.countryCodeValue}} </span>{{ulObj.phone | tel}} </td>
+                    <td class="col-mob-hide"><span *ngIf="ulObj.countryCodeValue">{{ulObj.countryCodeValue}}   </span>{{ulObj.phone | tel: ulObj.isAfricaphoneCode }} </td>
+
+                   
                     <td *ngIf="showCol">
                       <ng-template #DeleteduserRoles>
                         <div> {{ulObj.secondaryRolesNamejoined }}</div>

@@ -82,6 +82,18 @@ export class FamilyListComponent implements OnInit {
     this.invitationResendList = [];
     this.familyService.getFamilyList(this.firstName, this.lastName, this.status).subscribe(
       (data: any) => {
+        data.forEach(element => {
+         
+          if (element.countryCodeValue == Constants.SouthAfricaPhoneCode) {
+            element.isAfricaphoneCode = true;
+          }
+          else {
+            element.isAfricaphoneCode = false;
+          }
+        });
+
+
+
         this.familyList = data;
         this.noAvailFamilyList = this.familyList.length == 0 ? true : false;
       }

@@ -11,6 +11,7 @@ import { PatientService } from 'src/app/patient/patient.service';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { Constants } from 'src/app/app.constants';
 import { Title } from '@angular/platform-browser';
+import { TelPipe } from 'src/app/common/pipes/tel.pipe';
 
 @Component({
   selector: 'app-signup',
@@ -41,13 +42,17 @@ export class SignupComponent implements OnInit {
     , private patientService: PatientService
     , private elementRef: ElementRef
     , private orgspecificpipe: TranslateOrgSpecificPipe
-    , private titleService: Title
+    , private titleService: Title,
+    private tel :TelPipe
 
   ) {
     this.getIpAddress();
     this.url = window.location.hostname;
   }
-
+  maxLen = 12;
+  phonePattern = '[0-9]{3}-[0-9]{3}-[0-9]{4}';
+  IsAfricaPhonecode = false;
+  africaphoneCode: any;
   url: any;
   ipAddress: any;
   signupForm: FormGroup;
@@ -218,6 +223,8 @@ export class SignupComponent implements OnInit {
   getCountryCodeList() {
     this.userService.getCountryCodeList().subscribe((data: any) => {
       if (data.length) {
+        const found = data.find(ele => ele.value == Constants.SouthAfricaPhoneCode);
+        this.africaphoneCode = found.codeId;
         this.countryPhCodeList = data;
         this.signupForm.patchValue({
           countryCodeId: data[0].codeId
@@ -259,5 +266,23 @@ export class SignupComponent implements OnInit {
       userName: value.replace(/\s/g, '')
     });
   }
+  phoneFormatChange(event: any) {
+    const a = this.tel.transform(event, this.IsAfricaPhonecode);
+    return a;
+  }
+  codeChange(event) {
+    this.signupForm.patchValue({
+      phoneNumber :''
+    });
+    if (this.africaphoneCode == event) {
+      this.IsAfricaPhonecode = true
+      this.maxLen = 9;
+      this.phonePattern = '[0-9]{9}';
+    }
+    else {
+      this.IsAfricaPhonecode = false;
 
+    }
+
+  }
 }

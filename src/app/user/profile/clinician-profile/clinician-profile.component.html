@@ -79,24 +79,25 @@
           <label for="phone" class="control-label label-page either-one-label">{{ 'PhoneNumber' | translateOrgSpecific }}</label>
         </div>
         <div class="col-md-3 form-group show-phn">
-          <ejs-dropdownlist formControlName="countryCodeId" class="form-control-theme" [dataSource]='countryPhCodeList'
+          <ejs-dropdownlist formControlName="countryCodeId" class="form-control-theme" [dataSource]='countryPhCodeList' (ngModelChange)="codeChange($event)"
             [fields]="{text: 'value', value: 'codeId'}" id="countryCodeId"></ejs-dropdownlist>
         </div>
         <div class="col-md-4 form-group show-phn">
-          <input type="text" [value]="clinicianProfileform.get('phone').value | tel" formControlName="phone"
-            maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme " id="phone">
+          <input type="text"   [maxlength]="maxLen" [pattern]="phonePattern"
+          [value]="phoneFormatChange(clinicianProfileform.get('phone').value)" formControlName="phone"
+             class="form-control-theme " id="phone">
         </div>
 
 
         <div class="col-md-7 show-phn-ipad">
           <div class="mb-2">
-            <ejs-dropdownlist formControlName="countryCodeId" class="form-control-theme" [dataSource]='countryPhCodeList'
+            <ejs-dropdownlist formControlName="countryCodeId" class="form-control-theme" [dataSource]='countryPhCodeList' (ngModelChange)="codeChange($event)"
               [fields]="{text: 'value', value: 'codeId'}" id="countryCodeId"></ejs-dropdownlist>
           </div>
           <div class="mb-3">
-            <input type="text" [value]="clinicianProfileform.get('phone').value | tel" formControlName="phone"
-              maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme " id="phone">
-          </div>
+            <input type="text"   [maxlength]="maxLen" [pattern]="phonePattern"
+            [value]="phoneFormatChange(clinicianProfileform.get('phone').value)" formControlName="phone"
+               class="form-control-theme " id="phone"></div>
         </div>
       </div>
 

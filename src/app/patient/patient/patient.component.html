@@ -77,14 +77,15 @@
                     <label for="phone" class="control-label label-page either-one-label">{{'PhoneNumber' | translateOrgSpecific }}</label>
                 </div>
                 <div class="col-md-1 colmd1 form-group">
-                    <ejs-dropdownlist #phcode="ngModel" name="phcode" [dataSource]='countryPhCodeList'
+                    <ejs-dropdownlist #phcode="ngModel" name="phcode" [dataSource]='countryPhCodeList' (ngModelChange)="codeChange($event)"
                       [fields]="{text: 'value', value: 'codeId'}" [(ngModel)]="userInfo.countryCodeId"></ejs-dropdownlist>
+                      
                 </div>
                 <div class="col-md-4 form-group number-col">
                     <input name="phone" type="text" #phone="ngModel" class="form-control-theme textbox-height-class"
                         id="phone" [(ngModel)]="userInfo.phone " [class.is-invalid]="phone.invalid && phone.touched"
-                        style="width: 100%;" maxlength="12" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
-                        [value]="userInfo.phone | tel">
+                        style="width: 100%;"  [maxlength]="maxLen" [pattern]="phonePattern"
+                        [value]="phoneFormatChange(userInfo.phone)">
                 </div>
             </div>
 

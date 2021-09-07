@@ -49,7 +49,10 @@ export class EditUserComponent implements OnInit {
   countryPhCodeList: any[] = [];
   btnColorFlag: string = Constants.VerifyUserName;
   isShowBtn = false;
-
+  africaphoneCode: any;
+  maxLen = 12;
+  phonePattern = '[0-9]{3}-[0-9]{3}-[0-9]{4}';
+  IsAfricaPhonecode = false;
   constructor(private adminService: AdminService, private router: Router, private tel: TelPipe,
     private patientService: PatientService, private userService: UserService,
     private orgSpecificPipe: TranslateOrgSpecificPipe, private titleService: Title,
@@ -87,8 +90,8 @@ export class EditUserComponent implements OnInit {
         if ((data['user']['roleName']) == Role.Patient) {
           this.showStudentTextbox = true;
           this.roleList = this.roleList.filter(obj => (obj.role_name ==
-                        this.orgSpecificPipe.transform(Role.Clinician) || obj.role_name ==
-                        this.orgSpecificPipe.transform(Role.CaseManager)));
+            this.orgSpecificPipe.transform(Role.Clinician) || obj.role_name ==
+            this.orgSpecificPipe.transform(Role.CaseManager)));
         } else {
           this.showStudentTextbox = false;
         }
@@ -96,10 +99,19 @@ export class EditUserComponent implements OnInit {
         this.userInfo.lastName = data['user']['lastName'];
         this.userInfo.userName = data['user']['userName'];
         this.userInfo.email = data['user']['email'];
-        this.userInfo.phone = this.tel.transform(data['user']['phone']);
+        let isAfricancode = false;
         if (data['user']['countryCodeId']) {
           this.userInfo.countryCodeId = data['user']['countryCodeId'];
+          if (this.africaphoneCode == this.userInfo.countryCodeId) {
+            isAfricancode = true;
+          }
+          else {
+            isAfricancode = false;
+          }
         }
+        this.userInfo.phone = this.tel.transform(data['user']['phone'], isAfricancode);
+
+
         this.userInfo.roleId = data['user']['roleId'];
         this.userInfo.roleName = data['user']['roleName'];
         this.userInfo.apportisUserId = data['user']['apportisUserId'];
@@ -181,7 +193,7 @@ export class EditUserComponent implements OnInit {
         }
       );
     } else if (strRoleName == this.orgSpecificPipe.transform(Role.Clinician) ||
-              strRoleName == this.orgSpecificPipe.transform(Role.SocialWorker)) {
+      strRoleName == this.orgSpecificPipe.transform(Role.SocialWorker)) {
       this.adminService.getClinicList().subscribe(
         (data: any) => {
           this.clinicList = data;
@@ -218,6 +230,7 @@ export class EditUserComponent implements OnInit {
     );
   }
 
+
   saveUser() {
     if (this.userInfo.userName.trim().length > 0) {
       this.userInfo.userName = this.userInfo.userName.trim();
@@ -242,7 +255,7 @@ export class EditUserComponent implements OnInit {
               });
             } else {
               this.notifier.notify('error', this.orgSpecificPipe.transform('UnmapClinicsWithMappedAppointmentErrorMessage') + ' '
-               + clinicsdata + '');
+                + clinicsdata + '');
             }
           });
         } else {
@@ -336,6 +349,8 @@ export class EditUserComponent implements OnInit {
     this.userService.getCountryCodeList().subscribe((data: any) => {
       if (data.length) {
         this.countryPhCodeList = data;
+        const found = data.find(ele => ele.value == Constants.SouthAfricaPhoneCode);
+        this.africaphoneCode = found.codeId;
         this.userInfo.countryCodeId = data[0].codeId;
       }
     });
@@ -353,6 +368,25 @@ export class EditUserComponent implements OnInit {
     this.btnColorFlag = Constants.VerifyUserName;
     this.userNameBtnLabel = this.orgSpecificPipe.transform('VerifyAvailability');
     this.userInfo.userName = value.replace(/\s/g, '');
+  }
+
+  phoneFormatChange(event: any) {
+    const a = this.tel.transform(event, this.IsAfricaPhonecode);
+    return a;
+  }
+  codeChange(event) {
+    this.userInfo.phone = '';
+    if (this.africaphoneCode == event) {
+      this.IsAfricaPhonecode = true
+      this.maxLen = 9;
+      this.phonePattern = '[0-9]{9}';
+    }
+    else {
+      this.IsAfricaPhonecode = false;
+
+    }
+
+
   }
 
 }

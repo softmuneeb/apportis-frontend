@@ -57,7 +57,10 @@ export class EditProfileComponent implements OnInit {
   delete_content_name: string;
   countryPhCodeList: any[] = [];
   emailPattern = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-
+  maxLen = 12;
+  phonePattern = '[0-9]{3}-[0-9]{3}-[0-9]{4}';
+  IsAfricaPhonecode = false;
+  africaphoneCode: any;
   constructor(private resourceService: ResourcesService
     , private modalService: NgbModal
     , private route: ActivatedRoute
@@ -569,9 +572,29 @@ export class EditProfileComponent implements OnInit {
     this.userService.getCountryCodeList().subscribe((data: any) => {
       if (data.length) {
         this.countryPhCodeList = data;
+        const found = data.find(ele => ele.value == Constants.SouthAfricaPhoneCode);
+        this.africaphoneCode = found.codeId;
         this.userInfo.countryCodeId = data[0].codeId;
       }
     });
   }
+  phoneFormatChange(event: any) {
+    const a = this.tel.transform(event, this.IsAfricaPhonecode);
+    return a;
+  }
+  codeChange(event) {
+    this.userInfo.phone='';
+    if (this.africaphoneCode == event) {
+      this.IsAfricaPhonecode = true
+      this.maxLen = 9;
+      this.phonePattern = '[0-9]{9}';
+    }
+    else {
+      this.IsAfricaPhonecode = false;
+
+    }
+
+  }
+
 
 }

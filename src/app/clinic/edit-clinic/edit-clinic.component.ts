@@ -129,7 +129,7 @@ export class EditClinicComponent implements OnInit, AfterViewInit {
     const autocomplete = new google.maps.places.Autocomplete(this.addressElementRef.nativeElement, {
       types: ['geocode'],
       componentRestrictions: {
-        country: 'us'
+        country:['zaf','us'],
       }
     });
     autocomplete.addListener('place_changed', () => {

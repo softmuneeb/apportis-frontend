@@ -87,7 +87,6 @@ export class PatientListComponent implements OnInit {
 
   private loadPatients() {
     this.patientService.getPatients(this.patientName, this.clinicId != -1 ? this.clinicId : 0, Constants.Active).subscribe((data: any) => {
-      this.patients = data;
       data.forEach(element => {
         if (element.firstName.length > 35) {
           element.firstName = element.firstName.substring(0, 35);
@@ -95,6 +94,14 @@ export class PatientListComponent implements OnInit {
         if (element.lastName.length > 35) {
           element.lastName = element.lastName.substring(0, 35);
         }
+        if (element.countryCodeValue == Constants.SouthAfricaPhoneCode) {
+          element.isAfricaphoneCode = true;
+        }
+        else {
+          element.isAfricaphoneCode = false;
+        }
+       
+
         if (element.secondaryRoleList.length > 0) {
 
           element.secondaryRolesNamejoined = this.translateOrgSpecific.transform('Client') +
@@ -104,6 +111,7 @@ export class PatientListComponent implements OnInit {
 
         }
 
+        this.patients = data;
 
       });
     });
@@ -446,6 +454,12 @@ export class PatientListComponent implements OnInit {
             }
             if (element.lastName.length > 35) {
               element.lastName = element.lastName.substring(0, 35);
+            }
+            if (element.countryCodeValue == Constants.SouthAfricaPhoneCode) {
+              element.isAfricaphoneCode = true;
+            }
+            else {
+              element.isAfricaphoneCode = false;
             }
             if (element.secondaryRoleList.length > 0) {
 

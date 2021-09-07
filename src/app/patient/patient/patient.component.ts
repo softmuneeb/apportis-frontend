@@ -65,6 +65,11 @@ export class PatientComponent implements OnInit {
     isShowBtn = false;
     isCaseManagement = false;
     ageAdded = true;
+    maxLen = 12;
+    phonePattern = '[0-9]{3}-[0-9]{3}-[0-9]{4}';
+    IsAfricaPhonecode = false;
+    africaphoneCode: any;
+
     constructor(private userService: UserService
         , private adminService: AdminService
         , private patientService: PatientService
@@ -477,6 +482,8 @@ export class PatientComponent implements OnInit {
         this.userService.getCountryCodeList().subscribe((data: any) => {
             if (data.length) {
                 this.countryPhCodeList = data;
+                const found = data.find(ele => ele.value == Constants.SouthAfricaPhoneCode);
+                this.africaphoneCode = found.codeId;
                 this.userInfo.countryCodeId = data[0].codeId;
             }
         });
@@ -497,4 +504,23 @@ export class PatientComponent implements OnInit {
         this.userInfo.userName = value.replace(/\s/g, '');
     }
 
+    phoneFormatChange(event: any) {
+        const a = this.tel.transform(event, this.IsAfricaPhonecode);
+        return a;
+      }
+      codeChange(event) {
+        this.userInfo.phone = '';
+        if (this.africaphoneCode == event) {
+          this.IsAfricaPhonecode = true
+          this.maxLen = 9;
+          this.phonePattern = '[0-9]{9}';
+        }
+        else {
+          this.IsAfricaPhonecode = false;
+    
+        }
+    
+    
+      }
+    
 }

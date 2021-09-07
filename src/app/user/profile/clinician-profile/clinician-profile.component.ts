@@ -44,7 +44,10 @@ export class ClinicianProfileComponent implements OnInit {
   roleName: string;
   orgType: string;
   countryPhCodeList: any[] = [];
-
+  maxLen = 12;
+  phonePattern = '[0-9]{3}-[0-9]{3}-[0-9]{4}';
+  IsAfricaPhonecode = false;
+  africaphoneCode: any;
   constructor(private userService: UserService,
     private fb: FormBuilder,
     private notifier: NotifierService,
@@ -273,5 +276,23 @@ export class ClinicianProfileComponent implements OnInit {
       }
     });
   }
+  phoneFormatChange(event: any) {
+    const a = this.tel.transform(event, this.IsAfricaPhonecode);
+    return a;
+  }
+  codeChange(event) {
+    this.clinicianProfileform.patchValue({
+      phone :''
+    });
+    if (this.africaphoneCode == event) {
+      this.IsAfricaPhonecode = true
+      this.maxLen = 9;
+      this.phonePattern = '[0-9]{9}';
+    }
+    else {
+      this.IsAfricaPhonecode = false;
 
+    }
+
+  }
 }

@@ -35,6 +35,10 @@ export class FamilyComponent implements OnInit {
   countryPhCodeList: any[] = [];
   btnColorFlag: string = Constants.VerifyUserName;
   isShowBtn = false;
+  maxLen = 12;
+  phonePattern = '[0-9]{3}-[0-9]{3}-[0-9]{4}';
+  IsAfricaPhonecode = false;
+  africaphoneCode: any;
 
   constructor(private orgSpecificPipe: TranslateOrgSpecificPipe
     , private router: Router
@@ -77,6 +81,8 @@ export class FamilyComponent implements OnInit {
     this.userService.getCountryCodeList().subscribe((data: any) => {
       if (data.length) {
         this.countryPhCodeList = data;
+        const found = data.find(ele => ele.value == Constants.SouthAfricaPhoneCode);
+        this.africaphoneCode = found.codeId;
         this.familyInfo.countryCodeId = data[0].codeId;
       }
     });
@@ -166,10 +172,22 @@ export class FamilyComponent implements OnInit {
         this.familyInfo.lastName = data.lastName;
         this.familyInfo.userName = data.userName;
         this.familyInfo.email = data.email;
+
+        let isAfricancode = false;
+         
+
+
+
         if (data.countryCodeId > 0) {
           this.familyInfo.countryCodeId = data.countryCodeId;
+          if (this.africaphoneCode == this.familyInfo.countryCodeId) {
+            isAfricancode = true;
+          }
+          else {
+            isAfricancode = false;
+          }
         }
-        this.familyInfo.phone = this.tel.transform(data.phone);
+        this.familyInfo.phone = this.tel.transform(data.phone,isAfricancode);
         this.familyInfo.clinics = data.clinics;
         this.familyInfo.clinicsNotinAppuser = data.clinicsNotinAppuser;
         this.familyInfo.apportisUserId = data.apportisUserId;
@@ -206,5 +224,26 @@ export class FamilyComponent implements OnInit {
     this.userNameBtnLabel = this.orgSpecificPipe.transform('VerifyAvailability');
     this.familyInfo.userName = value.replace(/\s/g, '');
   }
+  
+  phoneFormatChange(event: any) {
+    const a = this.tel.transform(event, this.IsAfricaPhonecode);
+    return a;
+  }
+  codeChange(event) {
+    this.familyInfo.phone = '';
+    if (this.africaphoneCode == event) {
+      this.IsAfricaPhonecode = true
+      this.maxLen = 9;
+      this.phonePattern = '[0-9]{9}';
+    }
+    else {
+      this.IsAfricaPhonecode = false;
+
+    }
+
+
+  }
+
+
 
 }

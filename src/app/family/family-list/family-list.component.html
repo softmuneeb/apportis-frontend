@@ -54,7 +54,8 @@
                     *ngFor="let ulObj of familyList | paginate: { itemsPerPage: 10, currentPage: currentpage }; index as i">
                     <td> {{ulObj.firstName}} {{ulObj.lastName}} </td>
                     <td> {{ulObj.email}} </td>
-                    <td><span *ngIf="ulObj.countryCodeValue">{{ulObj.countryCodeValue}} </span>{{ulObj.phone | tel}} </td>
+                    <td><span *ngIf="ulObj.countryCodeValue">{{ulObj.countryCodeValue}}   </span>{{ulObj.phone | tel: ulObj.isAfricaphoneCode }} </td>
+
                     <td> {{ulObj.familyMembers}} </td>
                     <td *ngIf="role !='Social Worker'">
                       <a title="Edit" class="grid-link">
@@ -105,7 +106,7 @@
                     *ngFor="let ulObj of familyList | paginate: { id: 'inactiveUsers', itemsPerPage: 10, currentPage: inactive_curPage }; index as i">
                     <td> {{ulObj.firstName}} {{ulObj.lastName}} </td>
                     <td> {{ulObj.email}} </td>
-                    <td> <span *ngIf="ulObj.countryCodeValue">{{ulObj.countryCodeValue}} </span>{{ulObj.phone  | tel}} </td>
+                    <td><span *ngIf="ulObj.countryCodeValue">{{ulObj.countryCodeValue}}   </span>{{ulObj.phone | tel: ulObj.isAfricaphoneCode }} </td>
                     <td> {{ulObj.familyMembers}} </td>
                     <td *ngIf="role !='Social Worker'">
                       <a title="Edit" class="grid-link">

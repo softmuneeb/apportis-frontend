@@ -99,4 +99,8 @@ export class Constants {
     public static InvalidUserName = 'invalidUserName';
     public static ValidUserName = 'validUserName';
     public static VerifyUserName = 'verifyUserName';
+// Phone Codes
+public static SouthAfricaPhoneCode = '+27';
+
+    
 }

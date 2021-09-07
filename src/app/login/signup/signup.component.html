@@ -40,13 +40,16 @@
             <label for="PhoneNumber" class="either-one-label">{{ 'PhoneNumber' | translateSignIn }}</label>
             <div class="row">
               <div class="col-md-4">
-                <ejs-dropdownlist [dataSource]='countryPhCodeList' [fields]="{text: 'value', value: 'codeId'}"
+                <ejs-dropdownlist [dataSource]='countryPhCodeList' [fields]="{text: 'value', value: 'codeId'}" (ngModelChange)="codeChange($event)"
                   formControlName="countryCodeId" tabindex="4">
                 </ejs-dropdownlist>
               </div>
               <div class="col-md-8">
-                <input formControlName="phoneNumber" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}"
-                [value]="signupForm.get('phoneNumber').value | tel" name="PhoneNumber" maxlength="12" type="text"
+                <input formControlName="phoneNumber" 
+                [maxlength]="maxLen" [pattern]="phonePattern"
+                [value]="phoneFormatChange(signupForm.get('phoneNumber').value)"
+                
+                name="PhoneNumber"  type="text"
                 tabindex="5" class="form-control phn-mobile-view" id="PhoneNumber"
                 [ngClass]="{ 'is-invalid': (f.phoneNumber.touched||submitted)  && f.phoneNumber.errors }">
               </div>
