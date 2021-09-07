@@ -83,7 +83,7 @@
                 <input name="phone" type="text" #phone="ngModel" class="form-control-theme textbox-height-class"
                   id="phone" [(ngModel)]="userInfo.phone " [class.is-invalid]="phone.invalid && phone.touched"
                   style="width: 100%;" [maxlength]="maxLen" [pattern]="phonePattern"
-                  [value]="phoneFormatChange(familyInfo.phone)">
+                  [value]="phoneFormatChange(userInfo.phone)">
               </div>
             </div>
 
