@@ -54,12 +54,15 @@
         </div>
         <div class="col-md-2 form-group colmd1">
           <ejs-dropdownlist [dataSource]='countryPhCodeList' [fields]="{text: 'value', value: 'codeId'}"
-            formControlName="countryCodeId">
+            formControlName="countryCodeId" (ngModelChange)="codeChange($event)">
           </ejs-dropdownlist>
         </div>
         <div class="col-md-5 form-group number-col">
-          <input type="text" [value]="userform.get('phone').value | tel" formControlName="phone" maxlength="12"
-            pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" class="form-control-theme textbox-height-class" id="phone">
+          <input type="text"
+          [maxlength]="maxLen" [pattern]="phonePattern"
+          [value]="phoneFormatChange(userform.get('phone').value)"
+          
+          formControlName="phone" class="form-control-theme textbox-height-class" id="phone">
         </div>
       </div>
 

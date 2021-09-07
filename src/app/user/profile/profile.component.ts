@@ -19,7 +19,10 @@ import { Title } from '@angular/platform-browser';
 export class ProfileComponent implements OnInit {
   @ViewChild('profileImg') profileImg;
   @ViewChild('profileImgResize') profileImgResize; // Profile image set for small resolution
-
+  maxLen = 12;
+  phonePattern = '[0-9]{3}-[0-9]{3}-[0-9]{4}';
+  IsAfricaPhonecode = false;
+  africaphoneCode: any;
   userform: FormGroup;
   userInfo: UserInfo;
   addressInfo: AddressInfo = new AddressInfo();
@@ -201,6 +204,8 @@ export class ProfileComponent implements OnInit {
     this.userService.getCountryCodeList().subscribe((data: any) => {
       if (data.length) {
         this.countryPhCodeList = data;
+        const found = data.find(ele => ele.value == Constants.SouthAfricaPhoneCode);
+        this.africaphoneCode = found.codeId;
         this.userform.patchValue({
           countryCodeId: data[0].codeId
         });
@@ -208,4 +213,23 @@ export class ProfileComponent implements OnInit {
     });
   }
 
+  phoneFormatChange(event: any) {
+    const a = this.tel.transform(event, this.IsAfricaPhonecode);
+    return a;
+  }
+  codeChange(event) {
+    this.userform.patchValue({
+      phone :''
+    });
+    if (this.africaphoneCode == event) {
+      this.IsAfricaPhonecode = true
+      this.maxLen = 9;
+      this.phonePattern = '[0-9]{9}';
+    }
+    else {
+      this.IsAfricaPhonecode = false;
+
+    }
+
+  }
 }
