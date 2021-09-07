@@ -584,6 +584,7 @@ export class EditProfileComponent implements OnInit {
   }
   codeChange(event) {
     this.userInfo.phone='';
+    debugger;
     if (this.africaphoneCode == event) {
       this.IsAfricaPhonecode = true
       this.maxLen = 9;
@@ -591,7 +592,8 @@ export class EditProfileComponent implements OnInit {
     }
     else {
       this.IsAfricaPhonecode = false;
-
+      this.maxLen = 12;
+      this.phonePattern ='[0-9]{3}-[0-9]{3}-[0-9]{4}';
     }
 
   }

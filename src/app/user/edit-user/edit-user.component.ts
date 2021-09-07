@@ -51,7 +51,7 @@ export class EditUserComponent implements OnInit {
   isShowBtn = false;
   africaphoneCode: any;
   maxLen = 12;
-  phonePattern = '[0-9]{3}-[0-9]{3}-[0-9]{4}';
+  phonePattern :string;
   IsAfricaPhonecode = false;
   constructor(private adminService: AdminService, private router: Router, private tel: TelPipe,
     private patientService: PatientService, private userService: UserService,
@@ -383,7 +383,8 @@ export class EditUserComponent implements OnInit {
     }
     else {
       this.IsAfricaPhonecode = false;
-
+      this.maxLen = 12;
+      this.phonePattern ='[0-9]{3}-[0-9]{3}-[0-9]{4}';
     }
 
 

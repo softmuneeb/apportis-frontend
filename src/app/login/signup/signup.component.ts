@@ -281,6 +281,8 @@ export class SignupComponent implements OnInit {
     }
     else {
       this.IsAfricaPhonecode = false;
+      this.maxLen = 12;
+      this.phonePattern ='[0-9]{3}-[0-9]{3}-[0-9]{4}';
 
     }
 
