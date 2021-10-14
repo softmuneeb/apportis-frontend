@@ -61,7 +61,7 @@ export class SpecialDayComponent implements OnInit {
         this.events = [];
         this.userService.getUserInfo().subscribe(
             (info: any) => {
-                if (info.orgType == Constants.University || info.orgType == Constants.School) {
+                if (info.orgType == Constants.University ||info.orgType == Constants.SchoolDistrict || info.orgType == Constants.School) {
                     this.is_schoolorUniversity = true;
                 }
             });

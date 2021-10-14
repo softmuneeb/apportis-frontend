@@ -70,7 +70,7 @@ export class ClinicianProfileComponent implements OnInit {
       this.roleName = result.userInfo.roleName;
       this.isClinician = this.roleName == Role.Clinician ? true : false;
       this.orgType = result.userInfo.orgType;
-      if (this.orgType == Constants.University || this.orgType == Constants.School) {
+      if (this.orgType == Constants.University || this.orgType == Constants.School || this.orgType == Constants.SchoolDistrict) {
         this.isUniversity_Or_School = true;
       }
       this.addressInfo = result.addressInfo;

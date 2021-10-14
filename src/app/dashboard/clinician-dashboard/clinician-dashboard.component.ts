@@ -56,7 +56,7 @@ export class ClinicianDashboardComponent implements OnInit {
   }
 
   getReferralList(orgType) {
-    if (orgType == Constants.University || orgType == Constants.School) {
+    if (orgType == Constants.University || orgType == Constants.School || orgType == Constants.SchoolDistrict) {
       // get top 10 referral list
       this.referralservice.getClinicianReferralList().subscribe(
         (data: any) => {

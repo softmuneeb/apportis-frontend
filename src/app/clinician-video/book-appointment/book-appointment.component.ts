@@ -62,7 +62,7 @@ export class BookAppointmentComponent implements OnInit {
   getPatientDetails() {
     const date = this.datepipe.transform(new Date(), 'yyyy-MM-ddTHH:mm');
     this.patientService.getPatientInfo(this.data.patient_id, date, 0).subscribe((patientinfo: any) => {
-      if (patientinfo.orgType == Constants.University || patientinfo.orgType == Constants.School) {
+      if (patientinfo.orgType == Constants.University || patientinfo.orgType == Constants.School || patientinfo.orgType == Constants.SchoolDistrict) {
         this.is_UniversityorSchoolOrg = true;
       }
       this.patientDetails = patientinfo;

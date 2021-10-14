@@ -66,7 +66,7 @@ export class ClinicAvailabilityComponent implements OnInit, AfterViewInit {
 
     this.userService.getUserInfo().subscribe(
       (info: any) => {
-        if (info.orgType == Constants.University || info.orgType == Constants.School) {
+        if (info.orgType == Constants.University || info.orgType == Constants.School || info.orgType == Constants.SchoolDistrict) {
           this.is_schoolorUniversity = true;
         }
 

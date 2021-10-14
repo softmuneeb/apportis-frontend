@@ -62,7 +62,6 @@ export class Constants {
     public static ByAge = 'By Age';
     public static ByCounty = 'By County';
     public static ByBoth = 'By Age and County';
-    public static University = 'University';
     public static Both = 'Both';
     public static Family = 'Family';
     public static Submenu = 'Submenu';
@@ -78,7 +77,6 @@ export class Constants {
     public static chrome = 'chrome';
     public static firefox = 'firefox';
 
-    public static School = 'School';
     public static ErrorFile = 'ErrorFile';
 
     // Inactive and active tabs
@@ -101,6 +99,10 @@ export class Constants {
     public static VerifyUserName = 'verifyUserName';
 // Phone Codes
 public static SouthAfricaPhoneCode = '+27';
+// Org Types
+public static University = 'University';
+public static SchoolDistrict = 'School District';
+public static School = 'School';
 
     
 }

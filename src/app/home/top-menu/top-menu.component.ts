@@ -131,7 +131,7 @@ export class TopMenuComponent implements OnInit, OnDestroy, AfterViewInit {
             });
             this.allUserRoles = info.userAllRoles;
             this.allUserRoles.sort((a, b) => a.role_name.localeCompare(b.role_name));
-            if (info.orgType == Constants.University || info.orgType == Constants.School) {
+            if (info.orgType == Constants.University || info.orgType == Constants.School || info.orgType == Constants.SchoolDistrict) {
               this.university_school = true;
             }
             if (info.orgType == Constants.Opi_org) {
@@ -440,7 +440,7 @@ export class TopMenuComponent implements OnInit, OnDestroy, AfterViewInit {
           this.userService.enableEmergency(false).subscribe();
         }
 
-      } else if (this.userOrganizationType == Constants.Hospital_org || this.userOrganizationType == Constants.University || this.userOrganizationType == Constants.School) { // check organisation type  like hospital or opi
+      } else if (this.userOrganizationType == Constants.Hospital_org || this.userOrganizationType == Constants.University || this.userOrganizationType == Constants.School || this.userOrganizationType == Constants.SchoolDistrict) { // check organisation type  like hospital or opi
 
         // check  telemedicine enable or not
         if (this.isReadyForEmergency) {
@@ -560,7 +560,7 @@ export class TopMenuComponent implements OnInit, OnDestroy, AfterViewInit {
         if (this.userOrganizationType == Constants.Hospital_org) {
           this.is_hospital_organisation = true;
           this.is_university = false;
-        } else if (this.userOrganizationType == Constants.University || this.userOrganizationType == Constants.School) {
+        } else if (this.userOrganizationType == Constants.University || this.userOrganizationType == Constants.SchoolDistrict || this.userOrganizationType == Constants.School) {
           this.is_hospital_organisation = false;
           this.is_university = true;
         } else {

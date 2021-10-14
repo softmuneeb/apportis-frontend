@@ -164,7 +164,7 @@ export class PatientComponent implements OnInit {
                     this.isSocialWorkerMapped = false;
                 }
                 this.numberOfSocialWorkers = data.numberOfSocialWorkers;
-                if (data.organizationType == Constants.School || data.organizationType == Constants.University) {
+                if (data.organizationType == Constants.SchoolDistrict ||data.organizationType == Constants.School || data.organizationType == Constants.University) {
                     this.isUniversitySchool = true;
                 } else {
                     this.isUniversitySchool = false;

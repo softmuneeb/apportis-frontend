@@ -72,7 +72,7 @@ export class AddResourcesComponent implements OnInit {
   GetOrgType() {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
-        if (data.organizationType == Constants.University || data.organizationType == Constants.School) {
+        if (data.organizationType == Constants.SchoolDistrict ||data.organizationType == Constants.University || data.organizationType == Constants.School) {
           this.is_university = true;
         }
         this.getTargetList();
