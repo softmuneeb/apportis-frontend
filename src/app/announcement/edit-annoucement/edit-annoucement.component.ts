@@ -68,7 +68,7 @@ export class EditAnnoucementComponent implements OnInit {
   getOrgType() {
     this.orgService.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
-        if (data.organizationType == Constants.University || data.organizationType == Constants.School || data.organizationType == Constants.SchoolDistrict ) {
+        if (data.organizationType == Constants.University || data.organizationType == Constants.School) {
           this.is_university = true;
         } else {
           this.is_university = false;

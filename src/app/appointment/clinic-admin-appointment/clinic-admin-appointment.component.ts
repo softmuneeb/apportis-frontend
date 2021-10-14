@@ -67,7 +67,7 @@ export class ClinicAdminAppointmentComponent implements OnInit {
         this.is_case_mgmt = true;
 
       }
-      if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School || this.userService.CurrentUser.orgType == Constants.SchoolDistrict) {
+      if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School) {
         this.is_UniversityorSchoolOrg = true;
       }
     } else {
@@ -77,7 +77,7 @@ export class ClinicAdminAppointmentComponent implements OnInit {
             this.is_case_mgmt = true;
 
           }
-          if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School || this.userService.CurrentUser.orgType == Constants.SchoolDistrict) {
+          if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School) {
             this.is_UniversityorSchoolOrg = true;
           }
           userLoaded.unsubscribe();

@@ -41,11 +41,10 @@ export class OrganizationComponent implements OnInit {
     public _sponsorImageUrl: string;
     organisationTypeList: any = [];
     waitingRoomleveltype: any = [];
-    // critical_hospital_id: number;
-    // hospital_orgtype_id: number;
-    // university_id: number;
-    // school_id: number;
-    // school_district_id:number;
+    critical_hospital_id: number;
+    hospital_orgtype_id: number;
+    university_id: number;
+    school_id: number;
     isClientAppointmentBook = true;
     appLogoheight: any;
     appLogowidth: any;
@@ -78,7 +77,7 @@ export class OrganizationComponent implements OnInit {
     isShowSponsorEnable = false;
     isShowDonationEnable = false;
     isEnableReferal = false;
-    HospitalOrg = Constants.Hospital_org;
+
     get profileImageUrl(): any {
         return this._profileImageUrl;
     }
@@ -216,8 +215,7 @@ export class OrganizationComponent implements OnInit {
                             this.clinicOrgName = data.clinicalOrgName;
                             this.waitingRoomlevelId = data.waitingRoomlevelId;
                             this.organizationTypeId = data.organizationTypeId;
-                            const orgType = this.getOrgtypeById(this.organizationTypeId)
-                            if (orgType == Constants.University || orgType == Constants.School || orgType == Constants.SchoolDistrict) {
+                            if (this.organizationTypeId == this.school_id || this.organizationTypeId == this.university_id) {
                                 this.isuniversitySchool = true;
                             }
                             this.isClientAppointmentBook = data.isClientAppointmentBook;
@@ -294,9 +292,7 @@ export class OrganizationComponent implements OnInit {
                         this.showDetails = true;
                         this.waitingRoomlevelId = data.waitingRoomlevelId;
                         this.organizationTypeId = data.organizationTypeId;
-                        const orgType = this.getOrgtypeById(this.organizationTypeId)
-
-                        if (orgType == Constants.University || orgType == Constants.School || orgType == Constants.SchoolDistrict) {
+                        if (this.organizationTypeId == this.school_id || this.organizationTypeId == this.university_id) {
                             this.isuniversitySchool = true;
                         }
                         this.isClientAppointmentBook = data.isClientAppointmentBook;
@@ -371,8 +367,8 @@ export class OrganizationComponent implements OnInit {
                 this.appLogoheight, this.appLogowidth, this.loginLogoHeight,
                 this.loginLogoWidth, this.isEnableSponsor, this.sponsorLogoList,
                 this.removedSponsorIdList, this.isEnableDonation, this.paymentUrl,
-                this.isAllowMultipleClinician, this.isAllowMultipleLocation, this.numberOfSocialWorkers)
-                .subscribe((data: HttpResponse<any>) => {
+                 this.isAllowMultipleClinician, this.isAllowMultipleLocation, this.numberOfSocialWorkers)
+                 .subscribe((data: HttpResponse<any>) => {
                     this.orgService.orgListLoad = true;
                     // only navigate to organization list if user role is System admin.
                     // Otherwise, stay in the current routes
@@ -405,6 +401,19 @@ export class OrganizationComponent implements OnInit {
     getOrganizationType() {
         this.orgService.getOrganizationType().subscribe((list: any) => {
             this.organisationTypeList = list;
+
+            const filterdata = this.organisationTypeList.filter(obj => (obj.value == Constants.Opi_org));
+            this.critical_hospital_id = filterdata[0].codeId;
+
+            const filter = this.organisationTypeList.filter(obj => (obj.value == Constants.University));
+            this.university_id = filter[0].codeId;
+
+            const details = this.organisationTypeList.filter(obj => (obj.value == Constants.School));
+            this.school_id = details[0].codeId;
+
+            const filterhospitalorgdata = this.organisationTypeList.filter(obj => (obj.value == Constants.Hospital_org));
+            this.hospital_orgtype_id = filterhospitalorgdata[0].codeId;
+
             this.getWaitingRoomLevelType();
         });
     }
@@ -414,6 +423,7 @@ export class OrganizationComponent implements OnInit {
             list.forEach(element => {
                 element.value = this.translateOrgSpecific.transform(element.value);
             });
+
             this.waitingRoomleveltype = list;
             this.waitingRoomleveltype.sort((a, b) => a.value.localeCompare(b.value));
             this.getDetails();
@@ -445,14 +455,10 @@ export class OrganizationComponent implements OnInit {
     }
 
     addSponsorDetails() {
-        const data = {
-            sponsorLogoUrl: this.sponsorImageUrl, websiteUrl: this.websiteUrl,
-            sponsorLogoImage: this.selectedSponsorFile
-        };
-        this.sponsorLogoList.push({
-            sponsorLogoUrl: this.sponsorImageUrl, websiteUrl: this.websiteUrl,
-            sponsorLogoImage: this.selectedSponsorFile
-        });
+        const data = { sponsorLogoUrl: this.sponsorImageUrl, websiteUrl: this.websiteUrl,
+             sponsorLogoImage: this.selectedSponsorFile };
+        this.sponsorLogoList.push({ sponsorLogoUrl: this.sponsorImageUrl, websiteUrl: this.websiteUrl,
+             sponsorLogoImage: this.selectedSponsorFile });
         this.sponsorImageUrl = null;
         this.websiteUrl = null;
         this.isSponsorImageSet = false;
@@ -466,16 +472,10 @@ export class OrganizationComponent implements OnInit {
     }
 
     orgTypeChange(event) {
-        const orgType = this.getOrgtypeById(event);
-        if (orgType == Constants.University || orgType == Constants.School || orgType == Constants.SchoolDistrict) {
+        if (this.university_id == event || this.school_id == event) {
             this.isuniversitySchool = true;
         } else {
             this.isuniversitySchool = false;
         }
-    }
-
-    getOrgtypeById(orgTypeId: any) {
-        const filterdata = this.organisationTypeList.filter(obj => (obj.codeId == orgTypeId));
-        return filterdata[0].value;
     }
 }

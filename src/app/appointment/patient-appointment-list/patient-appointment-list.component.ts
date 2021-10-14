@@ -85,7 +85,7 @@ export class PatientAppointmentListComponent implements OnInit {
         this.caseManagement = true;
 
       }
-      if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School || this.userService.CurrentUser.orgType == Constants.SchoolDistrict) {
+      if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School) {
         this.is_UniversityorSchoolOrg = true;
 
       }
@@ -96,7 +96,7 @@ export class PatientAppointmentListComponent implements OnInit {
             this.caseManagement = true;
 
           }
-          if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School|| this.userService.CurrentUser.orgType == Constants.SchoolDistrict) {
+          if (this.userService.CurrentUser.orgType == Constants.University || this.userService.CurrentUser.orgType == Constants.School) {
             this.is_UniversityorSchoolOrg = true;
 
           }

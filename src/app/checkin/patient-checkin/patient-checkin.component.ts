@@ -145,7 +145,7 @@ export class PatientCheckinComponent implements OnInit {
         if (data.waitingRoomlevel == Constants.ClinicianWaitingRoomLevel) {
           this.is_clinician_level_waiting_room = true;
         }
-        if (data.organizationType == Constants.University || data.organizationType == Constants.School || data.organizationType == Constants.SchoolDistrict) {
+        if (data.organizationType == Constants.University || data.organizationType == Constants.School) {
           this.isUniversity_Or_School = true;
         } else {
           this.isUniversity_Or_School = false;

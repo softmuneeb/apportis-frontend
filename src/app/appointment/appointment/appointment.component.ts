@@ -146,7 +146,7 @@ export class AppointmentComponent implements OnInit {
   getUserRole() {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
-        if (info.orgType == Constants.University || info.orgType == Constants.School || info.orgType == Constants.SchoolDistrict) {
+        if (info.orgType == Constants.University || info.orgType == Constants.School) {
           this.is_UniversityorSchoolOrg = true;
         }
         this.role = info.roles[0];

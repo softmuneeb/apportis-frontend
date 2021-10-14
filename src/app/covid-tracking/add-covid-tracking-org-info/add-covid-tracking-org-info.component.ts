@@ -94,7 +94,7 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
     this.orgService.getOrganizationDetails(this.data.orgId).subscribe(
       (info: any) => {
         this.orgDetails = info;
-        if (this.orgDetails.organizationType == Constants.SchoolDistrict ||this.orgDetails.organizationType == Constants.School || this.orgDetails.organizationType == Constants.University || this.orgDetails.organizationType == Constants.SchoolDistrict) {
+        if (this.orgDetails.organizationType == Constants.School || this.orgDetails.organizationType == Constants.University) {
           this.isSchool_University = true;
         }
         this.isEnableWaitingRoom = this.orgDetails.waitingRoomlevel != Constants.None ? true : false;

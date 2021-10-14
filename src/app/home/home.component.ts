@@ -299,7 +299,7 @@ export class HomeComponent implements OnInit {
     }
     this.is_enable_covid_tracking = userInfo.isCovidTracking;
     this.isEnableReferal = userInfo.isEnableReferal ? userInfo.isEnableReferal : false;
-    if (userInfo.orgType == Constants.University || userInfo.orgType == Constants.School || userInfo.orgType == Constants.SchoolDistrict ) {
+    if (userInfo.orgType == Constants.University || userInfo.orgType == Constants.School) {
       this.isUniversity = true;
     }
     this.isMenu = true;
