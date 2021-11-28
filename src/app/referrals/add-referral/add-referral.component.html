@@ -1,6 +1,6 @@
 <div class="modal-header">
     <h5 class="modal-title"> 
-        <span>{{'ReferralForm' | translateOrgSpecific }}
+        <span>{{'SusanMonticelliForm' | translateOrgSpecific }} {{'ReferralForm' | translateOrgSpecific }}
         </span>
     </h5>
     <a><i class="fas fa-times closebtn" (click)="closeModal()"></i></a>
@@ -25,7 +25,7 @@
 
                         <ejs-dropdownlist [dataSource]='clinicList' required
                             [fields]="{ text: 'clinicName', value: 'clinicId' }" formControlName="location"
-                            name="Location" type="text" (change)="locationChange($event)" id="Location"
+                            name="Location" type="text"  id="Location"
                             [ngClass]="{ 'is-invalid': (f.location.touched||submitted)  && f.location.errors }">
                         </ejs-dropdownlist>
 
@@ -65,7 +65,7 @@
                 </div>
 
 
-                <div class="row" *ngIf="!hidePatientList">
+                <!-- <div class="row" *ngIf="!hidePatientList">
                     <div class="col-md-4 form-group required">
                         <label class="control-label label-page" for="Client">{{'Client' | translateOrgSpecific
                             }}</label>
@@ -77,7 +77,32 @@
                             [ngClass]="{ 'is-invalid': (f.client.touched||submitted)  && f.client.errors }">
                         </ejs-dropdownlist>
                     </div>
+                </div> -->
+                <div class="row" *ngIf="!hidePatientList">
+                    <div class="col-md-4 form-group required">
+                        <label class="control-label label-page" for="Client">{{'FirstName' | translateOrgSpecific
+                            }}</label>
+                    </div>
+                    <div class="col-md-6 form-group required">
+                        <input formControlName="firstname" name="firstName" type="text" class="form-control" id="firstName"
+                        required tabindex="4"
+                        [ngClass]="{ 'is-invalid': (f.firstname.touched||submitted)  && f.firstname.errors }">
+
+
+                    </div>
+                </div>   <div class="row" *ngIf="!hidePatientList">
+                    <div class="col-md-4 form-group required">
+                        <label class="control-label label-page" for="Client">{{'LastName' | translateOrgSpecific
+                            }}</label>
+                    </div>
+                    <div class="col-md-6 form-group required">
+                        <input formControlName="lastname" name="lastName" type="text" class="form-control" id="lastName"
+                            required tabindex="5"
+                            [ngClass]="{ 'is-invalid': (f.lastname.touched||submitted)  && f.lastname.errors }">
+                    </div>
                 </div>
+
+
                 <div class="row">
                     <div class="col-md-4 form-group required">
                         <label class="control-label label-page" for="firstName">{{'StudentGrade' | translateOrgSpecific
@@ -86,7 +111,7 @@
                     <div class="col-md-6 form-group required">
 
                         <ejs-dropdownlist [dataSource]='gradeList' required
-                            [fields]="{ text: 'value', value: 'codeId' }" formControlName="grade" name="Grade"
+                            [fields]="{ text: 'gradeName', value: 'gradeId' }" formControlName="grade" name="Grade"
                             type="text" id="Grade"
                             [ngClass]="{ 'is-invalid': (f.grade.touched||submitted)  && f.grade.errors }">
                         </ejs-dropdownlist>

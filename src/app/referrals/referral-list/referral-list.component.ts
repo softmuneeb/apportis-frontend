@@ -3,6 +3,7 @@ import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
+import { Constants } from 'src/app/app.constants';
 import { Role } from 'src/app/common';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { UserService } from 'src/app/user/user.service';
@@ -60,7 +61,7 @@ export class ReferralListComponent implements OnInit {
   getReferralList(type: string) {
     this.searchText = '';
     this.referralList = [];
-    this.referralservice.getReferralList(type).subscribe((info: any) => {
+    this.referralservice.getReferralList(type, Constants.SusanReferralType).subscribe((info: any) => {
       if (info) {
         if (info == 'No referal form') {
           this.noRecordLabel = this.orgSpecificPipe.transform('NoReferalForm');

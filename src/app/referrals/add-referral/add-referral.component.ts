@@ -6,7 +6,6 @@ import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
 import { Role } from 'src/app/common';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-import { SignUpInfo } from 'src/app/login/signup/SignupInfo';
 import { OrgService } from 'src/app/organization/org.service';
 import { PatientService } from 'src/app/patient/patient.service';
 import { UserService } from 'src/app/user/user.service';
@@ -45,7 +44,7 @@ export class AddReferralComponent implements OnInit {
     public activeModal: NgbActiveModal
   ) { }
   signupForm: FormGroup;
-  signupInfo: ReferralModel = new ReferralModel();
+  referralInfo: ReferralModel = new ReferralModel();
   submitted = false;
   orgUrl: string = null;
   orgName: string = null;
@@ -69,11 +68,13 @@ export class AddReferralComponent implements OnInit {
   ngOnInit(): void {
     // Formbuilder Init Form
     this.signupForm = this.fb.group({
-      'location': new FormControl(this.signupInfo.location_id),
-      'client': new FormControl(this.signupInfo.client_id),
-      'whoamireferring': new FormControl(this.signupInfo.referred_by_cd),
-      'others': new FormControl(this.signupInfo.others),
-      'grade': new FormControl(this.signupInfo.studentGrade)
+      'location': new FormControl(this.referralInfo.location_id),
+      'client': new FormControl(this.referralInfo.client_id),
+      'whoamireferring': new FormControl(this.referralInfo.referred_by_cd),
+      'others': new FormControl(this.referralInfo.others),
+      'grade': new FormControl(this.referralInfo.studentGrade),
+      'firstname': new FormControl(this.referralInfo.firstName),
+      'lastname': new FormControl(this.referralInfo.lastName)
     });
     this.getuserDetails();
     this.orgDetails();
@@ -133,7 +134,7 @@ export class AddReferralComponent implements OnInit {
   }
 
   public getStudentgradelist() {
-    this.referralService.getStudentgradelist().subscribe(
+    this.referralService.getStudentgradelist(Constants.SusanReferralType).subscribe(
       (data: any) => {
         if (data) {
 
@@ -165,7 +166,7 @@ export class AddReferralComponent implements OnInit {
   }
 
   GetDefaultQuestionAnswer(orgid) {
-    this.userService.GetDefaultQuestionAnswer(orgid, true).subscribe((data: any) => {
+    this.userService.GetDefaultQuestionAnswer(orgid, true,Constants.SusanReferralType).subscribe((data: any) => {
       this.newCaseQuestions = data;
       this.question_array_length = this.newCaseQuestions.length;
       this.newCaseQuestions.forEach(element => {
@@ -400,19 +401,21 @@ export class AddReferralComponent implements OnInit {
     }
     this.submitted = true;
     if (this.signupForm.valid) {
-      this.signupInfo.location_id = this.signupForm.value.location;
-      this.signupInfo.client_id = this.signupForm.value.client;
-      this.signupInfo.referred_by_cd = this.signupForm.value.whoamireferring;
+      this.referralInfo.location_id = this.signupForm.value.location;
+      this.referralInfo.client_id = this.signupForm.value.client;
+      this.referralInfo.referred_by_cd = this.signupForm.value.whoamireferring;
       if (this.referalTypeOthers) {
-        this.signupInfo.remarks = this.signupForm.value.others;
+        this.referralInfo.remarks = this.signupForm.value.others;
       } else {
-        this.signupInfo.remarks = '';
+        this.referralInfo.remarks = '';
 
       }
-      this.signupInfo.studentGrade = this.signupForm.value.grade;
-      this.signupInfo.questionAndAnswer = this.question_answer;
-
-      this.referralService.saveReferral(this.signupInfo).subscribe(
+      this.referralInfo.studentGrade = this.signupForm.value.grade;
+      this.referralInfo.questionAndAnswer = this.question_answer;
+      this.referralInfo.formName=Constants.SusanReferralType;
+      this.referralInfo.firstName = this.signupForm.value.firstname;
+      this.referralInfo.lastName = this.signupForm.value.lastname;
+      this.referralService.saveReferral(this.referralInfo).subscribe(
         (data: any) => {
           if (data) {
             this.activeModal.close();
@@ -424,18 +427,18 @@ export class AddReferralComponent implements OnInit {
 
 
   }
-  locationChange(event) {
-    if (!this.isClient) {
-      this.referralService.getpatientListByClinicId(event.value).subscribe(
-        (data: any) => {
-          if (data) {
-            this.studentList = data;
-          }
-        });
-    }
+  // locationChange(event) {
+  //   if (!this.isClient) {
+  //     this.referralService.getpatientListByClinicId(event.value).subscribe(
+  //       (data: any) => {
+  //         if (data) {
+  //           this.studentList = data;
+  //         }
+  //       });
+  //   }
 
 
-  }
+  // }
 
   getuserDetails() {
     this.userService.getUserInfo().subscribe(

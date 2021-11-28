@@ -11,16 +11,16 @@ export class ReferralService {
 
   constructor(private http: HttpClient) { }
 
-  public getReferralList(type) {
-    return this.http.get(this.baseUrl + '/referral/list?type=' + type);
+  public getReferralList(type,formName:string=null) {
+    return this.http.get(this.baseUrl + '/referral/list?type=' + type +'&formName=' + formName);
   }
 
   public getReferralTypes() {
     return this.http.get(this.baseUrl + '/referral/types/list');
   }
 
-  public getStudentgradelist() {
-    return this.http.get(this.baseUrl + '/referral/studentGrade/list');
+  public getStudentgradelist(issueCategoryName=null) {
+    return this.http.get(this.baseUrl + '/referral/studentGrade/list?issueCategoryName='+issueCategoryName);
   }
 
   getClinicList() {

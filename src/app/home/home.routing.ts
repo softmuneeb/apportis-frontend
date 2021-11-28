@@ -50,6 +50,9 @@ export const homeRoutes: Routes = [
             { path: 'moveresource', loadChildren: '../move-resource/move-resource.module#MoveResourceModule',
              canActivate: [AuthGuard, SystemAdminGuard] },
             { path: 'referrals', loadChildren: '../referrals/referrals.module#ReferralsModule', canActivate: [AuthGuard] },
+            { path: 'foxreferrals', loadChildren: '../fox-referal/foxreferal.module#FoxreferalModule', canActivate: [AuthGuard] },
+            { path: 'kaylahmundell', loadChildren: '../kaylah-mundell/kaylahmundell.module#KaylahmundellModule', canActivate: [AuthGuard] },
+            
         ]
 
     }

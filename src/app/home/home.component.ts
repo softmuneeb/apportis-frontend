@@ -292,6 +292,7 @@ export class HomeComponent implements OnInit {
     this.orgName = userInfo.orgName;
     const _this = this;
     this.userService.CurrentUser = userInfo;
+    console.log("userinfo", userInfo)
     if (userInfo.isCaseManagement) {
       this.ClientLabel = Constants.Participants;
       this.ClinicianLabel = Constants.CaseManager;
@@ -308,7 +309,8 @@ export class HomeComponent implements OnInit {
     this.roleMenuitems = this.allMenuItems.filter(function (item) {
       if (item.role == '') {
         return item;
-      } for (let i = 0; i < userInfo.roles.length; i++) {
+      }
+      for (let i = 0; i < userInfo.roles.length; i++) {
         if (item.role.indexOf(userInfo.roles[i]) > -1) {
           if (item.label == 'Waiting Room') {
             if (userInfo.orgType != Constants.Opi_org && userInfo.waitingRoomType != Constants.None) {
@@ -798,7 +800,9 @@ export class HomeComponent implements OnInit {
       {
         label: this.translateOrgSpecific.transform('Tools'), faIcon: 'fas fa-tools', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff
         , items: [
-          { label: this.translateOrgSpecific.transform('ReferalForms'), faIcon: 'fab fa-wpforms', link: '/app/referrals/list', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff }
+          { label: this.translateOrgSpecific.transform('SusanMonticelliForm'), faIcon: 'fab fa-wpforms', link: '/app/referrals/list', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff },
+          { label: this.translateOrgSpecific.transform('BrandyFoxForm'), faIcon: 'fab fa-wpforms', link: '/app/foxreferrals/list', role: Role.Clinician },
+          { label: this.translateOrgSpecific.transform('KaylahMundell'), faIcon: 'fab fa-wpforms', link: '/app/kaylahmundell/list', role: Role.Clinician }
         ]
       },
       { label: this.translateOrgSpecific.transform('Announcements'), faIcon: 'fas fa fa-bullhorn', link: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },

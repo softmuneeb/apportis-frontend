@@ -42,6 +42,7 @@ import { OrganizationSearchfilterPipe } from './pipes/organization-searchfilter.
 import { RichtextboxEditorComponent } from './richtextbox-editor/richtextbox-editor.component';
 import { EditorModule } from '@tinymce/tinymce-angular';
 import { ReferalSearchPipe } from './pipes/referal-search.pipe';
+import { AssignReferralComponent } from '../referrals/assign-referral/assign-referral.component';
 
 @NgModule({
     declarations: [
@@ -76,7 +77,8 @@ import { ReferalSearchPipe } from './pipes/referal-search.pipe';
         CovidTrackingOrglistSearchfilterPipe,
         BulkUploadSearchfilterPipe,
         OrganizationSearchfilterPipe,
-        RichtextboxEditorComponent
+        RichtextboxEditorComponent,
+        AssignReferralComponent
     ],
     imports: [
         EditorModule,
@@ -121,6 +123,6 @@ import { ReferalSearchPipe } from './pipes/referal-search.pipe';
     ],
     providers: [TelPipe,
         TranslateOrgSpecificPipe,
-        AppointmentService],
+        AppointmentService,AssignReferralComponent],
 })
 export class ApportisCommonModule { }
