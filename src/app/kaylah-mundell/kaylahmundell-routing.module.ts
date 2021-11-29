@@ -5,5 +5,7 @@ import { ViewKaylahMundellComponent } from './view-kaylah-mundell/view-kaylah-mu
 export const kaylahmundellRoutes: Routes = [
   { path: 'list', component: KaylahMundellListComponent },
   { path: 'view/:referralId', component: ViewKaylahMundellComponent },
+  { path: 'view/:referralId/:iscommon', component: ViewKaylahMundellComponent },
+
 ];
 

@@ -798,21 +798,20 @@ export class HomeComponent implements OnInit {
       { label: this.translateOrgSpecific.transform('Families'), faIcon: 'fas fa-home', link: '/app/family/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.SocialWorker },
       { label: this.translateOrgSpecific.transform('Clients'), faIcon: 'fas fa-users', link: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager + Role.LocationAdmin + Role.SocialWorker },
       {
-        label: this.translateOrgSpecific.transform('Tools'), faIcon: 'fas fa-tools', role:  + Role.Patient + Role.OrgAdmin + Role.Staff
+        label: this.translateOrgSpecific.transform('Tools'), faIcon: 'fas fa-tools', role:  Role.Patient  + Role.Family + Role.Staff
         , items: [
           { label: this.translateOrgSpecific.transform('SusanMonticelliForm'), faIcon: 'fab fa-wpforms', link: '/app/referrals/list', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff },
-          // { label: this.translateOrgSpecific.transform('BrandyFoxForm'), faIcon: 'fab fa-wpforms', link: '/app/foxreferrals/list', role: Role.Clinician },
-          // { label: this.translateOrgSpecific.transform('KaylahMundell'), faIcon: 'fab fa-wpforms', link: '/app/kaylahmundell/list', role: Role.Clinician }
-        ]
+      ]
       },
       {
-        label: this.translateOrgSpecific.transform('Tools'), faIcon: 'fas fa-tools', role: Role.Clinician  + Role.Family 
+        label: this.translateOrgSpecific.transform('Tools'), faIcon: 'fas fa-tools', role: Role.Clinician  + Role.OrgAdmin 
         , items: [
           { label: this.translateOrgSpecific.transform('SusanMonticelliForm'), faIcon: 'fab fa-wpforms', link: '/app/referrals/list', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff },
           { label: this.translateOrgSpecific.transform('BrandyFoxForm'), faIcon: 'fab fa-wpforms', link: '/app/foxreferrals/list', role: Role.Clinician },
           { label: this.translateOrgSpecific.transform('KaylahMundell'), faIcon: 'fab fa-wpforms', link: '/app/kaylahmundell/list', role: Role.Clinician }
         ]
       },
+          
       { label: this.translateOrgSpecific.transform('Announcements'), faIcon: 'fas fa fa-bullhorn', link: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
       { label: this.translateOrgSpecific.transform('AppointmentTypes'), faIcon: 'fas fa-map-marker', link: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
       { label: this.translateOrgSpecific.transform('WaitingRoom'), faIcon: 'fas fa-user-check', link: this.is_caa ? '/app/checkin/checkin-casemangmnt' : '/app/checkin', role: Role.Patient + Role.Participants },

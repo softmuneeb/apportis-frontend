@@ -10,6 +10,10 @@ export const referralsRoutes: Routes = [
     { path: 'list', component: ReferralListComponent },
     { path: 'view/:referralId', component: ViewReferralComponent },
     { path: 'view-all', component: CommonViewComponent },
+    { path: 'view/:referralId/:iscommon', component: ViewReferralComponent },
+
+
+    
 
 ];
 

@@ -713,10 +713,14 @@
   "SusanMonticelliForm":"Susan Monticelli",
   "BrandyFoxForm":"Brandy Fox",
   "KaylahMundell":"Kaylah Mundell",
+  "SusanMonticelliFormGrade":"Susan Monticelli Grade Pre-School, K-12",
+  "BrandyFoxFormGrade":"Brandy Fox Grade Pre-K, K, 1, 2, 3",
+  "KaylahMundellGrade":"Kaylah Mundell Grade 4, 5",
   "ReferralType":"Referral Type",
   "KaylahMundelllable":"If you are completing this form and you need some assistance you can contact Miss Mundell at:  ",
   "KaylahMundellLable1":"This form is used to keep track of referrals to the school counseling office and is kept completely confidential.  Referrals can come from parents, teachers, or students themselves.  Please complete the following questions to the best of your abilities. Your counselor may not be able to see you immediately; however, your needs will be addressed as soon as possible and within normal school hours.  For remote or online students a zoom meeting may be scheduled.",
   "KaylahMundellLable2":"Counselors DO NOT maintain 24-hour access to e-mail accounts or form submissions.  In the event of a counseling emergency, call the Crisis Center at 330-343-1811 or The National Suicide Prevention Lifeline at 1-800-273-TALK or visit the nearest emergency room.",
-  "KaylahMundellEmail":"kmundell@claymontschools.org"    
+  "KaylahMundellEmail":"kmundell@claymontschools.org",
+  "View":"View"
 
 }

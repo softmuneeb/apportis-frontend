@@ -7,5 +7,7 @@ export const foxReferralsRoutes: Routes = [
    { path: 'form', component: AddFoxReferalComponent },
   { path: 'list', component: FoxReferalListComponent },
   { path: 'foxview/:referralId', component: ViewFoxreferralComponent },
+  { path: 'view/:referralId/:iscommon', component: ViewFoxreferralComponent },
+
 ];
 

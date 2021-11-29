@@ -31,22 +31,13 @@ export class AssignReferralComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.getClinicList();
+    this.getClinicianList();
   }
 
-  getClinicList() {
-    this.adminService.getClinicList().subscribe(
-      (data: any) => {
-        this.clinicList = data;
-        if (this.clinicList.length > 0) {
-          this.clinicId = this.clinicList[0].clinicId;
-          this.getClinicianList(this.clinicId);
-        }
-      });
-  }
 
-  getClinicianList(clinicId) {
-    this.orgService.getMappingClinicianList([clinicId]).subscribe((info: any) => {
+
+  getClinicianList() {
+    this.orgService.GetAllClinicianListByOrgid().subscribe((info: any) => {
       if (info) {
         this.clinicianList = info;
       }

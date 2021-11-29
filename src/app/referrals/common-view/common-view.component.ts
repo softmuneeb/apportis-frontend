@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NotifierService } from 'angular-notifier';
+import { Constants } from 'src/app/app.constants';
 import { Role } from 'src/app/common';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { UserService } from 'src/app/user/user.service';
@@ -67,8 +68,19 @@ export class CommonViewComponent implements OnInit {
     });
   }
 
-  viewReferral(referralId) {
-    this.router.navigate(['/app/referrals/view/', referralId]);
+  viewReferral(obj) {
+    if (obj.referralType == Constants.SusanReferralType) {
+      this.router.navigate(['/app/referrals/view/', obj.encode_referral_id,true]);
+    }
+    else if (obj.referralType == Constants.BrandyReferraltype) {
+      this.router.navigate(['/app/foxreferrals/foxview/', obj.encode_referral_id,true]);
+
+    }
+    else {
+      this.router.navigate(['/app/kaylahmundell/view/', obj.encode_referral_id,true]);
+
+
+    }
   }
 
 

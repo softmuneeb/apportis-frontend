@@ -18,7 +18,7 @@ import { ReferralModel } from '../referralModel';
   styleUrls: ['./add-referral.component.css']
 })
 export class AddReferralComponent implements OnInit {
-
+  test:any;
   case_question_block: any;
   signup_form_block: any;
   question_footer: any;
@@ -31,6 +31,7 @@ export class AddReferralComponent implements OnInit {
   referalTypeOthers = false;
   referralTypeOthersCode: number;
   MyselfTypeCode: number;
+  public isExist: boolean;
 
   constructor(
     private fb: FormBuilder
@@ -66,6 +67,7 @@ export class AddReferralComponent implements OnInit {
   hidePatientList = true;
   isClient = false;
   ngOnInit(): void {
+    this.isExist=true;
     // Formbuilder Init Form
     this.signupForm = this.fb.group({
       'location': new FormControl(this.referralInfo.location_id),
@@ -427,18 +429,7 @@ export class AddReferralComponent implements OnInit {
 
 
   }
-  // locationChange(event) {
-  //   if (!this.isClient) {
-  //     this.referralService.getpatientListByClinicId(event.value).subscribe(
-  //       (data: any) => {
-  //         if (data) {
-  //           this.studentList = data;
-  //         }
-  //       });
-  //   }
 
-
-  // }
 
   getuserDetails() {
     this.userService.getUserInfo().subscribe(
@@ -448,6 +439,9 @@ export class AddReferralComponent implements OnInit {
           this.isClient = false;
         } else {
           this.isClient = true;
+          this.signupForm.get('firstname').patchValue(info.firstName);
+          this.signupForm.get('lastname').patchValue(info.lastName);
+
         }
         this.appUserdata = info;
         this.getReferralTypes();

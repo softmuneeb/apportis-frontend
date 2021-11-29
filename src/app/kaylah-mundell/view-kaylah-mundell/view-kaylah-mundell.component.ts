@@ -49,7 +49,7 @@ export class ViewKaylahMundellComponent implements OnInit {
   grade: any;
   profileimgurl: string;
   is_image_available = false;
-
+  isCommonview = false;
 
   ngOnInit(): void {
     this.route.params.subscribe(params => {
@@ -61,6 +61,13 @@ export class ViewKaylahMundellComponent implements OnInit {
             this.getReferalInfo();
           }
         });
+      }
+      if (params['iscommon']) {
+        this.isCommonview = true
+      }
+      else {
+        this.isCommonview = false
+
       }
     });
   }
@@ -186,7 +193,15 @@ export class ViewKaylahMundellComponent implements OnInit {
   }
 
   backToList() {
-    this.router.navigate(['/app/kaylahmundell/list']);
+    if(!this.isCommonview){
+      this.router.navigate(['/app/referrals/list']);
+
+    }
+    else{
+      this.router.navigate(['app/referrals/view-all']);
+
+    }
+
   }
 
 
