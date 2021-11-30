@@ -10,7 +10,5 @@ export class FoxreferalService {
 
   constructor(private http: HttpClient) { }
 
-  getReferralOuestions(referralId,formName) {
-    return this.http.get(this.baseUrl + '/referral/foxview/' + referralId+"/"+formName);
-  }
+ 
 }

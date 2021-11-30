@@ -73,7 +73,7 @@ export class CommonViewComponent implements OnInit {
       this.router.navigate(['/app/referrals/view/', obj.encode_referral_id,true]);
     }
     else if (obj.referralType == Constants.BrandyReferraltype) {
-      this.router.navigate(['/app/foxreferrals/foxview/', obj.encode_referral_id,true]);
+      this.router.navigate(['/app/foxreferrals/view/', obj.encode_referral_id,true]);
 
     }
     else {

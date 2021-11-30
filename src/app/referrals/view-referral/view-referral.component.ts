@@ -90,7 +90,7 @@ export class ViewReferralComponent implements OnInit {
   }
 
   getReferralOuestions() {
-    this.referralservice.getReferralOuestions(this.referralId).subscribe((info: any) => {
+    this.referralservice.getReferralOuestions(this.referralId,Constants.SusanReferralType).subscribe((info: any) => {
       if (info) {
         this.GeneralQuestions = info;
         if (this.newCaseQuestions.length > 0) {

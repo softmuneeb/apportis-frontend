@@ -34,9 +34,7 @@ export class ReferralService {
   saveReferral(referralDetails) {
     return this.http.post(this.baseUrl + '/referral/save', referralDetails);
   }
-  getReferralOuestions(referralId) {
-    return this.http.get(this.baseUrl + '/referral/view/' + referralId);
-  }
+  
 
   referralInfo(referralId) {
     return this.http.get(this.baseUrl + '/referral/info/' + referralId);
@@ -52,6 +50,9 @@ export class ReferralService {
 
   public getClinicianReferralList() {
     return this.http.get(this.baseUrl + '/referral/clinicianReferalList');
+  }
+  getReferralOuestions(referralId,formName) {
+    return this.http.get(this.baseUrl + '/referral/view/' + referralId+"/"+formName);
   }
 
 }

@@ -93,7 +93,7 @@ export class ViewFoxreferralComponent implements OnInit {
   }
 
   getReferralOuestions() {
-    this.foxreferralservice.getReferralOuestions(this.referralId, Constants.BrandyReferraltype).subscribe((info: any) => {
+    this.referralservice.getReferralOuestions(this.referralId, Constants.BrandyReferraltype).subscribe((info: any) => {
       if (info) {
         this.GeneralQuestions = info;
         if (this.newCaseQuestions.length > 0) {
@@ -193,11 +193,11 @@ export class ViewFoxreferralComponent implements OnInit {
   }
 
   backToList() {
-    if(!this.isCommonview){
+    if (!this.isCommonview) {
       this.router.navigate(['/app/referrals/list']);
 
     }
-    else{
+    else {
       this.router.navigate(['app/referrals/view-all']);
 
     }
