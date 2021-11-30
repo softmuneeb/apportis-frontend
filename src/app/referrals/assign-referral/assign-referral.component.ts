@@ -45,9 +45,11 @@ export class AssignReferralComponent implements OnInit {
   }
 
   onSubmit() {
+
     const assigndata = {
       clinicianId: this.clinicians, referralId: this.data.referral_id,
-      clientName: this.data.firstName + ' ' + this.data.lastName
+      clientName: this.data.firstName + ' ' + this.data.lastName,
+      formName: this.data.referralType
     };
     this.referralservice.saveAssignedData(assigndata).subscribe((info: any) => {
       if (info) {

@@ -116,7 +116,7 @@ export class FoxReferalListComponent implements OnInit {
   }
 
   viewReferral(referralId) {
-    this.router.navigate(['/app/foxreferrals/foxview/', referralId]);
+    this.router.navigate(['/app/foxreferrals/view/', referralId]);
   }
 
 
