@@ -77,7 +77,7 @@ export class CommonViewComponent implements OnInit {
 
     }
     else {
-      this.router.navigate(['/app/kaylahmundell/view/', obj.encode_referral_id,true]);
+      this.router.navigate(['/app/kaylahreferrals/view/', obj.encode_referral_id,true]);
 
 
     }
