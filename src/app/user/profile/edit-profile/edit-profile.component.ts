@@ -452,7 +452,7 @@ export class EditProfileComponent implements OnInit {
         }
       }
       const others_answer_found = this.general_question_answer.find(ele => ele.issueQuestionId ==
-         event.event.issueQuestionId && ele.answerText == Constants.Other);
+        event.event.issueQuestionId && ele.answerText == Constants.Other);
       if (!others_answer_found) {
         this.is_gen_others_choice = false;
         this.GenothersReason = '';
@@ -583,8 +583,7 @@ export class EditProfileComponent implements OnInit {
     return a;
   }
   codeChange(event) {
-    this.userInfo.phone='';
-    debugger;
+    this.userInfo.phone = '';
     if (this.africaphoneCode == event) {
       this.IsAfricaPhonecode = true
       this.maxLen = 9;
@@ -593,7 +592,7 @@ export class EditProfileComponent implements OnInit {
     else {
       this.IsAfricaPhonecode = false;
       this.maxLen = 12;
-      this.phonePattern ='[0-9]{3}-[0-9]{3}-[0-9]{4}';
+      this.phonePattern = '[0-9]{3}-[0-9]{3}-[0-9]{4}';
     }
 
   }

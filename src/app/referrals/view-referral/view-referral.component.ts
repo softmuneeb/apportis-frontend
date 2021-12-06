@@ -47,7 +47,7 @@ export class ViewReferralComponent implements OnInit {
   grade: any;
   profileimgurl: string;
   is_image_available = false;
-
+  isCommonview=false;
   ngOnInit(): void {
     this.route.params.subscribe(params => {
       if (params['referralId'] != undefined && params['referralId'] != null) {
@@ -58,6 +58,13 @@ export class ViewReferralComponent implements OnInit {
             this.getReferalInfo();
           }
         });
+      }
+      if(params['iscommon']){
+        this.isCommonview=true
+      }
+      else{
+        this.isCommonview=false
+
       }
     });
   }
@@ -83,7 +90,7 @@ export class ViewReferralComponent implements OnInit {
   }
 
   getReferralOuestions() {
-    this.referralservice.getReferralOuestions(this.referralId).subscribe((info: any) => {
+    this.referralservice.getReferralOuestions(this.referralId,Constants.SusanReferralType).subscribe((info: any) => {
       if (info) {
         this.GeneralQuestions = info;
         if (this.newCaseQuestions.length > 0) {
@@ -183,6 +190,17 @@ export class ViewReferralComponent implements OnInit {
   }
 
   backToList() {
-    this.router.navigate(['/app/referrals/list']);
+    if(!this.isCommonview){
+      this.router.navigate(['/app/referrals/list']);
+
+    }
+    else{
+      this.router.navigate(['app/referrals/view-all']);
+
+    }
+
+
+
+    
   }
 }

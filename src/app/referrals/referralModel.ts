@@ -8,4 +8,9 @@ export class ReferralModel {
     referred_by_id: number;
     others: string;
     studentGrade: number;
+    formName:string
+    clinicianId: number;
+    firstName:number;
+    lastName:number;
+
 }

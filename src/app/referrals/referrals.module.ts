@@ -10,11 +10,12 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { ViewReferralComponent } from './view-referral/view-referral.component';
 import { AssignReferralComponent } from './assign-referral/assign-referral.component';
+import { CommonViewComponent } from './common-view/common-view.component';
 
 
 
 @NgModule({
-  declarations: [ReferralListComponent, AddReferralComponent, AssignReferralComponent, ViewReferralComponent],
+  declarations: [ReferralListComponent, AddReferralComponent, ViewReferralComponent, CommonViewComponent],
   imports: [
     CommonModule,
     RouterModule.forChild(referralsRoutes),
@@ -25,5 +26,6 @@ import { AssignReferralComponent } from './assign-referral/assign-referral.compo
     ReactiveFormsModule,
     NgxPaginationModule,
   ],
+
 })
 export class ReferralsModule { }

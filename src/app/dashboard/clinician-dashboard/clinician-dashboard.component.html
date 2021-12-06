@@ -28,21 +28,25 @@
         <table class="table table-striped table-sm ">
           <thead>
             <tr>
-              <th colspan="3">{{ 'ReferalForms' | translateOrgSpecific }}</th>
+              <th colspan="4">{{ 'ReferalForms' | translateOrgSpecific }}</th>
 
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let ulObj of referralList ; index as i"  (click)="onClickReferal(ulObj)" style="cursor: pointer;">
+            <tr *ngFor="let ulObj of referralList ; index as i" (click)="onClickReferal(ulObj)"
+              style="cursor: pointer;">
               <td class="grid-namecol">{{ulObj.firstName}} {{ulObj.lastName}}</td>
               <td class="grid-td">{{ulObj.studentGradevalue}}</td>
               <td class="grid-td">{{ulObj.createTs}}</td>
+              <td class="grid-td">{{ulObj.referralType}}</td>
+
+
             </tr>
           </tbody>
         </table>
 
         <div style="text-align: right;">
-          <a href="/app/referrals/list">{{ 'ViewAll' | translateOrgSpecific }}</a>
+          <a href="/app/referrals/view-all">{{ 'ViewAll' | translateOrgSpecific }}</a>
         </div>
 
       </div>

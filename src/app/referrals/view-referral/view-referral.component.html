@@ -1,7 +1,7 @@
 <div class="row page-header">
     <div class="col-md-10">
         <div style="float: left;" class="pad-top">
-            <span> {{'ViewReferral' | translateOrgSpecific}}</span>
+            <span>{{'SusanMonticelliFormGrade' | translateOrgSpecific}}   {{'ReferralForm' | translateOrgSpecific}}</span>
         </div>
     </div>
     <div class="col-md-2 " align="right">
@@ -20,48 +20,48 @@
 
 <div class="container-fluid mt-2">
     <div class="row" *ngIf="ShowDetails">
-        <div class="col-md-5 mb-5">
+        <div class="col-md-6 mb-5">
             <div class="row  mt-2">
-                <div class="col-md-3">
+                <div class="col-md-5">
                     {{'Location' | translateOrgSpecific}}
                 </div>
-                <div class="col-md-9">
+                <div class="col-md-7">
                     <input type="text" name="Location" class="form-control" [(ngModel)]="location"
                         [ngModelOptions]="{standalone: true}" disabled>
                 </div>
             </div>
             <div class="row  mt-2">
-                <div class="col-md-3">
+                <div class="col-md-5">
                     {{'WhoAmIReferring' | translateOrgSpecific}}
                 </div>
-                <div class="col-md-9">
+                <div class="col-md-7">
                     <input type="text" name="WhoamReferring" class="form-control" [(ngModel)]="whoamReferring"
                         [ngModelOptions]="{standalone: true}" disabled>
                 </div>
             </div>
             <div class="row  mt-2" *ngIf="othersReason!= ''">
-                <div class="col-md-3">
+                <div class="col-md-5">
                     {{'PleaseSpecifyReason' | translateOrgSpecific}}
                 </div>
-                <div class="col-md-9">
+                <div class="col-md-7">
                     <input type="text" name="WhoamReferring" class="form-control" [(ngModel)]="othersReason"
                         [ngModelOptions]="{standalone: true}" disabled>
                 </div>
             </div>
             <div class="row mt-2">
-                <div class="col-md-3">
+                <div class="col-md-5">
                     {{'Grade' | translateOrgSpecific}}
                 </div>
-                <div class="col-md-9">
+                <div class="col-md-7">
                     <input type="text" name="Grade" class="form-control" [(ngModel)]="grade"
                         [ngModelOptions]="{standalone: true}" disabled>
                 </div>
             </div>
             <div class="row mt-2">
-                <div class="col-md-3">
+                <div class="col-md-5">
                     {{'Student' | translateOrgSpecific}}
                 </div>
-                <div class="col-md-9">
+                <div class="col-md-7">
                     <input type="text" name="Student" class="form-control" [(ngModel)]="student"
                         [ngModelOptions]="{standalone: true}" disabled>
                 </div>
@@ -93,7 +93,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-4 mb-5">
+        <div class="col-md-6 mb-5">
             <div style="margin-left: 15px;">
                 <div *ngFor="let ans of GeneralQuestions; let i = index ">
                     <div *ngIf="ans.displaySeq =='1'">
@@ -106,7 +106,7 @@
                                 <div class="col-md-11" style="padding-left:30px; padding-bottom: 10px; "
                                     *ngIf="ans.otherChoiceAvailable && ans.remarks !=''">
                                     <input type="text" name="othersReason" class="form-control" disabled
-                                       [(ngModel)]="ans.remarks" [ngModelOptions]="{standalone: true}">
+                                        [(ngModel)]="ans.remarks" [ngModelOptions]="{standalone: true}">
                                 </div>
                             </div>
                         </div>
@@ -114,7 +114,7 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-3 mb-5 col-hide">
+        <!-- <div class="col-md-3 mb-5 col-hide">
             <div class="row">
                 <div class=" pimg-class">
                     <img id="img2" src={{profileimgurl}}  style="height:200px"
@@ -139,7 +139,7 @@
 
             </div>
 
-        </div>
+        </div> -->
     </div>
 
 </div>

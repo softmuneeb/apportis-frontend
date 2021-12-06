@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AddReferralComponent } from './add-referral.component';
+import { AddKaylahMundellComponent } from './add-kaylah-mundell.component';
 
-describe('AddReferralComponent', () => {
-  let component: AddReferralComponent;
-  let fixture: ComponentFixture<AddReferralComponent>;
+describe('AddKaylahMundellComponent', () => {
+  let component: AddKaylahMundellComponent;
+  let fixture: ComponentFixture<AddKaylahMundellComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AddReferralComponent ]
+      declarations: [ AddKaylahMundellComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(AddReferralComponent);
+    fixture = TestBed.createComponent(AddKaylahMundellComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

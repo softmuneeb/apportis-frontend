@@ -1,7 +1,8 @@
 <div class="row page-header">
   <div class="col-md-12">
     <div style="float: left; " class="pad-top">
-      <span>{{ 'ReferralForm' | translateOrgSpecific }}</span>
+      <span>{{ 'SusanMonticelliFormGrade' | translateOrgSpecific }} {{ 'ReferalForms' | translateOrgSpecific }} </span>
+
     </div>
 
     <div class="float-right">
@@ -81,10 +82,10 @@
       <a class="nav-link active heading" id="mysubmission-tab" data-toggle="tab" href="#mysubmission" role="tab"
         aria-controls="mysubmission" aria-selected="true">{{'MySubmissions' | translateOrgSpecific}}</a>
     </li>
-    <li class="nav-item" (click)="getReferralList('DirectReferal')">
+    <!-- <li class="nav-item" (click)="getReferralList('DirectReferal')">
       <a class="nav-link heading" id="directReferrals-tab" data-toggle="tab" href="#directReferrals" role="tab"
         aria-controls="directReferrals" aria-selected="false">{{'DirectReferrals' | translateOrgSpecific}}</a>
-    </li>
+    </li> -->
     <li class="nav-item" (click)="getReferralList('AssignedReferal')">
       <a class="nav-link heading" id="assignedReferrals-tab" data-toggle="tab" href="#assignedReferrals" role="tab"
         aria-controls="assignedReferrals" aria-selected="false">{{'AssignedReferrals' | translateOrgSpecific}}</a>
@@ -142,7 +143,7 @@
       </div>
     </div>
 
-    <div class="tab-pane fade" id="directReferrals" role="tabpanel" aria-labelledby="directReferrals-tab">
+    <!-- <div class="tab-pane fade" id="directReferrals" role="tabpanel" aria-labelledby="directReferrals-tab">
       <div class=" search-box-align">
         <div class="input-icons">
           <i class="fas fa-search icon-padding"></i>
@@ -184,7 +185,7 @@
         <pagination-controls id="direct" (pageChange)="direct_currentpage = $event"
           (pageBoundsCorrection)="direct_currentpage = $event"></pagination-controls>
       </div>
-    </div>
+    </div> -->
     <div class="tab-pane fade" id="assignedReferrals" role="tabpanel" aria-labelledby="assignedReferrals-tab">
       <div class=" search-box-align">
         <div class="input-icons">

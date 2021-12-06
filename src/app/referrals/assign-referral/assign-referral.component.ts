@@ -31,22 +31,13 @@ export class AssignReferralComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.getClinicList();
+    this.getClinicianList();
   }
 
-  getClinicList() {
-    this.adminService.getClinicList().subscribe(
-      (data: any) => {
-        this.clinicList = data;
-        if (this.clinicList.length > 0) {
-          this.clinicId = this.clinicList[0].clinicId;
-          this.getClinicianList(this.clinicId);
-        }
-      });
-  }
 
-  getClinicianList(clinicId) {
-    this.orgService.getMappingClinicianList([clinicId]).subscribe((info: any) => {
+
+  getClinicianList() {
+    this.orgService.GetAllClinicianListByOrgid().subscribe((info: any) => {
       if (info) {
         this.clinicianList = info;
       }
@@ -54,9 +45,11 @@ export class AssignReferralComponent implements OnInit {
   }
 
   onSubmit() {
+
     const assigndata = {
       clinicianId: this.clinicians, referralId: this.data.referral_id,
-      clientName: this.data.firstName + ' ' + this.data.lastName
+      clientName: this.data.firstName + ' ' + this.data.lastName,
+      formName: this.data.referralType
     };
     this.referralservice.saveAssignedData(assigndata).subscribe((info: any) => {
       if (info) {

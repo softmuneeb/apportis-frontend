@@ -5,17 +5,7 @@
 
 <div class="modal-body">
     <form style="position: relative;" #assignForm="ngForm" (ngSubmit)="assignForm.form.valid">
-        <div class="row">
-            <div class="col-md-4 form-group  required">
-                <label class="control-label label-page" for="title">{{ 'Clinic' | translateOrgSpecific }}</label>
-            </div>
-            <div class="col-md-8 form-group">
-                <ejs-dropdownlist [dataSource]='clinicList' [(ngModel)]="clinicId" #clinic="ngModel" name="clinic"
-                    required [fields]="{ text: 'clinicName', value: 'clinicId' }"
-                    (change)="getClinicianList($event.itemData.clinicId)">
-                </ejs-dropdownlist>
-            </div>
-        </div>
+
 
         <div class="row">
             <div class="col-md-4 form-group  required">

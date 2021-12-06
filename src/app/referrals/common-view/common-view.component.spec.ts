@@ -1,20 +1,20 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AssignReferralComponent } from './assign-referral.component';
+import { CommonViewComponent } from './common-view.component';
 
-describe('AssignReferralComponent', () => {
-  let component: AssignReferralComponent;
-  let fixture: ComponentFixture<AssignReferralComponent>;
+describe('CommonViewComponent', () => {
+  let component: CommonViewComponent;
+  let fixture: ComponentFixture<CommonViewComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ AssignReferralComponent ]
+      declarations: [ CommonViewComponent ]
     })
     .compileComponents();
   });
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(AssignReferralComponent);
+    fixture = TestBed.createComponent(CommonViewComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
