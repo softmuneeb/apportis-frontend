@@ -807,7 +807,9 @@ export class HomeComponent implements OnInit {
         , items: [
           { label: this.translateOrgSpecific.transform('SusanMonticelliForm'), faIcon: 'fab fa-wpforms', link: '/app/referrals/list', role: Role.Clinician + Role.OrgAdmin + Role.Family  },
           { label: this.translateOrgSpecific.transform('BrandyFoxForm'), faIcon: 'fab fa-wpforms', link: '/app/foxreferrals/list', role: Role.Clinician + Role.OrgAdmin + Role.Family },
-          { label: this.translateOrgSpecific.transform('KaylahMundell'), faIcon: 'fab fa-wpforms', link: '/app/kaylahreferrals/list', role: Role.Clinician + Role.OrgAdmin + Role.Family }
+          { label: this.translateOrgSpecific.transform('KaylahMundell'), faIcon: 'fab fa-wpforms', link: '/app/kaylahreferrals/list', role: Role.Clinician + Role.OrgAdmin + Role.Family },
+          { label: this.translateOrgSpecific.transform('TuffBagReferralForm'), faIcon: 'fab fa-wpforms', link: '/app/tuffbagreferral/list', role: Role.Clinician + Role.OrgAdmin + Role.Family }
+
         ]
       },
           

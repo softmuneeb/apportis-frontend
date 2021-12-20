@@ -52,7 +52,8 @@ export const homeRoutes: Routes = [
             { path: 'referrals', loadChildren: '../referrals/referrals.module#ReferralsModule', canActivate: [AuthGuard] },
             { path: 'foxreferrals', loadChildren: '../fox-referal/foxreferal.module#FoxreferalModule', canActivate: [AuthGuard] },
             { path: 'kaylahreferrals', loadChildren: '../kaylah-mundell/kaylahmundell.module#KaylahmundellModule', canActivate: [AuthGuard] },
-            
+            { path: 'tuffbagreferral', loadChildren: '../tuff-bag/tuffbag.module#TuffbagModule', canActivate: [AuthGuard] },
+
         ]
 
     }

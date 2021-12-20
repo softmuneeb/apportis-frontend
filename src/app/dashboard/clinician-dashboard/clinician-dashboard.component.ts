@@ -60,6 +60,8 @@ export class ClinicianDashboardComponent implements OnInit {
       // get top 10 referral list
       this.referralservice.getClinicianReferralList().subscribe(
         (data: any) => {
+          debugger;
+          console.log("data",data);
           this.referralList = data;
         }
       );
@@ -72,6 +74,10 @@ export class ClinicianDashboardComponent implements OnInit {
     }
     else if (obj.referralType == Constants.BrandyReferraltype) {
       this.router.navigate(['/app/foxreferrals/view/', obj.encode_referral_id]);
+
+    }
+    else if (obj.referralType == Constants.TuffBagReferralType) {
+      this.router.navigate(['/app/tuffbagreferral/view/', obj.encode_referral_id]);
 
     }
     else {
