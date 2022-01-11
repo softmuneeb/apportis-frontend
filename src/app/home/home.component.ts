@@ -799,17 +799,18 @@ export class HomeComponent implements OnInit {
       {
         label: this.translateOrgSpecific.transform('Tools'), faIcon: 'fas fa-tools', role:  Role.Patient  + Role.Staff
         , items: [
-          { label: this.translateOrgSpecific.transform('SusanMonticelliForm'), faIcon: 'fab fa-wpforms', link: '/app/referrals/list', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff },
+          { label: this.translateOrgSpecific.transform('SusanMonticelliGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/referrals/list', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff },
       ]
       },
       {
         label: this.translateOrgSpecific.transform('Tools'), faIcon: 'fas fa-tools', role: Role.Clinician  + Role.OrgAdmin + Role.Family 
         , items: [
-          { label: this.translateOrgSpecific.transform('SusanMonticelliForm'), faIcon: 'fab fa-wpforms', link: '/app/referrals/list', role: Role.Clinician + Role.OrgAdmin + Role.Family  },
-          { label: this.translateOrgSpecific.transform('BrandyFoxForm'), faIcon: 'fab fa-wpforms', link: '/app/foxreferrals/list', role: Role.Clinician + Role.OrgAdmin + Role.Family },
-          { label: this.translateOrgSpecific.transform('KaylahMundell'), faIcon: 'fab fa-wpforms', link: '/app/kaylahreferrals/list', role: Role.Clinician + Role.OrgAdmin + Role.Family },
-          { label: this.translateOrgSpecific.transform('TuffBagReferralForm'), faIcon: 'fab fa-wpforms', link: '/app/tuffbagreferral/list', role: Role.Clinician + Role.OrgAdmin + Role.Family }
-
+          { label: this.translateOrgSpecific.transform('BrandyFoxGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/foxreferrals/list', role: Role.Clinician + Role.OrgAdmin + Role.Family },
+          { label: this.translateOrgSpecific.transform('KaylahMundellGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/kaylahreferrals/list', role: Role.Clinician + Role.OrgAdmin + Role.Family },
+          { label: this.translateOrgSpecific.transform('SusanMonticelliGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/referrals/list', role: Role.Clinician + Role.OrgAdmin + Role.Family  },
+          { label: this.translateOrgSpecific.transform('CarrySmithGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/carysmithreferrals/list', role: Role.Clinician + Role.OrgAdmin + Role.Family },
+           { label: this.translateOrgSpecific.transform('KristineTrimmerGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/kristinetrimmerreferrals/list', role: Role.Clinician + Role.OrgAdmin + Role.Family },
+          // { label: this.translateOrgSpecific.transform('TuffBagReferralForm'), faIcon: 'fab fa-wpforms', link: '/app/tuffbagreferral/list', role: Role.Clinician + Role.OrgAdmin + Role.Family }
         ]
       },
           

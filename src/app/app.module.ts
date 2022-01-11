@@ -90,6 +90,8 @@ const customNotifierOptions: NotifierOptions = {
     PageNotFoundComponent,
     UnauthorizedComponent,
     InternalErrorComponent,
+    
+
  ],
   imports: [
     HomeModule,

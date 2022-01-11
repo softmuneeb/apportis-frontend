@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit,HostListener } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
@@ -10,6 +10,7 @@ import { UserService } from 'src/app/user/user.service';
 import { AddReferralComponent } from '../add-referral/add-referral.component';
 import { AssignReferralComponent } from '../assign-referral/assign-referral.component';
 import { ReferralService } from '../referral.service';
+declare var $: any;
 
 @Component({
   selector: 'app-referral-list',
@@ -42,7 +43,11 @@ export class ReferralListComponent implements OnInit {
     private titleService: Title
   ) { }
 
+
+
+
   ngOnInit(): void {
+
     // set title
     this.titleService.setTitle(this.orgSpecificPipe.transform('ReferralForm') + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
     this.userInfo();

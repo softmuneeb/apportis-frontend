@@ -105,7 +105,7 @@ public static SouthAfricaPhoneCode = '+27';
 // ReferralTypes
 public static BrandyReferraltype = 'Brandy Fox - K-3';
 public static ReferralType = 'Referral';
-public static SusanReferralType = 'Susan Monticelli - K-12';
+public static SusanReferralType = 'Susan Monticelli - 6-8';
 public static KaylahReferralType = 'Kaylah Mundell - 4-5';
 public static TuffBagReferralType = 'Tuff Bag';
 

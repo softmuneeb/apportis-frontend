@@ -711,10 +711,10 @@
   "FoxReferrallabel2": "Counselors/Social Workers DO NOT maintain 24-hour access to e-mail accounts or form submissions. In the event of a counseling emergency, call the Crisis Center at 330-343-1811 or The National Suicide Prevention Lifeline at 1-800-273-TALK or visit the nearest emergency room.",
   "FoxViewReferral": "View Fox Referral Form",
   "SusanMonticelliForm":"Susan Monticelli",
-  "BrandyFoxForm":"Brandy Fox",
+  "BrandyFoxForm":"Brandi  Fox",
   "KaylahMundell":"Kaylah Mundell",
   "SusanMonticelliFormGrade":"Susan Monticelli Grade Pre-School, K-12",
-  "BrandyFoxFormGrade":"Brandy Fox Grade Pre-K, K, 1, 2, 3",
+  "BrandyFoxFormGrade":"Brandi Fox Grade Pre-K, K, 1, 2, 3",
   "KaylahMundellGrade":"Kaylah Mundell Grade 4, 5",
   "ReferralType":"Referral Type",
   "KaylahMundelllable":"If you are completing this form and you need some assistance you can contact Miss Mundell at:  ",
@@ -723,6 +723,11 @@
   "KaylahMundellEmail":"kmundell@claymontschools.org",
   "View":"View",
   "TuffBagReferralForm":"Tuff Bag",
-  "TuffBagFormGrade":"Tuff Bag Grade 9,10,11,12"
+  "TuffBagFormGrade":"Tuff Bag Grade 9,10,11,12",
+  "BrandyFoxGradeForm":"Pre-K-3",
+  "KaylahMundellGradeForm":"4-5",
+  "SusanMonticelliGradeForm":"6-8",
+  "CarrySmithGradeForm":"9 & 11",
+  "KristineTrimmerGradeForm":"10 & 12"
 
 }
