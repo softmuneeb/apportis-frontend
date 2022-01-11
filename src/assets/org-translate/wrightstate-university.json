@@ -728,9 +728,13 @@
     "KaylahMundellGrade": "Kaylah Mundell Grade 4, 5",
     "TuffBagReferralForm": "Tuff Bag",
     "TuffBagFormGrade": "Tuff Bag Grade 9,10,11,12",
-    "BrandyFoxGradeForm":"Pre-K-3",
+    "BrandyFoxGradeForm": "Pre-K-3",
     "KaylahMundellGradeForm": "4-5",
     "SusanMonticelliGradeForm": "6-8",
     "CarrySmithGradeForm": "9 & 11",
-    "KristineTrimmerGradeForm": "10 & 12"
+    "KristineTrimmerGradeForm": "10 & 12",
+    "HighSchoolGradeStmt1": " You can fill out this form if you need to see your counselor for any concerns you are having (academic, scheduling, college, career, social, or emotional).  You can also refer someone you think needs our guidance.",
+    "HighSchoolGradeStmt2": "If you are completing this form and you need some assistance you can contact Miss. Smith  in the Guidance Office.",
+    "HighSchoolGradeStmt3": " Please complete the following questions to the best of your abilities.",
+    "HighSchoolGradeStmt4": "If you are completing this form and you need some assistance you can contact  Mrs. Trimmer  in the Guidance Office."
 }
