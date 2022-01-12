@@ -104,22 +104,21 @@ export class Constants {
 
     // ReferralTypes
 public static BrandyReferraltype = 'PreK-3';
-    //public static ReferralType = 'Referral';
+    public static ReferralType = 'Referral';
 public static SusanReferralType = '6-8';
 public static KaylahReferralType = '4-5';
-    //public static TuffBagReferralType = 'Tuff Bag';
+public static TuffBagReferralType = 'Tuff Bag';
 public static CarrySmithReferralType = '9and11';
 public static KristineTrimmerReferralType = '10and12';
 
 
-
-    public static BrandyReferraltype = 'PreK-3';
-    public static ReferralType = 'Referral';
-    public static SusanReferralType = '6-8';
-    public static KaylahReferralType = '4-5';
-    public static TuffBagReferralType = 'Tuff Bag';
-    public static CarrySmithReferralType = '9&11';
-    public static KristineTrimmerReferralType = '10&12';
+    // public static BrandyReferraltype = 'PreK-3';
+    // public static ReferralType = 'Referral';
+    // public static SusanReferralType = '6-8';
+    // public static KaylahReferralType = '4-5';
+    // public static TuffBagReferralType = 'Tuff Bag';
+    // public static CarrySmithReferralType = '9&11';
+    // public static KristineTrimmerReferralType = '10&12';
 
 
 
