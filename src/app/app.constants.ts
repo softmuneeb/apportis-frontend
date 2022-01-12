@@ -17,11 +17,11 @@ export class Constants {
     public static Patient = 'Patient';
     public static Clinician = 'Clinician';
     public static SocialWorker = 'Social Worker';
-    public static  ClinicWaitingRoomLevel = 'Clinic';
-    public static  ClinicianWaitingRoomLevel = 'Clinician';
-    public static  None = 'None';
-    public static  Hospital_org = 'Hospital';
-    public static  Opi_org = 'Critcal Response';
+    public static ClinicWaitingRoomLevel = 'Clinic';
+    public static ClinicianWaitingRoomLevel = 'Clinician';
+    public static None = 'None';
+    public static Hospital_org = 'Hospital';
+    public static Opi_org = 'Critcal Response';
     public static Exists = 'exists';
     public static ExistsAppointment = 'exists appointment';
     public static ExistsWaitingRoom = 'exists waitingroom';
@@ -36,7 +36,7 @@ export class Constants {
     public static Check = 'Check';
     public static Closed = 'Closed';
     public static AgencyReferredTo = 'Agency referred to';
-    public static  CheckBoxQuestion = 'Check Boxes';
+    public static CheckBoxQuestion = 'Check Boxes';
     public static RadioButtonType = 'Radio Buttons';
     public static TextAreaType = 'Text Area';
     public static Document = 'Document';
@@ -99,23 +99,29 @@ export class Constants {
     public static InvalidUserName = 'invalidUserName';
     public static ValidUserName = 'validUserName';
     public static VerifyUserName = 'verifyUserName';
-// Phone Codes
-public static SouthAfricaPhoneCode = '+27';
+    // Phone Codes
+    public static SouthAfricaPhoneCode = '+27';
 
-// ReferralTypes
-public static BrandyReferraltype = 'Brandy Fox - K-3';
-public static ReferralType = 'Referral';
-public static SusanReferralType = 'Susan Monticelli - 6-8';
-public static KaylahReferralType = 'Kaylah Mundell - 4-5';
-public static TuffBagReferralType = 'Tuff Bag';
-
-
+    // ReferralTypes
+    //public static BrandyReferraltype = 'Brandy Fox - K-3';
+    //public static ReferralType = 'Referral';
+    //public static SusanReferralType = 'Susan Monticelli - 6-8';
+    //public static KaylahReferralType = 'Kaylah Mundell - 4-5';
+    //public static TuffBagReferralType = 'Tuff Bag';
 
 
+    public static BrandyReferraltype = 'PreK-3';
+    public static ReferralType = 'Referral';
+    public static SusanReferralType = '6-8';
+    public static KaylahReferralType = '4-5';
+    public static TuffBagReferralType = 'Tuff Bag';
+    public static CarrySmithReferralType = '9&11';
+    public static KristineTrimmerReferralType = '10&12';
 
 
 
 
 
-    
+
+
 }
