@@ -135,7 +135,7 @@ export class AddKristineTrimmerComponent implements OnInit {
       }
     
       public getStudentgradelist() {
-        this.referralService.getStudentgradelist(Constants.TuffBagReferralType).subscribe(
+        this.referralService.getStudentgradelist(Constants.KristineTrimmerReferralType).subscribe(
           (data: any) => {
             if (data) {
     
@@ -167,7 +167,7 @@ export class AddKristineTrimmerComponent implements OnInit {
       }
     
       GetDefaultQuestionAnswer(orgid) {
-        this.userService.GetDefaultQuestionAnswer(orgid, true, Constants.TuffBagReferralType).subscribe((data: any) => {
+        this.userService.GetDefaultQuestionAnswer(orgid, true, Constants.KristineTrimmerReferralType).subscribe((data: any) => {
           this.newCaseQuestions = data;
           this.question_array_length = this.newCaseQuestions.length;
           this.newCaseQuestions.forEach(element => {
@@ -420,7 +420,7 @@ export class AddKristineTrimmerComponent implements OnInit {
           }
           this.referralInfo.studentGrade = this.signupForm.value.grade;
           this.referralInfo.questionAndAnswer = this.question_answer;
-          this.referralInfo.formName = Constants.TuffBagReferralType;
+          this.referralInfo.formName = Constants.KristineTrimmerReferralType;
           this.referralInfo.firstName = this.signupForm.value.firstname;
           this.referralInfo.lastName = this.signupForm.value.lastname;
     
@@ -428,7 +428,7 @@ export class AddKristineTrimmerComponent implements OnInit {
             (data: any) => {
               if (data) {
                 this.activeModal.close();
-                this.notifier.notify('success', this.orgspecificpipe.transform('FoxReferralSaved'));
+                this.notifier.notify('success', this.orgspecificpipe.transform('ReferralSaved'));
               }
             });
     

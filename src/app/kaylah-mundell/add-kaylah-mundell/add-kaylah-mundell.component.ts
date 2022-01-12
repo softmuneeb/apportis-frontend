@@ -428,7 +428,7 @@ export class AddKaylahMundellComponent implements OnInit {
           (data: any) => {
             if (data) {
               this.activeModal.close();
-              this.notifier.notify('success', this.orgspecificpipe.transform('FoxReferralSaved'));
+              this.notifier.notify('success', this.orgspecificpipe.transform('ReferralSaved'));
             }
           });
   

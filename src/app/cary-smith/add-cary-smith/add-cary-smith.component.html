@@ -25,7 +25,7 @@
 
                         <ejs-dropdownlist [dataSource]='clinicList' required
                             [fields]="{ text: 'clinicName', value: 'clinicId' }" formControlName="location"
-                            name="Location" type="text"  id="Location"
+                            name="Location" type="text" id="Location"
                             [ngClass]="{ 'is-invalid': (f.location.touched||submitted)  && f.location.errors }">
                         </ejs-dropdownlist>
 
@@ -36,7 +36,7 @@
 
                 <div class="row">
                     <div class="col-md-4 form-group required">
-                        <label class="control-label label-page" for="Whoamireferring">{{'INeedToTalkAbout' |
+                        <label class="control-label label-page" for="Whoamireferring">{{'WhoAmIReferring' |
                             translateOrgSpecific
                             }}</label>
                     </div>
@@ -64,7 +64,7 @@
                     </div>
                 </div>
 
-            
+
 
                 <div class="row" *ngIf="!hidePatientList">
                     <div class="col-md-4 form-group required">
@@ -107,43 +107,17 @@
 
                     </div>
                 </div>
-                <!-- <div class="row" >
-                    <div class="col-md-4 form-group required">
-                        <label class="control-label label-page" for="Client">{{'Clinician' | translateOrgSpecific
-                            }}</label>
-                    </div>
-                    <div class="col-md-6 form-group required">
-                        <ejs-dropdownlist [dataSource]='clinicianList' required
-                            [fields]="{ text: 'clinicianName', value: 'clinicianId' }" allowFiltering="true"
-                            formControlName="clinician" name="Clinician" type="text" id="Clinician"
-                            [ngClass]="{ 'is-invalid': (f.clinician.touched||submitted)  && f.clinician.errors }">
-                        </ejs-dropdownlist>
-                    </div>
-                </div> -->
 
-
-
-                <div class="row" style="padding-top: 10px;  font-size: 12px;">
-                    <div class="col-md-12">
-                        <label for=""> {{ 'FoxReferralStmt1' | translateOrgSpecific}}
-                            <label style="font-weight: bold; margin-right: 5px;"> {{ 'FoxReferralEmail' |
-                                translateOrgSpecific}}</label>
-                            <label> {{ 'AndOr' | translateOrgSpecific}}</label>
-                            <label style="font-weight: bold;margin-left: 5px;"> {{ 'FoxReferralPhone' |
-                                translateOrgSpecific}}</label>
-
-                        </label>
+                <div class="row" style="padding-top: 10px; padding-bottom: 5px;  font-size: 14px;">
+                    <div class="col-md-12 mb-2">
+                        {{ 'HighSchoolGradeStmt1' | translateOrgSpecific}}
                     </div>
 
-                </div>
-
-                <div class="row" style="padding-top: 10px; padding-bottom: 5px;  font-size: 12px;">
-                    <div class="col-md-12">
-                        {{ 'FoxReferrallabel' | translateOrgSpecific}}
+                    <div class="col-md-12 mb-2">
+                        {{ 'HighSchoolGradeStmt2' | translateOrgSpecific}}
                     </div>
-
-                    <div class="col-md-12">
-                        {{ 'FoxReferrallabel2' | translateOrgSpecific}}
+                    <div class="col-md-12 mb-2">
+                        {{ 'HighSchoolGradeStmt3' | translateOrgSpecific}}
                     </div>
                 </div>
 

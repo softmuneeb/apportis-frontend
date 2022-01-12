@@ -194,7 +194,7 @@ export class ViewFoxreferralComponent implements OnInit {
 
   backToList() {
     if (!this.isCommonview) {
-      this.router.navigate(['/app/referrals/list']);
+      this.router.navigate(['/app/foxreferrals/list']);
 
     }
     else {

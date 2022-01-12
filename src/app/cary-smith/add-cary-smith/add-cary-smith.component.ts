@@ -137,7 +137,7 @@
         }
       
         public getStudentgradelist() {
-          this.referralService.getStudentgradelist(Constants.TuffBagReferralType).subscribe(
+          this.referralService.getStudentgradelist(Constants.CarrySmithReferralType).subscribe(
             (data: any) => {
               if (data) {
       
@@ -169,7 +169,7 @@
         }
       
         GetDefaultQuestionAnswer(orgid) {
-          this.userService.GetDefaultQuestionAnswer(orgid, true, Constants.TuffBagReferralType).subscribe((data: any) => {
+          this.userService.GetDefaultQuestionAnswer(orgid, true, Constants.CarrySmithReferralType).subscribe((data: any) => {
             this.newCaseQuestions = data;
             this.question_array_length = this.newCaseQuestions.length;
             this.newCaseQuestions.forEach(element => {
@@ -422,7 +422,7 @@
             }
             this.referralInfo.studentGrade = this.signupForm.value.grade;
             this.referralInfo.questionAndAnswer = this.question_answer;
-            this.referralInfo.formName = Constants.TuffBagReferralType;
+            this.referralInfo.formName = Constants.CarrySmithReferralType;
             this.referralInfo.firstName = this.signupForm.value.firstname;
             this.referralInfo.lastName = this.signupForm.value.lastname;
       
@@ -430,7 +430,7 @@
               (data: any) => {
                 if (data) {
                   this.activeModal.close();
-                  this.notifier.notify('success', this.orgspecificpipe.transform('FoxReferralSaved'));
+                  this.notifier.notify('success', this.orgspecificpipe.transform('ReferralSaved'));
                 }
               });
       

@@ -54,7 +54,7 @@ export class CarySmithListComponent implements OnInit {
     getReferralList(type: string) {
       this.searchText = '';
       this.referralList = [];
-      this.referralservice.getReferralList(type, Constants.TuffBagReferralType).subscribe((info: any) => {
+      this.referralservice.getReferralList(type, Constants.CarrySmithReferralType).subscribe((info: any) => {
         if (info) {
           if (info == 'No referal form') {
             this.noRecordLabel = this.orgSpecificPipe.transform('NoReferalForm');
@@ -91,7 +91,7 @@ export class CarySmithListComponent implements OnInit {
       });
     }
     viewReferral(referralId) {
-      this.router.navigate(['/app/tuffbagreferral/view/', referralId]);
+      this.router.navigate(['/app/carysmithreferrals/view/', referralId]);
     }
   
   

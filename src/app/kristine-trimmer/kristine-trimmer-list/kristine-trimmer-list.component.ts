@@ -55,7 +55,7 @@ export class KristineTrimmerListComponent implements OnInit {
   getReferralList(type: string) {
     this.searchText = '';
     this.referralList = [];
-    this.referralservice.getReferralList(type, Constants.TuffBagReferralType).subscribe((info: any) => {
+    this.referralservice.getReferralList(type, Constants.KristineTrimmerReferralType).subscribe((info: any) => {
       if (info) {
         if (info == 'No referal form') {
           this.noRecordLabel = this.orgSpecificPipe.transform('NoReferalForm');
@@ -92,7 +92,7 @@ export class KristineTrimmerListComponent implements OnInit {
     });
   }
   viewReferral(referralId) {
-    this.router.navigate(['/app/tuffbagreferral/view/', referralId]);
+    this.router.navigate(['/app/kristinetrimmerreferrals/view/', referralId]);
   }
 
 

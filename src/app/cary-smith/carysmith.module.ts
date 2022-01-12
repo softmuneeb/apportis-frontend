@@ -8,6 +8,7 @@ import { ApportisCommonModule } from '../common';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { AddCarySmithComponent } from './add-cary-smith/add-cary-smith.component';
+import { ViewCarySmithComponent } from './view-cary-smith/view-cary-smith.component';
 
 
 
@@ -15,6 +16,7 @@ import { AddCarySmithComponent } from './add-cary-smith/add-cary-smith.component
   declarations: [
     CarySmithListComponent,
     AddCarySmithComponent,
+    ViewCarySmithComponent,
   ],
   imports: [
     CommonModule,

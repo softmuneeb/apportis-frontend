@@ -24,7 +24,7 @@
 
                         <ejs-dropdownlist [dataSource]='clinicList' required
                             [fields]="{ text: 'clinicName', value: 'clinicId' }" formControlName="location"
-                            name="Location" type="text"  id="Location"
+                            name="Location" type="text" id="Location"
                             [ngClass]="{ 'is-invalid': (f.location.touched||submitted)  && f.location.errors }">
                         </ejs-dropdownlist>
 
