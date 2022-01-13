@@ -54,7 +54,6 @@ export class ViewTuffBagComponent implements OnInit {
   is_image_available = false;
   isCommonview = false;
   ngOnInit(): void {
-    debugger;
     this.route.params.subscribe(params => {
       if (params['referralId'] != undefined && params['referralId'] != null) {
         this.userservice.decode(params['referralId']).subscribe(data => {
@@ -196,13 +195,12 @@ export class ViewTuffBagComponent implements OnInit {
   }
 
   backToList() {
-    debugger;
     if (!this.isCommonview) {
       this.router.navigate(['/app/tuffbagreferral/list']);
 
     }
     else {
-      this.router.navigate(['app/referrals/view-all']);
+      this.router.navigate(['app/grade-6-8/view-all']);
 
     }
 

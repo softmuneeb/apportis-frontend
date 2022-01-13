@@ -123,7 +123,7 @@ export class ReferralListComponent implements OnInit {
   }
 
   viewReferral(referralId) {
-    this.router.navigate(['/app/referrals/view/', referralId]);
+    this.router.navigate(['/app/grade-6-8/view/', referralId]);
   }
 
 

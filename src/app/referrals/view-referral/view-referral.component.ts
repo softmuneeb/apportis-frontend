@@ -191,11 +191,11 @@ export class ViewReferralComponent implements OnInit {
 
   backToList() {
     if(!this.isCommonview){
-      this.router.navigate(['/app/referrals/list']);
+      this.router.navigate(['/app/grade-6-8/list']);
 
     }
     else{
-      this.router.navigate(['app/referrals/view-all']);
+      this.router.navigate(['app/grade-6-8/view-all']);
 
     }
 

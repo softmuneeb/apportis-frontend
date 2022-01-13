@@ -91,7 +91,7 @@ export class CarySmithListComponent implements OnInit {
       });
     }
     viewReferral(referralId) {
-      this.router.navigate(['/app/carysmithreferrals/view/', referralId]);
+      this.router.navigate(['/app/grade-9-11/view/', referralId]);
     }
   
   

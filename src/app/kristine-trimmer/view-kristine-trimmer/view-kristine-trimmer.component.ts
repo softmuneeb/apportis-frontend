@@ -51,7 +51,6 @@ export class ViewKristineTrimmerComponent implements OnInit {
   is_image_available = false;
   isCommonview = false;
   ngOnInit(): void {
-    debugger;
     this.route.params.subscribe(params => {
       if (params['referralId'] != undefined && params['referralId'] != null) {
         this.userservice.decode(params['referralId']).subscribe(data => {
@@ -194,11 +193,11 @@ export class ViewKristineTrimmerComponent implements OnInit {
 
   backToList() {
     if (!this.isCommonview) {
-      this.router.navigate(['/app/kristinetrimmerreferrals/list']);
+      this.router.navigate(['/app/grade-10-12/list']);
 
     }
     else {
-      this.router.navigate(['app/referrals/view-all']);
+      this.router.navigate(['app/grade-6-8/view-all']);
 
     }
 

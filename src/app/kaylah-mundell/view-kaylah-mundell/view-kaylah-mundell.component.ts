@@ -194,11 +194,11 @@ export class ViewKaylahMundellComponent implements OnInit {
 
   backToList() {
     if(!this.isCommonview){
-      this.router.navigate(['/app/kaylahreferrals/list']);
+      this.router.navigate(['/app/grade-4-5/list']);
 
     }
     else{
-      this.router.navigate(['app/referrals/view-all']);
+      this.router.navigate(['app/grade-6-8/view-all']);
 
     }
 

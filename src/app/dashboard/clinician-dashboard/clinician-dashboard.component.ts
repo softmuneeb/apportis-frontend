@@ -60,8 +60,6 @@ export class ClinicianDashboardComponent implements OnInit {
       // get top 10 referral list
       this.referralservice.getClinicianReferralList().subscribe(
         (data: any) => {
-          debugger;
-          console.log("data",data);
           this.referralList = data;
         }
       );
@@ -69,20 +67,24 @@ export class ClinicianDashboardComponent implements OnInit {
   }
 
   onClickReferal(obj) {
+    obj.referralType = obj.referralType.replace('&', 'and');
     if (obj.referralType == Constants.ReferralGrade6to8IssueCategory) {
-      this.router.navigate(['/app/referrals/view/', obj.encode_referral_id]);
+      this.router.navigate(['/app/grade-6-8/view/', obj.encode_referral_id]);
     }
     else if (obj.referralType == Constants.ReferralGradePKto3IssueCategory) {
-      this.router.navigate(['/app/foxreferrals/view/', obj.encode_referral_id]);
-
+      this.router.navigate(['/app/grade-PK-3/view/', obj.encode_referral_id]);
+    }
+    else if(obj.referralType == Constants.ReferralGrade9to11IssueCategory){
+      this.router.navigate(['/app/grade-9-11/view/', obj.encode_referral_id]);
+    }
+    else if(obj.referralType == Constants.ReferralGrade10to12IssueCategory){
+      this.router.navigate(['/app/grade-10-12/view/', obj.encode_referral_id]);
     }
     else if (obj.referralType == Constants.TuffBagReferralType) {
       this.router.navigate(['/app/tuffbagreferral/view/', obj.encode_referral_id]);
-
     }
     else {
-      this.router.navigate(['/app/kaylahreferrals/view/', obj.encode_referral_id]);
-
+      this.router.navigate(['/app/grade-4-5/view/', obj.encode_referral_id]);
     }
   }
 

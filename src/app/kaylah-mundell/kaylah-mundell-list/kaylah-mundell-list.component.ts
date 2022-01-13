@@ -115,7 +115,7 @@ export class KaylahMundellListComponent implements OnInit {
   }
 
   viewReferral(referralId) {
-    this.router.navigate(['/app/kaylahreferrals/view/', referralId]);
+    this.router.navigate(['/app/grade-4-5/view/', referralId]);
   }
 
 

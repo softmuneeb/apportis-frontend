@@ -92,7 +92,7 @@ export class KristineTrimmerListComponent implements OnInit {
     });
   }
   viewReferral(referralId) {
-    this.router.navigate(['/app/kristinetrimmerreferrals/view/', referralId]);
+    this.router.navigate(['/app/grade-10-12/view/', referralId]);
   }
 
 
