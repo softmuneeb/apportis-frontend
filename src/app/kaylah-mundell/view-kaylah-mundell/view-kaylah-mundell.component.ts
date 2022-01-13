@@ -93,7 +93,7 @@ export class ViewKaylahMundellComponent implements OnInit {
   }
 
   getReferralOuestions() {
-    this.referralservice.getReferralOuestions(this.referralId, Constants.KaylahReferralType).subscribe((info: any) => {
+    this.referralservice.getReferralOuestions(this.referralId, Constants.ReferralGrade4to5IssueCategory).subscribe((info: any) => {
       if (info) {
         this.GeneralQuestions = info;
         if (this.newCaseQuestions.length > 0) {

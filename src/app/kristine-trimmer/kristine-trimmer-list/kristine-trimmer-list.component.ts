@@ -55,7 +55,7 @@ export class KristineTrimmerListComponent implements OnInit {
   getReferralList(type: string) {
     this.searchText = '';
     this.referralList = [];
-    this.referralservice.getReferralList(type, Constants.KristineTrimmerReferralType).subscribe((info: any) => {
+    this.referralservice.getReferralList(type, Constants.ReferralGrade10to12IssueCategory).subscribe((info: any) => {
       if (info) {
         if (info == 'No referal form') {
           this.noRecordLabel = this.orgSpecificPipe.transform('NoReferalForm');

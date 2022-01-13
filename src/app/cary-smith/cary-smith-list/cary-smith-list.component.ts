@@ -54,7 +54,7 @@ export class CarySmithListComponent implements OnInit {
     getReferralList(type: string) {
       this.searchText = '';
       this.referralList = [];
-      this.referralservice.getReferralList(type, Constants.CarrySmithReferralType).subscribe((info: any) => {
+      this.referralservice.getReferralList(type, Constants.ReferralGrade9to11IssueCategory).subscribe((info: any) => {
         if (info) {
           if (info == 'No referal form') {
             this.noRecordLabel = this.orgSpecificPipe.transform('NoReferalForm');

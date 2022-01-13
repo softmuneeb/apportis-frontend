@@ -135,7 +135,7 @@ export class AddKaylahMundellComponent implements OnInit {
     }
   
     public getStudentgradelist() {
-      this.referralService.getStudentgradelist(Constants.KaylahReferralType).subscribe(
+      this.referralService.getStudentgradelist(Constants.ReferralGrade4to5IssueCategory).subscribe(
         (data: any) => {
           if (data) {
   
@@ -167,7 +167,7 @@ export class AddKaylahMundellComponent implements OnInit {
     }
   
     GetDefaultQuestionAnswer(orgid) {
-      this.userService.GetDefaultQuestionAnswer(orgid, true,Constants.KaylahReferralType).subscribe((data: any) => {
+      this.userService.GetDefaultQuestionAnswer(orgid, true,Constants.ReferralGrade4to5IssueCategory).subscribe((data: any) => {
         this.newCaseQuestions = data;
         this.question_array_length = this.newCaseQuestions.length;
         this.newCaseQuestions.forEach(element => {
@@ -420,7 +420,7 @@ export class AddKaylahMundellComponent implements OnInit {
         }
         this.referralInfo.studentGrade = this.signupForm.value.grade;
         this.referralInfo.questionAndAnswer = this.question_answer;
-        this.referralInfo.formName=Constants.KaylahReferralType;
+        this.referralInfo.formName=Constants.ReferralGrade4to5IssueCategory;
         this.referralInfo.firstName = this.signupForm.value.firstname;
         this.referralInfo.lastName = this.signupForm.value.lastname;
 

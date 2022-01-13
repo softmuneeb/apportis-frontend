@@ -69,17 +69,17 @@ export class CommonViewComponent implements OnInit {
   }
 
   viewReferral(obj) {
-    if (obj.referralType == Constants.SusanReferralType) {
+    if (obj.referralType == Constants.ReferralGrade6to8IssueCategory) {
       this.router.navigate(['/app/referrals/view/', obj.encode_referral_id,true]);
     }
-    else if (obj.referralType == Constants.BrandyReferraltype) {
+    else if (obj.referralType == Constants.ReferralGradePKto3IssueCategory) {
       this.router.navigate(['/app/foxreferrals/view/', obj.encode_referral_id,true]);
 
     }
-    else if (obj.referralType == Constants.KristineTrimmerReferralType) {
+    else if (obj.referralType == Constants.ReferralGrade10to12IssueCategory) {
       this.router.navigate(['/app/kristinetrimmerreferrals/view/', obj.encode_referral_id,true]);
 
-    } else if (obj.referralType == Constants.CarrySmithReferralType) {
+    } else if (obj.referralType == Constants.ReferralGrade9to11IssueCategory) {
       this.router.navigate(['/app/carysmithreferrals/view/', obj.encode_referral_id,true]);
 
     }

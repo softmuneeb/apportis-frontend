@@ -133,7 +133,7 @@ export class AddFoxReferalComponent implements OnInit {
   }
 
   public getStudentgradelist() {
-    this.referralService.getStudentgradelist(Constants.BrandyReferraltype).subscribe(
+    this.referralService.getStudentgradelist(Constants.ReferralGradePKto3IssueCategory).subscribe(
       (data: any) => {
         if (data) {
 
@@ -165,7 +165,7 @@ export class AddFoxReferalComponent implements OnInit {
   }
 
   GetDefaultQuestionAnswer(orgid) {
-    this.userService.GetDefaultQuestionAnswer(orgid, true, Constants.BrandyReferraltype).subscribe((data: any) => {
+    this.userService.GetDefaultQuestionAnswer(orgid, true, Constants.ReferralGradePKto3IssueCategory).subscribe((data: any) => {
       this.newCaseQuestions = data;
       this.question_array_length = this.newCaseQuestions.length;
       this.newCaseQuestions.forEach(element => {
@@ -418,7 +418,7 @@ export class AddFoxReferalComponent implements OnInit {
       }
       this.referralInfo.studentGrade = this.signupForm.value.grade;
       this.referralInfo.questionAndAnswer = this.question_answer;
-      this.referralInfo.formName = Constants.BrandyReferraltype;
+      this.referralInfo.formName = Constants.ReferralGradePKto3IssueCategory;
       this.referralInfo.firstName = this.signupForm.value.firstname;
       this.referralInfo.lastName = this.signupForm.value.lastname;
 

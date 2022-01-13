@@ -93,7 +93,7 @@ export class ViewFoxreferralComponent implements OnInit {
   }
 
   getReferralOuestions() {
-    this.referralservice.getReferralOuestions(this.referralId, Constants.BrandyReferraltype).subscribe((info: any) => {
+    this.referralservice.getReferralOuestions(this.referralId, Constants.ReferralGradePKto3IssueCategory).subscribe((info: any) => {
       if (info) {
         this.GeneralQuestions = info;
         if (this.newCaseQuestions.length > 0) {

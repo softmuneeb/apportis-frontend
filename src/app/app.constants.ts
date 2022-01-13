@@ -103,13 +103,13 @@ export class Constants {
     public static SouthAfricaPhoneCode = '+27';
 
     // ReferralTypes
-public static BrandyReferraltype = 'PreK-3';
+    public static ReferralGradePKto3IssueCategory = 'PreK-3';
     public static ReferralType = 'Referral';
-public static SusanReferralType = '6-8';
-public static KaylahReferralType = '4-5';
-public static TuffBagReferralType = 'Tuff Bag';
-public static CarrySmithReferralType = '9and11';
-public static KristineTrimmerReferralType = '10and12';
+    public static ReferralGrade6to8IssueCategory = '6-8';
+    public static ReferralGrade4to5IssueCategory = '4-5';
+    public static TuffBagReferralType = 'Tuff Bag';
+    public static ReferralGrade9to11IssueCategory = '9and11';
+    public static ReferralGrade10to12IssueCategory = '10and12';
 
 
     // public static BrandyReferraltype = 'PreK-3';

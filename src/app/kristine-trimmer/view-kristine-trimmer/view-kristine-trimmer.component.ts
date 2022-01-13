@@ -93,7 +93,7 @@ export class ViewKristineTrimmerComponent implements OnInit {
   }
 
   getReferralOuestions() {
-    this.referralservice.getReferralOuestions(this.referralId, Constants.KristineTrimmerReferralType).subscribe((info: any) => {
+    this.referralservice.getReferralOuestions(this.referralId, Constants.ReferralGrade10to12IssueCategory).subscribe((info: any) => {
       if (info) {
         this.GeneralQuestions = info;
         if (this.newCaseQuestions.length > 0) {

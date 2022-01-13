@@ -59,7 +59,7 @@ export class FoxReferalListComponent implements OnInit {
   getReferralList(type: string) {
     this.searchText = '';
     this.referralList = [];
-    this.referralservice.getReferralList(type, Constants.BrandyReferraltype).subscribe((info: any) => {
+    this.referralservice.getReferralList(type, Constants.ReferralGradePKto3IssueCategory).subscribe((info: any) => {
       if (info) {
         if (info == 'No referal form') {
           this.noRecordLabel = this.orgSpecificPipe.transform('NoReferalForm');

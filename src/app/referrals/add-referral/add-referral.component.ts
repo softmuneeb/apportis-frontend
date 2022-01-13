@@ -136,7 +136,7 @@ export class AddReferralComponent implements OnInit {
   }
 
   public getStudentgradelist() {
-    this.referralService.getStudentgradelist(Constants.SusanReferralType).subscribe(
+    this.referralService.getStudentgradelist(Constants.ReferralGrade6to8IssueCategory).subscribe(
       (data: any) => {
         if (data) {
 
@@ -168,7 +168,7 @@ export class AddReferralComponent implements OnInit {
   }
 
   GetDefaultQuestionAnswer(orgid) {
-    this.userService.GetDefaultQuestionAnswer(orgid, true,Constants.SusanReferralType).subscribe((data: any) => {
+    this.userService.GetDefaultQuestionAnswer(orgid, true,Constants.ReferralGrade6to8IssueCategory).subscribe((data: any) => {
       this.newCaseQuestions = data;
       this.question_array_length = this.newCaseQuestions.length;
       this.newCaseQuestions.forEach(element => {
@@ -414,7 +414,7 @@ export class AddReferralComponent implements OnInit {
       }
       this.referralInfo.studentGrade = this.signupForm.value.grade;
       this.referralInfo.questionAndAnswer = this.question_answer;
-      this.referralInfo.formName=Constants.SusanReferralType;
+      this.referralInfo.formName=Constants.ReferralGrade6to8IssueCategory;
       this.referralInfo.firstName = this.signupForm.value.firstname;
       this.referralInfo.lastName = this.signupForm.value.lastname;
       this.referralService.saveReferral(this.referralInfo).subscribe(

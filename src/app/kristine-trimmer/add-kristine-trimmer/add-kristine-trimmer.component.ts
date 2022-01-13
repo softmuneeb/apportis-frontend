@@ -135,7 +135,7 @@ export class AddKristineTrimmerComponent implements OnInit {
       }
     
       public getStudentgradelist() {
-        this.referralService.getStudentgradelist(Constants.KristineTrimmerReferralType).subscribe(
+        this.referralService.getStudentgradelist(Constants.ReferralGrade10to12IssueCategory).subscribe(
           (data: any) => {
             if (data) {
     
@@ -167,7 +167,7 @@ export class AddKristineTrimmerComponent implements OnInit {
       }
     
       GetDefaultQuestionAnswer(orgid) {
-        this.userService.GetDefaultQuestionAnswer(orgid, true, Constants.KristineTrimmerReferralType).subscribe((data: any) => {
+        this.userService.GetDefaultQuestionAnswer(orgid, true, Constants.ReferralGrade10to12IssueCategory).subscribe((data: any) => {
           this.newCaseQuestions = data;
           this.question_array_length = this.newCaseQuestions.length;
           this.newCaseQuestions.forEach(element => {
@@ -420,7 +420,7 @@ export class AddKristineTrimmerComponent implements OnInit {
           }
           this.referralInfo.studentGrade = this.signupForm.value.grade;
           this.referralInfo.questionAndAnswer = this.question_answer;
-          this.referralInfo.formName = Constants.KristineTrimmerReferralType;
+          this.referralInfo.formName = Constants.ReferralGrade10to12IssueCategory;
           this.referralInfo.firstName = this.signupForm.value.firstname;
           this.referralInfo.lastName = this.signupForm.value.lastname;
     

@@ -69,10 +69,10 @@ export class ClinicianDashboardComponent implements OnInit {
   }
 
   onClickReferal(obj) {
-    if (obj.referralType == Constants.SusanReferralType) {
+    if (obj.referralType == Constants.ReferralGrade6to8IssueCategory) {
       this.router.navigate(['/app/referrals/view/', obj.encode_referral_id]);
     }
-    else if (obj.referralType == Constants.BrandyReferraltype) {
+    else if (obj.referralType == Constants.ReferralGradePKto3IssueCategory) {
       this.router.navigate(['/app/foxreferrals/view/', obj.encode_referral_id]);
 
     }

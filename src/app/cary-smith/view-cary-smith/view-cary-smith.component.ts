@@ -91,7 +91,7 @@ export class ViewCarySmithComponent implements OnInit {
     }
   
     getReferralOuestions() {
-      this.referralservice.getReferralOuestions(this.referralId, Constants.CarrySmithReferralType).subscribe((info: any) => {
+      this.referralservice.getReferralOuestions(this.referralId, Constants.ReferralGrade9to11IssueCategory).subscribe((info: any) => {
         if (info) {
           this.GeneralQuestions = info;
           if (this.newCaseQuestions.length > 0) {
