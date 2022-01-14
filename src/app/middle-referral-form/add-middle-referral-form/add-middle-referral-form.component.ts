@@ -9,8 +9,8 @@ import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-spe
 import { OrgService } from 'src/app/organization/org.service';
 import { PatientService } from 'src/app/patient/patient.service';
 import { UserService } from 'src/app/user/user.service';
-import { ReferralService } from '../referral.service';
-import { ReferralModel } from '../referralModel';
+import { ReferralService } from '../../referrals/referral.service';
+import { ReferralModel } from '../../referrals/referralModel';
 
 @Component({
   selector: 'app-add-referral',

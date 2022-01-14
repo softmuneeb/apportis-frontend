@@ -199,8 +199,7 @@ export class ViewTuffBagComponent implements OnInit {
 
     }
     else {
-      this.router.navigate(['app/grade-6-8/view-all']);
-
+      this.router.navigate(['app/referral/view-all']);
     }
 
   }

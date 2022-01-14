@@ -63,7 +63,8 @@ export const homeRoutes: Routes = [
                 path: 'moveresource', loadChildren: '../move-resource/move-resource.module#MoveResourceModule',
                 canActivate: [AuthGuard, SystemAdminGuard]
             },
-            { path: 'grade-6-8', loadChildren: '../referrals/referrals.module#ReferralsModule', canActivate: [AuthGuard] },
+            { path: 'grade-6-8', loadChildren: '../middle-referral-form/middle-referral-form.module#MiddleReferralFormModule', canActivate: [AuthGuard] },
+            { path: 'referral', loadChildren: '../referrals/referrals.module#ReferralsModule', canActivate: [AuthGuard] },
             { path: 'grade-PK-3', loadChildren: '../primary-elementary-referral-form/primary-elementary-referral-form.module#PrimaryElementaryReferralFormModule', canActivate: [AuthGuard] },
             { path: 'grade-4-5', loadChildren: '../intermediate-referral-form/intermediate-referral-form.module#IntermediateReferralFormModule', canActivate: [AuthGuard] },
             // { path: 'tuffbagreferral', loadChildren: '../tuff-bag/tuffbag.module#TuffbagModule', canActivate: [AuthGuard] },

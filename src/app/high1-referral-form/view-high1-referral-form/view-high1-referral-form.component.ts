@@ -197,7 +197,7 @@ export class ViewHigh1ReferralFormComponent implements OnInit {
       this.router.navigate(['/app/grade-9-11/list']);
     }
     else {
-      this.router.navigate(['app/grade-6-8/view-all']);
+      this.router.navigate(['app/referral/view-all']);
     }
   }
 

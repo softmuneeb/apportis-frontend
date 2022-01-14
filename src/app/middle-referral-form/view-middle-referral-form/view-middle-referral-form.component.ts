@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Constants } from 'src/app/app.constants';
 import { UserService } from 'src/app/user/user.service';
-import { ReferralService } from '../referral.service';
+import { ReferralService } from '../../referrals/referral.service';
 
 @Component({
   selector: 'app-view-referral',
@@ -195,12 +195,8 @@ export class ViewMiddleReferralFormComponent implements OnInit {
 
     }
     else{
-      this.router.navigate(['app/grade-6-8/view-all']);
-
+      this.router.navigate(['app/referral/view-all']);
     }
-
-
-
     
   }
 }

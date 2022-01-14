@@ -8,8 +8,8 @@ import { Role } from 'src/app/common';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
 import { UserService } from 'src/app/user/user.service';
 import { AddMiddleReferralFormComponent } from '../add-middle-referral-form/add-middle-referral-form.component';
-import { AssignReferralComponent } from '../assign-referral/assign-referral.component';
-import { ReferralService } from '../referral.service';
+import { AssignReferralComponent } from '../../referrals/assign-referral/assign-referral.component';
+import { ReferralService } from '../../referrals/referral.service';
 declare var $: any;
 
 @Component({

@@ -196,7 +196,7 @@ export class ViewPrimaryElementaryReferralFormComponent implements OnInit {
       this.router.navigate(['/app/grade-PK-3/list']);
     }
     else {
-      this.router.navigate(['app/grade-6-8/view-all']);
+      this.router.navigate(['app/referral/view-all']);
     }
 
   }
