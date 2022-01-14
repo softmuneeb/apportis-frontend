@@ -44,8 +44,6 @@ export class MiddleReferralFormListComponent implements OnInit {
   ) { }
 
 
-
-
   ngOnInit(): void {
 
     // set title

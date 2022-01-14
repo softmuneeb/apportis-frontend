@@ -18,7 +18,7 @@ import { ReferralModel } from '../referralModel';
   styleUrls: ['./add-middle-referral-form.component.css']
 })
 export class AddMiddleReferralFormComponent implements OnInit {
-  test:any;
+  test: any;
   case_question_block: any;
   signup_form_block: any;
   question_footer: any;
@@ -32,18 +32,6 @@ export class AddMiddleReferralFormComponent implements OnInit {
   referralTypeOthersCode: number;
   MyselfTypeCode: number;
   public isExist: boolean;
-
-  constructor(
-    private fb: FormBuilder
-    , private userService: UserService
-    , private router: Router
-    , private notifier: NotifierService
-    , private orgservice: OrgService
-    , private referralService: ReferralService
-    , private elementRef: ElementRef
-    , private orgspecificpipe: TranslateOrgSpecificPipe,
-    public activeModal: NgbActiveModal
-  ) { }
   signupForm: FormGroup;
   referralInfo: ReferralModel = new ReferralModel();
   submitted = false;
@@ -66,8 +54,21 @@ export class AddMiddleReferralFormComponent implements OnInit {
   role: string;
   hidePatientList = true;
   isClient = false;
+
+  constructor(
+    private fb: FormBuilder
+    , private userService: UserService
+    , private router: Router
+    , private notifier: NotifierService
+    , private orgservice: OrgService
+    , private referralService: ReferralService
+    , private elementRef: ElementRef
+    , private orgspecificpipe: TranslateOrgSpecificPipe
+    , public activeModal: NgbActiveModal
+  ) { }
+
   ngOnInit(): void {
-    this.isExist=true;
+    this.isExist = true;
     // Formbuilder Init Form
     this.signupForm = this.fb.group({
       'location': new FormControl(this.referralInfo.location_id),
@@ -90,14 +91,11 @@ export class AddMiddleReferralFormComponent implements OnInit {
   }
   get f() { return this.signupForm.controls; }
 
-
-
   public orgDetails() {
     this.orgservice.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
         if (data) {
           this.GetDefaultQuestionAnswer(data.clinicalOrgId);
-
         }
       });
   }
@@ -114,7 +112,6 @@ export class AddMiddleReferralFormComponent implements OnInit {
     this.referralService.getReferralTypes().subscribe(
       (data: any) => {
         if (data) {
-
           const found = data.filter(obj => obj.value == Constants.Other);
           this.referralTypeOthersCode = found[0].codeId;
           const Myselfound = data.filter(obj => obj.value == Constants.Myself);
@@ -127,29 +124,20 @@ export class AddMiddleReferralFormComponent implements OnInit {
             this.signupForm.get('whoamireferring').patchValue(this.MyselfTypeCode);
             this.referralTypechange(this.MyselfTypeCode);
           }
-
-
         }
-
       });
-
   }
 
   public getStudentgradelist() {
     this.referralService.getStudentgradelist(Constants.ReferralGrade6to8IssueCategory).subscribe(
       (data: any) => {
         if (data) {
-
           this.gradeList = data;
-
         }
       });
-
   }
 
-
   referralTypechange(event) {
-
     if (event == this.referralTypeOthersCode) {
       this.referalTypeOthers = true;
     } else {
@@ -157,28 +145,22 @@ export class AddMiddleReferralFormComponent implements OnInit {
       this.signupForm.get('others').patchValue(' ');
     }
     if (event == this.MyselfTypeCode) {
-
       this.hidePatientList = true;
       this.signupForm.get('client').patchValue(this.appUserdata.userId);
-
     } else {
       this.hidePatientList = false;
     }
-
   }
 
   GetDefaultQuestionAnswer(orgid) {
-    this.userService.GetDefaultQuestionAnswer(orgid, true,Constants.ReferralGrade6to8IssueCategory).subscribe((data: any) => {
+    this.userService.GetDefaultQuestionAnswer(orgid, true, Constants.ReferralGrade6to8IssueCategory).subscribe((data: any) => {
       this.newCaseQuestions = data;
       this.question_array_length = this.newCaseQuestions.length;
       this.newCaseQuestions.forEach(element => {
         this.questionIds.push(element.issueQuestionId);
       });
-
     });
   }
-
-
 
   ShowQuestionNext() {
     this.signup_form_block.style.display = 'none';
@@ -196,64 +178,47 @@ export class AddMiddleReferralFormComponent implements OnInit {
       } else {
         const a = { isTextarea: true, remarks: event.event, issueQuestionId: ans.issueQuestionId };
         this.question_answer.push(a);
-
       }
-
     } else {
       if (event.event.answerText == Constants.Other) {
         this.is_others_choice = true;
       }
 
-
       const qid = event.event.issueQuestionId;
       const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
       if (event.type == Constants.Radio) {
-
         if (event.event.answerText != Constants.Other) {
           this.is_others_choice = false;
           this.othersReason = '';
-
         }
         this.is_answered = true;
-
         if (found) {
           this.question_answer.splice(this.question_answer.indexOf(found), 1);
           this.question_answer.push(event.event);
         } else {
-
           this.question_answer.push(event.event);
         }
-
       } else if (event.type == Constants.Check) {
-
         if (event.event.isChecked) {
           this.question_answer.push(event.event);
           this.is_answered = true;
-
         } else {
           const checkbox_datafind = this.question_answer.find(ele => ele.answerChoiceId == event.event.answerChoiceId);
           this.question_answer.splice(this.question_answer.indexOf(checkbox_datafind), 1);
           const answer_found = this.question_answer.find(ele => ele.issueQuestionId == qid);
           if (!answer_found) {
-
             this.is_answered = false;
-
           }
         }
         const others_answer_found = this.question_answer.find(ele => ele.issueQuestionId ==
           event.event.issueQuestionId && ele.answerText == Constants.Other);
         if (!others_answer_found) {
-
           this.is_others_choice = false;
           this.othersReason = '';
         }
       }
-
     }
-
   }
-
-
 
   checkAllQuestionAnswered(answers_number) {
     let answered = true;
@@ -274,7 +239,6 @@ export class AddMiddleReferralFormComponent implements OnInit {
   ///////////////////////////////////////////
   callFunction() {
     this.signup_form_block.style.display = 'none';
-
     this.case_question_block = document.getElementsByClassName('case-question-div');
     if (this.question_array_length == 1) {
       this.is_last_que = true;
@@ -283,14 +247,12 @@ export class AddMiddleReferralFormComponent implements OnInit {
     (this.case_question_block[0] as HTMLElement).style.display = 'block';
     this.question_footer.style.display = 'block';
     this.count = 0;
-
   }
   prev() {
     if (this.count == 0) {
       this.signup_form_block.style.display = ' block';
       (this.case_question_block[0] as HTMLElement).style.display = 'none';
       this.question_footer.style.display = 'none';
-
     } else {
       let found;
       const qid = this.newCaseQuestions[this.count - 1].issueQuestionId;
@@ -298,37 +260,29 @@ export class AddMiddleReferralFormComponent implements OnInit {
 
       if (!found) {
         this.is_others_choice = false;
-
         found = this.question_answer.find(ele => ele.issueQuestionId == qid);
       }
       const index = this.question_answer.indexOf(found);
-
       if (index != -1 && this.question_answer[index].remarks != '' && this.question_answer[index].answerText == Constants.Other) {
-
 
         this.is_others_choice = true;
         this.othersReason = this.question_answer[index].remarks;
       } else {
         this.is_others_choice = false;
-
       }
-
 
       this.prev_clicked = true;
       (this.case_question_block[this.count] as HTMLElement).style.display = 'none';
       this.count = this.count - 1;
       if (this.count <= 0) {
         this.is_prev_but = true;
-
       }
       this.is_last_que = false;
-
       (this.case_question_block[this.count] as HTMLElement).style.display = 'block';
     }
   }
 
   next() {
-
     let found;
     let index;
     let qid;
@@ -347,40 +301,30 @@ export class AddMiddleReferralFormComponent implements OnInit {
       this.is_others_choice = false;
     }
     this.othersReason = '';
-    //
-
 
     // Next question already answered or not
     qid = this.newCaseQuestions[this.count + 1].issueQuestionId;
-
     if (!this.newCaseQuestions[this.count + 1].isrequired) {
       this.is_answered = true;
-
     }
-
 
     found = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
     if (!found) {
       found = this.question_answer.find(ele => ele.issueQuestionId == qid);
     }
     index = this.question_answer.indexOf(found);
-
     if (found) {
-
       this.is_answered = true;
-
       if (this.question_answer[index].remarks != '' && this.question_answer[index].answerText == Constants.Other) {
         this.is_others_choice = true;
         this.othersReason = this.question_answer[index].remarks;
       } else {
         this.is_others_choice = false;
-
       }
     }
 
     (this.case_question_block[this.count] as HTMLElement).style.display = 'none';
     this.is_prev_but = true;
-
     this.count = this.count + 1;
     if (this.count == this.question_array_length - 1) {
       this.is_last_que = true;
@@ -389,12 +333,10 @@ export class AddMiddleReferralFormComponent implements OnInit {
       (this.case_question_block[this.count] as HTMLElement).style.display = 'block';
     }
 
-
   }
 
 
   submit() {
-
     if (this.is_others_choice) {
       const qid = this.newCaseQuestions[this.count].issueQuestionId;
       const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
@@ -410,11 +352,10 @@ export class AddMiddleReferralFormComponent implements OnInit {
         this.referralInfo.remarks = this.signupForm.value.others;
       } else {
         this.referralInfo.remarks = '';
-
       }
       this.referralInfo.studentGrade = this.signupForm.value.grade;
       this.referralInfo.questionAndAnswer = this.question_answer;
-      this.referralInfo.formName=Constants.ReferralGrade6to8IssueCategory;
+      this.referralInfo.formName = Constants.ReferralGrade6to8IssueCategory;
       this.referralInfo.firstName = this.signupForm.value.firstname;
       this.referralInfo.lastName = this.signupForm.value.lastname;
       this.referralService.saveReferral(this.referralInfo).subscribe(
@@ -424,12 +365,8 @@ export class AddMiddleReferralFormComponent implements OnInit {
             this.notifier.notify('success', this.orgspecificpipe.transform('ReferralSaved'));
           }
         });
-
     }
-
-
   }
-
 
   getuserDetails() {
     this.userService.getUserInfo().subscribe(
@@ -441,7 +378,6 @@ export class AddMiddleReferralFormComponent implements OnInit {
           this.isClient = true;
           this.signupForm.get('firstname').patchValue(info.firstName);
           this.signupForm.get('lastname').patchValue(info.lastName);
-
         }
         this.appUserdata = info;
         this.getReferralTypes();

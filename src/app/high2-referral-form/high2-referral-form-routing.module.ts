@@ -4,10 +4,9 @@ import { ViewHigh2ReferralFormComponent } from './view-high2-referral-form/view-
 
 export const high2ReferralFormRoutes: Routes = [
   { path: 'list', component: High2ReferralFormListComponent },
-  { path: 'view/:referralId', component:ViewHigh2ReferralFormComponent  },
-  { path: 'view/:referralId/:iscommon', component:ViewHigh2ReferralFormComponent  },
+  { path: 'view/:referralId', component: ViewHigh2ReferralFormComponent },
+  { path: 'view/:referralId/:iscommon', component: ViewHigh2ReferralFormComponent },
 
 ];
 
 
-                             

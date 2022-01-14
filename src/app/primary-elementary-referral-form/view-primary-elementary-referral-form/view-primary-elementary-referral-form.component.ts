@@ -12,9 +12,6 @@ import { PrimaryElementaryReferralFormService } from '../primary-elementary-refe
 })
 export class ViewPrimaryElementaryReferralFormComponent implements OnInit {
 
-  constructor(private route: ActivatedRoute, private router: Router
-    , private referralservice: ReferralService, private foxreferralservice: PrimaryElementaryReferralFormService, private userservice: UserService) { }
-
   referralId = 0;
   userDoclist: any[] = [];
   dob: any;
@@ -49,6 +46,11 @@ export class ViewPrimaryElementaryReferralFormComponent implements OnInit {
   profileimgurl: string;
   is_image_available = false;
   isCommonview = false;
+
+  constructor(private route: ActivatedRoute, private router: Router
+    , private referralservice: ReferralService, private primaryElementaryReferralService: PrimaryElementaryReferralFormService, private userservice: UserService) { }
+
+  
   ngOnInit(): void {
     this.route.params.subscribe(params => {
       if (params['referralId'] != undefined && params['referralId'] != null) {
@@ -65,7 +67,6 @@ export class ViewPrimaryElementaryReferralFormComponent implements OnInit {
       }
       else {
         this.isCommonview = false
-
       }
     });
   }
@@ -193,11 +194,9 @@ export class ViewPrimaryElementaryReferralFormComponent implements OnInit {
   backToList() {
     if (!this.isCommonview) {
       this.router.navigate(['/app/grade-PK-3/list']);
-
     }
     else {
       this.router.navigate(['app/grade-6-8/view-all']);
-
     }
 
   }

@@ -11,10 +11,6 @@ import { UserService } from 'src/app/user/user.service';
 })
 export class ViewHigh2ReferralFormComponent implements OnInit {
 
-  constructor(private route: ActivatedRoute, private router: Router
-    , private referralservice: ReferralService,
-    private userservice: UserService) { }
-
   referralId = 0;
   userDoclist: any[] = [];
   dob: any;
@@ -49,6 +45,13 @@ export class ViewHigh2ReferralFormComponent implements OnInit {
   profileimgurl: string;
   is_image_available = false;
   isCommonview = false;
+
+  constructor(private route: ActivatedRoute
+    , private router: Router
+    , private referralservice: ReferralService
+    , private userservice: UserService) { }
+
+  
   ngOnInit(): void {
     this.route.params.subscribe(params => {
       if (params['referralId'] != undefined && params['referralId'] != null) {
@@ -65,7 +68,6 @@ export class ViewHigh2ReferralFormComponent implements OnInit {
       }
       else {
         this.isCommonview = false
-
       }
     });
   }
@@ -193,13 +195,10 @@ export class ViewHigh2ReferralFormComponent implements OnInit {
   backToList() {
     if (!this.isCommonview) {
       this.router.navigate(['/app/grade-10-12/list']);
-
     }
     else {
       this.router.navigate(['app/grade-6-8/view-all']);
-
     }
-
   }
 
 }

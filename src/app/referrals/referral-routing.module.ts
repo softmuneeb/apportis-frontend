@@ -13,7 +13,7 @@ export const referralsRoutes: Routes = [
     { path: 'view/:referralId/:iscommon', component: ViewMiddleReferralFormComponent },
 
 
-    
+
 
 ];
 

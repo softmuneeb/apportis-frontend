@@ -23,11 +23,13 @@ export class High2ReferralFormListComponent implements OnInit {
   searchText: any;
   isOrgAdmin = false;
   noRecordLabel: string;
-  
+
   public currentpage: any;
   public direct_currentpage: any;
   public assigned_CurrentPage: any;
-  modalOption: NgbModalOptions = {}; constructor(
+  modalOption: NgbModalOptions = {}; 
+  
+  constructor(
     private referralservice: ReferralService,
     private userService: UserService,
     private modalService: NgbModal,
@@ -94,6 +96,5 @@ export class High2ReferralFormListComponent implements OnInit {
   viewReferral(referralId) {
     this.router.navigate(['/app/grade-10-12/view/', referralId]);
   }
-
 
 }

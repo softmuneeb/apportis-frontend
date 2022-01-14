@@ -11,7 +11,7 @@ import { ViewPrimaryElementaryReferralFormComponent } from './view-primary-eleme
 import { primaryElementaryRoutes } from './primary-elementary-referral-form-routing.module';
 @NgModule({
   declarations: [
-    AddPrimaryElementaryReferralFormComponent, 
+    AddPrimaryElementaryReferralFormComponent,
     PrimaryElementaryReferralFormListComponent,
     ViewPrimaryElementaryReferralFormComponent,],
   imports: [

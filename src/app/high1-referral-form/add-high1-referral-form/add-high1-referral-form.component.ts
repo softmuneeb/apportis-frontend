@@ -31,17 +31,6 @@ export class AddHigh1ReferralFormComponent implements OnInit {
   referralTypeOthersCode: number;
   MyselfTypeCode: number;
   clinicianList: any[] = [];
-  constructor(
-    private fb: FormBuilder
-    , private userService: UserService
-    , private router: Router
-    , private notifier: NotifierService
-    , private orgservice: OrgService
-    , private referralService: ReferralService
-    , private elementRef: ElementRef
-    , private orgspecificpipe: TranslateOrgSpecificPipe,
-    public activeModal: NgbActiveModal
-  ) { }
   signupForm: FormGroup;
   referralInfo: ReferralModel = new ReferralModel();
   submitted = false;
@@ -64,6 +53,20 @@ export class AddHigh1ReferralFormComponent implements OnInit {
   role: string;
   hidePatientList = true;
   isClient = false;
+
+  constructor(
+    private fb: FormBuilder
+    , private userService: UserService
+    , private router: Router
+    , private notifier: NotifierService
+    , private orgservice: OrgService
+    , private referralService: ReferralService
+    , private elementRef: ElementRef
+    , private orgspecificpipe: TranslateOrgSpecificPipe
+    , public activeModal: NgbActiveModal
+  ) { }
+
+
   ngOnInit(): void {
     // Formbuilder Init Form
     this.signupForm = this.fb.group({
@@ -74,8 +77,6 @@ export class AddHigh1ReferralFormComponent implements OnInit {
       'grade': new FormControl(this.referralInfo.studentGrade),
       'firstname': new FormControl(this.referralInfo.firstName),
       'lastname': new FormControl(this.referralInfo.lastName),
-
-
     });
     this.getuserDetails();
     this.orgDetails();
@@ -84,22 +85,20 @@ export class AddHigh1ReferralFormComponent implements OnInit {
     // this.case_question_block = this.elementRef.nativeElement.querySelector('.case-question-div');
 
     this.signup_form_block = this.elementRef.nativeElement.querySelector('.signup-form-div');
-
     this.question_footer = this.elementRef.nativeElement.querySelector('.question-footer');
   }
+
   get f() { return this.signupForm.controls; }
-
-
 
   public orgDetails() {
     this.orgservice.getCurrentOrganizationDetails().subscribe(
       (data: any) => {
         if (data) {
           this.GetDefaultQuestionAnswer(data.clinicalOrgId);
-
         }
       });
   }
+
   public GetclinicList() {
     this.referralService.getClinicList().subscribe(
       (data: any) => {
@@ -113,7 +112,6 @@ export class AddHigh1ReferralFormComponent implements OnInit {
     this.referralService.getReferralTypes().subscribe(
       (data: any) => {
         if (data) {
-
           const found = data.filter(obj => obj.value == Constants.Other);
           this.referralTypeOthersCode = found[0].codeId;
           const Myselfound = data.filter(obj => obj.value == Constants.Myself);
@@ -126,29 +124,21 @@ export class AddHigh1ReferralFormComponent implements OnInit {
             this.signupForm.get('whoamireferring').patchValue(this.MyselfTypeCode);
             this.referralTypechange(this.MyselfTypeCode);
           }
-
-
         }
-
       });
-
   }
 
   public getStudentgradelist() {
     this.referralService.getStudentgradelist(Constants.ReferralGrade9to11IssueCategory).subscribe(
       (data: any) => {
         if (data) {
-
           this.gradeList = data;
-
         }
       });
-
   }
 
 
   referralTypechange(event) {
-
     if (event == this.referralTypeOthersCode) {
       this.referalTypeOthers = true;
     } else {
@@ -156,14 +146,11 @@ export class AddHigh1ReferralFormComponent implements OnInit {
       this.signupForm.get('others').patchValue(' ');
     }
     if (event == this.MyselfTypeCode) {
-
       this.hidePatientList = true;
       this.signupForm.get('client').patchValue(this.appUserdata.userId);
-
     } else {
       this.hidePatientList = false;
     }
-
   }
 
   GetDefaultQuestionAnswer(orgid) {
@@ -173,16 +160,15 @@ export class AddHigh1ReferralFormComponent implements OnInit {
       this.newCaseQuestions.forEach(element => {
         this.questionIds.push(element.issueQuestionId);
       });
-
     });
   }
+
   getClinicianList(clinicId) {
     this.orgservice.getMappingClinicianList([clinicId]).subscribe((info: any) => {
       if (info) {
         this.clinicianList = info;
       }
     });
-
   }
 
   ShowQuestionNext() {
@@ -201,64 +187,46 @@ export class AddHigh1ReferralFormComponent implements OnInit {
       } else {
         const a = { isTextarea: true, remarks: event.event, issueQuestionId: ans.issueQuestionId };
         this.question_answer.push(a);
-
       }
-
     } else {
       if (event.event.answerText == Constants.Other) {
         this.is_others_choice = true;
       }
-
-
       const qid = event.event.issueQuestionId;
       const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
       if (event.type == Constants.Radio) {
-
         if (event.event.answerText != Constants.Other) {
           this.is_others_choice = false;
           this.othersReason = '';
-
         }
         this.is_answered = true;
-
         if (found) {
           this.question_answer.splice(this.question_answer.indexOf(found), 1);
           this.question_answer.push(event.event);
         } else {
-
           this.question_answer.push(event.event);
         }
-
       } else if (event.type == Constants.Check) {
-
         if (event.event.isChecked) {
           this.question_answer.push(event.event);
           this.is_answered = true;
-
         } else {
           const checkbox_datafind = this.question_answer.find(ele => ele.answerChoiceId == event.event.answerChoiceId);
           this.question_answer.splice(this.question_answer.indexOf(checkbox_datafind), 1);
           const answer_found = this.question_answer.find(ele => ele.issueQuestionId == qid);
           if (!answer_found) {
-
             this.is_answered = false;
-
           }
         }
         const others_answer_found = this.question_answer.find(ele => ele.issueQuestionId ==
           event.event.issueQuestionId && ele.answerText == Constants.Other);
         if (!others_answer_found) {
-
           this.is_others_choice = false;
           this.othersReason = '';
         }
       }
-
     }
-
   }
-
-
 
   checkAllQuestionAnswered(answers_number) {
     let answered = true;
@@ -288,14 +256,13 @@ export class AddHigh1ReferralFormComponent implements OnInit {
     (this.case_question_block[0] as HTMLElement).style.display = 'block';
     this.question_footer.style.display = 'block';
     this.count = 0;
-
   }
+
   prev() {
     if (this.count == 0) {
       this.signup_form_block.style.display = ' block';
       (this.case_question_block[0] as HTMLElement).style.display = 'none';
       this.question_footer.style.display = 'none';
-
     } else {
       let found;
       const qid = this.newCaseQuestions[this.count - 1].issueQuestionId;
@@ -303,31 +270,22 @@ export class AddHigh1ReferralFormComponent implements OnInit {
 
       if (!found) {
         this.is_others_choice = false;
-
         found = this.question_answer.find(ele => ele.issueQuestionId == qid);
       }
       const index = this.question_answer.indexOf(found);
-
       if (index != -1 && this.question_answer[index].remarks != '' && this.question_answer[index].answerText == Constants.Other) {
-
-
         this.is_others_choice = true;
         this.othersReason = this.question_answer[index].remarks;
       } else {
         this.is_others_choice = false;
-
       }
-
-
       this.prev_clicked = true;
       (this.case_question_block[this.count] as HTMLElement).style.display = 'none';
       this.count = this.count - 1;
       if (this.count <= 0) {
         this.is_prev_but = true;
-
       }
       this.is_last_que = false;
-
       (this.case_question_block[this.count] as HTMLElement).style.display = 'block';
     }
   }
@@ -352,17 +310,12 @@ export class AddHigh1ReferralFormComponent implements OnInit {
       this.is_others_choice = false;
     }
     this.othersReason = '';
-    //
-
-
     // Next question already answered or not
     qid = this.newCaseQuestions[this.count + 1].issueQuestionId;
 
     if (!this.newCaseQuestions[this.count + 1].isrequired) {
       this.is_answered = true;
-
     }
-
 
     found = this.question_answer.find(ele => ele.issueQuestionId == qid && ele.answerText == Constants.Other);
     if (!found) {
@@ -371,21 +324,17 @@ export class AddHigh1ReferralFormComponent implements OnInit {
     index = this.question_answer.indexOf(found);
 
     if (found) {
-
       this.is_answered = true;
-
       if (this.question_answer[index].remarks != '' && this.question_answer[index].answerText == Constants.Other) {
         this.is_others_choice = true;
         this.othersReason = this.question_answer[index].remarks;
       } else {
         this.is_others_choice = false;
-
       }
     }
 
     (this.case_question_block[this.count] as HTMLElement).style.display = 'none';
     this.is_prev_but = true;
-
     this.count = this.count + 1;
     if (this.count == this.question_array_length - 1) {
       this.is_last_que = true;
@@ -393,13 +342,9 @@ export class AddHigh1ReferralFormComponent implements OnInit {
     if (this.count < this.question_array_length) {
       (this.case_question_block[this.count] as HTMLElement).style.display = 'block';
     }
-
-
   }
 
-
   submit() {
-
     if (this.is_others_choice) {
       const qid = this.newCaseQuestions[this.count].issueQuestionId;
       const found = this.question_answer.find(ele => ele.issueQuestionId == qid);
@@ -416,14 +361,12 @@ export class AddHigh1ReferralFormComponent implements OnInit {
         this.referralInfo.remarks = this.signupForm.value.others;
       } else {
         this.referralInfo.remarks = '';
-
       }
       this.referralInfo.studentGrade = this.signupForm.value.grade;
       this.referralInfo.questionAndAnswer = this.question_answer;
       this.referralInfo.formName = Constants.ReferralGrade9to11IssueCategory;
       this.referralInfo.firstName = this.signupForm.value.firstname;
       this.referralInfo.lastName = this.signupForm.value.lastname;
-
       this.referralService.saveReferral(this.referralInfo).subscribe(
         (data: any) => {
           if (data) {
@@ -431,12 +374,8 @@ export class AddHigh1ReferralFormComponent implements OnInit {
             this.notifier.notify('success', this.orgspecificpipe.transform('ReferralSaved'));
           }
         });
-
     }
-
-
   }
-
 
   getuserDetails() {
     this.userService.getUserInfo().subscribe(

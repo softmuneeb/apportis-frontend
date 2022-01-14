@@ -4,7 +4,7 @@ import { PrimaryElementaryReferralFormListComponent } from './primary-elementary
 import { ViewPrimaryElementaryReferralFormComponent } from './view-primary-elementary-referral-form/view-primary-elementary-referral-form.component';
 
 export const primaryElementaryRoutes: Routes = [
-   { path: 'form', component: AddPrimaryElementaryReferralFormComponent },
+  { path: 'form', component: AddPrimaryElementaryReferralFormComponent },
   { path: 'list', component: PrimaryElementaryReferralFormListComponent },
   { path: 'view/:referralId', component: ViewPrimaryElementaryReferralFormComponent },
   { path: 'view/:referralId/:iscommon', component: ViewPrimaryElementaryReferralFormComponent },
