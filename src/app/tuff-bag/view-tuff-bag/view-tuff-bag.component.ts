@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Constants } from 'src/app/app.constants';
-import { FoxreferalService } from 'src/app/fox-referal/foxreferal.service';
 import { ReferralService } from 'src/app/referrals/referral.service';
 import { UserService } from 'src/app/user/user.service';
 
