@@ -146,7 +146,6 @@ export class AddHigh2ReferralFormComponent implements OnInit {
     }
     if (event == this.MyselfTypeCode) {
       this.hidePatientList = true;
-      this.signupForm.get('client').patchValue(this.appUserdata.userId);
     } else {
       this.hidePatientList = false;
     }
@@ -350,7 +349,6 @@ export class AddHigh2ReferralFormComponent implements OnInit {
     if (this.signupForm.valid) {
       this.referralInfo.location_id = this.signupForm.value.location;
       this.referralInfo.client_id = this.signupForm.value.client;
-      // this.referralInfo.clinicianId = this.signupForm.value.clinician;
       this.referralInfo.referred_by_cd = this.signupForm.value.whoamireferring;
       if (this.referalTypeOthers) {
         this.referralInfo.remarks = this.signupForm.value.others;
@@ -360,8 +358,13 @@ export class AddHigh2ReferralFormComponent implements OnInit {
       this.referralInfo.studentGrade = this.signupForm.value.grade;
       this.referralInfo.questionAndAnswer = this.question_answer;
       this.referralInfo.formName = Constants.ReferralGrade10to12IssueCategory;
-      this.referralInfo.firstName = this.signupForm.value.firstname;
-      this.referralInfo.lastName = this.signupForm.value.lastname;
+      if (this.signupForm.value.whoamireferring == this.MyselfTypeCode) {
+        this.referralInfo.firstName = this.appUserdata.firstName
+        this.referralInfo.lastName = this.appUserdata.lastName;
+      } else {
+        this.referralInfo.firstName = this.signupForm.value.firstname;
+        this.referralInfo.lastName = this.signupForm.value.lastname;
+      }
 
       this.referralService.saveReferral(this.referralInfo).subscribe(
         (data: any) => {

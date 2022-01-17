@@ -147,7 +147,6 @@ export class AddPrimaryElementaryReferralFormComponent implements OnInit {
     }
     if (event == this.MyselfTypeCode) {
       this.hidePatientList = true;
-      this.signupForm.get('client').patchValue(this.appUserdata.userId);
     } else {
       this.hidePatientList = false;
     }
@@ -368,8 +367,13 @@ export class AddPrimaryElementaryReferralFormComponent implements OnInit {
       this.referralInfo.studentGrade = this.signupForm.value.grade;
       this.referralInfo.questionAndAnswer = this.question_answer;
       this.referralInfo.formName = Constants.ReferralGradePKto3IssueCategory;
-      this.referralInfo.firstName = this.signupForm.value.firstname;
-      this.referralInfo.lastName = this.signupForm.value.lastname;
+      if (this.signupForm.value.whoamireferring == this.MyselfTypeCode) {
+        this.referralInfo.firstName = this.appUserdata.firstName
+        this.referralInfo.lastName = this.appUserdata.lastName;
+      } else {
+        this.referralInfo.firstName = this.signupForm.value.firstname;
+        this.referralInfo.lastName = this.signupForm.value.lastname;
+      }
 
       this.referralService.saveReferral(this.referralInfo).subscribe(
         (data: any) => {
