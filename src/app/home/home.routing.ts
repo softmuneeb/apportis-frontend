@@ -26,33 +26,51 @@ export const homeRoutes: Routes = [
             { path: 'room', loadChildren: '../room/room.module#RoomModule', canActivate: [AuthGuard] },
             { path: 'patient', loadChildren: '../patient/patient.module#PatientModule', canActivate: [AuthGuard, OrgUserRoleGuard] },
             { path: 'organization', loadChildren: '../organization/organization.module#OrganizationModule', canActivate: [AuthGuard] },
-            { path: 'appointmenttype', loadChildren: '../org-appointment/org-appointment.module#OrgAppointmentModule',
-             canActivate: [AuthGuard] },
+            {
+                path: 'appointmenttype', loadChildren: '../org-appointment/org-appointment.module#OrgAppointmentModule',
+                canActivate: [AuthGuard]
+            },
             { path: 'resources', loadChildren: '../resources/resources.module#ResourcesModule', canActivate: [AuthGuard] },
-            { path: 'resourcescategory', loadChildren: '../resource-category-list/resource-category-list.module#ResourceCategoryListModule',
-             canActivate: [AuthGuard] },
+            {
+                path: 'resourcescategory', loadChildren: '../resource-category-list/resource-category-list.module#ResourceCategoryListModule',
+                canActivate: [AuthGuard]
+            },
             { path: 'food-shelters', loadChildren: '../food-shelters/food-shelters.module#FoodSheltersModule', canActivate: [AuthGuard] },
-            { path: 'county-emergency-info',
-             loadChildren: '../county-emergency-info/county-emergency-info.module#CountyEmergencyInfoModule',
-             canActivate: [AuthGuard] },
-            { path: 'waitingroom', loadChildren: '../waiting-room/waiting-room.module#WaitingRoomModule',
-             canActivate: [AuthGuard, ClinicianSocialworkerGuard] },
+            {
+                path: 'county-emergency-info',
+                loadChildren: '../county-emergency-info/county-emergency-info.module#CountyEmergencyInfoModule',
+                canActivate: [AuthGuard]
+            },
+            {
+                path: 'waitingroom', loadChildren: '../waiting-room/waiting-room.module#WaitingRoomModule',
+                canActivate: [AuthGuard, ClinicianSocialworkerGuard]
+            },
             { path: 'checkin', loadChildren: '../checkin/checkin.module#CheckinModule', canActivate: [AuthGuard, ClientGuard] },
             { path: 'report', loadChildren: '../report/report.module#ReportModule' },
-            { path: 'emailConfig', loadChildren: '../email-config/email-config.module#EmailConfigModule',
-             canActivate: [AuthGuard, SystemAdminGuard] },
+            {
+                path: 'emailConfig', loadChildren: '../email-config/email-config.module#EmailConfigModule',
+                canActivate: [AuthGuard, SystemAdminGuard]
+            },
             { path: 'family', loadChildren: '../family/family.module#FamilyModule', canActivate: [AuthGuard, OrgUserRoleGuard] },
             { path: 'mylibrary', loadChildren: '../my-library/my-library.module#MyLibraryModule', canActivate: [AuthGuard] },
             { path: 'clinichour', loadChildren: '../clinic-hours/clinic-hours.module#ClinicHoursModule', canActivate: [AuthGuard] },
-            { path: 'covidtracking', loadChildren: '../covid-tracking/covid-tracking.module#CovidTrackingModule',
-             canActivate: [AuthGuard] },
+            {
+                path: 'covidtracking', loadChildren: '../covid-tracking/covid-tracking.module#CovidTrackingModule',
+                canActivate: [AuthGuard]
+            },
             { path: 'upload', loadChildren: '../bulk-data-upload/bulk-data-upload.module#BulkDataUploadModule', canActivate: [AuthGuard] },
-            { path: 'moveresource', loadChildren: '../move-resource/move-resource.module#MoveResourceModule',
-             canActivate: [AuthGuard, SystemAdminGuard] },
-            { path: 'referrals', loadChildren: '../referrals/referrals.module#ReferralsModule', canActivate: [AuthGuard] },
-            { path: 'foxreferrals', loadChildren: '../fox-referal/foxreferal.module#FoxreferalModule', canActivate: [AuthGuard] },
-            { path: 'kaylahreferrals', loadChildren: '../kaylah-mundell/kaylahmundell.module#KaylahmundellModule', canActivate: [AuthGuard] },
-            
+            {
+                path: 'moveresource', loadChildren: '../move-resource/move-resource.module#MoveResourceModule',
+                canActivate: [AuthGuard, SystemAdminGuard]
+            },
+            { path: 'grade-6-8', loadChildren: '../middle-referral-form/middle-referral-form.module#MiddleReferralFormModule', canActivate: [AuthGuard] },
+            { path: 'referral', loadChildren: '../referrals/referrals.module#ReferralsModule', canActivate: [AuthGuard] },
+            { path: 'grade-PK-3', loadChildren: '../primary-elementary-referral-form/primary-elementary-referral-form.module#PrimaryElementaryReferralFormModule', canActivate: [AuthGuard] },
+            { path: 'grade-4-5', loadChildren: '../intermediate-referral-form/intermediate-referral-form.module#IntermediateReferralFormModule', canActivate: [AuthGuard] },
+            // { path: 'tuffbagreferral', loadChildren: '../tuff-bag/tuffbag.module#TuffbagModule', canActivate: [AuthGuard] },
+            { path: 'grade-9-11', loadChildren: '../high1-referral-form/high1-referral-form.module#High1ReferralFormModule', canActivate: [AuthGuard] },
+            { path: 'grade-10-12', loadChildren: '../high2-referral-form/high2-referral-form.module#High2ReferralFormModule', canActivate: [AuthGuard] },
+
         ]
 
     }

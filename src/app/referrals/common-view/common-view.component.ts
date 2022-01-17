@@ -48,7 +48,7 @@ export class CommonViewComponent implements OnInit {
         this.app_user_role = info.roles[0];
         this.isClinician = this.app_user_role == Role.Clinician ? true : false;
         this.isOrgAdmin = this.app_user_role == Role.OrgAdmin ? true : false;
-        this.getReferralList('ReferalList');
+        this.getReferralList('AssignedReferal');
       });
   }
 
@@ -69,17 +69,17 @@ export class CommonViewComponent implements OnInit {
   }
 
   viewReferral(obj) {
-    if (obj.referralType == Constants.SusanReferralType) {
-      this.router.navigate(['/app/referrals/view/', obj.encode_referral_id,true]);
-    }
-    else if (obj.referralType == Constants.BrandyReferraltype) {
-      this.router.navigate(['/app/foxreferrals/view/', obj.encode_referral_id,true]);
-
-    }
-    else {
-      this.router.navigate(['/app/kaylahreferrals/view/', obj.encode_referral_id,true]);
-
-
+    obj.referralType = obj.referralType.replace('&', 'and');
+    if (obj.referralType == Constants.ReferralGrade6to8IssueCategory) {
+      this.router.navigate(['/app/grade-6-8/view/', obj.encode_referral_id, true]);
+    } else if (obj.referralType == Constants.ReferralGradePKto3IssueCategory) {
+      this.router.navigate(['/app/grade-PK-3/view/', obj.encode_referral_id, true]);
+    } else if (obj.referralType == Constants.ReferralGrade10to12IssueCategory) {
+      this.router.navigate(['/app/grade-10-12/view/', obj.encode_referral_id, true]);
+    } else if (obj.referralType == Constants.ReferralGrade9to11IssueCategory) {
+      this.router.navigate(['/app/grade-9-11/view/', obj.encode_referral_id, true]);
+    } else {
+      this.router.navigate(['/app/grade-4-5/view/', obj.encode_referral_id, true]);
     }
   }
 
