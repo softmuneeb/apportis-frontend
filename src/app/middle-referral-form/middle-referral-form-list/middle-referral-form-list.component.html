@@ -78,7 +78,7 @@
 <div *ngIf="isClinician">
   <ul class="nav nav-tabs" id="myTab" role="tablist">
     <li class="nav-item" (click)="getReferralList('ReferalList')">
-      <a class="nav-link active heading" id="mysubmission-tab" data-toggle="tab" href="#mysubmission" role="tab"
+      <a class="nav-link heading" id="mysubmission-tab" data-toggle="tab" href="#mysubmission" role="tab"
         aria-controls="mysubmission" aria-selected="true">{{'MySubmissions' | translateOrgSpecific}}</a>
     </li>
     <!-- <li class="nav-item" (click)="getReferralList('DirectReferal')">
@@ -86,13 +86,13 @@
         aria-controls="directReferrals" aria-selected="false">{{'DirectReferrals' | translateOrgSpecific}}</a>
     </li> -->
     <li class="nav-item" (click)="getReferralList('AssignedReferal')">
-      <a class="nav-link heading" id="assignedReferrals-tab" data-toggle="tab" href="#assignedReferrals" role="tab"
+      <a class="nav-link active heading" id="assignedReferrals-tab" data-toggle="tab" href="#assignedReferrals" role="tab"
         aria-controls="assignedReferrals" aria-selected="false">{{'AssignedReferrals' | translateOrgSpecific}}</a>
     </li>
   </ul>
 
   <div class="tab-content" id="myTabContent">
-    <div class="tab-pane fade show active" id="mysubmission" role="tabpanel" aria-labelledby="mysubmission-tab">
+    <div class="tab-pane fade" id="mysubmission" role="tabpanel" aria-labelledby="mysubmission-tab">
       <div class=" search-box-align">
         <div class="input-icons">
           <i class="fas fa-search icon-padding"></i>
@@ -185,7 +185,7 @@
           (pageBoundsCorrection)="direct_currentpage = $event"></pagination-controls>
       </div>
     </div> -->
-    <div class="tab-pane fade" id="assignedReferrals" role="tabpanel" aria-labelledby="assignedReferrals-tab">
+    <div class="tab-pane fade show active" id="assignedReferrals" role="tabpanel" aria-labelledby="assignedReferrals-tab">
       <div class=" search-box-align">
         <div class="input-icons">
           <i class="fas fa-search icon-padding"></i>

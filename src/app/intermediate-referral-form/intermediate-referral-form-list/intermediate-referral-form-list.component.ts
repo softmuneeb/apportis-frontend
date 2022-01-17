@@ -53,7 +53,7 @@ export class IntermediateReferralFormListComponent implements OnInit {
         this.app_user_role = info.roles[0];
         this.isClinician = this.app_user_role == Role.Clinician ? true : false;
         this.isOrgAdmin = this.app_user_role == Role.OrgAdmin ? true : false;
-        this.getReferralList('ReferalList');
+        this.getReferralList(this.isClinician ? Constants.AssignedReferal : 'ReferalList');
       });
   }
 
@@ -81,7 +81,7 @@ export class IntermediateReferralFormListComponent implements OnInit {
     const dialogRef = this.modalService.open(AddIntermediateReferralFormComponent, this.modalOption);
     dialogRef.result.then((result) => {
       if (result != 'Closed') {
-        this.getReferralList('ReferalList');
+        this.getReferralList(this.isClinician ? Constants.AssignedReferal : 'ReferalList');
       }
     });
   }

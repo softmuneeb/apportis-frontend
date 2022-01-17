@@ -120,7 +120,7 @@ export class Constants {
     // public static CarrySmithReferralType = '9&11';
     // public static KristineTrimmerReferralType = '10&12';
 
-
+    public static AssignedReferal = 'AssignedReferal';
 
 
 
