@@ -806,7 +806,7 @@ export class HomeComponent implements OnInit {
         ]
       },
       {
-        label: this.translateOrgSpecific.transform('Tools'), faIcon: 'fas fa-tools', role: Role.Clinician  + Role.OrgAdmin + Role.Family 
+        label: this.translateOrgSpecific.transform('Tools'), faIcon: 'fas fa-tools', role: Role.Clinician  + Role.OrgAdmin + Role.Family + Role.SocialWorker
         , items: [
           { label: this.translateOrgSpecific.transform('PrimaryElementaryGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-PK-3/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker },
           { label: this.translateOrgSpecific.transform('IntermediateGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-4-5/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker },
