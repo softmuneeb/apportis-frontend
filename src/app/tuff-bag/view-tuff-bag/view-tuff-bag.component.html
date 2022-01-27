@@ -1,0 +1,145 @@
+<div class="modal-header" *ngIf="tuffBagInfo.firstName">
+    <h4 class="modal-title">{{'View' | translateOrgSpecific}} {{'TuffBag' | translateOrgSpecific}} </h4>
+    <a><i class="fas fa-times closebtn" (click)="activeModal.dismiss()"></i></a>
+</div>
+
+<div class="modal-body " style="height: 400px !important; overflow: auto !important;" *ngIf="tuffBagInfo.firstName">
+    <div class="container mt-3 fc">
+        <div class="row ">
+            <div class="col-md-5">
+                <label class="">{{ 'FirstName' | translateOrgSpecific }}</label>
+
+            </div>
+
+            <div class="col-md-7">
+                <label class=" fc"><span class="mr-3">:</span> {{ tuffBagInfo.firstName }}</label>
+
+
+            </div>
+
+        </div>
+        <div class="row ">
+            <div class="col-md-5">
+                <label>{{ 'LastName' | translateOrgSpecific }}</label>
+
+            </div>
+            <div class="col-md-7">
+                <label class=" fc"><span class="mr-3">:</span> {{ tuffBagInfo.lastName }}</label>
+
+
+            </div>
+
+        </div>
+        <div class="row ">
+            <div class="col-md-5">
+                <label>{{ 'Clinic' | translateOrgSpecific }}</label>
+
+            </div>
+            <div class="col-md-7">
+                <label class=" fc"><span class="mr-3">:</span> {{ tuffBagInfo.schoolName }}</label>
+
+            </div>
+
+        </div>
+        <div class="row ">
+            <div class="col-md-5">
+                <label>{{ 'Grade' | translateOrgSpecific }}</label>
+
+            </div>
+            <div class="col-md-7">
+                <label class=" fc"><span class="mr-3">:</span> {{ tuffBagInfo.grade }}</label>
+
+            </div>
+
+        </div>
+        <div class="row ">
+            <div class="col-md-5">
+                <label>{{ 'Clinician' | translateOrgSpecific }}</label>
+
+            </div>
+            <div class="col-md-7">
+                <label class=" fc"><span class="mr-3">:</span> {{ tuffBagInfo.counselorName }}</label>
+
+            </div>
+
+        </div>
+
+        <div class="row " *ngIf="showAdminColumns">
+            <div class="col-md-5">
+                <label>{{ 'Status' | translateOrgSpecific }}</label>
+
+            </div>
+            <div class="col-md-7">
+                <label class=" fc"><span class="mr-3">:</span> {{ tuffBagInfo.status }}</label>
+
+
+            </div>
+
+        </div>
+        <div class="row " *ngIf="showAdminColumns && tuffBagInfo.programStartDate!='' ">
+            <div class="col-md-5">
+                <label>{{ 'ProgramStartDate' | translateOrgSpecific }}</label>
+
+            </div>
+            <div class="col-md-7">
+                <label class=" fc"><span class="mr-3">:</span> {{ tuffBagInfo.programStartDate }}</label>
+
+            </div>
+
+        </div>
+        <div class="row " *ngIf="showAdminColumns">
+            <div class="col-md-5">
+                <label>{{ 'RequestedBy' | translateOrgSpecific }}</label>
+
+            </div>
+            <div class="col-md-7">
+                <label class=" fc"><span class="mr-3">:</span> {{ tuffBagInfo.addedBy }}</label>
+
+            </div>
+
+        </div>
+        <div class="row " *ngIf="showAdminColumns">
+            <div class="col-md-5">
+                <label>{{ 'DateRequested' | translateOrgSpecific }}</label>
+
+            </div>
+            <div class="col-md-7">
+                <label class=" fc"><span class="mr-3">:</span> {{ tuffBagInfo.addedOn }}</label>
+
+            </div>
+
+        </div>
+
+        <div class="row " *ngIf="showAdminColumns && tuffBagInfo.deletedOn !=''">
+            <div class="col-md-5">
+                <label>{{ 'DeletedBy' | translateOrgSpecific }}</label>
+
+            </div>
+            <div class="col-md-7">
+                <label class=" fc"><span class="mr-3">:</span> {{ tuffBagInfo.deletedBy }}</label>
+
+            </div>
+
+        </div>
+
+        <div class="row " *ngIf="showAdminColumns && tuffBagInfo.deletedOn !=''">
+            <div class="col-md-5">
+                <label>{{ 'DeletedOn' | translateOrgSpecific }}</label>
+
+            </div>
+            <div class="col-md-7">
+                <label class=" fc"><span class="mr-3">:</span> {{ tuffBagInfo.deletedOn }}</label>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+<div class="modal-footer" *ngIf="tuffBagInfo.firstName">
+    <label class="fc">
+        Last modified by <label style="font-weight: bold;"> {{ tuffBagInfo.lastUpdatedBy }} </label> on <label
+            style="font-weight: bold;">
+            {{ tuffBagInfo.lastUpdatedOn }}
+        </label>
+    </label>
+</div>

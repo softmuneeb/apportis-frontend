@@ -1,0 +1,91 @@
+<div class="modal-header">
+  <h4 class="modal-title"> {{ 'AddTuffBag' | translateOrgSpecific }} </h4>
+  <a><i class="fas fa-times closebtn" (click)="activeModal.dismiss()"></i></a>
+</div>
+<div class="modal-body">
+  <form style="position: relative;" #tuffbagUploadForm="ngForm" (ngSubmit)="tuffbagUploadForm.form.valid">
+
+    <div class="row ">
+      <div class="col-md-4 form-group  required">
+        <label class="control-label label-page" for="title">{{ 'FirstName' | translateOrgSpecific }}</label>
+      </div>
+
+      <div class="col-md-8 form-group">
+        <input type="text" class="form-control" #firstName="ngModel" name="firstName" required maxlength="200"
+          [(ngModel)]="tuffBagInfo.firstName " [class.is-invalid]="firstName.invalid && firstName.touched">
+      </div>
+    </div>
+    <div class="row ">
+      <div class="col-md-4 form-group  required">
+        <label class="control-label label-page">{{ 'LastName' | translateOrgSpecific }}</label>
+
+      </div>
+      <div class="col-md-8 form-group">
+        <input type="text" class="form-control" #lastName="ngModel" name="lastName" required
+          [(ngModel)]="tuffBagInfo.lastName" [class.is-invalid]="lastName.invalid && lastName.touched">
+      </div>
+
+    </div>
+    <div class="row" *ngIf="!isSystemAdmin">
+      <div class="col-md-4 form-group  required">
+        <label class="control-label label-page">{{ 'Clinic' | translateOrgSpecific }}</label>
+
+      </div>
+      <div class="col-md-8 form-group">
+
+        <ejs-dropdownlist required #clinic="ngModel" name="clinic" [dataSource]='clinicList'
+          [fields]="{ text: 'clinicName', value: 'clinicId' }" [(ngModel)]="tuffBagInfo.locationId"
+          [class.is-invalid]="clinic.invalid && clinic.touched" placeholder="Select"></ejs-dropdownlist>
+      </div>
+    </div>
+    <div class="row ">
+      <div class="col-md-4 form-group  required">
+        <label class="control-label label-page">{{ 'Grade' | translateOrgSpecific }}</label>
+
+      </div>
+      <div class="col-md-8 form-group">
+        <ejs-dropdownlist required #grade="ngModel" name="grade" [dataSource]='gradeList'
+          [fields]="{ text: 'gradeName', value: 'gradeId' }" [(ngModel)]="tuffBagInfo.gradeId"
+          [class.is-invalid]="grade.invalid && grade.touched" placeholder="Select"></ejs-dropdownlist>
+      </div>
+    </div>
+    <div class="row ">
+      <div class="col-md-4 form-group  required">
+        <label class="control-label label-page">{{ 'Clinician' | translateOrgSpecific }}</label>
+
+      </div>
+      <div class="col-md-8 form-group">
+        <ejs-dropdownlist required #clinician="ngModel" name="clinician" [dataSource]='clinicianList'
+          [fields]="{ text: 'clinicianName', value: 'clinicianId' }" [(ngModel)]="tuffBagInfo.counselorId"
+          [class.is-invalid]="clinician.invalid && clinician.touched" placeholder="Select"></ejs-dropdownlist>
+      </div>
+    </div>
+
+
+
+    <div class="row " *ngIf="role == 'Clinician' || role == 'Organization Admin' || role == 'Social Worker'">
+      <div class="col-md-4 form-group  ">
+        <label class="control-label label-page">{{ 'ProgramStartDate' | translateOrgSpecific }}</label>
+
+      </div>
+      <div class="col-md-8 ">
+        <div class="input-group  ">
+          <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #fscd="bsDatepicker"
+            [(ngModel)]="tuffBagInfo.psDate" #programStartDate="ngModel" name="programStartDate" placement="top">
+          <div class="input-group-append cal-icon">
+            <i class="far fa-calendar-alt calenderIcon" (click)="fscd.toggle()"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+  <div class="modal-footer">
+    <div>
+      <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit">{{
+        'Cancel' | translateOrgSpecific }}</button>
+
+      <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " [disabled]="!tuffbagUploadForm.form.valid"
+        type="submit" (click)="Save(); ">{{ 'Save' | translateOrgSpecific }}</button>
+    </div>
+
+  </div>

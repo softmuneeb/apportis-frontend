@@ -796,6 +796,8 @@ export class HomeComponent implements OnInit {
       { label: this.translateOrgSpecific.transform('WaitingRoom'), faIcon: 'fas fa-user-friends', link: '/app/waitingroom', role: Role.Clinician + Role.CaseManager + Role.SocialWorker },
       { label: this.translateOrgSpecific.transform('Families'), faIcon: 'fas fa-home', link: '/app/family/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.SocialWorker },
       { label: this.translateOrgSpecific.transform('Clients'), faIcon: 'fas fa-users', link: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager + Role.LocationAdmin + Role.SocialWorker },
+      { label: this.translateOrgSpecific.transform('TuffBag'), faIcon: 'fa fa-briefcase', link: '/app/tuffbag/list', role: Role.Clinician + Role.OrgAdmin + Role.Patient + Role.CaseManager + Role.Family + Role.SocialWorker },
+
       {
         label: this.translateOrgSpecific.transform('Tools'), faIcon: 'fas fa-tools', role:  Role.Patient  + Role.Staff
         , items: [
