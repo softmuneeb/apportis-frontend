@@ -70,7 +70,7 @@
       </div>
       <div class="col-md-8 ">
         <div class="input-group  ">
-          <input type="text" placeholder="mm/dd/yyyy" class="form-control" bsDatepicker #fscd="bsDatepicker"
+          <input type="text" placeholder="mm/dd/yyyy" [bsConfig]="{ customTodayClass:'custom-today-class' }" class="form-control" bsDatepicker #fscd="bsDatepicker"
             [(ngModel)]="tuffBagInfo.psDate" #programStartDate="ngModel" name="programStartDate" placement="top">
           <div class="input-group-append cal-icon">
             <i class="far fa-calendar-alt calenderIcon" (click)="fscd.toggle()"></i>
