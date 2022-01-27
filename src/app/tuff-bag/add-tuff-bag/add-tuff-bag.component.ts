@@ -28,8 +28,18 @@ export class AddTuffBagComponent implements OnInit {
   gradeList: any[] = [];
   role: string;
   @Input() public id = 0;
+  heading=this.translateOrgSpecific.transform('AddTuffBag')
 
   ngOnInit(): void {
+    
+    if (this.id > 0) {
+      this.heading=this.translateOrgSpecific.transform('EditTuffBag')
+
+
+    }else{
+      this.heading=this.translateOrgSpecific.transform('AddTuffBag')
+
+    }
     this.GradeList();
     this.getUserdetails();
   }
@@ -63,6 +73,7 @@ export class AddTuffBagComponent implements OnInit {
       (data: any) => {
         this.clinicianList = data;
         if (this.id > 0) {
+          
           this.getTuffBagDetailsbyid(this.id);
 
         }

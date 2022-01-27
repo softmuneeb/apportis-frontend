@@ -56,6 +56,7 @@ export class TuffBagListComponent implements OnInit {
     this.getTuffBagList();
   }
   expandCollapse() {
+    
     $(document).ready(function () {
       $('#leftslide').click(function () {
         $('#navInfo').css('width', '30%');
