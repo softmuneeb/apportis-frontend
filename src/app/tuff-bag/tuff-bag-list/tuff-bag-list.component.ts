@@ -1,15 +1,19 @@
+import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
 import { Role } from 'src/app/common';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
-import { AssignReferralComponent } from 'src/app/referrals/assign-referral/assign-referral.component';
-import { ReferralService } from 'src/app/referrals/referral.service';
+import { ExportService } from 'src/app/export.service';
 import { UserService } from 'src/app/user/user.service';
 import { AddTuffBagComponent } from '../add-tuff-bag/add-tuff-bag.component';
+import { TuffBagService } from '../tuff-bag.service';
+import { TuffBagFilter } from '../tuffbagfilter';
+import { ViewTuffBagComponent } from '../view-tuff-bag/view-tuff-bag.component';
+declare var $: any;
+
 
 @Component({
   selector: 'app-tuff-bag-list',
@@ -17,83 +21,196 @@ import { AddTuffBagComponent } from '../add-tuff-bag/add-tuff-bag.component';
   styleUrls: ['./tuff-bag-list.component.css']
 })
 export class TuffBagListComponent implements OnInit {
-  referralList: any[] = [];
-  app_user_role: string;
-  isClinician = false;
-  searchText: any;
-  isOrgAdmin = false;
-  noRecordLabel: string;
-  
+
+  tuffBaglist: any[] = [];
+  deleteConfirm = false;
+  tuffbagId: any;
   public currentpage: any;
-  public direct_currentpage: any;
-  public assigned_CurrentPage: any;
-  modalOption: NgbModalOptions = {}; constructor(
-    private referralservice: ReferralService,
-    private userService: UserService,
+  modalOption: NgbModalOptions = {};
+  viewmodalOption: NgbModalOptions = {};
+  clinicList: any[] = [];
+  gradeList: any[] = [];
+  public tuffBagFilterInfo = new TuffBagFilter;
+  showList = false;
+  adminView = false;
+  StatusList: any[] = [
+    { status: "All", value: "All" },
+    { status: "Active", value: "false" },
+    { status: "Deleted", value: "true" }];
+
+  constructor(private orgSpecificPipe: TranslateOrgSpecificPipe
+    , private datepipe: DatePipe
+    , private tuffbagservices: TuffBagService
+    , private notifier: NotifierService
+    , private userService: UserService
+    , private titleService: Title,
     private modalService: NgbModal,
-    private orgSpecificPipe: TranslateOrgSpecificPipe,
-    private router: Router,
-    private titleService: Title
+    private exportService: ExportService,
   ) { }
 
-  ngOnInit(): void {
+  ngOnInit() {
     // set title
-    this.titleService.setTitle(this.orgSpecificPipe.transform('ReferralForm') + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
-    this.userInfo();
+    this.titleService.setTitle(this.orgSpecificPipe.transform('TuffBag') + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
+    this.expandCollapse();
+    this.getUserdetails();
+    this.getTuffBagList();
   }
-
-  userInfo() {
-    this.userService.getUserInfo().subscribe(
-      (info: any) => {
-        this.app_user_role = info.roles[0];
-        this.isClinician = this.app_user_role == Role.Clinician ? true : false;
-        this.isOrgAdmin = this.app_user_role == Role.OrgAdmin ? true : false;
-        this.getReferralList('ReferalList');
+  expandCollapse() {
+    $(document).ready(function () {
+      $('#leftslide').click(function () {
+        $('#navInfo').css('width', '30%');
+        $('#navInfo').css('height', '99%');
+        $('#videoInfo').css('width', '70%');
+        $('#leftslide').hide();
+        $('#rowbody').css('display', 'block');
+        $('#rowheader').css('display', 'block');
       });
+      $('#rightslide').click(function () {
+        $('#navInfo').css('width', '0%');
+        $('#videoInfo').css('width', '100%');
+        $('#leftslide').show();
+        $('#rowheader').css('display', 'none');
+        $('#rowbody').css('display', 'none');
+      });
+    });
   }
 
-  getReferralList(type: string) {
-    this.searchText = '';
-    this.referralList = [];
-    this.referralservice.getReferralList(type, Constants.TuffBagReferralType).subscribe((info: any) => {
+  getTuffBagList() {
+    this.tuffbagservices.getTuffBagList(this.tuffBagFilterInfo).subscribe(
+      (data: any) => {
+        this.tuffBaglist = data;
+      }
+    );
+  }
+  getUserdetails() {
+    this.userService.getUserInfo().subscribe((info: any) => {
       if (info) {
-        if (info == 'No referal form') {
-          this.noRecordLabel = this.orgSpecificPipe.transform('NoReferalForm');
-        } else if (info.length == 0) {
-          this.noRecordLabel = this.orgSpecificPipe.transform('NoRecordsFound');
-        } else {
-          this.referralList = info;
+        if (info.roles[0] == Role.Clinician || info.roles[0] == Role.OrgAdmin || info.roles[0] == Role.SocialWorker) {
+          this.adminView = true;
         }
+        this.GetClinicList();
       }
     });
   }
 
-  open() {
+
+
+  open(id?: any) {
     this.modalOption.backdrop = 'static';
     this.modalOption.keyboard = false;
     this.modalOption.size = 'lg';
     this.modalOption.windowClass = 'invitestyle';
     const dialogRef = this.modalService.open(AddTuffBagComponent, this.modalOption);
+    if (id > 0) {
+      dialogRef.componentInstance.id = id;
+
+    }
+
     dialogRef.result.then((result) => {
-      if (result != 'Closed') {
-        this.getReferralList('ReferalList');
+
+      this.getTuffBagList();
+
+    })
+      .catch((error) => {
+
+      });
+  }
+
+
+  EditTuffBag(obj) {
+    this.open(obj.tuffBagId);
+  }
+
+  delete() {
+    this.tuffbagservices.delete(this.tuffbagId).subscribe(
+      (data: any) => {
+        if (data.status == Constants.Success) {
+          this.notifier.notify('success', this.orgSpecificPipe.transform('TuffBagHasBeenDeleted'));
+          this.getTuffBagList();
+        }
+        this.deleteConfirm = false;
       }
-    });
+    );
   }
 
-  onAssign(data) {
-    this.modalOption.backdrop = 'static';
-    this.modalOption.keyboard = false;
-    const modalRef = this.modalService.open(AssignReferralComponent, this.modalOption);
-    modalRef.componentInstance.data = data;
-    modalRef.result.then((result) => {
-      this.getReferralList('ReferalList');
-    }).catch((error) => {
-    });
-  }
-  viewReferral(referralId) {
-    this.router.navigate(['/app/tuffbagreferral/view/', referralId]);
+  confirmDelete(tuffBagId: any) {
+    this.deleteConfirm = true;
+    this.tuffbagId = tuffBagId;
   }
 
+  cancelDelete() {
+    this.deleteConfirm = false;
+  }
+  GradeList() {
+
+    this.tuffbagservices.getStudentgradelist().subscribe(
+      (data: any) => {
+        data.unshift({ gradeName: 'All', gradeId: 0 });
+        this.gradeList = data;
+        this.showList = true;
+      });
+
+
+  }
+  GetClinicList() {
+    this.tuffbagservices.getClinicList().subscribe(
+      (data: any) => {
+        data.unshift({ clinicName: 'All', clinicId: 0 });
+        this.clinicList = data;
+        this.GradeList();
+
+
+      });
+
+  }
+
+
+  view(event: any) {
+    this.viewmodalOption.backdrop = 'static';
+    this.viewmodalOption.keyboard = false;
+    const dialogRef = this.modalService.open(ViewTuffBagComponent, this.viewmodalOption);
+    dialogRef.componentInstance.id = event.tuffBagId;
+    dialogRef.result.then((result) => {
+    })
+      .catch((error) => {
+
+      });
+  }
+  filterList() {
+    this.tuffBagFilterInfo.programStartDate = null;
+    this.tuffBagFilterInfo.programEndDate = null;
+    if (this.tuffBagFilterInfo.status == Constants.All) {
+      this.tuffBagFilterInfo.status = null;
+
+    }
+    if (this.tuffBagFilterInfo.psDate != null || this.tuffBagFilterInfo.psDate != undefined) {
+      this.tuffBagFilterInfo.programStartDate = this.datepipe.transform(new Date(this.tuffBagFilterInfo.psDate), 'yyyy-MM-dd');
+    }
+    if (this.tuffBagFilterInfo.peDate != null || this.tuffBagFilterInfo.peDate != undefined) {
+      this.tuffBagFilterInfo.programEndDate = this.datepipe.transform(new Date(this.tuffBagFilterInfo.peDate), 'yyyy-MM-dd');
+    }
+    this.getTuffBagList();
+  }
+
+  Export(): void {
+    let obj: any = {};
+    const newlist: any[] = [];
+    if (this.tuffBaglist) {
+      for (let i = 0; i < this.tuffBaglist.length; i++) {
+        obj = {
+          [this.orgSpecificPipe.transform('Client')]: this.tuffBaglist[i].studentName,
+          [this.orgSpecificPipe.transform('Clinic')]: this.tuffBaglist[i].schoolName,
+          'Grade': this.tuffBaglist[i].grade,
+          [this.orgSpecificPipe.transform('Clinician')]: this.tuffBaglist[i].counselorName,
+          'Status': this.tuffBaglist[i].isDelete ? 'Deleted' : 'Active',
+          'Requested By': this.tuffBaglist[i].addedBy,
+          'Date Requested': this.tuffBaglist[i].addedOn
+
+        };
+        newlist.push(obj);
+      }
+      this.exportService.exportAsExcelFile(newlist, 'Tuff Bag Requests');
+    }
+  }
 
 }

@@ -731,9 +731,22 @@
     "MiddleGradeForm": "6-8",
     "High1GradeForm": "9 & 11",
     "High2GradeForm": "10 & 12",
-    "HighSchoolGradeStmt1":" You can fill out this form if you need to see your counselor for any concerns you are having (academic, scheduling, college, career, social, or emotional).  You can also refer someone you think needs our guidance.",
-    "HighSchoolGradeStmt2":"If you are completing this form and you need some assistance you can contact Miss. Smith  in the Guidance Office.",
-    "HighSchoolGradeStmt3":" Please complete the following questions to the best of your abilities.",
-    "HighSchoolGradeStmt4":"If you are completing this form and you need some assistance you can contact  Mrs. Trimmer  in the Guidance Office."
-  
+    "HighSchoolGradeStmt1": " You can fill out this form if you need to see your counselor for any concerns you are having (academic, scheduling, college, career, social, or emotional).  You can also refer someone you think needs our guidance.",
+    "HighSchoolGradeStmt2": "If you are completing this form and you need some assistance you can contact Miss. Smith  in the Guidance Office.",
+    "HighSchoolGradeStmt3": " Please complete the following questions to the best of your abilities.",
+    "HighSchoolGradeStmt4": "If you are completing this form and you need some assistance you can contact  Mrs. Trimmer  in the Guidance Office.",
+    "TuffBag": "Tuff Bag",
+    "TuffBagRequests": "Tuff Bag Requests",
+    "AddedBy": " Added By",
+    "ProgramStartDate": "Program Start Date",
+    "ProgramEndDate": "Program End Date",
+    "DeleteTuffbagConfirmMessage": "Are you sure you want to delete this tuffbagDetails",
+    "TuffBagHasBeenDeleted": "Tuff Bag has been deleted!",
+    "AddTuffBag": "Request Tuff Bag",
+    "EditTuffBag": "Request Tuff Bag",
+    "AddedOn": "Added On",
+    "DeletedOn": "Deleted On",
+    "DeletedBy": "Deleted By",
+    "DateRequested": "Date Requested",
+    "RequestedBy": "Requested By"
 }
