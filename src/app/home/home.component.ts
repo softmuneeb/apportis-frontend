@@ -813,7 +813,6 @@ export class HomeComponent implements OnInit {
           { label: this.translateOrgSpecific.transform('MiddleGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-6-8/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker },
           { label: this.translateOrgSpecific.transform('High1GradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-9-11/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker },
            { label: this.translateOrgSpecific.transform('High2GradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-10-12/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker  },
-          // { label: this.translateOrgSpecific.transform('TuffBagReferralForm'), faIcon: 'fab fa-wpforms', link: '/app/tuffbagreferral/list', role: Role.Clinician + Role.OrgAdmin + Role.Family }
         ]
       },
           
