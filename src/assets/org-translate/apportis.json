@@ -738,13 +738,14 @@
   "AddedBy": " Added By",
   "ProgramStartDate": "Program Start Date",
   "ProgramEndDate": "Program End Date",
-  "DeleteTuffbagConfirmMessage": "Are you sure you want to delete this tuffbagDetails",
+  "DeleteTuffbagConfirmMessage": "Are you sure you want to delete this tuff bag request?",
   "TuffBagHasBeenDeleted": "Tuff Bag has been deleted!",
-  "AddTuffBag": "Request Tuff Bag",
-  "EditTuffBag": "Request Tuff Bag",
+  "AddTuffBag": "Tuff Bag Request",
+  "EditTuffBag": "Edit Tuff Bag Request",
   "AddedOn": "Added On",
   "DeletedOn": "Deleted On",
   "DeletedBy": "Deleted By",
   "DateRequested": "Date Requested",
-  "RequestedBy": "Requested By"
+  "RequestedBy": "Requested By",
+  "TuffBagRequest": "Tuff Bag Request"
 }
