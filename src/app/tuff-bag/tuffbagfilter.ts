@@ -7,5 +7,5 @@ export class TuffBagFilter {
     programEndDate: string;
     status: string;
     firstName: string;
-    lastname: string;
+    lastName: string;
 }
