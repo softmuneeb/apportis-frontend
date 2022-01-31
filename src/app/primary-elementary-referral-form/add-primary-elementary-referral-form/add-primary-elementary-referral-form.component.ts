@@ -112,6 +112,7 @@ export class AddPrimaryElementaryReferralFormComponent implements OnInit {
     this.referralService.getReferralTypes().subscribe(
       (data: any) => {
         if (data) {
+          data = data.filter(item => item.value != 'A friend');
           const found = data.filter(obj => obj.value == Constants.Other);
           this.referralTypeOthersCode = found[0].codeId;
           const Myselfound = data.filter(obj => obj.value == Constants.Myself);

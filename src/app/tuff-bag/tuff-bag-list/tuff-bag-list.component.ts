@@ -56,7 +56,7 @@ export class TuffBagListComponent implements OnInit {
     this.getTuffBagList();
   }
   expandCollapse() {
-    
+
     $(document).ready(function () {
       $('#leftslide').click(function () {
         $('#navInfo').css('width', '30%');
@@ -205,9 +205,16 @@ export class TuffBagListComponent implements OnInit {
           [this.orgSpecificPipe.transform('Clinician')]: this.tuffBaglist[i].counselorName,
           'Status': this.tuffBaglist[i].isDelete ? 'Deleted' : 'Active',
           'Requested By': this.tuffBaglist[i].addedBy,
-          'Date Requested': this.tuffBaglist[i].addedOn
-
+          'Date Requested': this.tuffBaglist[i].addedOn,
+          'Program Start Date': this.tuffBaglist[i].programStartDate,
+          'Last Modified By': this.tuffBaglist[i].lastUpdatedBy,
+          'Last Modified Date': this.tuffBaglist[i].lastUpdatedOn
         };
+        if (this.tuffBagFilterInfo.status != 'Active' && this.tuffBagFilterInfo.status != 'false') {
+          obj['Deleted By'] = this.tuffBaglist[i].deletedBy;
+          obj['Deleted Date'] = this.tuffBaglist[i].deletedOn;
+
+        }
         newlist.push(obj);
       }
       this.exportService.exportAsExcelFile(newlist, 'Tuff Bag Requests');

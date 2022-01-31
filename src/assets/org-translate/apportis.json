@@ -703,7 +703,7 @@
   "FoxReferralForm": "Fox Referral Form",
   "FoxReferralForms": "Fox Referral Forms",
   "INeedToTalkAbout": "I need to talk about",
-  "FoxReferralStmt1": "If you are completing this form and you need some assistance you can contact Brandie Fox at:",
+  "FoxReferralStmt1": "If you are completing this form and you need some assistance you can contact Brandi Fox at:",
   "FoxReferralEmail": "bfox@claymontschools.org",
   "AndOr": "and/or",
   "FoxReferralPhone": "(740) 922-5478 ext. 12014",
@@ -747,5 +747,6 @@
   "DeletedBy": "Deleted By",
   "DateRequested": "Date Requested",
   "RequestedBy": "Requested By",
-  "TuffBagRequest": "Tuff Bag Request"
+  "TuffBagRequest": "Tuff Bag Request",
+  "StudentsNotAllowedReferral": "Students are not to be allowed to refer"
 }
