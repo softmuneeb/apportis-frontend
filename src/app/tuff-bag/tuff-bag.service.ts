@@ -38,7 +38,7 @@ export class TuffBagService {
     return this.http.get(this.orgApiUrl + '/clinic/all');
   }
   GetAllClinicianListByOrgid() {
-    return this.http.get(this.orgApiUrl + '/allClinicianByOrgId');
+    return this.http.get(this.orgApiUrl + '/counselor/SocialWorker/ByOrgId');
   }
   public getStudentgradelist() {
     const All = "All"
