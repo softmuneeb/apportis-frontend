@@ -20,7 +20,7 @@ export class BulkDataUploadComponent implements OnInit {
   docUrl: string;
   selectedFile: File = null;
   roleList: any[] = [];
-  filetypes: string[] = ['xls', 'xlsx'];
+  filetypes: string[] = ['xlsx'];
   fileUrl = '';
   isFileSet = false;
   is_edit = false;
@@ -40,6 +40,7 @@ export class BulkDataUploadComponent implements OnInit {
     this.GetUserRoles();
   }
   fileChanged(files, e) {
+    debugger;
     const _the = this;
 
     let fileName, fileExtension;
@@ -69,6 +70,7 @@ export class BulkDataUploadComponent implements OnInit {
           this.is_valid = false;
         }
       } else {
+        this.notifier.notify('error', this.orgSpecificPipe.transform('FailedToUploadExcelFile'));
         this.docUrl = '';
         this.is_valid = false;
       }

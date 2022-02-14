@@ -573,7 +573,7 @@
     "TotalRecords": "Total",
     "SucessRecords": "Success",
     "FailedRecords": "Failed",
-    "BulkDataSupportOnly5Mb": "** Files Supported Formats: .xls, .xlsx. Maximum File Size: 5 MB",
+    "BulkDataSupportOnly5Mb": "** Files Supported Format: .xlsx. Maximum File Size: 5 MB",
     "UploadSuccessfully": "Successfully imported user!",
     "FailedToUploadFile": "Failed to upload a file. The file maximum size is 5MB!",
     "ClickToBulkUploadFile": "Click here to upload document",
@@ -752,5 +752,6 @@
     "DateRequested": "Date Requested",
     "RequestedBy": "Requested By",
     "TuffBagRequest": "Tuff Bag Request",
-    "CounselorForGrades":"The counselor for grades PK to 3 is Brandi Fox, for grades 4 to 5 is Kaylah Mundell, for grades 6 to 8 is Susan Monticelli, for grades 9 and 11 is Cary Smith, and for grades 10 and 12 is Kristine Trimmer."
+    "CounselorForGrades": "The counselor for grades PK to 3 is Brandi Fox, for grades 4 to 5 is Kaylah Mundell, for grades 6 to 8 is Susan Monticelli, for grades 9 and 11 is Cary Smith, and for grades 10 and 12 is Kristine Trimmer.",
+    "FailedToUploadExcelFile": "Failed to upload a file. The file supported format is .xlsx."
 }
