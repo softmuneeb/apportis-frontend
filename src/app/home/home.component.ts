@@ -800,29 +800,28 @@ export class HomeComponent implements OnInit {
     if (this.orgName=="Claymont City Schools") {
       this.allMenuItems.push(
         { label: this.translateOrgSpecific.transform('TuffBag'), faIcon: 'fa fa-briefcase', link: '/app/tuffbag/list', role: Role.Clinician + Role.OrgAdmin + Role.Patient + Role.CaseManager + Role.Family + Role.SocialWorker },
+        {
+          label: this.translateOrgSpecific.transform('Tools'), faIcon: 'fas fa-tools', role: Role.Patient + Role.Staff
+          , items: [
+            { label: this.translateOrgSpecific.transform('MiddleGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-6-8/list', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff + Role.SocialWorker },
+            { label: this.translateOrgSpecific.transform('High1GradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-9-11/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + + Role.Patient },
+            { label: this.translateOrgSpecific.transform('High2GradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-10-12/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + + Role.Patient },
+  
+          ]
+        },
+        {
+          label: this.translateOrgSpecific.transform('Tools'), faIcon: 'fas fa-tools', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker
+          , items: [
+            { label: this.translateOrgSpecific.transform('PrimaryElementaryGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-PK-3/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker },
+            { label: this.translateOrgSpecific.transform('IntermediateGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-4-5/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker },
+            { label: this.translateOrgSpecific.transform('MiddleGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-6-8/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker },
+            { label: this.translateOrgSpecific.transform('High1GradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-9-11/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker },
+            { label: this.translateOrgSpecific.transform('High2GradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-10-12/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker },
+          ]
+        },
       );
     }
     this.allMenuItems.push(
-      {
-        label: this.translateOrgSpecific.transform('Tools'), faIcon: 'fas fa-tools', role: Role.Patient + Role.Staff
-        , items: [
-          { label: this.translateOrgSpecific.transform('MiddleGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-6-8/list', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff + Role.SocialWorker },
-          { label: this.translateOrgSpecific.transform('High1GradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-9-11/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + + Role.Patient },
-          { label: this.translateOrgSpecific.transform('High2GradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-10-12/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + + Role.Patient },
-
-        ]
-      },
-      {
-        label: this.translateOrgSpecific.transform('Tools'), faIcon: 'fas fa-tools', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker
-        , items: [
-          { label: this.translateOrgSpecific.transform('PrimaryElementaryGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-PK-3/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker },
-          { label: this.translateOrgSpecific.transform('IntermediateGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-4-5/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker },
-          { label: this.translateOrgSpecific.transform('MiddleGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-6-8/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker },
-          { label: this.translateOrgSpecific.transform('High1GradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-9-11/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker },
-          { label: this.translateOrgSpecific.transform('High2GradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-10-12/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + Role.SocialWorker },
-        ]
-      },
-
       { label: this.translateOrgSpecific.transform('Announcements'), faIcon: 'fas fa fa-bullhorn', link: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
       { label: this.translateOrgSpecific.transform('AppointmentTypes'), faIcon: 'fas fa-map-marker', link: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
       { label: this.translateOrgSpecific.transform('WaitingRoom'), faIcon: 'fas fa-user-check', link: this.is_caa ? '/app/checkin/checkin-casemangmnt' : '/app/checkin', role: Role.Patient + Role.Participants },
