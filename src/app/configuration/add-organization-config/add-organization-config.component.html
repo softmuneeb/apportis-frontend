@@ -1,0 +1,176 @@
+<div class="modal-header">
+    <h4 class="modal-title">{{ 'ModuleConfiguration' | translateOrgSpecific }} </h4>
+    <a><i class="fas fa-times closebtn" (click)="activeModal.dismiss()"></i></a>
+  </div>
+  <div class="modal-body">
+    <div class="container">
+      <form style="position: relative;" #moduleForm="ngForm">
+        <div class="row ">
+          <div class="col-md-5 form-group required ">
+            <label class="control-label label-page" for="title">{{ 'OrganizationName' | translateOrgSpecific }}</label>
+          </div>
+          <div class="col-md-7 form-group">
+            <input type="text" class="form-control" [(ngModel)]="orgName" name="OrganisationName" disabled>
+          </div>
+        </div>
+  
+        <div class="row ">
+          <div class="col-md-5 form-group required ">
+            <label class="control-label label-page">{{ 'EnableCovidTracking' | translateOrgSpecific }}</label>
+          </div>
+          <div class="col-md-7 form-group " style="margin-top: 15px;">
+            <label style="padding-right: 10px;">
+              <input class="regular-radio" type="radio" name="covid" [(ngModel)]="isCovidTracking" [value]="true">
+              {{ 'Yes' | translateOrgSpecific }}
+            </label>
+            <label>
+              <input class="regular-radio" type="radio" name="covid" [(ngModel)]="isCovidTracking" [value]="false">
+              {{ 'No' | translateOrgSpecific }}
+            </label>
+          </div>
+        </div>
+  
+        <div class="row ">
+          <div class="col-md-5 form-group required ">
+            <label class="control-label label-page">{{ 'EnableTheme' | translateOrgSpecific }}</label>
+          </div>
+          <div class="col-md-7 form-group " style="margin-top: 15px;">
+            <label style="padding-right: 10px;">
+              <input class="regular-radio" type="radio" name="theme" [(ngModel)]="isEnableTheme" [value]="true">
+              {{ 'Yes' | translateOrgSpecific }}
+            </label>
+            <label>
+              <input class="regular-radio" type="radio" name="theme" [(ngModel)]="isEnableTheme" [value]="false">
+              {{ 'No' | translateOrgSpecific }}
+            </label>
+          </div>
+        </div>
+  
+        <div class="row" *ngIf="isEnableTheme">
+          <div class="col-md-5 form-group required ">
+            <label class="control-label label-page" for="themes">{{ 'SelectTheme' | translateOrgSpecific }}</label>
+          </div>
+          <div class="col-md-7 form-group">
+            <multi-select-dropdown MultiSelectRequired #themes="ngModel" name="themes" [textField]="'name'"
+              [valueField]="'id'" [dataSource]="themeList" [showSelectAll]="true" [(ngModel)]="themeIdList">
+            </multi-select-dropdown>
+          </div>
+        </div>
+  
+        <div class="row ">
+          <div class="col-md-5 form-group required ">
+            <label class="control-label label-page">{{ 'EnableWaitingRoom' | translateOrgSpecific }}</label>
+          </div>
+          <div class="col-md-7 form-group " style="margin-top: 15px;">
+            <label style="padding-right: 10px;">
+              <input class="regular-radio" type="radio" name="waitroom" [(ngModel)]="isEnableWaitingRoom" [value]="true">
+              {{ 'Yes' | translateOrgSpecific }}
+            </label>
+            <label>
+              <input class="regular-radio" type="radio" name="waitroom" [(ngModel)]="isEnableWaitingRoom" [value]="false">
+              {{ 'No' | translateOrgSpecific }}
+            </label>
+          </div>
+        </div>
+  
+        <div class="row" *ngIf="isEnableWaitingRoom">
+          <div class="col-md-5 form-group required ">
+            <label class="control-label label-page" for="themes">{{'Select' | translateOrgSpecific}} {{ 'WaitingRoomLevel' | translateOrgSpecific }}</label>
+          </div>
+          <div class="col-md-7 form-group">
+            <ejs-dropdownlist required name="waitingRoomlevel" [dataSource]='waitingRoomleveltype'
+              [fields]="{text: 'value', value: 'codeId'}" placeholder="Select" #waitingRoomlevel="ngModel"
+              [(ngModel)]="waitingRoomlevelId">
+            </ejs-dropdownlist>
+          </div>
+        </div>
+  
+        <div class="row ">
+          <div class="col-md-5 form-group required ">
+            <label class="control-label label-page">{{ 'EnableClientBooking' | translateOrgSpecific }}</label>
+          </div>
+          <div class="col-md-7 form-group" style="margin-top: 15px;">
+            <label style="padding-right: 10px;">
+              <input class="regular-radio" type="radio" name="clientBook" [(ngModel)]="isClientAppointmentBook" [value]="true">
+              {{ 'Yes' | translateOrgSpecific }}
+            </label>
+            <label>
+              <input class="regular-radio" type="radio" name="clientBook" [(ngModel)]="isClientAppointmentBook" [value]="false">
+              {{ 'No' | translateOrgSpecific }}
+            </label>
+          </div>
+        </div>
+  
+        <div class="row" *ngIf="isSchool_University">
+          <div class="col-md-5 form-group ">
+              <label class="control-label label-page">{{'AcceptDonation' | translateOrgSpecific}}</label>
+          </div>
+          <div class="col-md-7 form-group" style="margin-top: 15px;">
+            <label style="padding-right: 10px;">
+              <input class="regular-radio" type="radio" name="donation" [(ngModel)]="isEnableDonation" [value]="true">
+              {{ 'Yes' | translateOrgSpecific }}
+            </label>
+            <label>
+              <input class="regular-radio" type="radio" name="donation" [(ngModel)]="isEnableDonation" [value]="false">
+              {{ 'No' | translateOrgSpecific }}
+            </label>
+          </div>
+      </div>
+  
+      <div class="row" *ngIf="isEnableDonation">
+          <div class="col-md-5 form-group required">
+              <label class="control-label label-page" for="PaymentUrl">{{'PaymentUrl' | translateOrgSpecific}}</label>
+          </div>
+          <div class="col-md-7 form-group">
+              <input name="payment" #payment="ngModel" style="width: 100%; "
+                  [ngClass]="{'not-valid': !paymentUrl && (!isPageLoad||payment.touched)}" type="text" maxlength="255"
+                  [(ngModel)]="paymentUrl" class="form-control" required>
+          </div>
+      </div>
+  
+      <div class="row" *ngIf="isSchool_University">
+        <div class="col-md-5 form-group">
+            <label class="control-label label-page">{{'EnableSponsorLogo' | translateOrgSpecific}} </label>
+        </div>
+        <div class="col-md-7 form-group" style="margin-top: 15px;">
+          <label style="padding-right: 10px;">
+            <input class="regular-radio" type="radio" name="sponsor" [(ngModel)]="isEnableSponsor" [value]="true">
+            {{ 'Yes' | translateOrgSpecific }}
+          </label>
+          <label>
+            <input class="regular-radio" type="radio" name="sponsor" [(ngModel)]="isEnableSponsor" [value]="false">
+            {{ 'No' | translateOrgSpecific }}
+          </label>
+        </div>
+    </div>
+  
+    <div class="row" *ngIf="isSchool_University">
+      <div class="col-md-5 form-group ">
+          <label class="control-label label-page">{{'EnableReferal' | translateOrgSpecific}}</label>
+      </div>
+      <div class="col-md-7 form-group" style="margin-top: 15px;">
+        <label style="padding-right: 10px;">
+          <input class="regular-radio" type="radio" name="referal" [(ngModel)]="isEnableReferal" [value]="true">
+          {{ 'Yes' | translateOrgSpecific }}
+        </label>
+        <label>
+          <input class="regular-radio" type="radio" name="referal" [(ngModel)]="isEnableReferal" [value]="false">
+          {{ 'No' | translateOrgSpecific }}
+        </label>
+      </div>
+  </div>
+  
+      </form>
+    </div>
+  </div>
+  
+  <div class="modal-footer">
+    <div>
+      <button (click)="activeModal.dismiss()" class="btn btn-sm btn-apportis-tertiary btn-cancel" type="submit">
+        {{'Cancel' | translateOrgSpecific }}</button>
+  
+      <button style="width:100px;" class="btn btn-sm btn-apportis-tertiary " type="submit"
+        [disabled]="!moduleForm.form.valid" (click)="saveModuleConfigInfo(); ">{{ 'Save' | translateOrgSpecific
+        }}</button>
+    </div>
+  </div>

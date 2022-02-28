@@ -70,6 +70,10 @@ export const homeRoutes: Routes = [
             { path: 'grade-9-11', loadChildren: '../high1-referral-form/high1-referral-form.module#High1ReferralFormModule', canActivate: [AuthGuard] },
             { path: 'grade-10-12', loadChildren: '../high2-referral-form/high2-referral-form.module#High2ReferralFormModule', canActivate: [AuthGuard] },
             { path: 'tuffbag', loadChildren: '../tuff-bag/tuff-bag.module#TuffBagModule', canActivate: [AuthGuard] },
+            {
+                path: 'configuration', loadChildren: '../configuration/configuration.module#ConfigurationModule',
+                canActivate: [AuthGuard]
+            },
 
         ]
 

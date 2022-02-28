@@ -4,16 +4,15 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { NotifierService } from 'angular-notifier';
 import { Constants } from 'src/app/app.constants';
 import { TranslateOrgSpecificPipe } from 'src/app/common/pipes/translate-org-specific.pipe';
+import { CovidTrackingService } from 'src/app/covid-tracking/covid-tracking.service';
 import { OrgService } from 'src/app/organization/org.service';
-import { CovidTrackingService } from '../covid-tracking.service';
 
 @Component({
-  selector: 'app-add-covid-tracking-org-info',
-  templateUrl: './add-covid-tracking-org-info.component.html',
-  styleUrls: ['./add-covid-tracking-org-info.component.css']
+  selector: 'app-add-organization-config',
+  templateUrl: './add-organization-config.component.html',
+  styleUrls: ['./add-organization-config.component.css']
 })
-export class AddCovidTrackingOrgInfoComponent implements OnInit {
-
+export class AddOrganizationConfigComponent implements OnInit {
   @Input() public data;
   orgId: number;
   orgName: string;
@@ -106,5 +105,6 @@ export class AddCovidTrackingOrgInfoComponent implements OnInit {
         this.getWaitingRoomLevelType();
       });
   }
+
 
 }

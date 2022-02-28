@@ -784,7 +784,7 @@ export class HomeComponent implements OnInit {
       { label: this.translateOrgSpecific.transform('Home'), faIcon: 'fas fa-home', link: '/app/dashboard/family', role: Role.Family },
       { label: this.translateOrgSpecific.transform('Home'), faIcon: 'fas fa-home', link: '/app/dashboard/staff', role: Role.Staff },
       { label: this.translateOrgSpecific.transform('Organizations'), faIcon: 'fas fa-sitemap', link: '/app/organization/list', role: Role.SysAdmin },
-      { label: this.translateOrgSpecific.transform('ModuleConfiguration'), faIcon: 'fas fa-cogs', link: '/app/covidtracking/orglist', role: Role.SysAdmin },
+      { label: this.translateOrgSpecific.transform('ModuleConfiguration'), faIcon: 'fas fa-cogs', link: '/app/configuration/list', role: Role.SysAdmin },
       { label: this.translateOrgSpecific.transform('MyOrganization'), faIcon: 'fas fa-sitemap', link: '/app/organization/info', role: Role.OrgAdmin },
       { label: this.translateOrgSpecific.transform('Clinics'), faIcon: 'fas fa-map-marker', link: '/app/clinics', role: Role.OrgAdmin + Role.ClinicAdmin },
       { label: this.translateOrgSpecific.transform('ClinicsAvailability'), faIcon: 'fas fa fa-calendar-alt', link: '/app/clinichour/clinicHours', role: Role.OrgAdmin + Role.ClinicAdmin },

@@ -144,6 +144,17 @@ export const themes = {
     '--btn-close-color': '#242323',
     '--background-menu-active': '#242323',
   },
+  CAPE: {
+    '--background-primary': '#140F38',
+    '--background-secondary': '#ee0000',
+    '--background-tertiary': '#140F38',
+    '--foreground-color-primary': '#140F38',
+    '--foreground-color-secondary': '#ee0000',
+    '--btn-apportis-color': '#ee0000',
+    '--btn-apportis-secondary': '#140F38',
+    '--btn-close-color': '#ee0000',
+    '--background-menu-active': '#ee0000',
+  },
 
   
 
