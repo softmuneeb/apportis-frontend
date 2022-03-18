@@ -54,7 +54,7 @@ export class ReportComponent implements OnInit {
   showUserTable = false;
   showAppointmentReport = false;
   showAppointmentStatus = false;
-
+  
   constructor(private adminService: AdminService,
     private reportService: ReportService,
     private orgSpecificPipe: TranslateOrgSpecificPipe,
@@ -69,7 +69,7 @@ export class ReportComponent implements OnInit {
     this.titleService.setTitle(this.orgSpecificPipe.transform('Reports') + ' | ' + this.orgSpecificPipe.transform('PageTitle'));
     this.endDate.setDate(this.endDate.getDate() + 1);
     this.reporttypes = new ReportTypeConstants();
-    this.apptTypeReport = this.reporttypes.type_appointmenttype;
+    this.apptTypeReport = this.orgSpecificPipe.transform(this.reporttypes.type_appointmenttype);
     this.getuserDetails();
     this.getReportTypeList();
     this.getOrgDetails();
@@ -138,6 +138,11 @@ export class ReportComponent implements OnInit {
       (info: any) => {
         this.reportData = info;
         this.barChartData = this.reportData.data;
+        if(this.reportData.data.length>0){
+         this.barChartLegend =true
+        }else{
+         this.barChartLegend = false;
+         }
         this.barChartLabels = this.reportData.chartLabels;
       });
   }
@@ -204,9 +209,9 @@ export class ReportComponent implements OnInit {
     } else {
       this.data.orgIds = this.clinicIds;
     }
-    if (this.reportType == this.reporttypes.type_appointment) {
+    if (this.reportType == this.orgSpecificPipe.transform(this.reporttypes.type_appointment)) {
       this.getAppointmentReport(this.data);
-    } else if (this.reportType == this.reporttypes.type_appointmenttype) {
+    } else if (this.reportType == this.orgSpecificPipe.transform(this.reporttypes.type_appointmenttype)) {
       this.data.clinicId = this.clinicId;
       this.getAppointmentTypeReport(this.data);
     } else if (this.reportType == this.reporttypes.type_client ||

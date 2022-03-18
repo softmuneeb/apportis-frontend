@@ -30,10 +30,10 @@
 
     <div class="col-md-3 form-group required " *ngIf="!isSysAdmin">
       <label class="control-label label-page">{{'Clinic' | translateOrgSpecific }}</label>
-      <ejs-dropdownlist *ngIf="reportType=='Appointment Types'" required #clinic="ngModel" name="clinic"
+      <ejs-dropdownlist *ngIf="reportType==apptTypeReport" required #clinic="ngModel" name="clinic"
         [dataSource]='clinicList' [fields]="{text: 'clinicName', value: 'clinicId'}" [(ngModel)]="clinicId"
         [class.is-invalid]="clinic.invalid && clinic.touched" tabindex="2"></ejs-dropdownlist>
-      <multi-select-dropdown *ngIf="!reportType || reportType !='Appointment Types'" MultiSelectRequired
+      <multi-select-dropdown *ngIf="!reportType || reportType !=apptTypeReport" MultiSelectRequired
         #clinics="ngModel" name="clinics" [textField]="'clinicName'" [dataSource]="clinicList" [showSelectAll]="true"
         [(ngModel)]="clinicIds" [valueField]="'clinicId'" [class.is-invalid]="clinics.invalid && clinics.touched"
         tabindex="2"></multi-select-dropdown>
@@ -72,11 +72,11 @@
   <div class="row">
     <div [ngClass]="{'col-md-12': showDate,'col-md-8': !showDate}">
       <div class="pt-3 pb-3" align="right">
-        <button *ngIf=" !isSysAdmin && (reportType==reporttypes.type_appointmenttype)"
+        <button *ngIf=" !isSysAdmin && (reportType==apptTypeReport)"
           class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicId || !reportType|| !startDate|| !endDate "
           type="submit" (click)="onSubmit()">{{'Submit' |
           translateOrgSpecific }}</button>
-        <button *ngIf="!isSysAdmin && (!reportType || reportType !=reporttypes.type_appointmenttype)"
+        <button *ngIf="!isSysAdmin && (!reportType || reportType !=apptTypeReport)"
           class="btn btn-sm btn-apportis-tertiary" [disabled]="!clinicIds || !reportType|| !startDate|| !endDate "
           type="submit" (click)="onSubmit()">{{'Submit' | translateOrgSpecific }}</button>
         <button *ngIf="isSysAdmin && showDate" class="btn btn-sm btn-apportis-tertiary"
