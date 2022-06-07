@@ -82,9 +82,9 @@
                                             [columnDisable]="true" [comments]="ans.remarks">
                                         </app-option-control>
                                         <div class="col-md-11" style="padding-left:30px; padding-bottom: 10px; "
-                                            *ngIf="ans.otherChoiceAvailable && is_others_choice">
+                                            *ngIf="ans.otherChoiceAvailable && ans.remarks !=''">
                                             <input type="text" name="othersReason" class="form-control" disabled
-                                                [(ngModel)]="othersReason" [ngModelOptions]="{standalone: true}">
+                                                [(ngModel)]="ans.remarks" [ngModelOptions]="{standalone: true}">
                                         </div>
                                     </div>
                                 </div>
@@ -106,7 +106,7 @@
                                 </app-option-control>
                                 <div class="col-md-11" style="padding-left:30px; padding-bottom: 10px; "
                                     *ngIf="ans.otherChoiceAvailable && ans.remarks !=''">
-                                    <input type="text" name="othersReason" class="form-control" disabled
+                                    <input type="text" name="othersReason_second_row" class="form-control" disabled
                                         [(ngModel)]="ans.remarks" [ngModelOptions]="{standalone: true}">
                                 </div>
                             </div>

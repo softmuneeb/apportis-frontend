@@ -103,7 +103,7 @@ export class OrgService {
     return this.http.post(this.orgApiUrl + '/mappingClinicianList', clinicIds);
   }
 GetAllClinicianListByOrgid() {
-    return this.http.get(this.orgApiUrl + '/allClinicianByOrgId');
+    return this.http.get(this.orgApiUrl + '/counselor/SocialWorker/ByOrgId');
   }
   getSponsorLogoList() {
     return this.http.get(this.orgApiUrl + '/sponsorLogoList');

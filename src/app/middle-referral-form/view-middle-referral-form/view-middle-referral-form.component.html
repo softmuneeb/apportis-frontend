@@ -81,9 +81,9 @@
                                             [columnDisable]="true" [comments]="ans.remarks">
                                         </app-option-control>
                                         <div class="col-md-11" style="padding-left:30px; padding-bottom: 10px; "
-                                            *ngIf="ans.otherChoiceAvailable && is_others_choice">
+                                            *ngIf="ans.otherChoiceAvailable && ans.remarks !=''">
                                             <input type="text" name="othersReason" class="form-control" disabled
-                                                [(ngModel)]="othersReason" [ngModelOptions]="{standalone: true}">
+                                                [(ngModel)]="ans.remarks" [ngModelOptions]="{standalone: true}">
                                         </div>
                                     </div>
                                 </div>
@@ -105,7 +105,7 @@
                                 </app-option-control>
                                 <div class="col-md-11" style="padding-left:30px; padding-bottom: 10px; "
                                     *ngIf="ans.otherChoiceAvailable && ans.remarks !=''">
-                                    <input type="text" name="othersReason" class="form-control" disabled
+                                    <input type="text" name="othersReason_second_row" class="form-control" disabled
                                         [(ngModel)]="ans.remarks" [ngModelOptions]="{standalone: true}">
                                 </div>
                             </div>
@@ -114,27 +114,6 @@
                 </div>
             </div>
         </div>
-        <!-- <div class="col-md-3 mb-5 col-hide">
-            <div class="row">
-                <div class=" pimg-class">
-                    <img id="img2" src={{profileimgurl}}  style="height:200px"
-                        *ngIf="is_image_available">
-                    <img id="img2" src={{defaultImageUrl}} style="height:170px" *ngIf="!is_image_available">
-                </div>
-            </div>
-            <div class="row " *ngIf="is_image_available">
-
-                <span style="padding-right: 5px;" *ngIf="phone != ''"><i class="fas fa-phone-square"
-                        style="transform: rotate(90deg);"></i>
-                </span> <label>{{phone | tel}}</label>
-            </div>
-            <div class="row " style="padding-left: 20px;" *ngIf="!is_image_available">
-
-                <span style="padding-right: 5px;" *ngIf="phone != ''"><i class="fas fa-phone-square"
-                        style="transform: rotate(90deg);"></i>
-                </span> <label>{{phone | tel}}</label>
-            </div>
-        </div> -->
     </div>
 
 </div>
