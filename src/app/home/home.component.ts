@@ -777,7 +777,10 @@ export class HomeComponent implements OnInit {
 
   initializeMenu() {
     this.allMenuItems = [
-      { label: this.translateOrgSpecific.transform('Home'), faIcon: 'fas fa-home', link: '/app/dashboard/', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin + Role.LocationAdmin },
+            //  { label: this.translateOrgSpecific.transform('Home'), faIcon: 'fas fa-home', link: '/app/dashboard/', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin + Role.LocationAdmin },
+            { label: this.translateOrgSpecific.transform('Home'), faIcon: 'fas fa-home', link: '/app/clinics', role: Role.ClinicAdmin + Role.LocationAdmin },
+            { label: this.translateOrgSpecific.transform('Home'), faIcon: 'fas fa-home', link: '/app/organization/list', role: Role.SysAdmin },
+            { label: this.translateOrgSpecific.transform('Home'), faIcon: 'fas fa-home', link: '/app/organization/info', role: Role.OrgAdmin },
       { label: this.translateOrgSpecific.transform('Home'), faIcon: 'fas fa-home', link: '/app/dashboard/patient', role: Role.Patient + Role.Participants },
       { label: this.translateOrgSpecific.transform('Home'), faIcon: 'fas fa-home', link: '/app/dashboard/clinician', role: Role.CaseManager + Role.Clinician },
       { label: this.translateOrgSpecific.transform('Home'), faIcon: 'fas fa-home', link: '/app/dashboard/socialworker', role: Role.SocialWorker },
@@ -797,7 +800,7 @@ export class HomeComponent implements OnInit {
       { label: this.translateOrgSpecific.transform('Families'), faIcon: 'fas fa-home', link: '/app/family/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.SocialWorker },
       { label: this.translateOrgSpecific.transform('Clients'), faIcon: 'fas fa-users', link: '/app/patient/list', role: Role.Clinician + Role.OrgAdmin + Role.ClinicAdmin + Role.CaseManager + Role.LocationAdmin + Role.SocialWorker },
     ];
-    if (this.orgName=="Claymont City Schools") {
+    if (this.orgName == "Claymont City Schools") {
       this.allMenuItems.push(
         { label: this.translateOrgSpecific.transform('TuffBag'), faIcon: 'fa fa-briefcase', link: '/app/tuffbag/list', role: Role.Clinician + Role.OrgAdmin + Role.Patient + Role.CaseManager + Role.Family + Role.SocialWorker },
         {
@@ -806,7 +809,7 @@ export class HomeComponent implements OnInit {
             { label: this.translateOrgSpecific.transform('MiddleGradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-6-8/list', role: Role.Clinician + Role.Patient + Role.OrgAdmin + Role.Family + Role.Staff + Role.SocialWorker },
             { label: this.translateOrgSpecific.transform('High1GradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-9-11/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + + Role.Patient },
             { label: this.translateOrgSpecific.transform('High2GradeForm'), faIcon: 'fab fa-wpforms', link: '/app/grade-10-12/list', role: Role.Clinician + Role.OrgAdmin + Role.Family + + Role.Patient },
-  
+
           ]
         },
         {
