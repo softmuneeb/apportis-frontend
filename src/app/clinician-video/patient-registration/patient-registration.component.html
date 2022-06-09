@@ -38,7 +38,7 @@
           </div>
           <div class="row">
             <div class="col-md-6">
-              <input type="text" required formControlName="userName" style="width: 100%;margin-bottom: 10px;" class="form-control" (input)="onUsernameChange($event.target.value)" maxlength="20" (keydown.space)="$event.preventDefault()"
+              <input type="text" required formControlName="userName" style="width: 100%;margin-bottom: 10px;" class="form-control" (input)="onUsernameChange($event.target.value)" maxlength="100" (keydown.space)="$event.preventDefault()"
               [ngClass]="{ 'is-invalid': (f.userName.touched||submitted)  && f.userName.errors }" />
             </div>
             <div class="col-md-6">
