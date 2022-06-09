@@ -38,7 +38,7 @@
       <div class="col-md-5 form-group required">
           <input name="userName" type="text" required #userName="ngModel" (input)="onUsernameChange($event.target.value)" (keydown.space)="$event.preventDefault()"
               class="form-control-theme textbox-height-class" id="userName" [(ngModel)]="userInfo.userName"
-              maxlength="20" [class.is-invalid]="userName.invalid && userName.touched" [disabled]="userId?'':null"
+              maxlength="100" [class.is-invalid]="userName.invalid && userName.touched" [disabled]="userId?'':null"
               style="width: 100%;" />
       </div>
       <div class="col-md-5 col-hide-user" *ngIf="isShowBtn">

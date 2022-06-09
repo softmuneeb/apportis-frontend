@@ -23,7 +23,7 @@
 
           <div class="form-group required">
             <label for="UserName" class="control-label">{{ 'UserName' | translateSignIn }}</label>
-            <input formControlName="userName" name="UserName" type="text" class="form-control" id="UserName" required (input)="onUsernameChange($event.target.value)" maxlength="20" (keydown.space)="$event.preventDefault()"
+            <input formControlName="userName" name="UserName" type="text" class="form-control" id="UserName" required (input)="onUsernameChange($event.target.value)" maxlength="100" (keydown.space)="$event.preventDefault()"
               tabindex="3" [ngClass]="{ 'is-invalid': (f.userName.touched||submitted)  && f.userName.errors }">              
           </div>
 

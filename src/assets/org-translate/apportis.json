@@ -222,7 +222,7 @@
   "City": "City",
   "State": "State",
   "Zipcode": "Zip Code",
-  "YourInformationHasBeenSaved": "Your information has been saved!",
+  "YourInformationHasBeenSaved": "Your information have been saved!",
   "License": "License",
   "LicenseNumber": "License Number",
   "LicenseNumberExistsMessage": "License number already added for this state",
