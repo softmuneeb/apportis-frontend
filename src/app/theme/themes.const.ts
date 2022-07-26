@@ -122,7 +122,7 @@ export const themes = {
     '--btn-close-color': '#CBA052',
     '--background-menu-active': '#CBA052',
   },
-  DarkGrey:{
+  DarkGrey: {
     '--background-primary': '#212529',
     '--background-secondary': '#D3D3D3',
     '--background-tertiary': '#212529',
@@ -155,8 +155,15 @@ export const themes = {
     '--btn-close-color': '#ee0000',
     '--background-menu-active': '#ee0000',
   },
-
-  
-
-
+  Miami: {
+    '--background-primary': '#ad102a',
+    '--background-secondary': '#c31425',
+    '--background-tertiary': '#ad102a',
+    '--foreground-color-primary': '#c31425',
+    '--foreground-color-secondary': '#c31425',
+    '--btn-apportis-color': '#413025',
+    '--btn-apportis-secondary': '#c31425',
+    '--btn-close-color': '#c31425',
+    '--background-menu-active': '#413025',
+  }
 };
