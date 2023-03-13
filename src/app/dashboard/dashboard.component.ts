@@ -81,7 +81,10 @@ export class DashboardComponent implements OnInit {
             themeName = Constants.WrightState;
           } else if (theme.name == Constants.DarkGreyFromDB) {
             themeName = Constants.DarkGrey;
-          } else {
+          }else if (theme.name == Constants.NorthAlleghenyFromDB) {
+             themeName = Constants.NorthAllegheny;
+          }
+           else {
             themeName = theme.name;
           }
           this.themService.setActiveThem(themeName);

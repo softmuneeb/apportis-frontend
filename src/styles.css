@@ -36,14 +36,14 @@ body {
 }
 
 .footer {
-    display: inline-block; 
+    display: inline-block;
     margin-top: 60px;
 }
 
 
 
 .btn-cancel{
-    width:6.5rem;     
+    width:6.5rem;
     margin-right: 20px;
 
     }
@@ -52,18 +52,18 @@ body {
 {
 
  .btn-cancel{
-    width:6rem;     
+    width:6rem;
     margin-right: 3px;
     margin-bottom: 2px;
     margin-top: 2px;
 
     }
-  
+
 }
 
 
 /* .mat-form-field-infix{
-  
+
     border: 1px solid #ced4da;
     padding: .375rem .75rem;
 } */
@@ -79,6 +79,9 @@ body {
     color: #fff;
     font-size: 13px;
 }
+.btn-apportis-primary-theme:hover{
+  color:    var(--btn-hover-color);
+ }
 .btn-apportis-secondary {
     background-color: #f8f8f8;
 }
@@ -138,7 +141,7 @@ body {
 }
 
 a, a:hover {
-    color:var(--background-primary); 
+    color:var(--background-primary);
 }
 
 .dropdown-item.active, .dropdown-item:active {
@@ -213,7 +216,7 @@ a, a:hover {
 
 .label-page{
     padding-top: 6%;
-    font-size: 14px; 
+    font-size: 14px;
 
 }
 .page-header-no-link{
@@ -249,7 +252,7 @@ a, a:hover {
 /* popup edit and close icon issue */
 .cal-day-view .cal-event-actions{
     float: right;
-  
+
 }
 .mat-tab-group.mat-primary .mat-ink-bar, .mat-tab-nav-bar.mat-primary .mat-ink-bar{
     background-color:var(--btn-apportis-secondary);
@@ -260,7 +263,7 @@ a, a:hover {
 }
 .mat-table th{
     font-size: 14px;
-    font-weight: bold;    
+    font-weight: bold;
 }
 .mat-table tr{
     height: 38px !important;
@@ -281,9 +284,9 @@ a, a:hover {
 }
 
 .wrap-text{
-    white-space: nowrap; 
+    white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis; 
+    text-overflow: ellipsis;
   }
 
 /* Loading animation */
@@ -310,21 +313,21 @@ a, a:hover {
 ::-webkit-scrollbar {
     width: 10px;
   }
-  
+
   /* Track */
   ::-webkit-scrollbar-track {
-    background: #f1f1f1; 
+    background: #f1f1f1;
   }
-   
+
   /* Handle */
   ::-webkit-scrollbar-thumb {
-    background: #73989a; 
+    background: #73989a;
     /* border-radius: 4px; */
   }
-  
+
   /* Handle on hover */
   ::-webkit-scrollbar-thumb:hover {
-    background: #555; 
+    background: #555;
   }
 
   .mat-button-wrapper i{
@@ -333,7 +336,7 @@ a, a:hover {
    .mat-header-cell{
     min-width: 110px;
     color:var(--foreground-color-secondary);
-    } 
+    }
   .mat-tooltip {
         background-color: var(--background-primary);
         font-size: 13px;
@@ -376,7 +379,7 @@ a, a:hover {
     width:90px;
     padding-top: 3px;
     padding-bottom: 3px;
-    
+
 }
 
 .video-view{
@@ -407,7 +410,7 @@ app-publisher div{
 }
 /*.OT_subscriber{
      height: 100% !important;
-    width: 100% !important; 
+    width: 100% !important;
     left:0px!important;
 }*/
 ::ng-deep .OT_publisher{
@@ -468,7 +471,7 @@ app-publisher div{
 
 .e-input-group {
     height: calc(2.25rem + 2px);
-    
+
 }
 .e-input-group
 {
@@ -476,7 +479,7 @@ app-publisher div{
 }
 .e-input-group:focus {
     box-shadow: none !important;
-    border-color: var(--background-primary) !important; 
+    border-color: var(--background-primary) !important;
 }
 
 .bak-color{
@@ -509,7 +512,7 @@ app-common-publisher div{
 @media not all and (min-resolution:.001dpcm)
 { @supports (-webkit-appearance:none) {
 
-    .video-info-margin { 
+    .video-info-margin {
         margin-top: 50px!important;
     }
 
@@ -569,8 +572,8 @@ app-common-publisher div{
         left: 1%;
         right: 1%;
         text-align: center;
-    
-    
+
+
     }
 
 }
@@ -581,7 +584,7 @@ app-common-publisher div{
 
 
 .fade{
-    z-index:5004!important;  
+    z-index:5004!important;
 }
 /* bootstrap table style */
 .table-striped tbody tr:nth-of-type(odd) {
@@ -599,7 +602,7 @@ app-common-publisher div{
 
 /* grid header and columns css */
 table.table tr th{
-    color: var(--foreground-color-secondary) !important;    
+    color: var(--foreground-color-secondary) !important;
     font-weight: bold;
     font-size: 14px;
     padding: 10px 15px 5px 15px;
@@ -657,7 +660,7 @@ height: 20px;
 }
 .theme-green .bs-datepicker-body table td span.selected{
     background-color: var(--btn-apportis-color) !important;
-   
+
 }
 
 /* cal-event-actions ng-star-inserted{ */
@@ -674,13 +677,13 @@ height: 20px;
     .e-multiselect .e-down-icon .e-chips-close.e-close-hooker {
         right: 30px !important;
     }
-    
+
     }
 
     .SignUpLabel{
         color: #0eafb5;
         font-size: 16px;
-     
+
     }
 
 
@@ -696,18 +699,18 @@ height: 20px;
             max-width: 88% !important;
 
         }
-        
+
         }
-    
-        
+
+
     @media screen and (min-width: 500px) and (max-width: 770px){
 
-      
+
         .notifier__notification-message {
            max-width: 91% !important;
             }
         }
-    
+
         .notifier__notification--material {
         width: auto !important;
         }
@@ -786,12 +789,12 @@ font-size: 17px;
         border-radius: 3px;
         display: inline-block;
         position: relative;
-      
+
     }
     .regular-checkbox:active, .regular-checkbox:checked:active {
         box-shadow: 0 1px 2px rgba(0,0,0,0.05), inset 0px 1px 3px rgba(0,0,0,0.1);
     }
-    
+
     .regular-checkbox:checked {
         background-color:#0b87f4;;
         border: 1px solid #adb8c0;
@@ -812,13 +815,13 @@ font-size: 17px;
       border-right: none;
       transform: rotate(-45deg);
     }
-    
+
 .label-font-size{
 font-size: 14px;
 font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"
 
-} 
-    
+}
+
 .gobtn{
     text-align: right;
 }
@@ -872,10 +875,10 @@ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue"
 .ng-image-slider .ng-image-slider-container .main {
     margin-top: 15px  !important;
     }
-    
+
     @-moz-document url-prefix() {
-    
-    
+
+
      .regular-radio {
         -webkit-appearance: none;
         background-color: #ffffff;
@@ -886,7 +889,7 @@ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue"
         display: inline-block;
         position: relative;
     }
-    
+
     .regular-radio:checked:after {
         content: ' ';
         width: 11px;
@@ -900,23 +903,23 @@ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue"
         left: 4px;
         font-size: 32px;
     }
-    
+
     .regular-radio:checked {
         background-color: #ffffff;
         color: #99a1a7;
-      
+
         border: 1px solid #0b87f4;
         box-shadow: 0 1px 2px rgba(0,0,0,0.05), inset 0px -15px 10px -12px rgba(0,0,0,0.05), inset 15px 10px -12px rgba(255,255,255,0.1), inset 0px 0px 10px rgba(0,0,0,0.1);
     }
-    
+
     .regular-radio:active, .regular-radio:checked:active {
         box-shadow: 0 1px 2px rgba(0,0,0,0.05), inset 0px 1px 3px rgba(0,0,0,0.1);
     }
-    
+
     .big-radio {
         padding: 16px;
     }
-    
+
     .big-radio:checked:after {
         width: 24px;
         height: 24px;
@@ -960,7 +963,7 @@ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue"
         color:red;
     }
 
-    @media  screen and (max-width: 986px){ 
+    @media  screen and (max-width: 986px){
         .col-hide-user{
           display: none!important;
         }
@@ -968,8 +971,8 @@ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue"
           display: block !important;
         }
       }
-       
-      @media  screen and (min-width: 987px){ 
+
+      @media  screen and (min-width: 987px){
         .show-btn-user{
           display: none!important;
         }
@@ -982,33 +985,33 @@ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue"
 
 
       /* search bar css */
-.input-icons i { 
-    position: absolute; 
-} 
-  
-.input-icons { 
-    width: 100%; 
+.input-icons i {
+    position: absolute;
+}
+
+.input-icons {
+    width: 100%;
     padding-left: 16px;
-} 
-  
-.search-icons i { 
-    position: absolute; 
-} 
+}
+
+.search-icons i {
+    position: absolute;
+}
 .icon-padding{
     padding: 10px ;
 }
 
-.search-icons { 
-    width: 100%; 
+.search-icons {
+    width: 100%;
     padding-left: 16px;
-} 
-.icon { 
-    padding: 10px; 
-    min-width: 40px; 
-} 
+}
+.icon {
+    padding: 10px;
+    min-width: 40px;
+}
 .search-txt-box{
-    border: 1px solid #CCCCCC; 
-    border-radius: 25px; 
+    border: 1px solid #CCCCCC;
+    border-radius: 25px;
     background-repeat: no-repeat;
      background-position: 10px;
      padding-left: 35px;
@@ -1043,6 +1046,6 @@ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue"
 
     ::ng-deep .modalstyle .modal-lg{
         height: 500px!important;
-      
+
       }
-    
+

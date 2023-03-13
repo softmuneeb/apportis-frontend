@@ -9,6 +9,7 @@ export const themes = {
     '--btn-apportis-secondary': '#56b0b6',
     '--btn-close-color': '#903737',
     '--background-menu-active': '#133031',
+    '--btn-hover-color': '#777777',
   },
   Blue: {
     '--background-primary': '#0747A6',
@@ -20,6 +21,7 @@ export const themes = {
     '--btn-apportis-secondary': '#3572b0',
     '--btn-close-color': '#903737',
     '--background-menu-active': '#060110',
+    '--btn-hover-color': '#777777',
   },
   Dark: {
     '--background-primary': '#121212',
@@ -31,6 +33,7 @@ export const themes = {
     '--btn-apportis-secondary': '#616161',
     '--btn-close-color': '#903737',
     '--background-menu-active': '#BB86FC',
+    '--btn-hover-color': '#777777',
   },
   Cyan: {
     '--background-primary': '#156734',
@@ -42,6 +45,7 @@ export const themes = {
     '--btn-apportis-secondary': '#156734',
     '--btn-close-color': '#903737',
     '--background-menu-active': '#eecb14',
+    '--btn-hover-color': '#777777',
   },
   StrongRed: {
     '--background-primary': '#cc0033',
@@ -53,6 +57,7 @@ export const themes = {
     '--btn-apportis-secondary': '#cc0033',
     '--btn-close-color': '#903737',
     '--background-menu-active': '#df184a',
+    '--btn-hover-color': '#777777',
   },
   DarkRed: {
     '--background-primary': '#800000',
@@ -64,6 +69,7 @@ export const themes = {
     '--btn-apportis-secondary': '#800000',
     '--btn-close-color': '#903737',
     '--background-menu-active': '#800000',
+    '--btn-hover-color': '#777777',
   },
   Pearson: {
     '--background-primary': '#2d803a',
@@ -88,7 +94,7 @@ export const themes = {
     '--btn-close-color': '#903737',
     '--btn-hover-color': '#00694E',
     '--background-menu-active': '#05ee8a',
-  },
+    },
   Crosswinds: {
     '--background-primary': '#301e80',
     '--background-secondary': '#FF573D',
@@ -99,6 +105,7 @@ export const themes = {
     '--btn-apportis-secondary': '#301e80',
     '--btn-close-color': '#FF573D',
     '--background-menu-active': '#FF573D',
+    '--btn-hover-color': '#301e80',
   },
   ClaymontSchools: {
     '--background-primary': '#f26722',
@@ -110,6 +117,7 @@ export const themes = {
     '--btn-apportis-secondary': '#f26722',
     '--btn-close-color': '#4f2800',
     '--background-menu-active': '#4f2800',
+    '--btn-hover-color': '#f26722',
   },
   WrightState: {
     '--background-primary': '#046A38',
@@ -121,6 +129,7 @@ export const themes = {
     '--btn-apportis-secondary': '#046A38',
     '--btn-close-color': '#CBA052',
     '--background-menu-active': '#CBA052',
+    '--btn-hover-color': '#046A38',
   },
   DarkGrey: {
     '--background-primary': '#212529',
@@ -132,6 +141,7 @@ export const themes = {
     '--btn-apportis-secondary': '#212529',
     '--btn-close-color': '#CBA052',
     '--background-menu-active': '#CBA052',
+    '--btn-hover-color': '#212529',
   },
   NP: {
     '--background-primary': '#be1717',
@@ -143,6 +153,7 @@ export const themes = {
     '--btn-apportis-secondary': '#be1717',
     '--btn-close-color': '#242323',
     '--background-menu-active': '#242323',
+    '--btn-hover-color': '#be1717',
   },
   CAPE: {
     '--background-primary': '#140F38',
@@ -154,6 +165,7 @@ export const themes = {
     '--btn-apportis-secondary': '#140F38',
     '--btn-close-color': '#ee0000',
     '--background-menu-active': '#ee0000',
+    '--btn-hover-color': '#140F38',
   },
   Miami: {
     '--background-primary': '#ad102a',
@@ -165,5 +177,18 @@ export const themes = {
     '--btn-apportis-secondary': '#c31425',
     '--btn-close-color': '#c31425',
     '--background-menu-active': '#413025',
+    '--btn-hover-color': '#c31425',
+  },
+  NorthAllegheny: {
+    '--background-primary': '#d39800',
+    '--background-secondary': '#171717',
+    '--background-tertiary': '#d39800',
+    '--foreground-color-primary': '#171717',
+    '--foreground-color-secondary': '#171717',
+    '--btn-apportis-color': '#171717',
+    '--btn-apportis-secondary': '#171717',
+    '--btn-close-color': '#d39800',
+    '--background-menu-active': '#171717',
+    '--btn-hover-color': '#d39800',
   }
 };

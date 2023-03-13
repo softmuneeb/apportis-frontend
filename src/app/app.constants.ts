@@ -44,6 +44,8 @@ export class Constants {
     public static pdfType = 'pdf';
     public static InternalDocType = 'Internal';
     public static Clinic = 'clinic';
+    public static NorthAlleghenyFromDB = 'North Allegheny';
+    public static NorthAllegheny = 'NorthAllegheny';
     // for CAA
     public static Participants = 'Participant';
     public static Client = 'Client';
