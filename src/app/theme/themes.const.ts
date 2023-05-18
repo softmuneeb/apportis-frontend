@@ -190,5 +190,17 @@ export const themes = {
     '--btn-close-color': '#d39800',
     '--background-menu-active': '#171717',
     '--btn-hover-color': '#d39800',
+  },
+  Carlow: {
+    '--background-primary': '#3c1053',
+    '--background-secondary': '#f1c400',
+    '--background-tertiary': '#3c1053',
+    '--foreground-color-primary': '#3c1053',
+    '--foreground-color-secondary': '#3c1053',
+    '--btn-apportis-color': '#f1c400',
+    '--btn-apportis-secondary': '#f1c400',
+    '--btn-close-color': '#f1c400',
+    '--background-menu-active': '#f1c400',
+    '--btn-hover-color': '#d39800',
   }
 };
