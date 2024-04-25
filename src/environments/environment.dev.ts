@@ -1,7 +1,7 @@
 export const environment = {
   production: false,
-  apibaseUrl: 'https://apportistestapi.azurewebsites.net/api',
-  hubUrl: 'https://apportistestapi.azurewebsites.net/apportis-devhub',
+  apibaseUrl: 'https://apportis-api.azurewebsites.net/api',
+  hubUrl: 'https://apportis-api.azurewebsites.net/apportis-devhub',
   apiKey: 'AIzaSyA2uQfzGV-XLYWnExvVJRpgPIY7ayQec8M',
   tokboxApiKey: '46276492',
   ipaddress: 'https://jsonip.com',

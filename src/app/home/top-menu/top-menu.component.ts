@@ -296,7 +296,7 @@ export class TopMenuComponent implements OnInit, OnDestroy, AfterViewInit {
     geocoder.geocode({ 'location': { lat: _this.patientLat, lng: _this.patientLng } }, function (results, status) {
       let zipcode = '';
       let county = '';
-      if (results[1]) {
+      if (results && results[1]) {
         for (let i = 0; i < results.length; i++) {
           if (results[i].types[0] === 'postal_code') {
             zipcode = results[i].address_components[0].long_name;
