@@ -194,6 +194,10 @@ export class UserService {
     return this.http.get(this.userApiUrl + '/switchorg/' + orgId);
   }
 
+  launchApp() {
+    return this.http.get(this.userApiUrl + '/launchApp2/');
+  }
+
   switchToSysAdmin() {
     return this.http.get(this.userApiUrl + '/swittosysadmin');
   }

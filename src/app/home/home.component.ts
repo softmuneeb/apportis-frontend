@@ -859,6 +859,35 @@ export class HomeComponent implements OnInit {
     } else {
       this.allMenuItems.push({ label: this.translateOrgSpecific.transform('Reports'), faIcon: 'fas fa-chart-bar', link: '/app/report/list', role: Role.OrgAdmin + Role.ClinicAdmin + Role.SysAdmin });
     }
+
+    this.allMenuItems.push({
+        label: "Open Screen to Action",
+        faIcon: "fas fa-external-link-alt",
+        role: Role.OrgAdmin + Role.ClinicAdmin + Role.SysAdmin,
+        onSelected: () => {
+          console.log("jwtToken clicked");
+
+          this.userService.launchApp().subscribe((data) => {
+            if (data) {
+              console.log(data);
+
+              window.open(
+               `https://demo.screentoaction.com/auth/jwt-login?jwt=${data?.['jwtToken']}`
+              )
+              
+            }
+          });
+        },
+      });
+
+    //  this.allMenuItems.push({
+    //   label: "Reports (Screen to Action)",
+    //   faIcon: "fas fa-chart-area",
+    //   role: Role.OrgAdmin + Role.ClinicAdmin + Role.SysAdmin,
+    //   link: '/app/report/s2aReport',
+      
+    // });
+    
     this.allMenuItems = this.allMenuItems.slice();
   }
 
