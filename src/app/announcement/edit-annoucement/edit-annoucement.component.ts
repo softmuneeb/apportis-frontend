@@ -20,8 +20,8 @@ import { Title } from '@angular/platform-browser';
 })
 export class EditAnnoucementComponent implements OnInit {
 
-  startDate: Date = new Date();
-  endDate: Date = new Date();
+  startDateTimeString: string = '';
+  endDateTimeString: string = '';
   header: any = this.translateOrgSpecific.transform('NewAnnouncement');
   clinicList: ClinicInfo[] = [];
   announcementInfo: AnnouncementInfo = new AnnouncementInfo();
@@ -41,8 +41,15 @@ export class EditAnnoucementComponent implements OnInit {
     this.titleService.setTitle(this.translateOrgSpecific.transform('Announcements') + ' | ' + this.translateOrgSpecific.transform('PageTitle'));
     this.announcementInfo.announcementText = '';
 
-    // add a day for end date
-    this.endDate.setDate(this.endDate.getDate() + 1);
+    // Set default start datetime to now and end datetime to one day later
+    const now = new Date();
+    const endDate = new Date(now);
+    endDate.setDate(endDate.getDate() + 1);
+    
+    // Format for datetime-local input (YYYY-MM-DDTHH:MM)
+    this.startDateTimeString = this.formatDateTimeLocal(now);
+    this.endDateTimeString = this.formatDateTimeLocal(endDate);
+    
     this.route.params.subscribe(param => {
       if (param['id']) {
         this.anouncementId = param['id'];
@@ -50,6 +57,15 @@ export class EditAnnoucementComponent implements OnInit {
       }
     });
     this.getOrgType();
+  }
+
+  private formatDateTimeLocal(date: Date): string {
+    const year = date.getFullYear();
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const day = date.getDate().toString().padStart(2, '0');
+    const hours = date.getHours().toString().padStart(2, '0');
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    return `${year}-${month}-${day}T${hours}:${minutes}`;
   }
 
   getTargetList() {
@@ -78,7 +94,11 @@ export class EditAnnoucementComponent implements OnInit {
   }
 
   saveAnnoucement() {
-    if (this.startDate > this.endDate) {
+    // Parse datetime-local strings directly to Date objects
+    const startDateTime = new Date(this.startDateTimeString);
+    const endDateTime = new Date(this.endDateTimeString);
+
+    if (startDateTime >= endDateTime) {
       this.notifier.notify('error', this.translateOrgSpecific.transform('EndDateValidationMessage'));
     } else {
       if (this.announcementInfo.clinicsNotinAppuser != undefined && this.announcementInfo.clinicsNotinAppuser.length > 0) {
@@ -86,8 +106,9 @@ export class EditAnnoucementComponent implements OnInit {
           this.announcementInfo.clinics.push(element);
         });
       }
-      this.announcementInfo.startDate = this.datepipe.transform(new Date(this.startDate), 'yyyy-MM-dd');
-      this.announcementInfo.endDate = this.datepipe.transform(new Date(this.endDate), 'yyyy-MM-dd');
+      // Format as ISO string to include time information
+      this.announcementInfo.startDate = this.datepipe.transform(startDateTime, 'yyyy-MM-ddTHH:mm:ss');
+      this.announcementInfo.endDate = this.datepipe.transform(endDateTime, 'yyyy-MM-ddTHH:mm:ss');
       this.announcementService.createAnnouncement(this.announcementInfo).subscribe(
         (data: any) => {
           this.router.navigate(['/app/announcement']);
@@ -106,8 +127,14 @@ export class EditAnnoucementComponent implements OnInit {
         this.announcementInfo.title = data.title;
         this.announcementInfo.targetType = data.targetType;
         this.announcementInfo.startDate = data.startDate;
-        this.startDate = new Date(data.startDate);
-        this.endDate = new Date(data.endDate);
+        
+        // Parse start and end dates and format for datetime-local inputs
+        const startDate = new Date(data.startDate);
+        const endDate = new Date(data.endDate);
+        
+        this.startDateTimeString = this.formatDateTimeLocal(startDate);
+        this.endDateTimeString = this.formatDateTimeLocal(endDate);
+        
         this.announcementInfo.clinics = data.clinics;
         this.announcementInfo.clinicsNotinAppuser = data.clinicsNotinAppuser;
       }

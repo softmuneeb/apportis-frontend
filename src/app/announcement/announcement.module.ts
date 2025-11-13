@@ -14,6 +14,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { BsDatepickerModule } from 'ngx-bootstrap/datepicker';
 import { NgxPaginationModule } from 'ngx-pagination';
 import { RouterModule } from '@angular/router';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
 @NgModule({
     declarations: [
@@ -31,6 +32,7 @@ import { RouterModule } from '@angular/router';
         MatInputModule,
         MatDatepickerModule,
         BsDatepickerModule.forRoot(),
+        NgbModule,
         NgxPaginationModule
     ],
 

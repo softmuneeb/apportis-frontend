@@ -41,6 +41,41 @@
     padding: .375rem .75rem;
 
 }
+
+/* DateTime picker styling for HTML5 datetime-local input */
+input[type="datetime-local"] {
+    padding: 8px 12px;
+    border: 1px solid #ced4da;
+    border-radius: .25rem;
+    font-size: 14px;
+    background-color: #fff;
+    width: 100%;
+    height: calc(1.5em + .75rem + 2px);
+}
+
+input[type="datetime-local"]:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Ensure consistent styling with other form controls */
+input[type="datetime-local"].form-control {
+    display: block;
+    width: 100%;
+    height: calc(1.5em + .75rem + 2px);
+    padding: .375rem .75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #495057;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    border-radius: .25rem;
+    transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+}
+
 @media  (max-width: 768px){
 
 .clinic-padding{
@@ -54,4 +89,11 @@ label,.form-control{
     padding-left: 10px !important;
     padding-right: 5px !important;
 }
+
+/* Mobile datetime input adjustments */
+input[type="datetime-local"] {
+    font-size: 12px;
+    padding: 6px 8px;
+}
+
 }
