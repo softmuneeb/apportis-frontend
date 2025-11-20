@@ -61,6 +61,8 @@ export class DashboardComponent implements OnInit {
       this.userRole = Role.Staff;
     } else if (this.userService.CurrentUser.roles.indexOf(Role.SocialWorker) > -1) {
       this.userRole = Role.SocialWorker;
+    } else if (this.userService.CurrentUser.roles.indexOf(Role.CommunityPartner) > -1) {
+      this.userRole = Role.CommunityPartner;
     }
   }
 
@@ -116,6 +118,8 @@ export class DashboardComponent implements OnInit {
       this.router.navigate(['/app/dashboard/staff']);
     } else if (this.userRole == Role.SocialWorker) {
       this.router.navigate(['/app/dashboard/socialworker']);
+    } else if (this.userRole == Role.CommunityPartner) {
+      this.router.navigate(['/app/announcement']);
     }
   }
 
