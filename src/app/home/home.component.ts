@@ -825,11 +825,11 @@ export class HomeComponent implements OnInit {
       );
     }
     this.allMenuItems.push(
-      { label: this.translateOrgSpecific.transform('Announcements'), faIcon: 'fas fa fa-bullhorn', link: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin },
+      { label: this.translateOrgSpecific.transform('Announcements'), faIcon: 'fas fa fa-bullhorn', link: '/app/announcement', role: Role.OrgAdmin + Role.ClinicAdmin + Role.CommunityPartner },
       { label: this.translateOrgSpecific.transform('AppointmentTypes'), faIcon: 'fas fa-map-marker', link: '/app/appointmenttype/list', role: Role.SysAdmin + Role.OrgAdmin + Role.ClinicAdmin },
       { label: this.translateOrgSpecific.transform('WaitingRoom'), faIcon: 'fas fa-user-check', link: this.is_caa ? '/app/checkin/checkin-casemangmnt' : '/app/checkin', role: Role.Patient + Role.Participants },
       { label: this.translateOrgSpecific.transform('ResourceCategories'), faIcon: 'fas fa-file', link: '/app/resourcescategory', role: Role.OrgAdmin + Role.SysAdmin },
-      { label: this.translateOrgSpecific.transform('Resources'), faIcon: 'fas fa-copy', link: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family + Role.Staff + Role.SysAdmin + Role.SocialWorker },
+      { label: this.translateOrgSpecific.transform('Resources'), faIcon: 'fas fa-copy', link: '/app/resources', role: Role.OrgAdmin + Role.ClinicAdmin + Role.Clinician + Role.Patient + Role.CaseManager + Role.Participants + Role.Family + Role.Staff + Role.SysAdmin + Role.SocialWorker + Role.CommunityPartner },
       { label: this.translateOrgSpecific.transform('MoveResources'), faIcon: 'fas fa-file-export', link: '/app/moveresource', role: Role.SysAdmin },
       { label: this.translateOrgSpecific.transform('EmailConfiguration'), faIcon: 'fas fa-envelope', link: '/app/emailConfig/list', role: Role.SysAdmin },
       { label: this.translateOrgSpecific.transform('ImportUsers'), faIcon: 'fas fa-upload', link: '/app/upload', role: Role.OrgAdmin },

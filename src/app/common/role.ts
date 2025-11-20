@@ -16,5 +16,6 @@ export class Role {
     public static readonly Counsellor = 'Counselor';
     public static readonly Mentor = ' Mentor';
     public static readonly SocialWorker = 'Social Worker';
+    public static readonly CommunityPartner = 'Community Partner';
 
 }

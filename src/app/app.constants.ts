@@ -14,6 +14,7 @@ export class Constants {
     public static ClaymontSchools = 'ClaymontSchools';
     public static Orgadmin = 'Organization Admin';
     public static Cliadmin = 'Clinic Admin';
+    public static CommunityPartner = 'Community Partner';
     public static Patient = 'Patient';
     public static Clinician = 'Clinician';
     public static SocialWorker = 'Social Worker';

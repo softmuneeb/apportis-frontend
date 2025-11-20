@@ -95,7 +95,7 @@ export class ResourcesListComponent implements OnInit {
     this.userService.getUserInfo().subscribe(
       (info: any) => {
         this.role = info.roles[0];
-        if (this.role == Constants.Orgadmin || this.role == Constants.Cliadmin) {
+        if (this.role == Constants.Orgadmin || this.role == Constants.Cliadmin || this.role == Constants.CommunityPartner) {
           this.is_Org_or_Cli_admin = true;
         } else {
           this.is_Org_or_Cli_admin = false;
